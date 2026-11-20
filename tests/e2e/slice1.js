@@ -1,6 +1,7 @@
 const {launch,api,sleep}=require('./lib');const fs=require('fs');
 (async()=>{const {b,p,errs,dl}=await launch();const A=api(p);const R=[];const t=(ok,m)=>{R.push((ok?'PASS ':'FAIL ')+m)};
  await p.keyboard.press('Escape');await A.ev(()=>document.querySelector('#clr').click());
+ t(await A.ev(()=>{const s=document.querySelector('#side').getBoundingClientRect(),w=document.querySelector('#wrap').getBoundingClientRect(),p=document.querySelector('#pal').getBoundingClientRect();return s.right<=w.left+1&&w.right<=p.left+1&&s.left<8&&p.right>innerWidth-8}),'reading panel is on the left, palette on the right');
  
  await A.dragPalette('client',450,250);await A.dragPalette('server',750,250);await A.dragPalette('sql',1000,420);
  let g=await A.graph();t(g.nodes.length==3,'palette drag → canvas x3');const [c,s,d]=g.nodes.map(n=>n.id);
@@ -25,6 +26,7 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');
  const bx=await A.nodeBox(c);await p.mouse.move(bx.x+100,bx.y+15);await p.mouse.down({button:'right'});await p.mouse.move(bx.x+300,bx.y+200,{steps:5});await p.mouse.up({button:'right'});const nb2=await A.nodeBox(c);t(nb2.x==bx.x&&nb2.y==bx.y,'right-drag does not move node');
  // hints
  await A.click('#hint');t(/Hint/.test(await A.ev(()=>document.querySelector('#toasts').innerText)),'💡 Hint shows a toast');
+ t(await A.ev(()=>{const t=document.querySelector('#toasts .toast').getBoundingClientRect(),s=document.querySelector('#side').getBoundingClientRect(),p=document.querySelector('#pal').getBoundingClientRect();return t.left>=s.right-2&&t.right<=p.left+2}),'toast sits in the canvas gutter, clear of both panels');
  await sleep(4600);let side=await A.ev(()=>document.querySelector('#sideBody').innerText);t(/Hints/i.test(side),'💡 Hint persists in the Scenario panel after the toast fades');
  const h1=await A.ev(()=>[...revealed]);await A.click('#hint');const h2=await A.ev(()=>[...revealed]);t(h2.length==h1.length+1,'second 💡 Hint reveals a different failing check ('+h2.length+')');
  await A.click('#chk');t(await A.ev(()=>document.querySelectorAll('#sideBody .rule .h').length)>=2,'revealed hints survive a re-Check');

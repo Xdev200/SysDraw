@@ -26,6 +26,7 @@ No build step and no server. Open `index.html` in any modern browser and it work
 ### Editor
 - **Backend palette:** 19 components with hand-drawn 3D SVG icons: Client, Mobile App, DNS, CDN, Load Balancer, API Gateway, Web/App Server, Microservice, Cache (Redis), SQL DB, NoSQL DB, Read Replica, Message Queue (Kafka), Object Storage (S3), Search (Elasticsearch), Worker, Rate Limiter, Auth Service, Monitoring.
 - **Frontend palette:** 30 building blocks in 9 categories (Client, State & data, Edge & delivery, API, Realtime, Media, Security, Platform, Observability), each with a matching isometric icon. Examples: Browser / Client, Service Worker, State Store, BFF, WebSocket Server, Image CDN, Upload Service, Video Streaming.
+- The **scenario / inspect panel is on the left** (the reading side) and the **component palette is on the right**, on both tracks.
 - **Placing and connecting:** drag a palette item onto the canvas. Drag a node to move it. Drag from a node's blue port onto another node to connect them (Esc cancels).
 - **Selecting and deleting:** click a node or arrow, then press Delete or Backspace.
 - **Panning:** drag the empty background.
@@ -116,7 +117,7 @@ NOTES-MVP.md             module and data-shape notes for the MVP
 - Deploy when ready with `vercel` (preview) / `vercel --prod`. Not deployed yet.
 
 ## Testing
-- **End-to-end:** `tests/e2e/` drives the real UI with mouse events in headless Chrome: palette drag, node drag, port-to-node connect, select + Delete, pan, Check, hints, solving scenarios (every live backend and frontend scenario is checked as 3★-solvable; Search, Auth, and three frontend scenarios are solved by mouse), track switching, Learn search, XP reachability, import, onboarding, concepts, affiliates, analytics, and serving over http under the production CSP. There are 157 checks across 11 files.
+- **End-to-end:** `tests/e2e/` drives the real UI with mouse events in headless Chrome: palette drag, node drag, port-to-node connect, select + Delete, pan, Check, hints, solving scenarios (every live backend and frontend scenario is checked as 3★-solvable; Search, Auth, and three frontend scenarios are solved by mouse), track switching, Learn search, XP reachability, import, onboarding, concepts, affiliates, analytics, and serving over http under the production CSP. There are 163 checks across 11 files.
   ```
   cd tests/e2e && npm install && npm test        # CHROME=/path/to/chrome to override
   ```

@@ -1,7 +1,11 @@
 // Campaign map: tier rows wrap, no horizontal overflow, every card fully visible and clickable, at several widths.
 const {launch,sleep}=require('./lib');
 (async()=>{const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);const {b,p,errs}=await launch();
- for(const w of [1440,1280,1024,768]){await p.setViewport({width:w,height:900});await p.evaluate(()=>{document.querySelector('.modal-bg,.mbg')&&0;showCampaign()});await sleep(300);
+ for(const w of [1440,1280,1024,768]){await p.setViewport({width:w,height:900});await sleep(150);
+  const lay=await p.evaluate(()=>{const s=document.querySelector('#side').getBoundingClientRect(),wr=document.querySelector('#wrap').getBoundingClientRect(),pl=document.querySelector('#pal').getBoundingClientRect();
+   return{order:s.right<=wr.left+1&&wr.right<=pl.left+1,docOver:document.documentElement.scrollWidth>innerWidth+1,canvasW:wr.width,sideW:s.width,palW:pl.width}});
+  t(lay.order&&!lay.docOver&&lay.canvasW>120,`${w}px layout: side left (${Math.round(lay.sideW)}), palette right (${Math.round(lay.palW)}), canvas ${Math.round(lay.canvasW)}px, no page overflow`);
+  await p.evaluate(()=>{document.querySelector('.modal-bg,.mbg')&&0;showCampaign()});await sleep(300);
   const r=await p.evaluate(()=>{const tr=[...document.querySelectorAll('.trk')];const cards=[...document.querySelectorAll('.trk .mn')];
    const over=tr.filter(x=>x.scrollWidth>x.clientWidth+1).length;
    const out=cards.filter(c=>{const a=c.getBoundingClientRect(),q=c.closest('.trk').getBoundingClientRect();return a.left<q.left-1||a.right>q.right+1}).length;

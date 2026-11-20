@@ -34,11 +34,11 @@ const {launch,api,sleep}=require('./lib');const SOL=require('./solutions');
  await unlock(['b6','i1','i2','i3','i4','i5','i6','i7']);
  await solveByMouse('i8',[['queue',640,560],['worker',900,560],['search',900,390]],[['3',0],['4',0],[0,1],[1,2],['3',2]]);
  // i7 Auth incident: delete Client→LB, insert Rate Limiter in front, add Redis + Monitoring
- await solveByMouse('i7',[['rl',300,420],['cache',300,600],['mon',700,520]],[['1',0],[0,'2'],[0,1],[2,'5']],[[1,2]]);
+ await solveByMouse('i7',[['rl',420,420],['cache',420,600],['mon',700,520]],[['1',0],[0,'2'],[0,1],[2,'5']],[[1,2]]);
  // a6 SSO (Auth, Advanced): build from scratch
  await unlock(['i8','a1','a2','a3','a4','a5']);
  await A.ev(()=>document.querySelector('#clr').click());
- await solveByMouse('a6',[['client',300,120],['rl',300,300],['gw',560,300],['micro',820,120],['micro',820,300],['micro',820,480],['auth',560,520],['cache',300,520],['sql',560,700],['mon',820,680]],
+ await solveByMouse('a6',[['client',420,120],['rl',420,300],['gw',620,300],['micro',880,120],['micro',880,300],['micro',880,480],['auth',620,520],['cache',420,520],['sql',620,700],['mon',880,680]],
   [[0,1],[1,2],[2,3],[2,4],[2,5],[2,6],[2,7],[6,8],[9,5]]);
  // campaign map: Advanced live, Expert coming soon
  await A.click('#btnMap');const camp=await A.ev(()=>({soon:document.querySelectorAll('#mbox .mn.soon').length,txt:document.querySelector('#mbox').innerText}));

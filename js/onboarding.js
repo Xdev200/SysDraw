@@ -3,7 +3,7 @@ const Onboarding={
   i:0,active:false,base:null,checked:false,
   steps:[
     {id:'drag',title:'Drag a component',body:'Grab any component from the palette and drop it onto the canvas.',
-     anchor:()=>document.querySelector('#pal'),place:'right',done:o=>g.nodes.length>o.base.nodes},
+     anchor:()=>document.querySelector('#pal'),place:'left',done:o=>g.nodes.length>o.base.nodes},
     {id:'connect',title:'Connect two components',body:'Drag from the <b style="color:#7aa2ff">blue port</b> on the right edge of a node and drop it on another node to draw an arrow. (Add a second component first if you need one.)',
      anchor:()=>{const ps=document.querySelectorAll('#ng .port');return ps.length?ps[0]:document.querySelector('#wrap')},place:'below',done:o=>g.edges.length>o.base.edges},
     {id:'check',title:'Check your design',body:'Press <b>Check design</b> to grade it against the scenario. Stuck? <b>💡 Hint</b> reveals what\'s missing.',
@@ -21,7 +21,7 @@ const Onboarding={
     const b=a.getBoundingClientRect(),pad=a.classList&&a.classList.contains('port')?10:4;
     Object.assign(r.style,{left:b.left-pad+'px',top:b.top-pad+'px',width:b.width+2*pad+'px',height:b.height+2*pad+'px',borderRadius:pad>4?'50%':'12px'});
     const cw=c.offsetWidth,ch=c.offsetHeight;let x,y;
-    if(s.place=='right'){x=b.right+16;y=Math.min(b.top+60,innerHeight-ch-16)}else{x=b.left+b.width/2-cw/2;y=b.bottom+14}
+    if(s.place=='right'){x=b.right+16;y=Math.min(b.top+60,innerHeight-ch-16)}else if(s.place=='left'){x=b.left-cw-16;y=Math.min(b.top+60,innerHeight-ch-16)}else{x=b.left+b.width/2-cw/2;y=b.bottom+14}
     x=Math.max(12,Math.min(x,innerWidth-cw-12));y=Math.max(12,Math.min(y,innerHeight-ch-12));c.style.left=x+'px';c.style.top=y+'px';c.dataset.place=s.place},
   tick(){if(!this.active)return;const s=this.steps[this.i];if(s.done(this))this.next();else this.place()},
   onCheck(){if(!this.active)return;this.checked=true;this.tick()},
