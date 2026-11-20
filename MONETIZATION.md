@@ -1,6 +1,8 @@
 # SysDraw: Monetization Plan
 
-> **Status:** scaffolding only. No payment account is connected, and the license check is a **client-side placeholder that anyone can bypass**. Read "Real license verification" below before you charge money.
+> **Status:** scaffolding only, and **switched off for the MVP** (`CONFIG.PRO_ENABLED=false` in `js/config.js`). While the flag is off, the app shows no pricing modal, upgrade button, Pro locks or license entry, and every live feature (hints, model answers, PNG export, custom scenarios) is free. Flip the flag to `true` to re-enable everything described below.
+>
+> Also: no payment account is connected, and the license check is a **client-side placeholder that anyone can bypass**. Read "Real license verification" below before you charge money.
 
 ## 1. Product tiers
 | | **Free** | **Pro** |
@@ -36,7 +38,7 @@ Set `CONFIG.PAYMENT.provider` and paste one hosted checkout URL per plan into `C
 **Return flow:** configure the provider's success/redirect URL as `https://your-site/index.html?license={LICENSE_KEY}`. SysDraw reads `?license=` (`CONFIG.PAYMENT.redirectParam`) on load and activates it automatically.
 
 ## 3. Real license verification (backend needed)
-The current client-side check (`validLicenseFormat` in `js/game.js`) only tests the format `SYSD-XXXX-XXXX-CCCC` plus a checksum. Anyone who reads the source can generate keys. The demo key **`SYSD-DEMO-2026-VS4O`** is valid; use it for testing and remove it or rotate the algorithm before launch.
+The current client-side check (`validLicenseFormat` in `js/game.js`) only tests the format `SYSD-XXXX-XXXX-CCCC` plus a checksum. Anyone who reads the source can generate keys.
 
 For production:
 1. **Hosting:** serve the app from a domain (Netlify, Vercel or Cloudflare Pages). Pro content can still ship in the bundle, but for strong protection, move Advanced/Expert scenario data and model answers behind the API.
@@ -60,9 +62,10 @@ For production:
 Visit → first scenario solved → 5 Beginner scenarios solved → paywall view → checkout → activation. Add privacy-friendly analytics (Plausible or Umami) for: paywall views by trigger (the `reason` passed to `showPricing`), conversion per plan, D1/D7 retention and streak length.
 
 ## 6. Launch checklist
+- [ ] Set `CONFIG.PRO_ENABLED=true`
 - [ ] Choose a provider, create 3 products, paste the links into `js/config.js`
 - [ ] Deploy the `/verify` serverless function and set `CONFIG.LICENSE.verifyUrl`
-- [ ] Remove or rotate the demo key and checksum
-- [ ] Terms, privacy policy, refund policy (the modal promises a 14-day refund)
+- [ ] Replace the placeholder checksum with real server-side verification
+- [ ] Terms, privacy policy, refund policy (decide the refund terms before adding any guarantee copy)
 - [ ] Set `PAYMENT.provider` so the modal footer names the real processor
 - [ ] Analytics and a support email

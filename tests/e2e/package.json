@@ -1,0 +1,7 @@
+{
+  "name": "sysdraw-e2e",
+  "private": true,
+  "description": "Dev-only Puppeteer tests that drive SysDraw with real mouse events. The app itself stays buildless.",
+  "scripts": { "test": "node run-all.js" },
+  "devDependencies": { "puppeteer-core": "^25.16.0" }
+}

@@ -1,0 +1,2486 @@
+{
+  "track": "Frontend System Design",
+  "version": "1.0",
+  "source": {
+    "name": "Frontend System Design",
+    "author": "Shubham / codersoni",
+    "note": "Topic titles and the 10 category names are taken from the Frontend System Design PDF by Shubham / codersoni (also circulated as @code_baithak). The PDF lists 150 subtopics across 10 categories as a structured roadmap for Senior Frontend Engineer / SDE-2 / SDE-3 interview preparation. It does not include topic summaries, trade-offs, practice-problem write-ups, or building-block definitions. Module order follows a 10-week study roadmap (browser first; then rendering, state, and APIs; then performance, networking, and architecture; then security and testing; then real-world designs). Original section numbers are preserved so they can be matched to the PDF. Summaries, trade-offs, practice-problem requirements, good-answer notes, and building blocks are standard expert explanations added for practice, not text copied from the PDF."
+  },
+  "moduleOrder": [
+    "07-browser-ui-architecture",
+    "01-rendering-architecture",
+    "04-state-management-data-flow",
+    "05-api-design-data-fetching",
+    "02-web-performance-optimization",
+    "08-networking-infrastructure",
+    "03-frontend-architecture-scalability",
+    "06-frontend-security",
+    "09-testing-reliability",
+    "10-real-world-frontend-system-design"
+  ],
+  "modules": [
+    {
+      "id": "07-browser-ui-architecture",
+      "sectionNumber": 7,
+      "week": 1,
+      "title": "Browser & UI Architecture",
+      "summary": "How the browser actually runs and paints a page: process and thread model, DOM/CSSOM, the JavaScript runtime and event loop, the rendering pipeline, events, Web Components, layout, storage, service workers, and accessibility. Later rendering, performance, networking, security, and testing topics assume this mental model.",
+      "topics": [
+        {
+          "id": "07.01",
+          "title": "Browser Architecture",
+          "summary": "Modern browsers split work across a browser process, one renderer process per tab (or site), a GPU process, and a network process so a hung or crashed tab does not take down the whole browser.",
+          "tradeoffs": [
+            "Process isolation improves reliability and security, but each renderer costs memory, which is why browsers limit or share processes under pressure.",
+            "Site isolation reduces cross-site data leaks, at the cost of more processes and slightly higher RAM use than a single shared renderer."
+          ]
+        },
+        {
+          "id": "07.02",
+          "title": "DOM & CSSOM",
+          "summary": "The browser parses HTML into the DOM and CSS into the CSSOM, then combines them into a render tree that drives layout and paint. Script and stylesheets can block or delay how soon those trees are complete.",
+          "tradeoffs": [
+            "Parser-blocking scripts guarantee order and can read a complete DOM, but they delay first paint; async/defer or module scripts free the parser at the cost of more complex sequencing.",
+            "A large CSSOM or late stylesheets stall first render, while splitting or deferring non-critical CSS can cause flashes of unstyled or incorrectly styled content."
+          ]
+        },
+        {
+          "id": "07.03",
+          "title": "JavaScript Runtime",
+          "summary": "The JS runtime is a single-threaded heap and call stack that shares the page with parsing, layout, and paint. Long-running scripts occupy the stack and delay everything else that needs the main thread.",
+          "tradeoffs": [
+            "Keeping logic on the main thread is simple and can touch the DOM directly, but heavy work blocks input and rendering.",
+            "Moving work to workers or Wasm protects interactivity, at the cost of serialization, APIs that cannot touch the DOM, and more complex coordination."
+          ]
+        },
+        {
+          "id": "07.04",
+          "title": "Event Loop",
+          "summary": "The event loop drains task queues (timers, I/O, events) and microtask queues (promises, mutation observers). A long task delays clicks, timers, and paints until it finishes.",
+          "tradeoffs": [
+            "Microtasks run to completion before the next render, which makes promise chains predictable but can starve painting if you queue too much work.",
+            "Breaking work into smaller tasks improves responsiveness, but adds scheduling overhead and can interleave with user input in surprising ways."
+          ]
+        },
+        {
+          "id": "07.05",
+          "title": "Browser Rendering Pipeline",
+          "summary": "After the render tree is built, the browser styles, layouts, paints, and composites layers. Reading layout (offsetWidth, getBoundingClientRect) right after writing styles can force synchronous reflow, known as layout thrashing.",
+          "tradeoffs": [
+            "Animating compositor-only properties (transform, opacity) stays cheap, while animating layout properties (top, width) is easier to reason about but triggers style and layout work.",
+            "More layers can make animations smooth, but excess layers increase memory and compositing cost."
+          ]
+        },
+        {
+          "id": "07.06",
+          "title": "Event Propagation",
+          "summary": "DOM events travel through capturing, the target, and bubbling. Listeners can run in either phase, and stopPropagation or preventDefault changes how the rest of the tree or the browser default behaves.",
+          "tradeoffs": [
+            "stopPropagation can fix accidental double-handling, but it makes later listeners and analytics harder to add because the event never reaches them.",
+            "Capture-phase listeners can intercept events before children, which is powerful for overlays and focus traps, but is harder to debug than the usual bubble-phase pattern."
+          ]
+        },
+        {
+          "id": "07.07",
+          "title": "Event Delegation",
+          "summary": "Attach one listener on a parent and use event.target to handle clicks for current and future children. This keeps dynamic lists cheap and avoids rebinding listeners on every render.",
+          "tradeoffs": [
+            "Delegation scales better for large or frequently updated lists, but the handler must carefully filter targets and does not receive events that do not bubble.",
+            "Per-item listeners are more local and obvious, at the cost of memory and setup work as the list grows."
+          ]
+        },
+        {
+          "id": "07.08",
+          "title": "Shadow DOM",
+          "summary": "Shadow DOM gives a component its own encapsulated markup and style scope so page CSS does not leak in (and component styles do not leak out) unless you deliberately poke through the boundary.",
+          "tradeoffs": [
+            "Encapsulation prevents style collisions, but global theming, analytics selectors, and end-to-end tests must use parts, slots, or explicit APIs instead of piercing the tree.",
+            "Open shadow roots are easier to debug and integrate; closed roots are stricter and harder for tools and callers to reach."
+          ]
+        },
+        {
+          "id": "07.09",
+          "title": "Web Components",
+          "summary": "Custom elements, shadow DOM, and slots form a framework-agnostic component model that the browser understands natively. They are useful for design-system primitives shared across apps or frameworks.",
+          "tradeoffs": [
+            "Native components avoid a framework runtime and can be shared widely, but you lose the ergonomics of a mature framework's reactivity, SSR, and ecosystem.",
+            "SSR and hydration of Web Components is less uniform than for React or similar, so first-paint and SEO need extra care."
+          ]
+        },
+        {
+          "id": "07.10",
+          "title": "Virtual DOM",
+          "summary": "A Virtual DOM is an in-memory tree that a library diffs against the previous tree so it can apply a minimal set of real DOM updates. The same idea is also listed under Rendering Architecture.",
+          "tradeoffs": [
+            "Diffing is predictable and pairs well with declarative UI, but it adds allocation and CPU cost compared with updating the DOM directly or using compiled, fine-grained reactivity.",
+            "A virtual tree makes render logic easier to test, at the cost of another abstraction between your state and what the browser actually paints."
+          ]
+        },
+        {
+          "id": "07.11",
+          "title": "Responsive Design",
+          "summary": "Responsive design adapts layout, typography, and images across viewports with fluid layouts, breakpoints, and media queries, rather than maintaining separate sites per device class.",
+          "tradeoffs": [
+            "One codebase is cheaper to maintain than separate mobile and desktop apps, but it can ship unused layout or assets if you do not adapt resources per viewport.",
+            "Many breakpoints give tighter visual control, while a smaller set of fluid layouts is simpler and less likely to break at in-between widths."
+          ]
+        },
+        {
+          "id": "07.12",
+          "title": "CSS Layout Systems",
+          "summary": "Normal flow, Flexbox, Grid, and positioning solve different layout problems and have different costs. Choose the simplest system that expresses the design, and be careful with patterns that force extra layout passes.",
+          "tradeoffs": [
+            "Grid excels at two-dimensional page layout; Flexbox is usually simpler for one-dimensional alignment. Using the wrong one leads to brittle CSS.",
+            "Absolute positioning offers precise placement but removes elements from flow, which often creates overflow and maintenance issues."
+          ]
+        },
+        {
+          "id": "07.13",
+          "title": "Browser Storage APIs",
+          "summary": "Cookies, localStorage, sessionStorage, IndexedDB, and Cache Storage have different size limits, persistence, and accessibility to JavaScript and the network. Pick the store that matches sensitivity, size, and lifetime.",
+          "tradeoffs": [
+            "localStorage is simple and synchronous, but it blocks the main thread, has a small quota, and is readable by any script on the origin, so it is a poor place for tokens.",
+            "IndexedDB and Cache Storage handle larger, structured, or request-level data asynchronously, at the cost of a more complex API and more error handling."
+          ]
+        },
+        {
+          "id": "07.14",
+          "title": "Service Workers",
+          "summary": "A service worker is a background script that can intercept network requests, cache responses, and enable offline or push behavior. It runs off the page thread and has a distinct lifecycle (install, activate, fetch).",
+          "tradeoffs": [
+            "A service worker can make repeat visits and offline use fast, but a buggy cache or update flow can pin users on a stale or broken app until you ship a fix.",
+            "Cache-first feels instant and works offline; network-first is fresher. Most products need a mix, plus a clear way to evict or version caches."
+          ]
+        },
+        {
+          "id": "07.15",
+          "title": "Accessibility (WCAG)",
+          "summary": "WCAG organizes accessible UI around perceivable, operable, understandable, and robust. In practice that means semantic HTML, keyboard access, contrast, names and labels, and announcements for dynamic changes.",
+          "tradeoffs": [
+            "Building accessibility in from the start is cheaper than retrofitting, but it constrains visual design (contrast, focus, motion) and needs testing beyond a mouse-only happy path.",
+            "ARIA can fill gaps in custom widgets, but incorrect ARIA is often worse than native elements; prefer built-in controls when they already do the job."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01-rendering-architecture",
+      "sectionNumber": 1,
+      "week": 2,
+      "title": "Rendering Architecture",
+      "summary": "Where HTML is produced — in the browser, on each request, at build time, at the edge, or in a stream — and how that choice affects first paint, SEO, interactivity, and how much JavaScript must hydrate on the client.",
+      "topics": [
+        {
+          "id": "01.01",
+          "title": "CSR vs SSR",
+          "summary": "Client-side rendering builds HTML in the browser after downloading JavaScript; server-side rendering sends HTML on each request so the user can see content sooner. The choice is a trade-off among TTFB, SEO, server cost, and time to interactivity.",
+          "tradeoffs": [
+            "CSR keeps servers simple and makes post-load navigation feel app-like, but first content and SEO suffer if crawlers or users wait on a large JS bundle.",
+            "SSR improves first content and shareability, at the cost of server compute, caching complexity, and a hydration step before the page is fully interactive."
+          ]
+        },
+        {
+          "id": "01.02",
+          "title": "Static Site Generation (SSG)",
+          "summary": "SSG builds HTML at compile time and serves it as static files from a CDN. It fits pages whose content is known at build time or can be rebuilt when data changes.",
+          "tradeoffs": [
+            "Static files are fast, cheap, and easy to cache, but content can go stale until the next build, and huge sites may have long or costly build times.",
+            "SSG is a poor fit for per-user or rapidly changing pages unless you add client fetching or a hybrid strategy such as ISR."
+          ]
+        },
+        {
+          "id": "01.03",
+          "title": "Incremental Static Regeneration (ISR)",
+          "summary": "ISR serves a cached static page and regenerates it in the background after a revalidation window or on demand, so you keep static-file performance without rebuilding the entire site.",
+          "tradeoffs": [
+            "Users get CDN-speed pages, but they may see stale content until regeneration finishes; that staleness window is a product decision.",
+            "On-demand revalidation is fresher than a fixed time window, but it requires reliable invalidation hooks from your CMS or backend."
+          ]
+        },
+        {
+          "id": "01.04",
+          "title": "Streaming SSR",
+          "summary": "Streaming SSR sends HTML in chunks as soon as each part is ready, so the browser can start painting before the full page or all data has been fetched.",
+          "tradeoffs": [
+            "Time to first byte and first paint improve, especially when some data is slow, but you must design loading order, error states, and shell HTML carefully.",
+            "Streaming is harder to cache as a single static document, and some proxies or older clients handle chunked HTML poorly."
+          ]
+        },
+        {
+          "id": "01.05",
+          "title": "Hydration",
+          "summary": "Hydration attaches event handlers and client state to server-rendered HTML so the page becomes interactive without redrawing the markup from scratch.",
+          "tradeoffs": [
+            "You get fast first paint of real content plus later interactivity, but hydration work can still block the main thread and delay input.",
+            "A mismatch between server and client markup forces a costly re-render or a visible flicker, so the two trees must agree."
+          ]
+        },
+        {
+          "id": "01.06",
+          "title": "Partial Hydration",
+          "summary": "Partial hydration hydrates only the interactive regions of a page instead of the entire document, shrinking the JavaScript that must run on load.",
+          "tradeoffs": [
+            "Less JavaScript and faster interactivity on mostly static pages, but you must identify islands and accept that some regions stay non-interactive until their code loads.",
+            "Shared state across islands is harder than in a fully hydrated app, because each island may boot independently."
+          ]
+        },
+        {
+          "id": "01.07",
+          "title": "Islands Architecture",
+          "summary": "Islands architecture ships mostly static HTML with isolated interactive widgets, each with its own JavaScript. Static content does not pay the cost of a full app runtime.",
+          "tradeoffs": [
+            "Excellent default performance for content sites, but rich, highly stateful apps may fight the model when many islands need to share data or routing.",
+            "You can mix frameworks or versions per island, at the cost of duplicated runtimes if you are not careful."
+          ]
+        },
+        {
+          "id": "01.08",
+          "title": "React Server Components",
+          "summary": "React Server Components render on the server, can fetch data without exposing it to the browser bundle, and stream UI to the client. Client components are used only where interactivity is required.",
+          "tradeoffs": [
+            "Server Components shrink the client bundle and keep secrets and large dependencies off the browser, but they cannot use hooks, effects, or browser APIs.",
+            "The server/client component boundary adds mental overhead, and chatty server round-trips can hurt if you do not colocate data fetching well."
+          ]
+        },
+        {
+          "id": "01.09",
+          "title": "Edge Rendering",
+          "summary": "Edge rendering produces HTML at a CDN point of presence near the user, cutting latency for dynamic pages that would otherwise travel to a distant origin.",
+          "tradeoffs": [
+            "Lower latency and personalized or fresh HTML without a full origin hop, but edge runtimes have tighter CPU, memory, and API limits than a traditional server.",
+            "Caching personalized edge responses is harder; you may trade hit rate for freshness, or leak user-specific content if cache keys are wrong."
+          ]
+        },
+        {
+          "id": "01.10",
+          "title": "Critical Rendering Path",
+          "summary": "The critical rendering path is the sequence of work from first byte to first pixels: download, parse, CSS, render-blocking scripts, layout, and paint. Anything on that path delays first render.",
+          "tradeoffs": [
+            "Inlining critical CSS and prioritizing the LCP resource speeds first paint, but inlining too much bloats HTML and hurts later caching.",
+            "Fewer render-blocking resources help paint, while some blocking CSS is still required to avoid unstyled or shifting content."
+          ]
+        },
+        {
+          "id": "01.11",
+          "title": "Reflow and Repaint",
+          "summary": "Reflow (layout) recalculates geometry; repaint updates pixels without necessarily relaying out. DOM and CSS changes can trigger either, and forced synchronous layout is especially expensive.",
+          "tradeoffs": [
+            "Batching DOM writes and reading layout once is faster than interleaving reads and writes, but it requires more disciplined update code.",
+            "Visual effects that change layout are easier to specify in CSS, yet they are far costlier than compositor-only changes."
+          ]
+        },
+        {
+          "id": "01.12",
+          "title": "Virtual DOM",
+          "summary": "A JavaScript representation of the UI that is diffed to compute minimal DOM updates. Frameworks use it so you can write declarative views without manual DOM surgery.",
+          "tradeoffs": [
+            "Declarative updates and a stable programming model, versus the CPU and memory cost of allocating and diffing trees on every render.",
+            "Keys and memoization reduce wasted work, but incorrect keys cause state bugs, and over-memoization adds complexity for little gain."
+          ]
+        },
+        {
+          "id": "01.13",
+          "title": "Reconciliation",
+          "summary": "Reconciliation is the algorithm that decides which nodes to add, update, or remove when the UI description changes. Keys tell the algorithm which items are the same across renders.",
+          "tradeoffs": [
+            "A simple positional diff is cheap but misidentifies items when lists are reordered, which can reset state or flicker.",
+            "Stable keys make list updates correct and cheaper, but poor keys (array indexes on a sortable list) reintroduce the same bugs."
+          ]
+        },
+        {
+          "id": "01.14",
+          "title": "Lazy Rendering",
+          "summary": "Lazy rendering defers off-screen or unneeded UI — routes, tabs, below-the-fold sections, or virtualized rows — until it is actually required, cutting initial work and JavaScript.",
+          "tradeoffs": [
+            "Faster first paint and a smaller initial DOM, but the deferred region may lag when the user first reaches it, so you need placeholders and prefetching.",
+            "Virtualizing long lists keeps the DOM small, at the cost of more complex scroll restoration, accessibility, and height measurement."
+          ]
+        },
+        {
+          "id": "01.15",
+          "title": "Suspense Boundaries",
+          "summary": "A Suspense boundary shows placeholder UI while a child is loading data or code, so the rest of the tree can still render. Boundaries let you control where waiting is visible.",
+          "tradeoffs": [
+            "Fine-grained boundaries feel faster because more of the page appears early, but too many spinners look noisy and can cause layout shift.",
+            "A single coarse boundary is simpler, but one slow child holds back a large part of the screen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04-state-management-data-flow",
+      "sectionNumber": 4,
+      "week": 3,
+      "title": "State Management & Data Flow",
+      "summary": "Choosing the smallest home for each piece of state — local, global, server, or URL — and keeping it consistent after updates, caches, persistence, and collaboration.",
+      "topics": [
+        {
+          "id": "04.01",
+          "title": "Local vs Global State",
+          "summary": "Keep state as close to the UI that owns it as you can, and lift it to a shared store only when distant consumers need the same data or when the lifetime is longer than one component.",
+          "tradeoffs": [
+            "Local state is easier to reason about and avoids unnecessary re-renders, but lifting too late leads to painful prop drilling and duplicated sources of truth.",
+            "Global state is convenient for widely shared data, but an oversized store becomes implicit coupling and makes performance and testing harder."
+          ]
+        },
+        {
+          "id": "04.02",
+          "title": "Context API",
+          "summary": "Context is built-in dependency injection for values that many children need without threading props. It is not a full state library; a value change typically re-renders all consumers.",
+          "tradeoffs": [
+            "Context is simple and avoids extra libraries for theme, locale, or a stable service, but a rapidly changing value in a wide context is a re-render trap.",
+            "Splitting contexts or selecting slices reduces re-renders, at the cost of more providers and a slightly harder mental model."
+          ]
+        },
+        {
+          "id": "04.03",
+          "title": "Redux Architecture",
+          "summary": "Redux uses a single store, pure reducers, and explicit actions. It shines when you want a predictable update log, time-travel tooling, and a strict data flow in a large app.",
+          "tradeoffs": [
+            "The explicit action/reducer flow is debuggable and testable, but boilerplate and ceremony can be heavy for small or moderately complex apps.",
+            "A single store is a clear source of truth, yet poorly designed slices can make every change feel global and slow."
+          ]
+        },
+        {
+          "id": "04.04",
+          "title": "Zustand",
+          "summary": "Zustand is a smaller store model with selectors and little boilerplate. Compare it with Redux and Context on bundle size, tooling, and how much structure your team needs.",
+          "tradeoffs": [
+            "Less boilerplate and a smaller bundle than classic Redux, but you get fewer built-in conventions and less mature time-travel tooling unless you add it.",
+            "Selectors keep re-renders narrow, but ad-hoc stores can sprawl if the team does not agree on boundaries."
+          ]
+        },
+        {
+          "id": "04.05",
+          "title": "State Normalization",
+          "summary": "Store each entity once, usually in a map keyed by id, and hold lists of ids rather than nested copies. This keeps lists, details, and caches from drifting out of sync.",
+          "tradeoffs": [
+            "Normalized state stays consistent and updates are cheap, but reading often needs selectors or joins that are more work than walking a nested tree.",
+            "Nested state is easier to dump from an API response, but updates must patch every copy or the UI shows conflicting versions of the same entity."
+          ]
+        },
+        {
+          "id": "04.06",
+          "title": "Derived State",
+          "summary": "Compute values from source state instead of storing copies that can go stale. Memoize expensive derivations, but treat the source as the only thing you write.",
+          "tradeoffs": [
+            "Derived values cannot drift from their sources, which eliminates a class of bugs, but naive recomputation on every render can get expensive.",
+            "Caching derivations (selectors, memo) saves work, at the risk of stale closures or over-complicated dependency lists if done poorly."
+          ]
+        },
+        {
+          "id": "04.07",
+          "title": "Server State vs Client State",
+          "summary": "Server state is cached data that can be stale and must be fetched, updated, and invalidated; client state is UI or session state that belongs to the browser or the URL.",
+          "tradeoffs": [
+            "Treating server data like local component state is simple at first, but you lose deduping, freshness, and shared caches across screens.",
+            "A dedicated server-state library adds conventions and caching, at the cost of another abstraction and cache-key design work."
+          ]
+        },
+        {
+          "id": "04.08",
+          "title": "Cache Management",
+          "summary": "Client caches need stable keys, freshness rules (including stale-while-revalidate), and deduping of in-flight fetches so mounts and remounts do not stampede the API.",
+          "tradeoffs": [
+            "A longer stale window feels instant and reduces load, but users may briefly see outdated data.",
+            "Very short freshness is more correct, at the cost of more requests and loading states."
+          ]
+        },
+        {
+          "id": "04.09",
+          "title": "Cache Invalidation",
+          "summary": "After a write, decide what must be refetched, marked stale, or patched in place. Invalidation is the hard part of caching and should follow explicit relationships between mutations and queries.",
+          "tradeoffs": [
+            "Broad invalidation is easy and safe, but it causes extra loading and network work.",
+            "Surgical in-place updates feel instant and efficient, but they miss related views if you forget a key."
+          ]
+        },
+        {
+          "id": "04.10",
+          "title": "Optimistic Updates",
+          "summary": "Show the expected result immediately, then confirm or roll back when the server responds. You need a clear pending state and a safe rollback path.",
+          "tradeoffs": [
+            "The UI feels instant, which matters for likes, comments, and toggles, but failures must be visible and reversible or users lose trust.",
+            "Waiting for the server is simpler and always truthful, at the cost of perceived latency."
+          ]
+        },
+        {
+          "id": "04.11",
+          "title": "State Persistence",
+          "summary": "Decide what should survive a reload, and where it lives (memory, session, local storage, IndexedDB). Do not persist secrets or large server caches without a freshness plan.",
+          "tradeoffs": [
+            "Persisting UI state improves return visits, but stale or sensitive data can leak or confuse users after logout or a schema change.",
+            "Persisting nothing is safer and simpler, at the cost of lost drafts, filters, and progress."
+          ]
+        },
+        {
+          "id": "04.12",
+          "title": "URL-Based State",
+          "summary": "Put shareable view state — filters, tabs, pagination, selected items — in the URL so the view can be bookmarked, shared, and restored with the back button.",
+          "tradeoffs": [
+            "URL state is shareable and history-friendly, but long or complex query strings are ugly and easy to desync from the UI if updates are not centralized.",
+            "Keeping ephemeral UI only in memory is cleaner, at the cost of losing the view on refresh or share."
+          ]
+        },
+        {
+          "id": "04.13",
+          "title": "State Synchronization",
+          "summary": "Keep multiple tabs, devices, or collaborators consistent, or clearly eventually consistent. You will need conflict rules, versioning or clocks, and a story for offline edits.",
+          "tradeoffs": [
+            "Strong consistency is easier to explain, but it needs a live connection and can block the UI when the network is slow.",
+            "Eventual consistency stays responsive offline, at the cost of conflict resolution and brief divergence users must understand."
+          ]
+        },
+        {
+          "id": "04.14",
+          "title": "Undo/Redo Architecture",
+          "summary": "Undo and redo are usually built with a command or history stack. You must distinguish local, reversible edits from operations already committed on the server.",
+          "tradeoffs": [
+            "A command stack gives precise undo, but every reversible action must be modeled, including how to invert it after a server acknowledgement.",
+            "Snapshotting full state is simpler to implement for small documents, but it is memory-heavy and coarse for large ones."
+          ]
+        },
+        {
+          "id": "04.15",
+          "title": "State Machines",
+          "summary": "State machines make states and events explicit so illegal transitions — in auth, checkout, or multi-step forms — cannot happen silently. They are especially useful for flows with many edge cases.",
+          "tradeoffs": [
+            "Explicit states reduce impossible UI and make tests straightforward, but modeling the machine takes upfront work and can feel heavy for simple widgets.",
+            "Ad-hoc boolean flags are quicker to start, and they tend to encode impossible combinations as the flow grows."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05-api-design-data-fetching",
+      "sectionNumber": 5,
+      "week": 4,
+      "title": "API Design & Data Fetching",
+      "summary": "How the UI talks to the backend: the contract, the request lifecycle, and patterns for lists, search, errors, caching, retries, and live updates over WebSockets or Server-Sent Events.",
+      "topics": [
+        {
+          "id": "05.01",
+          "title": "REST vs GraphQL",
+          "summary": "REST exposes resources with URLs and HTTP verbs; GraphQL exposes a typed query language so the client asks for the fields it needs. The trade-offs show up in over-fetching, caching, and tooling.",
+          "tradeoffs": [
+            "REST is simple to cache at the HTTP layer and easy to reason about per resource, but clients often over-fetch or need many round trips for a screen.",
+            "GraphQL lets a screen fetch a tailored graph in one request, at the cost of a more complex server, harder CDN caching, and careful query-cost controls."
+          ]
+        },
+        {
+          "id": "05.02",
+          "title": "HTTP Methods & Status Codes",
+          "summary": "GET, POST, PUT, PATCH, and DELETE carry semantics about safety and idempotency. Status classes (2xx, 4xx, 5xx) should drive distinct UI states such as success, retry, login, or not found.",
+          "tradeoffs": [
+            "Honoring idempotency (especially for PUT, DELETE, and idempotent POST with keys) makes retries safe, but it requires server support and client key design.",
+            "Treating every non-200 as a generic error is simpler, and it hides actions the user can actually take, such as fixing validation or signing in."
+          ]
+        },
+        {
+          "id": "05.03",
+          "title": "API Contract Design",
+          "summary": "A shared schema — OpenAPI or GraphQL — is the contract for shapes, errors, pagination, and versioning so frontend and backend can evolve without silent breakage.",
+          "tradeoffs": [
+            "A strict contract and codegen catch mismatches early, but changing the schema requires discipline and can slow exploratory work.",
+            "Informal JSON is faster to start, and it drifts until a field rename breaks production clients."
+          ]
+        },
+        {
+          "id": "05.04",
+          "title": "Request Lifecycle",
+          "summary": "A request has construction, in-flight, success, error, cancellation, and cleanup-on-unmount stages. The UI should reflect those stages and abort work that is no longer needed.",
+          "tradeoffs": [
+            "Cancelling on unmount or on a newer query avoids race conditions and wasted work, but abort logic and ignored errors must be handled carefully.",
+            "Letting every request finish is simpler, and late responses can overwrite newer UI state if you do not version them."
+          ]
+        },
+        {
+          "id": "05.05",
+          "title": "Pagination",
+          "summary": "Offset pagination is easy to jump through; cursor pagination stays stable when items are inserted or deleted. Choose based on whether the list is shifting and whether deep jumps are required.",
+          "tradeoffs": [
+            "Offset/page numbers are easy to implement and support 'jump to page', but they skip or repeat items when the list changes underneath.",
+            "Cursor pagination is stable and efficient for infinite feeds, but it makes random access and total-page counts harder."
+          ]
+        },
+        {
+          "id": "05.06",
+          "title": "Infinite Scrolling",
+          "summary": "Load the next page as the user approaches the end of the list, and virtualize rows so the DOM stays small. Provide a way to reach footer content, restore scroll, and recover from errors.",
+          "tradeoffs": [
+            "Infinite scroll keeps users in a flow and works well for feeds, but it is harder for accessibility, SEO, footer reachability, and returning to a previous position.",
+            "Paged navigation is more predictable and shareable, at the cost of more friction in casual browsing."
+          ]
+        },
+        {
+          "id": "05.07",
+          "title": "Debouncing",
+          "summary": "Debouncing waits until input settles before firing a request, which is the usual pattern for typeahead and search boxes so you do not hit the API on every keystroke.",
+          "tradeoffs": [
+            "A longer debounce cuts traffic and load, but the UI feels laggy; a shorter one feels snappy and can stampede the search service.",
+            "Debouncing is the wrong tool for continuous actions such as scroll or resize, where throttling or requestAnimationFrame is a better fit."
+          ]
+        },
+        {
+          "id": "05.08",
+          "title": "Throttling",
+          "summary": "Throttling caps how often a handler or request can run, which is useful for scroll, resize, drag, and client-side rate limits.",
+          "tradeoffs": [
+            "Throttling protects the main thread and the backend, but it can drop intermediate events, so you may need a trailing call to catch the last value.",
+            "Unthrottled handlers are simpler and can jank the page or exceed rate limits under fast input."
+          ]
+        },
+        {
+          "id": "05.09",
+          "title": "Request Deduplication",
+          "summary": "Collapse identical in-flight requests so a burst of mounts, strict-mode double effects, or parallel components do not stampede the API for the same key.",
+          "tradeoffs": [
+            "Deduping reduces load and avoids inconsistent parallel responses, but you must define what 'identical' means (URL, body, user, headers).",
+            "Not deduping is simpler, and it wastes bandwidth and can surface racey loading states."
+          ]
+        },
+        {
+          "id": "05.10",
+          "title": "Retry Mechanisms",
+          "summary": "Retry transient failures with backoff and jitter. Do not blindly retry non-idempotent writes, and cap attempts so a down service does not get a thundering herd.",
+          "tradeoffs": [
+            "Retries improve resilience to flaky networks, but aggressive retries amplify outages and can duplicate payments or posts if the operation is not idempotent.",
+            "Failing fast is safer for writes, at the cost of asking the user to retry manual, sometimes unnecessary, work."
+          ]
+        },
+        {
+          "id": "05.11",
+          "title": "Error Handling",
+          "summary": "Map network failures, 4xx, and 5xx into distinct UI states — retry, sign in, not found, forbidden, validation — without swallowing the underlying cause needed for debugging.",
+          "tradeoffs": [
+            "Typed error states make recovery obvious, but they take contract work and careful privacy so messages do not leak internals.",
+            "A single toast for every failure is easy, and it leaves users stuck with no next step."
+          ]
+        },
+        {
+          "id": "05.12",
+          "title": "API Caching",
+          "summary": "Cache GET (or query) results by key with explicit freshness, invalidation, and stale-while-revalidate so repeat views are fast without serving data forever.",
+          "tradeoffs": [
+            "Client caches make navigation feel instant and cut backend load, but stale or incorrectly keyed entries show the wrong user or the wrong page.",
+            "Always fetching fresh data is easier to reason about, at the cost of latency and load."
+          ]
+        },
+        {
+          "id": "05.13",
+          "title": "WebSockets",
+          "summary": "A WebSocket is a persistent, bidirectional channel used for presence, chat, and live updates. The client must handle handshake, heartbeats, backoff on reconnect, and fallback when proxies interfere.",
+          "tradeoffs": [
+            "Sockets give low-latency two-way updates, but they are harder to scale, cache, and load-balance than request/response, and they need an auth and fan-out story.",
+            "Polling or SSE is simpler when the client mostly listens, at the cost of latency or one-way communication."
+          ]
+        },
+        {
+          "id": "05.14",
+          "title": "Server-Sent Events (SSE)",
+          "summary": "SSE is a one-way server-to-client stream over HTTP. It is simpler than sockets when the client only needs to listen, and it works naturally with HTTP infrastructure.",
+          "tradeoffs": [
+            "SSE is easy to adopt and auto-reconnects in browsers, but it is text-oriented, one-way, and can be limited by HTTP/1.1 connection counts per origin.",
+            "WebSockets are more flexible for chat and presence, at the cost of more operational complexity."
+          ]
+        },
+        {
+          "id": "05.15",
+          "title": "Optimistic API Updates",
+          "summary": "Update the UI before the response arrives, then reconcile or roll back when the server replies. This is the network-facing counterpart of optimistic state updates.",
+          "tradeoffs": [
+            "Perceived performance improves a lot for frequent, reversible actions, but you must handle conflicts when the server's version differs from the optimistic one.",
+            "Pessimistic updates are always consistent with the server, at the cost of waiting on every click."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02-web-performance-optimization",
+      "sectionNumber": 2,
+      "week": 5,
+      "title": "Web Performance & Optimization",
+      "summary": "Learn the metrics first — Core Web Vitals, LCP, INP, and CLS — then the techniques that move them: splitting work, optimizing images and fonts, prioritizing resources, and measuring in the lab and in the field.",
+      "topics": [
+        {
+          "id": "02.01",
+          "title": "Core Web Vitals",
+          "summary": "Core Web Vitals are the headline real-user metrics for loading (LCP), interactivity (INP), and visual stability (CLS). In a design discussion, name the metric you are improving and the cost of the fix.",
+          "tradeoffs": [
+            "Optimizing for field vitals matches what users feel, but lab scores can look fine while real devices on slow networks still fail.",
+            "Chasing a single metric (for example LCP) can hurt another (for example INP) if you ship more JavaScript or shift layout to make the hero appear sooner."
+          ]
+        },
+        {
+          "id": "02.02",
+          "title": "Largest Contentful Paint (LCP)",
+          "summary": "LCP marks when the main content appears. It is usually delayed by a slow TTFB, render-blocking resources, a late or oversized hero image, or fonts that keep text from painting.",
+          "tradeoffs": [
+            "Preloading the LCP image and responding quickly from a CDN improve LCP, but preloading too many things competes for bandwidth with that same image.",
+            "A visually rich hero helps branding and can be the LCP element that is hardest to deliver in time on mobile."
+          ]
+        },
+        {
+          "id": "02.03",
+          "title": "Interaction to Next Paint (INP)",
+          "summary": "INP measures how quickly the page responds to clicks, taps, and keypresses across the whole visit, not only at load. Long tasks on the main thread are the usual cause of poor INP.",
+          "tradeoffs": [
+            "Yielding to the browser, splitting long tasks, and moving work to workers improve INP, at the cost of more asynchronous code.",
+            "Doing more work up front can make later interactions fast, but it often worsens load and the first interaction."
+          ]
+        },
+        {
+          "id": "02.04",
+          "title": "Cumulative Layout Shift (CLS)",
+          "summary": "CLS measures unexpected movement of visible content, often from unsized images, ads, embeds, late fonts, or injected banners. Reserve space and load late content below the fold or in reserved slots.",
+          "tradeoffs": [
+            "Reserved aspect-ratio boxes and font-display strategies stabilize layout, but they can leave empty space or a brief fallback font if the real resource is slow.",
+            "Injecting content at the top of the viewport is convenient for announcements and is a common source of poor CLS."
+          ]
+        },
+        {
+          "id": "02.05",
+          "title": "Code Splitting",
+          "summary": "Split JavaScript by route or feature so users download only what the current screen needs. The rest can load on navigation or on interaction.",
+          "tradeoffs": [
+            "Smaller initial bundles improve load and INP, but too many tiny chunks add request overhead and can delay the next navigation if you do not prefetch.",
+            "A single bundle is simpler to cache and reason about, and it makes first load worse as the app grows."
+          ]
+        },
+        {
+          "id": "02.06",
+          "title": "Tree Shaking",
+          "summary": "Tree shaking removes unused exports at build time. It works well with ESM and side-effect-free modules, and poorly with large 'import everything' libraries.",
+          "tradeoffs": [
+            "Shaking unused code shrinks bundles for free when libraries are written for it, but side effects and barrel files can silently keep dead code in the bundle.",
+            "A large utility library is convenient, versus importing small, shakeable primitives that take more discipline."
+          ]
+        },
+        {
+          "id": "02.07",
+          "title": "Lazy Loading",
+          "summary": "Defer images, components, or routes until they are likely to be needed, typically when they approach the viewport or after a user action.",
+          "tradeoffs": [
+            "Lazy loading cuts initial work and bytes, but it can delay LCP if you lazy-load the hero, or show pop-in if you do not reserve space.",
+            "Eager loading is safer for above-the-fold content, at the cost of more work on first load."
+          ]
+        },
+        {
+          "id": "02.08",
+          "title": "Image Optimization",
+          "summary": "Serve the right dimensions, modern formats, srcset/sizes, compression, and priority hints for the LCP image. An image CDN often automates format and size negotiation.",
+          "tradeoffs": [
+            "Aggressive compression and modern formats (AVIF, WebP) shrink bytes, but encoding cost, compatibility fallbacks, and quality on large screens need a policy.",
+            "A single huge PNG is simple to ship, and it is a common LCP and data-plan failure."
+          ]
+        },
+        {
+          "id": "02.09",
+          "title": "Font Optimization",
+          "summary": "Subset fonts, preload only the critical face, and set font-display so text appears without a late layout jump. Self-hosting often gives better control than a third-party font CDN.",
+          "tradeoffs": [
+            "font-display: swap shows text immediately but can cause a fallback-to-webfont shift; optional or reserved space reduces CLS at the risk of staying on the fallback.",
+            "Many weights and families look richer, and they are a frequent source of late text and extra bytes."
+          ]
+        },
+        {
+          "id": "02.10",
+          "title": "Resource Prioritization",
+          "summary": "The browser already has a download priority system. Hints (fetchpriority, preconnect, preload) should help the LCP and critical CSS without starving them with too many competing hints.",
+          "tradeoffs": [
+            "A well-chosen preload or high priority on the LCP resource helps first paint; preloading everything fights the browser and can delay what actually matters.",
+            "Leaving all priorities at default is safer than a wrong preload, but you may leave the most important byte late in the waterfall."
+          ]
+        },
+        {
+          "id": "02.11",
+          "title": "Preload, Prefetch & Preconnect",
+          "summary": "Preconnect warms a connection, preload fetches something needed for the current page, and prefetch fetches something likely needed next. Use them sparingly.",
+          "tradeoffs": [
+            "Preconnect to a known third-party origin cuts handshake delay; doing it for many origins wastes sockets and bandwidth.",
+            "Prefetch speeds the next navigation on a good guess, and it wastes data when the user never goes there."
+          ]
+        },
+        {
+          "id": "02.12",
+          "title": "Bundle Size Optimization",
+          "summary": "Treat JavaScript as a budget: measure shipped and executed bytes, replace heavy libraries, watch third-party scripts, and keep duplicate dependencies out of the graph.",
+          "tradeoffs": [
+            "A smaller bundle improves load and INP on mid-range phones, but replacing a heavy library may cost engineering time or features.",
+            "Third-party tags are easy to add and often become the largest and least reliable part of the page."
+          ]
+        },
+        {
+          "id": "02.13",
+          "title": "Long Tasks & Main Thread Blocking",
+          "summary": "Tasks over about 50ms delay input and rendering. Break work up with scheduling APIs, defer non-critical scripts, or move computation off the main thread.",
+          "tradeoffs": [
+            "Yielding and chunking keep the page responsive, but they make code more asynchronous and can lengthen total work time.",
+            "Doing a large computation in one shot is simpler and will freeze the UI on low-end devices."
+          ]
+        },
+        {
+          "id": "02.14",
+          "title": "Web Workers",
+          "summary": "Web Workers run JavaScript off the UI thread for parsing, search, encryption, or image work, then post results back. They cannot touch the DOM directly.",
+          "tradeoffs": [
+            "Workers protect INP during heavy compute, at the cost of serialization, startup, and a programming model without DOM access.",
+            "Main-thread work is easier to write, and it contends directly with input and paint."
+          ]
+        },
+        {
+          "id": "02.15",
+          "title": "Performance Monitoring",
+          "summary": "Combine real-user monitoring with lab tools (Lighthouse, traces, Web Vitals) so you catch regressions in production, not only in a local profile on a fast laptop.",
+          "tradeoffs": [
+            "RUM reflects real devices and networks, but it is noisier and must be sampled and scrubbed so it does not leak PII or add much overhead.",
+            "Lab tests are repeatable and good for CI budgets, and they miss the long tail of low-end devices and poor connections."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08-networking-infrastructure",
+      "sectionNumber": 8,
+      "week": 6,
+      "title": "Networking & Infrastructure",
+      "summary": "Follow a page request from DNS to the bytes on screen, then decide where CDNs, edge compute, proxies, load balancing, caching, compression, service workers, and failure handling should live.",
+      "topics": [
+        {
+          "id": "08.01",
+          "title": "DNS Resolution",
+          "summary": "DNS maps a hostname to an address, with caching at the OS, resolver, and DNS provider. A slow or failed lookup can feel like a total outage even when origin servers are healthy.",
+          "tradeoffs": [
+            "Short TTLs make failover and traffic shifts fast, but they increase lookup latency and resolver load because answers are cached for less time.",
+            "Long TTLs are faster and cheaper, at the cost of slower recovery when an address must change."
+          ]
+        },
+        {
+          "id": "08.02",
+          "title": "TCP/IP Fundamentals",
+          "summary": "TCP builds a reliable connection with a handshake, congestion control, and in-order delivery. Handshake cost, packet loss, and head-of-line blocking all show up in page-load waterfalls.",
+          "tradeoffs": [
+            "Reliable, ordered delivery makes application code simpler, but a lost packet can stall later bytes on the same stream (especially on HTTP/1.1 and HTTP/2).",
+            "More connections can avoid some head-of-line issues on HTTP/1.1, at the cost of extra handshakes and worse congestion behavior."
+          ]
+        },
+        {
+          "id": "08.03",
+          "title": "TLS Handshake",
+          "summary": "TLS negotiates a secure session before HTTPS bytes flow. Modern protocols and session resumption cut the extra round trips that a full handshake would add.",
+          "tradeoffs": [
+            "TLS is non-negotiable for integrity and privacy, but a full handshake on a cold connection is a real latency cost, especially on mobile networks.",
+            "Session resumption and TLS 1.3 reduce that cost, while older clients or misconfigured certificates wipe out the gain."
+          ]
+        },
+        {
+          "id": "08.04",
+          "title": "HTTP/1.1 vs HTTP/2 vs HTTP/3",
+          "summary": "HTTP/2 adds multiplexing and header compression on one TCP connection; HTTP/3 runs on QUIC/UDP and reduces the impact of loss. The win depends on request count, loss, and server support.",
+          "tradeoffs": [
+            "HTTP/2 multiplexes many assets without opening many connections, but a lost TCP packet can still block all streams.",
+            "HTTP/3 often wins on lossy mobile networks, at the cost of UDP being blocked on some networks and more operational complexity.",
+            "HTTP/1.1 is universal, and its connection limits and lack of multiplexing make large frontends slower."
+          ]
+        },
+        {
+          "id": "08.05",
+          "title": "CDN Architecture",
+          "summary": "A CDN serves static, and sometimes dynamic, assets from points of presence near the user, shielding origin and cutting latency. Cache keys, TTLs, and purge rules determine whether users see the right content.",
+          "tradeoffs": [
+            "A high cache hit ratio makes the site fast and cheap, but personalized or rapidly changing content needs careful cache keys or it will be wrong or uncacheable.",
+            "Bypassing the CDN for every dynamic request is simpler to reason about, and it gives up most of the latency and origin-shield benefit."
+          ]
+        },
+        {
+          "id": "08.06",
+          "title": "Edge Computing",
+          "summary": "Edge compute runs logic close to the user — routing, auth checks, A/B assignment, or lightweight SSR — so not every request has to reach origin.",
+          "tradeoffs": [
+            "Lower latency and less origin load for small, cache-adjacent work, but CPU, memory, and API limits are tighter than a full application server.",
+            "Putting too much business logic at the edge duplicates your system and makes debugging and data access harder."
+          ]
+        },
+        {
+          "id": "08.07",
+          "title": "Reverse Proxy",
+          "summary": "A reverse proxy sits in front of origin servers to terminate TLS, route traffic, buffer, compress, and sometimes authenticate or rewrite requests.",
+          "tradeoffs": [
+            "A proxy centralizes TLS, routing, and timeouts, which is operationally powerful, but it becomes a critical hop you must scale and observe.",
+            "Clients talking straight to app servers is simpler in a small setup, and it pushes those concerns into every service."
+          ]
+        },
+        {
+          "id": "08.08",
+          "title": "Load Balancing",
+          "summary": "Load balancers spread traffic across instances and take unhealthy ones out of rotation. Layer 4 and layer 7 balancers differ in how much of the request they understand.",
+          "tradeoffs": [
+            "Layer 7 balancing can route by path or header and do health-aware decisions, at the cost of more CPU and TLS work at the balancer.",
+            "Layer 4 is faster and simpler, but it cannot make HTTP-aware routing decisions.",
+            "Sticky sessions keep stateful servers working, at the cost of uneven load and harder failover."
+          ]
+        },
+        {
+          "id": "08.09",
+          "title": "Caching Layers",
+          "summary": "Frontend-relevant caches usually live in the browser, the CDN or edge, and at origin. Each layer should own a clear class of responses so you do not double-cache unsafely or never cache at all.",
+          "tradeoffs": [
+            "More layers improve hit rates and resilience, but invalidation must reach every layer or users will see conflicting versions.",
+            "A single cache is easier to purge, and a miss is more expensive."
+          ]
+        },
+        {
+          "id": "08.10",
+          "title": "Browser Caching",
+          "summary": "Cache-Control, ETag, and Last-Modified decide whether the browser reuses a local asset or revalidates it. Hashed filenames plus long max-age are the usual pattern for immutable static files.",
+          "tradeoffs": [
+            "Immutable, long-cached assets are fast on repeat visits, but you must change the URL when content changes or users stick on a stale file.",
+            "Short TTLs or no-store are safer for HTML and private data, at the cost of repeat downloads."
+          ]
+        },
+        {
+          "id": "08.11",
+          "title": "Compression (Gzip/Brotli)",
+          "summary": "Compressing text responses (HTML, CSS, JS, JSON, SVG) cuts bytes on the wire. Brotli often wins for static assets; Gzip is widely supported and cheaper to compute dynamically.",
+          "tradeoffs": [
+            "Higher compression saves bandwidth and time on slow links, but it costs CPU at the edge or origin, especially if you compress on every dynamic request.",
+            "Pre-compressing static assets at build time gets the best ratio with no request-time CPU, at the cost of storing multiple variants."
+          ]
+        },
+        {
+          "id": "08.12",
+          "title": "Content Delivery Optimization",
+          "summary": "Content delivery optimization is the combined effect of CDN placement, cache policy, compression, HTTP version, and resource hints so the important bytes arrive quickly.",
+          "tradeoffs": [
+            "A tuned delivery stack can outperform a faster origin sitting far from the user, but mis-set cache keys or over-hinting can make things worse than a simple setup.",
+            "Optimizing only the origin application ignores the network path that usually dominates first-load time."
+          ]
+        },
+        {
+          "id": "08.13",
+          "title": "Service Workers & Offline Support",
+          "summary": "Service workers enable cache-first, network-first, and stale-while-revalidate strategies, plus a usable offline or degraded fallback when the network is gone.",
+          "tradeoffs": [
+            "Offline and instant repeat visits are a strong product feature, but update and cache-versioning bugs can trap users on a broken release.",
+            "A network-only app is easier to operate, and it fails hard when the connection drops mid-task."
+          ]
+        },
+        {
+          "id": "08.14",
+          "title": "WebSockets Networking",
+          "summary": "Beyond the API pattern, sockets have a networking story: upgrade from HTTP, heartbeats, reconnection with backoff, message ordering, and behavior behind proxies, load balancers, and mobile radio sleep.",
+          "tradeoffs": [
+            "Persistent connections give low latency, but they consume balancer and server resources even when idle, and they need sticky or pub/sub-aware infrastructure.",
+            "Short-lived HTTP is easier to scale horizontally, at the cost of higher latency for live features."
+          ]
+        },
+        {
+          "id": "08.15",
+          "title": "Network Failure Handling",
+          "summary": "Timeouts, offline detection, retries with backoff, idempotency, and honest UI (queued, failed, offline) keep the product usable when the network is slow or gone.",
+          "tradeoffs": [
+            "Automatic retries and offline queues improve completion rates, but they must not duplicate writes or hide a failure the user should see.",
+            "Failing immediately is easier and clearer, and it feels brittle on flaky mobile networks."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03-frontend-architecture-scalability",
+      "sectionNumber": 3,
+      "week": 7,
+      "title": "Frontend Architecture & Scalability",
+      "summary": "How a frontend stays changeable as teams and product surface area grow: modular and feature boundaries, micro frontends, design systems, monorepos, multi-tenant setups, feature flags, and recorded architecture decisions.",
+      "topics": [
+        {
+          "id": "03.01",
+          "title": "Monolithic vs Modular Architecture",
+          "summary": "A monolith is one deployable frontend; a modular architecture draws clear boundaries inside or across packages. The split is worth it when coordination cost is already higher than the overhead of modules.",
+          "tradeoffs": [
+            "A monolith is simpler to build, test, and deploy early on, but it becomes harder to own, build, and reason about as teams and domains multiply.",
+            "Modularization enables independent work, at the cost of versioning, shared-dependency discipline, and more plumbing."
+          ]
+        },
+        {
+          "id": "03.02",
+          "title": "Component-Based Architecture",
+          "summary": "UI is composed from reusable components with clear props and a defined place for state. The hard part is deciding what is a shared primitive versus a feature-specific block.",
+          "tradeoffs": [
+            "Reusable components speed up new screens and keep UX consistent, but over-generic components become prop-heavy and hard to change.",
+            "One-off feature components are faster to write, and they drift visually and behaviorally if every team rebuilds the same control."
+          ]
+        },
+        {
+          "id": "03.03",
+          "title": "Micro Frontends",
+          "summary": "Micro frontends are independently delivered UI slices, often owned by different teams. They buy autonomy and can cost consistency, shared dependencies, and operational complexity.",
+          "tradeoffs": [
+            "Team autonomy and independent deploys scale organization better than a single release train, but UX consistency, performance, and auth/routing integration get harder.",
+            "A modular monolith keeps one runtime and design system, at the cost of a shared release process."
+          ]
+        },
+        {
+          "id": "03.04",
+          "title": "Module Federation",
+          "summary": "Module Federation (commonly via webpack or similar) lets apps share bundles at runtime so teams can ship separately without publishing a package for every change.",
+          "tradeoffs": [
+            "Runtime sharing enables independent releases and shared live components, but version skew, runtime failures, and tightly coupled deploys become production risks.",
+            "Build-time package sharing is more predictable, at the cost of coordinated version bumps."
+          ]
+        },
+        {
+          "id": "03.05",
+          "title": "Design Systems",
+          "summary": "A design system packages reusable components, tokens, and usage rules so many screens stay consistent and accessible by default.",
+          "tradeoffs": [
+            "A strong system speeds product work and lifts baseline quality, but it needs dedicated ownership and can feel slow if every variant requires a central change.",
+            "No system is faster on day one, and it produces inconsistent UI and duplicated accessibility bugs."
+          ]
+        },
+        {
+          "id": "03.06",
+          "title": "Atomic Design",
+          "summary": "Atomic Design names UI as atoms, molecules, organisms, templates, and pages — a vocabulary for composing a kit from small, reusable parts up to full screens.",
+          "tradeoffs": [
+            "The vocabulary helps teams talk about composition, but forcing every component into a layer can become dogma that does not match the product.",
+            "Feature-first grouping is often clearer for product teams, at the risk of weaker reuse of the smallest primitives."
+          ]
+        },
+        {
+          "id": "03.07",
+          "title": "Feature-Based Architecture",
+          "summary": "Group code by product feature rather than only by technical layer (components/, hooks/, utils/). A feature owns its UI, state, and data access behind a clear boundary.",
+          "tradeoffs": [
+            "Feature folders make ownership and deletion easier, but truly shared utilities must still live in a carefully managed core.",
+            "Layer-based folders feel tidy, and they scatter a single change across many directories."
+          ]
+        },
+        {
+          "id": "03.08",
+          "title": "Domain-Driven Design",
+          "summary": "Apply bounded contexts and a shared language so frontend modules match business domains (billing, catalog, identity) instead of only technical layers.",
+          "tradeoffs": [
+            "Domain boundaries reduce accidental coupling and help teams talk to product and backend in the same terms, but drawing those boundaries wrongly is expensive to undo.",
+            "A purely technical split is easier to start, and it lets business rules leak across the UI."
+          ]
+        },
+        {
+          "id": "03.09",
+          "title": "Monorepo Architecture",
+          "summary": "A monorepo holds many packages in one repository: shared libraries, apps, and a single CI graph with stricter dependency rules.",
+          "tradeoffs": [
+            "Atomic cross-package changes and one lint/test/CI setup are powerful, but CI times, access control, and tooling complexity grow if you do not prune the graph.",
+            "Polyrepos give clear ownership and access boundaries, at the cost of versioning and coordinated updates across repos."
+          ]
+        },
+        {
+          "id": "03.10",
+          "title": "Shared Component Libraries",
+          "summary": "A versioned UI package needs a stable API, a release policy for breaking changes, and a way for consuming apps to upgrade without surprise visual or behavioral shifts.",
+          "tradeoffs": [
+            "A shared library prevents rewrite-the-button syndrome, but a breaking visual change can force a company-wide upgrade tax.",
+            "Copying components into each app avoids version coupling, and they immediately diverge."
+          ]
+        },
+        {
+          "id": "03.11",
+          "title": "Dependency Management",
+          "summary": "Pin versions, watch peer dependencies and duplicates, and treat each new library as a bundle-size, security, and maintenance cost — not a free shortcut.",
+          "tradeoffs": [
+            "Pinning and lockfiles make builds reproducible, but you must still schedule upgrades or you fall behind on security patches.",
+            "Always taking the latest version moves fast, and it makes builds non-reproducible and breakages surprising."
+          ]
+        },
+        {
+          "id": "03.12",
+          "title": "Plugin Architecture",
+          "summary": "Plugin or extension points let features be added without editing the core app, which is useful for optional modules, third-party integrations, or per-tenant features.",
+          "tradeoffs": [
+            "A plugin model keeps the core small and lets teams ship independently, but the extension API must be stable and you lose some compile-time certainty.",
+            "In-tree features are easier to refactor globally, at the cost of a growing core that everyone must navigate."
+          ]
+        },
+        {
+          "id": "03.13",
+          "title": "Multi-Tenant Frontend Architecture",
+          "summary": "One codebase serves many brands or customers, with theming, configuration, and strict data isolation. Tenancy can be resolved at build time, at the edge, or at runtime.",
+          "tradeoffs": [
+            "A single codebase is cheaper to maintain than a fork per tenant, but configuration and theming complexity grow, and a bug can affect every tenant.",
+            "Forks or fully separate apps isolate risk and special cases, at a high duplication cost."
+          ]
+        },
+        {
+          "id": "03.14",
+          "title": "Feature Flags",
+          "summary": "Flags let you ship dark, roll out gradually, target cohorts, and kill a feature quickly. They are both a product decision and a technical one, and stale flags become debt.",
+          "tradeoffs": [
+            "Flags decouple deploy from release and make rollbacks fast, but flag combinations explode test matrix size and leftover flags clutter the code.",
+            "Branch-based releases are simpler to reason about, and they make gradual exposure and quick kill switches harder."
+          ]
+        },
+        {
+          "id": "03.15",
+          "title": "Architecture Decision Records (ADR)",
+          "summary": "An ADR is a short write-up of context, options, decision, and consequences so later teams know why a choice was made and when it should be revisited.",
+          "tradeoffs": [
+            "Lightweight ADRs pay for themselves when people leave or options are rediscovered, but a heavy process makes people skip writing them.",
+            "Relying on tribal memory is fast today, and it is how accidental architecture becomes unexplained constraint."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06-frontend-security",
+      "sectionNumber": 6,
+      "week": 8,
+      "title": "Frontend Security",
+      "summary": "Treat the browser as an untrusted client. Understand the browser's isolation model, common attacks, auth and token storage, and the primitives (CORS, CSP, cookies, TLS, sanitization) that mitigate them. Permission checks still belong on the server.",
+      "topics": [
+        {
+          "id": "06.01",
+          "title": "Same-Origin Policy",
+          "summary": "The Same-Origin Policy is the browser's default isolation: scheme, host, and port must match before one origin can read another origin's data. It is the foundation for almost every other web security control.",
+          "tradeoffs": [
+            "SOP blocks a large class of data theft, but legitimate embeds and APIs must then use explicit, carefully scoped exceptions such as CORS or postMessage.",
+            "Relaxing isolation (over-broad document.domain, wildcard CORS, or insecure messaging) is convenient for integrations and re-opens those channels."
+          ]
+        },
+        {
+          "id": "06.02",
+          "title": "Cross-Origin Resource Sharing (CORS)",
+          "summary": "CORS is a server opt-in that relaxes SOP for selected cross-origin reads. It is not an access-control system; a non-browser client can still call the API if the server allows it.",
+          "tradeoffs": [
+            "Fine-grained CORS (exact origins, limited methods and headers, tight credential rules) enables a separate frontend origin safely, but it is easy to misconfigure.",
+            "Access-Control-Allow-Origin: * is simple and must not be combined with credentials; a reflected origin with credentials is a common serious mistake."
+          ]
+        },
+        {
+          "id": "06.03",
+          "title": "Cross-Site Scripting (XSS)",
+          "summary": "XSS happens when untrusted text is executed as script or injected as HTML. Defense in depth is output encoding, sanitization where HTML is required, a tight Content Security Policy, and avoiding dangerous APIs.",
+          "tradeoffs": [
+            "Allowing rich user HTML is a product feature, and it requires a well-maintained sanitizer plus CSP; a slip becomes account takeover.",
+            "Plain text only is much safer, at the cost of features such as formatted comments or embedded media."
+          ]
+        },
+        {
+          "id": "06.04",
+          "title": "Cross-Site Request Forgery (CSRF)",
+          "summary": "CSRF tricks a logged-in browser into sending a state-changing request the user did not intend. SameSite cookies, anti-CSRF tokens, and avoiding cookie auth on over-broad origins are the usual defenses.",
+          "tradeoffs": [
+            "SameSite=Lax or Strict plus anti-CSRF tokens are strong against classic CSRF, but Strict can break some cross-site navigation flows, and Lax is not enough for every method.",
+            "Bearer tokens in a header (not cookies) avoid CSRF by default, at the cost of storing that token somewhere XSS can often read."
+          ]
+        },
+        {
+          "id": "06.05",
+          "title": "Content Security Policy (CSP)",
+          "summary": "CSP is an HTTP header (or meta) that restricts where scripts, styles, and other resources may load from. It is a strong second line against XSS when it disallows unsafe-inline and strictens script sources.",
+          "tradeoffs": [
+            "A strict CSP (nonces or hashes, no unsafe-inline) meaningfully contains XSS, but it takes work to retrofit third-party scripts and inline handlers.",
+            "A loose CSP with unsafe-inline and wildcards is easy to ship and offers little protection."
+          ]
+        },
+        {
+          "id": "06.06",
+          "title": "Clickjacking",
+          "summary": "Clickjacking (UI redressing) overlays or frames your UI so users click something other than what they see. Mitigate with Content-Security-Policy frame-ancestors or X-Frame-Options, and be careful with sensitive actions in embeddable views.",
+          "tradeoffs": [
+            "Disallowing all framing is the safest default, but it breaks legitimate embeds (help widgets, partner dashboards) that need an allowlist.",
+            "Allowing framing everywhere is convenient for distribution, and it exposes the product to clickjacking."
+          ]
+        },
+        {
+          "id": "06.07",
+          "title": "Authentication vs Authorization",
+          "summary": "Authentication proves who the user is; authorization decides what they may do. The UI can hide actions for usability, but every permission check must be enforced on the server.",
+          "tradeoffs": [
+            "Hiding unauthorized actions improves UX, but it is not security; a crafted request will still hit the API.",
+            "Coarse roles are easy to implement, while fine-grained permissions (and attribute-based checks) scale better and are harder to model in the UI."
+          ]
+        },
+        {
+          "id": "06.08",
+          "title": "JWT Authentication",
+          "summary": "JWTs are self-contained tokens with claims and an expiry. Know what belongs in a token, how revocation is limited, and why long-lived JWTs in localStorage are a common XSS target.",
+          "tradeoffs": [
+            "Self-contained JWTs scale because the API can verify them without a session lookup, but revocation before expiry is awkward and tokens can go stale.",
+            "Opaque server sessions are easier to revoke and rotate, at the cost of a shared session store on the backend."
+          ]
+        },
+        {
+          "id": "06.09",
+          "title": "OAuth 2.0",
+          "summary": "OAuth 2.0 is delegated authorization. Public clients such as SPAs should use authorization code with PKCE so the app never collects another service's password and does not embed a client secret.",
+          "tradeoffs": [
+            "Delegated access avoids password sharing and lets users grant limited scopes, but the redirect, state, PKCE, and token-refresh flows are easy to implement unsafely.",
+            "The implicit flow is simpler and is considered obsolete for browsers because tokens show up in URLs and history."
+          ]
+        },
+        {
+          "id": "06.10",
+          "title": "OpenID Connect",
+          "summary": "OpenID Connect adds an identity layer on OAuth 2.0, giving the app a verified ID token and a standard way to learn who the user is, not only what they authorized.",
+          "tradeoffs": [
+            "OIDC standardizes login, logout, and user info across identity providers, but you must still validate issuer, audience, nonce, and signatures — not just decode the JWT.",
+            "A homemade login API is smaller to start, and you take on password storage, MFA, recovery, and federation yourself."
+          ]
+        },
+        {
+          "id": "06.11",
+          "title": "Secure Cookie Management",
+          "summary": "Session cookies should be HttpOnly, Secure, and SameSite, with a tight Path and Domain. That combination makes them harder to steal via XSS or send on stray cross-site requests.",
+          "tradeoffs": [
+            "HttpOnly cookies cannot be read by JavaScript, which is a strong XSS mitigation, but the frontend then cannot inspect the token and must rely on the server and CSRF defenses.",
+            "Wide Domain cookies are convenient across subdomains, and they expand the attack surface if any subdomain is weaker."
+          ]
+        },
+        {
+          "id": "06.12",
+          "title": "Token Storage Strategies",
+          "summary": "Memory, HttpOnly cookies, and web storage each trade XSS exposure against CSRF and operational complexity. There is no perfect browser store for a long-lived credential.",
+          "tradeoffs": [
+            "HttpOnly, SameSite cookies resist XSS token theft but need CSRF defenses and careful cookie scope.",
+            "In-memory access tokens plus a refresh cookie reduce the window of theft, at the cost of more refresh logic and lost tokens on a full page reload unless you re-bootstrap.",
+            "localStorage is easy and is readable by any script that runs on the origin, so one XSS becomes a stolen session."
+          ]
+        },
+        {
+          "id": "06.13",
+          "title": "HTTPS & TLS",
+          "summary": "HTTPS encrypts transport, authenticates the server via certificates, and is required for modern browser features (secure cookies, service workers). Mixed content can undermine the whole model.",
+          "tradeoffs": [
+            "Enforcing HTTPS and HSTS everywhere is the right default; the cost is certificate operations and the need to eliminate leftover HTTP assets.",
+            "Allowing mixed content or skipping HSTS avoids a short-term breakage, and it lets an active network attacker modify or sniff the page."
+          ]
+        },
+        {
+          "id": "06.14",
+          "title": "Input Validation & Sanitization",
+          "summary": "Validate on the server; encode on output; treat all client input, including URL params and postMessage data, as hostile. Client-side checks are for UX, not enforcement.",
+          "tradeoffs": [
+            "A strict allowlist (known types, lengths, and characters) is safer than trying to blacklist dangerous patterns, but it can reject unusual yet legitimate input.",
+            "Sanitizing HTML for rich text is a product need, and it must stay up to date; encoding everything as text is safer when rich markup is not required."
+          ]
+        },
+        {
+          "id": "06.15",
+          "title": "Dependency Security",
+          "summary": "Third-party packages run with your app's privileges in the user's browser. Audit, pin, and update them, and treat a compromised or abandoned library as a production incident waiting to happen.",
+          "tradeoffs": [
+            "Aggressive updates close vulnerabilities sooner, but they can break builds; a review-and-pin process plus automated advisories is the usual balance.",
+            "Locking dependencies forever keeps builds stable, and it leaves known holes in place.",
+            "Each new dependency buys speed and adds supply-chain and bundle-size risk."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09-testing-reliability",
+      "sectionNumber": 9,
+      "week": 9,
+      "title": "Testing & Reliability",
+      "summary": "A layered test strategy — unit, component, integration, and a small end-to-end suite — plus visual checks, production error tracking, logging, and safe feature rollouts and rollbacks.",
+      "topics": [
+        {
+          "id": "09.01",
+          "title": "Unit Testing",
+          "summary": "Unit tests exercise a function or module in isolation with deterministic inputs and outputs. They should be fast, focused, and independent of the network and the real DOM unless the unit is a DOM helper.",
+          "tradeoffs": [
+            "A large unit-test layer is cheap to run and pinpoints failures, but tests that only assert implementation details become brittle under refactors.",
+            "Skipping unit tests for 'only E2E' leaves core logic slow and noisy to verify."
+          ]
+        },
+        {
+          "id": "09.02",
+          "title": "Integration Testing",
+          "summary": "Integration tests exercise several units together — for example a component, a hook, and an API client — without driving the entire product through the UI in a real browser.",
+          "tradeoffs": [
+            "They catch wiring bugs that unit tests miss and still run faster than full E2E, but you must decide which boundaries to mock.",
+            "Mocking every collaborator makes the test a unit test in disguise; mocking nothing makes it slow and flaky."
+          ]
+        },
+        {
+          "id": "09.03",
+          "title": "End-to-End Testing",
+          "summary": "E2E tests drive the real UI through a critical user journey. Keep this suite small, because it is slower, more expensive, and more fragile than lower layers.",
+          "tradeoffs": [
+            "A few E2E paths (sign-in, checkout, publish) give high confidence in what users actually do, but a large E2E suite becomes slow and flake-prone.",
+            "Relying only on unit tests is fast, and it can miss broken routing, auth cookies, or environment wiring."
+          ]
+        },
+        {
+          "id": "09.04",
+          "title": "Component Testing",
+          "summary": "Render a component, interact with it as a user would, and assert on what is on screen rather than on internals. This sits between unit tests and full E2E.",
+          "tradeoffs": [
+            "Component tests are a sweet spot for UI behavior, but they still need a plan for data, routing, and design-system dependencies.",
+            "Asserting on CSS classes or internal state is convenient and breaks when you restyle or refactor without changing behavior."
+          ]
+        },
+        {
+          "id": "09.05",
+          "title": "Visual Regression Testing",
+          "summary": "Visual regression tools catch unintended pixel or layout changes with screenshot diffs, which is useful for design systems and marketing pages.",
+          "tradeoffs": [
+            "They catch CSS bugs that functional tests miss, but they are sensitive to fonts, animation, and environment, so noise must be managed.",
+            "Skipping visual checks is simpler, and silent spacing or contrast regressions slip into production."
+          ]
+        },
+        {
+          "id": "09.06",
+          "title": "Snapshot Testing",
+          "summary": "Snapshot tests capture output and fail when it changes unexpectedly. They are useful in moderation — for example for a serializer — and noisy if they snapshot large trees casually.",
+          "tradeoffs": [
+            "Snapshots are quick to add and catch accidental output changes, but large, frequently updated snapshots get approved blindly and lose their value.",
+            "Hand-written assertions take longer and stay more intentional about what matters."
+          ]
+        },
+        {
+          "id": "09.07",
+          "title": "Jest",
+          "summary": "Jest is a widely used JavaScript test runner with a built-in assertion library, mocking, snapshots, and a jsdom environment, still common in React codebases.",
+          "tradeoffs": [
+            "Jest's all-in-one defaults and huge ecosystem are easy for teams already on it, but it can be slower and less natural in ESM-first or Vite-based apps than newer runners.",
+            "Staying on Jest reduces migration cost; moving may buy speed and simpler ESM support."
+          ]
+        },
+        {
+          "id": "09.08",
+          "title": "Vitest",
+          "summary": "Vitest is a Vite-native test runner with a Jest-compatible API and fast, ESM-first execution. It is a natural fit when the app already builds with Vite.",
+          "tradeoffs": [
+            "Shared config with Vite and fast watch mode are strong developer-experience wins, but some Jest-only libraries and older transforms may need adapters.",
+            "Migrating a large Jest suite has a one-time cost that may still pay off in runtime and simpler tooling."
+          ]
+        },
+        {
+          "id": "09.09",
+          "title": "Playwright",
+          "summary": "Playwright is a cross-browser end-to-end and component-testing tool with auto-waiting, tracing, and multiple browser engines from one API.",
+          "tradeoffs": [
+            "First-class Chromium, Firefox, and WebKit coverage plus traces make failures easier to debug, at the cost of a heavier toolchain than a jsdom unit test.",
+            "One-browser E2E is cheaper to run, and it can miss engine-specific bugs."
+          ]
+        },
+        {
+          "id": "09.10",
+          "title": "Cypress",
+          "summary": "Cypress is a popular E2E runner with a time-travel UI and a tight local developer experience. Know its trade-offs versus Playwright around browsers, parallelism, and how tests are executed.",
+          "tradeoffs": [
+            "The interactive runner is excellent for writing and debugging tests, but historically Cypress has had tighter multi-browser and multi-tab limits than Playwright (check current capabilities when you choose).",
+            "Two E2E frameworks in one org double the cost; pick one default and be deliberate about exceptions."
+          ]
+        },
+        {
+          "id": "09.11",
+          "title": "Mocking & Test Doubles",
+          "summary": "Stubs, fakes, and spies stand in for the network, time, and other boundaries. Mock at the edge of your system, not every internal function, so tests still mean something.",
+          "tradeoffs": [
+            "Doubles make tests fast and deterministic, but heavy mocking can pass while the real integration is broken.",
+            "Hitting real services is more faithful, and it is slower, flakier, and harder to run in CI."
+          ]
+        },
+        {
+          "id": "09.12",
+          "title": "Error Boundaries",
+          "summary": "Error boundaries catch render errors in a UI subtree and show a fallback instead of a blank screen. They do not catch events, async code, or server errors unless you route those into render state.",
+          "tradeoffs": [
+            "A boundary around a widget isolates failure so the rest of the app stays up, but too coarse a boundary turns one bad card into a blank page.",
+            "No boundaries is simpler, and a single render throw can unmount the whole tree."
+          ]
+        },
+        {
+          "id": "09.13",
+          "title": "Error Tracking",
+          "summary": "Production error tracking reports exceptions with enough context to reproduce them — URL, release, user-safe metadata, breadcrumbs — without leaking PII or tokens.",
+          "tradeoffs": [
+            "Rich context speeds up fixes, but it must be sampled, scrubbed, and budgeted so you do not store secrets or flood the quota.",
+            "Logs-only debugging is cheaper, and it is usually too sparse to reconstruct a frontend failure."
+          ]
+        },
+        {
+          "id": "09.14",
+          "title": "Logging & Monitoring",
+          "summary": "Frontend logs, metrics, and traces show failures, vitals, and business events in the wild. Decide what is a metric, what is a log, and what should never leave the device.",
+          "tradeoffs": [
+            "Good telemetry makes regressions visible before support tickets, at the cost of payload size, privacy review, and dashboard upkeep.",
+            "No client telemetry keeps the bundle clean, and you fly blind on real-user issues."
+          ]
+        },
+        {
+          "id": "09.15",
+          "title": "Feature Rollouts & Rollbacks",
+          "summary": "Ship gradually, watch error and vital gates, and keep a fast path back — flags, release rollback, or both — if a change is bad. Testing reduces risk; rollout is how you contain what tests missed.",
+          "tradeoffs": [
+            "Canary or percentage rollouts limit blast radius, but they need metrics, targeting, and the discipline to stop a bad release.",
+            "Shipping to 100% is operationally simple, and a bad release hits everyone at once.",
+            "Flags enable instant kill switches, and leftover flags become code debt if they are not removed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10-real-world-frontend-system-design",
+      "sectionNumber": 10,
+      "week": 10,
+      "title": "Real-World Frontend System Design",
+      "summary": "Fifteen end-to-end design prompts from the syllabus. Use them as timed drills after the earlier weeks: clarify requirements, sketch UI and data flow, choose rendering and state, describe the API and realtime path, then cover performance, accessibility, security, failures, testing, and rollout. Detailed practice write-ups live in practiceProblems.",
+      "topics": [
+        {
+          "id": "10.01",
+          "title": "Design WhatsApp Web",
+          "summary": "Design a web client for one-to-one and group messaging: conversation list, thread virtualization, send/ack/retry, presence, typing, media upload, and multi-device sync.",
+          "tradeoffs": [
+            "A WebSocket-first client gives low-latency delivery, but it needs reconnect, backlog catch-up, and a story when the socket cannot be established.",
+            "Keeping a full message history in memory is simple for short chats and will not scale to long threads without virtualization and paged history."
+          ]
+        },
+        {
+          "id": "10.02",
+          "title": "Design Instagram Feed",
+          "summary": "Design a ranked social feed with infinite scroll, image-heavy posts, optimistic reactions, and a distinct stories surface versus the main feed.",
+          "tradeoffs": [
+            "Prefetching and an image CDN improve LCP and scroll smoothness, at the cost of bandwidth if the user barely scrolls.",
+            "A strictly chronological feed is simpler and easier to explain; a ranked feed is better for engagement and needs freshness, diversity, and client-side ranking or pagination rules."
+          ]
+        },
+        {
+          "id": "10.03",
+          "title": "Design YouTube",
+          "summary": "Design a watch page with playback, recommendations, comments, and a model for how startup time and quality are chosen on different networks.",
+          "tradeoffs": [
+            "Starting at a lower bitrate improves time-to-first-frame, then upgrading quality; starting high looks better on fast links and stalls on slow ones.",
+            "Autoplay and heavy recommendation rails increase watch time and can hurt initial load and accessibility if not carefully constrained."
+          ]
+        },
+        {
+          "id": "10.04",
+          "title": "Design Netflix",
+          "summary": "Design catalog browsing, profiles, resume playback, and CDN-backed video delivery from the client's point of view, including how a profile and row are personalized without blocking first paint.",
+          "tradeoffs": [
+            "Per-profile catalogs and continue-watching state improve the product, but they make caching at the CDN harder and require careful cache keys.",
+            "SSR or edge-rendered shelves help first paint and SEO for catalog pages; a fully client-rendered browse app is simpler and slower on first load."
+          ]
+        },
+        {
+          "id": "10.05",
+          "title": "Design Google Docs",
+          "summary": "Design a collaborative document editor with presence, conflict handling, comments, sharing, and offline or reconnect behavior.",
+          "tradeoffs": [
+            "Operational Transform and CRDTs both can converge; CRDTs tend to be easier offline, while OT is well-proven in centralized editors and needs a careful server role.",
+            "A fully online, lock-based editor is simpler and blocks or overwrites work when two people edit or when a laptop goes offline."
+          ]
+        },
+        {
+          "id": "10.06",
+          "title": "Design Twitter/X",
+          "summary": "Design a home timeline, composer, fan-out of posts, real-time updates, and media, with a client that can virtualize a rapidly changing feed.",
+          "tradeoffs": [
+            "Fan-out on write makes follower home timelines cheap to read, but it is expensive for celebrity accounts; fan-out on read is simpler and can be slow at read time.",
+            "Live insertion of new posts feels current and can shift the user's place in the feed if you do not freeze or checkpoint scroll."
+          ]
+        },
+        {
+          "id": "10.07",
+          "title": "Design Google Search",
+          "summary": "Design a search experience with typeahead suggestions, result pages, cancellation of stale queries, and tight latency budgets from the first keystroke to a useful result.",
+          "tradeoffs": [
+            "Aggressive prefetch and instant suggestions feel magical, but they cost backend load and can leak queries; debounce and cancel keep load in check.",
+            "A simple submit-to-search box is cheaper to run and feels slower than typeahead."
+          ]
+        },
+        {
+          "id": "10.08",
+          "title": "Design an E-commerce Platform",
+          "summary": "Design listing and product detail, cart, checkout, inventory freshness, and search/filter state that lives in the URL so views are shareable.",
+          "tradeoffs": [
+            "SSR or SSG for product pages helps SEO and LCP, while cart and checkout stay dynamic and tightly consistent with inventory.",
+            "Caching product pages is fast, but stale inventory or price can oversell; you need a freshness policy at checkout even if the listing was cached."
+          ]
+        },
+        {
+          "id": "10.09",
+          "title": "Design a Chat Application",
+          "summary": "Design rooms or channels, delivery status, typing indicators, history pagination, and reconnection with catch-up so messages are not lost or duplicated.",
+          "tradeoffs": [
+            "WebSockets are the usual live path; a fallback to polling or SSE (if one-way is enough) keeps the app usable on hostile networks.",
+            "Optimistic send makes chat feel instant, but you must show pending, failed, and retried states clearly."
+          ]
+        },
+        {
+          "id": "10.10",
+          "title": "Design a Notification System",
+          "summary": "Design in-app inboxes versus toasts, read state, aggregation of similar events, and fan-in over push or WebSockets without overwhelming the user or the client.",
+          "tradeoffs": [
+            "Toasts are immediate and noisy; an inbox is durable and easier to moderate. Most products need both, with aggregation and preferences.",
+            "Push via a service worker works when the tab is closed, at the cost of permission UX and platform differences."
+          ]
+        },
+        {
+          "id": "10.11",
+          "title": "Design a Real-Time Dashboard",
+          "summary": "Design a live metrics dashboard, choosing among polling, WebSockets, and SSE, and dealing with backpressure, time-range queries, and chart performance in the browser.",
+          "tradeoffs": [
+            "Polling is simple and cache-friendly, but it is wasteful and laggy at high frequency; streams are efficient and need reconnect and downsample logic.",
+            "Rendering every point at full fidelity is accurate and will stall the main thread; aggregation and canvas/WebGL charts stay smooth."
+          ]
+        },
+        {
+          "id": "10.12",
+          "title": "Design a Video Streaming Platform",
+          "summary": "Design a player with adaptive bitrate, buffering, a catalog or watch-next rail, and analytics for startup time, rebuffering, and quality switches.",
+          "tradeoffs": [
+            "Adaptive bitrate protects playback on variable networks, at the cost of more segments, a packager, and a client ABR algorithm to tune.",
+            "A single high-quality file is simple to host and fails on constrained devices and networks."
+          ]
+        },
+        {
+          "id": "10.13",
+          "title": "Design a File Upload System",
+          "summary": "Design uploads with chunking, resume, progress, client-side validation, and previews, without blocking the rest of the UI if a large file is in flight.",
+          "tradeoffs": [
+            "Chunked, resumable uploads survive flaky networks and let you retry cheaply, at the cost of more server protocol work and assembly.",
+            "A single POST is easier and is fragile for large files or mobile connections."
+          ]
+        },
+        {
+          "id": "10.14",
+          "title": "Design an Infinite Scroll Feed",
+          "summary": "Design a generic infinite-scroll feed with cursor pagination, virtualization, scroll restoration, and honest empty, loading, error, and retry states.",
+          "tradeoffs": [
+            "Virtualization keeps the DOM small for long feeds, but height estimation, jump-to-item, and accessibility need extra work.",
+            "Rendering the whole loaded list is simpler and will degrade as the user scrolls through thousands of items."
+          ]
+        },
+        {
+          "id": "10.15",
+          "title": "Design a Collaborative Whiteboard",
+          "summary": "Design a shared canvas with operational updates or CRDTs, live cursors, late joiners, and a way to persist or snapshot the board.",
+          "tradeoffs": [
+            "CRDTs support offline edits and peer-friendly sync; a centralized operation log can be simpler if a server is always the authority.",
+            "Sending full snapshots is easy for late joiners of small boards and becomes expensive as the document grows — you will want incremental ops plus occasional compact snapshots."
+          ]
+        }
+      ]
+    }
+  ],
+  "practiceProblems": [
+    {
+      "id": "10.01",
+      "title": "Design WhatsApp Web",
+      "moduleRefs": [
+        "07-browser-ui-architecture",
+        "04-state-management-data-flow",
+        "05-api-design-data-fetching",
+        "08-networking-infrastructure",
+        "06-frontend-security"
+      ],
+      "requirements": {
+        "functional": [
+          "Conversation list and a message thread for one-to-one and group chats",
+          "Send, deliver, and read acknowledgements, plus failed-send retry",
+          "Presence and typing indicators",
+          "Media upload, preview, and playback",
+          "Message history pagination and search",
+          "Multi-device or multi-tab session behavior"
+        ],
+        "nonFunctional": [
+          "Low-latency send and receive on a live connection",
+          "Smooth scrolling in very long threads (virtualization)",
+          "Usable behavior on flaky networks, including reconnect and catch-up",
+          "Protect message content in transit and at the storage layer the client uses"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "A virtualized message list and a paginated history cursor, not an unbounded DOM",
+        "Optimistic send with pending, delivered, read, and failed states, plus idempotent retry",
+        "A WebSocket (or similar) with heartbeats, backoff reconnect, and a catch-up API for missed messages",
+        "Presence and typing as short-lived, throttled events rather than full message records",
+        "Chunked media upload to object storage, with progress and a preview that does not block the composer",
+        "A multi-device sync story (last-seen, read state, and how a second tab is authenticated)",
+        "Auth, transport security, and a plan for token refresh without dropping the socket permanently"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "websocket-server",
+        "bff",
+        "auth-service",
+        "service-worker",
+        "state-store",
+        "object-storage",
+        "upload-service",
+        "cdn",
+        "presence-service"
+      ]
+    },
+    {
+      "id": "10.02",
+      "title": "Design Instagram Feed",
+      "moduleRefs": [
+        "01-rendering-architecture",
+        "02-web-performance-optimization",
+        "04-state-management-data-flow",
+        "05-api-design-data-fetching"
+      ],
+      "requirements": {
+        "functional": [
+          "A ranked or freshness-aware home feed of posts",
+          "Infinite scroll with likes, comments, and saves",
+          "Image and short-video posts",
+          "A stories (or similar ephemeral) surface distinct from the main feed",
+          "Profile and post detail entry points"
+        ],
+        "nonFunctional": [
+          "Fast LCP for the first visible media",
+          "Smooth scrolling without layout shift as media loads",
+          "Sensible bandwidth use on mobile",
+          "Optimistic reactions that roll back cleanly"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "Cursor pagination, not offset, for a feed that is constantly inserting new posts",
+        "Virtualization or windowing, reserved media aspect ratios, and an image CDN with srcset",
+        "Priority loading for the first visible images and lazy loading for the rest",
+        "Optimistic reactions with cache updates across feed, detail, and profile surfaces",
+        "A clear split between stories and the main feed (different lifetime, prefetch, and UI)",
+        "Scroll restoration and an error/retry state when the next page fails"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "image-cdn",
+        "cdn",
+        "bff",
+        "state-store",
+        "client-cache",
+        "analytics",
+        "feature-flags",
+        "auth-service"
+      ]
+    },
+    {
+      "id": "10.03",
+      "title": "Design YouTube",
+      "moduleRefs": [
+        "01-rendering-architecture",
+        "02-web-performance-optimization",
+        "05-api-design-data-fetching",
+        "08-networking-infrastructure"
+      ],
+      "requirements": {
+        "functional": [
+          "Watch page with a player, title, and channel context",
+          "Adaptive playback and quality selection",
+          "Recommendations or a watch-next rail",
+          "Comments with pagination",
+          "Search and a way to open a channel or playlist"
+        ],
+        "nonFunctional": [
+          "Short time-to-first-frame on a range of networks",
+          "Controlled rebuffering via adaptive bitrate",
+          "Comments and rails must not delay player startup",
+          "Accessible controls and captions"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "A player path that is independent of slower page data (recommendations, comments)",
+        "Adaptive bitrate, buffering policy, and how startup quality is chosen",
+        "CDN-backed video segments and a signed or authorized URL strategy",
+        "Deferred comments with pagination, and a virtualized or paged list",
+        "Recommendation rails that do not compete with the LCP or player resources on first load",
+        "Analytics for startup time, rebuffers, and quality switches"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "video-streaming",
+        "cdn",
+        "bff",
+        "search-service",
+        "analytics",
+        "auth-service",
+        "image-cdn",
+        "edge-functions"
+      ]
+    },
+    {
+      "id": "10.04",
+      "title": "Design Netflix",
+      "moduleRefs": [
+        "01-rendering-architecture",
+        "03-frontend-architecture-scalability",
+        "08-networking-infrastructure",
+        "02-web-performance-optimization"
+      ],
+      "requirements": {
+        "functional": [
+          "Browse a catalog of rows or shelves, including search",
+          "Profiles with isolated continue-watching and preferences",
+          "Resume playback and a watch page",
+          "My list or equivalent saved titles"
+        ],
+        "nonFunctional": [
+          "Fast, stable browsing on living-room and mobile clients",
+          "CDN-backed video delivery with adaptive bitrate",
+          "Personalization that does not leak across profiles",
+          "Sensible caching without showing the wrong profile's rows"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "How catalog pages are rendered (SSR, edge, or CSR) and what is cacheable per profile",
+        "Row virtualization, image preloading for the hero, and an image CDN for artwork",
+        "Profile as a first-class cache and auth key, including continue-watching state",
+        "Resume playback tokens and CDN-backed streaming from the client's point of view",
+        "A plan for prefetching the title the user is likely to open next",
+        "Feature flags for staged rollout of UI and catalog experiments"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "cdn",
+        "image-cdn",
+        "video-streaming",
+        "edge-functions",
+        "bff",
+        "auth-service",
+        "state-store",
+        "analytics",
+        "feature-flags"
+      ]
+    },
+    {
+      "id": "10.05",
+      "title": "Design Google Docs",
+      "moduleRefs": [
+        "04-state-management-data-flow",
+        "05-api-design-data-fetching",
+        "07-browser-ui-architecture",
+        "06-frontend-security"
+      ],
+      "requirements": {
+        "functional": [
+          "Real-time collaborative editing of a document",
+          "Presence and caret or selection awareness",
+          "Comments and sharing or permission levels",
+          "Undo/redo that still makes sense with multiple editors",
+          "Offline or brief-disconnect editing with reconnect"
+        ],
+        "nonFunctional": [
+          "Low-latency local typing even when the network is slow",
+          "Eventual convergence of concurrent edits (no silent data loss)",
+          "Permission checks enforced on the server",
+          "A recovery path if a tab crashes mid-edit"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "A conflict model (OT or CRDT) and why you chose it, including a server role if any",
+        "Local-first editing with optimistic application of remote operations",
+        "Presence, cursors, and a presence service that is separate from document ops",
+        "Undo/redo as operations that compose with remote edits, not a naive local stack only",
+        "Offline queue, reconnect, and catch-up or snapshot for late joiners",
+        "Authz for view/comment/edit and a safe token story for a long-lived document session"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "websocket-server",
+        "presence-service",
+        "state-store",
+        "auth-service",
+        "service-worker",
+        "client-cache",
+        "bff",
+        "object-storage"
+      ]
+    },
+    {
+      "id": "10.06",
+      "title": "Design Twitter/X",
+      "moduleRefs": [
+        "04-state-management-data-flow",
+        "05-api-design-data-fetching",
+        "02-web-performance-optimization",
+        "01-rendering-architecture"
+      ],
+      "requirements": {
+        "functional": [
+          "Home timeline and a composer for posts",
+          "Follow graph effects on what appears in the timeline",
+          "Media in posts",
+          "Real-time or near-real-time insertion of new posts and notifications",
+          "Post detail, profiles, and search entry points"
+        ],
+        "nonFunctional": [
+          "Fast first paint of a useful timeline",
+          "Virtualized scrolling through a long, changing list",
+          "A plan for fan-out cost on accounts with huge audiences",
+          "URL or shareable links to posts and profiles"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "Timeline pagination (cursors) and what happens when new posts arrive while the user is scrolled down",
+        "Fan-out-on-write versus fan-out-on-read from the client's point of view (timeline API shape and freshness)",
+        "Virtualization, media in an image CDN, and reserved sizes to protect CLS",
+        "Optimistic compose with idempotent post creation",
+        "A real-time channel for notifications or live updates that does not reshuffle the user's current viewport unexpectedly"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "bff",
+        "cdn",
+        "image-cdn",
+        "websocket-server",
+        "search-service",
+        "notification-service",
+        "state-store",
+        "client-cache",
+        "auth-service"
+      ]
+    },
+    {
+      "id": "10.07",
+      "title": "Design Google Search",
+      "moduleRefs": [
+        "05-api-design-data-fetching",
+        "02-web-performance-optimization",
+        "01-rendering-architecture",
+        "08-networking-infrastructure"
+      ],
+      "requirements": {
+        "functional": [
+          "A query box with typeahead or instant suggestions",
+          "A results page with ranked documents",
+          "Cancellation of stale in-flight queries as the user keeps typing or navigates",
+          "Pagination or an equivalent way to reach further results"
+        ],
+        "nonFunctional": [
+          "Tight latency from keystroke to suggestions and from submit to first results",
+          "Low wasted backend load from abandoned prefixes",
+          "Shareable result URLs",
+          "Accessible keyboard navigation through suggestions"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "Debounced typeahead, request cancellation, and deduping of identical in-flight prefixes",
+        "A search service behind a BFF or edge cache for popular queries, with careful cache keys so personalization does not leak",
+        "How the results page is rendered (SSR or similar) for first paint and shareability",
+        "Error, empty, and spelling-or-rewrite states",
+        "Privacy notes on logging queries and prefetching suggestions"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "search-service",
+        "edge-functions",
+        "cdn",
+        "bff",
+        "analytics",
+        "origin-cache",
+        "auth-service"
+      ]
+    },
+    {
+      "id": "10.08",
+      "title": "Design an E-commerce Platform",
+      "moduleRefs": [
+        "01-rendering-architecture",
+        "04-state-management-data-flow",
+        "05-api-design-data-fetching",
+        "06-frontend-security"
+      ],
+      "requirements": {
+        "functional": [
+          "Product listing, filters, and product detail",
+          "Cart and checkout",
+          "Search",
+          "Inventory-aware purchase (do not silently sell out-of-stock items)",
+          "Shareable URLs for filtered listings and product pages"
+        ],
+        "nonFunctional": [
+          "Strong SEO and LCP on product and listing pages",
+          "Fresh price and inventory at least at checkout, even if listings are cached",
+          "Reliable checkout under retries (idempotent payments or order creation)",
+          "Secure session and payment flows"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "SSR or SSG/ISR for product and listing pages, with a defined revalidation story for price and stock",
+        "Filter and sort state in the URL, plus pagination that stays stable enough for sharing",
+        "Cart as authenticated or tokenized server state, not only localStorage",
+        "Checkout idempotency, inventory reservation, and clear failure states",
+        "Image CDN, listing virtualization or pagination, and Core Web Vitals on PLP/PDP",
+        "Auth, CSRF-safe cookie or token handling, and no card data in application logs or client storage"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "cdn",
+        "image-cdn",
+        "edge-functions",
+        "bff",
+        "search-service",
+        "auth-service",
+        "state-store",
+        "origin-cache",
+        "feature-flags",
+        "analytics"
+      ]
+    },
+    {
+      "id": "10.09",
+      "title": "Design a Chat Application",
+      "moduleRefs": [
+        "05-api-design-data-fetching",
+        "04-state-management-data-flow",
+        "08-networking-infrastructure",
+        "07-browser-ui-architecture"
+      ],
+      "requirements": {
+        "functional": [
+          "Rooms or channels and a message thread",
+          "Delivery status and typing indicators",
+          "History pagination",
+          "Reconnect with catch-up so messages are not lost or duplicated"
+        ],
+        "nonFunctional": [
+          "Low-latency delivery while connected",
+          "Honest pending and failed states",
+          "Performance with long histories",
+          "A fallback when WebSockets are blocked"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "Message identity and idempotency so retries do not double-post",
+        "Optimistic send, delivery/read receipts, and a visible retry path",
+        "Cursor-paginated history and a virtualized thread",
+        "Socket lifecycle: auth, heartbeat, backoff, and a catch-up API after reconnect",
+        "A fallback (long polling or similar) when the persistent channel cannot be established",
+        "Typing and presence that are throttled and expire"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "websocket-server",
+        "bff",
+        "auth-service",
+        "state-store",
+        "service-worker",
+        "object-storage",
+        "presence-service",
+        "upload-service"
+      ]
+    },
+    {
+      "id": "10.10",
+      "title": "Design a Notification System",
+      "moduleRefs": [
+        "05-api-design-data-fetching",
+        "07-browser-ui-architecture",
+        "04-state-management-data-flow",
+        "09-testing-reliability"
+      ],
+      "requirements": {
+        "functional": [
+          "In-app inbox with read and unread state",
+          "Optional toasts or badges for new events",
+          "Aggregation of similar events",
+          "Preference controls for categories",
+          "A path for push when the tab is in the background or closed"
+        ],
+        "nonFunctional": [
+          "Notifications should not overwhelm the UI or the main thread",
+          "Read state must stay consistent across tabs or devices",
+          "Delivery should degrade gracefully if the live channel drops",
+          "No sensitive payload in insecure client logs or unprotected push bodies"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "Inbox as durable state, toasts as ephemeral, and badges as a derived unread count",
+        "Aggregation rules (for example, 5 people liked your post) and how they collapse in the UI",
+        "Fan-in over WebSockets or SSE while the app is open, and service-worker push when it is not",
+        "Read-state sync and a cursor or watermark for new items",
+        "Preference and mute controls, plus a quiet way to retry missed deliveries",
+        "Sampling or rate limits so a noisy producer cannot freeze the client"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "notification-service",
+        "websocket-server",
+        "sse-endpoint",
+        "service-worker",
+        "auth-service",
+        "state-store",
+        "analytics"
+      ]
+    },
+    {
+      "id": "10.11",
+      "title": "Design a Real-Time Dashboard",
+      "moduleRefs": [
+        "05-api-design-data-fetching",
+        "02-web-performance-optimization",
+        "07-browser-ui-architecture",
+        "08-networking-infrastructure"
+      ],
+      "requirements": {
+        "functional": [
+          "Live or near-live metrics and charts",
+          "Time-range and filter controls",
+          "Multiple widgets on one board",
+          "A way to pause, reconnect, or refresh after a gap"
+        ],
+        "nonFunctional": [
+          "Charts must stay smooth as data volume grows",
+          "Backpressure or downsampling when the stream is faster than the UI can paint",
+          "A clear choice among polling, SSE, and WebSockets",
+          "Authz so users only see metrics they are allowed to see"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "Transport choice: polling for low frequency, SSE for server-to-client streams, sockets if the client must talk back",
+        "Downsampling, aggregation windows, and widget-level subscriptions rather than one firehose",
+        "Off-main-thread or canvas/WebGL rendering for dense charts, and avoiding layout work on every tick",
+        "Reconnect, gap fill from a query API, and a visible stale or disconnected state",
+        "Cache or snapshot of the last good board for a fast first paint"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "sse-endpoint",
+        "websocket-server",
+        "bff",
+        "origin-cache",
+        "web-worker",
+        "auth-service",
+        "analytics"
+      ]
+    },
+    {
+      "id": "10.12",
+      "title": "Design a Video Streaming Platform",
+      "moduleRefs": [
+        "08-networking-infrastructure",
+        "02-web-performance-optimization",
+        "01-rendering-architecture",
+        "05-api-design-data-fetching"
+      ],
+      "requirements": {
+        "functional": [
+          "A player with play, pause, seek, captions, and quality controls",
+          "Adaptive bitrate playback",
+          "A catalog or watch-next rail",
+          "Resume or progress tracking if the product needs it"
+        ],
+        "nonFunctional": [
+          "Fast startup and limited rebuffering across network conditions",
+          "CDN-backed segment delivery",
+          "The rest of the page must not stall the player",
+          "Accessible captions and keyboard control"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "Segmented streaming (for example HLS or DASH) and an ABR decision on the client",
+        "Buffering policy, startup quality, and how seek is served from the CDN",
+        "Authorization of media URLs and what happens when a license or cookie expires mid-play",
+        "A catalog surface that is cached and image-optimized, separate from the media path",
+        "QoE analytics (startup, rebuffer ratio, average bitrate) and a fallback UI for unsupported codecs or blocked media"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "video-streaming",
+        "cdn",
+        "image-cdn",
+        "auth-service",
+        "analytics",
+        "bff",
+        "edge-functions"
+      ]
+    },
+    {
+      "id": "10.13",
+      "title": "Design a File Upload System",
+      "moduleRefs": [
+        "05-api-design-data-fetching",
+        "07-browser-ui-architecture",
+        "08-networking-infrastructure",
+        "06-frontend-security"
+      ],
+      "requirements": {
+        "functional": [
+          "Select or drop files, with client-side type and size validation",
+          "Progress for each file",
+          "Chunking and resume after a failure or reload",
+          "Previews where the type allows it",
+          "The rest of the UI stays usable while an upload is in flight"
+        ],
+        "nonFunctional": [
+          "Reliable completion on flaky networks",
+          "No unbounded memory use for large files",
+          "Server-side validation and malware or type checks, not only the client",
+          "Authenticated, authorized uploads that cannot overwrite another user's object"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "Direct-to-storage or signed-URL uploads so a large file does not transit your app server unnecessarily",
+        "Chunked, resumable protocol with a stable upload id and checksums",
+        "Concurrency limits, pause/cancel, and a retry that does not restart from byte zero without need",
+        "Previews generated on the client for images, with server-generated variants later via an image CDN",
+        "Validation on both sides, content-type sniffing caution, and a virus or policy scan hook",
+        "Progress UI that does not block navigation, plus a durable list of in-progress uploads"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "upload-service",
+        "object-storage",
+        "cdn",
+        "image-cdn",
+        "auth-service",
+        "bff",
+        "analytics"
+      ]
+    },
+    {
+      "id": "10.14",
+      "title": "Design an Infinite Scroll Feed",
+      "moduleRefs": [
+        "05-api-design-data-fetching",
+        "02-web-performance-optimization",
+        "04-state-management-data-flow",
+        "07-browser-ui-architecture"
+      ],
+      "requirements": {
+        "functional": [
+          "A continuously loading list of items as the user approaches the end",
+          "Cursor-based pagination",
+          "Empty, loading, error, and retry states",
+          "Scroll restoration when returning to the feed"
+        ],
+        "nonFunctional": [
+          "A small DOM even after many pages",
+          "Stable layout as images and late content arrive",
+          "Accessible focus and a way to reach content that would otherwise sit below an endless list",
+          "No duplicate or skipped items when the underlying data is changing"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "Cursor pagination and why offset pages would skip or repeat items",
+        "Virtualization with a reserved or estimated height and a plan for variable-size items",
+        "Prefetch of the next page near the viewport, with backoff on errors",
+        "Scroll restoration (anchor id or offset plus loaded range), and how the back button behaves",
+        "Loading skeletons without CLS, plus an alternative pagination path for accessibility or footer reachability"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "bff",
+        "client-cache",
+        "image-cdn",
+        "state-store",
+        "analytics"
+      ]
+    },
+    {
+      "id": "10.15",
+      "title": "Design a Collaborative Whiteboard",
+      "moduleRefs": [
+        "04-state-management-data-flow",
+        "05-api-design-data-fetching",
+        "07-browser-ui-architecture",
+        "02-web-performance-optimization"
+      ],
+      "requirements": {
+        "functional": [
+          "A shared canvas with drawing or object tools",
+          "Live cursors and presence",
+          "Concurrent edits that converge",
+          "Late joiners who see the current board",
+          "Persistence and a way to reload the board later"
+        ],
+        "nonFunctional": [
+          "Local drawing stays responsive under latency",
+          "Board performance with many objects or strokes",
+          "A compact sync protocol as the document grows",
+          "Authz for who can view or edit"
+        ]
+      },
+      "goodAnswerIncludes": [
+        "A sync model (CRDT or a centralized operation log) and how conflicts on the same object are resolved",
+        "Incremental ops plus occasional compacted snapshots for late joiners and persistence",
+        "Live cursors as high-frequency, ephemeral presence data, not as persistent document ops",
+        "A rendering strategy (canvas or WebGL, spatial indexing, culling off-screen objects) that stays off the DOM-heavy path",
+        "Offline or reconnect behavior and how a stale client catches up",
+        "Auth and a permission model for share links"
+      ],
+      "suggestedBlocks": [
+        "browser-client",
+        "websocket-server",
+        "presence-service",
+        "state-store",
+        "auth-service",
+        "object-storage",
+        "cdn",
+        "web-worker"
+      ]
+    }
+  ],
+  "buildingBlocks": [
+    {
+      "id": "browser-client",
+      "name": "Browser / Client",
+      "category": "client",
+      "description": "The user's browser: process model, DOM, JS runtime, rendering pipeline, and the app code that runs there. Almost every frontend design starts and ends on this block.",
+      "typicalConnections": [
+        "cdn",
+        "service-worker",
+        "bff",
+        "api-gateway",
+        "state-store",
+        "web-worker"
+      ]
+    },
+    {
+      "id": "service-worker",
+      "name": "Service Worker",
+      "category": "client",
+      "description": "A background script that intercepts network requests, applies cache strategies, and can enable offline fallbacks and web push.",
+      "typicalConnections": [
+        "browser-client",
+        "client-cache",
+        "cdn",
+        "notification-service"
+      ]
+    },
+    {
+      "id": "state-store",
+      "name": "State Store",
+      "category": "state-data",
+      "description": "Client-side application state: local or global UI state, normalized entities, and often a cache of server data. May be Redux, Zustand, or a server-state library.",
+      "typicalConnections": [
+        "browser-client",
+        "client-cache",
+        "bff",
+        "graphql-layer"
+      ]
+    },
+    {
+      "id": "client-cache",
+      "name": "Client Cache",
+      "category": "state-data",
+      "description": "In-memory or persistent browser cache of API responses and assets (HTTP cache, Cache Storage, IndexedDB, or a data library cache) with explicit freshness and invalidation.",
+      "typicalConnections": [
+        "browser-client",
+        "service-worker",
+        "state-store",
+        "origin-cache"
+      ]
+    },
+    {
+      "id": "web-worker",
+      "name": "Web Worker",
+      "category": "client",
+      "description": "Off-main-thread JavaScript for heavy parsing, search, image work, or crunching dashboard points so input and paint stay responsive.",
+      "typicalConnections": [
+        "browser-client",
+        "state-store"
+      ]
+    },
+    {
+      "id": "design-system",
+      "name": "Design System",
+      "category": "client",
+      "description": "Versioned UI components, tokens, and usage rules shared across screens or apps so the product stays consistent and accessible by default.",
+      "typicalConnections": [
+        "browser-client",
+        "feature-flags"
+      ]
+    },
+    {
+      "id": "dns",
+      "name": "DNS",
+      "category": "edge-delivery",
+      "description": "Resolves hostnames to addresses, often with geo or load-aware records in front of a CDN or load balancer. TTL choices affect failover speed versus lookup latency.",
+      "typicalConnections": [
+        "cdn",
+        "load-balancer",
+        "edge-functions"
+      ]
+    },
+    {
+      "id": "cdn",
+      "name": "CDN",
+      "category": "edge-delivery",
+      "description": "Points of presence that serve static and sometimes dynamic assets close to the user, shielding origin and cutting latency.",
+      "typicalConnections": [
+        "dns",
+        "browser-client",
+        "image-cdn",
+        "origin-cache",
+        "edge-functions",
+        "object-storage"
+      ]
+    },
+    {
+      "id": "image-cdn",
+      "name": "Image CDN",
+      "category": "media",
+      "description": "A media-aware CDN that resizes, converts formats, and serves responsive image variants (srcset) close to the user.",
+      "typicalConnections": [
+        "browser-client",
+        "cdn",
+        "object-storage"
+      ]
+    },
+    {
+      "id": "edge-functions",
+      "name": "Edge Functions",
+      "category": "edge-delivery",
+      "description": "Lightweight compute at the CDN edge for routing, A/B assignment, auth gates, header logic, or short-lived HTML rendering without a full origin hop.",
+      "typicalConnections": [
+        "cdn",
+        "bff",
+        "auth-service",
+        "feature-flags",
+        "origin-cache"
+      ]
+    },
+    {
+      "id": "reverse-proxy",
+      "name": "Reverse Proxy",
+      "category": "edge-delivery",
+      "description": "A hop in front of origin that terminates TLS, routes, buffers, and may compress or authenticate before traffic reaches application servers.",
+      "typicalConnections": [
+        "load-balancer",
+        "api-gateway",
+        "bff",
+        "origin-cache"
+      ]
+    },
+    {
+      "id": "load-balancer",
+      "name": "Load Balancer",
+      "category": "edge-delivery",
+      "description": "Spreads traffic across healthy instances at layer 4 or 7, and is part of how WebSocket or HTTP connections fail over.",
+      "typicalConnections": [
+        "dns",
+        "reverse-proxy",
+        "api-gateway",
+        "websocket-server",
+        "bff"
+      ]
+    },
+    {
+      "id": "api-gateway",
+      "name": "API Gateway",
+      "category": "api",
+      "description": "A single entry for HTTP APIs: routing, rate limits, authentication hooks, and sometimes aggregation. Useful when the browser should not talk to every backend service directly.",
+      "typicalConnections": [
+        "browser-client",
+        "bff",
+        "auth-service",
+        "rest-api",
+        "graphql-layer",
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "bff",
+      "name": "Backend for Frontend (BFF)",
+      "category": "api",
+      "description": "An API layer shaped for one client (web, mobile) that aggregates downstream services, trims payloads, and hides backend topology from the browser.",
+      "typicalConnections": [
+        "browser-client",
+        "api-gateway",
+        "rest-api",
+        "graphql-layer",
+        "auth-service"
+      ]
+    },
+    {
+      "id": "rest-api",
+      "name": "REST API",
+      "category": "api",
+      "description": "Resource-oriented HTTP API using methods, status codes, and cacheable GET responses. Often the source of truth behind a BFF or the browser directly.",
+      "typicalConnections": [
+        "bff",
+        "api-gateway",
+        "origin-cache",
+        "auth-service"
+      ]
+    },
+    {
+      "id": "graphql-layer",
+      "name": "GraphQL Layer",
+      "category": "api",
+      "description": "A typed query endpoint so a screen can fetch a tailored graph in one request. Needs query-cost controls and a deliberate caching story.",
+      "typicalConnections": [
+        "browser-client",
+        "bff",
+        "api-gateway",
+        "auth-service",
+        "client-cache"
+      ]
+    },
+    {
+      "id": "websocket-server",
+      "name": "WebSocket Server",
+      "category": "realtime",
+      "description": "A persistent bidirectional channel for chat, presence, live feeds, and collaborative operations, including heartbeat and reconnect support.",
+      "typicalConnections": [
+        "browser-client",
+        "load-balancer",
+        "presence-service",
+        "notification-service",
+        "auth-service",
+        "bff"
+      ]
+    },
+    {
+      "id": "sse-endpoint",
+      "name": "SSE Endpoint",
+      "category": "realtime",
+      "description": "A one-way server-to-client event stream over HTTP, a simpler live path when the client only needs to listen (dashboards, some notifications).",
+      "typicalConnections": [
+        "browser-client",
+        "bff",
+        "notification-service",
+        "auth-service"
+      ]
+    },
+    {
+      "id": "presence-service",
+      "name": "Presence Service",
+      "category": "realtime",
+      "description": "Tracks who is online, typing, or pointing a cursor. Data is usually short-lived and high-frequency, and should not be mixed blindly with durable documents.",
+      "typicalConnections": [
+        "websocket-server",
+        "browser-client",
+        "auth-service"
+      ]
+    },
+    {
+      "id": "origin-cache",
+      "name": "Origin / Application Cache",
+      "category": "state-data",
+      "description": "A cache in front of or inside origin (page, fragment, or API) used with the CDN and browser caches as a distinct layer with its own TTLs and keys.",
+      "typicalConnections": [
+        "cdn",
+        "edge-functions",
+        "rest-api",
+        "bff",
+        "client-cache"
+      ]
+    },
+    {
+      "id": "auth-service",
+      "name": "Auth Service",
+      "category": "security",
+      "description": "Login, session or token issue, refresh, and logout. Enforces authentication; application APIs still must enforce authorization.",
+      "typicalConnections": [
+        "identity-provider",
+        "browser-client",
+        "bff",
+        "api-gateway",
+        "edge-functions"
+      ]
+    },
+    {
+      "id": "identity-provider",
+      "name": "Identity Provider",
+      "category": "security",
+      "description": "An OAuth 2.0 / OpenID Connect provider that authenticates the user and issues ID and access tokens the app can validate.",
+      "typicalConnections": [
+        "auth-service",
+        "browser-client"
+      ]
+    },
+    {
+      "id": "feature-flags",
+      "name": "Feature Flags",
+      "category": "platform",
+      "description": "Runtime flags for dark launches, gradual rollouts, targeting, and kill switches. Evaluated in the client, at the edge, or in a BFF.",
+      "typicalConnections": [
+        "browser-client",
+        "edge-functions",
+        "bff",
+        "analytics"
+      ]
+    },
+    {
+      "id": "analytics",
+      "name": "Analytics",
+      "category": "observability",
+      "description": "Product and performance telemetry (events, funnels, Web Vitals, QoE). Must be sampled and scrubbed so it does not leak PII or bloat the page.",
+      "typicalConnections": [
+        "browser-client",
+        "feature-flags",
+        "error-tracking"
+      ]
+    },
+    {
+      "id": "error-tracking",
+      "name": "Error Tracking",
+      "category": "observability",
+      "description": "Captures production exceptions with release, URL, and safe context so frontend failures can be reproduced without storing secrets.",
+      "typicalConnections": [
+        "browser-client",
+        "analytics"
+      ]
+    },
+    {
+      "id": "search-service",
+      "name": "Search Service",
+      "category": "api",
+      "description": "Typeahead and full-text or catalog search, often with tight latency, debouncing, cancellation, and caching of popular queries.",
+      "typicalConnections": [
+        "browser-client",
+        "bff",
+        "edge-functions",
+        "origin-cache"
+      ]
+    },
+    {
+      "id": "notification-service",
+      "name": "Notification Service",
+      "category": "realtime",
+      "description": "Produces in-app inbox items, toasts, and optional web push. Handles aggregation, preferences, and fan-in to the client.",
+      "typicalConnections": [
+        "browser-client",
+        "websocket-server",
+        "sse-endpoint",
+        "service-worker",
+        "auth-service"
+      ]
+    },
+    {
+      "id": "object-storage",
+      "name": "Object / Media Storage",
+      "category": "media",
+      "description": "Durable storage for images, video, documents, and uploads. Often reached via signed URLs and fronted by a CDN or image CDN.",
+      "typicalConnections": [
+        "upload-service",
+        "cdn",
+        "image-cdn",
+        "video-streaming",
+        "bff"
+      ]
+    },
+    {
+      "id": "upload-service",
+      "name": "Upload Service",
+      "category": "media",
+      "description": "Issues signed upload URLs, tracks chunked or resumable transfers, and kicks off validation or processing after a complete upload.",
+      "typicalConnections": [
+        "browser-client",
+        "object-storage",
+        "auth-service",
+        "bff",
+        "image-cdn"
+      ]
+    },
+    {
+      "id": "video-streaming",
+      "name": "Video Origin / Streaming",
+      "category": "media",
+      "description": "Packaging and origin for adaptive bitrate video (segments, manifests, licenses). Clients fetch segments from a CDN, not from this origin on every request.",
+      "typicalConnections": [
+        "cdn",
+        "browser-client",
+        "object-storage",
+        "auth-service",
+        "analytics"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-const C={
+const BACKEND_C={
 client:['🖥️','Client/Browser','The end user\'s web browser issuing HTTP requests.','Entry point of every design.','You don\'t control it: assume slow networks, caching headers matter.'],
 mobile:['📱','Mobile App','Native app client talking to your APIs.','When users are on phones; often needs push notifications & offline sync.','App versions linger — APIs must stay backward compatible.'],
 dns:['🌐','DNS','Resolves domain names to IPs; can do geo/latency routing.','Always exists; use GeoDNS for multi-region.','TTL caching slows failover.'],
@@ -18,3 +18,5 @@ worker:['⚙️','Worker','Background process consuming jobs from a queue.','Tra
 rl:['🚦','Rate Limiter','Caps requests per client (token bucket / sliding window).','Public APIs, abuse protection.','Distributed counting needs shared store (Redis); false positives.'],
 auth:['🔐','Auth Service','Issues/validates identities and tokens (OAuth, JWT).','Any system with user accounts.','Central point of failure; token revocation trade-offs.'],
 mon:['📈','Monitoring','Metrics, logs, traces, alerting (Prometheus/Grafana).','Every production system.','Cardinality costs; alert fatigue.']};
+
+let C=BACKEND_C;

@@ -1,88 +1,124 @@
 # SysDraw
 
-**Learn system design by building it.** Drag real infrastructure components onto a canvas, wire them together, and get graded on story-driven scenarios, from "your blog's first visitor" to "us-east-1 is down."
+**Learn system design by building it.** Two tracks — Backend and Frontend — share one canvas. Drag real components, wire them together, and get graded on story-driven scenarios.
 
-No build step and no server. Open `index.html` in any modern browser and it works offline.
+No build step and no server. Open `index.html` in any modern browser and it works offline, or serve the folder as a static site (see *Deploying*).
 
 ![SysDraw](screenshot.png)
 
+## MVP status
+| Area | State |
+|---|---|
+| Playable scenarios | **Two tracks**, switched from the top bar and remembered. **Backend** still has **20** live scenarios (Beginner 6 / Intermediate 8 / Advanced 6; Expert *Coming soon*). **Frontend** has **15** live scenarios (5 per live tier) from the Frontend System Design syllabus. Shared XP across tracks; Backend alone still reaches Principal Architect (max 5,978; plus 4,515 on Frontend) |
+| Paid tier | **Off** (`CONFIG.PRO_ENABLED=false`). No pricing, upgrade buttons, locks or license entry; hints, model answers, PNG export and custom scenarios are free |
+| Concept library | **215** concept cards: 65 backend (`data/concepts.json`) plus 150 frontend topics (`data/frontend-concepts.json`). 📚 Learn opens the frontend's 10-module roadmap (searchable). All 19 backend components are mapped; most frontend blocks are too |
+| Affiliates | Two **dummy placeholders** (`example.com`) so the block is visible. Replace them before launch |
+| Analytics | `track()` hook wired, no-op by default (`CONFIG.ANALYTICS.handler=null`) |
+
 ## Features
 
+### Tracks
+- A **Backend | Frontend** switch in the header. Each track has its own palette, campaign, and track-scoped badges. XP, levels, and streaks are shared. The choice is saved in `localStorage`.
+- 📚 **Learn** on the Frontend track shows the 10 modules in roadmap order (150 topics, searchable). Click a topic for its card. A short credit in the Learn / campaign footer names Shubham / codersoni (`@code_baithak`) for the topic list; summaries and practice write-ups were added for this site and are not copied from the PDF.
+
+![Frontend](frontend.png)
+
 ### Editor
-- 19 components with hand-drawn 3D SVG icons: Client, Mobile App, DNS, CDN, Load Balancer, API Gateway, Web/App Server, Microservice, Cache (Redis), SQL DB, NoSQL DB, Read Replica, Message Queue (Kafka), Object Storage (S3), Search (Elasticsearch), Worker, Rate Limiter, Auth Service, Monitoring.
-- Drag components onto the canvas. Drag from the blue port to another node to connect them. Press Delete to remove the selection. Drag the background to pan.
-- **Inspect** tab: what each component is, when to use it, and its trade-offs.
-- **Simulate**: request dots flow along your arrows.
-- **Save / Load** (per scenario, in localStorage) and **Export JSON**. **Export PNG** requires Pro.
+- **Backend palette:** 19 components with hand-drawn 3D SVG icons: Client, Mobile App, DNS, CDN, Load Balancer, API Gateway, Web/App Server, Microservice, Cache (Redis), SQL DB, NoSQL DB, Read Replica, Message Queue (Kafka), Object Storage (S3), Search (Elasticsearch), Worker, Rate Limiter, Auth Service, Monitoring.
+- **Frontend palette:** 30 building blocks in 9 categories (Client, State & data, Edge & delivery, API, Realtime, Media, Security, Platform, Observability), each with a matching isometric icon. Examples: Browser / Client, Service Worker, State Store, BFF, WebSocket Server, Image CDN, Upload Service, Video Streaming.
+- **Placing and connecting:** drag a palette item onto the canvas. Drag a node to move it. Drag from a node's blue port onto another node to connect them (Esc cancels).
+- **Selecting and deleting:** click a node or arrow, then press Delete or Backspace.
+- **Panning:** drag the empty background.
+- **Inspect:** click a component (without dragging) to see its concept card: summary, when to use it, pros and cons, and related concepts you can click through. Components with no matching concept fall back to their built-in description.
+- **Simulate:** request dots flow along your arrows.
+- **File menu:**
+  - Save / Load (per scenario, in localStorage)
+  - Reset scenario
+  - **Import JSON**, with validation; dropping a `.json` file onto the canvas also works
+  - Export JSON / Export PNG
+  - Custom scenario
+  - Show tutorial
 
-### Campaign: 19 scenarios in 4 tiers
-| Tier | Scenarios |
-|---|---|
-| Beginner | Hello Production · The Viral Tweet · The Slow Homepage · Photo Sharing MVP · URL Shortener |
-| Intermediate | 🚨 Signup Is Slow · Public API Under Attack · Twitter Timeline · Real-time Chat · 🚨 DB Down at 3 AM |
-| Advanced | Black Friday Flash Sale · Video Streaming · Search Everything · Breaking the Monolith · 🚨 Celebrity Fan-out |
-| Expert | Going Global (2nd region) · Ride Hailing · Payments at Scale · 🚨 Region Outage |
-
-Each scenario has:
-- a narrative brief
-- targets: QPS, latency, read/write ratio, availability
-- requirements, plus required and forbidden components
-- rule-based grading: 1★ at 60%, 2★ at 80%, 3★ at 100% of checks passed
-- per-check hints
-- a model-answer explanation, shown after you solve it
-
-🚨 **Incident** scenarios start with a pre-built broken design that you have to fix.
+### Scenarios
+- Each scenario has:
+  - a narrative brief
+  - targets: QPS, latency, read/write ratio, availability
+  - requirements, plus required and forbidden components
+  - a 📚 **Learn first** panel listing 2–3 concepts to read before you start
+- **Grading:** rule-based. 1★ at 60%, 2★ at 80%, 3★ at 100% of checks passed.
+- **Hints:** 💡 Hint reveals the next failing check. Revealed hints stay in the panel and survive a re-Check.
+- **Model answer:** shown after you solve the scenario.
+- 🚨 **Incident** scenarios start from a broken design that you fix.
+- Frontend scenarios use frontend-shaped targets (LCP, INP, CLS, bundle, offline) and graph rules such as “CDN in front of assets”, “Service Worker for offline”, “BFF between the UI and services”, “State Store for shared state”, “cache on the typeahead path”, and “WebSocket for realtime”.
 
 ![Campaign](campaign.png)
 
 ### Gamification
-- **XP:** each tier has a base (100 / 200 / 350 / 500), scaled by stars. You get +25% for 3 stars and +30 for using no hints. Replays only award the improvement over your best, so XP can't be farmed.
-- **Levels:** Intern → Junior Engineer → Senior Engineer → Staff Engineer → Principal Architect. A level-up toast and confetti play when you rank up.
-- **Daily streak 🔥** and a **daily challenge** that awards +75 XP. The challenge is picked deterministically from the date.
-- **18 achievements** with unlock toasts.
-- **Progress map:** scenarios unlock one after another. A new tier opens once 60% of the previous tier is solved.
-- **Profile panel:** stats, level track and badge grid. Everything persists in `localStorage`.
+- **XP:** tier base × stars, +25% for 3 stars, +30 for using no hints. Replays only award the improvement over your best.
+- **Levels:** Intern → Junior → Senior → Staff → Principal Architect.
+- **Daily:** a streak and a daily challenge (+75 XP). The daily pick comes from the current track.
+- **Badges:** 23 visible achievements. Backend: 🔐 Gatekeeper and 🔎 Search Party, plus the existing tier badges (scoped to the Backend campaign). Frontend: Frontend Graduate / Interface Practitioner / Interface Architect (tier sweeps), 📡 Live Wire (realtime scenarios), and 🎬 Showtime (media scenarios). Shared badges (first solve, 3★, streaks, Star Collector, …) count work on either track. Grand Architect (Expert isn't live) and Supporter (Pro is off) are hidden.
+- **Profile panel:** your stats, level and badges.
+- **Onboarding:** first-run coach marks (drag → connect → check). They advance when you do the real action, can be dismissed, are remembered, and can be replayed from File → Show tutorial.
 
-### Free vs Pro (monetization scaffolding)
-| | Free | Pro |
+![Onboarding](onboarding.png)
+
+## Configuration (`js/config.js`)
+| Key | Default | Purpose |
 |---|---|---|
-| Scenarios | Beginner + 2 Intermediate | All 19 |
-| Hints | 3 / day | Unlimited |
-| Model answers | Beginner | All |
-| Export PNG, custom scenarios | — | ✅ |
+| `PRO_ENABLED` | `false` | Master switch for the paid tier (see [MONETIZATION.md](MONETIZATION.md)). `pricing.png` shows the modal when it's on |
+| `LIVE_TIERS` | `['Beginner','Intermediate','Advanced']` | Which tiers are playable; the others show as *Coming soon* |
+| `AFFILIATES` | 2 placeholders | `[{name, url, blurb}]`, https only. Currently `Example Course/Book (placeholder)` → `example.com`; replace with real partners or set to `[]` to hide. Rendered with an **Affiliate link** disclosure on scenario results and in Learn first |
+| `ANALYTICS.handler` | `null` | `(event, props) => {}` receives `scenario_start`, `scenario_complete`, `affiliate_click`, `onboarding_done` |
+| `PRICING`, `FREE`, `PAYMENT`, `LICENSE` | — | Only used when `PRO_ENABLED` is true |
 
-The upgrade modal has Monthly, Yearly and Lifetime plans, a comparison table and license-key activation. All prices, limits and checkout links are constants in **`js/config.js`**. See **[MONETIZATION.md](MONETIZATION.md)**.
+## Concepts
+- Backend: `data/concepts.json` is the source of truth. Each concept has: `{id, title, category, aliases[], summary, whenToUse, tradeoffs['Pro: …'|'Con: …'], related[], references[]}`.
+- Frontend: `data/frontend-syllabus.json` is the source. `scripts/build-frontend-concepts.js` writes `data/frontend-concepts.json|.js` (`window.SYSDRAW_FRONTEND_CONCEPTS`). Topic ids become `fsd-07-01` etc. Trade-offs are kept as prose (shown as “Trade-offs”). Related topics are the other items in the same module. **No reference URLs are invented.**
+- `file://` blocks `fetch`, so regenerate the loader files after you edit the JSON:
+  ```
+  node scripts/build-concepts.js [path/to/new/concepts.json]                 # backend
+  node scripts/build-frontend-concepts.js [path/to/frontend-syllabus.json]   # frontend
+  ```
+- `js/concepts.js` ingests both libraries, maps components to concept ids, splits Pro/Con, and turns `references` into https-only links. Over http, missing generated files are fetched as JSON.
+- Scenarios point to concepts with `learn: {concepts:[ids], links:[{label,url}]}`. Links are empty for now.
 
-![Pricing](pricing.png)
+![Frontend Learn](frontend-learn.png)
 
 ## Files
 ```
-index.html          markup and script includes
-css/app.css         dark UI styles
-js/config.js        pricing, free-tier limits, payment/license config  ← edit this
-js/icons.js         3D SVG icon generator
-js/components.js    component catalog (descriptions and trade-offs)
-js/scenarios.js     rule engine and the 19 campaign scenarios
-js/game.js          XP, levels, streaks, achievements, access control, license
-js/app.js           canvas editor, side panel, modals, dev hooks
+index.html               markup and script includes (classic scripts, works from file://)
+css/app.css              styles
+js/config.js             feature flags, affiliates, analytics, (dormant) pricing  ← edit this
+js/icons.js, js/frontend-icons.js     3D SVG icons (backend + 30 frontend)
+js/components.js, js/frontend-components.js  palettes
+js/concepts.js           concept loader + component maps
+js/analytics.js          track() hook
+js/scenarios.js          rule engine + 24 backend scenarios (20 live)
+js/frontend-scenarios.js 15 frontend scenarios (all live) + reference graphs
+js/tracks.js             Backend / Frontend switch
+js/game.js               storage namespaces, XP, levels, streaks, badges, access control
+js/onboarding.js         first-run coach marks
+js/app.js                editor, side panel, Learn, modals, import/export, dev hooks
+data/concepts.json|.js   backend concept data (.js is generated)
+data/frontend-syllabus.json, data/frontend-concepts.json|.js
+scripts/build-concepts.js, scripts/build-frontend-concepts.js
+tests/e2e/               Puppeteer tests + serve.js (Vercel-like static server) (dev only)
+vercel.json, .vercelignore  static deploy config
+NOTES-MVP.md             module and data-shape notes for the MVP
 ```
 
-## Adding a scenario
-Append an object to `SCENARIOS` in `js/scenarios.js`:
-```js
-{id:'a6',tier:'Advanced',title:'...',type:'build'|'incident',pro:true,
- brief:'story...',stats:{QPS:'..',Latency:'..',ReadWrite:'..',Availability:'..'},
- reqs:['...'],required:['cache'],forbidden:[['server','why']],
- rules:['entry','scale','cache','conn'],   // keys of RL
- start:layout([...nodes],[...edges]),      // incidents only
- model:'explanation'}
-```
-Pro users can also create custom scenarios in the UI (☰ File → Custom scenario).
+## Deploying (Vercel, static)
+- Nothing to build: no root `package.json`, so Vercel serves the repo root as static files (`vercel.json` sets `framework: null`, `outputDirectory: "."`).
+- `vercel.json` adds security headers and a CSP. It allows inline scripts/styles (the UI uses inline handlers) and `data:`/`blob:` images (PNG export); `connect-src 'self'` must be widened if you point `ANALYTICS.handler` at a third-party endpoint.
+- `.vercelignore` keeps `tests/`, `scripts/`, the docs and screenshots out of the upload.
+- Preview locally the way Vercel will serve it: `node tests/e2e/serve.js 3000` → http://localhost:3000.
+- Deploy when ready with `vercel` (preview) / `vercel --prod`. Not deployed yet.
 
-## Testing / dev hooks
-- `index.html#selftest` runs a 23-check smoke test: unlocking, grading, XP math, anti-farming, achievements, persistence, incidents, licensing and Pro gating. The result goes to `document.title` and a `<pre id="selftest">` element.
+## Testing
+- **End-to-end:** `tests/e2e/` drives the real UI with mouse events in headless Chrome: palette drag, node drag, port-to-node connect, select + Delete, pan, Check, hints, solving scenarios (every live backend and frontend scenario is checked as 3★-solvable; Search, Auth, and three frontend scenarios are solved by mouse), track switching, Learn search, XP reachability, import, onboarding, concepts, affiliates, analytics, and serving over http under the production CSP. There are 157 checks across 11 files.
   ```
-  google-chrome --headless=new --virtual-time-budget=3000 --dump-dom "file://$PWD/index.html#selftest" | grep -A30 selftest
+  cd tests/e2e && npm install && npm test        # CHROME=/path/to/chrome to override
   ```
-- `#show=demo|campaign|pricing|profile` seeds demo progress and opens that view. These hooks are used for the screenshots. ⚠️ They clear localStorage.
-- `window.SysDraw` exposes `openScenario`, `addNode`, `connect`, `check`, `graph` and `profile`.
+- **In-app smoke test:** open `index.html#selftest`. The result goes to `document.title`.
+- **Dev routes:** `#show=demo|campaign|pricing|profile|frontend|learn` seed demo progress (or open the frontend canvas / Learn view) for screenshots. These test routes use a separate localStorage namespace (`sysdraw-test.`), so they never touch real progress (`sysdraw.`).

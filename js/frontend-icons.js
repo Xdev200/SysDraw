@@ -1,0 +1,37 @@
+// Frontend building-block icons. Same isometric helpers (hg, SH, box, cyl, sphere) as icons.js.
+// Existing drawings are reused only when the block is the same idea (DNS, CDN, load balancer, …).
+(function(){
+  const A={
+    'browser-client':ICON.client,
+    dns:ICON.dns,
+    cdn:ICON.cdn,
+    'load-balancer':ICON.lb,
+    'api-gateway':ICON.gw,
+    'auth-service':ICON.auth,
+    'object-storage':ICON.s3,
+    'search-service':ICON.search
+  };
+  A['service-worker']=()=>SH(32,58,18)+box(200,32,8,16,28,60)+`<rect x="24" y="18" width="16" height="10" rx="2" fill="#0b1020"/><circle cx="28" cy="23" r="1.4" fill="#4ade80"/><circle cx="32" cy="23" r="1.4" fill="#fbbf24"/><circle cx="36" cy="23" r="1.4" fill="#7aa2ff"/>`+`<path d="M20,46 L32,40 L44,46 L32,52Z" fill="${hg(200,70)('t')}"/>`;
+  A['state-store']=()=>SH(32,58,20)+box(270,32,6,18,32,55)+`<rect x="22" y="16" width="20" height="3" rx="1" fill="#fff" opacity=".55"/><rect x="22" y="22" width="14" height="3" rx="1" fill="#fff" opacity=".35"/><rect x="22" y="28" width="17" height="3" rx="1" fill="#fff" opacity=".25"/>`;
+  A['client-cache']=()=>SH(32,58,18)+box(45,32,10,16,26,80)+`<polygon points="32,16 42,21 32,26 22,21" fill="${hg(45,90)('t')}"/><rect x="24" y="28" width="16" height="8" rx="1.5" fill="#1a1f2b"/><rect x="26" y="30" width="8" height="4" fill="#fbbf24" opacity=".8"/>`;
+  A['web-worker']=()=>ICON.worker();
+  A['design-system']=()=>SH(32,58,20)+box(320,22,14,10,16,60)+box(200,40,8,10,16,60)+box(160,32,22,10,16,55)+`<rect x="28" y="28" width="8" height="4" fill="#fff" opacity=".45"/>`;
+  A['image-cdn']=()=>SH(32,58,20)+box(190,32,8,18,22,70)+`<polygon points="18,36 26,28 34,34 42,26 48,36 48,42 18,42" fill="${hg(40,90)('s')}" opacity=".95"/><circle cx="24" cy="24" r="3" fill="#fff" opacity=".7"/>`;
+  A['edge-functions']=()=>SH(32,58,18)+`<polygon points="32,6 50,16 50,36 32,46 14,36 14,16" fill="${hg(50,95)('r')}"/><polygon points="32,6 14,16 14,36 32,46 32,26" fill="${hg(50,95)('l')}"/><polygon points="32,6 50,16 32,26 14,16" fill="${hg(50,95)('t')}" stroke="#fff" stroke-opacity=".45"/><polygon points="32,18 38,22 32,26 26,22" fill="#fff" opacity=".7"/>`;
+  A['reverse-proxy']=()=>SH(32,58,20)+box(230,32,8,18,28,45)+`<path d="M22,24 h20 m-4,-4 l4,4 l-4,4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;
+  A['bff']=()=>SH(32,58,18)+box(200,32,8,16,30,65)+`<text x="32" y="36" font-size="9" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">BFF</text>`;
+  A['rest-api']=()=>SH(32,58,18)+box(215,32,10,16,26,55)+`<text x="32" y="34" font-size="8" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">GET</text>`;
+  A['graphql-layer']=()=>SH(32,58,18)+`<polygon points="32,8 50,18 50,38 32,48 14,38 14,18" fill="${hg(300,65)('r')}"/><polygon points="32,8 14,18 14,38 32,48 32,28" fill="${hg(300,65)('l')}"/><polygon points="32,8 50,18 32,28 14,18" fill="${hg(300,65)('t')}" stroke="#fff" stroke-opacity=".4"/><circle cx="32" cy="28" r="5" fill="none" stroke="#fff" stroke-width="1.4"/>`;
+  A['websocket-server']=()=>SH(32,58,18)+box(140,32,8,16,28,70)+`<circle cx="24" cy="28" r="3" fill="#4ade80"/><circle cx="32" cy="28" r="3" fill="#4ade80" opacity=".7"/><circle cx="40" cy="28" r="3" fill="#4ade80" opacity=".4"/><path d="M22,36 h20" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>`;
+  A['sse-endpoint']=()=>SH(32,58,18)+box(180,32,8,16,28,65)+`<path d="M24,20 v20 M24,20 l16,6 l-16,6" fill="none" stroke="#7aa2ff" stroke-width="2" stroke-linejoin="round"/>`;
+  A['presence-service']=()=>SH(32,58,18)+sphere(200,24,28,10,70)+sphere(200,40,26,10,70)+`<circle cx="24" cy="25" r="2.2" fill="#fff" opacity=".7"/><circle cx="40" cy="23" r="2.2" fill="#fff" opacity=".7"/>`;
+  A['origin-cache']=()=>SH(32,58,20)+box(25,32,8,18,30,70)+`<rect x="22" y="18" width="20" height="6" rx="1" fill="#fff" opacity=".35"/><rect x="22" y="27" width="20" height="6" rx="1" fill="#fff" opacity=".2"/>`;
+  A['identity-provider']=()=>SH(32,58,16)+`<rect x="20" y="10" width="24" height="36" rx="3" fill="${hg(200,40)('l')}" stroke="#fff" stroke-opacity=".35"/><circle cx="32" cy="22" r="6" fill="${hg(48,90)('s')}"/><rect x="24" y="30" width="16" height="10" rx="3" fill="${hg(48,90)('l')}"/>`;
+  A['feature-flags']=()=>SH(32,58,16)+`<polygon points="20,8 20,48 24,48 24,28 46,20 24,12 24,8" fill="${hg(8,80)('s')}" stroke="#fff" stroke-opacity=".35"/><rect x="18" y="8" width="6" height="42" rx="1" fill="${hg(8,20)('l')}"/>`;
+  A['analytics']=()=>ICON.mon();
+  A['error-tracking']=()=>SH(32,58,18)+box(0,32,10,16,28,70)+`<text x="32" y="36" font-size="16" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">!</text>`;
+  A['notification-service']=()=>SH(32,58,16)+`<path d="M22,20 a10,10 0 0 1 20,0 v12 l4,6 H18 l4,-6z" fill="${hg(40,90)('s')}" stroke="#fff" stroke-opacity=".35"/><rect x="28" y="40" width="8" height="4" rx="2" fill="${hg(40,90)('l')}"/><circle cx="40" cy="16" r="4.5" fill="#f87171"/>`;
+  A['upload-service']=()=>SH(32,58,18)+box(210,32,16,16,24,55)+`<path d="M32,10 v16 M32,10 l-6,7 M32,10 l6,7" fill="none" stroke="#7aa2ff" stroke-width="2.4" stroke-linecap="round"/>`;
+  A['video-streaming']=()=>SH(32,58,20)+box(260,32,10,18,24,60)+`<polygon points="28,22 28,34 40,28" fill="#fff" opacity=".85"/>`;
+  Object.assign(ICON,A);
+})();

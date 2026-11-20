@@ -1,13 +1,14 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SysDraw: Learn System Design by Building</title><link rel="stylesheet" href="css/app.css"></head><body>
+<title>SysDraw: Learn System Design by Building</title><link rel="stylesheet" href="css/app.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 58,18 58,46 32,60 6,46 6,18' fill='%237aa2ff'/%3E%3Cpolygon points='32,16 46,24 46,40 32,48 18,40 18,24' fill='%230d0f15'/%3E%3C/svg%3E"><meta name="description" content="Learn system design by building it: drag real components, wire them up, and get graded on story-driven scenarios."></head><body>
 <header>
  <div class="logo">⬡ SysDraw <span id="proTag" style="display:none">PRO</span></div>
- <button id="btnMap">🗺 Campaign</button><button id="btnDaily">📅 Daily</button>
+ <div id="trackSw" class="seg" title="Switch track"><button data-track="backend" class="on">Backend</button><button data-track="frontend">Frontend</button></div>
+ <button id="btnMap">🗺 Campaign</button><button id="btnDaily">📅 Daily</button><button id="btnLearn">📚 Learn</button>
  <div id="scTitle"></div><div class="sp"></div>
  <button class="pri" id="chk">✓ Check design</button><button id="hint">💡 Hint <span id="hintLeft"></span></button><button id="sim">▶ Simulate</button>
  <div class="dd"><button>☰ File</button><div class="ddm">
-  <button id="sv">💾 Save</button><button id="ld">📂 Load</button><button id="rst">↺ Reset scenario</button><button id="clr">🗑 Clear canvas</button>
-  <button id="exj">⬇ Export JSON</button><button id="exp" data-pro>🖼 Export PNG <span class="lk"></span></button><button id="cust" data-pro>✏️ Custom scenario <span class="lk"></span></button></div></div>
+  <button id="sv">💾 Save</button><button id="ld">📂 Load</button><button id="tour">🎓 Show tutorial</button><button id="rst">↺ Reset scenario</button><button id="clr">🗑 Clear canvas</button>
+  <button id="imj">⬆ Import JSON</button><button id="exj">⬇ Export JSON</button><button id="exp" data-pro>🖼 Export PNG <span class="lk"></span></button><button id="cust" data-pro>✏️ Custom scenario <span class="lk"></span></button></div></div>
  <div id="chip" title="Profile"><div class="lvl" id="lvlRing"><span id="lvlNum">1</span></div><div><div id="lvlTitle" style="font-weight:700"></div><div class="xpbar"><i id="xpFill"></i></div></div><div class="mut" id="xpTxt"></div><b id="streak"></b></div>
  <button class="gold" id="goPro">⭐ Go Pro</button>
 </header>
@@ -15,7 +16,8 @@
 <div id="wrap"><svg id="cv"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6b7699"/></marker></defs><g id="vp"><g id="eg"></g><g id="ng"></g><g id="dg"></g></g></svg>
 <div class="banner" id="banner"></div><div class="tip">Drag from palette • drag blue port → node to connect • click to inspect • Delete removes selection • drag background to pan</div></div>
 <div id="side"><div class="tabs"><button data-t="brief" class="on">📋 Scenario</button><button data-t="inspect">🔎 Inspect</button></div><div id="sideBody"></div></div></main>
+<input type="file" id="impFile" accept=".json,application/json" hidden>
 <div id="modal"><div class="mbox" id="mbox"></div></div><div id="toasts"></div><canvas id="confetti"></canvas>
 <svg width="0" height="0" style="position:absolute"><defs id="gdefs"><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter><marker id="iar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="hsl(45,95%,62%)"/></marker></defs></svg>
-<script src="js/config.js"></script><script src="js/icons.js"></script><script src="js/components.js"></script><script src="js/scenarios.js"></script><script src="js/game.js"></script><script src="js/app.js"></script>
+<script src="js/config.js"></script><script src="js/icons.js"></script><script src="js/frontend-icons.js"></script><script src="js/components.js"></script><script src="js/frontend-components.js"></script><script src="data/concepts.js"></script><script src="data/frontend-concepts.js"></script><script src="js/concepts.js"></script><script src="js/analytics.js"></script><script src="js/scenarios.js"></script><script src="js/frontend-scenarios.js"></script><script src="js/game.js"></script><script src="js/tracks.js"></script><script src="js/onboarding.js"></script><script src="js/app.js"></script>
 </body></html>

@@ -1,0 +1,23 @@
+// Reference solutions for every live scenario: [types[], edges[[from,to]] (1-based)]. Used to prove each is 3-star solvable.
+module.exports={
+ b1:[['client','server','sql'],[[1,2],[2,3]]],
+ b2:[['client','lb','server','server','sql'],[[1,2],[2,3],[2,4],[3,5],[4,5]]],
+ b3:[['client','lb','server','server','cache','sql'],[[1,2],[2,3],[2,4],[3,5],[4,5],[3,6],[4,6]]],
+ b4:[['client','dns','cdn','lb','server','server','s3','sql'],[[1,2],[1,3],[1,4],[4,5],[4,6],[3,7],[5,8],[6,8],[5,7],[6,7]]],
+ b5:[['client','dns','lb','server','server','cache','sql'],[[1,2],[1,3],[3,4],[3,5],[4,6],[5,6],[4,7],[5,7]]],
+ b6:[['client','server','auth','sql','cache'],[[1,2],[2,3],[3,4],[3,5]]],
+ i1:[['client','lb','server','server','queue','worker','sql'],[[1,2],[2,3],[2,4],[3,5],[4,5],[5,6],[3,7],[4,7]]],
+ i2:[['client','lb','rl','server','server','cache','auth','sql'],[[1,2],[2,3],[3,4],[3,5],[3,6],[4,7],[5,7],[4,8],[5,8]]],
+ i3:[['client','lb','server','server','nosql','cache','queue','worker','s3','cdn','search','auth'],[[1,2],[2,3],[2,4],[3,5],[4,5],[3,6],[4,6],[3,7],[4,7],[7,8],[8,6],[3,9],[1,10],[10,9],[8,11],[3,12]]],
+ i4:[['mobile','lb','server','server','nosql','cache','queue','worker','auth','mon'],[[1,2],[2,3],[2,4],[3,5],[4,5],[3,6],[4,6],[3,7],[7,8],[3,9],[10,3]]],
+ i5:[['client','lb','server','server','sql','replica','cache','mon'],[[1,2],[2,3],[2,4],[3,5],[4,5],[5,6],[3,7],[4,7],[8,5]]],
+ i6:[['client','lb','server','server','cache','search','sql'],[[1,2],[2,3],[2,4],[3,5],[4,5],[3,6],[4,6],[3,7]]],
+ i7:[['client','lb','rl','server','server','auth','sql','cache','mon'],[[1,2],[2,3],[3,4],[3,5],[4,6],[5,6],[6,7],[3,8],[9,6]]],
+ i8:[['client','lb','server','server','sql','queue','worker','search'],[[1,2],[2,3],[2,4],[3,5],[4,5],[3,6],[4,6],[6,7],[7,8],[3,8]]],
+ a1:[['client','dns','cdn','rl','lb','server','server','cache','queue','worker','sql','mon'],[[1,2],[1,3],[1,4],[4,5],[5,6],[5,7],[6,8],[7,8],[6,9],[7,9],[9,10],[10,11],[12,6]]],
+ a2:[['client','lb','server','server','sql','s3','queue','worker','cdn','search','mon'],[[1,2],[2,3],[2,4],[3,5],[4,5],[3,6],[3,7],[7,8],[8,6],[1,9],[9,6],[8,10],[11,3]]],
+ a3:[['client','lb','server','server','sql','queue','worker','search','cache'],[[1,2],[2,3],[2,4],[3,5],[4,5],[3,6],[6,7],[7,8],[3,9],[4,9]]],
+ a4:[['client','gw','micro','micro','micro','auth','queue','worker','sql','mon'],[[1,2],[2,3],[2,4],[2,5],[2,6],[3,7],[7,8],[3,9],[4,9],[5,9],[10,3]]],
+ a5:[['mobile','lb','server','server','queue','worker','nosql','cache','mon'],[[1,2],[2,3],[2,4],[3,5],[4,5],[5,6],[6,7],[3,8],[4,8],[9,3]]],
+ a6:[['client','rl','gw','micro','micro','micro','auth','cache','sql','mon'],[[1,2],[2,3],[3,4],[3,5],[3,6],[3,7],[3,8],[7,9],[10,3]]]
+};
