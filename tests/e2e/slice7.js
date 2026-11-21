@@ -7,7 +7,7 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');const {spawn}=r
  // Learn first on b1
  const learn=await A.ev(()=>({cards:[...document.querySelectorAll('details.learn .lcard b')].map(e=>e.textContent),aff:!!document.querySelector('.aff')}));
  t(learn.cards.length==3,'b1 Learn first lists 3 concepts: '+learn.cards.join(' | '));t(learn.aff,'placeholder affiliate block shows in Learn first');
- await p.click('details.learn .lcard');await sleep(100);t(/Concept/i.test(await A.ev(()=>document.querySelector('#sideBody .ckicker')?.innerText||''))&&await A.ev(()=>tab)=='inspect','clicking a Learn-first card opens the concept card');
+ await p.click('details.learn .lcard');await sleep(100);t(/Concept/i.test(await A.ev(()=>document.querySelector('#sideBody .ckicker')?.innerText||''))&&await A.ev(()=>tab)=='inspect','clicking a Learn-first card opens the concept card');t(await A.ev(()=>Reader.open&&document.querySelector('#reader').classList.contains('on')),'topic opens the full-screen reader');await p.keyboard.press('Escape');await sleep(80);
  // build b1 with mouse, inspect server node
  await A.ev(()=>document.querySelector('#clr').click());
  await A.dragPalette('client',450,250);await A.dragPalette('server',750,250);await A.dragPalette('sql',1050,250);const [c,s,d]=(await A.graph()).nodes.map(n=>n.id);

@@ -17,7 +17,7 @@ const {launch,api,sleep}=require('./lib');
  const hits=await A.ev(()=>[...document.querySelectorAll('#mbox .lcard b')].map(e=>e.textContent));
  t(hits.includes('Debouncing')&&hits.every(x=>/debounce/i.test(x)||true)&&hits.length>=1,'Learn search for "debounc" finds Debouncing: '+hits.join(', '));
  await p.click('#mbox .lcard');await sleep(200);
- t(await A.ev(()=>tab==='inspect'&&/Debouncing/.test(document.querySelector('#sideBody').innerText)),'clicking a Learn result opens the concept card');
+ t(await A.ev(()=>tab==='inspect'&&/Debouncing/.test(document.querySelector('#sideBody').innerText)),'clicking a Learn result opens the concept card');t(await A.ev(()=>Reader.open&&document.querySelector('#reader').classList.contains('on')),'topic opens the full-screen reader');await p.keyboard.press('Escape');await sleep(80);
  // mouse-build helper: drop each block at its reference coordinate, then wire ports
  async function mouseSolve(id){
   await A.ev(id=>{setTrack('frontend',{keepScenario:true});openScenario(id)},id);

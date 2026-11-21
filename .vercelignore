@@ -6,3 +6,5 @@ MONETIZATION.md
 README.md
 *.png
 .git/
+STORY-GUIDE.md
+data/stories.json

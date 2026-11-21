@@ -39,7 +39,7 @@ function startLink(n){const r=svg.getBoundingClientRect(),tmp=el('path',{class:'
  onmousemove=e=>{if(!e.buttons){onmouseup(e);return}tmp.setAttribute('d',`M${c.x},${c.y}L${e.clientX-r.left-pan.x},${e.clientY-r.top-pan.y}`)};
  onmouseup=e=>{onmousemove=onmouseup=null;if(!linking){draw();return}linking=null;const x=e.clientX-r.left-pan.x,y=e.clientY-r.top-pan.y,t=g.nodes.find(m=>x>=m.x&&x<=m.x+W&&y>=m.y&&y<=m.y+H);if(t&&t!=n)connect(n.id,t.id);draw()}}
 svg.onmousedown=ev=>{if(ev.button)return;sel=null;const sx=ev.clientX-pan.x,sy=ev.clientY-pan.y;wrap.classList.add('panning');onmousemove=e=>{if(!e.buttons){onmouseup(e);return}pan.x=e.clientX-sx;pan.y=e.clientY-sy;draw()};onmouseup=()=>{onmousemove=onmouseup=null;wrap.classList.remove('panning')};draw()};
-onkeydown=e=>{if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+onkeydown=e=>{if(typeof Reader!='undefined'&&Reader.open){Reader.key(e);return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
  if(e.key=='Escape'){if(linking){linking=null;onmousemove=null;draw()}closeModal();sel=null;draw();return}
  if($('#modal').classList.contains('on'))return;
  if((e.key=='Delete'||e.key=='Backspace')&&sel){e.preventDefault();if(sel.n){g.edges=g.edges.filter(z=>z.a!=sel.n.id&&z.b!=sel.n.id);g.nodes=g.nodes.filter(n=>n!=sel.n)}else g.edges=g.edges.filter(z=>z!=sel.e);sel=null;draw();renderSide()}};
@@ -53,7 +53,7 @@ function linksHTML(ls){ls=safeLinks(ls);return ls.length?`<h3>Further reading</h
 function affiliateHTML(ctx){const A=(CONFIG.AFFILIATES||[]).map((a,i)=>({...a,i})).filter(a=>a&&a.name&&typeof a.url=='string'&&/^https:\/\//i.test(a.url));if(!A.length)return'';
  return`<div class=aff data-ctx="${ctx}"><div class=affh>Recommended resources <span class=affd>Affiliate link</span></div>${A.map(a=>`<a class=affi href="${esc(a.url)}" target=_blank rel="sponsored noopener noreferrer" onclick="track('affiliate_click',{name:CONFIG.AFFILIATES[${a.i}].name,context:'${ctx}'})"><b>${esc(a.name)}</b>${a.blurb?`<span>${esc(a.blurb)}</span>`:''}<em class=affd>Affiliate link</em></a>`).join('')}<div class=affnote>Affiliate links: SysDraw may earn a commission if you buy through them, at no extra cost to you.</div></div>`}
 function learnHTML(s){const L=s.learn||{},cs=(L.concepts||[]).map(id=>Concepts.get(id)).filter(Boolean),links=linksHTML(L.links),aff=affiliateHTML('learn');if(!cs.length&&!links&&!aff)return'';
- return`<details class=learn open><summary>📚 Learn first <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard onclick="showConcept('${esc(c.id)}')"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
+ return`<details class=learn open><summary>📚 Learn first <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard onclick="openTopic('${esc(c.id)}')"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
 const chip=(t,no)=>`<span class="chipc${no?' no':''}">${iconSVG(t,22)}${cname(t)}</span>`;
 function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='inspect');
  if(tab=='inspect'){if(inspectC){b.innerHTML=(inspectT?`<p><button onclick="inspectC=null;renderSide()">← ${esc(C[inspectT][1])}</button></p>`:'')+conceptCard(Concepts.get(inspectC));return}

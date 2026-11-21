@@ -123,3 +123,9 @@ NOTES-MVP.md             module and data-shape notes for the MVP
   ```
 - **In-app smoke test:** open `index.html#selftest`. The result goes to `document.title`.
 - **Dev routes:** `#show=demo|campaign|pricing|profile|frontend|learn` seed demo progress (or open the frontend canvas / Learn view) for screenshots. These test routes use a separate localStorage namespace (`sysdraw-test.`), so they never touch real progress (`sysdraw.`).
+
+## Hinglish stories (pilot)
+
+Topics open in a full-screen reader with a **Standard | Hinglish Story** switch (choice saved as `readMode`). Stories live in `data/stories.json`; run `node scripts/build-stories.js` to validate them and regenerate `data/stories.js`. Writing rules, template and cast: [STORY-GUIDE.md](STORY-GUIDE.md).
+
+![Story reader](story-reader.png)

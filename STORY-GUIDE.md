@@ -1,0 +1,94 @@
+# SysDraw Hinglish Story Guide
+
+How we write the **Hinglish Story** tab for each topic: what the research says, the template, the style rules, the recurring cast, and a checklist. Every story sits next to the **Standard** definition, never in place of it.
+
+---
+
+## 1. What the research says (and what we do about it)
+
+| Finding | Source | What we do |
+|---|---|---|
+| Concrete, course-relevant stories raise attention and make material feel organised and connected, which raises "cognitive interest". | "Storytelling in the Classroom" (231 students, 2021)\*, [doi.org/10.1080/08934215.2020.1856901](https://doi.org/10.1080/08934215.2020.1856901) | Every story is about one concrete incident at a fictional startup, not a general essay. |
+| Across 36 studies, science narrative texts help most on **delayed** recall and transfer, and when the topic is hard or less interesting. Immediate recall is often a tie with expository text. | Narrating science: a theoretical review, *Journal of Research in Science Teaching*\*, [doi.org/10.1002/tea.21851](https://doi.org/10.1002/tea.21851) | Story is for memory and intuition; the Standard tab stays for precise definitions. Both tabs are one click apart. |
+| A curiosity (information) gap motivates reading and improves memory a week later, **but** a surprise with no resolution does not sustain interest. The gap must be closed. | Singh & Manjaly, "Using Curiosity to Improve Learning Outcomes in Schools", *SAGE Open* (2022)\*, [journals.sagepub.com/doi/full/10.1177/21582440211069392](https://journals.sagepub.com/doi/full/10.1177/21582440211069392); curiosity and long-term memory, *Experimental Psychology* (2019)\*, [econtent.hogrefe.com/doi/10.1027/1618-3169/a000455](https://econtent.hogrefe.com/doi/10.1027/1618-3169/a000455) | Each story opens with a concrete problem/open question (**hook**) and the same story resolves it before the end. |
+| Analogies helped an OS-processes class score ~11% higher (hospital analogy, Indian university, n=119), but other CS studies show analogies help mainly novices and can be weaker than worked examples for students with more prior knowledge. | Saxena, Singh & Gupta, *Mathematics* (2023), [mdpi.com/2227-7390/11/15/3340](https://www.mdpi.com/2227-7390/11/15/3340); ChiQat-Tutor study, SIGCSE 2016\*, [doi.org/10.1145/2839509.2844637](https://doi.org/10.1145/2839509.2844637); upper-division analogies, SIGCSE 2024\*, [dl.acm.org/doi/10.1145/3626253.3635506](https://dl.acm.org/doi/10.1145/3626253.3635506) | Analogy is never left implicit: every story ends with an explicit **Kya seekha** table (story element → technical term) and a **"Analogy kahan tootti hai"** line naming where the analogy stops being true. A worked mini-example (numbers, before/after) sits inside the story. |
+| Retrieval practice beats re-reading for retention after 2 days and 1 week, even without feedback; students wrongly feel re-reading works better. | Roediger & Karpicke, "Test-Enhanced Learning", *Psychological Science* (2006), [PDF](https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf) | Each story ends with one **quick check** question; the answer is hidden until the learner picks an option. |
+| Hinglish usually uses Hindi as the grammatical frame with English words (mostly nouns and noun phrases) embedded; usage is growing on social media. | Bali et al., "I am borrowing ya mixing?", Microsoft Research India, CodeSwitch workshop 2014, [aclanthology.org/W14-3914.pdf](https://aclanthology.org/W14-3914.pdf); Sengupta et al., *Humanities & Social Sciences Communications* (2024), [nature.com/articles/s41599-024-03058-6](https://www.nature.com/articles/s41599-024-03058-6) | Hindi sentence frame in Roman script, technical terms always in English (and **bold** the first time). |
+| A Hinglish version of a programming problem was understood as well as the English one by Hindi-preferring students (no loss in comprehension). | Bilingual problem specs in intro programming, COMPUTE 2023\*, [dl.acm.org/doi/fullHtml/10.1145/3627217.3627237](https://dl.acm.org/doi/fullHtml/10.1145/3627217.3627237) | Hinglish is safe to use for teaching, as long as the English technical vocabulary is kept (learners need it for interviews and docs). |
+| Adults read non-fiction silently at ~238 wpm (fiction ~260); second-language readers are slower. | Brysbaert, *Journal of Memory and Language* (2019), [doi.org/10.1016/j.jml.2019.104047](https://doi.org/10.1016/j.jml.2019.104047) | We estimate reading time at **200 wpm** (Roman-script Hinglish is slower to read than English). 250–400 words ≈ 2 minutes. |
+| Most web users scan. Chunking (short paragraphs, 50–75 character lines, clear headings, bold keywords, a summary) makes text easier to scan, understand and remember; one user "read the entire article" because it was well chunked. | NN/g, "How Chunking Helps Content Processing", [nngroup.com/articles/chunking](https://www.nngroup.com/articles/chunking/) | 4–5 short paragraphs, ~68ch column, bold terms, a one-line takeaway, a visible progress bar. |
+| Cliffhangers raise arousal; one experiment (N=133) found they did **not** raise enjoyment or intention to continue, while a 2023 reading study (N=475) found they raised desire to read the next part. | Wirz et al., *Psychology of Popular Media* (2022), [PDF](https://sonar.rero.ch/documents/319990/files/2022_Wirz_Role.pdf); *Media Psychology* (2023)\*, [doi.org/10.1080/15213269.2023.2219456](https://doi.org/10.1080/15213269.2023.2219456) | The story itself always **resolves**. The cliffhanger lives only in a short **next-topic teaser** after the takeaway, with a one-click button. |
+
+\* Read through the abstract or published summary only; the others were read in full or in substantial part.
+
+**Default tab decision.** Narratives help most for delayed recall and for learners new to a topic, and analogies help novices more than experts. Most people opening a topic in SysDraw are meeting it for the first time, so the reader opens on **Hinglish Story** when a story exists and the learner has not chosen yet. Once they pick a tab, we remember it (`readMode` in the app's localStorage namespace). Topics without a story always open on Standard.
+
+---
+
+## 2. Story template (≈250–400 words, ~2 min)
+
+| Part | Field | Budget | Purpose |
+|---|---|---|---|
+| Title | `title` | 3–7 words | A desi, specific image ("Samosa ke 6 orders"). |
+| Hook | `hook` | 30–50 words | A concrete problem with stakes, ending on an open question. No definitions yet. |
+| Story | `paras` | 4–5 paragraphs, 40–80 words each | 1) the problem with numbers · 2) the everyday analogy (tapri, dabbawala, Mumbai local, shaadi, kirana, railway counter) · 3) mentor names the concept and its key terms in **bold** · 4) the fix with before/after numbers · 5) the trade-off / a mistake and its fix. |
+| Kya seekha | `kyaSeekha` | 3–5 rows | `[story element, technical term, one-line meaning]`. Makes the analogy explicit. |
+| Where the analogy breaks | `limits` | 1 sentence | Prevents a wrong mental model. |
+| Takeaway | `takeaway` | ≤ 25 words | One sentence a learner can repeat in an interview. |
+| Quick check | `check` | 1 question, 3 options | Retrieval practice; `answer` index + `why`. |
+| Teaser | `teaser` | ≤ 35 words + `next` id | Open loop to the next topic (prefer one that also has a story). |
+
+Word count = hook + paragraphs. `readMinutes` = ceil(total words incl. mapping and check / 200), computed by `scripts/build-stories.js`.
+
+---
+
+## 3. Style rules
+
+1. **Roman script only.** No Devanagari. Spell the way people text: *hai, nahi, kyunki, matlab, toh, bhi*.
+2. **Hindi frame, English tech.** Technical terms stay in English and are **bolded** the first time: load balancer, cache hit, shard key, hydration, INP. Never translate them ("bhaar santulak" is out).
+3. **Short sentences.** One idea per sentence. Paragraphs ≤ 80 words.
+4. **Real numbers.** Every story has a before/after: 300ms → 5ms, 6 requests → 1.
+5. **Technically correct first.** The story must agree with the Standard tab (summary, trade-offs). If the analogy needs a lie to work, pick another analogy.
+6. **Everyday India, no brands or real people.** Chai tapri, dabbawala, Mumbai/Pune local, railway parcel counter, kirana diary, shaadi buffet, cricket, Diwali sale. No company, product, celebrity or creator names. Generic tech names that are the concept itself (Redis, HTTPS) are fine.
+7. **Respectful humour.** Jokes on situations, not on people, regions, accents or jobs. Adults only as helpers (no child workers).
+8. **Resolve the hook.** The problem in the hook is solved before the takeaway.
+9. **One mistake per story.** Show a realistic wrong turn and its fix; this is where trade-offs live.
+10. **Teaser is the only cliffhanger** and always has a button to the next topic.
+
+---
+
+## 4. Recurring cast (original)
+
+- **Riya** — junior developer at *Kulhad Labs*, a small fictional Pune startup that runs a food/chai ordering app. Curious, ships fast, makes the realistic mistake in each story. The learner's stand-in.
+- **Naina di** — senior engineer and Riya's mentor. Calm, says "Yeh hai …" and names the concept, then the trade-off. Turns the analogy into correct vocabulary.
+- **Bablu bhaiya** — runs the chai tapri downstairs (with his helper **Raju**). Street-smart; his tapri solves the same problem the system has. Source of most analogies.
+
+Using the same three people across 215 topics builds familiarity and lets later stories reference earlier ones ("yaad hai patila?").
+
+---
+
+## 5. Reader UI cues (built into the app)
+
+- Full-screen reader with a **Standard | Hinglish Story** switch; the choice is remembered.
+- Reading progress bar at the top, "⏱ 2 min" estimate before the hook.
+- Hook shown as a large card; story in a ~68ch column at 18px; key terms bold.
+- **Kya seekha?** mapping table, **Analogy kahan tootti hai** note, **Takeaway** box.
+- Quick check with options; answer revealed on click with the *why*.
+- Teaser card with **Agli kahani →**, plus Prev/Next within the module and Back to guide.
+
+---
+
+## 6. Checklist (before a story ships)
+
+- [ ] Concept id exists in `data/concepts.json` or `data/frontend-concepts.json`.
+- [ ] Hook + paragraphs = 250–400 words (`node scripts/build-stories.js` checks this).
+- [ ] Hook has stakes and an open question; story resolves it.
+- [ ] Analogy from everyday Indian life; no brands, real people or creator names.
+- [ ] Every technical term in English; first use in **bold**.
+- [ ] Before/after numbers present.
+- [ ] One realistic mistake + fix (trade-off).
+- [ ] Facts match the Standard tab (summary + trade-offs); a second engineer has read it.
+- [ ] 3–5 Kya seekha rows; `limits` names where the analogy breaks.
+- [ ] Takeaway ≤ 25 words.
+- [ ] Quick check: 3 options, one clearly right, `why` explains it.
+- [ ] Teaser ≤ 35 words, `next` points to a real topic (ideally with a story).
