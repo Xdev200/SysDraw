@@ -69,11 +69,11 @@ A second campaign lives beside the existing backend one. Same buildless rules: c
 | `js/frontend-components.js` | `FRONTEND_C` (30 building blocks) and `FRONTEND_CATS` (palette group order + labels). |
 | `js/frontend-icons.js` | 30 isometric icons on `ICON[type]`; reuses existing `dns`/`cdn` (and similar) drawings where the block is the same idea. |
 | `js/frontend-scenarios.js` | Frontend graph rules (merged into `RL`) and `FRONTEND_SCENARIOS` (15, all live). |
-| `data/frontend-syllabus.json` | Copied source. Topic titles come from Shubham / codersoni (@code_baithak); write-ups are the bot's. |
+| `data/frontend-syllabus.json` | Copied source syllabus. |
 | `scripts/build-frontend-concepts.js` | Turns 150 topics into concept cards → `data/frontend-concepts.json` + `data/frontend-concepts.js` (`window.SYSDRAW_FRONTEND_CONCEPTS`). No references/URLs invented. |
 | `js/concepts.js` | Ingests both libraries. `COMPONENT_CONCEPTS` gains frontend maps. `forComponent` falls back to the component blurb when unmapped. |
 | `js/game.js` | Campaign, daily, unlocks, and tier-completion badges are track-scoped via `campaignScenarios()`. XP, levels, streaks, placed/wires/sims, and shared badges stay global. Frontend-only badges sit in the same `ACH` list with a `visible()` predicate. |
-| `js/app.js` | Track switcher in the header; `renderPalette()` grouped for frontend; 📚 Learn view; credit line on the frontend Learn / campaign footer. |
+| `js/app.js` | Track switcher in the header; `renderPalette()` grouped for frontend; 📚 Learn view. |
 
 ## Data shapes
 ```js
@@ -93,7 +93,7 @@ Concept.related   = other topic ids in the same module
 Concept.links     = []                       // do not invent URLs
 Concept.whenToUse = ''                       // not in the syllabus; omitted on the card
 Concept.other     = tradeoffs[]              // unprefixed prose → "Trade-offs" list
-SYSDRAW_FRONTEND_CONCEPTS = {source, credit, moduleOrder, modules:[{id,sectionNumber,week,title,summary,topicIds}], count, concepts}
+SYSDRAW_FRONTEND_CONCEPTS = {source, moduleOrder, modules:[{id,sectionNumber,week,title,summary,topicIds}], count, concepts}
 
 // frontend scenario (same fields as backend + track)
 {id:'fb1', track:'frontend', tier, title, type:'build'|'incident',
@@ -125,7 +125,7 @@ SYSDRAW_FRONTEND_CONCEPTS = {source, credit, moduleOrder, modules:[{id,sectionNu
 ## UX
 - Header segmented control: **Backend** | **Frontend**. Changing it re-renders the palette, swaps the campaign, and opens the first unsolved playable scenario of that track (progress of the other track is kept).
 - Palette: 30 blocks grouped by category (Client, State & data, Edge & delivery, API, Realtime, Media, Security, Platform, Observability).
-- Learn: 10 modules in `moduleOrder` (roadmap, not PDF section order). Search filters titles/summaries. Click a topic to open its concept card. Footer credit names Shubham / codersoni (@code_baithak) for the topic list.
+- Learn: 10 modules in `moduleOrder` (roadmap, not PDF section order). Search filters titles/summaries. Click a topic to open its concept card.
 - Shared XP / levels / streak / daily (daily pool = current track). Backend and frontend stars both count toward Star Collector.
 - Badge namespace: existing backend tier/theme badges stay scoped to backend scenarios. New frontend badges (and any frontend themes) are scoped to frontend scenarios and only visible when that content is live.
 

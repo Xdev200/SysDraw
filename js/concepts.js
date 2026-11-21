@@ -45,6 +45,5 @@ const Concepts={byId:{},source:null,ready:null,
   get(id){return id&&this.byId[id]||null},
   forComponent(t){return this.get(COMPONENT_CONCEPTS[t])},
   count(){return Object.keys(this.byId).length},
-  frontendModules(){const d=window.SYSDRAW_FRONTEND_CONCEPTS;return d&&d.modules||[]},
-  credit(){return (window.SYSDRAW_FRONTEND_CONCEPTS&&window.SYSDRAW_FRONTEND_CONCEPTS.credit)||''}};
+  frontendModules(){const d=window.SYSDRAW_FRONTEND_CONCEPTS;return d&&d.modules||[]}};
 Concepts.load();

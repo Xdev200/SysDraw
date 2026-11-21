@@ -12,8 +12,6 @@ function bindTrackScenarios(){
 }
 bindTrackScenarios();
 
-const FRONTEND_CREDIT='Topic titles and the 10 category names come from the Frontend System Design PDF by Shubham / codersoni (@code_baithak). Summaries and practice write-ups were added for this site.';
-
 function defaultTrack(){
   const h=location.hash||'';
   if(/^#(show=|selftest)/.test(h)){

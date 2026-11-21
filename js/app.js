@@ -191,7 +191,6 @@ function showLearn(){
       h+=`</details>`;
     });
     if(!any)h+=`<p class=mut>No topics match “${esc(q)}”.</p>`;
-    h+=`<p class=credit>${esc(typeof FRONTEND_CREDIT!=='undefined'?FRONTEND_CREDIT:Concepts.credit())}</p>`;
   }else{
     const all=Object.values(Concepts.byId).filter(c=>!String(c.id).startsWith('fsd-')).sort((a,b)=>a.title.localeCompare(b.title));
     h+=`<p class=mut>${all.length} backend concepts. Switch to the Frontend track to study the 10-module roadmap.</p>`;
@@ -214,7 +213,6 @@ function showCampaign(){const d=dailyScenario();const list=typeof campaignScenar
  const customs=P.custom.filter(x=>!x.track||x.track===(typeof curTrack!=='undefined'?curTrack:'backend'));
  h+=`<div class=tierRow><h3><span class="badge t-Custom">Custom</span> <span class=mut>Your own scenarios ${isPro()?'':'(Pro)'}</span></h3><div class=trk>`+customs.map(s=>`<div class="mn${(P.best[s.id]||{}).stars?' done':''}" onclick="openScenario('${s.id}')"><div>${iconSVG('micro',34)}</div><div class=ti>${esc(s.title)}</div><div class=st>${starStr((P.best[s.id]||{}).stars||0)}</div></div><div class=conn></div>`).join('')+`<div class=mn onclick="showCustom()"><div style="font-size:30px">➕</div><div class=ti>Create scenario ${isPro()?'':'💎'}</div></div></div></div>`;
  h+=`<p><button onclick="freeBuild();closeModal()">🧪 Free build sandbox</button></p>`;
- if(typeof curTrack!=='undefined'&&curTrack==='frontend')h+=`<p class=credit>${esc(typeof FRONTEND_CREDIT!=='undefined'?FRONTEND_CREDIT:Concepts.credit())}</p>`;
  modal(h)}
 function showPricing(reason){if(!CONFIG.PRO_ENABLED)return;const C$=CONFIG.CURRENCY;
  let h=`<div style="text-align:center"><h1>💎 Upgrade to SysDraw Pro</h1><p class=mut>${reason?`<b style="color:var(--gold)">${esc(reason)}</b> · `:''}Master system design interviews with every scenario, unlimited hints and model answers.</p></div>

@@ -19,7 +19,7 @@ No build step and no server. Open `index.html` in any modern browser and it work
 
 ### Tracks
 - A **Backend | Frontend** switch in the header. Each track has its own palette, campaign, and track-scoped badges. XP, levels, and streaks are shared. The choice is saved in `localStorage`.
-- 📚 **Learn** on the Frontend track shows the 10 modules in roadmap order (150 topics, searchable). Click a topic for its card. A short credit in the Learn / campaign footer names Shubham / codersoni (`@code_baithak`) for the topic list; summaries and practice write-ups were added for this site and are not copied from the PDF.
+- 📚 **Learn** on the Frontend track shows the 10 modules in roadmap order (150 topics, searchable). Click a topic for its card.
 
 ![Frontend](frontend.png)
 

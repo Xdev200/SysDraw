@@ -2,9 +2,7 @@
   "track": "Frontend System Design",
   "version": "1.0",
   "source": {
-    "name": "Frontend System Design",
-    "author": "Shubham / codersoni",
-    "note": "Topic titles and the 10 category names are taken from the Frontend System Design PDF by Shubham / codersoni (also circulated as @code_baithak). The PDF lists 150 subtopics across 10 categories as a structured roadmap for Senior Frontend Engineer / SDE-2 / SDE-3 interview preparation. It does not include topic summaries, trade-offs, practice-problem write-ups, or building-block definitions. Module order follows a 10-week study roadmap (browser first; then rendering, state, and APIs; then performance, networking, and architecture; then security and testing; then real-world designs). Original section numbers are preserved so they can be matched to the PDF. Summaries, trade-offs, practice-problem requirements, good-answer notes, and building blocks are standard expert explanations added for practice, not text copied from the PDF."
+    "name": "Frontend System Design"
   },
   "moduleOrder": [
     "07-browser-ui-architecture",
