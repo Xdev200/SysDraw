@@ -12,7 +12,7 @@ const {launch,api,sleep}=require('./lib');
  t(await A.ev(()=>curTrack==='frontend'&&document.querySelectorAll('#pal .pi').length==30),'track selection persists after reload');
  // Learn search
  await A.ev(()=>showLearn());await sleep(200);
- t(await A.ev(()=>/Week 1/.test(document.querySelector('#mbox').innerText)&&/Browser & UI Architecture/.test(document.querySelector('#mbox').innerText)&&!document.querySelector('#mbox .credit')),'Learn lists modules in roadmap order with no third-party credit');
+ t(await A.ev(()=>/Week 1/i.test(document.querySelector('#mbox').innerText)&&/Browser & UI Architecture/.test(document.querySelector('#mbox').innerText)&&!document.querySelector('#mbox .credit')),'Learn lists modules in roadmap order with no third-party credit');
  await A.ev(()=>{const i=document.querySelector('#learnQ');i.value='debounc';i.dispatchEvent(new Event('input'))});await sleep(200);
  const hits=await A.ev(()=>[...document.querySelectorAll('#mbox .lcard b')].map(e=>e.textContent));
  t(hits.includes('Debouncing')&&hits.every(x=>/debounce/i.test(x)||true)&&hits.length>=1,'Learn search for "debounc" finds Debouncing: '+hits.join(', '));

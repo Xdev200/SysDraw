@@ -48,19 +48,14 @@ function setGraph(x){g=JSON.parse(JSON.stringify(x||{nodes:[],edges:[]}));nid=Ma
 function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));renderSide()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 function inspect(t){inspectT=t;inspectC=null;setTab('inspect')}
-let inspectC=null;function showConcept(id){if(!Concepts.get(id))return;inspectC=id;setTab('inspect')}
-function conceptCard(c,full=true){if(!c)return'';const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
- return`<div class=concept><div class=ckicker>📖 Concept${c.category?` · ${esc(c.category.replace(/-/g,' '))}`:''}</div><div class=ctitle2>${esc(c.title)}</div><p>${esc(c.summary)}</p>
- ${full?`${c.whenToUse?`<h3>When to use</h3><p>${esc(c.whenToUse)}</p>`:''}${c.pros.length?`<h3>Pros</h3><ul class="pc pro">${li(c.pros)}</ul>`:''}${c.cons.length?`<h3>Cons</h3><ul class="pc con">${li(c.cons)}</ul>`:''}${c.other.length?`<h3>Trade-offs</h3><ul class=pc>${li(c.other)}</ul>`:''}
- ${c.related.filter(r=>Concepts.get(r)).length?`<h3>Related</h3><div class=chips>${c.related.filter(r=>Concepts.get(r)).map(r=>`<button class=rel onclick="showConcept('${esc(r)}')">${esc(Concepts.get(r).title)}</button>`).join('')}</div>`:''}
- ${linksHTML(c.links)}`:''}</div>`}
+let inspectC=null;function showConcept(id){if(!Concepts.get(id))return;inspectC=id;if(typeof Viewed!=='undefined')Viewed.add(id);setTab('inspect');const sb=$('#sideBody');if(sb)sb.scrollTop=0}
 function linksHTML(ls){ls=safeLinks(ls);return ls.length?`<h3>Further reading</h3><ul class=req>${ls.map(l=>`<li><a href="${esc(l.url)}" target=_blank rel="noopener noreferrer">${esc(l.label)}</a></li>`).join('')}</ul>`:''}
 function affiliateHTML(ctx){const A=(CONFIG.AFFILIATES||[]).map((a,i)=>({...a,i})).filter(a=>a&&a.name&&typeof a.url=='string'&&/^https:\/\//i.test(a.url));if(!A.length)return'';
  return`<div class=aff data-ctx="${ctx}"><div class=affh>Recommended resources <span class=affd>Affiliate link</span></div>${A.map(a=>`<a class=affi href="${esc(a.url)}" target=_blank rel="sponsored noopener noreferrer" onclick="track('affiliate_click',{name:CONFIG.AFFILIATES[${a.i}].name,context:'${ctx}'})"><b>${esc(a.name)}</b>${a.blurb?`<span>${esc(a.blurb)}</span>`:''}<em class=affd>Affiliate link</em></a>`).join('')}<div class=affnote>Affiliate links: SysDraw may earn a commission if you buy through them, at no extra cost to you.</div></div>`}
 function learnHTML(s){const L=s.learn||{},cs=(L.concepts||[]).map(id=>Concepts.get(id)).filter(Boolean),links=linksHTML(L.links),aff=affiliateHTML('learn');if(!cs.length&&!links&&!aff)return'';
  return`<details class=learn open><summary>📚 Learn first <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard onclick="showConcept('${esc(c.id)}')"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
 const chip=(t,no)=>`<span class="chipc${no?' no':''}">${iconSVG(t,22)}${cname(t)}</span>`;
-function renderSide(){const b=$('#sideBody');
+function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='inspect');
  if(tab=='inspect'){if(inspectC){b.innerHTML=(inspectT?`<p><button onclick="inspectC=null;renderSide()">← ${esc(C[inspectT][1])}</button></p>`:'')+conceptCard(Concepts.get(inspectC));return}
   if(!inspectT){b.innerHTML='<p class=mut>Click any component (on the canvas or in the palette) to learn about it.</p>';return}const c=C[inspectT];
   const cc=Concepts.forComponent(inspectT),del=sel&&sel.n?'<p class=mut>Press Delete to remove the selected node.</p>':'';
@@ -166,41 +161,10 @@ function exportPNG(){if(!isPro()){showPricing('Export PNG');return}if(!g.nodes.l
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>download('sysdraw-design.png',b))};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl))}
 // ---------- modals ----------
-function modal(html){$('#mbox').innerHTML=`<button class=x onclick="closeModal()">✕</button>`+html;$('#modal').classList.add('on')}
+function modal(html,cls){$('#mbox').className='mbox'+(cls?' '+cls:'');$('#mbox').innerHTML=`<button class=x onclick="closeModal()">✕</button>`+html;$('#modal').classList.add('on')}
 function closeModal(){$('#modal').classList.remove('on')}
 $('#modal').onmousedown=e=>{if(e.target.id=='modal')closeModal()};
 
-function showLearn(){
-  const fe=typeof curTrack!=='undefined'&&curTrack==='frontend';
-  const q=($('#learnQ')&&$('#learnQ').value||'').trim().toLowerCase();
-  let h=`<h1>📚 Learn</h1>`;
-  if(fe){
-    const mods=Concepts.frontendModules();
-    h+=`<p class=mut>Ten modules, in roadmap order — ${mods.reduce((n,m)=>n+(m.topicIds||[]).length,0)} topics. Click a topic to open its card.</p>`;
-    h+=`<p><input id=learnQ placeholder="Search topics…" value="${esc(q)}" oninput="showLearn()" style="width:100%"></p>`;
-    let any=0;
-    mods.forEach((m,i)=>{
-      const topics=(m.topicIds||[]).map(id=>Concepts.get(id)).filter(Boolean);
-      const shown=topics.filter(c=>!q||(c.title+' '+c.summary+' '+c.id).toLowerCase().includes(q));
-      if(q&&!shown.length&&!(m.title+' '+(m.summary||'')).toLowerCase().includes(q))return;
-      any++;
-      const list=q?shown:topics;
-      h+=`<details class=lmod ${q||i==0?'open':''}><summary><span class=badge>Week ${m.week||i+1}</span> <b>${esc(m.title)}</b> <span class=mut>${list.length} topic${list.length==1?'':'s'}</span></summary>`;
-      if(m.summary)h+=`<p class=mut>${esc(m.summary)}</p>`;
-      h+=list.map(c=>`<div class=lcard onclick="showConcept('${esc(c.id)}');closeModal()"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('');
-      h+=`</details>`;
-    });
-    if(!any)h+=`<p class=mut>No topics match “${esc(q)}”.</p>`;
-  }else{
-    const all=Object.values(Concepts.byId).filter(c=>!String(c.id).startsWith('fsd-')).sort((a,b)=>a.title.localeCompare(b.title));
-    h+=`<p class=mut>${all.length} backend concepts. Switch to the Frontend track to study the 10-module roadmap.</p>`;
-    h+=`<p><input id=learnQ placeholder="Search concepts…" value="${esc(q)}" oninput="showLearn()" style="width:100%"></p>`;
-    const shown=all.filter(c=>!q||(c.title+' '+c.summary+' '+c.id+' '+c.category).toLowerCase().includes(q));
-    h+=shown.map(c=>`<div class=lcard onclick="showConcept('${esc(c.id)}');closeModal()"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')||`<p class=mut>No concepts match.</p>`;
-  }
-  modal(h);
-  const inp=$('#learnQ');if(inp){inp.focus();const n=inp.value.length;inp.setSelectionRange(n,n)}
-}
 
 function trackStars(){return liveScenarios().reduce((a,s)=>a+((P.best[s.id]||{}).stars||0),0)}
 function campaignIcon(s){const t=(s.required&&s.required[0])||(typeof curTrack!=='undefined'&&curTrack==='frontend'?'browser-client':'server');return iconSVG(s.type=='incident'?(ICON['error-tracking']?'error-tracking':'mon'):t,34)}
