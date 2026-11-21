@@ -4,7 +4,7 @@ const Onboarding={
   steps:[
     {id:'drag',title:'Drag a component',body:'Grab any component from the palette and drop it onto the canvas.',
      anchor:()=>document.querySelector('#pal'),place:'left',done:o=>g.nodes.length>o.base.nodes},
-    {id:'connect',title:'Connect two components',body:'Drag from the <b style="color:#7aa2ff">blue port</b> on the right edge of a node and drop it on another node to draw an arrow. (Add a second component first if you need one.)',
+    {id:'connect',title:'Connect two components',body:'Drag from the <b class=port-word>blue port</b> on the right edge of a node and drop it on another node to draw an arrow. (Add a second component first if you need one.)',
      anchor:()=>{const ps=document.querySelectorAll('#ng .port');return ps.length?ps[0]:document.querySelector('#wrap')},place:'below',done:o=>g.edges.length>o.base.edges},
     {id:'check',title:'Check your design',body:'Press <b>Check design</b> to grade it against the scenario. Stuck? <b>💡 Hint</b> reveals what\'s missing.',
      anchor:()=>document.querySelector('#chk'),place:'below',done:o=>o.checked}

@@ -156,8 +156,8 @@ function exportJSON(){download('sysdraw-design.json',new Blob([JSON.stringify({s
 function exportPNG(){if(!isPro()){showPricing('Export PNG');return}if(!g.nodes.length)return;
  const xs=g.nodes.map(n=>n.x),ys=g.nodes.map(n=>n.y),x0=Math.min(...xs)-30,y0=Math.min(...ys)-30,w=Math.max(...xs)+W+30-x0,h=Math.max(...ys)+H+30-y0;
  const cl=svg.cloneNode(true);cl.querySelector('#dg').innerHTML='';cl.querySelector('#vp').removeAttribute('transform');cl.setAttribute('viewBox',`${x0} ${y0} ${w} ${h}`);cl.setAttribute('width',w*2);cl.setAttribute('height',h*2);cl.setAttribute('xmlns',NS);
- const st=document.createElementNS(NS,'style');st.textContent='.node rect{fill:#1a1f2d;stroke:#3a4360;stroke-width:1.5}.node text{fill:#e6e8ee;font:600 13px system-ui,sans-serif}.port,.ehit{display:none}.edge{stroke:#6b7699;stroke-width:2;fill:none;marker-end:url(#ar)}';
- cl.prepend(st);cl.querySelector('defs').insertAdjacentHTML('beforeend',$('#gdefs').innerHTML);cl.insertAdjacentHTML('afterbegin',`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#0f1117"/>`);
+ const st=document.createElementNS(NS,'style');st.textContent='.node rect{fill:#fff;stroke:#111;stroke-width:2.5}.node text{fill:#111;font:700 13px system-ui,sans-serif}.port,.ehit{display:none}.edge{stroke:#111;stroke-width:2.5;fill:none;marker-end:url(#ar)}#ar path{fill:#111}';
+ cl.prepend(st);cl.querySelector('defs').insertAdjacentHTML('beforeend',$('#gdefs').innerHTML);cl.insertAdjacentHTML('afterbegin',`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#F7F4EE"/>`);
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>download('sysdraw-design.png',b))};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl))}
 // ---------- modals ----------
@@ -168,7 +168,7 @@ $('#modal').onmousedown=e=>{if(e.target.id=='modal')closeModal()};
 
 function trackStars(){return liveScenarios().reduce((a,s)=>a+((P.best[s.id]||{}).stars||0),0)}
 function campaignIcon(s){const t=(s.required&&s.required[0])||(typeof curTrack!=='undefined'&&curTrack==='frontend'?'browser-client':'server');return iconSVG(s.type=='incident'?(ICON['error-tracking']?'error-tracking':'mon'):t,34)}
-function showCampaign(){const d=dailyScenario();const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;let h=`<h1>🗺 Campaign</h1><p class=mut>${trackStars()} / ${liveScenarios().length*3} stars · Solve scenarios to unlock the next. ⭐ Gold border = today's daily challenge.</p>`;
+function showCampaign(){const d=dailyScenario();const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;let h=`<h1>🗺 Campaign</h1><p class=mut>${trackStars()} / ${liveScenarios().length*3} stars · Solve scenarios to unlock the next. Orange outline = today's daily challenge.</p>`;
  TIERS.forEach(t=>{const ss=list.filter(s=>s.tier==t),done=ss.filter(s=>(P.best[s.id]||{}).stars>0).length;
   if(!tierLive(t)){h+=`<div class="tierRow soonRow"><h3><span class="badge t-${t}">${t}</span> <span class="badge soon">🚧 Coming soon</span> <span class=mut>${ss.length} scenarios in the works</span></h3><div class=trk>`+ss.map((s,i)=>(i?'<div class=conn></div>':'')+`<div class="mn soon" onclick="toast('🚧 Coming soon','${t} scenarios are on the way.')"><span class=lk>🚧</span><div>${campaignIcon(s)}</div><div class=ti>${s.type=='incident'?'🚨 ':''}${esc(s.title)}</div><div class="mut" style="font-size:11.5px">Coming soon</div></div>`).join('')+`</div></div>`;return}
   h+=`<div class=tierRow><h3><span class="badge t-${t}">${t}</span> <span class=mut>${done}/${ss.length} solved · ${TIER_XP[t]} XP each</span></h3><div class=trk>`+ss.map((s,i)=>{const b=P.best[s.id]||{},pl=proLocked(s),pu=progressUnlocked(s);
@@ -179,7 +179,7 @@ function showCampaign(){const d=dailyScenario();const list=typeof campaignScenar
  h+=`<p><button onclick="freeBuild();closeModal()">🧪 Free build sandbox</button></p>`;
  modal(h)}
 function showPricing(reason){if(!CONFIG.PRO_ENABLED)return;const C$=CONFIG.CURRENCY;
- let h=`<div style="text-align:center"><h1>💎 Upgrade to SysDraw Pro</h1><p class=mut>${reason?`<b style="color:var(--gold)">${esc(reason)}</b> · `:''}Master system design interviews with every scenario, unlimited hints and model answers.</p></div>
+ let h=`<div style="text-align:center"><h1>💎 Upgrade to SysDraw Pro</h1><p class=mut>${reason?`<b class=why>${esc(reason)}</b> · `:''}Master system design interviews with every scenario, unlimited hints and model answers.</p></div>
  <div class=plans>${CONFIG.PRICING.map(p=>`<div class="plan${p.featured?' feat':''}">${p.featured?'<div class=tag>BEST VALUE</div>':''}<b>${p.name}</b><div class=price>${C$}${p.price}<small> ${p.per}</small></div><p class=mut style="font-size:12.5px">${p.note}</p>
   <ul class=req style="font-size:12.5px;margin-bottom:14px">${CONFIG.PRO_FEATURES.slice(0,4).map(f=>`<li>${f}</li>`).join('')}</ul><button class="${p.featured?'gold':'pri'}" onclick="checkout('${p.id}')">Choose ${p.name}</button></div>`).join('')}</div>
  <table class=cmp><tr><th>Feature</th><th>Free</th><th>Pro</th></tr>
@@ -195,7 +195,7 @@ async function applyLicense(){const ok=await activateLicense($('#licIn').value);
 function showProfile(){const L=levelOf(P.xp);
  modal(`<h1>👤 Your profile</h1><p class=mut>${CONFIG.PRO_ENABLED?(P.pro?'💎 Pro member · ':'Free plan · '):''}Level ${L.i+1}: <b style="color:var(--txt)">${L.title}</b></p>
  <div class=bigxp><i style="width:${L.pct*100}%"></i></div><div class=mut style="font-size:12px">${P.xp} XP${L.next?` · ${L.next-P.xp} XP to ${LEVELS[L.i+1][1]}`:' · max level!'}</div>
- <div class=chips style="margin-top:10px">${LEVELS.map((l,i)=>`<span class=chipc style="padding:3px 10px;${i<=L.i?'background:#312e81':''}">${i<=L.i?'✔':'○'} ${l[1]} <span class=mut>${l[0]}</span></span>`).join('')}</div>
+ <div class=chips style="margin-top:10px">${LEVELS.map((l,i)=>`<span class="chipc lv${i<=L.i?' on':''}">${i<=L.i?'✔':'○'} ${l[1]} <span class=mut>${l[0]}</span></span>`).join('')}</div>
  <div class=pgrid><div class=pstat><b>${P.solves}</b>Scenarios solved</div><div class=pstat><b>⭐ ${totalStars()}</b>Stars</div><div class=pstat><b>🔥 ${P.streak}</b>Day streak (best ${P.bestStreak})</div><div class=pstat><b>${visibleAch().filter(a=>P.ach[a[0]]).length}/${visibleAch().length}</b>Badges</div>
  <div class=pstat><b>${P.placed}</b>Components placed</div><div class=pstat><b>${P.wires}</b>Connections</div><div class=pstat><b>${P.totalHints}</b>Hints used</div><div class=pstat><b>${P.sims}</b>Simulations</div></div>
  <h3>Achievements</h3><div class=achs>${visibleAch().map(([id,ic,n,d])=>`<div class="ach${P.ach[id]?'':' off'}"><div class=ai>${ic}</div><b>${n}</b><div class=mut>${d}</div></div>`).join('')}</div>
