@@ -103,7 +103,9 @@ js/onboarding.js         first-run coach marks
 js/app.js                editor, side panel, Learn, modals, import/export, dev hooks
 data/concepts.json|.js   backend concept data (.js is generated)
 data/frontend-syllabus.json, data/frontend-concepts.json|.js
-scripts/build-concepts.js, scripts/build-frontend-concepts.js
+data/stories.json|.js    Hinglish stories (.js is generated)
+ebook/SysDraw-Learning-Guide.pdf  compiled learning guide (regenerated; not deployed)
+scripts/build-concepts.js, scripts/build-frontend-concepts.js, scripts/build-stories.js, scripts/build-ebook.js
 tests/e2e/               Puppeteer tests + serve.js (Vercel-like static server) (dev only)
 vercel.json, .vercelignore  static deploy config
 NOTES-MVP.md             module and data-shape notes for the MVP
@@ -112,7 +114,7 @@ NOTES-MVP.md             module and data-shape notes for the MVP
 ## Deploying (Vercel, static)
 - Nothing to build: no root `package.json`, so Vercel serves the repo root as static files (`vercel.json` sets `framework: null`, `outputDirectory: "."`).
 - `vercel.json` adds security headers and a CSP. It allows inline scripts/styles (the UI uses inline handlers) and `data:`/`blob:` images (PNG export); `connect-src 'self'` must be widened if you point `ANALYTICS.handler` at a third-party endpoint.
-- `.vercelignore` keeps `tests/`, `scripts/`, the docs and screenshots out of the upload.
+- `.vercelignore` keeps `tests/`, `scripts/`, `ebook/`, the docs and screenshots out of the upload.
 - Preview locally the way Vercel will serve it: `node tests/e2e/serve.js 3000` → http://localhost:3000.
 - Deploy when ready with `vercel` (preview) / `vercel --prod`. Not deployed yet.
 
@@ -129,3 +131,15 @@ NOTES-MVP.md             module and data-shape notes for the MVP
 Topics open in a full-screen reader with a **Standard | Hinglish Story** switch (choice saved as `readMode`). Stories live in `data/stories.json`; run `node scripts/build-stories.js` to validate them and regenerate `data/stories.js`. Writing rules, template and cast: [STORY-GUIDE.md](STORY-GUIDE.md).
 
 ![Story reader](story-reader.png)
+
+## Learning guide (ebook)
+
+A printable 6×9 in PDF compiles every concept card, every Hinglish story written so far, and every practice problem, reading the same `data/` and campaign files the app uses (no parallel copy).
+
+```
+node scripts/build-ebook.js
+```
+
+Writes `ebook/SysDraw-Learning-Guide.pdf`. Rebuild weekly as new stories land. The file is kept out of the Vercel deploy (see `.vercelignore`). Needs the Puppeteer install under `tests/e2e/` and Chrome (`CHROME=/path/to/chrome` to override).
+
+
