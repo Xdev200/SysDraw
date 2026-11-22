@@ -8,3 +8,5 @@ README.md
 .git/
 STORY-GUIDE.md
 data/stories.json
+ebook/
+ebook-preview-*.png

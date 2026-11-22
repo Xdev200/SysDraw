@@ -1,0 +1,871 @@
+#!/usr/bin/env node
+/**
+ * Build ebook/SysDraw-Learning-Guide.pdf from the SysDraw learning data.
+ * Source of truth: data/*.json plus campaign scenario files. No copied prose.
+ *
+ *   node scripts/build-ebook.js
+ */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const { execFileSync } = require('child_process');
+
+const ROOT = path.resolve(__dirname, '..');
+const EBOOK_DIR = path.join(ROOT, 'ebook');
+const BUILD_DIR = path.join(EBOOK_DIR, 'build');
+const OUT_PDF = path.join(EBOOK_DIR, 'SysDraw-Learning-Guide.pdf');
+const PUPPETEER = path.join(ROOT, 'tests/e2e/node_modules/puppeteer-core');
+const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
+const SOLUTIONS = path.join(ROOT, 'tests/e2e/solutions.js');
+
+const TRIM = { w: '6in', h: '9in' };
+const MARGIN = { top: '0.72in', bottom: '0.68in', left: '0.68in', right: '0.62in' };
+const FORBIDDEN = [/shubham/i, /codersoni/i, /code[_\s-]?baithak/i];
+
+const BACKEND_GROUPS = [
+  ['foundations', 'Foundations'],
+  ['networking', 'Networking'],
+  ['data-storage', 'Data storage'],
+  ['scaling-reliability', 'Scaling & reliability'],
+  ['distributed-systems', 'Distributed systems'],
+  ['architecture-patterns', 'Architecture patterns']
+];
+
+function fontUrl(p) {
+  return 'file://' + encodeURI(p).replace(/#/g, '%23');
+}
+const FONT = {
+  serifReg: fontUrl('/usr/share/fonts/truetype/sand-box/custom/Source Serif Pro/SourceSerifPro-Regular.ttf'),
+  serifIt:  fontUrl('/usr/share/fonts/truetype/sand-box/custom/Source Serif Pro/SourceSerifPro-It.ttf'),
+  serifSb:  fontUrl('/usr/share/fonts/truetype/sand-box/custom/Source Serif Pro/SourceSerifPro-Semibold.ttf'),
+  serifBd:  fontUrl('/usr/share/fonts/truetype/sand-box/custom/Source Serif Pro/SourceSerifPro-Bold.ttf'),
+  sansReg:  fontUrl('/usr/share/fonts/truetype/sand-box/custom/Source Sans Pro/SourceSansPro-Regular.ttf'),
+  sansIt:   fontUrl('/usr/share/fonts/truetype/sand-box/custom/Source Sans Pro/SourceSansPro-It.ttf'),
+  sansSb:   fontUrl('/usr/share/fonts/truetype/sand-box/custom/Source Sans Pro/SourceSansPro-Semibold.ttf'),
+  sansBd:   fontUrl('/usr/share/fonts/truetype/sand-box/custom/Source Sans Pro/SourceSansPro-Bold.ttf'),
+  display:  fontUrl('/usr/share/fonts/truetype/sand-box/google/Fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf'),
+  displayIt:fontUrl('/usr/share/fonts/truetype/sand-box/google/Fraunces/Fraunces-Italic-VariableFont_SOFT,WONK,opsz,wght.ttf')
+};
+
+function readJson(rel) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+}
+function gitShort() {
+  try {
+    return execFileSync('git', ['-C', ROOT, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
+  } catch { return 'unknown'; }
+}
+function editionDate(d = new Date()) {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function inlineBold(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+
+function css() {
+  const raw = fs.readFileSync(path.join(__dirname, 'ebook-styles.css'), 'utf8');
+  return raw
+    .replaceAll('__SERIF_REG__', FONT.serifReg)
+    .replaceAll('__SERIF_IT__', FONT.serifIt)
+    .replaceAll('__SERIF_SB__', FONT.serifSb)
+    .replaceAll('__SERIF_BD__', FONT.serifBd)
+    .replaceAll('__SANS_REG__', FONT.sansReg)
+    .replaceAll('__SANS_IT__', FONT.sansIt)
+    .replaceAll('__SANS_SB__', FONT.sansSb)
+    .replaceAll('__SANS_BD__', FONT.sansBd)
+    .replaceAll('__DISP_IT__', FONT.displayIt)
+    .replaceAll('__DISP__', FONT.display);
+}
+
+function loadCampaign() {
+  const ctx = { console };
+  vm.createContext(ctx);
+  const tail = `;
+    this.BACKEND_C=BACKEND_C; this.FRONTEND_C=FRONTEND_C;
+    this.BACKEND_SCENARIOS=BACKEND_SCENARIOS; this.FRONTEND_SCENARIOS=FRONTEND_SCENARIOS;
+    this.FRONTEND_SOLUTIONS=FRONTEND_SOLUTIONS; this.RL=RL;
+  `;
+  const src = [
+    fs.readFileSync(path.join(ROOT, 'js/components.js'), 'utf8'),
+    fs.readFileSync(path.join(ROOT, 'js/frontend-components.js'), 'utf8'),
+    fs.readFileSync(path.join(ROOT, 'js/scenarios.js'), 'utf8'),
+    fs.readFileSync(path.join(ROOT, 'js/frontend-scenarios.js'), 'utf8'),
+    tail
+  ].join('\n');
+  vm.runInContext(src, ctx, { timeout: 15000, filename: 'campaign.js' });
+  let backendSolutions = {};
+  try { backendSolutions = require(SOLUTIONS); } catch (e) { /* optional */ }
+  return {
+    BACKEND_C: ctx.BACKEND_C, FRONTEND_C: ctx.FRONTEND_C,
+    backend: ctx.BACKEND_SCENARIOS, frontend: ctx.FRONTEND_SCENARIOS,
+    feSolutions: ctx.FRONTEND_SOLUTIONS, beSolutions: backendSolutions, RL: ctx.RL
+  };
+}
+
+function compName(id, Cmaps) {
+  const c = (Cmaps.BACKEND_C && Cmaps.BACKEND_C[id]) || (Cmaps.FRONTEND_C && Cmaps.FRONTEND_C[id]);
+  if (c && c[1]) return String(c[1]).replace(/ \(.+\)$/, '');
+  return id;
+}
+function topicTitle(id, byId) {
+  return (byId.get(id) || {}).title || id;
+}
+
+const BE_LAYER = {
+  client:0,mobile:0,dns:1,cdn:1,rl:2,lb:2,gw:2,server:3,micro:3,auth:3,
+  queue:4,worker:4,cache:4,search:4,mon:4,sql:5,nosql:5,replica:5,s3:5
+};
+const FE_LAYER = {
+  'browser-client':0,dns:1,'service-worker':1,'edge-functions':1,cdn:2,'image-cdn':2,
+  bff:3,'api-gateway':3,'load-balancer':3,'reverse-proxy':3,
+  'websocket-server':4,'sse-endpoint':4,'auth-service':4,'identity-provider':4,
+  'rest-api':5,'graphql-layer':5,'search-service':5,'notification-service':5,
+  'upload-service':5,'presence-service':5,'video-streaming':5,
+  'state-store':6,'client-cache':6,'origin-cache':6,'web-worker':6,'feature-flags':6,analytics:6,
+  'object-storage':7
+};
+function layerOf(t){ return t in BE_LAYER ? BE_LAYER[t] : (t in FE_LAYER ? FE_LAYER[t] : 3); }
+function nodeFill(t) {
+  const client = new Set(['client','mobile','browser-client']);
+  const edge = new Set(['dns','cdn','lb','gw','image-cdn','bff','api-gateway','load-balancer','reverse-proxy','edge-functions']);
+  const data = new Set(['sql','nosql','replica','s3','cache','search','object-storage','client-cache','origin-cache','state-store']);
+  const sec = new Set(['auth','auth-service','identity-provider','rl']);
+  if (client.has(t)) return { fill:'#E9A08A', ink:'#111' };
+  if (sec.has(t)) return { fill:'#D9663E', ink:'#fff' };
+  if (edge.has(t)) return { fill:'#2343D8', ink:'#fff' };
+  if (data.has(t)) return { fill:'#44D98A', ink:'#111' };
+  return { fill:'#F1DBB5', ink:'#111' };
+}
+function rectExit(r, tx, ty) {
+  const cx = r.x + r.w/2, cy = r.y + r.h/2;
+  const dx = tx-cx, dy = ty-cy;
+  if (dx===0 && dy===0) return {x:cx,y:cy};
+  const hx=r.w/2, hy=r.h/2;
+  const sx = dx===0 ? Infinity : hx/Math.abs(dx);
+  const sy = dy===0 ? Infinity : hy/Math.abs(dy);
+  const t = Math.min(sx,sy);
+  return {x:cx+dx*t, y:cy+dy*t};
+}
+function normalizeGraph(raw, kind) {
+  if (!raw) return null;
+  if (kind==='start' && raw.nodes && raw.edges) {
+    return { nodes: raw.nodes.map(n=>({id:n.id,t:n.t,x:n.x,y:n.y})), edges: raw.edges.map(e=>({a:e.a,b:e.b})) };
+  }
+  if (kind==='fe' && raw.nodes && raw.edges) {
+    return { nodes: raw.nodes.map((n,i)=>({id:i+1,t:n[0],x:n[1],y:n[2]})), edges: raw.edges.map(([a,b])=>({a,b})) };
+  }
+  if (kind==='be' && Array.isArray(raw) && raw.length===2) {
+    const [types, edges] = raw;
+    return { nodes: types.map((t,i)=>({id:i+1,t})), edges: edges.map(([a,b])=>({a,b})) };
+  }
+  if (kind==='blocks' && Array.isArray(raw)) {
+    return { nodes: raw.map((t,i)=>({id:i+1,t})), edges: raw.slice(1).map((_,i)=>({a:i+1,b:i+2})) };
+  }
+  return null;
+}
+function autoLayout(graph) {
+  if (!graph.nodes.some(n => n.x==null)) return graph;
+  const groups = new Map();
+  for (const n of graph.nodes) {
+    const L = layerOf(n.t);
+    if (!groups.has(L)) groups.set(L, []);
+    groups.get(L).push(n);
+  }
+  const layers = [...groups.keys()].sort((a,b)=>a-b);
+  const nw=86, nh=32, gx=28, gy=16, pad=8;
+  const maxCount = Math.max(...layers.map(L => groups.get(L).length));
+  const totalH = maxCount*nh + (maxCount-1)*gy;
+  layers.forEach((L, li) => {
+    const col = groups.get(L);
+    const colH = col.length*nh + (col.length-1)*gy;
+    const y0 = pad + (totalH-colH)/2;
+    col.forEach((n,i) => { n.x=pad+li*(nw+gx); n.y=y0+i*(nh+gy); n.w=nw; n.h=nh; });
+  });
+  return graph;
+}
+function layoutWithCoords(graph) {
+  const minX = Math.min(...graph.nodes.map(n=>n.x));
+  const minY = Math.min(...graph.nodes.map(n=>n.y));
+  const nw=86, nh=32;
+  for (const n of graph.nodes) { n.x-=minX; n.y-=minY; n.w=nw; n.h=nh; }
+  const maxX = Math.max(...graph.nodes.map(n=>n.x+n.w));
+  const maxY = Math.max(...graph.nodes.map(n=>n.y+n.h));
+  const s = Math.min(1, 460/Math.max(maxX,1), 280/Math.max(maxY,1));
+  if (s < 0.999) {
+    for (const n of graph.nodes) { n.x*=s; n.y*=s; n.w*=s; n.h=Math.max(26, n.h*Math.max(s,0.75)); }
+  }
+  return graph;
+}
+function renderDiagram(raw, kind, Cmaps, caption) {
+  let g = normalizeGraph(raw, kind);
+  if (!g || !g.nodes.length) return '';
+  const hasCoords = g.nodes.every(n => n.x!=null && n.y!=null);
+  g = hasCoords ? layoutWithCoords(g) : autoLayout(g);
+  const pad=10;
+  const maxX = Math.max(...g.nodes.map(n=>n.x+(n.w||86))) + pad;
+  const maxY = Math.max(...g.nodes.map(n=>n.y+(n.h||32))) + pad;
+  const byId = new Map(g.nodes.map(n=>[n.id,n]));
+  const arrows = g.edges.map(e => {
+    const a=byId.get(e.a), b=byId.get(e.b);
+    if (!a||!b) return '';
+    const ac={x:a.x+a.w/2,y:a.y+a.h/2}, bc={x:b.x+b.w/2,y:b.y+b.h/2};
+    const p1=rectExit(a,bc.x,bc.y), p2=rectExit(b,ac.x,ac.y);
+    return `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" />`;
+  }).join('');
+  const boxes = g.nodes.map(n => {
+    const {fill,ink}=nodeFill(n.t);
+    const label=esc(compName(n.t,Cmaps));
+    const fs=label.length>16?7.5:label.length>12?8:8.5;
+    const rx=Math.min(14, n.h*0.45);
+    return `<g>
+      <rect x="${n.x+2}" y="${n.y+2}" width="${n.w}" height="${n.h}" rx="${rx}" ry="${rx}" fill="#111"/>
+      <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${rx}" ry="${rx}" fill="${fill}" stroke="#111" stroke-width="1.6"/>
+      <text x="${n.x+n.w/2}" y="${n.y+n.h/2+3}" text-anchor="middle" fill="${ink}" font-size="${fs}" font-family="Source Sans Pro, sans-serif" font-weight="600">${label}</text>
+    </g>`;
+  }).join('');
+  return `<figure class="diagram">
+    <svg viewBox="0 0 ${maxX.toFixed(1)} ${maxY.toFixed(1)}" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(caption||'Reference architecture')}">
+      <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#111"/></marker></defs>
+      ${arrows?`<g class="arrows" stroke="#111" stroke-width="1.4" fill="none" marker-end="url(#arr)">${arrows}</g>`:''}
+      ${boxes}
+    </svg>
+    ${caption?`<figcaption>${esc(caption)}</figcaption>`:''}
+  </figure>`;
+}
+
+
+function woodGrain(id) {
+  return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="240" height="120">
+    <rect width="240" height="120" fill="#F1DBB5"/>
+    <g fill="none" stroke="#D9BC8A" stroke-width="1.2" opacity=".7">
+      <path d="M0 14C60 6 90 26 150 16S220 8 240 14"/>
+      <path d="M0 40C40 32 100 50 160 40S210 30 240 40"/>
+      <path d="M0 66C70 58 110 78 170 66S220 60 240 66"/>
+      <path d="M0 92C50 86 90 102 150 92S215 84 240 92"/>
+      <path d="M0 112C60 106 120 118 180 110S228 108 240 112"/>
+    </g>
+  </pattern>`;
+}
+function archTile(x,y,w,h,fill,label,ink='#111') {
+  const r = Math.min(22, w*0.42);
+  const lab = label ? `<text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="9" font-weight="700" fill="${ink}">${esc(label)}</text>` : '';
+  return `<g>
+    <rect x="${x+3}" y="${y+3}" width="${w}" height="${h}" rx="${r}" ry="${r}" fill="#111"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" ry="${r}" fill="${fill}" stroke="#111" stroke-width="2.2"/>
+    ${lab}
+  </g>`;
+}
+function coverArt(meta) {
+  const {date,sha}=meta;
+  return `<div class="page-bleed cover-root" id="cover">
+    <div class="grid-bg"></div>
+    <svg class="wave" style="top:70px" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,50 C80,10 140,80 220,40 S360,0 450,50 560,90 600,40 L600,90 L0,90 Z" fill="#E9A08A" opacity=".35"/>
+    </svg>
+    <svg width="576" height="864" viewBox="0 0 576 864" style="position:absolute;inset:0;width:100%;height:100%">
+      <defs>${woodGrain('wg')}</defs>
+      ${archTile(36,36,64,76,'#E9A08A','')}
+      ${archTile(108,28,72,88,'#F1DBB5','')}
+      ${archTile(190,40,56,68,'#44D98A','')}
+      ${archTile(418,32,60,74,'#2343D8','')}
+      ${archTile(488,24,52,82,'#D9663E','')}
+      <rect x="39" y="143" width="504" height="268" rx="28" fill="#111"/>
+      <rect x="36" y="140" width="504" height="268" rx="28" fill="url(#wg)" stroke="#111" stroke-width="3"/>
+      <text x="288" y="188" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#A8431F">A SYSDRAW LEARNING GUIDE</text>
+      <text x="288" y="248" text-anchor="middle" font-family="Fraunces, serif" font-size="52" font-weight="600" fill="#111">SysDraw</text>
+      <text x="288" y="292" text-anchor="middle" font-family="Fraunces, serif" font-size="22" font-weight="500" fill="#111">The System Design</text>
+      <text x="288" y="324" text-anchor="middle" font-family="Fraunces, serif" font-size="22" font-weight="500" fill="#111">Learning Guide</text>
+      <line x1="188" y1="348" x2="388" y2="348" stroke="#111" stroke-width="2"/>
+      <text x="288" y="376" text-anchor="middle" font-family="Source Serif Pro, serif" font-size="12" font-style="italic" fill="#5a5146">Standard definitions, Hinglish stories, and practice problems</text>
+      ${archTile(70,460,100,70,'#E9A08A','Client')}
+      ${archTile(238,448,100,78,'#2343D8','Balancer','#fff')}
+      ${archTile(406,436,90,72,'#F1DBB5','Server')}
+      ${archTile(406,530,90,72,'#44D98A','Database')}
+      <g stroke="#111" stroke-width="2.2" fill="none" marker-end="url(#c-arr)">
+        <defs><marker id="c-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#111"/></marker></defs>
+        <path d="M170,495 H236"/>
+        <path d="M338,487 H404"/>
+        <path d="M456,508 V528"/>
+      </g>
+      <rect x="39" y="740" width="504" height="84" rx="16" fill="#111"/>
+      <rect x="36" y="737" width="504" height="84" rx="16" fill="#D9663E" stroke="#111" stroke-width="3"/>
+      <text x="288" y="772" text-anchor="middle" font-family="Fraunces, serif" font-size="22" font-weight="600" fill="#fff">xdev200</text>
+      <text x="288" y="798" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="11" font-weight="600" fill="#FBE3DA">Edition ${esc(date)}  ·  build ${esc(sha)}  ·  Updated weekly</text>
+    </svg>
+  </div>`;
+}
+function backCover(meta) {
+  const {date,counts}=meta;
+  return `<div class="page-bleed back-root" id="back">
+    <div class="grid-bg"></div>
+    <svg width="576" height="864" viewBox="0 0 576 864" style="position:absolute;inset:0;width:100%;height:100%">
+      <defs>${woodGrain('wg2')}</defs>
+      <rect x="36" y="48" width="504" height="8" fill="#2343D8"/>
+      <rect x="36" y="48" width="80" height="8" fill="#D9663E"/>
+      <text x="36" y="120" font-family="Fraunces, serif" font-size="28" font-weight="600" fill="#111">Learn system design</text>
+      <text x="36" y="156" font-family="Fraunces, serif" font-size="28" font-weight="600" fill="#111">by reading it in a way</text>
+      <text x="36" y="192" font-family="Fraunces, serif" font-size="28" font-weight="600" fill="#111">that sticks.</text>
+      <foreignObject x="36" y="220" width="504" height="140">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Source Serif Pro,Georgia,serif;font-size:12px;line-height:1.45;color:#1d1a16">
+          SysDraw is a drag-and-drop workbook for backend and frontend system design. This guide is the reading companion: every concept card, every Hinglish story written so far, and every practice problem, compiled from the same source the app uses.
+        </div>
+      </foreignObject>
+      ${archTile(36,380,150,150,'#F1DBB5','')}
+      ${archTile(213,380,150,150,'#E9A08A','')}
+      ${archTile(390,380,150,150,'#44D98A','')}
+      <text x="111" y="430" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="#A8431F">PART I</text>
+      <text x="111" y="458" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="12" font-weight="700" fill="#111">Backend</text>
+      <text x="111" y="478" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="11" fill="#111">${counts.backend} topics</text>
+      <text x="288" y="430" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="#A8431F">PART II</text>
+      <text x="288" y="458" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="12" font-weight="700" fill="#111">Frontend</text>
+      <text x="288" y="478" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="11" fill="#111">${counts.frontend} topics</text>
+      <text x="465" y="430" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="#A8431F">PART III</text>
+      <text x="465" y="458" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="12" font-weight="700" fill="#111">Practice</text>
+      <text x="465" y="478" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="11" fill="#111">${counts.practice} problems</text>
+      <text x="288" y="580" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="12" fill="#5a5146">${counts.stories} Hinglish stories in this edition, of ${counts.total} topics.</text>
+      <rect x="36" y="700" width="504" height="100" rx="16" fill="url(#wg2)" stroke="#111" stroke-width="3"/>
+      <text x="288" y="744" text-anchor="middle" font-family="Fraunces, serif" font-size="22" font-weight="600" fill="#111">xdev200</text>
+      <text x="288" y="772" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="11" fill="#5a5146">sysdraw  ·  ${esc(date)}  ·  Updated weekly</text>
+    </svg>
+  </div>`;
+}
+
+let INCLUDE_MARKS = true;
+function mark(id) {
+  if (!INCLUDE_MARKS) return `<div class="pg-anchor"></div>`;
+  return `<div class="pg-anchor">#MK:${esc(id)}#</div>`;
+}
+function tocRow(level, href, title, page='000') {
+  return `<div class="toc-row ${level}"><a class="toc-title" href="#${esc(href)}">${esc(title)}</a><span class="toc-dots"></span><span class="toc-pg" data-toc="${esc(href)}">${esc(page)}</span></div>`;
+}
+function splitTradeoffs(list) {
+  const pros=[], cons=[], other=[];
+  for (const raw of list||[]) {
+    const s=String(raw);
+    if (/^pro:\s*/i.test(s)) pros.push(s.replace(/^pro:\s*/i,''));
+    else if (/^con:\s*/i.test(s)) cons.push(s.replace(/^con:\s*/i,''));
+    else other.push(s);
+  }
+  return {pros,cons,other};
+}
+function renderTopic(c, story, trackLabel, byId) {
+  const {pros,cons,other}=splitTradeoffs(c.tradeoffs);
+  let trades='';
+  if (pros.length||cons.length||other.length) {
+    trades += `<div class="tradeoffs"><p class="sh">Trade-offs</p>`;
+    if (pros.length) trades += `<ul class="pros">${pros.map(x=>`<li><strong>Pro.</strong> ${esc(x)}</li>`).join('')}</ul>`;
+    if (cons.length) trades += `<ul class="cons">${cons.map(x=>`<li><strong>Con.</strong> ${esc(x)}</li>`).join('')}</ul>`;
+    if (other.length) trades += `<ul>${other.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    trades += `</div>`;
+  }
+  const related=(c.related||[]).map(id=>topicTitle(id,byId)).filter(Boolean);
+  const when=(c.whenToUse||'').trim();
+  return `<article class="topic" id="topic-${esc(c.id)}">
+    ${mark('topic-'+c.id)}
+    <header>
+      <div class="kicker">${esc(c.category||trackLabel)} · ${esc(trackLabel)}</div>
+      <h3>${esc(c.title)}</h3>
+    </header>
+    <p class="summary">${esc(c.summary)}</p>
+    ${when?`<p class="sh">When to use</p><p class="when">${esc(when)}</p>`:''}
+    ${trades}
+    ${related.length?`<p class="related"><b>Related</b> ${esc(related.join(' · '))}</p>`:''}
+    ${story?renderStory(story,byId):''}
+  </article>`;
+}
+function renderStory(s, byId) {
+  const paras=(s.paras||[]).map(p=>`<p>${inlineBold(p)}</p>`).join('');
+  const rows=(s.kyaSeekha||[]).map(row=>`<tr>${(row||[]).map(cell=>`<td>${esc(cell)}</td>`).join('')}</tr>`).join('');
+  const optLetters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const opts=((s.check&&s.check.options)||[]).map(o=>`<li>${esc(o)}</li>`).join('');
+  const ansIdx=s.check?s.check.answer:null;
+  const ansLetter=Number.isInteger(ansIdx)?optLetters[ansIdx]:'';
+  const ansText=Number.isInteger(ansIdx)&&s.check.options?s.check.options[ansIdx]:'';
+  const why=s.check&&s.check.why?` ${esc(s.check.why)}`:'';
+  const nextTitle=s.teaser&&s.teaser.next?topicTitle(s.teaser.next,byId):'';
+  const teaser=s.teaser&&s.teaser.text
+    ? `<p class="teaser">${esc(s.teaser.text)}${nextTitle?` Next up: ${esc(nextTitle)}.`:''}</p>` : '';
+  return `<section class="story" id="story-${esc(s.id)}">
+    ${mark('story-'+s.id)}
+    <div class="story-kicker">Hinglish story</div>
+    <div class="story-title">${esc(s.title)}</div>
+    ${s.hook?`<blockquote class="hook"><p>${inlineBold(s.hook)}</p></blockquote>`:''}
+    ${paras}
+    ${rows?`<p class="sh5">Kya seekha?</p>
+      <table class="kya"><thead><tr><th>In the story</th><th>In the system</th><th>What it means</th></tr></thead>
+      <tbody>${rows}</tbody></table>`:''}
+    ${s.limits?`<p class="limits"><strong>Where the analogy breaks.</strong> ${esc(s.limits)}</p>`:''}
+    ${s.takeaway?`<p class="takeaway"><strong>Takeaway.</strong> ${esc(s.takeaway)}</p>`:''}
+    ${s.check&&s.check.q?`<div class="check"><p class="sh5">Quick check</p><p>${esc(s.check.q)}</p><ol>${opts}</ol>
+      <p class="answer"><strong>Answer.</strong> ${esc(ansLetter)}${ansText?` — ${esc(ansText)}.`:' .'}${why}</p></div>`:''}
+    ${teaser}
+  </section>`;
+}
+function scenarioHints(s, camp) {
+  const hints=[];
+  for (const [,why] of (s.forbidden||[])) { if (why) hints.push(why); }
+  for (const k of (s.rules||[])) {
+    const r=camp.RL[k];
+    if (r&&r.hint) hints.push(r.hint);
+  }
+  return [...new Set(hints)];
+}
+function prettyStat(k){
+  const map={QPS:'QPS',Latency:'Latency',ReadWrite:'Read/Write',Availability:'Availability',LCP:'LCP',INP:'INP',CLS:'CLS',bundle:'Bundle',offline:'Offline'};
+  return map[k] || k.replace(/([a-z])([A-Z])/g,'$1 $2');
+}
+function renderScenario(s, camp, byId, track) {
+  const badges = [
+    `<span class="badge">${esc(s.tier||'')}</span>`,
+    s.type==='incident'?'<span class="badge incident">Incident</span>':'',
+    s.tier==='Expert'?'<span class="badge expert">Stretch</span>':''
+  ].join('');
+  const stats=s.stats
+    ? `<div class="stats">${Object.entries(s.stats).map(([k,v])=>`<span class="stat"><b>${esc(prettyStat(k))}</b>${esc(v)}</span>`).join('')}</div>` : '';
+  const reqs=(s.reqs||[]).map(r=>`<li>${esc(r)}</li>`).join('');
+  const required=(s.required||[]).map(t=>compName(t,camp));
+  const forbidden=(s.forbidden||[]).map(([t])=>compName(t,camp));
+  const hints=scenarioHints(s,camp).map(h=>`<li>${esc(h)}</li>`).join('');
+  const learn=((s.learn&&s.learn.concepts)||[]).map(id=>topicTitle(id,byId));
+  let diagram='';
+  if (track==='frontend' && camp.feSolutions[s.id]) diagram=renderDiagram(camp.feSolutions[s.id],'fe',camp,'Reference architecture');
+  else if (camp.beSolutions[s.id]) diagram=renderDiagram(camp.beSolutions[s.id],'be',camp,'Reference architecture');
+  const startDiag=s.start?renderDiagram(s.start,'start',camp,'Starting (broken) design'):'';
+  return `<article class="scenario" id="scenario-${esc(s.id)}">
+    ${mark('scenario-'+s.id)}
+    <header><div class="kicker">${badges}</div><h3>${esc(s.title)}</h3></header>
+    <p>${esc(s.brief)}</p>
+    ${stats}
+    ${reqs?`<p class="sh">Requirements</p><ul class="reqs">${reqs}</ul>`:''}
+    ${required.length?`<p class="muted"><strong>Required components.</strong> ${esc(required.join(', '))}.</p>`:''}
+    ${forbidden.length?`<p class="muted"><strong>Leave out.</strong> ${esc(forbidden.join(', '))}.</p>`:''}
+    ${learn.length?`<p class="muted"><strong>Learn first.</strong> ${esc(learn.join(' · '))}.</p>`:''}
+    ${hints?`<p class="sh">Hints</p><ul class="hints">${hints}</ul>`:''}
+    ${startDiag}
+    ${s.model?`<div class="model"><p class="sh" style="margin-top:0">Reference design</p><p style="margin-bottom:0">${esc(s.model)}</p></div>`:''}
+    ${diagram}
+  </article>`;
+}
+function renderInterview(p, camp) {
+  const fn=((p.requirements&&p.requirements.functional)||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  const nfn=((p.requirements&&p.requirements.nonFunctional)||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  const good=(p.goodAnswerIncludes||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  const blocks=p.suggestedBlocks||[];
+  const diag=blocks.length?renderDiagram(blocks,'blocks',camp,'Suggested building blocks (left to right)'):'';
+  return `<article class="scenario" id="problem-${esc(p.id)}">
+    ${mark('problem-'+p.id)}
+    <header><div class="kicker"><span class="badge">Interview prompt</span></div><h3>${esc(p.title)}</h3></header>
+    ${fn?`<p class="sh">Functional requirements</p><ul class="reqs">${fn}</ul>`:''}
+    ${nfn?`<p class="sh">Non-functional requirements</p><ul class="reqs">${nfn}</ul>`:''}
+    ${good?`<p class="sh">A strong answer includes</p><ul class="reqs">${good}</ul>`:''}
+    ${blocks.length?`<p class="muted"><strong>Suggested building blocks.</strong> ${esc(blocks.map(t=>compName(t,camp)).join(', '))}.</p>`:''}
+    ${diag}
+  </article>`;
+}
+function tileRow(colors) {
+  return `<div class="tiles">${colors.map(c=>`<div class="tile" style="background:${c}"></div>`).join('')}</div>`;
+}
+function coverageTable(heading, groups, storyById) {
+  let html=`<h3>${esc(heading)}</h3><table class="cov"><thead><tr><th>Topic</th><th>Module</th><th>Story</th></tr></thead><tbody>`;
+  for (const g of groups) {
+    for (const c of g.items) {
+      const has=storyById.has(c.id);
+      html += `<tr><td>${esc(c.title)}</td><td>${esc(g.label)}</td><td class="${has?'yes':'no'}">${has?'Yes':'—'}</td></tr>`;
+    }
+  }
+  return html+'</tbody></table>';
+}
+
+
+function buildInteriorHtml(data, tocPages) {
+  const {backend, frontend, storyById, byId, syllabus, camp, meta} = data;
+  const pg = (id) => (tocPages && tocPages[id]) ? String(tocPages[id]).padStart(3,'0') : '000';
+  const toc=[];
+  toc.push(tocRow('leaf','preface','How to use this book', pg('preface')));
+  toc.push(tocRow('part','part-backend','Part I  ·  Backend System Design', pg('part-backend')));
+  for (const [cat,label] of BACKEND_GROUPS) {
+    toc.push(tocRow('chap','cat-'+cat,label, pg('cat-'+cat)));
+    for (const c of backend.filter(x=>x.category===cat)) toc.push(tocRow('leaf','topic-'+c.id,c.title, pg('topic-'+c.id)));
+  }
+  toc.push(tocRow('part','part-frontend','Part II  ·  Frontend System Design', pg('part-frontend')));
+  for (const mod of syllabus.modules) {
+    toc.push(tocRow('chap','mod-'+mod.id,mod.title, pg('mod-'+mod.id)));
+    const ids=new Set(mod.topics.map(t=>'fsd-'+t.id.replace('.', '-')));
+    for (const c of frontend.filter(x=>ids.has(x.id))) toc.push(tocRow('leaf','topic-'+c.id,c.title, pg('topic-'+c.id)));
+  }
+  toc.push(tocRow('part','part-practice','Part III  ·  Practice Problems', pg('part-practice')));
+  toc.push(tocRow('chap','prac-backend','Backend campaign', pg('prac-backend')));
+  for (const s of camp.backend) toc.push(tocRow('leaf','scenario-'+s.id,s.title, pg('scenario-'+s.id)));
+  toc.push(tocRow('chap','prac-frontend','Frontend campaign', pg('prac-frontend')));
+  for (const s of camp.frontend) toc.push(tocRow('leaf','scenario-'+s.id,s.title, pg('scenario-'+s.id)));
+  toc.push(tocRow('chap','prac-interview','Frontend interview prompts', pg('prac-interview')));
+  for (const pr of (syllabus.practiceProblems||[])) toc.push(tocRow('leaf','problem-'+pr.id,pr.title, pg('problem-'+pr.id)));
+  toc.push(tocRow('part','appendix','Appendix  ·  Coverage', pg('appendix')));
+
+  let beChapters='';
+  for (const [cat,label] of BACKEND_GROUPS) {
+    const items=backend.filter(x=>x.category===cat);
+    beChapters += `<section class="chapter" id="cat-${esc(cat)}">
+      ${mark('cat-'+cat)}
+      <header class="chapter-head"><div class="kicker">Backend · ${items.length} topics</div><h2>${esc(label)}</h2></header>
+      ${items.map(c=>renderTopic(c, storyById.get(c.id),'Backend',byId)).join('\n')}
+    </section>`;
+  }
+  let feChapters='';
+  for (const mod of syllabus.modules) {
+    const ids=mod.topics.map(t=>'fsd-'+t.id.replace('.', '-'));
+    const items=ids.map(id=>byId.get(id)).filter(Boolean);
+    feChapters += `<section class="chapter" id="mod-${esc(mod.id)}">
+      ${mark('mod-'+mod.id)}
+      <header class="chapter-head">
+        <div class="kicker">Frontend · Module ${esc(String(mod.sectionNumber))} · Week ${esc(String(mod.week))} · ${items.length} topics</div>
+        <h2>${esc(mod.title)}</h2>
+        ${mod.summary?`<p class="sum">${esc(mod.summary)}</p>`:''}
+      </header>
+      ${items.map(c=>renderTopic(c, storyById.get(c.id),'Frontend',byId)).join('\n')}
+    </section>`;
+  }
+  const beByTier=new Map();
+  for (const s of camp.backend) { const k=s.tier||'Other'; if(!beByTier.has(k)) beByTier.set(k,[]); beByTier.get(k).push(s); }
+  let bePractice='';
+  for (const [tier,items] of beByTier) {
+    const note=tier==='Expert'
+      ? `<p class="muted">The in-app campaign currently unlocks through Advanced. These Expert scenarios are included here as stretch problems.</p>` : '';
+    bePractice += `<h3>${esc(tier)}</h3>${note}${items.map(s=>renderScenario(s,camp,byId,'backend')).join('\n')}`;
+  }
+  const feByTier=new Map();
+  for (const s of camp.frontend) { const k=s.tier||'Other'; if(!feByTier.has(k)) feByTier.set(k,[]); feByTier.get(k).push(s); }
+  let fePractice='';
+  for (const [tier,items] of feByTier) {
+    fePractice += `<h3>${esc(tier)}</h3>${items.map(s=>renderScenario(s,camp,byId,'frontend')).join('\n')}`;
+  }
+  const interview=(syllabus.practiceProblems||[]).map(pr=>renderInterview(pr,camp)).join('\n');
+  const cov = coverageTable('Backend', BACKEND_GROUPS.map(([cat,label])=>({label, items:backend.filter(c=>c.category===cat)})), storyById)
+    + coverageTable('Frontend', syllabus.modules.map(mod=>({label:mod.title, items:mod.topics.map(t=>byId.get('fsd-'+t.id.replace('.', '-'))).filter(Boolean)})), storyById);
+
+  const preface = `<section class="preface-page ragged" id="preface">
+    ${mark('preface')}
+    <div class="kicker">Preface</div>
+    <h1>How to use this book</h1>
+    <p>SysDraw is a drag-and-drop system design workbook: you place real components on a canvas, wire them together, and get graded on story-driven scenarios. This book is the reading companion. It collects every concept card, every Hinglish story that has been written so far, and every practice problem in one place you can search, print, or reread offline.</p>
+    <p>The book has three parts.</p>
+    <p><strong>Part I</strong> is the Backend System Design library — foundations, networking, data, scaling, distributed systems, and architecture patterns.</p>
+    <p><strong>Part II</strong> is the Frontend System Design track, arranged in the same ten-module order as the in-app Learn guide.</p>
+    <p><strong>Part III</strong> is practice: the Backend and Frontend campaign scenarios (briefs, requirements, hints, and a reference design) plus the interview-style frontend prompts from the syllabus.</p>
+    <p>Each topic opens with the standard definition you would see in the app: a short summary, when to use it, and the trade-offs. Where a Hinglish story exists, it follows immediately. Stories use a running, original cast — Riya at Kulhad Labs in Pune, her mentor Naina di, and Bablu bhaiya at the chai tapri — to make one idea concrete. They end with a mapping table (Kya seekha?), a note on where the analogy breaks, a takeaway, and a quick check. Topics that do not yet have a story are included with their standard definition only; new stories land in this PDF as they are written. The library is rebuilt weekly.</p>
+    <p>Read a chapter, then try the matching scenario in the app. Or flip it: get stuck on a design, jump to the concepts it lists, and come back.</p>
+    <p>This edition was generated from the SysDraw source data. The definitions and stories here are the same ones the site serves — not a parallel copy.</p>
+    <p style="margin-top:1.4em">— xdev200</p>
+  </section>`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>SysDraw: The System Design Learning Guide</title>
+<style>${css()}
+  body.interior-body{background:#fff;margin:0;padding:0}
+  .half-title,.title-page,.copyright,.toc-page,.preface-page,.part-page{position:relative}
+</style>
+</head>
+<body class="interior-body">
+  <div class="interior-wrap">
+    <section class="half-title" id="half-title">${mark('half-title')}<h1>SysDraw</h1><p class="sub">The System Design Learning Guide</p></section>
+    <section class="title-page" id="title-page">
+      ${mark('title-page')}
+      <div class="kicker">A SysDraw learning guide</div>
+      <h1>SysDraw</h1>
+      <p style="font-family:Fraunces,serif;font-size:16pt;margin:0 0 .2em">The System Design Learning Guide</p>
+      <div class="rule"></div>
+      <p class="sub">Standard definitions, Hinglish stories, and practice problems — two tracks, one canvas.</p>
+      <p class="by">by <b>xdev200</b></p>
+      <p class="ed">Edition ${esc(meta.date)} · build ${esc(meta.sha)}<br/>Updated weekly</p>
+    </section>
+    <section class="copyright" id="copyright">
+      ${mark('copyright')}
+      <p>SysDraw: The System Design Learning Guide</p>
+      <p>© 2026 xdev200. All rights reserved.</p>
+      <p>Edition ${esc(meta.date)}, build ${esc(meta.sha)}. Updated weekly.</p>
+      <p>This edition compiles the SysDraw learning library: concept definitions, Hinglish stories, and practice problems. It is generated from the project source and may be regenerated at any time with <span style="font-family:'Source Sans Pro',sans-serif">node scripts/build-ebook.js</span>.</p>
+      <p>Published by xdev200.</p>
+    </section>
+    <section class="toc-page" id="toc">
+      ${mark('toc')}
+      <div class="kicker">Contents</div>
+      <h1>Table of contents</h1>
+      <div class="toc">${toc.join('\n')}</div>
+      <p class="muted" style="margin-top:1.2em">Page numbers match the folio at the bottom of each page. The cover is unnumbered.</p>
+    </section>
+    ${preface}
+    <section class="part-page" id="part-backend">
+      ${mark('part-backend')}
+      <div class="num">Part I</div>
+      <h1>Backend System Design</h1>
+      <div class="part-intro"><p>These chapters are the backend vocabulary: the ideas you reach for when a design has to grow, stay up, or store something safely. Read them in order, or jump to the topic a scenario points you at. Where a Hinglish story is included, read that second — it is the same idea, told so it sticks.</p></div>
+      ${tileRow(['#E9A08A','#F1DBB5','#44D98A','#2343D8'])}
+    </section>
+    ${beChapters}
+    <section class="part-page" id="part-frontend">
+      ${mark('part-frontend')}
+      <div class="num">Part II</div>
+      <h1>Frontend System Design</h1>
+      <div class="part-intro"><p>The frontend track follows the ten-module roadmap from the in-app Learn guide, starting with how the browser actually runs a page and ending with end-to-end design prompts. Each module opens with its syllabus summary, then the topics in order. Stories, when present, sit under the standard definition for that topic.</p></div>
+      ${tileRow(['#2343D8','#E9A08A','#F1DBB5','#44D98A'])}
+    </section>
+    ${feChapters}
+    <section class="part-page" id="part-practice">
+      ${mark('part-practice')}
+      <div class="num">Part III</div>
+      <h1>Practice Problems</h1>
+      <div class="part-intro">
+        <p>First, the campaign scenarios from the SysDraw canvas: a brief, targets, requirements, hints, and a reference design — with a simple architecture diagram where a reference graph is available. Incident scenarios also show the broken starting design. Then, the interview-style frontend prompts from the syllabus.</p>
+        <p>Work them on paper or in the app. The reference design is a complete answer, not the only one.</p>
+      </div>
+      ${tileRow(['#D9663E','#F1DBB5','#2343D8','#E9A08A'])}
+    </section>
+    <section class="chapter" id="prac-backend">
+      ${mark('prac-backend')}
+      <header class="chapter-head"><div class="kicker">Part III</div><h2>Backend campaign</h2>
+        <p class="sum">Twenty live scenarios, plus four Expert stretch problems. Tiers run from a single-server blog to multi-region and payments.</p></header>
+      ${bePractice}
+    </section>
+    <section class="chapter" id="prac-frontend">
+      ${mark('prac-frontend')}
+      <header class="chapter-head"><div class="kicker">Part III</div><h2>Frontend campaign</h2>
+        <p class="sum">Fifteen live scenarios: feeds, uploads, search, chat, media, and collaborative editors. Targets are frontend-shaped — LCP, INP, CLS, bundle, offline.</p></header>
+      ${fePractice}
+    </section>
+    <section class="chapter" id="prac-interview">
+      ${mark('prac-interview')}
+      <header class="chapter-head"><div class="kicker">Part III</div><h2>Frontend interview prompts</h2>
+        <p class="sum">Fifteen end-to-end design prompts from the frontend syllabus. Use them as timed drills: clarify requirements, sketch the blocks, then compare with the notes on a strong answer.</p></header>
+      ${interview}
+    </section>
+    <section class="chapter appendix" id="appendix">
+      ${mark('appendix')}
+      <header class="chapter-head"><div class="kicker">Appendix</div><h2>Coverage</h2>
+        <p class="sum">This edition includes ${meta.counts.stories} Hinglish stories out of ${meta.counts.total} topics. A check mark means a story is printed under that topic. The remaining stories are written on a weekly cadence and will appear in the next rebuild.</p></header>
+      ${cov}
+    </section>
+  </div>
+</body>
+</html>`;
+}
+function wrapBleedBook(bodyInner, title) {
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><title>${esc(title)}</title>
+    <style>${css()} @page{size:6in 9in;margin:0} body{margin:0;padding:0;background:#EEEBE3}</style>
+    </head><body>${bodyInner}</body></html>`;
+}
+
+async function htmlToPdf(browser, html, dest, opts={}) {
+  const htmlPath = dest.replace(/\.pdf$/, '.html');
+  fs.writeFileSync(htmlPath, html);
+  const page = await browser.newPage();
+  await page.goto('file://'+htmlPath, {waitUntil:'networkidle0', timeout:180000});
+  await page.pdf({
+    path: dest,
+    width: TRIM.w, height: TRIM.h,
+    printBackground: true,
+    preferCSSPageSize: true,
+    displayHeaderFooter: !!opts.headerFooter,
+    headerTemplate: opts.headerTemplate || '<div></div>',
+    footerTemplate: opts.footerTemplate || '<div></div>',
+    margin: opts.margin || {top:0,bottom:0,left:0,right:0},
+    outline: !!opts.outline,
+    tagged: true
+  });
+  await page.close();
+}
+function headerTpl() {
+  return `<div style="width:100%;font-size:8px;color:#7A6650;padding:0 0.62in 0 0.68in;font-family:'Source Sans Pro',sans-serif;display:flex;justify-content:space-between;margin:0;">
+    <span>SysDraw</span><span>The System Design Learning Guide</span></div>`;
+}
+function footerTpl() {
+  return `<div style="width:100%;font-size:8px;color:#7A6650;padding:0 0.62in 0 0.68in;font-family:'Source Sans Pro',sans-serif;display:flex;justify-content:space-between;margin:0;">
+    <span>xdev200</span><span class="pageNumber"></span></div>`;
+}
+function extractPageMarks(pdfPath) {
+  const text = execFileSync('pdftotext', ['-layout','-enc','UTF-8',pdfPath,'-'], {encoding:'utf8', maxBuffer:80*1024*1024});
+  const pages = text.split('\f');
+  const map = {};
+  const re = /#MK:([a-zA-Z0-9._-]+)#/g;
+  pages.forEach((pg, i) => {
+    let m; re.lastIndex=0;
+    while ((m=re.exec(pg))) { if (map[m[1]]==null) map[m[1]]=i+1; }
+  });
+  return { map, pageCount: pages.length };
+}
+function pdfInfo(pdfPath) {
+  const out = execFileSync('pdfinfo', [pdfPath], {encoding:'utf8'});
+  const pages = Number((/Pages:\s+(\d+)/.exec(out)||[])[1]||0);
+  const size = (/Page size:\s+(.+)/.exec(out)||[])[1]||'';
+  return {pages, size, raw:out};
+}
+function buildOutline(data, tocPages) {
+  const p = (id, fallback=1) => tocPages[id] || fallback;
+  const beChildren = BACKEND_GROUPS.map(([cat,label]) => ({
+    title: label, page: p('cat-'+cat),
+    children: data.backend.filter(c=>c.category===cat).map(c=>({title:c.title, page:p('topic-'+c.id)}))
+  }));
+  const feChildren = data.syllabus.modules.map(mod => {
+    const ids = mod.topics.map(t=>'fsd-'+t.id.replace('.', '-'));
+    return {
+      title: mod.title, page: p('mod-'+mod.id),
+      children: ids.map(id=>data.byId.get(id)).filter(Boolean).map(c=>({title:c.title, page:p('topic-'+c.id)}))
+    };
+  });
+  return [
+    {title:'Cover', page:0},
+    {title:'Title page', page:p('title-page')},
+    {title:'Table of contents', page:p('toc')},
+    {title:'How to use this book', page:p('preface')},
+    {title:'Part I · Backend System Design', page:p('part-backend'), children:beChildren},
+    {title:'Part II · Frontend System Design', page:p('part-frontend'), children:feChildren},
+    {title:'Part III · Practice Problems', page:p('part-practice'), children:[
+      {title:'Backend campaign', page:p('prac-backend'), children:data.camp.backend.map(s=>({title:s.title, page:p('scenario-'+s.id)}))},
+      {title:'Frontend campaign', page:p('prac-frontend'), children:data.camp.frontend.map(s=>({title:s.title, page:p('scenario-'+s.id)}))},
+      {title:'Frontend interview prompts', page:p('prac-interview'), children:(data.syllabus.practiceProblems||[]).map(x=>({title:x.title, page:p('problem-'+x.id)}))}
+    ]},
+    {title:'Appendix · Coverage', page:p('appendix')}
+  ];
+}
+function checkForbidden(text, label, errors) {
+  for (const re of FORBIDDEN) {
+    if (re.test(text)) errors.push(`${label} contains a forbidden name matching ${re}`);
+  }
+}
+function assertIdsPresent(html, ids, errors) {
+  const missing=[];
+  for (const id of ids) if (!html.includes(`id="topic-${id}"`)) missing.push(id);
+  if (missing.length) errors.push(`Missing topic ids in HTML (${missing.length}): ${missing.slice(0,8).join(', ')}`);
+}
+
+async function main() {
+  fs.mkdirSync(BUILD_DIR, {recursive:true});
+  const date=editionDate();
+  const sha=gitShort();
+  const concepts=readJson('data/concepts.json');
+  const feConcepts=readJson('data/frontend-concepts.json');
+  const syllabus=readJson('data/frontend-syllabus.json');
+  const storiesFile=readJson('data/stories.json');
+  const backend=concepts.concepts;
+  const frontend=feConcepts.concepts;
+  const stories=storiesFile.stories||[];
+  const storyById=new Map(stories.map(s=>[s.id,s]));
+  const byId=new Map();
+  for (const c of backend) byId.set(c.id,c);
+  for (const c of frontend) byId.set(c.id,c);
+  const camp=loadCampaign();
+  const counts={
+    backend:backend.length, frontend:frontend.length,
+    total:backend.length+frontend.length, stories:stories.length,
+    practice:camp.backend.length+camp.frontend.length+(syllabus.practiceProblems||[]).length
+  };
+  const meta={date,sha,counts};
+  const data={backend,frontend,stories,storyById,byId,syllabus,camp,meta};
+  const allTopicIds=[...backend,...frontend].map(c=>c.id);
+  const errors=[];
+  let tocPages = {};
+
+  const puppeteer=require(PUPPETEER);
+  const browser=await puppeteer.launch({
+    executablePath:CHROME, headless:'new',
+    args:['--no-sandbox','--font-render-hinting=none'],
+    protocolTimeout:600000
+  });
+
+  try {
+    const coverPdf=path.join(BUILD_DIR,'cover.pdf');
+    const backPdf=path.join(BUILD_DIR,'back.pdf');
+    const interiorPdf=path.join(BUILD_DIR,'interior.pdf');
+    process.stdout.write('Rendering cover and back…\n');
+    await htmlToPdf(browser, wrapBleedBook(coverArt(meta),'SysDraw cover'), coverPdf);
+    await htmlToPdf(browser, wrapBleedBook(backCover(meta),'SysDraw back cover'), backPdf);
+
+    const interiorOpts={
+      headerFooter:true, headerTemplate:headerTpl(), footerTemplate:footerTpl(),
+      margin:MARGIN, outline:true
+    };
+    process.stdout.write('Rendering interior (pass 1, page map)…\n');
+    let html=buildInteriorHtml(data,null);
+    checkForbidden(html,'interior HTML',errors);
+    assertIdsPresent(html, allTopicIds, errors);
+    const storyCountInHtml=(html.match(/class="story"/g)||[]).length;
+    if (storyCountInHtml!==stories.length) errors.push(`Story blocks in HTML (${storyCountInHtml}) != stories.json (${stories.length})`);
+
+    await htmlToPdf(browser, html, interiorPdf, interiorOpts);
+    tocPages=extractPageMarks(interiorPdf).map;
+    const info1=pdfInfo(interiorPdf);
+    process.stdout.write(`  interior pages=${info1.pages}, marks=${Object.keys(tocPages).length}\n`);
+    if (info1.pages<1) errors.push('Interior page count is 0');
+    const needed=['preface','part-backend','part-frontend','part-practice','toc','appendix', ...allTopicIds.map(id=>'topic-'+id)];
+    const missingMarks=needed.filter(id=>tocPages[id]==null);
+    if (missingMarks.length) process.stderr.write(`  warning: missing ${missingMarks.length} page marks (e.g. ${missingMarks.slice(0,5).join(', ')})\n`);
+
+    process.stdout.write('Rendering interior (pass 2, TOC page numbers)…\n');
+    INCLUDE_MARKS = false;
+    html = buildInteriorHtml(data, tocPages);
+    await htmlToPdf(browser, html, interiorPdf, interiorOpts);
+    // Marks are omitted from the published file; keep the pass-1 page map.
+
+    const outline=buildOutline(data, tocPages);
+    const outlinePath=path.join(BUILD_DIR,'outline.json');
+    const metaPath=path.join(BUILD_DIR,'meta.json');
+    fs.writeFileSync(outlinePath, JSON.stringify(outline,null,2));
+    fs.writeFileSync(metaPath, JSON.stringify(meta,null,2));
+    process.stdout.write('Merging cover, interior, back, and bookmarks…\n');
+    execFileSync('python3', [path.join(__dirname,'ebook-merge.py'), coverPdf, interiorPdf, backPdf, OUT_PDF, outlinePath, metaPath], {stdio:'inherit'});
+  } finally {
+    await browser.close();
+  }
+
+  const info=pdfInfo(OUT_PDF);
+  const stat=fs.statSync(OUT_PDF);
+  const text=execFileSync('pdftotext',['-enc','UTF-8',OUT_PDF,'-'],{encoding:'utf8',maxBuffer:80*1024*1024});
+  checkForbidden(text,'PDF text',errors);
+  if (info.pages<1) errors.push('Merged page count is 0');
+  const storyHits=stories.filter(s=>text.includes(s.title)).length;
+  if (storyHits!==stories.length) errors.push(`PDF text contains ${storyHits} of ${stories.length} story titles`);
+  const missingInPdf=allTopicIds.filter(id=>!text.includes(byId.get(id).title));
+  if (missingInPdf.length) errors.push(`PDF text missing ${missingInPdf.length} topic titles, e.g. ${missingInPdf.slice(0,5).join(', ')}`);
+
+  const pdfPage = (id, fb) => (tocPages[id] || fb) + 1; // cover is page 1
+  const specs=[
+    {name:'ebook-preview-cover', page:1},
+    {name:'ebook-preview-toc', page:pdfPage('toc',4)},
+    {name:'ebook-preview-story', page:pdfPage('story-load-balancer', pdfPage('topic-load-balancer',20))},
+    {name:'ebook-preview-practice', page:pdfPage('scenario-b1',200)}
+  ];
+  for (const spec of specs) {
+    const outPrefix=path.join(ROOT, spec.name);
+    const dest=outPrefix+'.png';
+    for (const n of fs.readdirSync(ROOT)) {
+      if (n.startsWith(spec.name) && n.endsWith('.png')) fs.unlinkSync(path.join(ROOT,n));
+    }
+    execFileSync('pdftoppm',['-png','-r','130','-f',String(spec.page),'-l',String(spec.page),OUT_PDF,outPrefix]);
+    const found=fs.readdirSync(ROOT).filter(n=>n.startsWith(spec.name) && n.endsWith('.png') && n!==spec.name+'.png');
+    if (found.length) fs.renameSync(path.join(ROOT, found[0]), dest);
+  }
+
+  const report={
+    pdf:path.relative(ROOT,OUT_PDF), pages:info.pages, pageSize:info.size,
+    bytes:stat.size, stories:stories.length, topics:counts.total,
+    practice:counts.practice, edition:date, sha, errors
+  };
+  fs.writeFileSync(path.join(BUILD_DIR,'report.json'), JSON.stringify(report,null,2));
+  console.log(JSON.stringify(report,null,2));
+  if (errors.length) {
+    console.error('\nCHECKS FAILED:\n'+errors.join('\n'));
+    process.exit(1);
+  }
+  console.log('ebook build ok');
+}
+
+main().catch(err => { console.error(err && err.stack || err); process.exit(1); });
