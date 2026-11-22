@@ -3,7 +3,8 @@ const {launch,api,sleep}=require('./lib');
 const PILOTS=['load-balancer','caching','cdn','sharding','message-queue','fsd-01-01','fsd-02-01','fsd-05-07','fsd-04-07','fsd-07-14'];
 (async()=>{const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  const {b,p,errs}=await launch();const A=api(p);
- t(await A.ev(P=>Stories.count()==10&&P.every(id=>Stories.get(id)&&Concepts.get(id)),PILOTS),'10 pilot stories load on file:// and map to real concepts');
+ t(await A.ev(P=>Stories.count()>=10&&P.every(id=>Stories.get(id)&&Concepts.get(id)),PILOTS),'pilot stories load on file:// and map to real concepts');
+ t(await A.ev(()=>Object.keys(SYSDRAW_STORIES.stories).every(id=>{const s=Stories.get(id);return Concepts.get(id)&&s.words>=250&&s.words<=400&&s.kyaSeekha.length>=3&&s.check.options[s.check.answer]&&Concepts.get(s.teaser.next)})),'every story maps to a real concept with 250-400 words, a mapping, a valid check and a real teaser target');
  t(await A.ev(P=>P.every(id=>{const s=Stories.get(id);return s.words>=250&&s.words<=400&&s.kyaSeekha.length>=3&&s.check.options[s.check.answer]&&Concepts.get(s.teaser.next)}),PILOTS),'every pilot has 250-400 words, a mapping, a valid quick check and a real teaser target');
  await A.ev(()=>{setTrack('backend',{keepScenario:true});guideMod='networking';showLearn()});await sleep(150);
  await A.ev(()=>[...document.querySelectorAll('#mbox .glist .lcard')].find(e=>/Load Balancer/.test(e.innerText)).click());await sleep(200);
@@ -22,7 +23,7 @@ const PILOTS=['load-balancer','caching','cdn','sharding','message-queue','fsd-01
  await p.click('#rdTabs [data-mode=story]');await sleep(100);await p.keyboard.press('Escape');await A.ev(()=>openReader('cdn'));await sleep(100);
  t(await A.ev(()=>Reader.mode=='story'&&/Guwahati/.test(document.querySelector('.rdhook').innerText)),'Story preference persists and opens the next pilot as a story');
  await A.ev(()=>document.querySelector('.rdteaser button').click());await sleep(120);t(await A.ev(()=>Reader.id=='sharding'&&Reader.mode=='story'),'teaser button opens the next story (CDN to Sharding)');
- await A.ev(()=>openReader('scalability'));await sleep(100);
+ const noStory=await A.ev(()=>Object.keys(Concepts.byId).find(id=>!Stories.get(id)));await A.ev(id=>openReader(id),noStory);await sleep(100);
  t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead')&&/soon/.test(document.querySelector('#rdTabs [data-mode=story]').innerText)),'topic without a story opens Standard and marks the Story tab "soon"');
  await p.click('#rdTabs [data-mode=story]');await sleep(100);t(await A.ev(()=>!!document.querySelector('.rdsoon')&&/coming soon/i.test(document.querySelector('.rdsoon').innerText)),'Story tab shows a friendly "Story coming soon" state');
  await p.click('.rdsoon button');await sleep(100);t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead')),'"Standard padho" goes back to the definition');
