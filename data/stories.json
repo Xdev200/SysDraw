@@ -2120,6 +2120,1521 @@
     "text": "Report export ko turant karna zaroori bhi nahi. Agar woh kaam ek line mein daal ke baad mein ho, jaise railway parcel counter pe?",
     "next": "message-queue"
    }
+  },
+  {
+   "id": "fsd-07-01",
+   "title": "Ek tab gira, baaki zinda",
+   "hook": "Riya ke laptop pe 12 tabs khule the: Kulhad Labs ka admin dashboard, order tracker, docs. Ek tab mein infinite loop chala aur woh tab freeze. Riya ko laga poora browser jayega, saara unsaved kaam bhi. Par baaki 11 tabs chalte rahe. Aisa kyun?",
+   "paras": [
+    "Bug simple tha: admin page ki ek script `while(true)` mein phas gayi. Us tab ka CPU 100% pe, click ka koi jawab nahi. Par order tracker wala tab live updates dikhata raha, aur docs aaraam se scroll hote rahe. Browser ka task manager kholne pe Riya ko dikha ki browser ek program nahi, kai alag **processes** ka group hai.",
+    "Bablu bhaiya ki tapri pe kaam baanta hua hai. Galla aur orders Bablu bhaiya khud sambhalte hain. Har badi table ke liye alag kettle chadhti hai. Chulha sab share karte hain, aur doodh lane ka kaam alag se Raju ka. Ek kettle ka doodh ubal ke gir jaaye, toh sirf wahi table rukti hai; baaki tables ko chai milti rehti hai.",
+    "Naina di boli: 'Yeh hai **multi-process browser architecture**. **Browser process** address bar, tabs aur coordination sambhalta hai. Har tab ya site ka apna **renderer process** hota hai, jo HTML, CSS aur JavaScript chalata hai. **GPU process** screen pe drawing karta hai, aur **network process** saari requests. Ek renderer crash ho, toh sirf woh tab error page dikhata hai.'",
+    "Riya ne bug fix karke sirf woh tab reload kiya. 12 mein se sirf 1 tab ka kaam gaya, 11 safe. Naina di ne bataya ki purane single-process browsers mein yahi ek bug poora browser gira deta. Ek aur fayda hai **site isolation**: alag sites alag processes mein, toh ek malicious site doosri site ki memory se data nahi padh sakti.",
+    "Riya ko laga, 'Toh har cheez alag process mein daal do.' Par task manager mein 12 tabs 3 GB RAM kha rahe the, kyunki har renderer ki apni memory lagti hai. Isliye kam memory wale phones pe browser processes ko limit ya share karta hai. Trade-off: zyada isolation matlab zyada reliability aur security, par zyada RAM."
+   ],
+   "kyaSeekha": [
+    [
+     "Galla aur orders sambhalte Bablu bhaiya",
+     "Browser process",
+     "UI, tabs aur coordination"
+    ],
+    [
+     "Har table ki alag kettle",
+     "Renderer process",
+     "Har tab/site ka HTML, CSS, JS"
+    ],
+    [
+     "Sabka shared chulha",
+     "GPU process",
+     "Screen pe drawing aur compositing"
+    ],
+    [
+     "Ek kettle giri, baaki chalu",
+     "Process isolation",
+     "Ek tab crash, baaki safe"
+    ]
+   ],
+   "limits": "Kettle sasti hai; browser ka har renderer process asli RAM khaata hai, isliye memory kam ho toh browser processes share bhi kar leta hai.",
+   "takeaway": "Browser kai processes mein bata hai: browser, har tab/site ka renderer, GPU aur network, taaki ek tab crash ho toh baaki bachein.",
+   "check": {
+    "q": "Ek tab mein infinite loop hai. Doosre tabs kyun chalte rehte hain?",
+    "options": [
+     "Har tab/site ka alag renderer process hai",
+     "JavaScript multi-threaded hai",
+     "GPU process loop rok deta hai"
+    ],
+    "answer": 0,
+    "why": "Renderer processes isolated hain, toh ek ka hang doosron ko nahi rokta."
+   },
+   "teaser": {
+    "text": "Renderer ko HTML aur CSS mil gaye. Par menu page 4 second tak safed kyun raha, jabki HTML 200ms mein aa gaya tha?",
+    "next": "fsd-07-02"
+   }
+  },
+  {
+   "id": "fsd-07-02",
+   "title": "Naksha aur sajawat ka kagaz",
+   "hook": "Kulhad Labs ka naya menu page. Server se HTML sirf 200ms mein aa jaata, par phone pe screen 4 second tak safed rehti. Riya ne server tez kiya, images compress ki, koi fark nahi. HTML pahunch gaya, toh browser dikhata kyun nahi?",
+   "paras": [
+    "Riya ne DevTools ka performance trace dekha. `<head>` mein ek 300 KB ki analytics script thi, bina async ya defer ke, aur ek badi stylesheet jismein saare pages ki CSS thi. Browser HTML padhte padhte script pe ruk gaya, download aur run ka wait karta raha. Tab tak baaki HTML padha hi nahi gaya.",
+    "Bablu bhaiya ke naye stall ka plan do kagaz pe aata hai. Ek pe kaunsi cheez kahan: counter, kettle, bench. Doosre pe sajawat: rang, board, lights. Dono milte hain tabhi Raju setup shuru karta hai. Aur agar beech mein koi aake bole, 'Ruko, pehle meri chitthi padho', toh plan padhna wahin ruk jaata hai.",
+    "Naina di boli: 'Yeh hai **DOM** aur **CSSOM**. Browser HTML ko parse karke DOM tree banata hai, CSS ko CSSOM. Dono milke **render tree** banta hai, jo **layout** aur **paint** chalata hai. CSS **render-blocking** hai: CSSOM ke bina pehla paint nahi. Aur normal `<script>` **parser-blocking** hai, kyunki script DOM badal sakti hai.'",
+    "Fix: analytics script pe `defer` lagaya, taaki woh parsing ke baad chale. Menu page ki **critical CSS**, yaani upar dikhne wale hisse ka style, inline ki. Baaki CSS alag file mein jo baad mein load ho. Result: first paint 4 second se 1.1 second.",
+    "Par jaldi mein Riya ne saari CSS defer kar di. Page pehle bina style ke dikha, phir jhatke se badla: yeh **FOUC** hai, flash of unstyled content. Fix: upar ka hissa critical CSS mein, sirf neeche ka style deferred. Trade-off: parser-blocking script order ki guarantee deti hai; async ya defer se sequencing ka dhyaan khud rakhna padta hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Cheezon ki jagah wala kagaz",
+     "DOM",
+     "HTML se bana tree"
+    ],
+    [
+     "Sajawat wala kagaz",
+     "CSSOM",
+     "CSS se bana tree"
+    ],
+    [
+     "Dono milake setup",
+     "Render tree",
+     "Layout aur paint ka input"
+    ],
+    [
+     "Beech mein chitthi",
+     "Parser-blocking script",
+     "HTML parsing rok deti hai"
+    ],
+    [
+     "Bina sajawat stall dikhna",
+     "FOUC",
+     "Unstyled content ka flash"
+    ]
+   ],
+   "limits": "Raju aadha stall bhi saja sakta hai; browser render-blocking CSS poori aane tak paint nahi karta, aur scripts DOM ko beech mein badal bhi sakti hain.",
+   "takeaway": "HTML se DOM, CSS se CSSOM, dono se render tree; blocking scripts aur bhaari CSS pehla paint late karte hain.",
+   "check": {
+    "q": "Head mein bina async/defer ki badi script hai. Kya hoga?",
+    "options": [
+     "Parser rukega aur first paint late hoga",
+     "Script page ke baad chalegi",
+     "CSS load hi nahi hogi"
+    ],
+    "answer": 0,
+    "why": "Normal script parser-blocking hai; download aur run hone tak HTML parsing ruki rehti hai."
+   },
+   "teaser": {
+    "text": "Script defer ho gayi. Par chalne pe ek bhaari calculation ne 2 second tak saare buttons jamaa diye. JavaScript ek saath do kaam kyun nahi karti?",
+    "next": "fsd-07-03"
+   }
+  },
+  {
+   "id": "fsd-07-03",
+   "title": "Ek hi Raju, sau kaam",
+   "hook": "Kulhad Labs ke admin page pe 'Monthly report' button hai. Click karte hi page 2.5 second jam jaata: scroll nahi, typing nahi, spinner bhi ruka hua. Calculation browser mein ho rahi thi, server pe nahi. Phir poora page kyun jama?",
+   "paras": [
+    "Report 50,000 orders ko loop karke totals banati thi. Yeh JavaScript **main thread** pe chal rahi thi. Wahi thread clicks handle karta hai, layout karta hai aur paint bhi. Jab tak loop chalta, baaki sab line mein. Spinner bhi nahi ghooma, kyunki usse paint karne wala free hi nahi tha.",
+    "Bablu bhaiya ki tapri pe counter pe ek hi Raju hai. Order lena, chai dena, paise ginna, sab wahi karta hai. Ek din kisi ne 200 kulhad ka hisaab maang liya. Raju baith ke ginta raha, 10 minute tak counter khaali. Log khade rahe, koi order nahi liya gaya.",
+    "Naina di boli: 'Yeh hai **JavaScript runtime**. Ek **heap** jahan objects rehte hain, aur ek **call stack** jahan functions chalte hain. Page ke liye yeh **single-threaded** hai, aur parsing, layout aur paint ke saath main thread share karta hai. Lamba function stack pakad ke baitha rahe, toh sab ruk jaata hai.'",
+    "Fix: hisaab ek **Web Worker** ko diya, jo alag thread pe chalta hai aur DOM touch nahi karta. Main thread sirf data bhejta aur result dikhata. Page ka freeze 2.5 second se lagbhag zero, spinner smooth ghooma, aur report 2.6 second mein aa gayi.",
+    "Pehle Riya ne worker ke andar se seedha table update karne ki koshish ki. Error aaya: worker mein `document` hai hi nahi. Fix: worker result `postMessage` se bhejta, main thread table banata. Trade-off: worker interactivity bachata hai, par data copy yaani **serialization** ka cost aur coordination ki complexity badhti hai. Chhote kaam ke liye main thread hi theek."
+   ],
+   "kyaSeekha": [
+    [
+     "Counter pe akela Raju",
+     "Main thread",
+     "Input, layout, paint sab yahin"
+    ],
+    [
+     "Hisaab mein phasa Raju",
+     "Long-running script",
+     "Baaki sab rukta hai"
+    ],
+    [
+     "Peeche baitha munshi",
+     "Web Worker",
+     "Alag thread, DOM access nahi"
+    ],
+    [
+     "Parchi pe hisaab bhejna",
+     "postMessage / serialization",
+     "Data copy karke bhejna"
+    ]
+   ],
+   "limits": "Munshi khud counter pe aa sakta hai; Web Worker DOM ko kabhi touch nahi kar sakta, sirf messages bhej sakta hai.",
+   "takeaway": "JavaScript page ke main thread pe single-threaded chalti hai; lamba kaam input aur paint rokta hai, bhaari kaam worker ko do.",
+   "check": {
+    "q": "50,000 rows ka calculation page jamaa raha hai. Behtar fix?",
+    "options": [
+     "Web Worker mein calculation, result main thread pe",
+     "Poora loop ek setTimeout(0) mein",
+     "Spinner bada kar do"
+    ],
+    "answer": 0,
+    "why": "Worker alag thread pe chalta hai, toh main thread input aur paint ke liye free rehta hai."
+   },
+   "teaser": {
+    "text": "Par har kaam worker mein nahi ja sakta. Kya main thread pe hi kaam tod ke chalaya ja sakta hai, taaki clicks beech mein ghus sakein?",
+    "next": "fsd-07-04"
+   }
+  },
+  {
+   "id": "fsd-07-04",
+   "title": "Tapri ki do lines",
+   "hook": "Kulhad Labs ke order page pe 'Pay' button. Users bolte: click kiya, 1.5 second kuch nahi hua, phir galti se do orders. Code mein ek `setTimeout(fn, 0)` bhi tha jo 'turant' chalna chahiye tha. Zero millisecond wala timer 1.5 second late kaise?",
+   "paras": [
+    "Trace mein dikha: page load pe ek 1,500ms ka **long task** chal raha tha, recommendations ka bada JSON sort karne wala. Usi beech user ne click kiya aur timer bhi ready hua. Dono line mein khade rahe. Task khatam hua, tab click handler chala. User tab tak doosra click bhi kar chuka tha.",
+    "Bablu bhaiya ki tapri pe do lines hain. Badi line customers ki: har banda ek poora order. Choti line 'abhi ke abhi' wale kaamon ki: 'bhaiya, chini kam'. Raju ek order poora karta, phir choti line ke saare kaam khatam karta, phir agla order. Ek order ke beech mein woh kabhi nahi rukta.",
+    "Naina di boli: 'Yeh hai **event loop**. **Task queue** mein timers, I/O aur events. **Microtask queue** mein promises aur mutation observers. Loop ek task chalata hai, phir saare microtasks, phir browser **render** kar sakta hai, phir agla task. `setTimeout(0)` ka matlab hai kam se kam 0ms baad, jab stack khaali ho; turant nahi.'",
+    "Fix: sorting ko 50ms ke chunks mein toda, aur har chunk ke baad main thread ko **yield** kiya, yaani agla chunk naye task mein. Ab clicks chunks ke beech chal jaate. Click ka response 1.5 second se lagbhag 60ms. Button pe 'processing' state bhi lagayi, toh double order band.",
+    "Pehle Riya ne chunks ko `Promise.then` mein chain kiya. Kuch nahi badla, kyunki microtasks saare ek saath, render se pehle, khatam hote hain. Page phir jama. Fix: chunks task se schedule karo, microtask se nahi. Trade-off: chhote tasks responsive hain, par scheduling overhead aata hai aur user input ke saath ajeeb interleaving ho sakti hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Badi line ke orders",
+     "Task queue",
+     "Timers, events, I/O"
+    ],
+    [
+     "'Abhi ke abhi' wali choti line",
+     "Microtask queue",
+     "Promises; har task ke baad poori khaali"
+    ],
+    [
+     "Order beech mein nahi rukta",
+     "Run-to-completion",
+     "Long task sab rok deta hai"
+    ],
+    [
+     "Order ko hisson mein banana",
+     "Chunking / yielding",
+     "Beech mein input aur paint"
+    ]
+   ],
+   "limits": "Raju beech mein saans le sakta hai; event loop mein render tabhi aata hai jab current task aur saare microtasks khatam hon, uske pehle kabhi nahi.",
+   "takeaway": "Event loop ek task, phir saare microtasks, phir render chalata hai; long tasks todo taaki clicks aur paint beech mein aa sakein.",
+   "check": {
+    "q": "Kaam ko Promise.then chunks mein toda, phir bhi page jama. Kyun?",
+    "options": [
+     "Microtasks render se pehle saare chal jaate hain",
+     "Promises alag thread pe chalte hain",
+     "setTimeout bhi microtask hai"
+    ],
+    "answer": 0,
+    "why": "Microtask queue har task ke baad poori khaali hoti hai, toh beech mein paint ka mauka nahi milta."
+   },
+   "teaser": {
+    "text": "Clicks fast ho gaye. Par menu ka slide-in animation phone pe atak atak ke chal raha hai. Ek chhota sa position change itna mehenga kyun?",
+    "next": "fsd-07-05"
+   }
+  },
+  {
+   "id": "fsd-07-05",
+   "title": "Har bench ke baad poora naap",
+   "hook": "Kulhad Labs app ka side menu phone pe slide hota toh jhatke khaata: 60 ki jagah 18 frames per second. Menu mein sirf 20 items the, koi badi image nahi. Itna halka UI itna bhaari kaise pad gaya?",
+   "paras": [
+    "Code mein do galtiyan thi. Animation `left` property badal ke chal raha tha. Aur ek loop mein har item ki height set karke turant `offsetHeight` padha jaata, 20 baar. Har frame 50ms le raha tha, jabki 60fps ke liye budget sirf ~16ms hai.",
+    "Bablu bhaiya stall ki sajawat badal rahe the. Raju ek bench khiskata, phir poori tapri naapta, phir agli bench, phir dobara poora naap. 20 bench, 20 baar poora naap. Agar pehle saari benches khiska ke ek baar naapta, toh kaam jaldi hota. Aur sirf parda sarkana ho, toh naapne ki zaroorat hi nahi.",
+    "Naina di boli: 'Yeh hai **rendering pipeline**: **style**, **layout**, **paint**, **composite**. Style likhne ke turant baad `offsetHeight` ya `getBoundingClientRect` padho, toh browser ko **forced synchronous reflow** karna padta hai. Loop mein yahi **layout thrashing** hai. `left` ya `width` animate karna har frame layout chalata hai; `transform` aur `opacity` **compositor** pe chal sakte hain.'",
+    "Fix: pehle saari reads ek saath, phir saari writes, ek batch mein. Animation `transform: translateX()` se. Frame time 50ms se 9ms, aur menu 60fps pe smooth.",
+    "Josh mein Riya ne har item pe `will-change: transform` laga diya. Low-end phone pe memory badhi aur scroll phir atka, kyunki har item alag **layer** ban gaya. Fix: sirf menu container pe, aur sirf animation ke dauraan. Trade-off: layers animations smooth karte hain, par zyada layers memory aur compositing cost badhate hain."
+   ],
+   "kyaSeekha": [
+    [
+     "Bench khiska ke turant poora naap",
+     "Layout thrashing",
+     "Write ke baad read se forced reflow"
+    ],
+    [
+     "Pehle sab khiskao, phir ek naap",
+     "Batched reads/writes",
+     "Ek hi layout pass"
+    ],
+    [
+     "Sirf parda sarkana",
+     "Compositor-only animation",
+     "transform aur opacity"
+    ],
+    [
+     "Har cheez pe alag parda",
+     "Too many layers",
+     "Memory aur compositing cost"
+    ]
+   ],
+   "limits": "Raju ka naap sirf time leta hai; browser mein har extra layer GPU memory bhi khaati hai, aur poori pipeline har frame ke ~16ms budget mein fit honi chahiye.",
+   "takeaway": "Pipeline hai style, layout, paint, composite; reads-writes batch karo aur transform/opacity animate karo taaki har frame layout na chale.",
+   "check": {
+    "q": "Smooth slide animation ke liye kaunsi property best?",
+    "options": [
+     "transform",
+     "left",
+     "width"
+    ],
+    "answer": 0,
+    "why": "transform compositor pe chal sakta hai; left aur width har frame layout trigger karte hain."
+   },
+   "teaser": {
+    "text": "Menu smooth hai. Par naya bug: 'Add to cart' dabao toh saath mein poora product page bhi khul jaata hai. Ek click do jagah kaise pahuncha?",
+    "next": "fsd-07-06"
+   }
+  },
+  {
+   "id": "fsd-07-06",
+   "title": "Dabba gaya, receipt lauti",
+   "hook": "Kulhad Labs ke menu mein har product card clickable hai, detail page kholta hai. Card ke andar ek 'Add to cart' button. Riya ne button dabaya: item cart mein gaya, aur saath mein detail page bhi khul gaya. Ek click, do kaam. Kyun?",
+   "paras": [
+    "Card pe ek click listener tha jo detail page kholta. Button pe alag listener jo cart mein daalta. Click button pe hua, par event button pe ruka nahi. Woh upar card tak gaya, aur card ka handler bhi chal gaya. 100 test clicks mein 100 baar detail page bhi khula.",
+    "Dabbawala ka dabba pehle station, phir building, phir flat tak jaata hai. Delivery ke baad receipt ulti chalti hai: flat se building, building se station. Raste ka har point dabba ya receipt dekh ke apna kaam kar sakta hai. Ek din building ke chowkidar ne receipt dekhi, samjha naya order hai, aur doosra kaam shuru kar diya.",
+    "Naina di boli: 'Yeh hai **event propagation**. Teen phases: **capturing**, window se target tak neeche; **target**; aur **bubbling**, target se upar wapas. Listeners default bubble phase mein chalte hain. `stopPropagation()` event ko aage jaane se rokta hai. `preventDefault()` browser ka default kaam rokta hai, jaise link kholna ya form submit.'",
+    "Riya ne button handler mein `event.stopPropagation()` lagaya. Ab click card tak nahi pahuncha. 100 mein se 0 baar galat page khula. Riya khush.",
+    "Agle hafte analytics team boli: 'Add to cart' clicks dashboard pe zero, kyunki unka listener document pe tha aur event wahan pahuncha hi nahi. Fix: stopPropagation hataya, aur card handler mein check: `if (event.target.closest('button')) return;`. Trade-off: stopPropagation double-handling turant rokta hai, par upar ke listeners andhe ho jaate hain."
+   ],
+   "kyaSeekha": [
+    [
+     "Station se flat tak dabba",
+     "Capturing phase",
+     "Window se target tak neeche"
+    ],
+    [
+     "Flat pe delivery",
+     "Target phase",
+     "Jahan click hua"
+    ],
+    [
+     "Receipt ulti wapas",
+     "Bubbling",
+     "Target se ancestors tak upar"
+    ],
+    [
+     "Receipt beech mein rok lena",
+     "stopPropagation",
+     "Aage ke listeners ko event nahi milta"
+    ]
+   ],
+   "limits": "Dabbe ka raasta hamesha poora hota hai; DOM mein kuch events jaise focus bubble hi nahi karte, aur preventDefault propagation nahi, sirf browser ka default kaam rokta hai.",
+   "takeaway": "DOM events capture hoke target tak aate hain aur phir bubble hoke upar jaate hain; stopPropagation soch samajh ke lagao.",
+   "check": {
+    "q": "Button click pe parent card ka handler bhi chal raha hai. Wajah?",
+    "options": [
+     "Event bubbling",
+     "preventDefault",
+     "Event loop"
+    ],
+    "answer": 0,
+    "why": "Click target se ancestors tak bubble hota hai, toh card ka listener bhi chalta hai."
+   },
+   "teaser": {
+    "text": "Cards ka jhagda sulajh gaya. Par order history mein 2,000 rows hain, har ek pe alag listener. Kya ek listener poori list sambhal sakta hai?",
+    "next": "fsd-07-07"
+   }
+  },
+  {
+   "id": "fsd-07-07",
+   "title": "Har table pe waiter nahi",
+   "hook": "Kulhad Labs ke order history page pe 2,000 rows, har row pe 'Reorder' button aur uska apna click listener. Page kholne mein 900ms lagte, aur infinite scroll se nayi rows aati toh unke buttons kaam hi nahi karte. Listeners lagaye toh the. Gaye kahan?",
+   "paras": [
+    "Code har render pe saari rows pe `addEventListener` lagata: 2,000 listeners. Par nayi rows baad mein aati, aur listener lagane wala code sirf pehli baar chala tha. Isliye naye buttons bejaan the. Upar se har re-render pe purane listeners hata ke naye lagane mein memory aur time dono jaate.",
+    "Shaadi ki catering mein Bablu bhaiya ne dekha: 200 tables, har table pe alag waiter rakhna mehenga. Unhone ek supervisor beech mein khada kiya. Koi bhi table haath uthaye, supervisor table number dekh ke waiter bhejta. Nayi table lagi toh kuch karna nahi; supervisor pehle se khada hai.",
+    "Naina di boli: 'Yeh hai **event delegation**. Ek listener **parent** pe, jaise list ke `<ul>` pe. Click **bubble** hoke wahan aata hai, aur `event.target` se pata chalta hai kis row ka button tha. Aaj ke aur aane wale, dono tarah ke children cover ho jaate hain.'",
+    "Riya ne list pe ek listener lagaya: `const btn = e.target.closest('[data-reorder]'); if (!btn) return;`. 2,000 listeners se 1. Page load 900ms se 350ms, aur infinite scroll ke naye buttons bhi turant chalne lage.",
+    "Pehle Riya ne sirf `e.target.tagName === 'BUTTON'` check kiya. Button ke andar icon pe click hota toh target `<svg>` aata, aur click ignore ho jaata. Fix: `closest()` se upar dhundho. Aur `focus` jaise events bubble nahi karte; unke liye `focusin`. Trade-off: delegation badi lists ke liye scale karta hai, per-item listeners chhoti lists mein zyada seedhe hain."
+   ],
+   "kyaSeekha": [
+    [
+     "Har table pe waiter",
+     "Per-item listeners",
+     "Memory aur setup cost"
+    ],
+    [
+     "Beech mein ek supervisor",
+     "Delegated listener on parent",
+     "Ek listener, saare children"
+    ],
+    [
+     "Table number dekhna",
+     "event.target / closest()",
+     "Kis child pe click hua"
+    ],
+    [
+     "Nayi table bhi cover",
+     "Dynamic children",
+     "Rebinding ki zaroorat nahi"
+    ]
+   ],
+   "limits": "Supervisor ko har awaaz sunai deti hai; delegation sirf bubble karne wale events pe chalta hai, aur filter galat ho toh galat target handle ho jaata hai.",
+   "takeaway": "Event delegation parent pe ek listener lagake event.target se children handle karta hai; badi aur badalti lists ke liye sasta.",
+   "check": {
+    "q": "Infinite scroll ke naye buttons click pe kuch nahi karte. Best fix?",
+    "options": [
+     "List ke parent pe delegated listener",
+     "Har scroll pe saare listeners dobara lagao",
+     "Buttons ko links bana do"
+    ],
+    "answer": 0,
+    "why": "Parent ka listener bubbling se future children ke clicks bhi pakad leta hai."
+   },
+   "teaser": {
+    "text": "Listeners set. Par partner cafe ki website pe humara order widget lagaya, aur unki CSS ne humare buttons pink kar diye. Styles ko andar aane se kaise rokein?",
+    "next": "fsd-07-08"
+   }
+  },
+  {
+   "id": "fsd-07-08",
+   "title": "Mele mein kanch ka cabin",
+   "hook": "Kulhad Labs ka 'Order now' widget teen partner cafes ki websites pe lagaya. Ek site pe button gayab, doosri pe font bahut bada, teesri pe sab pink. Widget ka code teeno jagah same tha. Toh har site pe alag kyun dikh raha tha?",
+   "paras": [
+    "Partner sites ki global CSS mein `button { background: pink }` aur `.title { font-size: 40px }` jaise rules the. Widget ke elements unke page ke DOM mein hi the, toh unke rules seedhe lag gaye. Ulta bhi hua: widget ka `.card` style ek cafe ke apne cards bigaad gaya. 3 sites, 3 alag bugs.",
+    "Bablu bhaiya mele mein stall lagate hain. Organisers sab stalls pe apne banner aur rang chipka dete hain. Bablu bhaiya ne apna kanch ka cabin lagaya: andar ki sajawat unki, bahar ka rang andar nahi aata, aur andar ka bahar nahi jaata. Bas ek khidki rakhi jahan organisers jaan boojh ke apna logo laga sakein.",
+    "Naina di boli: 'Yeh hai **Shadow DOM**. Component ka apna **shadow root**, jiska markup aur **style scope** alag hai. Page ki CSS selectors andar nahi aate, andar ke bahar nahi jaate. Theming ke liye deliberate raaste hain: **CSS custom properties**, `::part()` aur **slots**.'",
+    "Riya ne widget ko `attachShadow({ mode: 'open' })` mein daala aur styles andar rakhe. Teeno sites pe widget same dikha, aur cafes ke apne cards bhi theek. Style bugs 3 se 0. Ek cafe ko apna brand colour chahiye tha, toh Riya ne `--accent` custom property expose ki.",
+    "Agle din QA ke end-to-end tests fail: `document.querySelector('.order-btn')` button dhoondh hi nahi paaya, kyunki woh shadow root ke andar tha. Fix: tests shadowRoot ke through gaye, aur button pe `part` attribute lagaya. Trade-off: encapsulation collisions rokta hai, par theming, analytics aur tests ko explicit APIs se jaana padta hai. Riya ne **closed** mode nahi liya, kyunki open debug karna aasaan hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Organisers ka rang",
+     "Global page CSS",
+     "Page ke sab elements pe lagti hai"
+    ],
+    [
+     "Kanch ka cabin",
+     "Shadow root",
+     "Encapsulated markup aur styles"
+    ],
+    [
+     "Logo ki khidki",
+     "CSS custom properties / ::part",
+     "Jaan boojh ke theming"
+    ],
+    [
+     "Bahar se andar na dikhna",
+     "Shadow boundary",
+     "Page selectors andar nahi pahunchte"
+    ]
+   ],
+   "limits": "Kanch ka cabin poora band hai; Shadow DOM security boundary nahi hai, open root ko koi bhi script padh sakti hai, aur inherited properties jaise font andar aa jaati hain.",
+   "takeaway": "Shadow DOM component ko apna markup aur style scope deta hai; theming aur tests ko parts, slots ya custom properties se jaana padta hai.",
+   "check": {
+    "q": "Page ki `button {}` CSS widget ke shadow root ke andar ke buttons pe lagegi?",
+    "options": [
+     "Nahi lagegi",
+     "Hamesha lagegi",
+     "Sirf closed mode mein lagegi"
+    ],
+    "answer": 0,
+    "why": "Shadow DOM style scope alag karta hai; page ke selectors boundary paar nahi karte."
+   },
+   "teaser": {
+    "text": "Widget sundar hai. Ab cafes bolte: ek ki site ek framework pe, doosri ki kisi aur pe, teesri plain HTML. Kya ek hi component teeno jagah chal sakta hai?",
+    "next": "fsd-07-09"
+   }
+  },
+  {
+   "id": "fsd-07-09",
+   "title": "Ek kulhad, har dukaan",
+   "hook": "Kulhad Labs ke paas teen apps: customer app ek framework mein, admin doosre mein, partner page plain HTML. Teeno mein 'Rating stars' component alag alag likha tha, aur teeno ka behaviour alag. Har bug teen baar fix. Kya ek component sab jagah chal sakta hai?",
+   "paras": [
+    "Ek mahine mein rating stars ke 7 bugs aaye, har bug teen codebases mein. Keyboard support ek mein tha, do mein nahi. Design team ne star ka rang badla, toh teen alag PRs. Riya ka aadha hafta copy-paste mein gaya.",
+    "Bablu bhaiya ka kulhad har jagah chalta hai: tapri pe, shaadi ke counter pe, office ki pantry mein. Kulhad ko kisi khaas kettle ki zaroorat nahi; standard size hai, koi bhi usmein chai daal sakta hai. Har dukaan ke liye alag cup banwane ki zaroorat nahi padti.",
+    "Naina di boli: 'Yeh hain **Web Components**: **custom elements**, yaani apna tag jaise `<kulhad-rating>`; encapsulation ke liye **Shadow DOM**; aur bahar ka content andar dikhane ke liye **slots**. Browser inhe **natively** samajhta hai, kisi **framework** runtime ke bina. Design-system ke chhote primitives ke liye perfect.'",
+    "Riya ne `customElements.define('kulhad-rating', ...)` likha: attributes `value` aur `max`, aur change pe ek `rating-change` event. Teeno apps ne same tag use kiya. Agle mahine bugs 7 se 2, aur har fix sirf ek jagah. Star ka rang badla, ek release.",
+    "Phir Riya ne poora menu page Web Components mein likhne ka socha. Server-rendered HTML mein component tab tak khaali dikha jab tak JavaScript load nahi hui, aur SEO team boli menu text dikh nahi raha. Fix: page apne framework mein rakha, sirf chhote shared primitives Web Components. Trade-off: native aur framework-agnostic, par framework jaisi reactivity, SSR aur ecosystem nahi."
+   ],
+   "kyaSeekha": [
+    [
+     "Standard size ka kulhad",
+     "Custom element",
+     "Browser ka native tag"
+    ],
+    [
+     "Kisi bhi kettle se chai",
+     "Framework-agnostic",
+     "Har app mein same component"
+    ],
+    [
+     "Kulhad ki apni mitti",
+     "Shadow DOM",
+     "Encapsulated styles"
+    ],
+    [
+     "Andar daali chai",
+     "Slots",
+     "Bahar ka content andar dikhana"
+    ]
+   ],
+   "limits": "Kulhad turant kaam aata hai; Web Component ko JavaScript load hone tak upgrade nahi milta, isliye SSR aur first paint pe extra dhyaan chahiye.",
+   "takeaway": "Web Components (custom elements, Shadow DOM, slots) native aur framework-agnostic hain; shared primitives ke liye best, poore apps ke liye trade-offs.",
+   "check": {
+    "q": "Teen alag frameworks wale apps mein ek rating component share karna hai. Sabse fit?",
+    "options": [
+     "Web Component (custom element)",
+     "Teeno mein copy-paste",
+     "Har app mein iframe"
+    ],
+    "answer": 0,
+    "why": "Custom elements browser natively samajhta hai, toh har framework ya plain HTML unhe use kar sakta hai."
+   },
+   "teaser": {
+    "text": "Customer app ka framework har state change pe poora tree dobara 'render' karta hai. Phir bhi tez kaise? Ek naqli DOM ka raaz.",
+    "next": "fsd-07-10"
+   }
+  },
+  {
+   "id": "fsd-07-10",
+   "title": "Purani list, nayi list",
+   "hook": "Kulhad Labs ke live order board pe 300 orders. Har 2 second status update aata. Riya ka pehla version poori list ka `innerHTML` dobara likhta: screen flicker karti, scroll upar bhaagta, input se focus chala jaata. Badle sirf 3 orders the. Toh 300 dobara kyun?",
+   "paras": [
+    "Har update pe 300 rows ka HTML naya banta, aur purane DOM nodes phenk diye jaate. Ek update 120ms leta. Staff kisi order pe note likh raha hota, toh text box hi mit ke naya ban jaata, aur typing aadhi chhoot jaati.",
+    "Bablu bhaiya ke paas orders ka chalk board hai. Har update pe Raju poora board mita ke dobara nahi likhta. Woh diary mein purani list aur nayi list milata hai, aur board pe sirf woh 3 lines badalta hai jo alag hain. Baaki chalk waisa hi rehta hai.",
+    "Naina di boli: 'Yeh hai **Virtual DOM**. Library memory mein UI ka halka tree banati hai. State badle toh naya tree, phir purane se **diff**, phir sirf zaroori **DOM updates**; is process ko **reconciliation** kehte hain. List items ko stable **key** do, taaki library pehchaane kaunsa row kaunsa hai.'",
+    "Riya ne board ek Virtual DOM library pe shift kiya, key mein order id. Ab har update sirf 3 rows ka text badalta. Update 120ms se 8ms, aur scroll aur focus apni jagah.",
+    "Pehle Riya ne key mein array index diya tha. Naya order sabse upar aaya, toh har row ka index badal gaya; library ne saari rows update ki aur ek staff ka likha note galat order pe chala gaya. Fix: order id key. Trade-off: diffing predictable hai, par allocation aur CPU cost lagti hai jo direct DOM updates ya fine-grained reactivity mein nahi."
+   ],
+   "kyaSeekha": [
+    [
+     "Diary mein list milana",
+     "Diffing",
+     "Purana vs naya tree"
+    ],
+    [
+     "Board pe sirf 3 lines badalna",
+     "Minimal DOM updates",
+     "Reconciliation"
+    ],
+    [
+     "Order number se pehchaan",
+     "Stable key",
+     "Sahi row match"
+    ],
+    [
+     "Poora board mitana",
+     "innerHTML re-render",
+     "Focus aur local state kho jaate"
+    ]
+   ],
+   "limits": "Raju ki diary muft hai; Virtual DOM ka diff khud CPU aur memory leta hai, isliye woh hamesha sahi likhe direct DOM update se tez nahi hota.",
+   "takeaway": "Virtual DOM naye aur purane tree ko diff karke minimal DOM updates karta hai; stable keys zaroori, aur diff ka apna cost hai.",
+   "check": {
+    "q": "List items ki key ke liye kya best?",
+    "options": [
+     "Stable id, jaise order id",
+     "Array index",
+     "Har render pe random number"
+    ],
+    "answer": 0,
+    "why": "Stable id se diff sahi row match karta hai; index ya random se galat updates aur state mix-up hote hain."
+   },
+   "teaser": {
+    "text": "Board desktop pe perfect. Par kitchen staff phone pe dekhte hain, aur wahan table screen se bahar jaati hai. Ek hi page har screen pe kaise fit ho?",
+    "next": "fsd-07-11"
+   }
+  },
+  {
+   "id": "fsd-07-11",
+   "title": "Ek patila, teen size ke kulhad",
+   "hook": "Kulhad Labs ka menu desktop pe sundar tha, par 360px ke phone pe text tiny, buttons chipke hue, aur side-scroll. Mobile users 70% the, aur unka checkout drop 40%. Riya ko alag mobile site banane ka idea aaya. Kya sahi raasta wahi tha?",
+   "paras": [
+    "Page ki width fixed 1200px thi, images 2,000px ki full size, aur `<meta name=\"viewport\">` tag hi missing tha. Phone browser page ko desktop width pe bana ke zoom out karke dikha raha tha. Aur alag mobile site ka matlab tha har feature do baar banana, do baar test karna.",
+    "Bablu bhaiya ki tapri pe chhota, medium aur bada kulhad hai, par chai ek hi patile se. Bheed zyada ho toh bench khiska ke line banate hain, kam ho toh baithne ki jagah. Tapri ek hi hai; bas jagah aur bheed ke hisaab se setup badalta hai.",
+    "Naina di boli: 'Yeh hai **responsive design**. Ek codebase, jo **fluid layouts**, **breakpoints** aur **media queries** se har viewport pe adapt kare. Typography `rem` aur `clamp()` se, aur images `srcset` aur `sizes` se, taaki phone ko chhoti image mile.'",
+    "Riya ne viewport meta lagaya, fixed width hata ke Grid aur Flexbox, do breakpoints (600px aur 1024px), aur images pe `srcset`. Phone pe page weight 3.2 MB se 900 KB, side-scroll khatam, aur checkout drop 40% se 12%.",
+    "Pehle Riya ne 8 breakpoints banaye, har phone model ke liye ek. 412px aur 540px ke beech layout toot gaya, kyunki wahan koi rule tha hi nahi. Fix: kam breakpoints, content ke hisaab se, aur beech mein fluid layout. Trade-off: zyada breakpoints tight control dete hain, par kam aur fluid zyada robust. Aur desktop ki bhaari image CSS se chhupao mat; chhoti bhejo."
+   ],
+   "kyaSeekha": [
+    [
+     "Ek hi patila",
+     "One codebase",
+     "Har device pe same site"
+    ],
+    [
+     "Bheed ke hisaab se bench",
+     "Media queries / breakpoints",
+     "Width ke hisaab se layout"
+    ],
+    [
+     "Chhota aur bada kulhad",
+     "srcset / responsive images",
+     "Screen ke hisaab se image size"
+    ],
+    [
+     "Jagah ke saath failta setup",
+     "Fluid layout",
+     "%, fr, clamp() se lachila"
+    ]
+   ],
+   "limits": "Kulhad ka size customer khud chunta hai; web pe browser viewport aur pixel density dekh ke image chunta hai, aur CSS se chhupi `<img>` bhi download ho sakti hai.",
+   "takeaway": "Responsive design ek codebase ko fluid layouts, kuch breakpoints aur responsive images se har screen pe fit karta hai.",
+   "check": {
+    "q": "Phone pe poora desktop page zoomed-out dikhta hai. Sabse pehle kya missing hai?",
+    "options": [
+     "Viewport meta tag",
+     "Service worker",
+     "Web Component"
+    ],
+    "answer": 0,
+    "why": "Viewport meta ke bina mobile browser page ko desktop width pe render karke zoom out kar deta hai."
+   },
+   "teaser": {
+    "text": "Breakpoints set. Par order card mein price aur button kabhi overlap, kabhi card se bahar. Flexbox lagaun, Grid, ya absolute position se chipka doon?",
+    "next": "fsd-07-12"
+   }
+  },
+  {
+   "id": "fsd-07-12",
+   "title": "Line mein ya rows mein",
+   "hook": "Kulhad Labs ke menu page pe product cards. Kisi card ka naam lamba ho toh price naam pe chadh jaata, aur 'Add' button card se bahar latakta. Riya ne har cheez absolute position se set ki thi. Phir bhi har hafte naya overlap. Kyun?",
+   "paras": [
+    "Har card mein price `position: absolute; bottom: 10px` aur button `right: 10px` tha. Absolute elements **normal flow** se bahar hote hain, toh card ko pata hi nahi tha ki unhe jagah chahiye. Naam do line ka hua, toh text aur price ek doosre pe. 120 products mein 18 cards toote hue the.",
+    "Bablu bhaiya ka setup dekho. Counter pe kulhad ek line mein, chhote se bade, barabar gap ke saath: ek direction. Bahar baithne ki benches rows aur columns mein: do direction. Aur ek rate board jo kone mein keel se thoka hai: baaki cheezein khiskein, board wahin, chahe kisi ke upar aa jaaye.",
+    "Naina di boli: 'Layout ke chaar system hain. **Normal flow**, default, text jaisa. **Flexbox** ek direction ke alignment ke liye. **Grid** rows aur columns wale do-dimensional layout ke liye. Aur **positioning** exact jagah ke liye, jo absolute hone pe element ko flow se nikaal deta hai. Sabse simple wala chuno jo design express kare.'",
+    "Riya ne page pe `display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr))` lagaya. Card ke andar Flexbox column: upar naam, aur `margin-top: auto` se price aur button neeche. Toote cards 18 se 0, aur CSS 140 lines se 45.",
+    "Josh mein Riya ne card ki ek chhoti line, icon aur text, bhi nested Grid se banayi. Simple alignment ke liye bhaari CSS, aur gehri nesting browser ke liye extra layout passes bhi la sakti hai. Fix: ek direction ke liye Flexbox. Trade-off: galat system chuno toh CSS brittle; absolute precise hai, par flow se bahar, toh overflow aur maintenance ki mushkil."
+   ],
+   "kyaSeekha": [
+    [
+     "Counter pe ek line mein kulhad",
+     "Flexbox",
+     "Ek direction mein alignment"
+    ],
+    [
+     "Rows aur columns mein bench",
+     "CSS Grid",
+     "Do-dimensional layout"
+    ],
+    [
+     "Keel se thoka board",
+     "Absolute positioning",
+     "Flow se bahar, exact jagah"
+    ],
+    [
+     "Apne aap bahti cheezein",
+     "Normal flow",
+     "Default block aur inline layout"
+    ]
+   ],
+   "limits": "Keel wala board kam se kam dikhta hai; CSS mein absolute element parent ko apni size nahi batata, isliye content badhne pe chupchaap overlap hota hai.",
+   "takeaway": "Ek direction ke liye Flexbox, do direction ke liye Grid, aur absolute sirf tab jab element ko sach mein flow se bahar chahiye.",
+   "check": {
+    "q": "Product cards ki rows aur columns wali page grid. Sabse fit?",
+    "options": [
+     "CSS Grid",
+     "Absolute positioning",
+     "Har card pe fixed margin"
+    ],
+    "answer": 0,
+    "why": "Grid do-dimensional layout ke liye bana hai aur rows aur columns dono control karta hai."
+   },
+   "teaser": {
+    "text": "Cards sundar ho gaye. Ab cart refresh pe khaali ho jaata hai, aur login token localStorage mein pada hai. Browser mein kya kahan rakhein?",
+    "next": "fsd-07-13"
+   }
+  },
+  {
+   "id": "fsd-07-13",
+   "title": "Galla, jeb aur godown",
+   "hook": "Kulhad Labs ke security review mein ek line aayi: 'Login token localStorage mein hai; page ki koi bhi script ise padh sakti hai.' Saath mein ek shikayat: menu offline save karte waqt app atakta hai. Browser mein itne storage hain. Galti kahan hui?",
+   "paras": [
+    "Riya ne sab kuch localStorage mein daala tha: auth token, cart, aur 4 MB ka menu JSON. localStorage **synchronous** hai, toh har read-write main thread rokta: menu save pe 300ms ka freeze. Quota bhi chhota, lagbhag 5 MB, toh bada data save fail. Upar se ek third-party chat script bhi wahi token padh sakti thi.",
+    "Bablu bhaiya ka system dekho. Paise galle mein taala laga ke, jismein sirf woh haath daalte. Aaj ka chhota hisaab jeb ki parchi pe, shaam ko phenk do. Ek chhoti diary jo saalon chalti hai. Aur maal godown mein: bada aur arranged, par nikaalne mein time lagta hai.",
+    "Naina di boli: 'Har store alag hai. **Cookies** requests ke saath server jaati hain; `HttpOnly` cookie JavaScript padh hi nahi sakti. **sessionStorage** sirf us tab tak. **localStorage** chhota, synchronous aur persistent. **IndexedDB** bada, structured aur **asynchronous**. **Cache Storage** request-response pairs ke liye. Sensitivity, size aur lifetime dekh ke chuno.'",
+    "Fix: token server ne `HttpOnly; Secure; SameSite` cookie mein set kiya. Menu IndexedDB mein, async. Cart chhota aur non-sensitive tha, toh localStorage mein theek. Images Cache Storage mein. Main thread freeze 300ms se lagbhag 5ms, aur token ab kisi script ki pahunch mein nahi.",
+    "Ek galti reh gayi: Riya ne IndexedDB ke errors handle nahi kiye. Ek user ke phone ka storage full tha, write fail hua aur app crash. Fix: quota error pakdo, purana data hatao, warna network se chalao. Trade-off: IndexedDB aur Cache Storage bada async data sambhalte hain, par API complex hai aur error handling zyada."
+   ],
+   "kyaSeekha": [
+    [
+     "Taale wala galla",
+     "HttpOnly cookie",
+     "JS se door, request ke saath server jaati"
+    ],
+    [
+     "Jeb ki parchi",
+     "sessionStorage",
+     "Tab band, data khatam"
+    ],
+    [
+     "Chhoti diary",
+     "localStorage",
+     "Chhota, sync, persistent"
+    ],
+    [
+     "Bada godown",
+     "IndexedDB",
+     "Bada structured async data"
+    ],
+    [
+     "Taiyaar kulhad ka stock",
+     "Cache Storage",
+     "Saved request-response pairs"
+    ]
+   ],
+   "limits": "Galle ka taala chor ko rok deta hai; HttpOnly cookie XSS se token chori rokti hai, par XSS se aapke naam pe requests bhejna nahi, uske liye CSP aur sanitisation chahiye.",
+   "takeaway": "Storage sensitivity, size aur lifetime se chuno: tokens HttpOnly cookie mein, bada data IndexedDB mein, chhota non-sensitive data localStorage mein.",
+   "check": {
+    "q": "Bada offline catalog (5,000 items) UI jamaaye bina save karna hai. Kahan?",
+    "options": [
+     "IndexedDB",
+     "localStorage",
+     "Cookie"
+    ],
+    "answer": 0,
+    "why": "IndexedDB async aur bade structured data ke liye hai; localStorage sync aur chhota, aur cookie har request ke saath jaati hai."
+   },
+   "teaser": {
+    "text": "Data browser mein save ho gaya. Par jab network hi na ho, toh page khule kaise? Requests ke beech ek dabbawala baithta hai.",
+    "next": "fsd-07-14"
+   }
+  },
+  {
+   "id": "fsd-07-15",
+   "title": "Bina mouse ka order",
+   "hook": "Kulhad Labs ko ek email aaya: 'Main screen reader use karta hoon. Chai cart mein daal leta hoon, par checkout button tak pahunch hi nahi paata.' Riya ne mouse se test kiya, sab theek. Toh keyboard aur screen reader ke liye kya toota tha?",
+   "paras": [
+    "Riya ne mouse chhod ke sirf Tab key se try kiya. Checkout ek `<div onclick>` tha, toh focus wahan gaya hi nahi. Quantity ke '+' button pe sirf icon tha, koi naam nahi, toh screen reader bas 'button' bolta. Grey text ka contrast 2.1:1 tha. Cart badalta par koi announcement nahi. Audit tool ne 23 issues dikhaye.",
+    "Bablu bhaiya ki tapri pe ek regular customer dekh nahi sakte. Bablu bhaiya har cheez bol ke batate hain: 'Dahine haath pe chai, garam hai.' Rate board bade, gaadhe akshar mein. Ramp lagaya taaki wheelchair bhi aa sake. Kisi ke liye alag tapri nahi; wahi tapri sabke liye khuli.",
+    "Naina di boli: 'Yeh hai **accessibility**. **WCAG** chaar principles mein sochta hai: **perceivable**, **operable**, **understandable**, **robust**. Practice mein matlab: **semantic HTML**, **keyboard access**, achha **contrast**, har control ka **accessible name** aur label, aur dynamic changes ke liye **announcements**.'",
+    "Riya ne div ko asli `<button>` banaya, icon buttons pe `aria-label` jaise 'Quantity badhao', text contrast 4.5:1, aur cart badalne pe `aria-live=\"polite\"` region. Issues 23 se 2. Us user ka agla order bina kisi madad ke ho gaya.",
+    "Pehle Riya ne div pe sirf `role=\"button\"` laga ke chhod diya tha. Screen reader ne 'button' bola, par Tab se focus nahi aaya aur Enter pe kuch nahi hua. Galat ARIA aksar bina ARIA se bura hai. Fix: native `<button>`, jo focus aur keyboard muft deta hai. Trade-off: shuru se accessibility sasti hai, par contrast, focus aur mouse ke bahar testing ki shartein lagti hain."
+   ],
+   "kyaSeekha": [
+    [
+     "Bol ke batana",
+     "Accessible name",
+     "Screen reader har control ka naam bole"
+    ],
+    [
+     "Bade gaadhe akshar",
+     "Contrast",
+     "Normal text kam se kam 4.5:1"
+    ],
+    [
+     "Ramp",
+     "Keyboard access / operable",
+     "Bina mouse sab kaam"
+    ],
+    [
+     "'Chai ready' ki awaaz",
+     "aria-live announcement",
+     "Dynamic change batana"
+    ],
+    [
+     "Wahi tapri sabke liye",
+     "Semantic HTML",
+     "Native elements built-in behaviour ke saath"
+    ]
+   ],
+   "limits": "Bablu bhaiya har customer ko dekh ke adjust kar lete hain; software khud nahi dekh sakta, isliye semantics aur testing pehle se build mein daalne padte hain.",
+   "takeaway": "Accessibility matlab semantic HTML, keyboard access, contrast, labels aur announcements; native elements pehle, ARIA sirf gap bharne ke liye.",
+   "check": {
+    "q": "Custom div 'button' keyboard se kaam nahi karta. Best fix?",
+    "options": [
+     "Native <button> use karo",
+     "Sirf role=\"button\" lagao",
+     "Font bada kar do"
+    ],
+    "answer": 0,
+    "why": "Native button focus, Enter/Space aur role khud deta hai; role akela behaviour nahi jodta."
+   },
+   "teaser": {
+    "text": "Browser ke andar ka sab dekh liya. Ab bahar chalein: 'Order' dabaya, toh woh request jaati kahan hai, aur jawab deta kaun hai?",
+    "next": "client-server-model"
+   }
+  },
+  {
+   "id": "client-server-model",
+   "title": "Counter aur customer",
+   "hook": "Kulhad Labs ke shuru ke din: har cafe ka order system uske apne tablet pe chalta. Menu ka rate badla toh 40 tablets pe alag alag update. Kisi pe purana rate, kisi pe naya, aur hisaab mismatch. Sab kuch ek jagah se kaise chale?",
+   "paras": [
+    "Har tablet ke paas apna menu, apne orders, apna data tha. Rate change mein 2 din lagte, aur ek hafte mein 60 orders galat rate pe gaye. Monthly report banane ke liye 40 tablets se data ikattha karna padta, aur do tablets ka data toh kho hi gaya.",
+    "Bablu bhaiya ki tapri pe customers order bolte hain, Bablu bhaiya counter pe banate aur dete hain. Rate board ek, patila ek, galla ek. Customer ko chai banana nahi aana chahiye; bas maangna aana chahiye. Rate badla toh sirf ek board badalta hai.",
+    "Naina di boli: 'Yeh hai **client-server model**. **Clients**, jaise browser, app ya tablet, **request** bhejte hain. **Server** central jagah pe logic aur data rakhta hai, request process karta hai aur **response** deta hai. Client patla rehta hai, aur sach server pe.'",
+    "Riya ne menu aur orders ek central server pe daale; tablets sirf UI dikhate. Rate change ab ek jagah, 2 din se 2 minute. Galat rate ke orders 60 se 0, aur report ek query se ban gayi.",
+    "Phir ek din server ki disk bhar gayi, aur 40 ke 40 cafes ka ordering 25 minute band. Ek cafe ka wifi gaya toh tablet kuch kar hi nahi paaya. Yahi trade-off hai: server **single point of failure** aur **bottleneck** ban sakta hai, aur clients network pe nirbhar. Fix: monitoring, doosra server, health checks, aur tablet pe chhoti offline queue. Clients badhne ke saath server ka kharcha bhi badhta hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Customer",
+     "Client",
+     "Request bhejta hai"
+    ],
+    [
+     "Counter pe Bablu bhaiya",
+     "Server",
+     "Logic aur data rakhta, response deta"
+    ],
+    [
+     "Ek hi rate board",
+     "Centralised data",
+     "Sach ek jagah"
+    ],
+    [
+     "Counter band toh sab ruka",
+     "Single point of failure",
+     "Server down, sab clients atke"
+    ]
+   ],
+   "limits": "Tapri pe customer apni aankhon se chai bante dekh leta hai; network pe client ko sirf response milta hai, aur response na aaye toh use pata nahi ki server ne kaam kiya ya nahi.",
+   "takeaway": "Client-server model mein clients request bhejte hain aur central server logic aur data sambhalta hai; consistency milti hai, par server bottleneck ban sakta hai.",
+   "check": {
+    "q": "Client-server model ka ek bada con kya hai?",
+    "options": [
+     "Server single point of failure ban sakta hai",
+     "Data har client pe alag hota hai",
+     "Clients ko bahut power chahiye"
+    ],
+    "answer": 0,
+    "why": "Saare clients ek server pe nirbhar hain, toh woh gire ya overload ho toh sab rukte hain."
+   },
+   "teaser": {
+    "text": "Tablet server se baat karta hai, par kis bhasha mein? Aur cafe ke public wifi pe koi beech mein order padh le toh?",
+    "next": "http-https"
+   }
+  },
+  {
+   "id": "http-https",
+   "title": "Postcard ya seal wala lifafa",
+   "hook": "Ek partner cafe ke public wifi pe kisi ne Kulhad Labs ke admin login ka password pakad liya. Server hack nahi hua tha, database bhi safe tha. Phir password beech raaste se kaise nikal gaya?",
+   "paras": [
+    "Admin panel abhi bhi `http://` pe chalta tha. Login form ka password plain text mein network pe jaata. Usi wifi pe koi bhi packet dekhne wala tool chala ke padh sakta tha. Browser address bar mein 'Not secure' dikha raha tha, par sabne ignore kiya.",
+    "Bablu bhaiya pehle supplier ko order postcard pe bhejte the: 'Doodh 20 litre, rate 52.' Raste mein koi bhi padh sakta tha, aur koi 20 ko 200 bhi kar sakta tha. Ab woh seal wale lifafe mein bhejte hain, aur supplier ki pehchaan wali mohar dekh ke hi maal lete hain.",
+    "Naina di boli: 'Yeh hai **HTTP**, web ki request-response bhasha: **method** jaise GET ya POST, **headers**, **status code** jaise 200 ya 404, aur body. **HTTPS** wahi HTTP hai, par **TLS** mein lipta: **encryption** taaki koi padh na sake, **integrity** taaki koi badal na sake, aur **certificate** se server ki pehchaan.'",
+    "Riya ne certificate lagaya, saara traffic HTTPS pe kiya, aur HTTP ko 301 redirect. Saath mein **HSTS** header, taaki browser aage se seedha HTTPS pe aaye. Password chori ke cases zero. HTTP/2 bhi on kiya, toh menu page ki 40 requests ek connection pe aayi, load 2.1s se 1.4s.",
+    "Riya ko dar tha HTTPS slow karega. Sach mein naye connection pe **TLS handshake** ek-do round trip jodta hai, 4G pe lagbhag 100ms. Fix: **session resumption** aur connection reuse se repeat visits pe yeh cost kam. Ek limit aur: HTTP request-response hai, server khud se push nahi kar sakta; uske liye WebSockets ya SSE chahiye."
+   ],
+   "kyaSeekha": [
+    [
+     "Postcard",
+     "HTTP",
+     "Plain text request-response"
+    ],
+    [
+     "Seal wala lifafa",
+     "TLS encryption",
+     "Raste mein koi padh ya badal na sake"
+    ],
+    [
+     "Supplier ki mohar",
+     "Certificate",
+     "Server ki pehchaan"
+    ],
+    [
+     "Lifafa kholne ki rasam",
+     "TLS handshake",
+     "Extra round trip latency"
+    ]
+   ],
+   "limits": "Lifafa sirf raste mein bachata hai; HTTPS bhi sirf transit protect karta hai, server pe pade data ya kamzor password ko nahi bachata.",
+   "takeaway": "HTTP web ki request-response bhasha hai; HTTPS use TLS mein lapet ke privacy, integrity aur server authentication deta hai.",
+   "check": {
+    "q": "Public wifi pe login password chori ho raha hai. Seedha fix?",
+    "options": [
+     "Saara traffic HTTPS pe",
+     "Password lamba karo",
+     "Server ki RAM badhao"
+    ],
+    "answer": 0,
+    "why": "HTTPS TLS se traffic encrypt karta hai, toh raste mein koi padh ya badal nahi sakta."
+   },
+   "teaser": {
+    "text": "Lifafe pe naam likha hai. Par network ko naam nahi, number chahiye. Naam se IP number tak ka safar kaun karata hai?",
+    "next": "dns"
+   }
+  },
+  {
+   "id": "dns",
+   "title": "Mohalle ki phone diary",
+   "hook": "Kulhad Labs ne naye, saste server pe shift kiya aur DNS record badla. Aadhe users naye server pe, aadhe purane pe, jo raat ko band hona tha. 6 ghante baad bhi kuch users purane pe. Naam ek, toh pate do kaise?",
+   "paras": [
+    "Purane record ka **TTL** 86,400 second tha, yaani 24 ghante. Duniya bhar ke resolvers ne purana IP cache kar rakha tha. Riya ne record badla, par jinke cache mein purana tha, unhe 24 ghante tak wahi milta. Purana server band hota toh un users ke liye site down.",
+    "Bablu bhaiya ke paas mohalle ki phone diary hai: naam ke saamne number. Har baar exchange se poochne ki jagah diary dekh lete hain. Par kisi ka number badle, toh diary mein purana hi rehta jab tak naya na likha jaaye. Diary pe jitni der bharosa, utni der galat call.",
+    "Naina di boli: 'Yeh hai **DNS**, internet ki phone book. Naam ko **IP address** mein badalta hai. Browser **resolver** se poochta hai; resolver **root**, phir **TLD** jaise .com, phir **authoritative server** tak jaata hai. Har jawab **TTL** tak **cache** hota hai, isliye DNS poore internet pe scale karta hai.'",
+    "Agli migration mein Riya ne plan kiya: do din pehle TTL 86,400 se 300 second kiya. Phir record badla. 5-10 minute mein zyada tar traffic naye server pe. Purana server 48 ghante chalu rakha, safety ke liye. Downtime zero. Kaam ke baad TTL wapas 3,600.",
+    "Pehle Riya ne socha TTL hamesha 60 second rakh do. DNS queries 30 guna badh gayi, aur naye visitors ki pehli request thodi slow. Trade-off: lamba TTL tez aur sasta, par badlav dheere; chhota TTL badlav tez, par lookups zyada. Aur DNS server ka load nahi dekh sakta, toh DNS-based load balancing coarse hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Phone diary",
+     "DNS",
+     "Naam se IP address"
+    ],
+    [
+     "Diary pe bharosa ki muddat",
+     "TTL",
+     "Kitni der cache valid"
+    ],
+    [
+     "Exchange se poochna",
+     "Resolver / authoritative server",
+     "Asli jawab dhundhna"
+    ],
+    [
+     "Diary mein purana number",
+     "Stale cache / propagation delay",
+     "Badlav der se pahunchta"
+    ]
+   ],
+   "limits": "Diary ek ghar ki hai; DNS mein cache har level pe hota hai, browser, OS aur resolver, aur kuch resolvers TTL se zyada der bhi rakh lete hain.",
+   "takeaway": "DNS naam ko IP mein badalta hai aur jawab TTL tak cache hota hai; migration se pehle TTL kam karo.",
+   "check": {
+    "q": "Kal server badalna hai. Aaj DNS mein kya karo?",
+    "options": [
+     "TTL kam karo",
+     "TTL ek hafta kar do",
+     "DNS record delete karo"
+    ],
+    "answer": 0,
+    "why": "Chhote TTL se purane cached records jaldi expire hote hain, toh naya IP tez pahunchta hai."
+   },
+   "teaser": {
+    "text": "IP mil gaya. Par kya users seedha app server se baat karein? Ya beech mein koi darbaan ho jo TLS, cache aur routing sambhale?",
+    "next": "reverse-proxy"
+   }
+  },
+  {
+   "id": "reverse-proxy",
+   "title": "Building ka darbaan",
+   "hook": "Kulhad Labs ke teen app servers seedhe internet pe the, har ek pe apna TLS certificate aur apna compression. Ek certificate expire hua aur ek tihaai users ko error. Upar se bots seedhe app servers ko scan karte. Teen darwaze sambhalna mushkil. Ek kaafi hota?",
+   "paras": [
+    "Har server ka IP public tha. Certificate teen jagah renew karna padta, aur ek bhool gaye. TLS aur compression se app ka CPU 35% busy rehta, asli kaam ke bina. Aur ek server ka admin port galti se khula tha; bots din bhar darwaza khatkhatate.",
+    "Bablu bhaiya ki nayi dukaan ek building mein hai. Gate pe darbaan hai: visitors andar ki dukaano tak seedha nahi jaate. Darbaan pehchaan dekhta, sahi dukaan bhejta, aur aam sawaal ka jawab khud de deta. Doosri taraf, Raju doosre shehar se maal mangwata hai ek agent ke through, jo Raju ki taraf se bahar jaata hai.",
+    "Naina di boli: 'Yeh hai **proxy**. **Forward proxy** clients ki taraf se bahar jaata hai, jaise Raju ka agent. **Reverse proxy** servers ke aage baith ke unki taraf se requests leta hai. Woh **TLS termination**, **compression**, **caching** aur routing ek jagah karta hai, aur backend servers ko chhupata hai.'",
+    "Riya ne ek reverse proxy lagaya: TLS wahan, compression wahan, static files cached. App servers private network mein chale gaye. Certificates 3 se 1, app CPU 35% se 20%, aur public open ports 9 se 2.",
+    "Agle din order logs mein har customer ka IP ek hi tha: proxy ka. Rate limiting sabko ek user samajh ke block karne lagi. Fix: proxy asli IP `X-Forwarded-For` header mein bhejta, aur app yeh header sirf trusted proxy se maanta. Trade-off: ek extra hop, aur ek aur component jise highly available rakhna padta hai. Isliye do proxies."
+   ],
+   "kyaSeekha": [
+    [
+     "Gate ka darbaan",
+     "Reverse proxy",
+     "Servers ke aage, unki taraf se"
+    ],
+    [
+     "Raju ka agent",
+     "Forward proxy",
+     "Clients ki taraf se bahar"
+    ],
+    [
+     "Darbaan khud jawab de",
+     "TLS termination / caching",
+     "Backend ka kaam halka"
+    ],
+    [
+     "Visitor ka asli naam register mein",
+     "X-Forwarded-For",
+     "Asli client IP aage bhejna"
+    ]
+   ],
+   "limits": "Darbaan ki galti turant dikh jaati hai; reverse proxy ki ek misconfiguration chupchaap peeche ki saari services tod ya expose kar sakti hai, isliye config review zaroori.",
+   "takeaway": "Reverse proxy servers ke aage baith ke TLS, compression, caching aur routing sambhalta hai; client IP aur availability ka dhyaan rakho.",
+   "check": {
+    "q": "Proxy lagane ke baad saari requests ek IP se dikhti hain. Fix?",
+    "options": [
+     "X-Forwarded-For header use karo",
+     "Proxy hata do",
+     "Har server pe TLS wapas lagao"
+    ],
+    "answer": 0,
+    "why": "Proxy asli client IP X-Forwarded-For mein bhejta hai; app trusted proxy se aaya header padhe."
+   },
+   "teaser": {
+    "text": "Ek gate kaafi tha jab ek app tha. Ab orders, payments aur menu teen services hain, aur sab pe login aur rate limit chahiye. Har service khud kare?",
+    "next": "api-gateway"
+   }
+  },
+  {
+   "id": "api-gateway",
+   "title": "Food court ka reception",
+   "hook": "Kulhad Labs ka app ab 5 services se baat karta: menu, orders, payments, offers, profile. Har service ne apna login check aur rate limit likha, teeno languages mein alag. Ek service mein check bhool gaye, aur bina login offers dikh gaye. Ek darwaza kaafi nahi hota?",
+   "paras": [
+    "Home screen kholne pe app 5 alag URLs pe 5 calls karta, aur 4G pe har ek lagbhag 150ms. Mobile app ko har service ka address pata tha, toh kisi service ka URL badalte hi app update chahiye. Auth ka code 5 jagah, aur 5 tarah ke bugs.",
+    "Bablu bhaiya ek mall ke food court mein bhi stall chalate hain. Mall ka ek reception hai: entry pe pass check, bheed zyada ho toh line, aur bata deta hai kaunsa stall kahan. Har stall apna guard nahi rakhta. Customer ko andar ka naksha yaad nahi rakhna padta.",
+    "Naina di boli: 'Yeh hai **API gateway**: saari API calls ka ek **front door**. **Routing**, **authentication**, **rate limiting** aur logging jaise **cross-cutting concerns** ek jagah. Aur **aggregation**: ek client request pe kai services ka data jod ke ek response.'",
+    "Riya ne gateway lagaya: token check, per-user rate limit, aur ek `/home` endpoint jo 5 services ka data jod ke deta. Home screen 5 round trips se 1, load 900ms se 400ms. Auth ek jagah, aur services ke URL badle toh app ko pata bhi nahi chala.",
+    "Phir team gateway mein discount calculation bhi daalne lagi: 'yahi toh sab kuch dekhta hai'. Do mahine mein gateway har release ka bottleneck ban gaya. Fix: business logic wapas services mein, gateway mein sirf shared concerns. Aur gateway ke do instances, kyunki ek gira toh poora API gira. Trade-off: har request pe ek extra hop ki latency."
+   ],
+   "kyaSeekha": [
+    [
+     "Food court ka reception",
+     "API gateway",
+     "Saari APIs ka ek darwaza"
+    ],
+    [
+     "Entry pe pass check",
+     "Authentication at the edge",
+     "Auth ek jagah"
+    ],
+    [
+     "Bheed mein line",
+     "Rate limiting",
+     "Per-client limits"
+    ],
+    [
+     "Naksha batana",
+     "Routing / aggregation",
+     "Sahi service, ek combined response"
+    ]
+   ],
+   "limits": "Reception sirf raasta batata hai; gateway mein business logic ghus jaaye toh woh saari services ko jod ke ek naya monolith aur team bottleneck ban jaata hai.",
+   "takeaway": "API gateway sab clients ka ek front door hai jo routing, auth, rate limiting aur aggregation ek jagah karta hai; business logic bahar rakho.",
+   "check": {
+    "q": "Sirf ek monolith backend hai. Kya chahiye?",
+    "options": [
+     "Aksar reverse proxy kaafi hai",
+     "Zaroor API gateway",
+     "Service mesh"
+    ],
+    "answer": 0,
+    "why": "Gateway kai services ke saamne useful hai; ek monolith ke liye reverse proxy aksar kaafi hai."
+   },
+   "teaser": {
+    "text": "Gateway ne home screen jodi. Par mobile ko 3 fields chahiye aur API 40 bhejti hai. Kya client khud bata sakta hai ki use kya chahiye?",
+    "next": "rest-vs-graphql"
+   }
+  },
+  {
+   "id": "rest-vs-graphql",
+   "title": "Fixed thali ya a la carte",
+   "hook": "Kulhad Labs ki mobile order screen ko chahiye: chai ka naam, price aur cafe ka naam. API ne poora item object bheja, 40 fields aur 180 KB, phir cafe ke liye alag call. Kamzor 3G pe screen 4 second. Data bhi zyada, calls bhi zyada. Ilaaj?",
+   "paras": [
+    "REST endpoints the: `/items/42` poora item deta, `/cafes/7` poora cafe. Mobile ko har item ke 3 field chahiye the; baaki **over-fetching**. Aur ek screen ke liye 3 calls, yeh **under-fetching**. Web dashboard ko alag shape chahiye thi, toh naye endpoints bante gaye: `/items-lite`, `/items-v2`.",
+    "Bablu bhaiya ki shaadi catering mein do counters hain. Fixed thali: sabko same, jaldi, aur pehle se pack karke rakh sakte ho. Doosra a la carte: jo chahiye wahi likh ke do. Par a la carte mein har parchi padhni padti hai, aur koi 50 cheezein likh de toh kitchen phas jaata hai.",
+    "Naina di boli: '**REST** fixed **resources** ko URLs pe HTTP methods ke saath deta hai; simple aur **HTTP caching** friendly. **GraphQL** ek endpoint deta hai jahan client **query** mein exactly fields maangta hai. **Schema** strongly typed hota hai, aur nested data ek round trip mein.'",
+    "Riya ne mobile ke liye GraphQL layer lagayi: `{ items { name price cafe { name } } }`. Response 180 KB se 6 KB, calls 3 se 1, screen 4s se 1.2s. Public partner API REST hi rakhi, kyunki woh CDN pe cache hoti hai.",
+    "Ek hafte baad kisi client ne nested query bheji: items, phir cafe, phir items, phir cafe, 5 level gehri. Database pe 20,000 queries. Fix: **query depth** aur cost limits, aur batching. Trade-off: GraphQL flexible hai, par caching, query cost control aur monitoring mushkil; REST simple aur cacheable, par complex screens ke liye chatty."
+   ],
+   "kyaSeekha": [
+    [
+     "Fixed thali",
+     "REST resource",
+     "Fixed shape, apne URL pe"
+    ],
+    [
+     "A la carte parchi",
+     "GraphQL query",
+     "Client exact fields maange"
+    ],
+    [
+     "Thali mein bekaar cheezein",
+     "Over-fetching",
+     "Zaroorat se zyada data"
+    ],
+    [
+     "50 cheezon ki parchi",
+     "Query depth / cost limit",
+     "Mehengi queries rokna"
+    ]
+   ],
+   "limits": "Thali pack karke rakh lo; REST GET responses HTTP cache aur CDN pe aasani se cache hote hain, jabki GraphQL ki POST queries cache karne mein extra kaam lagta hai.",
+   "takeaway": "REST simple aur cacheable fixed resources deta hai; GraphQL client ko exact data shape deta hai, par caching aur query cost sambhalni padti hai.",
+   "check": {
+    "q": "Public, cache-friendly, resource-oriented API banana hai. Kya chuno?",
+    "options": [
+     "REST",
+     "GraphQL",
+     "Koi API nahi"
+    ],
+    "answer": 0,
+    "why": "REST HTTP caching aur simple tooling ke saath public resource APIs ke liye fit hai."
+   },
+   "teaser": {
+    "text": "Order screen fast ho gayi. Par ab cafe aur customer ke beech live chat chahiye, dono taraf se turant messages. Har second poochte rahein?",
+    "next": "websockets"
+   }
+  },
+  {
+   "id": "websockets",
+   "title": "Hamesha khuli hotline",
+   "hook": "Kulhad Labs ne cafe aur customer ke beech chat shuru ki: 'Chai mein elaichi daalein?' App har 2 second server se poochta, 'naya message?' 10,000 users, 5,000 requests per second, aur 99% ka jawab 'kuch nahi'. Phir bhi message late. Behtar tareeka?",
+   "paras": [
+    "Har poll ek poori HTTP request thi: headers, auth check, response. Server ka 70% CPU khaali sawaalon mein jaata. Phone ki battery bhi jaldi khatam. Aur message aane ke baad customer ko average 1 second, worst case 2 second baad dikhta.",
+    "Bablu bhaiya pehle supplier ko har 10 minute call karke poochte, 'doodh nikla?' Phir dono ne ek hotline rakh li: line hamesha khuli, jisko jo bolna ho turant bole, dono taraf se. Bas beech beech mein 'hello, ho na?' bol ke check kar lete ki line zinda hai.",
+    "Naina di boli: 'Yeh hai **WebSocket**. Ek HTTP **upgrade handshake** se shuru hota hai, phir ek **persistent**, **full-duplex** connection ban jaata hai. Client aur server dono kabhi bhi message bhej sakte hain, bina nayi request ke. Handshake ke baad har message ka overhead sirf kuch bytes.'",
+    "Riya ne chat WebSocket pe shift ki. Khaali polling requests 5,000 per second se lagbhag zero; ab sirf asli messages. Message delay 1 second se lagbhag 50ms. Server CPU 70% se 15%.",
+    "Phir do mushkilein aayi. Users kai servers pe bate the, aur ek server pe juda cafe doosre server wale customer ka message nahi pa raha tha. Fix: servers ke beech pub/sub, taaki message sahi connection tak pahunche. Doosri: mobile network badla toh connection chupchaap mar gaya. Fix: **heartbeat** (ping/pong) aur backoff ke saath **reconnect**. Trade-off: **stateful** connections scale aur load balance karna mushkil, aur HTTP caching nahi."
+   ],
+   "kyaSeekha": [
+    [
+     "Har 10 minute call karna",
+     "Polling",
+     "Baar baar poochna"
+    ],
+    [
+     "Hamesha khuli hotline",
+     "WebSocket connection",
+     "Persistent, two-way"
+    ],
+    [
+     "Dono taraf se bolna",
+     "Full-duplex / server push",
+     "Client aur server dono bhejein"
+    ],
+    [
+     "'Hello, ho na?'",
+     "Heartbeat",
+     "Mara hua connection pakadna"
+    ]
+   ],
+   "limits": "Hotline sirf ek supplier se hai; WebSocket server pe har user ka connection memory aur ek open socket leta hai, toh lakhon users ke liye routing aur pub/sub chahiye.",
+   "takeaway": "WebSocket ek persistent two-way connection deta hai, real-time chat ke liye best; heartbeats, reconnect aur stateful scaling ka plan chahiye.",
+   "check": {
+    "q": "Live two-way chat banana hai. Sabse fit?",
+    "options": [
+     "WebSocket",
+     "Har 5 second polling",
+     "HTTP caching"
+    ],
+    "answer": 0,
+    "why": "WebSocket dono taraf se turant messages bhejta hai, bina har baar nayi request ke."
+   },
+   "teaser": {
+    "text": "Chat ke liye hotline sahi. Par order status sirf server se aata hai; user kuch nahi bhejta. Kya one-way ke liye itna bhaari jugaad zaroori hai?",
+    "next": "long-polling-vs-sse"
+   }
+  },
+  {
+   "id": "long-polling-vs-sse",
+   "title": "Counter pe intezaar ya radio",
+   "hook": "Kulhad Labs ka order tracker: 'Ban rahi hai', 'Raste mein', 'Pahunch gayi'. User kuch nahi bhejta, sirf server batata hai. Team WebSocket lagane wali thi, par kuch offices ke network WebSockets block karte the. Bina WebSocket live update kaise mile?",
+   "paras": [
+    "Ek order mein mushkil se 4 status updates, 20 minute mein. Har 2 second polling matlab 600 requests, jinmein sirf 4 kaam ki. Aur kuch customers ke office network pe WebSocket upgrade fail hota, toh tracker wahin atak jaata.",
+    "Bablu bhaiya ke supplier ke paas khabar lene ke do tareeke hain. Pehla: Raju counter pe jaake khada ho jaata, 'jab doodh aaye tab batana'. Jawab mila, Raju wapas aake phir khada. Doosra: supplier ka chhota radio, ek baar on karo, aur jab bhi khabar ho announce hoti rehti; Raju bas sunta hai.",
+    "Naina di boli: 'Dono plain **HTTP** pe server push hain. **Long polling** mein request tab tak khuli rehti hai jab tak news na aaye; jawab aate hi client nayi request bhejta hai. **SSE** yaani Server-Sent Events mein ek stream khula rehta hai aur server us pe events bhejta hai. SSE mein **auto-reconnect** aur **event IDs** built-in hain.'",
+    "Riya ne tracker SSE pe banaya, browser ke `EventSource` se. Har order ke liye 600 requests se 1 connection aur 4 events. Update delay 2 second se lagbhag 100ms. Office networks pe bhi chala, kyunki yeh normal HTTP hai. Bahut purane clients ke liye long polling fallback.",
+    "Ek baar network gira, aur reconnect ke baad 'Raste mein' wala event chhoot gaya. Fix: server har event ko `id` deta, aur reconnect pe browser `Last-Event-ID` bhejta; server chhoote events dobara bhejta. Trade-off: SSE one-way aur text-only hai; long polling mein har message pe request overhead; aur dono mein open connections server ko scale karne padte hain."
+   ],
+   "kyaSeekha": [
+    [
+     "Counter pe khade rehna",
+     "Long polling",
+     "Request khuli jab tak news na aaye"
+    ],
+    [
+     "Hamesha on radio",
+     "SSE stream",
+     "Ek connection, server ke events"
+    ],
+    [
+     "Radio dobara tune karna",
+     "Auto-reconnect",
+     "EventSource khud dobara judta"
+    ],
+    [
+     "Chhooti khabar ka number",
+     "Event ID / Last-Event-ID",
+     "Missed events wapas"
+    ]
+   ],
+   "limits": "Radio ek saath sab sunte hain; SSE mein har client ka apna HTTP connection hota hai, toh server ko hazaaron open connections sambhalne padte hain, aur client usi stream pe wapas nahi bol sakta.",
+   "takeaway": "One-way live updates ke liye SSE simple hai aur long polling fallback; dono plain HTTP pe chalte hain, par open connections scale karne padte hain.",
+   "check": {
+    "q": "Server se one-way live order status bhejna hai. Sabse simple?",
+    "options": [
+     "SSE",
+     "WebSocket",
+     "Har second polling"
+    ],
+    "answer": 0,
+    "why": "SSE one-way push ke liye bana hai, plain HTTP pe, built-in reconnect ke saath."
+   },
+   "teaser": {
+    "text": "Browser aur server ki baat set. Par andar order service har order pe pricing service ko 8 JSON calls karti hai. Services ke beech koi tez, typed tareeka?",
+    "next": "grpc"
+   }
+  },
+  {
+   "id": "grpc",
+   "title": "Kitchen ki printed parchi",
+   "hook": "Kulhad Labs ke andar order service har order pe pricing service ko 8 JSON calls karti thi. Ek din pricing team ne field `price` ka naam `amount` kar diya, aur 2 ghante tak har chai Rs 0 mein biki. Yeh galti deploy se pehle kyun nahi pakdi gayi?",
+   "paras": [
+    "JSON pe koi pakka contract nahi tha. Order service `response.price` padhti, jo ab `undefined` tha, aur code ne use 0 maan liya. Upar se har call 3 KB ka text JSON, parse karne mein CPU, aur peak pe har order ka pricing hissa 120ms leta.",
+    "Bablu bhaiya ki kitchen mein orders printed parchi pe aate hain: fixed khaane, 'item', 'quantity', 'cheeni'. Koi khaana badalna ho toh pehle dono taraf nayi parchi chhapti hai. Raju parchi dekh ke seedha banata hai; padhne aur samajhne mein time nahi lagta.",
+    "Naina di boli: 'Yeh hai **RPC**: doosri machine ka function aise call karo jaise local ho. **gRPC** ek RPC framework hai jo **Protocol Buffers**, ek compact **binary** format, aur **HTTP/2** pe chalta hai. `.proto` file **contract** hai; usse **generated clients** bante hain, toh galat field compile pe hi pakdi jaati hai.'",
+    "Riya ne pricing ka `.proto` banaya, aur dono services ne generated code liya. Payload 3 KB se 400 bytes, pricing latency 120ms se 25ms. 8 calls ek HTTP/2 connection pe multiplexed. Har call pe **deadline** bhi: 200ms se zyada nahi.",
+    "Agle sprint pricing team ne `.proto` mein ek field ka number badal diya. Purane clients galat data padhne lage. Fix: field numbers kabhi badlo ya reuse mat karo; naye fields jodo, hataye hue `reserved` karo. Trade-off: binary payload haath se debug karna mushkil, browser support limited, aur REST jaisa cache-friendly nahi. Isliye public edge pe REST ya GraphQL, gRPC sirf andar."
+   ],
+   "kyaSeekha": [
+    [
+     "Printed parchi ke fixed khaane",
+     "Proto contract",
+     ".proto se typed schema dono taraf"
+    ],
+    [
+     "Seedha padh ke banana",
+     "Protocol Buffers",
+     "Compact binary encoding"
+    ],
+    [
+     "Ek counter pe kai parchiyan",
+     "HTTP/2 multiplexing",
+     "Ek connection pe kai calls"
+    ],
+    [
+     "Khaana badalne se pehle sabko batana",
+     "Schema versioning",
+     "Field numbers mat badlo"
+    ]
+   ],
+   "limits": "Parchi Raju aankh se padh leta hai; gRPC ka binary payload debug karne ke liye tools chahiye, aur browser use seedha nahi bol paata.",
+   "takeaway": "gRPC typed contracts, binary Protobuf aur HTTP/2 se internal service calls tez aur safe banata hai; public edge pe REST ya GraphQL rakho.",
+   "check": {
+    "q": "gRPC kahan sabse fit hai?",
+    "options": [
+     "Internal microservice calls",
+     "CDN-cached public browser API",
+     "Static images serve karna"
+    ],
+    "answer": 0,
+    "why": "gRPC internal, high-volume, typed calls ke liye best hai; browser support aur caching limited hain."
+   },
+   "teaser": {
+    "text": "Pricing service ab 2 se 12 instances tak auto-scale hoti hai, aur IPs har ghante badalte hain. Order service ko pata kaise chale ki call kahan bheje?",
+    "next": "service-discovery"
+   }
+  },
+  {
+   "id": "service-discovery",
+   "title": "Aaj kaunsa counter khula hai",
+   "hook": "Kulhad Labs ki config file mein pricing service ke 3 IPs hardcoded the. Auto-scaling ne 6 naye instances banaye aur 2 purane hata diye. Order service ab bhi un 2 mare hue IPs pe call karti rahi, aur 30% orders fail. Instances zinda the. Mile kyun nahi?",
+   "paras": [
+    "Naye instances ko koi traffic nahi mila, kyunki unka IP config mein tha hi nahi. Hataye gaye instances pe har teesri call timeout. Har deploy ke baad koi config update karke order service restart karta. Har deploy matlab 15 minute ka risk.",
+    "Railway station pe counters roz badalte hain: kabhi 4 khule, kabhi 9. Bablu bhaiya ko yaad rakhne ki zaroorat nahi; enquiry board pe likha hota hai kaunsa counter abhi khula hai. Counter band hua toh board se naam hat jaata. Naya khula toh jud jaata.",
+    "Naina di boli: 'Yeh hai **service discovery**. Ek **service registry**, jismein har instance start pe **register** hota hai, aur **health checks** fail hone pe hat jaata hai. **Client-side discovery** mein caller registry se list leke khud chunta hai. **Server-side discovery** mein load balancer ya platform ka DNS yeh kaam karta hai.'",
+    "Riya ne platform ka built-in discovery use kiya: order service ab `pricing` naam se call karti, aur platform zinda instances tak bhejta. Failed orders 30% se 0.2%, deploy pe config change zero, aur scaling 2 se 12 bina restart.",
+    "Pehle din bhi kuch calls mare instances pe gayi, kyunki registry ko pata chalne mein 30 second lagte the. Fix: health check interval 5 second, aur graceful shutdown: instance pehle registry se hat-ta, phir 10 second baad band hota. Trade-off: registry critical infrastructure hai; woh giri toh koi kisi ko nahi dhoondh paata, isliye use highly available rakho."
+   ],
+   "kyaSeekha": [
+    [
+     "Enquiry board",
+     "Service registry",
+     "Zinda instances ki list"
+    ],
+    [
+     "Counter khula toh naam juda",
+     "Registration",
+     "Instance start pe register"
+    ],
+    [
+     "Band counter ka naam hata",
+     "Health check / deregistration",
+     "Mare instances bahar"
+    ],
+    [
+     "Board dekh ke khud chunna",
+     "Client-side discovery",
+     "Caller list leke instance chunta"
+    ]
+   ],
+   "limits": "Board pe naam turant badal jaata hai; registry ko change pata chalne mein kuch second lagte hain, toh thodi der stale entries pe traffic ja sakta hai.",
+   "takeaway": "Service discovery registry se services ko zinda instances ke current address deta hai, taaki scaling aur deploys bina config change ho.",
+   "check": {
+    "q": "Auto-scaled instances ke IPs hardcoded hain aur calls fail ho rahi hain. Fix?",
+    "options": [
+     "Service discovery / registry",
+     "Aur IPs hardcode karo",
+     "Timeout badha do"
+    ],
+    "answer": 0,
+    "why": "Registry zinda instances ki live list rakhti hai, toh naye instances milte hain aur mare hue hat jaate hain."
+   },
+   "teaser": {
+    "text": "Services ek doosre ko dhoondh leti hain. Par 40 services, har ek mein retries, TLS aur metrics ka alag code. Kya yeh sab app code se bahar nikal sakta hai?",
+    "next": "service-mesh"
+   }
+  },
+  {
+   "id": "service-mesh",
+   "title": "Har stall ka apna munshi",
+   "hook": "Kulhad Labs 40 services tak pahunch gaya, teen languages mein. Security team boli: services ke beech saara traffic encrypted chahiye, aur har call ka metric. Har service ka code badalna matlab 40 PRs aur teen alag libraries. Koi aur raasta hai?",
+   "paras": [
+    "Retries ka logic Node mein ek tarah, Go mein doosri, Python mein teesri. Ek service bina TLS ke baat kar rahi thi. Naya version sirf 10% users pe test karna tha, par traffic split ka koi tareeka nahi. Ek outage ki jaanch mein 3 ghante gaye, kyunki metrics adhoore the.",
+    "Mele mein 40 stalls hain, Bablu bhaiya ka bhi. Organisers ne har stall ke saath ek munshi bitha diya. Stall wala sirf chai banata hai; saamaan ka lena-dena, hisaab, seal lagana, sab munshi karta hai. Mele ka control room saare munshiyon ko ek saath naye niyam bhej deta hai.",
+    "Naina di boli: 'Yeh hai **service mesh**. Har service ke saath ek chhota **sidecar proxy**, jo **data plane** banata hai. Service-to-service traffic usi se guzarta hai: **mTLS** encryption, retries, timeouts, **traffic shifting** aur telemetry. **Control plane** policies saare sidecars ko bhejta hai, bina app code badle.'",
+    "Mesh ke baad: saara internal traffic mTLS pe, 40 services ke metrics ek dashboard pe, aur naya pricing version pehle 5%, phir 50%, phir 100% traffic pe, sirf config se. Incident ki jaanch 3 ghante se 25 minute.",
+    "Par har call ab do extra proxies se guzarti: lagbhag 2ms zyada latency, aur har pod pe 50 MB extra memory. Ek baar mesh aur app dono ne 3-3 retries kiye, toh load 9 guna. Fix: retries sirf ek layer pe. Naina di boli: 'Paanch services ke liye yeh overkill hota. Mesh tab, jab dozens of services aur zero-trust chahiye.'"
+   ],
+   "kyaSeekha": [
+    [
+     "Har stall ka munshi",
+     "Sidecar proxy",
+     "Har service ka traffic sambhale"
+    ],
+    [
+     "Control room ke niyam",
+     "Control plane",
+     "Policies sab sidecars tak"
+    ],
+    [
+     "Seal laga ke saamaan",
+     "mTLS",
+     "Service-to-service encryption aur pehchaan"
+    ],
+    [
+     "Pehle thode logon ko naya",
+     "Traffic shifting",
+     "Canary release config se"
+    ]
+   ],
+   "limits": "Munshi ka kharcha dikhta hai par proxies ka chhupa rehta hai; har sidecar asli latency, CPU aur memory leta hai, aur network layer ka jaadu debugging mushkil karta hai.",
+   "takeaway": "Service mesh sidecar proxies se security, retries aur telemetry bina app code badle deta hai; bade platforms ke liye, chhote setups ke liye overkill.",
+   "check": {
+    "q": "Chaar services wali chhoti team. Service mesh?",
+    "options": [
+     "Aksar overkill, complexity zyada",
+     "Hamesha zaroori",
+     "Sirf frontend ke liye"
+    ],
+    "answer": 0,
+    "why": "Mesh ki operational complexity aur latency dozens of services pe justify hoti hai, chand services pe nahi."
+   },
+   "teaser": {
+    "text": "mTLS se services ek doosre ko pehchaanti hain. Par users? Kaun logged in hai, aur woh kya kar sakta hai, yeh har request pe kaise check ho?",
+    "next": "authentication-authorization"
+   }
+  },
+  {
+   "id": "authentication-authorization",
+   "title": "Shaadi ka card aur kitchen ka darwaza",
+   "hook": "Kulhad Labs mein ek cafe ke staff ne URL mein order id badla aur doosre cafe ke orders dekh liye. Woh properly logged in tha, password sahi tha. Login check toh lagaya hi tha. Phir woh doosre ka data kaise dekh paaya?",
+   "paras": [
+    "API har request pe sirf yeh check karti ki token valid hai. Yeh nahi ki order is user ke cafe ka hai ya nahi. `/orders/1042` se `/orders/1043` karte hi doosre cafe ka order khul jaata. Audit mein pata chala yeh 3 hafte se khula tha, aur 200 se zyada orders exposed the.",
+    "Shaadi mein gate pe card dikha ke andar aate ho: tum mehmaan ho, pehchaan ho gayi. Par andar kitchen mein sirf caterers ja sakte hain, aur stage ke peeche sirf parivaar. Gate pe card dikhana ek baat hai; andar har darwaze pe 'kya tum yahan aa sakte ho?' doosri baat.",
+    "Naina di boli: '**Authentication** sabit karta hai tum kaun ho: password, OTP, **MFA**. **Authorization** decide karta hai tum kya kar sakte ho: **roles**, permissions, ownership. Dono har request pe chahiye, aam taur pe server-side **sessions** ya signed **tokens** jaise **JWT** se.'",
+    "Riya ne har endpoint pe ownership check lagaya: `order.cafeId === user.cafeId`, warna 403. Saath mein roles: staff, manager, admin. Exposed endpoints 12 se 0. Login ke liye ek proven identity provider liya, apna password system khud nahi banaya.",
+    "Riya ne JWT 30 din valid rakha tha. Ek staff ne naukri chhodi, par 30 din tak uska token chalta raha, kyunki JWT ko expiry se pehle revoke karna mushkil hai. Fix: **access token** 15 minute ka, aur **refresh token** jo server pe revoke ho sake. Trade-off: JWTs bina lookup verify hote hain par revoke mushkil; sessions revoke aasaan par shared store chahiye. Aur auth service giri, toh koi login nahi."
+   ],
+   "kyaSeekha": [
+    [
+     "Gate pe card dikhana",
+     "Authentication",
+     "Tum kaun ho"
+    ],
+    [
+     "Kitchen mein sirf caterers",
+     "Authorization",
+     "Tum kya kar sakte ho"
+    ],
+    [
+     "Card pe mohar",
+     "Signed token (JWT)",
+     "Har request pe verify"
+    ],
+    [
+     "Card ki chhoti expiry",
+     "Short-lived access + refresh token",
+     "Revoke karne ka raasta"
+    ]
+   ],
+   "limits": "Shaadi ka card ek raat ka hota hai; software mein tokens chori ho sakte hain aur dono checks har request pe chahiye, sirf pehli baar nahi.",
+   "takeaway": "Authentication batata hai tum kaun ho, authorization ki tum kya kar sakte ho; dono har request pe check karo.",
+   "check": {
+    "q": "Logged-in user doosre ka order id daal ke uska order dekh leta hai. Kya missing hai?",
+    "options": [
+     "Authorization (ownership) check",
+     "Authentication",
+     "HTTPS"
+    ],
+    "answer": 0,
+    "why": "User pehchaana ja chuka tha; missing tha yeh check ki resource uska hai ya nahi."
+   },
+   "teaser": {
+    "text": "Orders ab safe hain. Par data rakhein kahan? Tables wala SQL, ya flexible NoSQL jiske 'scale' ki sab baat karte hain?",
+    "next": "sql-vs-nosql"
+   }
+  },
+  {
+   "id": "sql-vs-nosql",
+   "title": "Khaata ya parchiyon ka jhola",
+   "hook": "Kulhad Labs ke ek developer ne kaha tha: 'Orders ke liye NoSQL lo, woh scale karta hai.' Teen mahine baad monthly report ke liye cafe, order aur payment jodne mein 6 ghante lage, aur kai orders pe cafe ka naam alag alag. Galat database chuna?",
+   "paras": [
+    "Orders ek document store mein the, har order mein cafe ka naam aur address copy. Cafe ne naam badla, toh purane 40,000 orders mein purana naam reh gaya. 'Kis cafe ka kitna payment pending' jaisi query ke liye joins the hi nahi, toh code mein loops. Aur traffic? Sirf 2,000 orders roz; scale ki problem thi hi nahi.",
+    "Bablu bhaiya ke paas do cheezein hain. Ek line wala khaata: har customer, har udhaar, har payment, columns mein, aur pages ek doosre se jude. Doosra ek jhola, jismein har din ki parchiyan: jo chahe likho, turant daalo, aur din ke hisaab se dhoondh lo.",
+    "Naina di boli: '**SQL** yaani relational databases data ko strict **tables** mein rakhte hain, **schema**, **joins** aur **transactions** ke saath. **NoSQL** flexible models dete hain: **document**, **key-value**, **wide-column**, **graph**, jo **horizontal scaling** aur known **access patterns** ke liye bane hain. Default relational se shuru karo.'",
+    "Riya ne orders, cafes aur payments ek relational database mein migrate kiye, foreign keys ke saath. Report 6 ghante se 40 second, naam ki inconsistency khatam. Par live tracking ke location events, 50,000 per minute, ek key-value store mein rakhe, kyunki wahan sirf order id se padhna tha.",
+    "Naina di ne trade-off samjhaya: SQL mein writes ko horizontally scale karna mushkil, aur bade tables pe schema migration dhyaan se karni padti. NoSQL mein joins aur ad-hoc queries limited, data duplicate hota, aur kai systems mein consistency kamzor. 'Galti NoSQL nahi thi. Galti thi access pattern dekhe bina chunna.'"
+   ],
+   "kyaSeekha": [
+    [
+     "Line wala khaata",
+     "Relational tables + schema",
+     "Structured, jude hue data"
+    ],
+    [
+     "Pages jodna",
+     "Joins / foreign keys",
+     "Related data ek query mein"
+    ],
+    [
+     "Parchiyon ka jhola",
+     "Document / key-value store",
+     "Flexible, known key se fast"
+    ],
+    [
+     "Har parchi pe naam copy",
+     "Data duplication",
+     "Update pe inconsistency"
+    ]
+   ],
+   "limits": "Khaata aur jhola bilkul alag cheezein hain; asli databases mein line itni seedhi nahi, kai SQL databases JSON columns rakhte hain aur kai NoSQL systems transactions bhi dete hain.",
+   "takeaway": "Default relational SQL lo; NoSQL tab chuno jab koi specific workload jaise massive writes, key lookups ya flexible documents SQL mein fit na ho.",
+   "check": {
+    "q": "Naya app hai: related data, reports aur transactions chahiye. Shuruaat kis se?",
+    "options": [
+     "Relational SQL database",
+     "Key-value store",
+     "Sirf JSON files"
+    ],
+    "answer": 0,
+    "why": "Related data, joins aur transactions ke liye relational database sabse fit default hai."
+   },
+   "teaser": {
+    "text": "Khaata mil gaya. Par payment kat gaya aur order bana hi nahi, toh? Aadha kaam kabhi na ho, iski guarantee kaun deta hai?",
+    "next": "acid-vs-base"
+   }
+  },
+  {
+   "id": "acid-vs-base",
+   "title": "Aadha lena-dena nahi chalega",
+   "hook": "Kulhad Labs pe ek customer ke Rs 180 wallet se kate, par order bana hi nahi, kyunki beech mein server restart hua. Ek hafte mein aisa 37 baar. Doosri taraf, likes ka count ek second late dikhe toh koi nahi rota. Dono ke liye ek hi niyam kyun?",
+   "paras": [
+    "Code mein do alag queries thi: pehle wallet se paise kaato, phir order insert. Beech mein crash hua toh pehla ho gaya, doosra nahi. Support team hafte ke 6 ghante refunds mein lagati. Aur jab Riya ne likes counter ko bhi strict locking mein daala, toh lock pe line lag gayi aur feed slow ho gaya.",
+    "Bablu bhaiya ka udhaar khaata: paise lena aur khaate mein likhna ek saath hota hai, warna kuch nahi. Aadha kaam allowed nahi. Par deewar pe 'aaj kitni chai biki' ka chalk board Raju jab free ho tab update karta; thodi der purana number chal jaata hai, shaam tak sahi.",
+    "Naina di boli: '**ACID** matlab: **Atomicity**, sab ya kuch nahi; **Consistency**, rules nahi tootte; **Isolation**, parallel transactions ek doosre ko gadbad nahi karte; **Durability**, commit hua toh crash ke baad bhi pakka. **BASE** matlab **Basically Available**, **Soft state**, **Eventually consistent**: strict guarantees ke badle availability aur scale.'",
+    "Riya ne wallet debit aur order insert ek **transaction** mein daale: `BEGIN ... COMMIT`. Crash hua toh **rollback**, dono mein se koi nahi. Adhoore orders 37 se 0 per hafta. Likes counter ko eventually consistent store pe async updates ke saath daala; feed latency 400ms se 60ms.",
+    "Trade-off: ACID ki coordination aur locking throughput limit karti hai, aur kai machines pe mehengi. BASE mein app ko stale reads aur conflicts sambhalne padte hain: ek user ne like kiya, refresh pe purana count dikha. Fix: user ka apna like turant UI mein dikhao. Paise, inventory, bookings ke liye ACID; feeds, counters, analytics ke liye BASE."
+   ],
+   "kyaSeekha": [
+    [
+     "Paise aur entry ek saath",
+     "Atomicity / transaction",
+     "Sab ya kuch nahi"
+    ],
+    [
+     "Likha khaata pakka",
+     "Durability",
+     "Commit ke baad crash bhi safe"
+    ],
+    [
+     "Chalk board baad mein sahi",
+     "Eventual consistency",
+     "Thodi der stale, phir sahi"
+    ],
+    [
+     "Shaam tak sahi number chalega",
+     "BASE",
+     "Availability aur scale pehle"
+    ]
+   ],
+   "limits": "Khaata ek aadmi likhta hai; database mein hazaaron transactions parallel chalte hain, aur isolation level decide karta hai ki woh ek doosre ka adhoora kaam dekh sakte hain ya nahi.",
+   "takeaway": "Paise, inventory aur bookings ke liye ACID transactions; feeds, counters aur analytics ke liye BASE, jahan thodi der stale data chal jaaye.",
+   "check": {
+    "q": "Wallet debit aur order insert ke liye kya chahiye?",
+    "options": [
+     "Ek ACID transaction",
+     "Eventual consistency",
+     "Do alag async jobs"
+    ],
+    "answer": 0,
+    "why": "Atomicity se dono ek saath honge ya koi nahi, toh adhoora payment nahi bachega."
+   },
+   "teaser": {
+    "text": "Transactions sahi. Par 'Mere orders' page 50 lakh rows mein se 20 dhoondhne mein 4 second leta hai. Database har baar poori kitaab kyun padhta hai?",
+    "next": "database-indexing"
+   }
+  },
+  {
+   "id": "database-indexing",
+   "title": "Kitaab ke peeche ki suchi",
+   "hook": "Kulhad Labs ka 'Mere orders' page 4 second leta tha. Table mein 50 lakh orders, aur user ke sirf 20. Riya ne database server bada kiya: 3.8 second. Chahiye toh thoda sa data tha. Database itna saara kyun padh raha tha?",
+   "paras": [
+    "Riya ne `EXPLAIN` chalaya: **full table scan**. Query thi `WHERE user_id = ? ORDER BY created_at DESC LIMIT 20`, par `user_id` pe koi index nahi tha. Database har query pe 50 lakh rows padhta, filter karta, phir sort karta. Peak pe aisi 200 queries per second, aur CPU 90%.",
+    "Bablu bhaiya ke paas 800 page ki recipe kitaab hai. 'Masala chai' dhoondhne ke liye har page palatna padta. Phir unhone peeche ek suchi banayi: naam alphabetical order mein, saath mein page number. Ab 'M' pe jao, page 412, ho gaya. Par har nayi recipe jodne pe suchi bhi update karni padti hai.",
+    "Naina di boli: 'Yeh hai **database index**: ek extra data structure, aksar **B-tree**, jo column ki values sorted rakhta hai aur rows tak pointer deta hai. Isse lookups, **range queries**, sorting aur **unique constraints** tez hote hain. Bina index full scan; index ke saath sirf kuch pages.'",
+    "Riya ne **composite index** banaya: `(user_id, created_at)`. Ab database seedha us user ki rows pe jaata, jo pehle se sorted hain. Query 4 second se 3ms, CPU 90% se 25%, aur slow-query log khaali.",
+    "Josh mein Riya ne orders table ke 9 columns pe index laga diye. Ab har order insert 9 indexes update karta: checkout ka insert 4ms se 18ms, aur disk 40% badh gayi. Teen indexes kabhi use hi nahi hue. Fix: sirf frequent aur selective queries ke liye index, unused hatao. Trade-off: reads tez, writes slow, aur extra disk aur memory."
+   ],
+   "kyaSeekha": [
+    [
+     "Har page palatna",
+     "Full table scan",
+     "Poori table padhna"
+    ],
+    [
+     "Peeche ki suchi",
+     "Index (B-tree)",
+     "Sorted values + row pointers"
+    ],
+    [
+     "Naam ke saath page number",
+     "Composite index",
+     "Filter aur sort dono"
+    ],
+    [
+     "Nayi recipe pe suchi update",
+     "Write overhead",
+     "Har insert pe index update"
+    ]
+   ],
+   "limits": "Suchi ko Bablu bhaiya hamesha use karte hain; database ka query planner khud decide karta hai ki index use kare ya nahi, aur kam selective column pe index aksar kaam nahi aata.",
+   "takeaway": "Index full scan ki jagah seedha rows tak le jaata hai; reads tez, par har write mehenga, isliye sirf zaroori indexes rakho.",
+   "check": {
+    "q": "Har column pe index lagane ka nuksaan kya hai?",
+    "options": [
+     "Inserts/updates slow aur extra disk",
+     "Reads slow ho jaate hain",
+     "Data delete ho jaata hai"
+    ],
+    "answer": 0,
+    "why": "Har write pe saare indexes maintain karne padte hain, aur har index disk aur memory leta hai."
+   },
+   "teaser": {
+    "text": "Query tez ho gayi. Par raat 2 baje database ki disk mar gayi, aur saara data ek hi machine pe tha. Copies kahan thi?",
+    "next": "replication"
+   }
+  },
+  {
+   "id": "replication",
+   "title": "Khaate ki do copy",
+   "hook": "Raat 2 baje Kulhad Labs ke akele database server ki disk kharab ho gayi. Backup 24 ghante purana tha. Subah tak app band, aur kal ke 1,800 orders cafes se phone karke dobara likhne pade. Saara data ek hi machine pe kyun tha?",
+   "paras": [
+    "Ek hi **primary** database tha: saare reads, saare writes. Peak pe load ka 85% reads the: menu, order history, reports. Disk gayi toh 6 ghante downtime, aur ek din ka data backup se bhi wapas nahi aaya.",
+    "Bablu bhaiya ab khaate ki do copy rakhte hain. Asli khaata counter pe, jismein sirf woh likhte hain. Raju har entry ki copy ek doosri diary mein utaarta hai, jo ghar pe rehti hai. Customers 'mera kitna udhaar?' poochein toh Raju diary se bata deta. Kabhi Raju thoda peeche hota, toh diary mein aakhri entry nahi hoti.",
+    "Naina di boli: 'Yeh hai **replication**: same data ki copies kai machines pe. **Leader-follower** setup mein writes **leader** pe jaate hain, aur **followers** yaani **read replicas** copy karte hain. **Synchronous** replication safe par slow; **asynchronous** tez par **replication lag** ke saath. Leader gire toh **failover** se ek follower leader banta hai.'",
+    "Riya ne ek leader aur do followers lagaye, ek doosre zone mein. Reports aur menu ke reads replicas pe. Leader ka load 85% se 35%. Agle mahine leader ki machine phir gayi; failover 40 second mein, aur data loss lagbhag zero.",
+    "Phir ek bug aaya: user ne order kiya, turant 'Mere orders' khola, aur order gayab! Read replica 300ms peeche thi. Fix: **read-your-writes**: user ke apne write ke kuch second baad tak uske reads leader se. Trade-off: async replicas stale padh sakti hain, leader-follower writes scale nahi karta, aur failover aur conflicts sambhalna mushkil hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Counter wala asli khaata",
+     "Leader / primary",
+     "Saare writes yahan"
+    ],
+    [
+     "Ghar wali diary",
+     "Follower / read replica",
+     "Copy jo reads serve kare"
+    ],
+    [
+     "Raju thoda peeche",
+     "Replication lag",
+     "Replica pe stale data"
+    ],
+    [
+     "Khaata kharab toh diary se kaam",
+     "Failover",
+     "Follower naya leader bane"
+    ]
+   ],
+   "limits": "Diary ek hi copy hai aur sirf Raju likhta hai; database failover mein galti se do leaders ban jaayein (split-brain) toh writes takra sakte hain, isliye failover dhyaan se automate karna padta hai.",
+   "takeaway": "Replication data ki copies se availability aur read capacity badhata hai; async lag se stale reads aate hain, aur writes scale nahi hote.",
+   "check": {
+    "q": "Order karte hi 'Mere orders' mein order nahi dikhta. Sabse sambhav wajah?",
+    "options": [
+     "Read replica pe replication lag",
+     "Index missing hai",
+     "DNS TTL"
+    ],
+    "answer": 0,
+    "why": "Async replica leader se thodi peeche hai; read-your-writes ke liye apne writes ke baad leader se padho."
+   },
+   "teaser": {
+    "text": "Reads replicas pe bant gaye. Par saare writes abhi bhi ek leader pe. Jab woh bhi bhar jaaye, toh data ko kaatna padta hai.",
+    "next": "sharding"
+   }
   }
  ]
 }
