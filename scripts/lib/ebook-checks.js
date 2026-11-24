@@ -14,7 +14,7 @@ function pageTexts(pdf,layout=true){
 function contentLines(lines){
   return lines.filter(l=>!/^\s*SysDraw\s{2,}The System Design Learning Guide\s*$/.test(l)&&!/^\s*xdev200\s{2,}\d+\s*$/.test(l)).map(l=>l.trim());
 }
-const LABELS=['When to use','Trade-offs','Related','Kya seekha?','Quick check','Requirements','Hints','Reference design','Functional requirements','Non-functional requirements','A strong answer includes','Pause: what would you do?','Scoreboard','Before → after','Try it in JavaScript','Mini-analogy','Beginner','Intermediate','Advanced','Expert'];
+const LABELS=['When to use','Trade-offs','Related','Kya seekha?','Quick check','Requirements','Hints','Reference design','Functional requirements','Non-functional requirements','A strong answer includes','Pause: what would you do?','Scoreboard','Try it in JavaScript','Mini-analogy','Beginner','Intermediate','Advanced','Expert'];
 const TAGWORDS=/^(HINGLISH STORY|BEGINNER|INTERMEDIATE|ADVANCED|EXPERT|INCIDENT|STRETCH|INTERVIEW PROMPT|PREFACE|CONTENTS|APPENDIX|PART [IV]+|SYMPTOM|MEASURE|CAUSE|FIX|TRADE-OFF|PAUSE: WHAT WOULD YOU DO\?|☕ MINI-ANALOGY|MINI-ANALOGY|BEFORE|AFTER|[A-Z ]+ ANGLE)(\s+(INCIDENT|STRETCH))*$/;
 function isTag(line){
   // kicker / badge lines are set in caps: "FOUNDATIONS · BACKEND", "BEGINNER", "HINGLISH STORY", "INTERMEDIATE  INCIDENT"

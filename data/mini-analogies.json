@@ -1,0 +1,501 @@
+{
+ "version": 1,
+ "note": "3-line mini-analogy for every unique topic without a story. When a topic gets a full v2 story, delete its entry here.",
+ "mini": {
+  "cap-theorem": [
+   "Bablu bhaiya ki do tapri hain, beech ka phone line kat gaya.",
+   "Choice: dono order lete rahein aur hisaab baad mein milayein (**availability**), ya ek tapri band rakho jab tak line na jude (**consistency**). **Partition** mein dono nahi milte.",
+   "Catch: partition na ho toh dono milte hain; asli sawaal hai network tootne pe kya chhodoge."
+  ],
+  "eventual-consistency": [
+   "Raju ne naya rate board pe likha, par doosri tapri ke board pe update 5 minute baad pahuncha.",
+   "Thodi der dono board alag the, phir same ho gaye. Yeh **eventual consistency** hai: **replicas** aakhir mein milte hain, turant nahi.",
+   "Catch: us 5 minute mein customer ko purana rate dikh sakta hai, toh UI ko yeh sambhalna padta hai."
+  ],
+  "consistent-hashing": [
+   "Dabbawalas ka rule: har building ek fixed dabbawala ke paas, ek gol ring pe.",
+   "Naya dabbawala aaya toh sirf uske padosi ki kuch buildings shift hui, sab nahi. Yeh **consistent hashing** hai: node add ya remove pe sirf thode **keys** move hote hain.",
+   "Catch: ring pe gap uneven ho toh ek pe load zyada; isliye **virtual nodes** lagte hain."
+  ],
+  "consensus": [
+   "Teen tapri walon ko aaj ka chai rate tay karna hai, aur ek ka phone kabhi bhi band ho sakta hai.",
+   "Rule: jo rate majority (2 of 3) maan le, wahi final. Yeh **consensus** hai, jaise **Raft** ya **Paxos** mein **majority** se decision.",
+   "Catch: majority na mile toh koi decision nahi; isliye nodes odd number mein rakhte hain."
+  ],
+  "leader-election": [
+   "Tapri pe din bhar hisaab ek hi banda likhta hai: Raju. Raju chhutti pe gaya toh?",
+   "Baaki log jaldi tay karte hain ki aaj hisaab kaun likhega. Yeh **leader election** hai: ek node **leader** banta hai, fail hone pe naya chuna jaata hai.",
+   "Catch: do log khud ko leader samjhein (**split brain**) toh hisaab bigadta hai; **term number** aur majority isse rokte hain."
+  ],
+  "gossip-protocol": [
+   "Mohalle mein khabar aise failti hai: har aadmi har minute do logon ko batata hai.",
+   "Kuch hi rounds mein sabko pata chal jaata hai, bina kisi central announcer ke. Yeh **gossip protocol** hai: nodes random peers se **membership** aur health share karte hain.",
+   "Catch: khabar turant nahi pahunchti, thodi der tak kuch log purani baat maante hain."
+  ],
+  "quorum": [
+   "Order pakka karne ke liye Bablu bhaiya kehte hain: teen register mein se kam se kam do mein likho.",
+   "Padhte waqt bhi do register dekho; ek toh naya wala hoga. Yeh **quorum** hai: **W + R > N** ho toh read latest write ko dekhta hai.",
+   "Catch: zyada register likhne se write slow hota hai; W aur R ka balance chunna padta hai."
+  ],
+  "vector-clocks": [
+   "Riya aur Raju dono ne offline order diary edit ki, ab kaunsa version naya hai?",
+   "Har diary mein har insaan ka counter likha hai, jaise {Riya:3, Raju:2}. Yeh **vector clock** hai: counters se pata chalta hai kaunsa edit pehle hua ya dono **concurrent** hain.",
+   "Catch: concurrent edits ka merge app ko khud karna padta hai, clock sirf conflict batata hai."
+  ],
+  "two-phase-commit": [
+   "Shaadi ka order: halwai, tent wala aur band, teeno haan bolein tabhi booking pakki.",
+   "Pehle sabse pucho 'ready ho?' (**prepare**), sab haan bolein toh 'pakka' (**commit**). Yeh **two-phase commit** hai.",
+   "Catch: coordinator beech mein gayab ho jaye toh sab atke rehte hain; isliye bade systems **saga** pasand karte hain."
+  ],
+  "strong-vs-weak-consistency": [
+   "Ek bank passbook jo har entry turant dikhaye, ek mohalla board jo shaam ko update ho.",
+   "Passbook **strong consistency** hai: har read latest write dekhta hai. Board **weak consistency** hai: sasta aur fast, par purana ho sakta hai.",
+   "Catch: strong ke liye coordination lagta hai, toh latency badhti hai; har data ko strong ki zarurat nahi."
+  ],
+  "fsd-05-02": [
+   "Tapri pe Raju ke jawab fixed hain: 'mil gaya', 'abhi nahi hai', 'aapka order nahi'.",
+   "HTTP mein bhi waisa hi: GET padhne ke liye, POST naya banane ke liye, aur **status codes** jaise 200, 404, 401 batate hain kya hua.",
+   "Catch: error ko 200 ke saath bhejoge toh retry, cache aur monitoring sab galat samjhenge."
+  ],
+  "fsd-05-03": [
+   "Bablu bhaiya aur doodh wale ne likh ke tay kiya: kitna, kab, kis bartan mein.",
+   "Frontend aur backend team bhi pehle **API contract** likhti hain (schema, fields, errors), phir alag alag kaam karti hain.",
+   "Catch: contract badla aur version nahi kiya toh doosri team ka code toot jaata hai."
+  ],
+  "fsd-05-04": [
+   "Chai order ka safar: address dhoondhna, darwaza khulwana, order dena, chai banna, wapas aana.",
+   "Request ka bhi **lifecycle** hai: DNS, TCP connect, TLS, request, server time, download. Slow ho toh pehle dekho kaunsa step lamba hai.",
+   "Catch: har redirect ya extra hop ek poora chakkar aur jod deta hai."
+  ],
+  "fsd-05-05": [
+   "Raju 500 orders ki list ek saath nahi padhta, 20-20 ke panne palat ta hai.",
+   "Yeh **pagination** hai. **Cursor** se 'is order ke baad wale 20' maango, taaki naye order aane pe list na khiske.",
+   "Catch: offset (page 5) wali paging mein naya order aate hi items repeat ya skip ho jaate hain."
+  ],
+  "fsd-05-06": [
+   "Mela mein thaali khatam hone se pehle hi agli thaali aa jaati hai, khaate raho.",
+   "**Infinite scroll** bhi aise: user neeche pahunche usse pehle agla page load. Browse karne ke liye badhiya.",
+   "Catch: DOM badhta jaata hai aur footer kabhi nahi dikhta; **virtualization** aur 'load more' socho."
+  ],
+  "fsd-05-08": [
+   "Raju har second ek hi baar bahar jhaankta hai, chahe kitni bhi awaazein aayein.",
+   "Yeh **throttling** hai: scroll ya mousemove jaisi lagatar events pe handler fixed rate se chalta hai.",
+   "Catch: beech ke events chhoot jaate hain; aakhri value chahiye toh **trailing call** rakho."
+  ],
+  "fsd-05-09": [
+   "Paanch log ek saath bole 'ek cutting!', Raju ne ek hi chai banake sabko baant di.",
+   "Yeh **request deduplication** hai: same data ke liye chal rahi request ko sab components share karte hain.",
+   "Catch: cache key mein saare parameters daalo, warna kisi ko galat data mil jaayega."
+  ],
+  "fsd-05-11": [
+   "Doodh khatam? Raju bolta hai '10 minute ruko'. Gas khatam? 'Aaj band'. Har problem ka alag jawab.",
+   "**Error handling** bhi aisa: retry wale, login wale, user ki galti wale aur fatal errors, sabka alag UI.",
+   "Catch: error nigal liya toh user ko khaali screen milti hai aur outage chhup jaata hai."
+  ],
+  "fsd-05-12": [
+   "Roz ka rate board subah ek baar likha jaata hai, har customer ke liye dobara nahi.",
+   "**API caching** wahi hai: **Cache-Control** aur **ETag** se repeat reads turant, server pe load kam.",
+   "Catch: per-user data shared cache mein gaya toh ek ka data doosre ko dikh sakta hai."
+  ],
+  "fsd-02-02": [
+   "Customer ke liye tapri tab 'khuli' hai jab badi kettle dikhe, sirf board nahi.",
+   "**LCP** bhi yahi naapta hai: page ka sabse bada element (hero image ya heading) kab dikha. Target 2.5 s.",
+   "Catch: hero image ko lazy-load kiya toh LCP aur bigadta hai."
+  ],
+  "fsd-02-03": [
+   "Customer ne awaaz di aur Raju 3 second baad mudaa, toh customer ko lagta hai sun hi nahi raha.",
+   "**INP** wahi delay naapta hai: tap se agle paint tak ka time. Target 200 ms; lambe **tasks** todo.",
+   "Catch: sab kaam pehle hi kar lo toh load slow; balance chahiye."
+  ],
+  "fsd-02-04": [
+   "Chai pakadne haath badhaya aur glass khisak gaya, gussa aata hai na?",
+   "**CLS** wahi khisakna naapta hai: images, ads, fonts der se aaye toh layout jump. Jagah pehle se reserve karo.",
+   "Catch: reserved box khaali dikh sakta hai agar content late aaye."
+  ],
+  "fsd-02-05": [
+   "Shaadi mein saara khana ek saath nahi aata, pehle starter, baaki baad mein.",
+   "**Code splitting** se pehle sirf zaroori JavaScript aata hai, baaki route ya feature khulne pe.",
+   "Catch: bahut chhote tukde = bahut requests; agla tukda **prefetch** karo."
+  ],
+  "fsd-02-06": [
+   "Tiffin pack karte waqt Raju sirf wahi rakhta hai jo aaj khana hai.",
+   "**Tree shaking** bundle se unused exports hata deta hai, agar library ES modules mein ho.",
+   "Catch: side effects aur barrel files bekaar code ko chupke se rakh lete hain."
+  ],
+  "fsd-02-07": [
+   "Bablu bhaiya samose tab talte hain jab customer counter ke paas aata hai.",
+   "**Lazy loading** neeche wali images aur components tab load karta hai jab user wahan pahunche.",
+   "Catch: upar wali hero image ko lazy mat karo, LCP late ho jaayega."
+  ],
+  "fsd-02-08": [
+   "Ek poori bori aate ki jagah kilo ka packet bhejo, kaam wahi hoga.",
+   "**Image optimization**: AVIF/WebP, sahi size ka **srcset** aur image CDN se bytes bahut kam.",
+   "Catch: zyada compression se bade screen pe photo kharab dikh sakti hai."
+  ],
+  "fsd-02-09": [
+   "Naya signboard aane tak Raju chalk se naam likh deta hai, dukaan band nahi rehti.",
+   "**Font optimization**: font-display swap, subset aur preload se text turant dikhta hai.",
+   "Catch: font badalte hi text khisak sakta hai (CLS); fallback ka size match karo."
+  ],
+  "fsd-02-10": [
+   "Rush mein Raju pehle chai deta hai, biscuit baad mein.",
+   "**Resource prioritization**: LCP image ko high priority, carousel ko low; browser ko batao kya pehle.",
+   "Catch: sab kuch preload kiya toh kuch bhi pehle nahi aata."
+  ],
+  "fsd-02-11": [
+   "Guest aane se pehle darwaza khol do, kettle garam rakho.",
+   "**Preconnect** connection pehle bana leta hai, **preload** zaroori file jaldi mangwata hai, **prefetch** agla page pehle laata hai.",
+   "Catch: galat andaza = bekaar data aur sockets."
+  ],
+  "fsd-02-12": [
+   "Tiffin itna bhaari ki dabbawala dheere chale, sabka lunch late.",
+   "**Bundle size** chhota rakho: CI mein budget, bhaari library ka halka vikalp, third-party tags pe nazar.",
+   "Catch: library badalne mein time lagta hai; budget se pehle hi pakdo."
+  ],
+  "fsd-02-13": [
+   "Raju ek hi customer ka 10 minute ka hisaab karta raha, baaki sab khade rahe.",
+   "**Long task** (50 ms se zyada) main thread rok deta hai; kaam tukdon mein karo aur beech mein **yield** karo.",
+   "Catch: code zyada async ho jaata hai aur total kaam thoda badhta hai."
+  ],
+  "fsd-02-14": [
+   "Bablu bhaiya ne pakode talne ke liye peeche alag banda rakh liya, counter free rehta hai.",
+   "**Web Worker** bhaari compute alag thread pe karta hai, UI jawab deta rehta hai.",
+   "Catch: worker DOM chhoo nahi sakta, data message se bhejna padta hai."
+  ],
+  "fsd-02-15": [
+   "Asli customers se puchho chai kaisi thi, sirf apni rasoi mein taste mat karo.",
+   "**Performance monitoring**: **RUM** asli devices se data, lab tests CI mein; p75 pe alert lagao.",
+   "Catch: RUM noisy hai, sampling aur PII hatana zaroori."
+  ],
+  "fsd-08-02": [
+   "Courier wala har parcel ka number check karta hai aur gum hua toh dobara bhejta hai.",
+   "**TCP** yahi karta hai: packets ka order, **ACK** aur retransmit. **IP** sirf address pe pahunchata hai.",
+   "Catch: ek packet gum hua toh peeche wale sab ruk jaate hain (**head-of-line blocking**)."
+  ],
+  "fsd-08-03": [
+   "Naye supplier se pehle ID card dekho, phir ek secret code-word tay karo.",
+   "**TLS handshake** mein server **certificate** dikhata hai, dono ek **session key** banate hain, phir baat encrypted.",
+   "Catch: har handshake ek-do round trip leta hai; **session resumption** aur TLS 1.3 isse kam karte hain."
+  ],
+  "fsd-08-04": [
+   "Ek counter pe ek line (1.1), ek counter pe kai orders saath (2), aur tooti sadak pe bhi chalne wali gaadi (3).",
+   "**HTTP/2** ek connection pe **multiplexing** karta hai; **HTTP/3** QUIC (UDP) pe packet loss mein bhi baaki streams nahi rokta.",
+   "Catch: purane proxies aur firewalls UDP block kar sakte hain, fallback rakho."
+  ],
+  "fsd-08-06": [
+   "Har mohalle mein chhota counter jo token aur rate turant bata de, main rasoi door hai.",
+   "**Edge computing** chhota logic user ke paas chalata hai: redirects, auth check, personalization.",
+   "Catch: edge pe runtime limited hai aur data door ho toh fayda khatam."
+  ],
+  "fsd-08-09": [
+   "Jeb mein chillar, ghar ke dabbe mein thoda, bank mein baaki: jo paas, wo pehle.",
+   "**Caching layers**: browser, CDN, server cache, phir database. Har layer neeche ka load bachaati hai.",
+   "Catch: zyada layers = invalidate karna mushkil; purana data kahin atka reh sakta hai."
+  ],
+  "fsd-08-10": [
+   "Raju roz ka rate yaad rakhta hai, har baar board padhne nahi jaata.",
+   "**Browser caching**: hashed files pe lamba **max-age** aur **immutable**, HTML pe chhota ya **no-cache**.",
+   "Catch: bina hash wali file lambi cache hui toh users purana code chalate rahenge."
+  ],
+  "fsd-08-11": [
+   "Rajai ko vacuum bag mein dabao, chhota parcel, jaldi pahunche.",
+   "**Compression**: text files pe **Brotli** ya **Gzip** se bytes 70 percent tak kam.",
+   "Catch: images aur video pehle se compressed hain, unhe dobara dabana bekaar CPU."
+  ],
+  "fsd-08-12": [
+   "Saamaan paas ke godown se, chhota pack, sahi time pe: delivery tez hoti hai.",
+   "**Content delivery optimization**: CDN, compression, caching, HTTP/2 aur kam hops milke kaam karte hain.",
+   "Catch: har tweak naapo, ek setting doosri ka fayda kha sakti hai."
+  ],
+  "fsd-08-15": [
+   "Sadak band hui toh Raju doosre raste se jaata hai aur customer ko batata bhi hai.",
+   "**Network failure handling**: timeouts, backoff ke saath retry, offline banner aur queue mein rakhe actions.",
+   "Catch: non-idempotent request ka retry double order bana sakta hai; **idempotency key** lagao."
+  ],
+  "fsd-03-01": [
+   "Ek bada ghar jahan sab ek kamre mein, ya kamre alag par chhat ek.",
+   "**Monolith** ek bada codebase; **modular** mein saaf boundaries wale modules, deploy phir bhi ek.",
+   "Catch: boundaries tootne lagein toh modular bhi dheere dheere monolith ban jaata hai."
+  ],
+  "fsd-03-02": [
+   "Kulhad, chai, plate: chhote tukde jo har order mein phir se lagte hain.",
+   "**Component-based architecture** UI ko reusable tukdon mein todta hai, har ek ka apna state aur props.",
+   "Catch: bahut chhote components = props ki lambi chain; sahi size chuno."
+  ],
+  "fsd-03-03": [
+   "Food court mein har stall ki apni rasoi, par bill counter ek.",
+   "**Micro frontends**: har team apna hissa alag build aur deploy karti hai, shell sabko jodta hai.",
+   "Catch: duplicate libraries aur alag look ka khatra; shared design system zaroori."
+  ],
+  "fsd-03-04": [
+   "Padosi se cheeni udhaar: apni rasoi mein laake turant use.",
+   "**Module Federation** ek app ko doosre app ka code runtime pe load karne deta hai, shared deps ek baar.",
+   "Catch: version mismatch runtime pe hi pakda jaata hai; contracts aur tests chahiye."
+  ],
+  "fsd-03-05": [
+   "Kulhad Labs ki har tapri ka same kulhad, same rang, same board.",
+   "**Design system**: tokens, components aur rules jo poore product ko ek jaisa banate hain.",
+   "Catch: bina owner ke design system purana padta hai aur teams fork kar leti hain."
+  ],
+  "fsd-03-06": [
+   "Ent, deewar, kamra, ghar: chhote se bada.",
+   "**Atomic design**: atoms (button), molecules (search box), organisms (header), templates, pages.",
+   "Catch: har cheez ko category mein thoosna time barbad karta hai; guide hai, kanoon nahi."
+  ],
+  "fsd-03-07": [
+   "Rasoi ko masale ke hisaab se nahi, dish ke hisaab se sajao: chai corner, nashta corner.",
+   "**Feature-based architecture**: folders feature ke hisaab se (cart, profile), har ek mein UI, state aur API.",
+   "Catch: shared cheezein kahan rahein, yeh rule pehle tay karo."
+  ],
+  "fsd-03-08": [
+   "Godown wala 'stock' bolta hai, counter wala 'order'; dono ki apni bhasha.",
+   "**Domain-Driven Design**: business ki bhasha code mein, aur har **bounded context** ki apni definitions.",
+   "Catch: chhote app mein yeh bhaari padta hai; jahan domain sach mein complex ho wahan lagao."
+  ],
+  "fsd-03-09": [
+   "Saare stalls ka saamaan ek hi godown mein, alag shelf pe.",
+   "**Monorepo**: kai apps aur packages ek repo mein; shared code aur ek saath badlaav aasaan.",
+   "Catch: build slow ho jaata hai; caching aur affected-only builds chahiye."
+  ],
+  "fsd-03-10": [
+   "Kulhad Labs ka ek hi kumhar sabko kulhad deta hai.",
+   "**Shared component library**: versioned package jo sab apps use karte hain.",
+   "Catch: ek breaking change sab apps todta hai; **semver** aur changelog zaroori."
+  ],
+  "fsd-03-11": [
+   "Har supplier ka naam, rate aur contract likh ke rakho.",
+   "**Dependency management**: lockfile, version ranges, regular updates aur duplicates hatana.",
+   "Catch: updates taalte raho toh baad mein bada jump aur zyada todphod."
+  ],
+  "fsd-03-12": [
+   "Tapri ka counter same, par mausam ke hisaab se naya stall jod do.",
+   "**Plugin architecture**: core chhota, features plugins ke through ek tay **extension point** se.",
+   "Catch: plugin API badli toh sab plugins tootte hain; isse stable rakho."
+  ],
+  "fsd-03-13": [
+   "Ek hi rasoi, par har shaadi ka menu aur sajavat alag.",
+   "**Multi-tenant frontend**: ek codebase, har tenant ki theme, config aur features alag.",
+   "Catch: ek tenant ka data ya style doosre mein leak na ho, yeh test karna padta hai."
+  ],
+  "fsd-03-14": [
+   "Naya masala pehle sirf ek tapri pe, pasand aaya toh sab jagah.",
+   "**Feature flags** code deploy aur feature on karne ko alag karte hain; turant off bhi.",
+   "Catch: purane flags code mein kachra bante hain; hatane ki date rakho."
+  ],
+  "fsd-03-15": [
+   "Bablu bhaiya diary mein likhte hain: 'Kulhad kyun chuna, plastic kyun nahi'.",
+   "**ADR** ek chhota note hai: context, decision, consequences. Naye log samajhte hain kyun.",
+   "Catch: likhoge nahi toh wahi bahas har saal phir hogi."
+  ],
+  "fsd-06-01": [
+   "Raju sirf apni tapri ke register mein likh sakta hai, padosi ki dukaan ke register mein nahi.",
+   "**Same-origin policy**: ek origin (scheme + host + port) ka script doosre origin ka data nahi padh sakta.",
+   "Catch: subdomain bhi alag origin hai; zarurat ho toh CORS se ijazat do."
+  ],
+  "fsd-06-02": [
+   "Padosi dukaan ka malik kehta hai: 'Raju ko register dekhne do, baaki ko nahi'.",
+   "**CORS** mein server headers se batata hai kaun sa origin uska data padh sakta hai.",
+   "Catch: credentials ke saath wildcard * nahi chalta; origin list sahi rakho."
+  ],
+  "fsd-06-03": [
+   "Kisi ne suggestion box mein parchi daali jo padhte hi galla khol de.",
+   "**XSS**: user input page pe script ban ke chal jaata hai. **Escape** karo, innerHTML se bacho, CSP lagao.",
+   "Catch: ek bhi raw HTML render poori suraksha tod deta hai."
+  ],
+  "fsd-06-04": [
+   "Kisi ne Raju ke naam ki nakli parchi bhej di 'mere khaate mein 10 chai likho'.",
+   "**CSRF**: doosri site browser ki cookie use karke aapki taraf se request bhejti hai. **SameSite** cookie aur CSRF token rokte hain.",
+   "Catch: GET se state badloge toh ek image tag bhi attack kar sakta hai."
+  ],
+  "fsd-06-05": [
+   "Tapri pe board: sirf in suppliers ka saamaan andar aayega.",
+   "**Content Security Policy** batati hai kaunse sources se script, style, image load ho sakte hain.",
+   "Catch: inline scripts ke liye **nonce** chahiye; seedha unsafe-inline lagaya toh fayda gaya."
+  ],
+  "fsd-06-06": [
+   "Kisi ne Raju ke 'pay' button ke upar nakli parda laga diya, customer ne galat jagah dabaya.",
+   "**Clickjacking**: aapki site invisible iframe mein. **frame-ancestors** ya X-Frame-Options se roko.",
+   "Catch: jahan embed chahiye wahan allowed origins ki list rakho."
+  ],
+  "fsd-06-08": [
+   "Mele ka stamp haath pe: guard ko list dekhne ki zarurat nahi, stamp hi kaafi.",
+   "**JWT** ek signed token hai jismein user ki info; server bina database dekhe verify kar leta hai.",
+   "Catch: token chori hua toh expiry tak valid; chhoti expiry aur refresh rakho."
+  ],
+  "fsd-06-09": [
+   "Raju godown ki poori chaabi nahi deta, sirf 'doodh nikaalne' ki parchi deta hai.",
+   "**OAuth 2.0**: app ko password nahi, limited **scope** wala access token milta hai.",
+   "Catch: OAuth access ke liye hai, identity ke liye nahi; uske liye OIDC."
+  ],
+  "fsd-06-10": [
+   "Parchi ke saath ek ID card bhi: yeh Raju hai, yeh uska naam.",
+   "**OpenID Connect** OAuth ke upar **ID token** jodta hai, jisse app jaanta hai user kaun hai.",
+   "Catch: ID token ko API access ke liye mat bhejo; uske liye access token."
+  ],
+  "fsd-06-11": [
+   "Galle ki chaabi jeb ke andar wali zip mein, bahar ki jeb mein nahi.",
+   "**Secure cookies**: HttpOnly (JS nahi padh sakta), Secure (sirf HTTPS), SameSite (CSRF se bachav).",
+   "Catch: cookie badi ho toh har request bhaari; sirf zaroori cheez rakho."
+  ],
+  "fsd-06-12": [
+   "Paisa kahan rakho: galle mein, jeb mein, ya bank mein?",
+   "**Token storage**: localStorage XSS mein chori ho sakta hai; HttpOnly cookie ya memory zyada safe.",
+   "Catch: memory mein token refresh pe gayab; refresh flow chahiye."
+  ],
+  "fsd-06-14": [
+   "Doodh lene se pehle Raju sungh ke check karta hai, aur chai mein daalne se pehle chaanta hai.",
+   "**Input validation** galat data ko darwaze pe rokta hai; **sanitization** render se pehle khatarnak hissa hatata hai.",
+   "Catch: sirf frontend validation kaafi nahi; server pe dobara check karo."
+  ],
+  "fsd-06-15": [
+   "Supplier ka maal kahan se aaya, yeh pata ho toh milawat jaldi pakdi jaati hai.",
+   "**Dependency security**: audit, lockfile, kam packages aur automated update PRs.",
+   "Catch: chhota package bhi poora build compromise kar sakta hai; install scripts pe nazar rakho."
+  ],
+  "fsd-09-01": [
+   "Raju har masale ko alag se chakh ke dekhta hai, chai banne se pehle.",
+   "**Unit test** ek function ya chhota hissa akele check karta hai: fast, sasta, bahut saare.",
+   "Catch: sab unit pass, phir bhi jodne pe chai kharab ho sakti hai."
+  ],
+  "fsd-09-02": [
+   "Doodh aur patti saath ubaal ke dekho, mel theek hai ya nahi.",
+   "**Integration test** do-teen hisson ko saath chalata hai, jaise component aur API layer.",
+   "Catch: zyada asli dependencies = slow aur kabhi kabhi flaky."
+  ],
+  "fsd-09-03": [
+   "Customer ban ke poora order karo: aana, maangna, pay karna, chai peena.",
+   "**End-to-end test** asli browser mein poora user flow chalata hai.",
+   "Catch: slow aur nazuk hote hain; sirf zaroori flows ke liye rakho."
+  ],
+  "fsd-09-04": [
+   "Kulhad ko akele check karo: tapakta toh nahi, garam pakadne layak hai?",
+   "**Component testing** ek UI component ko browser jaise mahaul mein props aur clicks se check karta hai.",
+   "Catch: asli data aur routing ke bina kuch bugs chhoot jaate hain."
+  ],
+  "fsd-09-05": [
+   "Kal ki tapri ki photo aaj se milao, board khisak toh nahi gaya?",
+   "**Visual regression testing** screenshots compare karke UI ke anchahe badlaav pakadta hai.",
+   "Catch: fonts aur animations se false alarms; stable environment chahiye."
+  ],
+  "fsd-09-06": [
+   "Raju ne kal ka bill copy karke rakha, aaj wala usse match karta hai.",
+   "**Snapshot test** output save karta hai aur badlaav pe fail hota hai.",
+   "Catch: log bina dekhe snapshot update kar dete hain; chhote, focused snapshots rakho."
+  ],
+  "fsd-09-07": [
+   "Purana bharosemand tasting kit, har rasoi mein milta hai.",
+   "**Jest** JavaScript ka test runner: mocks, snapshots aur assertions sab andar.",
+   "Catch: ESM aur naye build tools ke saath setup bhaari pad sakta hai."
+  ],
+  "fsd-09-08": [
+   "Wahi tasting kit, par naye chulhe (Vite) ke saath fit.",
+   "**Vitest** Jest jaisa API, par Vite config share karta hai aur tez chalta hai.",
+   "Catch: kuch Jest plugins seedhe nahi chalte, migration mein dekhna padta hai."
+  ],
+  "fsd-09-09": [
+   "Teen alag customer, teen alag browser, ek hi script se order.",
+   "**Playwright** E2E tool: Chromium, Firefox, WebKit, auto-wait aur parallel runs.",
+   "Catch: E2E ki maintenance phir bhi lagti hai; selectors stable rakho."
+  ],
+  "fsd-09-10": [
+   "Order karte waqt har step ki video bhi ban rahi hai.",
+   "**Cypress** browser ke andar test chalata hai, time-travel debugging ke saath.",
+   "Catch: multi-tab aur cross-origin flows mein limits hain."
+  ],
+  "fsd-09-11": [
+   "Asli doodh wala nahi aaya toh practice ke liye nakli doodh wala khada karo.",
+   "**Mocks aur test doubles** dependencies ko nakli bana ke test ko fast aur pakka karte hain.",
+   "Catch: zyada mock kiya toh test asli duniya se door; contract tests saath rakho."
+  ],
+  "fsd-09-12": [
+   "Ek kettle phati toh poori tapri band nahi, bas wo counter.",
+   "**Error boundary** ek component tree ki crash ko pakad ke fallback UI dikhata hai.",
+   "Catch: event handlers aur async errors yeh nahi pakadta; unhe alag handle karo."
+  ],
+  "fsd-09-13": [
+   "Har tooti kettle ka note: kab, kaise, kis customer ke saamne.",
+   "**Error tracking** production errors ko stack trace, release aur user context ke saath jama karta hai.",
+   "Catch: source maps na hon toh stack trace bekaar; PII hatana na bhoolo."
+  ],
+  "fsd-09-15": [
+   "Naya kulhad pehle 5 percent customers ko, shikayat aayi toh turant purana.",
+   "**Feature rollout** dheere dheere percent badhata hai; **rollback** ek click mein wapas.",
+   "Catch: database migration wapas karna mushkil; pehle backward-compatible badlaav karo."
+  ],
+  "fsd-10-01": [
+   "Laptop pe chat app: phone wali baatein, browser mein, turant.",
+   "Design mein **WebSocket**, local cache (IndexedDB), message status aur offline queue aate hain.",
+   "Catch: kai tabs khule hon toh ek hi connection share karo, warna duplicate notifications."
+  ],
+  "fsd-10-02": [
+   "Photo feed jo kabhi khatam na ho aur har photo turant dikhe.",
+   "Design mein **cursor pagination**, image CDN, **virtualized list** aur optimistic like aate hain.",
+   "Catch: images memory kha jaati hain; door wale items unmount karo."
+  ],
+  "fsd-10-03": [
+   "Video platform: search karo, play dabao, seedha chalu.",
+   "Design mein **adaptive bitrate** player, thumbnails ki lazy loading aur recommendations ka feed.",
+   "Catch: player ka JS bhaari ho toh play button late; pehle shell dikhao."
+  ],
+  "fsd-10-04": [
+   "Movie streaming app: TV, phone, laptop, sab pe jaldi browse.",
+   "Design mein rows of posters, **prefetch** of trailers, ABR video aur device-specific UI.",
+   "Catch: TV jaise kamzor devices pe animation aur memory budget tight hai."
+  ],
+  "fsd-10-05": [
+   "Ek register jismein teen log ek saath likh rahe, kisi ka likha mitta nahi.",
+   "Collaborative editor mein **OT** ya **CRDT**, presence cursors aur offline edits ka merge.",
+   "Catch: conflict resolution galat ho toh text ghoom jaata hai; heavy testing chahiye."
+  ],
+  "fsd-10-06": [
+   "Microblog timeline: naye posts upar, scroll karte raho.",
+   "Design mein timeline cache, 'new posts' pill, **optimistic** post aur infinite scroll.",
+   "Catch: naye posts seedha upar daale toh padhte user ki jagah khisakti hai."
+  ],
+  "fsd-10-07": [
+   "Search box mein type karte hi sujhaav, phir results ki list.",
+   "Design mein **debounce**, request cancel, suggestions ka cache aur keyboard navigation.",
+   "Catch: purani request ka jawab der se aaya toh naye results ko overwrite kar dega; cancel karo."
+  ],
+  "fsd-10-08": [
+   "Online dukaan: dekho, cart mein daalo, pay karo.",
+   "Design mein SSR product pages (SEO), cart state, inventory check aur safe checkout flow.",
+   "Catch: double click pe double order; **idempotency key** aur disabled button."
+  ],
+  "fsd-10-09": [
+   "Do dost baat kar rahe hain, beech mein net jaata-aata rehta hai.",
+   "Chat app mein WebSocket, message IDs, delivery receipts aur reconnect pe missed messages sync.",
+   "Catch: order bigad sakta hai; server ka sequence number maano."
+  ],
+  "fsd-10-10": [
+   "Ghanti tab baje jab sach mein kuch zaroori ho.",
+   "Notification system mein real-time channel, unread count, grouping aur user preferences.",
+   "Catch: bahut ghanti = user mute kar dega; batching aur limits rakho."
+  ],
+  "fsd-10-11": [
+   "Tapri ke board pe live orders aur bikri, har second update.",
+   "Real-time dashboard mein **SSE** ya WebSocket, throttled rendering aur charts ka windowing.",
+   "Catch: har message pe re-render se browser atakta hai; updates batch karo."
+  ],
+  "fsd-10-12": [
+   "Live match ya movie, har internet speed pe chalti rahe.",
+   "Video streaming mein **HLS/DASH**, ABR, buffering strategy aur CDN.",
+   "Catch: quality ka jump user ko chubhta hai; buffer aur switch smooth rakho."
+  ],
+  "fsd-10-13": [
+   "Bhaari bori ko chhote thailon mein baant ke bhejo, ek fata toh sirf wahi dobara.",
+   "File upload mein **chunked upload**, resume, progress bar aur seedha storage pe **signed URL**.",
+   "Catch: client ki file check par bharosa mat karo; server pe type aur size dobara jaancho."
+  ],
+  "fsd-10-14": [
+   "Khaana khatam hone se pehle agli plate, aur purani plates hatate raho.",
+   "Infinite feed mein cursor paging, **IntersectionObserver**, virtualization aur scroll position restore.",
+   "Catch: back button pe jagah kho gayi toh user naraz; state save karo."
+  ],
+  "fsd-10-15": [
+   "Ek board pe kai log saath draw kar rahe hain, sab ko sab dikhe.",
+   "Collaborative whiteboard mein **canvas** rendering, CRDT shapes, presence aur undo per user.",
+   "Catch: hazaron shapes pe canvas slow; viewport culling aur layers lagao."
+  ]
+ }
+}

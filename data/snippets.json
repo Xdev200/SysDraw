@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "note": "Runnable 10-15 line JavaScript snippets. `expect` is the exact stdout; node tests/snippets.test.js runs every one.",
+ "snippets": {
+  "fsd-05-07": {
+   "title": "Debounce: 5 keystrokes, 1 API call",
+   "code": "// Debounce: run fn only after the user stops typing for `ms`.\nfunction debounce(fn, ms) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), ms);\n  };\n}\nconst search = debounce(q => console.log('API call for:', q), 50);\n['s', 'sa', 'sam', 'samo', 'samosa'].forEach((q, i) =>\n  setTimeout(() => search(q), i * 10)); // keys 10 ms apart\n// Five keystrokes, one request.",
+   "note": "User rukta hai tabhi call jaati hai. Search box ke liye perfect.",
+   "expect": "API call for: samosa\n"
+  },
+  "fsd-05-08": {
+   "title": "Throttle: scroll handler at most every 100 ms",
+   "code": "// Throttle: run fn at most once every `ms`, however often the event fires.\nfunction throttle(fn, ms) {\n  let last = -Infinity;\n  return (...args) => {\n    const now = Date.now();\n    if (now - last >= ms) { last = now; fn(...args); }\n  };\n}\nlet calls = 0;\nconst onScroll = throttle(() => calls++, 100);\nconst start = Date.now();\nwhile (Date.now() - start < 350) onScroll(); // thousands of scroll events\nconsole.log('handler ran', calls, 'times'); // about 4, not thousands",
+   "note": "Lagatar events pe fixed rate. Beech ke events chhoot jaate hain.",
+   "expect": "handler ran 4 times\n"
+  },
+  "rate-limiting": {
+   "title": "Token bucket rate limiter",
+   "code": "// Token bucket: 5 tokens max, refills 1 token per 100 ms.\nfunction bucket(capacity, refillMs) {\n  let tokens = capacity, last = 0;\n  return now => {\n    tokens = Math.min(capacity, tokens + (now - last) / refillMs);\n    last = now;\n    if (tokens >= 1) { tokens -= 1; return 'ok'; }\n    return '429';\n  };\n}\nconst allow = bucket(5, 100);\nconst burst = Array.from({ length: 8 }, () => allow(0)); // 8 requests at t=0\nconsole.log(burst.join(' '));   // 5 ok, then 3 x 429\nconsole.log(allow(250));        // 2.5 tokens back by t=250 ms -> ok",
+   "note": "Burst tak allow, phir 429; tokens dheere dheere wapas aate hain.",
+   "expect": "ok ok ok ok ok 429 429 429\nok\n"
+  },
+  "retries-exponential-backoff": {
+   "title": "Retry with exponential backoff and jitter",
+   "code": "// Retry with exponential backoff and full jitter.\nconst base = 100, cap = 2000;\nfunction delay(attempt, rand = Math.random) {\n  const max = Math.min(cap, base * 2 ** attempt); // 100, 200, 400, 800 ...\n  return Math.round(rand() * max);                // jitter spreads clients out\n}\nlet n = 0;\nconst flaky = () => (++n < 4 ? Promise.reject(new Error('503')) : Promise.resolve('order placed'));\nasync function withRetry(fn, tries = 5) {\n  for (let a = 0; ; a++) {\n    try { return await fn(); } catch (e) {\n      if (a + 1 >= tries) throw e;\n      console.log(`attempt ${a + 1} failed, wait <= ${base * 2 ** a} ms`);\n      await new Promise(r => setTimeout(r, delay(a) / 50)); } } } // scaled down for the demo\nwithRetry(flaky).then(r => console.log(r, 'after', n, 'tries'));",
+   "note": "Har retry pe wait double, aur jitter se saare clients ek saath wapas nahi aate.",
+   "expect": "attempt 1 failed, wait <= 100 ms\nattempt 2 failed, wait <= 200 ms\nattempt 3 failed, wait <= 400 ms\norder placed after 4 tries\n"
+  },
+  "circuit-breaker": {
+   "title": "Circuit breaker: closed, open, half-open",
+   "code": "// Circuit breaker: after 3 failures stop calling, fail fast, then try again after a cool-down.\nfunction breaker(fn, { limit = 3, coolMs = 1000 } = {}) {\n  let fails = 0, openedAt = 0;\n  return now => {\n    if (fails >= limit && now - openedAt < coolMs) return 'fast-fail (open)';\n    const ok = fn(now);                           // closed, or half-open trial\n    if (ok) { fails = 0; return 'ok'; }\n    if (++fails >= limit) openedAt = now;\n    return 'error';\n  };\n}\nconst payment = breaker(now => now > 1500);        // down until t=1500; 1100 is a failed trial\nfor (const t of [0, 10, 20, 30, 40, 1100, 2200]) console.log(t, payment(t));",
+   "note": "3 failures ke baad fast-fail; cool-down ke baad ek trial request.",
+   "expect": "0 error\n10 error\n20 error\n30 fast-fail (open)\n40 fast-fail (open)\n1100 error\n2200 ok\n"
+  },
+  "caching": {
+   "title": "LRU cache with a Map",
+   "code": "// LRU cache in 10 lines: a Map remembers insertion order.\nclass LRU {\n  constructor(max) { this.max = max; this.map = new Map(); }\n  get(k) {\n    if (!this.map.has(k)) return undefined;\n    const v = this.map.get(k); this.map.delete(k); this.map.set(k, v); return v; // mark as recent\n  }\n  set(k, v) {\n    this.map.delete(k); this.map.set(k, v);\n    if (this.map.size > this.max) this.map.delete(this.map.keys().next().value); // evict oldest\n  }\n}\nconst c = new LRU(2);\nc.set('chai', 10); c.set('samosa', 15); c.get('chai'); c.set('vada', 20);\nconsole.log([...c.map.keys()]); // samosa was least recently used, so it is gone",
+   "note": "Jo sabse purana use hua, wahi pehle nikalta hai.",
+   "expect": "[ 'chai', 'vada' ]\n"
+  },
+  "consistent-hashing": {
+   "title": "Consistent hashing vs hash % N",
+   "code": "// Consistent hashing: adding a node moves only some keys.\nconst h = s => [...s].reduce((a, ch) => Math.imul(a ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261); // FNV-1a\nfunction ring(nodes, vnodes = 50) {\n  const pts = nodes.flatMap(n => Array.from({ length: vnodes }, (_, i) => [h(n + '#' + i), n]));\n  pts.sort((a, b) => a[0] - b[0]);\n  return key => (pts.find(p => p[0] >= h(key)) || pts[0])[1];  // next point clockwise\n}\nconst keys = Array.from({ length: 1000 }, (_, i) => 'order' + i);\nconst before = ring(['A', 'B', 'C']), after = ring(['A', 'B', 'C', 'D']);\nconst moved = keys.filter(k => before(k) !== after(k)).length;\nconsole.log(`moved ${moved} of 1000 keys`);       // roughly a quarter, not all\nconst naive = keys.filter(k => h(k) % 3 !== h(k) % 4).length;\nconsole.log(`hash % N would move ${naive}`);",
+   "note": "Naya node aane pe sirf ek hissa keys move hoti hain.",
+   "expect": "moved 262 of 1000 keys\nhash % N would move 757\n"
+  },
+  "fsd-07-04": {
+   "title": "Microtasks before tasks",
+   "code": "// Event loop order: sync code, then all microtasks, then the next task.\nconsole.log('1 sync');\nsetTimeout(() => {\n  console.log('6 task (setTimeout)');\n  Promise.resolve().then(() => console.log('7 microtask queued by the task'));\n}, 0);\nsetTimeout(() => console.log('8 next task'), 0);\nPromise.resolve()\n  .then(() => console.log('3 microtask (promise)'))\n  .then(() => console.log('5 chained microtask'));\nqueueMicrotask(() => console.log('4 microtask (queueMicrotask)'));\nconsole.log('2 sync');\n// Microtasks drain completely before any timer runs, even with a 0 ms delay.",
+   "note": "Promise callbacks hamesha agle setTimeout se pehle chalte hain.",
+   "expect": "1 sync\n2 sync\n3 microtask (promise)\n4 microtask (queueMicrotask)\n5 chained microtask\n6 task (setTimeout)\n7 microtask queued by the task\n8 next task\n"
+  },
+  "idempotency": {
+   "title": "Idempotency key: double tap, single charge",
+   "code": "// Idempotency key: the same request twice charges once.\nconst seen = new Map();\nlet balance = 500;\nfunction pay(key, amount) {\n  if (seen.has(key)) return seen.get(key);        // replay: return the saved result\n  balance -= amount;\n  const result = { status: 'paid', amount, balance };\n  seen.set(key, result);\n  return result;\n}\nconsole.log(pay('order-42', 120));\nconsole.log(pay('order-42', 120)); // user tapped twice / client retried\nconsole.log('final balance', balance); // 380, not 260",
+   "note": "Same key pe saved result wapas, paisa ek hi baar katta hai.",
+   "expect": "{ status: 'paid', amount: 120, balance: 380 }\n{ status: 'paid', amount: 120, balance: 380 }\nfinal balance 380\n"
+  },
+  "bloom-filter": {
+   "title": "Bloom filter: maybe yes, definitely no",
+   "code": "// Bloom filter: \"definitely not\" or \"maybe yes\", in a few bits.\nconst M = 64, bits = new Uint8Array(M);\nconst hashes = s => [17, 31, 53].map(seed => [...s].reduce((a, c) => (a * seed + c.charCodeAt(0)) >>> 0, seed) % M);\nconst add = s => hashes(s).forEach(i => (bits[i] = 1));\nconst mightHave = s => hashes(s).every(i => bits[i]);\n['riya', 'raju', 'naina'].forEach(add);\nconsole.log('raju ->', mightHave('raju'));   // true (was added)\nconsole.log('bablu ->', mightHave('bablu')); // false means surely absent\nconst fp = Array.from({ length: 1000 }, (_, i) => 'user' + i).filter(mightHave).length;\nconsole.log('false positives in 1000 checks:', fp); // small, never zero-cost",
+   "note": "'false' pe pakka bharosa; 'true' pe asli store check karo.",
+   "expect": "raju -> true\nbablu -> false\nfalse positives in 1000 checks: 1\n"
+  },
+  "fsd-05-09": {
+   "title": "Request dedup with a shared promise",
+   "code": "// Request dedup: callers asking for the same key share one in-flight promise.\nconst inflight = new Map();\nlet network = 0;\nfunction fetchOnce(key, load) {\n  if (!inflight.has(key)) {\n    network++;\n    inflight.set(key, load(key).finally(() => inflight.delete(key)));\n  }\n  return inflight.get(key);\n}\nconst load = k => new Promise(r => setTimeout(() => r(`menu for ${k}`), 20));\nPromise.all([1, 2, 3, 4, 5].map(() => fetchOnce('/menu', load)))\n  .then(r => console.log(r.length, 'components got data,', network, 'network call'));",
+   "note": "Paanch components, ek network call.",
+   "expect": "5 components got data, 1 network call\n"
+  }
+ }
+}

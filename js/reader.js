@@ -17,7 +17,9 @@ const Reader={open:false,id:null,mode:'standard',
   progress(){const b=$('#readerBody'),bar=$('#rdBar');if(!b||!bar)return;const max=b.scrollHeight-b.clientHeight,p=max>0?Math.min(1,b.scrollTop/max):1;bar.style.width=Math.round(p*100)+'%';bar.parentNode.setAttribute('aria-valuenow',Math.round(p*100))},
   answer(i){const s=Stories.get(this.id);if(!s)return;const box=$('#rdCheck');if(!box||box.dataset.done)return;box.dataset.done='1';
     box.querySelectorAll('.rdopt').forEach((b,j)=>{b.disabled=true;b.classList.toggle('right',j===s.check.answer);b.classList.toggle('wrong',j===i&&i!==s.check.answer)});
-    const w=$('#rdWhy');w.hidden=false;w.innerHTML=`<b>${i===s.check.answer?'✅ Sahi jawab!':'❌ Nahi, sahi jawab '+String.fromCharCode(65+s.check.answer)+' hai.'}</b> ${esc(s.check.why)}`},
+    const wn=s.check.whyNot||[],L=k=>String.fromCharCode(65+k);
+    const w=$('#rdWhy');w.hidden=false;w.innerHTML=`<b>${i===s.check.answer?'✅ Sahi jawab!':'❌ Nahi, sahi jawab '+L(s.check.answer)+' hai.'}</b> ${esc(s.check.why)}${wn.some(Boolean)?`<span class=rdwhynot>${wn.map((t,k)=>t?`<span><b>${L(k)} kyun nahi:</b> ${esc(t)}</span>`:'').join('')}</span>`:''}`},
+  reveal(){const f=$('#rdFix'),b=$('#rdReveal');if(!f||!f.hidden)return;f.hidden=false;if(b){b.disabled=true;b.textContent='Fix neeche hai ↓'}f.scrollIntoView({block:'nearest',behavior:'smooth'})},
   key(e){if(e.key==='Escape'){e.preventDefault();this.close();return}
     if(e.target&&['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const g=groupOf(this.id);if(!g)return;const i=g.ids.indexOf(this.id),j=i+(e.key==='ArrowRight'?1:-1);if(j>=0&&j<g.ids.length){e.preventDefault();this.go(g.ids[j])}}},
@@ -36,19 +38,32 @@ const Reader={open:false,id:null,mode:'standard',
     const also=dups.length?`<p class=rdalso>Also: ${dups.map(d=>`<button class=rel onclick="Reader.go('${esc(d.id)}')">${esc(d.title)} (${esc(d.angleLabel.toLowerCase())})</button>`).join(' ')}</p>`:'';
     return`<div class=chead><div class=ckicker>📖 Standard definition</div><h1 class=rdh>${esc(c.title)}</h1></div><p class=clead>${esc(c.summary)}</p>${angle}
      ${c.whenToUse?`<h3>When to use</h3><p>${esc(c.whenToUse)}</p>`:''}${c.pros.length?`<h3>Pros</h3><ul class="pc pro">${li(c.pros)}</ul>`:''}${c.cons.length?`<h3>Cons</h3><ul class="pc con">${li(c.cons)}</ul>`:''}${c.other.length?`<h3>Trade-offs</h3><ul class=pc>${li(c.other)}</ul>`:''}
-     ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel onclick="Reader.go('${esc(r)}')">${esc(Concepts.get(r).title)}${Stories.get(r)?' ☕':''}</button>`).join('')}</div>`:''}${also}${linksHTML(c.links)}
+     ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel onclick="Reader.go('${esc(r)}')">${esc(Concepts.get(r).title)}${Stories.get(r)?' ☕':''}</button>`).join('')}</div>`:''}${also}${this.snippetHTML(c.id)}${linksHTML(c.links)}
      ${s?`<div class=rdnudge>☕ Is topic ki ek ${s.readMinutes}-minute Hinglish kahani bhi hai. <button onclick="Reader.setMode('story')">Kahani padho →</button></div>`:''}`},
-  storyHTML(c,s){if(!s)return`<div class=rdsoon><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 86V40a40 40 0 0 1 80 0v46z" fill="#F1DBB5" stroke="#111" stroke-width="3"/><rect x="42" y="44" width="36" height="30" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><path d="M78 50h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#111" stroke-width="3"/><path d="M52 36c0-6 6-6 6-12M64 36c0-6 6-6 6-12" fill="none" stroke="#2343D8" stroke-width="3" stroke-linecap="round"/></svg>
-      <h2>Story coming soon ☕</h2><p>Is topic ki Hinglish kahani abhi likhi ja rahi hai. Tab tak Standard definition padho, wahan sab kuch hai.</p><button class=pri onclick="Reader.setMode('standard')">📘 Standard padho</button></div>`;
-    const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  snippetHTML(id){const d=window.SYSDRAW_SNIPPETS,sn=d&&d.snippets&&d.snippets[id];if(!sn)return'';
+    return`<div class=rdsnip><h3>Code mein dekho: ${esc(sn.title)}</h3><pre><code>${esc(sn.code)}</code></pre>${sn.note?`<p>${esc(sn.note)}</p>`:''}</div>`},
+  storyHTML(c,s){const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+    if(!s){const d=window.SYSDRAW_STORIES,mini=d&&d.mini&&d.mini[c.id];
+      if(mini)return`<div class=rdmini><span class=gkick>☕ Chhoti si kahani</span><h1 class=rdh>${esc(c.title)}</h1>${mini.map((l,k)=>`<p class=rdml${k}>${md(l)}</p>`).join('')}<p class=rdminisoon>Full story coming soon. Tab tak <button class=rel onclick="Reader.setMode('standard')">📘 Standard padho</button></p></div>`;
+      return`<div class=rdsoon><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 86V40a40 40 0 0 1 80 0v46z" fill="#F1DBB5" stroke="#111" stroke-width="3"/><rect x="42" y="44" width="36" height="30" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><path d="M78 50h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#111" stroke-width="3"/><path d="M52 36c0-6 6-6 6-12M64 36c0-6 6-6 6-12" fill="none" stroke="#2343D8" stroke-width="3" stroke-linecap="round"/></svg>
+      <h2>Story coming soon ☕</h2><p>Is topic ki Hinglish kahani abhi likhi ja rahi hai. Tab tak Standard definition padho, wahan sab kuch hai.</p><button class=pri onclick="Reader.setMode('standard')">📘 Standard padho</button></div>`}
+    const v2=s.format===2,b=s.beats||{},beat=(k,l)=>`<section class="rdbeat b-${k}"><span class=rdbl>${l}</span><p>${md(b[k])}</p></section>`;
+    const body=v2?`<div class=rdstory>${beat('symptom','Symptom')}${beat('measure','Measure')}${beat('cause','Cause')}</div>
+     <div class=rdpause id=rdPause><span class=rdtag>Pause: aap kya karoge?</span><p>${md(s.pause)}</p><button class=pri id=rdReveal onclick="Reader.reveal()">Fix dikhao</button></div>
+     <div id=rdFix hidden><div class=rdstory>${beat('fix','Fix')}${beat('tradeoff','Trade-off')}</div>
+     <h3>Scoreboard</h3><table class=rdscore><thead><tr><th>Metric</th><th>Pehle</th><th>Baad mein</th></tr></thead><tbody>${s.scoreboard.map(([m,a,z])=>`<tr><td>${esc(m)}</td><td class=bef>${esc(a)}</td><td class=aft>${esc(z)}</td></tr>`).join('')}</tbody></table>
+     ${s.diagram&&typeof storyDiagramSVG==='function'?`<figure class=rddiag>${storyDiagramSVG(s.diagram,{uid:'rd',label:'Before and after: '+c.title})}<figcaption>Pehle → baad mein</figcaption></figure>`:''}</div>`
+     :`<div class=rdstory>${s.paras.map(p=>`<p>${md(p)}</p>`).join('')}</div>`;
     return`<div class=rdmeta><span class=gkick>☕ Hinglish Story</span><span>⏱ ${s.readMinutes} min read</span><span>${s.words} words</span></div>
      <h1 class=rdh>${esc(s.title)}</h1><p class=rdsub>${esc(c.title)}${s.id!==c.id&&Concepts.get(s.id)?` · kahani <b>${esc(Concepts.get(s.id).title)}</b> wali hai, idea same hai`:''}</p>
+     ${v2?`<p class=rdframe><b>Problem:</b> ${md(s.frame.problem)} <b>Idea:</b> ${md(s.frame.idea)}</p>`:''}
      <div class=rdhook><span class=rdtag>Kahani shuru</span><p>${md(s.hook)}</p></div>
-     <div class=rdstory>${s.paras.map(p=>`<p>${md(p)}</p>`).join('')}</div>
+     ${body}
      <h3>Kya seekha?</h3><div class=rdmap role=table aria-label="Story to concept mapping"><div class=rdmr role=row><span role=columnheader>Kahani mein</span><span role=columnheader>Tech term</span><span role=columnheader>Matlab</span></div>${s.kyaSeekha.map(([a,b,d])=>`<div class=rdmr role=row><span role=cell>${esc(a)}</span><b role=cell>${esc(b)}</b><span role=cell>${esc(d)}</span></div>`).join('')}</div>
      <p class=rdlimit><b>Analogy kahan tootti hai:</b> ${esc(s.limits)}</p>
      <div class=rdtake><b>Takeaway</b><p>${esc(s.takeaway)}</p></div>
      <h3>Quick check</h3><div class=rdcheck id=rdCheck><p class=rdq>${esc(s.check.q)}</p>${s.check.options.map((o,i)=>`<button class=rdopt onclick="Reader.answer(${i})">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')}<p class=rdwhy id=rdWhy hidden></p></div>
+     ${this.snippetHTML(s.id)}
      ${Concepts.get(s.teaser.next)?`<div class=rdteaser><span class=rdtag>Agla episode</span><p>${esc(s.teaser.text)}</p><button class=pri onclick="Reader.go('${esc(s.teaser.next)}')">Agli kahani: ${esc(Concepts.get(s.teaser.next).title)} →</button></div>`:''}`}};
 function openReader(id,mode){return Reader.show(id,mode)}
 // A topic opened from the guide or a Learn-first card: keep the reading panel in sync, then go full screen.
