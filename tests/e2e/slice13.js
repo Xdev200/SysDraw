@@ -25,8 +25,8 @@ const PILOTS=['load-balancer','caching','cdn','sharding','message-queue','fsd-01
  await A.ev(()=>document.querySelector('.rdteaser button').click());await sleep(120);t(await A.ev(()=>Reader.id=='sharding'&&Reader.mode=='story'),'teaser button opens the next story (CDN to Sharding)');
  const noStory=await A.ev(()=>Object.keys(Concepts.byId).find(id=>!Stories.get(id)));await A.ev(id=>openReader(id),noStory);await sleep(100);
  t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead')&&/soon/.test(document.querySelector('#rdTabs [data-mode=story]').innerText)),'topic without a story opens Standard and marks the Story tab "soon"');
- await p.click('#rdTabs [data-mode=story]');await sleep(100);t(await A.ev(()=>!!document.querySelector('.rdsoon')&&/coming soon/i.test(document.querySelector('.rdsoon').innerText)),'Story tab shows a friendly "Story coming soon" state');
- await p.click('.rdsoon button');await sleep(100);t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead')),'"Standard padho" goes back to the definition');
+ await p.click('#rdTabs [data-mode=story]');await sleep(100);t(await A.ev(()=>{const e=document.querySelector('.rdmini')||document.querySelector('.rdsoon');return !!e&&/coming soon/i.test(e.innerText)}),'Story tab shows the mini-analogy with a "Full story coming soon" note');
+ await p.click('.rdmini button, .rdsoon button');await sleep(100);t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead')),'"Standard padho" goes back to the definition');
  await A.ev(()=>openReader('fsd-05-07'));await sleep(80);const before=await A.ev(()=>document.querySelector('.rdpos').innerText);
  await p.keyboard.press('ArrowRight');await sleep(100);const after=await A.ev(()=>document.querySelector('.rdpos').innerText);
  await p.keyboard.press('ArrowLeft');await sleep(100);
