@@ -33,5 +33,9 @@ const {launch,api,sleep}=require('./lib');
  await A.ev(()=>{const b=document.querySelector('#rdReveal');b.scrollIntoView({block:'center'})});await sleep(150);
  if(process.env.SHOT){await A.ev(()=>document.querySelector('#rdPause').scrollIntoView({block:'center'}));await sleep(150);await p.screenshot({path:process.env.SHOT+'-before.png'});await A.ev(()=>document.querySelector('#rdReveal').click());await sleep(250);
    await A.ev(()=>document.querySelector('#rdPause').scrollIntoView({block:'start'}));await sleep(150);await p.screenshot({path:process.env.SHOT+'-after.png'})}
+ // Beat labels: six distinct colours (Cause and Measure used to share blue).
+ await A.ev(()=>{STORE.set('readMode','story');openReader('scalability')});await sleep(150);await A.ev(()=>document.querySelector('#rdReveal').click());
+ const cols=await A.ev(()=>[...document.querySelectorAll('.rdbeat .rdbl')].map(e=>getComputedStyle(e).backgroundColor));
+ t(cols.length===6&&new Set(cols).size===6,'beat labels use six distinct colours '+cols.join(' '));
  t(!errs.length,'no console/page errors '+errs.join('|'));
  await b.close()})().catch(e=>{console.log('FAIL crashed '+e.message);process.exit(1)});

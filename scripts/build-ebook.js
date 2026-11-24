@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { execFileSync } = require('child_process');
-const { scan, tocNumbers, titleOnPage, pageTexts, contentLines, gaps } = require('./lib/ebook-checks');
+const { scan, tocNumbers, titleOnPage, pageTexts, contentLines, gaps, thinPages } = require('./lib/ebook-checks');
 const { storyDiagramSVG } = require('../js/story-diagram.js');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -54,9 +54,14 @@ const FONT = {
 function readJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 }
+// The build stamp names the commit that holds the sources this PDF was built from. Release flow: commit the
+// sources, then build (EBOOK_SHA can name the same commit on the published remote, whose hash differs after the
+// tarball sync), then commit the PDF. A build from uncommitted sources is stamped '<sha>+local'.
 function gitShort() {
   try {
-    return execFileSync('git', ['-C', ROOT, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
+    const sha=process.env.EBOOK_SHA||execFileSync('git', ['-C', ROOT, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
+    const dirty=execFileSync('git',['-C',ROOT,'status','--porcelain','--','.',':(exclude)ebook',':(exclude)*.png'],{encoding:'utf8'}).trim();
+    return dirty?sha+'+local':sha;
   } catch { return 'unknown'; }
 }
 function editionDate(d = new Date()) {
@@ -444,8 +449,7 @@ function renderStory(s, ctx) {
       <tbody>${rows}</tbody></table></div>`:''}
     ${s.limits?`<p class="limits"><strong>Where the analogy breaks.</strong> ${esc(s.limits)}</p>`:''}
     ${s.takeaway?`<p class="takeaway"><strong>Takeaway.</strong> ${esc(s.takeaway)}</p>`:''}
-    ${renderCheck(s, ctx)}
-    ${teaser}`;
+    <div class="check-tail">${renderCheck(s, ctx)}${teaser}</div>`;
   const head=`<div class="story-kicker">Hinglish story</div><div class="story-title">${esc(s.title)}</div>`;
   if (s.beats) {
     // Format v3: Problem, hook, Symptom, Measure, Pause, then Cause, Analogy / Idea, Fix, Trade-off. Nothing before
@@ -505,8 +509,7 @@ function renderScenario(s, camp, ctx, track, lead='') {
     ${learn.length?`<p class="muted"><strong>Learn first.</strong> ${esc(learn.join(' · '))}.</p>`:''}
     ${hints?`<div class="keep"><p class="sh">Hints</p><ul class="hints">${hints}</ul></div>`:''}
     ${startDiag}
-    ${s.model?`<div class="model"><p class="sh" style="margin-top:0">Reference design</p><p style="margin-bottom:0">${esc(s.model)}</p></div>`:''}
-    ${diagram}
+    ${s.model||diagram?`<div class="ref-keep">${s.model?`<div class="model"><p class="sh" style="margin-top:0">Reference design</p><p style="margin-bottom:0">${esc(s.model)}</p></div>`:''}${diagram}</div>`:''}
   </article>`;
 }
 function renderInterview(p, camp) {
@@ -890,6 +893,12 @@ async function main() {
     await browser.close();
   }
   checkForbidden(html,'interior HTML',errors);
+  // Beat labels: one distinct colour per beat (Cause and Measure used to share blue).
+  {const css=fs.readFileSync(path.join(__dirname,'ebook-styles.css'),'utf8'),col={};
+   const vars=Object.fromEntries([...css.matchAll(/--([a-z-]+):(#[0-9a-fA-F]{3,6})/g)].map(m=>[m[1],m[2].toLowerCase()]));
+   for(const m of css.matchAll(/\.beat-(symptom|measure|cause|analogy|fix|tradeoff) \.beat-l\{background:([^}]+)\}/g)){const v=m[2].trim();col[m[1]]=(v.startsWith('var(--')?vars[v.slice(6,-1)]:v).toLowerCase()}
+   const vals=Object.values(col);
+   if(Object.keys(col).length!==6||new Set(vals).size!==6) errors.push(`Beat label colours must be six distinct colours: ${JSON.stringify(col)}`);}
   assertIdsPresent(html, allTopicIds, errors);
   const storyCountInHtml=(html.match(/<section class="story[ "]/g)||[]).length;
   if (storyCountInHtml!==stories.length) errors.push(`Story blocks in HTML (${storyCountInHtml}) != stories (${stories.length})`);
@@ -912,6 +921,15 @@ async function main() {
   if (layout.orphans.length) errors.push(`Pages ending in a heading or tag (${layout.orphans.length}): ${layout.orphans.slice(0,6).map(o=>`p${o.folio} "${o.last}"`).join('; ')}`);
   if (layout.storySplits.length) errors.push(`Story titles split from their first beat (${layout.storySplits.length}): ${layout.storySplits.slice(0,6).map(o=>`p${o.folio} ${o.text}`).join('; ')}`);
   const frontStart=dests['part-backend']?dests['part-backend'][0]:1;
+  // Each story's 'Next up' teaser must sit on the page of its quick check (they share a keep-together block).
+  const flatPages=pages.map(p=>contentLines(p).join(' ').replace(/\s+/g,' '));
+  const teaserSplits=[];
+  flatPages.forEach((t,i)=>{for(const m of t.matchAll(/Next up:/g)){const before=t.slice(0,m.index);if(before.lastIndexOf('check the answer key')<0&&before.lastIndexOf('Quick check')<0)teaserSplits.push(i+1)}});
+  if (teaserSplits.length) errors.push(`'Next up' teasers on a different page from their quick check (${teaserSplits.length}): p${teaserSplits.join(', p')}`);
+  // Thin pages in the body: a page with almost no running prose (for example only a diagram's labels).
+  const partPages=Object.entries(dests).filter(([k])=>/^part-/.test(k)).map(([,v])=>v[0]);
+  const thin=thinPages(interiorPdf,{allow:partPages}).filter(p=>p.folio>=frontStart&&p.folio<pages.length);
+  if (thin.length) errors.push(`Thin pages with fewer than 3 lines of prose (${thin.length}): ${thin.slice(0,6).map(p=>'p'+p.folio).join(', ')}`);
   const starts=Object.entries(dests).filter(([k])=>/^(part-|cat-|mod-|key-(backend|frontend)$|prac-|appendix$|preface$)/.test(k)).map(([,v])=>v[0]);
   const gap=gaps(interiorPdf,{starts}), bigGaps=gap.big.filter(g=>g.folio>=frontStart);
   const hugeGaps=bigGaps.filter(g=>g.gap>0.8);
@@ -993,7 +1011,7 @@ async function main() {
     stories:stories.length, storiesV3:stories.filter(s=>s.format===3).length, storyCounts:said, miniAnalogies:counts.mini, snippets:counts.snippets,
     practice:counts.practice, quickCheckAnswers:dist,
     tocEntries:printed.toc.length, crossRefs:printed.xrefs.length, tocPasses:passes, tocMismatches:tocMismatch.length,
-    orphans:layout.orphans.length, nearEmptyPages:layout.nearEmpty.length, storySplits:layout.storySplits.length,
+    orphans:layout.orphans.length, nearEmptyPages:layout.nearEmpty.length, storySplits:layout.storySplits.length, teaserSplits:teaserSplits.length, thinPages:thin.length,
     gapPages30:bigGaps.length, gapPages50:bigGaps.filter(g=>g.gap>.5).length, meanGap:+(gap.all.reduce((a,b)=>a+b.gap,0)/gap.all.length).toFixed(3), gapList:bigGaps.map(g=>g.folio+':'+Math.round(g.gap*100)),
     previews, edition:date, sha, errors
   };

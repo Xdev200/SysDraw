@@ -36,11 +36,11 @@ Every story in `data/stories.json` uses this shape and sets `"format": 3`. `node
 | Part | Field | Budget | Purpose |
 |---|---|---|---|
 | Title | `title` | 3–7 words | A desi, specific image ("Samosa ke 6 orders"). Must not name the concept. |
-| Frame | `frame.problem` | ≤ 20 words | The only line above the hook: "**Problem:** Checkout p99 2.5s hai." No idea, no hint of the fix. (`frame.idea` is rejected.) |
+| Frame | `frame.problem` | ≤ 20 words | The only line above the hook: the general question the story answers, not the scene ("**Problem:** Achanak bheed aaye aur saara bojh ek hi machine pe gire, toh baaki capacity kaam kaise aaye?"). It must not retell the hook (at most 2 shared content words, no shared 3-word phrase), and gives no idea or hint of the fix. (`frame.idea` is rejected.) |
 | Hook | `hook` | 30–50 words | A concrete problem with stakes, ending on an open question. No definitions yet. |
 | Symptom | `beats.symptom` | 20–150 words | What users and Riya see: errors, complaints, timings, with numbers. |
 | Measure | `beats.measure` | 20–150 words | What she checks (log, graph, trace, count, profile) and the new number that pins it down. It must add information the Symptom did not have: **no number may appear in both beats**, and the two beats may not reuse phrasing (3-gram Jaccard ≤ 0.12). |
-| Pause | `pause` | ≤ 30 words, ends with `?` | "Pause: what would you do?" Ask the exact decision Riya faces, in the reader's terms. Do not name the concept or the fix. In the web reader everything from Cause onward stays hidden behind **Fix dikhao**; the PDF prints a pause box with "Think for ten seconds, then read on." |
+| Pause | `pause` | ≤ 30 words, ends with `?` | "Pause: what would you do?" Ask the exact decision Riya faces, in the reader's terms, as an **open** question ("Data kahan rakhoge taaki koi bhi server jawab de sake?"). Never either/or ("Rewrite karoge, ya pehle dekhoge…?" hands over the answer as one of two options), never a list of fixes ("Kya inline karoge, kya defer?"), and at most 2 long words (5+ letters) shared with the Fix. Do not name the concept or the fix. In the web reader everything from Cause onward stays hidden behind **Fix dikhao**; the PDF prints a pause box with "Think for ten seconds, then read on." |
 | Cause | `beats.cause` | 20–80 words | The **real technical root cause** in plain words: what in the system makes the measured number bad (one server holding sessions in memory, a query without an index, N+1 calls). No analogy here. |
 | Analogy / Idea | `beats.analogy` | 20–150 words | The everyday picture (tapri, dabbawala, local train, kirana) and Naina di naming the concept, with key terms in **bold**. Must mention Naina di and bold at least one term. |
 | Fix | `beats.fix` | 20–150 words | The change, with before → after numbers that match the scoreboard. |
@@ -50,7 +50,7 @@ Every story in `data/stories.json` uses this shape and sets `"format": 3`. `node
 | Kya seekha | `kyaSeekha` | 3–5 rows | `[story element, technical term, one-line meaning]`. Makes the analogy explicit. |
 | Where the analogy breaks | `limits` | 1 sentence | Prevents a wrong mental model. |
 | Takeaway | `takeaway` | ≤ 25 words | One sentence a learner can repeat in an interview. |
-| Quick check | `check` | `q`, exactly 3 `options`, `answer`, `why`, `whyNot` | `whyNot` has one entry per option: `""` for the right one, and a one-line (≤ 25 words) reason for each wrong one. Write the right answer in any position: the build reorders options so answers spread evenly across A/B/C. Never refer to an option by letter. The app reveals the answer on click; the PDF prints only the question and options, with a pointer to the answer key at the end of the Part. |
+| Quick check | `check` | `q`, exactly 3 `options`, `answer`, `why`, `whyNot` | `whyNot` has one entry per option: `""` for the right one, and a one-line (≤ 25 words) reason for each wrong one. Write the right answer in any position: the build reorders options so answers spread evenly across A/B/C. Never refer to an option by letter. **Length is not a clue:** across all stories the right option may be the longest in at most 40% of checks (and the shortest in at most 40%); aim for a third each. Trim the right answer to its core, and give wrong options the same kind of plausible detail (a reason, a number, a mechanism) while keeping them clearly wrong. The app reveals the answer on click; the PDF prints only the question and options, with a pointer to the answer key at the end of the Part. |
 | Teaser | `teaser` | ≤ 35 words + `next` id | Open loop to the next topic (prefer one that also has a story). |
 
 Word count = hook + the six beats (250–400). `readMinutes` = ceil(all words incl. frame, pause, mapping and check / 200), computed by `scripts/build-stories.js`.
@@ -65,6 +65,9 @@ Word count = hook + the six beats (250–400). `readMinutes` = ceil(all words in
 | Cause is technical | The Cause beat may not contain analogy words (tapri, Bablu, Raju, chai, dabbawala, …). |
 | Analogy names the idea | The Analogy / Idea beat mentions Naina di and bolds at least one term. |
 | Symptom ≠ Measure | No shared number tokens (0, 1 and labels like p99, HTTP/2, 4G are ignored) and 3-gram Jaccard ≤ 0.12. |
+| Open Pause | Rejects an either/or Pause (a future-tense verb such as *karoge, badhaoge, rakhoge* followed by *ya*), and a Pause that shares more than 2 long words (5+ letters, Hinglish function words ignored) with the Fix. |
+| Problem ≠ hook | `frame.problem` may share at most 2 content words (4+ letters) with the hook and no 3-word phrase. |
+| Quiz length cue | `scripts/lib/quiz.js` `lengthBias`: the build fails if the right option is the longest (ties count) in more than 40% of quick checks, or the shortest in more than 40%. |
 | Budgets | Cause 20–80 words, other beats 20–150, hook + beats 250–400, Pause ≤ 30 words ending in `?`. |
 
 ### Example (shape only)
@@ -73,7 +76,7 @@ Word count = hook + the six beats (250–400). `readMinutes` = ceil(all words in
 {
   "id": "load-balancer", "format": 3,
   "title": "Diwali sale aur ek akela server",
-  "frame": {"problem": "Sale ke 2 minute mein app 'Server busy' bolne laga."},
+  "frame": {"problem": "Achanak bheed aaye aur saara bojh ek hi machine pe gire, toh baaki capacity kaam kaise aaye?"},
   "hook": "Raat 8 baje … Jawab mila neeche chai ki tapri pe.",
   "beats": {"symptom": "…", "measure": "…", "cause": "…", "analogy": "…", "fix": "…", "tradeoff": "…"},
   "pause": "Teen server chal rahe hain par saara traffic ek pe ja raha hai. Aap kya karoge?",
@@ -152,6 +155,8 @@ Using the same three people across the 200 unique topics builds familiarity and 
 - [ ] Concept id exists in `data/concepts.json` or `data/frontend-concepts.json`, and is **not** a `dup` in `data/topic-overlap.json` (those 15 cards reuse the canonical topic's story; `build-stories.js` rejects a new one).
 - [ ] `"format": 3` with `frame.problem` only, six beats in order (symptom, measure, cause, analogy, fix, tradeoff), pause, scoreboard, diagram and `whyNot` (`node scripts/build-stories.js` checks all of them).
 - [ ] Nothing before the Pause names the concept or the fix, or hints at it.
+- [ ] The Problem line is the general question, not a retelling of the hook.
+- [ ] The Pause is open-ended: no "X karoge ya Y", no list of fixes, and it does not echo the Fix.
 - [ ] Measure adds a new number and new information; no number is repeated from the Symptom.
 - [ ] Cause is the real technical root cause, not the analogy.
 - [ ] Hook + beats = 250–400 words.
@@ -163,6 +168,6 @@ Using the same three people across the 200 unique topics builds familiarity and 
 - [ ] Facts match the Standard tab (summary + trade-offs); a second engineer has read it.
 - [ ] 3–5 Kya seekha rows; `limits` names where the analogy breaks.
 - [ ] Takeaway ≤ 25 words.
-- [ ] Quick check: 3 options, one clearly right, `why` explains it, `whyNot` explains each wrong option in one line.
+- [ ] Quick check: 3 options of similar length (the right one is not reliably the longest or shortest), one clearly right, `why` explains it, `whyNot` explains each wrong option in one line.
 - [ ] Scoreboard numbers and diagram match the prose.
 - [ ] Teaser ≤ 35 words, `next` points to a real topic (ideally with a story).

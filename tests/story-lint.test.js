@@ -34,4 +34,18 @@ s=base(); s.beats.cause=filler(90); assert(has(s,/beats\.cause = 90 words/),'cau
 // The expert's kettle example: the Measure restates the Symptom's numbers.
 s=base(); s.beats.symptom='16-core server pe 8 guna kharcha, sirf 2 guna speed, 32-core plan. '+filler(25); s.beats.measure='Graph ne dikhaya 16-core se 32-core pe 8 guna paisa aur 2 guna throughput. '+filler(25);
 assert(has(s,/repeat the same number/),'kettle example');
-console.log('story-lint tests: PASS (12 cases)');
+// Pause rules: no either/or, and at most 2 long words shared with the Fix.
+s=base(); s.pause='Rewrite karoge, ya pehle dekhoge ki asal mein kya toot raha hai?'; assert(has(s,/either\/or/),'either/or pause');
+s=base(); s.pause='Ek machine badhaoge ya machines badhaoge?'; assert(has(s,/either\/or/),'either/or pause without comma');
+s=base(); s.beats.fix='Riya ne **load balancer** lagaya, health check jodkar response tez kiya aur traffic baanta. '+filler(30); s.pause='Traffic tez response ke saath health kaise baante?';
+assert(has(s,/shares \d+ long words with the Fix/),'pause echoes the fix');
+s=base(); s.pause='Teen server hain par traffic ek pe ja raha hai. Kya pata karoge ki kaun sa jawab de?'; assert(!has(s,/either\/or/),'"pata karoge ki" is not either/or');
+// Problem line vs hook: no repeated scene.
+s=base(); s.frame.problem='Raat ko order aaye aur app ruk gaya.'; assert(has(s,/frame\.problem repeats the hook/),'problem repeats hook');
+// Quick-check length cue (scripts/lib/quiz.js)
+const {lengthBias,LENGTH_BIAS_MAX}=require('../scripts/lib/quiz');
+const longQ={options:['Chhota','Yeh sahi jawab sabse lamba aur detail wala hai','Thoda'],answer:1};
+const midQ={options:['Ek kaafi lamba galat jawab jo detail deta hai','Sahi jawab beech ka','Galat'],answer:1};
+let lb=lengthBias([longQ,longQ,midQ]); assert(lb.longest===2&&lb.longestShare>LENGTH_BIAS_MAX,'length bias detected');
+lb=lengthBias([longQ,midQ,midQ]); assert(lb.longest===1&&lb.longestShare<=LENGTH_BIAS_MAX,'balanced set passes');
+console.log('story-lint tests: PASS (19 cases)');

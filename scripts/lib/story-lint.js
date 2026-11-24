@@ -18,6 +18,14 @@ const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const has=(text,term)=>new RegExp(`(^|[^a-z0-9])${esc(term.toLowerCase())}(?=$|[^a-z0-9])`).test(plain(text).toLowerCase());
 // Terms that name a mechanism; generic nouns that a symptom must be able to mention are allowed.
 const GENERIC=new Set(['server','servers','database','db','api','cpu','memory','ram','latency','request','requests','user','users','browser','client','network','page','app','frontend','backend','cache miss','error','errors','timeout','p99','p95','dom','javascript','html','css','query','queries','log','logs','traffic','disk','thread','threads','bug','deploy','release','load','throughput','bandwidth','packet','packets','url','json','http','tcp','ip','sql','service','services','node','nodes','table','row','rows','column','event','events','message','messages','state','data','storage','file','files','image','images','screen','click','input','form','list','component','components','bundle','script','scripts','font','fonts','video','test','tests','metric','metrics','dashboard','alert','alerts','graph','trace','traces','write','writes','read','reads','order','orders','payment','payments','login','session','password','token','key','keys','response','responses','status','code','job','jobs','region','zone','version','schema','field','fields','record','records','index']);
+// Pause and Problem checks. Hinglish function words of 4+ letters do not count as shared content.
+const FUNC=new Set('liye saath itna itni itne kaise kahan kaun kaunsa kitna kitni hain hoga hogi honge wahi wahan yahan baar baad pehle abhi kyunki isliye lekin sakta sakte sakti karoge karogi karein karna karte karti karta raha rahe rahi jaata jaati jaate wala wali wale apne apni apna unhe uske iske jaise waise sabse zyada bahut agar nahi dono kyun bina aisa aise usse isse tarah taaki jitna utna baaki chahiye chahte'.split(' '));
+const contentWords=x=>new Set(toks(x).filter(w=>w.length>=4&&!STOP.has(w)&&!FUNC.has(w)));
+const longWords=x=>new Set([...contentWords(x)].filter(w=>w.length>=5&&!/\d/.test(w)));
+const grams3=t=>{const o=new Set();for(let i=0;i+3<=t.length;i++){const g=t.slice(i,i+3);if(g.filter(w=>!STOP.has(w)&&!FUNC.has(w)).length>=2)o.add(g.join(' '))}return o};
+// "X karoge ya Y", "X karoge, ya pehle Y?": a future-tense verb (…oge/…ogi/…enge) followed by "ya".
+const EITHER_OR=/\b[a-z]+(?:oge|ogi|enge|engi)\b[^?.]{0,40}?,?\s+ya\b/;
+const PAUSE_FIX_MAX=2, PROBLEM_HOOK_MAX=2;
 function fixTerms(s,conceptTitle){
   // Bold terms the FIX introduces, plus the topic's own name: if either shows up before the Pause, the reader
   // has been handed the answer. (Analogy terms such as LCP in a Web Vitals story may already be the measurement.)
@@ -43,6 +51,15 @@ function lint(s,{conceptTitle}={}){
   if(shared.length)e(`symptom and measure repeat the same number(s) ${shared.join(', ')}: each beat adds new information`);
   const a=ngrams(toks(B.symptom),3),b=ngrams(toks(B.measure),3),inter=[...a].filter(x=>b.has(x)).length,j=inter/Math.max(1,new Set([...a,...b]).size);
   if(j>0.12)e(`symptom and measure overlap too much (3-gram Jaccard ${j.toFixed(2)} > 0.12)`);
+  // The Pause is an open question. An either/or ("rewrite karoge, ya pehle dekhoge…?") hands over the answer as one
+  // of two options, and a Pause that shares many long words with the Fix is the Fix in disguise.
+  if(s.pause&&EITHER_OR.test(plain(s.pause)))e(`pause is an either/or question ("${plain(s.pause).match(EITHER_OR)[0].trim()}…"): ask an open question instead`);
+  const pf=[...longWords(s.pause)].filter(x=>longWords(B.fix).has(x));
+  if(pf.length>PAUSE_FIX_MAX)e(`pause shares ${pf.length} long words with the Fix (${pf.join(', ')}; max ${PAUSE_FIX_MAX}): ask without echoing the Fix`);
+  // The Problem line frames the story; the hook tells it. They must not say the same thing twice.
+  const ph=[...contentWords(f.problem)].filter(x=>contentWords(s.hook).has(x));
+  const p3=[...grams3(toks(f.problem))].filter(x=>grams3(toks(s.hook)).has(x));
+  if(ph.length>PROBLEM_HOOK_MAX||p3.length)e(`frame.problem repeats the hook (${[...ph,...p3.map(x=>'"'+x+'"')].join(', ')}): make the Problem the general question, the hook the scene`);
   return errs;
 }
-module.exports={lint,BEATS,BUDGET,fixTerms,nums};
+module.exports={lint,BEATS,BUDGET,fixTerms,nums,EITHER_OR,longWords,PAUSE_FIX_MAX,PROBLEM_HOOK_MAX};
