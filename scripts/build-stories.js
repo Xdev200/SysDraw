@@ -3,7 +3,7 @@
 // data/stories.js (window global, works on file://). Run: node scripts/build-stories.js
 'use strict';
 const fs=require('fs'),path=require('path');const root=path.resolve(__dirname,'..');
-const {shuffleChecks,distribution}=require('./lib/quiz');
+const {shuffleChecks,distribution,lengthBias,LENGTH_BIAS_MAX}=require('./lib/quiz');
 global.window={};require(path.join(root,'data/concepts.js'));require(path.join(root,'data/frontend-concepts.js'));
 const ids=new Set([...window.SYSDRAW_CONCEPTS.concepts,...window.SYSDRAW_FRONTEND_CONCEPTS.concepts].map(c=>String(c.id)));
 const src=JSON.parse(fs.readFileSync(path.join(root,'data/stories.json'),'utf8'));
@@ -64,6 +64,10 @@ for(const [id,v] of shuffled)out[id].check={...out[id].check,options:v.options,a
 const dist=distribution(shuffled),n=shuffled.size,letters=['A','B','C'];
 for(const L of letters){const k=dist[L]||0,exp=n/3;if(n>=6&&Math.abs(k-exp)>Math.max(1,exp*0.15))errs.push(`answer distribution unbalanced: ${JSON.stringify(dist)}`)}
 console.log(`\nquick-check answers: ${letters.map(L=>`${L}=${dist[L]||0}`).join(' ')}`);
+{const lb=lengthBias(src.stories.filter(s=>out[s.id]&&s.check).map(s=>s.check));
+ console.log(`quick-check length cue: right option longest ${lb.longest}/${lb.n}, middle ${lb.middle}, shortest ${lb.shortest}`);
+ if(lb.longestShare>LENGTH_BIAS_MAX)errs.push(`the right option is the longest in ${lb.longest} of ${lb.n} quick checks (max ${Math.round(LENGTH_BIAS_MAX*100)}%): trim it or give the wrong options plausible detail`);
+ if(lb.shortestShare>LENGTH_BIAS_MAX)errs.push(`the right option is the shortest in ${lb.shortest} of ${lb.n} quick checks (max ${Math.round(LENGTH_BIAS_MAX*100)}%)`)}
 if(errs.length){console.error('\n'+[...new Set(errs)].join('\n'));process.exit(1)}
 // Snippets: data/snippets.json -> data/snippets.js (window.SYSDRAW_SNIPPETS). Run tests/snippets.test.js to execute them.
 {const sp=path.join(root,'data/snippets.json'),sn=fs.existsSync(sp)?JSON.parse(fs.readFileSync(sp,'utf8')).snippets:{},pub={};

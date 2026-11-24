@@ -63,3 +63,9 @@ function gaps(pdf,{starts=[],top=52,bottom=599,threshold=0.3}={}){
   return {all,big};
 }
 module.exports.gaps=gaps;
+// Thin pages: fewer than `min` lines of running prose (6+ words), e.g. a page holding only a diagram's labels.
+function thinPages(pdf,{min=3,allow=[]}={}){
+  return pageTexts(pdf).map((lines,i)=>({folio:i+1,prose:contentLines(lines).filter(l=>l.split(/\s+/).filter(w=>/[A-Za-z]{2}/.test(w)).length>=6).length}))
+    .filter(p=>p.prose<min&&!allow.includes(p.folio));
+}
+module.exports.thinPages=thinPages;

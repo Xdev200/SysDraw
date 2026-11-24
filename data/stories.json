@@ -6,7 +6,7 @@
    "format": 3,
    "title": "Diwali sale aur ek akela server",
    "frame": {
-    "problem": "Sale ke 2 minute mein app 'Server busy' bolne laga."
+    "problem": "Achanak bheed aaye aur saara bojh ek hi machine pe gire, toh baaki capacity kaam kaise aaye?"
    },
    "hook": "Raat 8 baje Kulhad Labs ki Diwali sale live hui, aur 8:02 tak app 'Server busy' bolne laga. Riya ke paas 10 minute the, warna sale flop. Jawab mila neeche chai ki tapri pe.",
    "beats": {
@@ -136,16 +136,16 @@
    "check": {
     "q": "Teen server hain aur ek crash ho gaya. Load balancer kya karega?",
     "options": [
-     "Crashed server ko bhi requests bhejta rahega",
+     "Crashed server ko bhi round-robin mein requests bhejta rahega",
      "Health check fail hone pe us server ko skip karega",
-     "Puri website band kar dega"
+     "Baaki do servers ko bhi restart karke puri site band kar dega"
     ],
     "answer": 1,
     "why": "Health check se load balancer jaanta hai kaunsa server healthy hai, aur traffic sirf unhe bhejta hai.",
     "whyNot": [
      "Health check fail hone ke baad load balancer us server ko traffic dena band kar deta hai.",
      "",
-     "Baaki do server healthy hain; site band karne ki koi zarurat nahi."
+     "Baaki do server healthy hain; unhe restart karna ya site band karna bekaar hai."
     ]
    },
    "teaser": {
@@ -158,7 +158,7 @@
    "format": 3,
    "title": "Pehle se bani chai",
    "frame": {
-    "problem": "Har request database se same 50 products dobara nikaal rahi thi."
+    "problem": "Jo jawab baar baar wahi nikalta hai, use har baar shuru se kyun banaya jaaye?"
    },
    "hook": "Har customer ke liye fresh chai ubaalne mein 4 minute lagte the. Phir Bablu bhaiya ne ek bada patila chadha diya, aur line 30 second mein clear. Par ek din isi patile ne gadbad kar di. Kaise?",
    "beats": {
@@ -169,7 +169,7 @@
     "fix": "Riya ne product pages cache kiye. Response 300ms se 5ms, aur database ka CPU 95% se 30%. Phir ek din price badli, par users ko purani price dikhti rahi. Patile mein kal ki chai bachi thi! Isse kehte hain **stale data**.",
     "tradeoff": "Fix do hisson mein tha: har entry pe **TTL** lagao, jaise 60 second ke baad expire. Aur price update hote hi us key ko **invalidate** karo. Bablu bhaiya ka bhi yahi rule hai: patila har ghante khaali, aur doodh badla toh turant nayi chai."
    },
-   "pause": "Same data har second hazaaron baar padha ja raha hai aur kabhi kabhi hi badalta hai. Database ka bojh kaise hataoge, aur purani price ka kya?",
+   "pause": "Wahi 50 queries har second dobara chal rahi hain, aur price kabhi kabhi hi badalti hai. Database ko is dohraav se kaise bachaoge, bina galat jawab diye?",
    "scoreboard": [
     [
      "Product page",
@@ -283,9 +283,9 @@
    "check": {
     "q": "Price update hui par users ko purani price dikh rahi hai. Sabse sahi fix?",
     "options": [
-     "Cache hamesha ke liye hata do",
-     "Update pe us cache key ko invalidate karo aur TTL rakho",
-     "Database ko aur bada karo"
+     "Cache hamesha ke liye hata do, har read database se",
+     "Update pe us key ko invalidate karo, saath mein TTL",
+     "Database ko bada karo taaki fresh price tez aaye"
     ],
     "answer": 1,
     "why": "Invalidation purani copy turant hatata hai; TTL ensure karta hai ki koi copy hamesha ke liye stale na rahe.",
@@ -305,7 +305,7 @@
    "format": 3,
    "title": "Pune ki chai, Guwahati mein garam",
    "frame": {
-    "problem": "Guwahati mein app 6 second mein khulta, Pune mein 1 second."
+    "problem": "Code ek hi hai, par door baithe log dheema kyun paate hain?"
    },
    "hook": "Kulhad Labs ka app Pune mein 1 second mein khulta tha. Guwahati mein 6 second. Code same, server same. Toh problem kya thi? Sirf doori.",
    "beats": {
@@ -412,9 +412,9 @@
    "check": {
     "q": "CDN sabse zyada kis cheez ke liye useful hai?",
     "options": [
-     "Har user ke private cart ke liye",
-     "Images, JS, CSS jaise static files jo sab users ke liye same hain",
-     "Database writes fast karne ke liye"
+     "Har user ka private cart aur checkout total edge pe rakhna",
+     "Images, JS, CSS jaisi sabke liye same static files",
+     "Database writes ko user ke paas wale edge pe fast karna"
     ],
     "answer": 1,
     "why": "Static, shared content edge pe aasaani se cache hota hai; personalised data har user ke liye alag hota hai.",
@@ -434,7 +434,7 @@
    "format": 3,
    "title": "Dabbawala aur crore orders",
    "frame": {
-    "problem": "Ek database machine ab writes aur terabytes sambhal nahi pa rahi."
+    "problem": "Jab data ek machine ki hadd se bada ho jaaye, toh aage kya?"
    },
    "hook": "Kulhad Labs ka orders table itna bada ho gaya ki ek database machine usse sambhal nahi pa rahi thi. Isse bada server market mein tha hi nahi. Tab Riya ne Mumbai ke dabbawalon se ek trick seekhi.",
    "beats": {
@@ -578,7 +578,7 @@
     "q": "Shard key 'city' rakhi aur Mumbai wala shard overload ho gaya. Isse kya kehte hain?",
     "options": [
      "Cache miss",
-     "Hotspot",
+     "Hotspot (hot shard)",
      "Replication lag"
     ],
     "answer": 1,
@@ -599,7 +599,7 @@
    "format": 3,
    "title": "Parcel counter aur 8 second ka checkout",
    "frame": {
-    "problem": "Checkout 8 second leta tha kyunki SMS aur PDF bhi wahi request karti thi."
+    "problem": "User ko woh kaam kyun rukwaaye jo uske jawab ke liye zaroori hi nahi?"
    },
    "hook": "Order button dabate hi user ko 8 second rukna padta tha, kyunki server SMS bhej raha tha, PDF bana raha tha aur delivery app ko call kar raha tha. Ek din SMS provider down hua, aur orders hi fail hone lage.",
    "beats": {
@@ -742,16 +742,16 @@
    "check": {
     "q": "Queue lagane ke baad kabhi kabhi customer ko do SMS milte hain. Sahi fix?",
     "options": [
-     "Queue hata do",
-     "Consumer ko idempotent banao aur order_id se duplicate skip karo",
-     "SMS provider badal do"
+     "Queue hata do aur SMS seedha checkout mein bhejo",
+     "Consumer idempotent banao, order_id se duplicate skip",
+     "SMS provider badal do jo kabhi do baar na bheje, aur retry band"
     ],
     "answer": 1,
     "why": "At-least-once delivery mein duplicates normal hain; idempotent consumer unhe safely ignore karta hai.",
     "whyNot": [
      "Queue hataoge toh checkout phir 8 second ka aur SMS down hone pe orders fail.",
      "",
-     "Naya provider bhi fail ya slow hoga; duplicate SMS retry ki wajah se hai, provider ki nahi."
+     "Naya provider bhi fail hoga, aur retry band karne se SMS kho jaayenge; duplicate retry se aata hai."
     ]
    },
    "teaser": {
@@ -764,7 +764,7 @@
    "format": 3,
    "title": "Khaali plate ya garam thali?",
    "frame": {
-    "problem": "Slow phone pe menu page 5 second safed screen dikhata tha."
+    "problem": "Kamzor phone pe pehli jhalak itni der se kyun aati hai?"
    },
    "hook": "Kulhad Labs ka naya menu page launch hua. Fast WiFi pe sab theek. Par Riya ke mama ne gaon se phone kiya: 'Beta, 5 second tak toh safed screen hi dikhti hai.' Galti kahan thi?",
    "beats": {
@@ -902,7 +902,7 @@
    "format": 3,
    "title": "Teen number jo user mehsoos karta hai",
    "frame": {
-    "problem": "'Mere laptop pe fast hai' asli users ka sach nahi batata."
+    "problem": "Developer ki machine pe tez lagna asli logon ke anubhav ke baare mein kya batata hai?"
    },
    "hook": "Boss ne poocha, 'Site fast hai?' Riya boli, 'Haan, mere laptop pe.' Boss: 'Tumhare laptop pe customer nahi baithta.' Riya ko teen aise numbers chahiye the jo sach bolein.",
    "beats": {
@@ -1050,7 +1050,7 @@
    "format": 3,
    "title": "Samosa ke 6 orders",
    "frame": {
-    "problem": "'samosa' type karne pe 6 search requests ja rahi thi."
+    "problem": "Har akshar pe network ko jagaana zaroori hai kya?"
    },
    "hook": "'samosa' type kiya, aur server pe 6 search requests gayi: s, sa, sam, samo, samos, samosa. Sale ke din search service gir gayi. Ek chhota sa timer sab theek kar sakta tha.",
    "beats": {
@@ -1157,7 +1157,7 @@
    "check": {
     "q": "User window ko drag karke resize kar raha hai aur layout saath saath update hona chahiye. Kya use karoge?",
     "options": [
-     "Debounce",
+     "Debounce, taaki drag rukne pe ek hi baar update ho",
      "Throttle ya requestAnimationFrame",
      "Har event pe bina rok tok"
     ],
@@ -1179,7 +1179,7 @@
    "format": 3,
    "title": "Kirana ki diary aur ghar ki list",
    "frame": {
-    "problem": "Cart pe price 120, checkout pe 140: same product."
+    "problem": "Ek hi cheez do jagah do alag jawab de, toh sach kaun bolega?"
    },
    "hook": "Cart page pe price 120 rupaye dikh rahi thi, checkout pe 140. Same product, same user, do screens. Riya ne har component mein apna data rakha tha, aur galti wahin thi.",
    "beats": {
@@ -1190,7 +1190,7 @@
     "fix": "Riya ne server data ek shared **server-state cache** mein daala, ek key ke saath: product:42. Teeno screens wahi cache padhti hain, ek saath aayi requests **dedupe** ho jaati hain, aur price update hote hi key invalidate hoti hai. Network calls 3 se 1, aur price har jagah same. Modal aur tabs local state mein hi rahe.",
     "tradeoff": "Cost kya laga? Ek nayi library aur cache keys ka design. Par 20 rupaye ka farak ab kisi screen pe nahi dikhta."
    },
-   "pause": "Ek hi product ki teen copies teen jagah alag alag purani ho rahi hain. Server data ka ek sach kaise banaoge?",
+   "pause": "Teen screens ek hi cheez ke liye alag alag waqt ka jawab dikha rahi hain. Sabko ek hi, taaza jawab kaise milega?",
    "scoreboard": [
     [
      "Calls per product",
@@ -1314,7 +1314,7 @@
     "q": "Inmein se server state kaunsa hai?",
     "options": [
      "Dropdown khula hai ya band",
-     "Product ka current stock",
+     "Product ka current stock aur price",
      "Search box mein typed text"
     ],
     "answer": 1,
@@ -1335,7 +1335,7 @@
    "format": 3,
    "title": "Metro tunnel mein bhi menu",
    "frame": {
-    "problem": "Metro tunnel mein network gaya aur app khaali offline page ban gaya."
+    "problem": "Signal gaya toh app bhi gaya: kya aisa hona hi chahiye?"
    },
    "hook": "Riya Pune Metro mein thi. Tunnel aayi, network gaya, aur Kulhad Labs ka app ek khaali offline page ban gaya. Wahi app jo usne khud banaya tha. Kya bina network ke bhi menu dikh sakta hai?",
    "beats": {
@@ -1460,16 +1460,16 @@
    "check": {
     "q": "Menu har ghante badalta hai par offline bhi dikhna chahiye. Kaunsi strategy?",
     "options": [
-     "Hamesha cache-first",
+     "Hamesha cache-first, network sirf jab cache khaali ho",
      "Network-first, fail hone pe cache",
-     "Service worker mat lagao"
+     "Service worker mat lagao, browser ka HTTP cache kaafi hai"
     ],
     "answer": 1,
     "why": "Network-first network hone pe fresh menu deta hai, aur offline hone pe cached copy.",
     "whyNot": [
      "Cache-first se menu ghanton purana dikhega, kyunki network try hi nahi hota.",
      "",
-     "Service worker ke bina offline mein kuch nahi dikhega."
+     "HTTP cache offline mein bharosemand nahi; service worker ke bina offline menu nahi dikhega."
     ]
    },
    "teaser": {
@@ -1482,7 +1482,7 @@
    "format": 3,
    "title": "Shaadi ke card pehle se chhape",
    "frame": {
-    "problem": "Blog har request pe server pe ban raha tha, jabki content badalta hi nahi."
+    "problem": "Jo panna kabhi badalta nahi, use har visitor ke liye dobara kyun banaya jaaye?"
    },
    "hook": "Kulhad Labs ka 'Chai Gyaan' blog har request pe server pe banta tha. Ek viral post aayi, 40,000 log ek ghante mein, aur server 900ms mein pehla byte de raha tha. Content toh roz badalta bhi nahi tha. Phir har baar dobara kyun banana?",
    "beats": {
@@ -1593,9 +1593,9 @@
    "check": {
     "q": "Kaunsa page SSG ke liye sabse sahi hai?",
     "options": [
-     "Har user ka personal order history",
+     "Har user ka personal order history page",
      "Blog post jo hafte mein ek baar badalti hai",
-     "Live cricket score"
+     "Live cricket score jo har ball pe update hota hai"
     ],
     "answer": 1,
     "why": "Content build time pe pata hai aur kam badalta hai, toh static HTML perfect hai.",
@@ -1615,7 +1615,7 @@
    "format": 3,
    "title": "Tapri ka 'Aaj ka special' board",
    "frame": {
-    "problem": "Ek typo ke liye 20,000 pages ka build 40 minute chalta."
+    "problem": "Chhote se badlaav ke liye poori site ka intezaar kyun?"
    },
    "hook": "Kulhad Labs pe ab 20,000 recipe pages the. Ek typo theek karne ke liye bhi poora SSG build 40 minute chalta. Riya ne ek din teen typo theek kiye aur do ghante build dekhti rahi. Kya ek page ko bina sab kuch rebuild kiye fresh kar sakte hain?",
    "beats": {
@@ -1626,7 +1626,7 @@
     "fix": "Riya ne sirf top 500 recipes build time pe banayi. Baaki pages pehli request pe bante aur cache ho jaate. Build 40 minute se 2 minute. Pages ab bhi CDN ki speed se khulte.",
     "tradeoff": "Galti yeh hui ki usne menu page ka window 1 din rakh diya. Masala chai sold out ho gayi, par page din bhar 'available' dikhata raha. Woh **staleness window** ek product decision hai, sirf technical nahi. Fix: menu ke liye **on-demand revalidation**. Jab admin panel mein item badle, backend ek webhook se us page ko turant revalidate karta hai. Time window ab bas backup hai. Naina di ne yaad dilaya: 'Webhook fail hua toh page phir stale. Isliye invalidation reliable chahiye, aur ek chhota time window safety net ki tarah rakho.'"
    },
-   "pause": "Sirf 500 pages hot hain aur baaki shayad hi khulte hain. Kya har deploy pe sab banaoge, ya koi aur tareeka hai?",
+   "pause": "Deploy ka intezaar 40 minute ka hai, par traffic ka bada hissa kuch hi recipes pe hai. Is intezaar ko kaise ghataoge, bina kisi visitor ko dheema kiye?",
    "scoreboard": [
     [
      "Build time",
@@ -1727,8 +1727,8 @@
     "q": "Revalidate 60 second hai. Window ke baad pehle request pe kya hota hai?",
     "options": [
      "User regeneration poora hone tak blank screen dekhta hai",
-     "User purana page dekhta hai, background mein naya banta hai",
-     "Poori site rebuild hoti hai"
+     "User purana page dekhta hai, naya background mein banta",
+     "Poori site rebuild hoti hai aur sab pages naye bante hain"
     ],
     "answer": 1,
     "why": "ISR stale page turant serve karta hai aur sirf us page ko background mein regenerate karta hai.",
@@ -1748,7 +1748,7 @@
    "format": 3,
    "title": "Dal pehle, paneer baad mein",
    "frame": {
-    "problem": "Ek slow suggestions API poore SSR page ko 2.6 second rok rahi thi."
+    "problem": "Ek dheemi cheez baaki poore panne ko kyun rok le?"
    },
    "hook": "Kulhad Labs ka order page SSR tha. Header, cart aur menu 200ms mein ready, par 'Aapke liye suggestions' wala API 2.5 second leta tha. Server poora HTML tab tak rok ke rakhta. User 2.6 second safed screen dekhta. Kya fast hissa pehle nahi bhej sakte?",
    "beats": {
@@ -1859,14 +1859,14 @@
    "check": {
     "q": "Streaming SSR ke baad bhi production mein page ek saath aa raha hai. Sabse likely wajah?",
     "options": [
-     "Database slow hai",
+     "Database slow hai, toh pehla chunk bhi der se aata hai",
      "Beech ka proxy response buffer kar raha hai",
-     "CSS file badi hai"
+     "CSS file badi hai aur render block kar rahi hai"
     ],
     "answer": 1,
     "why": "Buffering proxy saare chunks jama karke ek saath bhejta hai, jisse streaming ka fayda khatam.",
     "whyNot": [
-     "Database ek aur slow hissa ho sakta hai, par chunks ka ek saath aana buffering ka sign hai.",
+     "Slow database pehla byte late karta hai, par chunks ka ek saath aana buffering ka sign hai.",
      "",
      "Badi CSS paint late karti hai, par streamed chunks ko ek saath nahi jodti."
     ]
@@ -1881,7 +1881,7 @@
    "format": 3,
    "title": "Counter taiyaar, Raju gayab",
    "frame": {
-    "problem": "Button dikh raha tha par 3 second tak tap pe kuch nahi hota."
+    "problem": "Jo dikh raha hai woh kaam kyun nahi kar raha?"
    },
    "hook": "Kulhad Labs ka SSR menu page 1 second mein dikh jaata. Par sasta phone wale users 'Add to cart' pe teen-chaar baar tap karte aur kuch nahi hota. Support pe shikayat: 'Button kharab hai.' Button toh dikh raha tha. Phir chal kyun nahi raha tha?",
    "beats": {
@@ -1997,16 +1997,16 @@
    "check": {
     "q": "SSR page dikh raha hai par button teen second tak kaam nahi karta. Kyun?",
     "options": [
-     "CSS load nahi hui",
+     "CSS abhi load nahi hui, isliye button disabled dikhta hai",
      "Hydration abhi poora nahi hua, handlers nahi lage",
-     "Server ne galat HTML bheja"
+     "Server ne galat HTML bheja jisme button ka onclick nahi"
     ],
     "answer": 1,
     "why": "Click handlers JS chalne aur hydration hone ke baad hi lagte hain.",
     "whyNot": [
-     "CSS na aaye toh page bigda dikhta hai; button dikh raha hai, toh CSS theek hai.",
+     "CSS na aaye toh page bigda dikhta hai, button disable nahi hota; kami handlers ki hai.",
      "",
-     "HTML sahi hai, isliye page dikh raha hai; kami handlers ki hai."
+     "HTML sahi hai; click handlers HTML se nahi, hydration ke baad JS se lagte hain."
     ]
    },
    "teaser": {
@@ -2019,7 +2019,7 @@
    "format": 3,
    "title": "Society ka generator",
    "frame": {
-    "problem": "Do buttons ke liye poora page 400 KB JS se hydrate ho raha tha."
+    "problem": "Thodi si interactivity ke liye poore panne ka bojh kyun?"
    },
    "hook": "Kulhad Labs ka 'Chai ki kahani' page lamba tha: text, photos, ek like button aur ek chhota cart widget. Phir bhi poora page hydrate hota, 400KB JavaScript ke saath. Slow phone pe scroll atakta. Do buttons ki keemat poora page kyun chuka raha tha?",
    "beats": {
@@ -2132,14 +2132,14 @@
     "options": [
      "Server render tez hota hai",
      "Load pe kam JavaScript chalta hai",
-     "Database queries kam hoti hain"
+     "Database queries kam hoti hain kyunki page cache hota hai"
     ],
     "answer": 1,
     "why": "Sirf interactive regions hydrate hote hain, toh JS download aur main thread work kam hota hai.",
     "whyNot": [
      "Server render waisa hi rehta hai; fayda browser mein kam JS ka hai.",
      "",
-     "Database queries pe iska koi asar nahi, yeh sirf client-side JS ki baat hai."
+     "Database queries pe iska koi asar nahi; yeh sirf browser mein chalne wale JS ki baat hai."
     ]
    },
    "teaser": {
@@ -2152,7 +2152,7 @@
    "format": 3,
    "title": "Mela ground ke stall",
    "frame": {
-    "problem": "Padhne wali site har page pe 350 KB app runtime le aati thi."
+    "problem": "Padhne wale panne pe chalne wala code kitna hona chahiye?"
    },
    "hook": "Kulhad Labs ne nayi content site banayi: 50 articles, chai ki recipes, ek poll aur ek search box. Riya ne poori site ek full app framework mein banayi, jismein har page 350KB JS le aata. Mostly padhne wali site. Kya yahan poori app runtime ki zaroorat thi?",
    "beats": {
@@ -2254,7 +2254,7 @@
    "check": {
     "q": "Islands Architecture kis site ke liye sabse fit hai?",
     "options": [
-     "Mostly content wala blog ya docs site",
+     "Zyada tar content wala blog ya docs site",
      "Real-time collaborative editor",
      "Poori tarah stateful dashboard"
     ],
@@ -2276,7 +2276,7 @@
    "format": 3,
    "title": "Tandoor kitchen mein hi rehta hai",
    "frame": {
-    "problem": "Menu page ke bundle mein parser, date library aur internal API URL ja rahe the."
+    "problem": "Browser tak woh code kyun pahunche jo sirf server ke kaam ka hai?"
    },
    "hook": "Kulhad Labs ke menu page ke bundle mein 420KB JS tha: ek markdown parser, ek date library, aur API se data laane ka code. Ek reviewer ne bundle mein internal API ka URL bhi dhoondh liya. Kya yeh sab browser tak jaana zaroori tha?",
    "beats": {
@@ -2387,9 +2387,9 @@
    "check": {
     "q": "Server Component mein click pe count badhana hai with useState. Kya karoge?",
     "options": [
-     "Server Component mein hi useState likh do",
-     "Ek chhota Client Component banao jo yeh state rakhe",
-     "Poore page ko client bana do"
+     "Server Component mein hi useState likh do, React sambhal lega",
+     "Chhota Client Component banao jo sirf count rakhe",
+     "Poore page ko 'use client' bana do taaki hooks chal sakein"
     ],
     "answer": 1,
     "why": "Server Components hooks nahi chala sakte; interactive hissa ek chhote client component mein rakho taaki bundle chhota rahe.",
@@ -2409,7 +2409,7 @@
    "format": 3,
    "title": "Har shehar mein chhota counter",
    "frame": {
-    "problem": "Personalised homepage ka har byte Pune se aata, Kochi mein 450ms TTFB."
+    "problem": "Har user ke liye alag panna, par door se bankar aaye toh?"
    },
    "hook": "Kulhad Labs ka homepage personalised tha: 'Namaste, aapki usual adrak chai?' Har request Pune ke server tak jaati. Kochi aur Jaipur ke users ko pehla byte 450ms mein milta. CDN sirf static files ke liye tha. Kya dynamic HTML bhi user ke paas ban sakta hai?",
    "beats": {
@@ -2534,15 +2534,15 @@
    "check": {
     "q": "Edge rendering ke baad bhi page slow hai. Sabse likely wajah?",
     "options": [
-     "Edge function door ke database ko kai baar call kar raha hai",
-     "CDN zyada paas hai",
-     "HTML chhota hai"
+     "Edge function door wale database ko kai baar call karta hai",
+     "CDN user ke bahut paas hai, isliye har request cache miss hoti hai",
+     "HTML bahut chhota hai, toh browser use baar baar maangta rehta hai"
     ],
     "answer": 0,
     "why": "Har door ka database call poora round-trip hai, jo edge ki latency bachat kha jaata hai.",
     "whyNot": [
      "",
-     "Paas wala CDN toh fayda deta hai, slow nahi karta.",
+     "Paas wala CDN fayda deta hai; cache miss ka paas hone se koi lena dena nahi.",
      "Chhota HTML tez aata hai; slowness ka kaaran nahi."
     ]
    },
@@ -2556,7 +2556,7 @@
    "format": 3,
    "title": "Pehli chai se pehle ke kaam",
    "frame": {
-    "problem": "HTML 300ms mein aata, par screen 3.2 second safed rehti."
+    "problem": "Data jaldi aa gaya, phir bhi kuch dikhne mein itni der kyun?"
    },
    "hook": "Kulhad Labs ka landing page slow 4G pe 3.2 second tak safed rehta. HTML toh 300ms mein aa jaata tha. Server fast, CDN fast. Phir woh 3 second jaa kahan rahe the?",
    "beats": {
@@ -2567,7 +2567,7 @@
     "fix": "Riya ne fix kiye: above-the-fold ki 10KB **critical CSS** inline ki, baaki CSS non-blocking load. Script pe defer lagaya. Hero image, jo **LCP** element tha, preload ki. Fonts ke liye font-display swap. First paint 3.2 second se 1.3 second.",
     "tradeoff": "Pehle jaldi mein usne poori 150KB CSS inline kar di. HTML bhaari ho gaya, aur har page pe wahi CSS dobara aati, browser cache ka fayda gaya. Fix: sirf critical hissa inline, baaki alag cached file. Aur saari CSS hata dena bhi galat, warna page bina style ke dikhta aur phir layout shift karta."
    },
-   "pause": "Head mein teen blocking cheezein line mein khadi hain. Kya inline karoge, kya defer, aur kya preload?",
+   "pause": "Pehla paint 3.2 second pe aata hai aur teen alag cheezein usse rok rahi hain. Har ek ko raste se kaise hataoge?",
    "scoreboard": [
     [
      "First paint",
@@ -2676,7 +2676,7 @@
    "check": {
     "q": "Head mein ek 180KB synchronous script hai. First paint pe kya asar?",
     "options": [
-     "Koi asar nahi",
+     "Koi asar nahi, browser script baad mein chalayega",
      "Parsing rukti hai aur first paint late hota hai",
      "Sirf images late hoti hain"
     ],
@@ -2698,7 +2698,7 @@
    "format": 3,
    "title": "Raju aur measuring tape",
    "frame": {
-    "problem": "500 cards ka status update scroll ko 15 fps pe la raha tha."
+    "problem": "Chhota sa badlaav bhi scroll ko jhatkedaar kyun bana deta hai?"
    },
    "hook": "Kulhad Labs ke order tracking page pe 500 cards the. Har second status update hota, aur page itna atakta ki scroll 15 fps pe aa gaya. CPU pe koi bhaari calculation nahi thi. Phir browser itna thak kyun raha tha?",
    "beats": {
@@ -2827,9 +2827,9 @@
    "check": {
     "q": "Kaunsa animation sabse sasta hai?",
     "options": [
-     "left property animate karna",
+     "left property ko har frame pe animate karna",
      "transform: translateX animate karna",
-     "width animate karna"
+     "width ko 0 se 300px tak animate karna"
     ],
     "answer": 1,
     "why": "transform layout nahi badalta aur compositor pe chal sakta hai; left aur width har frame reflow karwate hain.",
@@ -2849,7 +2849,7 @@
    "format": 3,
    "title": "Token number ya line ki jagah?",
    "frame": {
-    "problem": "Sort karte hi ek order ki note doosre order pe chali gayi."
+    "problem": "List ka order badla aur cheezein galat jagah chali gayi: kaise?"
    },
    "hook": "Kulhad Labs ke kitchen dashboard pe orders ki list thi, har row mein 'special note' ka input. Riya ne 'sabse purana pehle' sort lagaya. Sort karte hi ek order ki 'kam cheeni, extra adrak' note doosre order pe dikhne lagi. Note khud kaise khisak gayi?",
    "beats": {
@@ -2960,9 +2960,9 @@
    "check": {
     "q": "Sortable list ke liye best key?",
     "options": [
-     "Array index",
+     "Array index, kyunki har item ki position unique hai",
      "Har item ka stable database id",
-     "Math.random()"
+     "Math.random() se bani nayi key har render pe"
     ],
     "answer": 1,
     "why": "Stable id se algorithm har render mein same item pehchaanta hai, toh state sahi item ke saath rehti hai.",
@@ -2982,7 +2982,7 @@
    "format": 3,
    "title": "Dukaan aage, godown peeche",
    "frame": {
-    "problem": "1,200 items, 18,000 DOM nodes, jabki user ne sirf 10 dekhe."
+    "problem": "User jo dekh hi nahi raha, uska kharcha kyun?"
    },
    "hook": "Kulhad Labs ka 'Poora menu' page 1,200 items ek saath render karta, saath mein reviews tab aur ek map. DOM mein 18,000 nodes, slow phone pe 4 second load. User ne bas pehli 10 chai dekhi aur order kiya. Baaki 1,190 kis liye bane?",
    "beats": {
@@ -3084,15 +3084,15 @@
    "check": {
     "q": "1,200 items ki list slow hai. Sabse sahi pehla kadam?",
     "options": [
-     "List virtualize karo, sirf visible rows render karo",
-     "Har item pe zyada CSS",
-     "Saare items ek saath fast server se bhejo"
+     "List virtualize karo: sirf dikhne wali rows render",
+     "Har item pe zyada CSS aur will-change lagao taaki render tez ho",
+     "Saare items ek hi response mein ek tez server se bhejo"
     ],
     "answer": 0,
     "why": "Virtualization DOM ko chhota rakhta hai, kyunki sirf visible rows bante hain.",
     "whyNot": [
      "",
-     "Zyada CSS se render aur mehenga hoga; problem items ki ginti hai.",
+     "Zyada CSS aur will-change se memory aur render aur bhaari honge; problem items ki ginti hai.",
      "Fast server se bhi browser ko 18,000 nodes banane hi padenge."
     ]
    },
@@ -3106,7 +3106,7 @@
    "format": 3,
    "title": "Shaadi ki family photo",
    "frame": {
-    "problem": "Ek 3 second ka widget poore dashboard ko spinner ke peeche rok raha tha."
+    "problem": "Ek dheema hissa baaki screen ko bandhak kyun banaye?"
    },
    "hook": "Kulhad Labs ke partner dashboard mein teen hisse the: profile (100ms), aaj ke orders (600ms) aur suggestions (3 second). Poora dashboard ek hi spinner ke peeche tha. Har cafe owner 3 second ghoomta circle dekhta, sirf suggestions ki wajah se. Isse bachne ka tareeka?",
    "beats": {
@@ -3228,7 +3228,7 @@
     "options": [
      "Us widget ke around alag Suspense boundary",
      "Poore app pe ek aur bada spinner",
-     "Har div pe boundary"
+     "Har div pe ek Suspense boundary"
     ],
     "answer": 0,
     "why": "Alag boundary sirf slow hisse ka fallback dikhati hai, baaki screen pehle render ho jaati hai.",
@@ -3248,7 +3248,7 @@
    "format": 3,
    "title": "College fest aur 10 guna orders",
    "frame": {
-    "problem": "Orders 10 guna hone wale the aur plan tha poora rewrite."
+    "problem": "Bheed kai guna hone wali hai: sab tod ke naya banana zaroori hai kya?"
    },
    "hook": "Kulhad Labs ko ek bada deal mila: agle mahine teen college fests ka official chai partner. Orders 500 per ghante se 5,000 per ghante hone wale the. Riya ne kaha, 'Poora system microservices mein rewrite karte hain!' Kya sach mein rewrite zaroori tha?",
    "beats": {
@@ -3259,7 +3259,7 @@
     "fix": "Riya ne rewrite chhoda. Query pe index lagaya, sessions ek shared store mein daale, aur doosra app server **load balancer** ke peeche lagaya. Wahi test dobara: 6,000 orders per ghanta, aaram se. Teen hafte ka plan do din mein ho gaya.",
     "tradeoff": "Microservices ka plan ruk gaya. Naina di ne samjhaaya: 'Scale ka fayda hai, par har naya hissa debugging aur complexity badhata hai. Jo scale kabhi aaya hi nahi, uske liye bana system paisa aur time khaata hai.' Fest mein peak 4,800 orders per ghanta aaya, aur system 55% CPU pe tha."
    },
-   "pause": "Test ek chhoti limit pe tootta hai aur fest mein usse kai guna orders aayenge. Rewrite karoge, ya pehle dekhoge ki asal mein kya toot raha hai?",
+   "pause": "Load test ne limit dikha di, par yeh nahi bataya ki andar kya atak raha hai. Fest se pehle aap agla kadam kya uthaoge?",
    "scoreboard": [
     [
      "Max orders/hr",
@@ -3379,7 +3379,7 @@
     "options": [
      "Turant microservices mein rewrite",
      "Load test karke asli bottleneck dhoondho",
-     "Kuch mat karo"
+     "Kuch mat karo, abhi system theek chal raha hai"
     ],
     "answer": 1,
     "why": "Measure karne se pata chalta hai kya tootega; bina data ke bada redesign aksar galat jagah mehnat hai.",
@@ -3399,7 +3399,7 @@
    "format": 3,
    "title": "Badi kettle ya zyada stove?",
    "frame": {
-    "problem": "Har mahine bada server: ab 8 guna kharcha, 2 guna speed aur downtime."
+    "problem": "Har baar badi machine lena kab tak chalega?"
    },
    "hook": "Kulhad Labs ka app server 90% CPU pe tha. Riya ne har mahine bada machine liya: 4 core, phir 8, phir 16. Is baar agla size 32 core tha, kharcha 8 guna, aur upgrade ke liye 20 minute downtime. Kya yahi raasta aage bhi chalega?",
    "beats": {
@@ -3410,7 +3410,7 @@
     "fix": "Riya ne app server ko teen medium machines mein baanta, **load balancer** ke peeche, aur sessions shared store mein daale. Throughput 16-core wale server ka 2 guna, utna hi jitna 32-core deta, par kharcha 32-core plan ka ek tihaai. Deploy ab ek-ek server karke, bina downtime ke. Ek server crash hua, users ko pata bhi nahi chala.",
     "tradeoff": "Pehli koshish mein carts gayab hone lage, kyunki session ek server ki memory mein tha. Horizontal ke liye **stateless** design chahiye, toh sessions shared store mein gaye. Database ke liye Naina di ne ulta kaha: 'Abhi database ko scale up hi karo. Sasta, fast, aur sharding ka jhanjhat baad mein.'"
    },
-   "pause": "Agla bada machine bahut mehenga hai aur har upgrade pe app band hota hai. Ek machine badhaoge ya machines badhaoge, aur iske liye app mein kya badalna padega?",
+   "pause": "Agli badi machine 8 guna mehengi hai aur har upgrade pe app 20 minute band hota hai. Capacity badhane ka aur kaunsa raasta hai?",
    "scoreboard": [
     [
      "Throughput (vs 16-core)",
@@ -3524,9 +3524,9 @@
    "check": {
     "q": "Horizontal scaling ke liye app ko kya chahiye?",
     "options": [
-     "Session server memory mein",
+     "Har server apni memory mein user session rakhe",
      "Stateless design aur load balancer",
-     "Sirf bada CPU"
+     "Ek bada CPU aur zyada RAM wala server"
     ],
     "answer": 1,
     "why": "Koi bhi server koi bhi request le sake, iske liye state bahar shared store mein honi chahiye aur traffic baantna padta hai.",
@@ -3546,7 +3546,7 @@
    "format": 3,
    "title": "14th floor ki chai",
    "frame": {
-    "problem": "Average 120ms green tha, par log 'Pay' pe atak rahe the."
+    "problem": "Sab theek dikhne wala number log ki asli takleef chhupa sakta hai kya?"
    },
    "hook": "Kulhad Labs ke checkout dashboard pe average response time 120ms tha. Sab green. Phir bhi har hafte 30-40 complaints: 'Pay pe click kiya, app atak gaya.' Agar average itna achha hai, toh log kis cheez ka intezaar kar rahe the?",
    "beats": {
@@ -3666,16 +3666,16 @@
    "check": {
     "q": "Average 120ms, p99 2.5 second. Kya matlab?",
     "options": [
-     "Sab users ko 120ms milta hai",
-     "Har 100 mein se ek request 2.5 second se zyada leti hai",
-     "System bilkul theek hai"
+     "Sab users ko lagbhag 120ms milta hai, kuch ko thoda zyada",
+     "Har 100 mein se ek request 2.5 s se zyada leti hai",
+     "System theek hai, p99 sirf outliers dikhata hai"
     ],
     "answer": 1,
     "why": "p99 batata hai ki 1% requests kitni slow hain; average unhe chhupa deta hai.",
     "whyNot": [
      "Average chhupa deta hai ki kuch users ko 2.5 second lag rahe hain.",
      "",
-     "p99 2.5 second matlab roz sainkdon users atak rahe hain."
+     "Outliers bhi asli users hain; p99 2.5 second matlab roz sainkdon log atak rahe hain."
     ]
    },
    "teaser": {
@@ -3688,7 +3688,7 @@
    "format": 3,
    "title": "Ek cup ya poori tray?",
    "frame": {
-    "problem": "Har call 20ms ki, phir bhi 2 lakh invoices mein 66 minute."
+    "problem": "Har kadam tez hai, phir bhi poora kaam itna lamba kyun?"
    },
    "hook": "Kulhad Labs ko har raat partner cafes ke 2 lakh invoices banane the. Job ek invoice per API call bhejta, 50 per second. Poora kaam 66 minute, aur kabhi kabhi subah ki reporting tak khatam nahi hota. Har call tez thi. Phir bhi kaam itna dheema kyun?",
    "beats": {
@@ -3799,9 +3799,9 @@
    "check": {
     "q": "Pipeline mein database 2,000/s aur PDF step 800/s karta hai. Pipeline ka throughput?",
     "options": [
-     "2,000 per second",
-     "Lagbhag 800 per second",
-     "2,800 per second"
+     "2,000 per second, database ki speed",
+     "Lagbhag 800 per second, PDF step ki speed",
+     "2,800 per second, dono ka jod"
     ],
     "answer": 1,
     "why": "Throughput chain ke sabse slow component se capped hota hai.",
@@ -3821,7 +3821,7 @@
    "format": 3,
    "title": "Teen nau ka wada",
    "frame": {
-    "problem": "App mahine mein 9 ghante band raha, aur cafes 99.9% maang rahe the."
+    "problem": "Kitni der band rehna 'theek hai' maana jaaye, aur vaada kaise nibhe?"
    },
    "hook": "Pichhle mahine Kulhad Labs ka app 9 ghante band raha. Ab 40 partner cafes contract mein '99.9% uptime' maang rahe the. Riya ne socha 99% aur 99.9% mein kya farak, bas ek point. Woh ek point kitne ghante ka tha?",
    "beats": {
@@ -3950,7 +3950,7 @@
    "check": {
     "q": "99.9% availability mein mahine mein lagbhag kitna downtime allowed hai?",
     "options": [
-     "7 ghante",
+     "Lagbhag 7 ghante",
      "43 minute",
      "4 minute"
     ],
@@ -3972,7 +3972,7 @@
    "format": 3,
    "title": "Tapri khuli, chai mein namak",
    "frame": {
-    "problem": "Uptime 100% tha, phir bhi 37 users ke paise kate aur order nahi bana."
+    "problem": "System chal raha ho, par galat kaam kare, toh use theek kahenge?"
    },
    "hook": "Us raat Kulhad Labs ka dashboard 100% uptime dikha raha tha. Phir bhi subah 37 users ki shikayat: 'Paise kat gaye, order nahi aaya.' App kabhi down hua hi nahi tha. Jab system up ho, toh galti kahan chhupi thi?",
    "beats": {
@@ -4114,7 +4114,7 @@
    "format": 3,
    "title": "Diary, counter aur token slip",
    "frame": {
-    "problem": "Raat 3 baje dashboard green tha par orders atke the, aur wajah 3 ghante mein mili."
+    "problem": "Sab hara dikhe par andar kuch atka ho, toh pata kaise chale?"
    },
    "hook": "Raat 3 baje alert aaya: 'Orders atak rahe hain.' Kulhad Labs ke dashboard pe CPU 30%, memory theek, sab green. Riya ne logs khole: lakhon lines, bina kisi order id ke. Teen ghante baad wajah mili. System ne pehle hi kyun nahi bataya?",
    "beats": {
@@ -4256,7 +4256,7 @@
    "format": 3,
    "title": "Parcel pe har station ki mohar",
    "frame": {
-    "problem": "Chhe services, sab 100ms ka daawa karti, par checkout p99 3 second."
+    "problem": "Har hissa kehta hai main tez hoon; phir der kahan ho rahi hai?"
    },
    "hook": "Kulhad Labs ka checkout ab chhe services se guzarta tha: gateway, order, menu, pricing, payment aur notification. p99 3 second. Har team ka dashboard green, har team boli: 'Mera service toh 100ms mein jawab deta hai.' Phir baaki time kahan gaya?",
    "beats": {
@@ -4376,16 +4376,16 @@
    "check": {
     "q": "Trace queue ke baad toot jaata hai. Sabse likely wajah?",
     "options": [
-     "Queue slow hai",
+     "Queue slow hai, toh span timeout hoke drop ho jaata hai",
      "Message mein trace context propagate nahi hua",
-     "Sampling 100% hai"
+     "Sampling 100% hai, toh collector beech ke spans gira deta hai"
     ],
     "answer": 1,
     "why": "Agar trace ID message headers mein nahi jaata, toh consumer naya trace shuru karta hai aur chain toot jaati hai.",
     "whyNot": [
-     "Slow queue span lamba dikhata, trace todta nahi.",
+     "Slow queue span ko lamba dikhata hai, drop nahi karta; trace tootna context ki kami hai.",
      "",
-     "100% sampling se zyada traces milte hain, kam nahi."
+     "100% sampling se zyada spans aate hain; collector beech ke spans nahi girata."
     ]
    },
    "teaser": {
@@ -4398,7 +4398,7 @@
    "format": 3,
    "title": "Raju ke dimaag ka khata",
    "frame": {
-    "problem": "Doosra server lagate hi 140 log roz logout aur khaali cart."
+    "problem": "Machine badhaate hi log bahar kyun nikal jaate hain?"
    },
    "hook": "Kulhad Labs ne doosra app server load balancer ke peeche lagaya. Usi din se support pe 140 complaints roz: 'Achanak logout ho gaya', 'Cart khaali ho gaya'. Code mein koi badlaav nahi tha. Ek server add karne se cart kaise gayab hone laga?",
    "beats": {
@@ -4523,8 +4523,8 @@
     "q": "Doosra server add karte hi users logout ho rahe hain. Sahi fix?",
     "options": [
      "Sessions shared store mein rakho",
-     "Server ka RAM badhao",
-     "Doosra server hata do"
+     "Server ka RAM badhao taaki zyada sessions rakh sake",
+     "Doosra server hata do, ek hi server pe sab chalao"
     ],
     "answer": 0,
     "why": "Shared store se koi bhi server session padh sakta hai, toh request kisi bhi server pe jaaye, user logged in rehta hai.",
@@ -4544,7 +4544,7 @@
    "format": 3,
    "title": "Line lambi, helper bulao",
    "frame": {
-    "problem": "12 servers chaubis ghante chalte, jabki peak sirf 2 ghante ka tha."
+    "problem": "Jitni zaroorat ho utni hi machines chalein, yeh kaise ho?"
    },
    "hook": "Kulhad Labs pe lunch ke 12 se 2 baje traffic 6 guna hota. Riya ne safe khelne ke liye 12 servers chaubis ghante chalaye. Raat 3 baje 11 servers khaali baithe paise khaate. Mahine ka bill dekh ke founder ne poocha: 'Yeh servers soye kyun nahi?'",
    "beats": {
@@ -4661,8 +4661,8 @@
     "q": "Har roz 1 baje ka peak pata hai, par auto-scaling late react karta hai. Fix?",
     "options": [
      "Scheduled scaling peak se pehle",
-     "Auto-scaling band karo",
-     "Maximum servers kam karo"
+     "Auto-scaling band karke din bhar 12 servers chalao",
+     "Maximum servers kam karo taaki scaling jaldi ho"
     ],
     "answer": 0,
     "why": "Known peaks ke liye pehle se capacity badhane se boot lag ka asar nahi padta.",
@@ -4682,7 +4682,7 @@
    "format": 3,
    "title": "Har subah stove ki jaanch",
    "frame": {
-    "problem": "Ek server ki disk bhari thi, phir bhi 2 ghante 25% traffic usse mila."
+    "problem": "Bimaar machine ko kaam milta rahe, yeh kaise pakda jaaye?"
    },
    "hook": "Kulhad Labs ke chaar servers mein se ek ki disk bhar gayi. Process zinda tha, port khula tha, par har request pe 500 error. Load balancer do ghante tak usse 25% traffic bhejta raha. Kisi ko pata kyun nahi chala ki woh server bimaar hai?",
    "beats": {
@@ -4793,16 +4793,16 @@
    "check": {
     "q": "Readiness check mein third-party SMS API daalne ka khatra?",
     "options": [
-     "Koi khatra nahi",
-     "SMS down hote hi saare servers unhealthy ho sakte hain",
-     "Check tez ho jaata hai"
+     "Koi khatra nahi, check sirf ek extra call hai",
+     "SMS down hote hi saare servers unhealthy ho jaayenge",
+     "Check bahut tez ho jaata hai aur false alarms badh jaate hain"
     ],
     "answer": 1,
     "why": "Shared external dependency fail hone pe saare instances ek saath remove ho sakte hain, jo khud outage hai.",
     "whyNot": [
      "Third-party down ho toh saare servers ek saath bahar ho sakte hain.",
      "",
-     "Check slow aur nazuk hota hai, tez nahi."
+     "External call check ko slow aur nazuk banati hai, tez nahi."
     ]
    },
    "teaser": {
@@ -4815,7 +4815,7 @@
    "format": 3,
    "title": "Ek round mein chaar cup",
    "frame": {
-    "problem": "Bots ke 50,000 password attempts asli users ka login rok rahe the."
+    "problem": "Kuch log saari capacity kha jaayein, toh baaki ka kya?"
    },
    "hook": "Somvar subah Kulhad Labs ka login API bahut slow tha. Logs mein dikha: kuch IPs se 10 minute mein 50,000 password attempts. Saath mein ek partner ki script har second 200 baar menu maang rahi thi. Asli users ka login atak gaya. Ek client ko kitni requests milni chahiye?",
    "beats": {
@@ -4935,7 +4935,7 @@
    "check": {
     "q": "Rate limit cross hone pe kya response dena sahi hai?",
     "options": [
-     "200 OK",
+     "200 OK with an empty body",
      "429 Too Many Requests with Retry-After",
      "500 Internal Server Error"
     ],
@@ -4957,7 +4957,7 @@
    "format": 3,
    "title": "Ghar ka MCB",
    "frame": {
-    "problem": "Ek slow ETA service ne 10 minute mein poora app jam kar diya."
+    "problem": "Ek bigdi cheez poore system ko apne saath kyun dubaaye?"
    },
    "hook": "Shaam 7 baje Kulhad Labs ka delivery-ETA service slow ho gaya: har call 10 second baad timeout. Order service ke saare threads usi ka intezaar karne lage. Dus minute mein menu, cart, checkout, sab jam. Ek chhota service poore app ko kaise gira gaya?",
    "beats": {
@@ -5083,8 +5083,8 @@
     "q": "Circuit breaker open hai. Kya hota hai?",
     "options": [
      "Calls turant fail hoti hain ya fallback milta hai",
-     "Calls dugni speed se jaati hain",
-     "Service restart hoti hai"
+     "Calls dugni speed se jaati hain kyunki queue khaali hai",
+     "Dependency service restart hoti hai aur calls ruk jaati hain"
     ],
     "answer": 0,
     "why": "Open state mein breaker dependency ko call hi nahi karta, turant fail ya fallback deta hai.",
@@ -5104,7 +5104,7 @@
    "format": 3,
    "title": "Wahi token, wahi chai",
    "frame": {
-    "problem": "Slow network pe retry hua aur server ne dobara charge kar diya."
+    "problem": "Ek hi kaam do baar pahunche, toh nuksaan do baar kyun ho?"
    },
    "hook": "Kulhad Labs pe har hafte 23 log double charge ki shikayat karte. Pattern ek hi: metro ya lift mein slow network, 'Pay' dabaya, spinner ghooma, app ne timeout pe retry kiya. Server ne dono requests ko naya order samjha. Kya retry ko safe banaya ja sakta hai?",
    "beats": {
@@ -5115,7 +5115,7 @@
     "fix": "Riya ne key lagayi, par double charge kam nahi hue! Usne key retry function ke andar banayi thi, toh har retry ki nayi key. Har baar naya token, Raju kaise pehchaane? Fix: key checkout screen khulte hi ek baar bane aur saare retries mein wahi jaaye. Server pe key pe **unique constraint**, taaki do parallel requests bhi ek hi order banayein.",
     "tradeoff": "Double charge 23 per hafte se zero. Trade-off: har request pe ek extra lookup, aur keys ko kitne din rakhein, yeh tay karna. Riya ne 24 ghante rakhe, kyunki retries usse zyada der baad nahi aate."
    },
-   "pause": "Client ko pata nahi ki pehli request pahunchi ya nahi, isliye retry zaroori hai. Server dono requests ko ek hi order kaise maanega?",
+   "pause": "Client ko pata nahi ki pehli koshish pahunchi ki nahi, isliye woh dobara bhejega hi. Dobara aayi koshish ko pehchaan ke ek hi baar kaise chalaoge?",
    "scoreboard": [
     [
      "Double charges per week",
@@ -5225,8 +5225,8 @@
     "q": "Idempotency key kab generate honi chahiye?",
     "options": [
      "Har retry pe nayi",
-     "Ek checkout attempt ke liye ek baar, saare retries mein same",
-     "Server har request pe random banaye"
+     "Ek checkout attempt pe ek baar, saare retries mein same",
+     "Server har request pe random banaye aur response mein bheje"
     ],
     "answer": 1,
     "why": "Same key se server pehchaanta hai ki yeh wahi operation hai aur dobara charge nahi karta.",
@@ -5246,7 +5246,7 @@
    "format": 3,
    "title": "Kulhad dhone ki rack",
    "frame": {
-    "problem": "Producer 3,000/s bhejta, worker 500/s sambhalta, aur memory phat jaati."
+    "problem": "Bhejne wala tez aur sambhalne wala dheema ho, toh beech mein kya tootega?"
    },
    "hook": "Sale ki raat Kulhad Labs ka order system 3,000 events per second bhej raha tha. Email-receipt worker sirf 500 per second sambhal paata. Har 20 minute worker ki memory 8GB tak jaati, crash, aur buffer ke saare events gayab. Producer ko 'dheere' kaun bole?",
    "beats": {
@@ -5367,15 +5367,15 @@
     "q": "Consumer ki queue bounded ki, par crash ab gateway pe ho raha hai. Kyun?",
     "options": [
      "Gateway ka buffer unbounded hai",
-     "Consumer bahut tez hai",
-     "Queue bahut chhoti hai"
+     "Consumer bahut tez hai aur gateway ko flood kar raha hai",
+     "Queue bahut chhoti hai, use bhi unbounded kar do"
     ],
     "answer": 0,
     "why": "Backpressure ko end-to-end propagate hona chahiye; ek unbounded buffer saara load wahin jama kar leta hai.",
     "whyNot": [
      "",
      "Tez consumer se buffer bharta hi nahi; problem slow consumer ki hai.",
-     "Chhoti queue ne crash worker se gateway pe shift kiya; asli wajah gateway ka unbounded buffer hai."
+     "Unbounded queue se crash wapas worker pe aayega; asli wajah gateway ka unbounded buffer hai."
     ]
    },
    "teaser": {
@@ -5388,7 +5388,7 @@
    "format": 3,
    "title": "Busy line pe redial",
    "frame": {
-    "problem": "5 second ki glitch, par turant retries ne service 20 minute giraye rakha."
+    "problem": "Gire hue ko sab ek saath dobara dhakka dein, toh woh uthega kaise?"
    },
    "hook": "Kulhad Labs ka inventory service sirf 5 second ke liye hichka. Par order service ke 400 instances ne har failed call turant 10 baar retry ki. Traffic 40 guna, aur service 20 minute tak uth hi nahi paaya. Retry toh madad ke liye tha. Ulta kaise pad gaya?",
    "beats": {
@@ -5499,9 +5499,9 @@
    "check": {
     "q": "Backoff ke saath jitter kyun?",
     "options": [
-     "Retries tez karne ke liye",
+     "Retries tez karne ke liye taaki user kam wait kare",
      "Saare clients ek saath retry na karein",
-     "Errors log karne ke liye"
+     "Errors ko alag alag time pe log karne ke liye"
     ],
     "answer": 1,
     "why": "Bina jitter sab clients same intervals pe retry karte hain aur synchronised spikes bante hain.",
@@ -5521,7 +5521,7 @@
    "format": 3,
    "title": "Paani ki ek hi tanki",
    "frame": {
-    "problem": "Ek sales report export ne saare DB connections pakad ke checkout rok diya."
+    "problem": "Ek bhaari kaam sabse zaroori kaam ka hissa kyun kha jaaye?"
    },
    "hook": "Somvar subah ek partner cafe ne Kulhad Labs pe saal bhar ka sales report export kiya. Report ne order service ke saare 100 database connections pakad liye. Agle 15 minute checkout pe 'Server busy'. Ek non-zaroori feature poora business kaise rok gaya?",
    "beats": {
@@ -5668,7 +5668,7 @@
    "format": 3,
    "title": "Ek tab gira, baaki zinda",
    "frame": {
-    "problem": "Ek tab infinite loop mein jam hua, par baaki 11 chalte rahe."
+    "problem": "Ek tab atak gaya, toh baaki tabs ka kya hota hai, aur kyun?"
    },
    "hook": "Riya ke laptop pe 12 tabs khule the: Kulhad Labs ka admin dashboard, order tracker, docs. Ek tab mein infinite loop chala aur woh tab freeze. Riya ko laga poora browser jayega, saara unsaved kaam bhi. Par baaki 11 tabs chalte rahe. Aisa kyun?",
    "beats": {
@@ -5789,8 +5789,8 @@
     "q": "Ek tab mein infinite loop hai. Doosre tabs kyun chalte rehte hain?",
     "options": [
      "Har tab/site ka alag renderer process hai",
-     "JavaScript multi-threaded hai",
-     "GPU process loop rok deta hai"
+     "JavaScript multi-threaded hai, har tab ka alag thread",
+     "GPU process infinite loop ko pakad ke rok deta hai"
     ],
     "answer": 0,
     "why": "Renderer processes isolated hain, toh ek ka hang doosron ko nahi rokta.",
@@ -5810,7 +5810,7 @@
    "format": 3,
    "title": "Naksha aur sajawat ka kagaz",
    "frame": {
-    "problem": "HTML 200ms mein aaya, par screen 4 second safed rahi."
+    "problem": "Browser ke paas sab aa gaya, phir bhi screen khaali kyun?"
    },
    "hook": "Kulhad Labs ka naya menu page. Server se HTML sirf 200ms mein aa jaata, par phone pe screen 4 second tak safed rehti. Riya ne server tez kiya, images compress ki, koi fark nahi. HTML pahunch gaya, toh browser dikhata kyun nahi?",
    "beats": {
@@ -5821,7 +5821,7 @@
     "fix": "Fix: analytics script pe `defer` lagaya, taaki woh parsing ke baad chale. Menu page ki **critical CSS**, yaani upar dikhne wale hisse ka style, inline ki. Baaki CSS alag file mein jo baad mein load ho. Result: first paint 4 second se 1.1 second.",
     "tradeoff": "Par jaldi mein Riya ne saari CSS defer kar di. Page pehle bina style ke dikha, phir jhatke se badla: yeh **FOUC** hai, flash of unstyled content. Fix: upar ka hissa critical CSS mein, sirf neeche ka style deferred. Trade-off: parser-blocking script order ki guarantee deti hai; async ya defer se sequencing ka dhyaan khud rakhna padta hai."
    },
-   "pause": "Parser ek blocking script pe ruka hai aur ek badi stylesheet paint rok rahi hai. Kis cheez ko defer karoge aur kya inline?",
+   "pause": "Parse 200ms pe ruk jaata hai aur page ka style ek bhaari file ke peeche atka hai. Pehla paint jaldi laane ke liye kya badloge?",
    "scoreboard": [
     [
      "First paint",
@@ -5936,7 +5936,7 @@
     "q": "Head mein bina async/defer ki badi script hai. Kya hoga?",
     "options": [
      "Parser rukega aur first paint late hoga",
-     "Script page ke baad chalegi",
+     "Script page parse hone ke baad apne aap chalegi",
      "CSS load hi nahi hogi"
     ],
     "answer": 0,
@@ -5957,7 +5957,7 @@
    "format": 3,
    "title": "Ek hi Raju, sau kaam",
    "frame": {
-    "problem": "Report ka loop main thread pe chala aur page 2.5 second jam gaya."
+    "problem": "Bhaari hisaab chal raha ho toh screen jam kyun jaati hai?"
    },
    "hook": "Kulhad Labs ke admin page pe 'Monthly report' button hai. Click karte hi page 2.5 second jam jaata: scroll nahi, typing nahi, spinner bhi ruka hua. Calculation browser mein ho rahi thi, server pe nahi. Phir poora page kyun jama?",
    "beats": {
@@ -5968,7 +5968,7 @@
     "fix": "Fix: hisaab ek **Web Worker** ko diya, jo alag thread pe chalta hai aur DOM touch nahi karta. Main thread sirf data bhejta aur result dikhata. Page ka freeze 2.5 second se lagbhag zero, spinner smooth ghooma, aur report 2.6 second mein aa gayi.",
     "tradeoff": "Pehle Riya ne worker ke andar se seedha table update karne ki koshish ki. Error aaya: worker mein `document` hai hi nahi. Fix: worker result `postMessage` se bhejta, main thread table banata. Trade-off: worker interactivity bachata hai, par data copy yaani **serialization** ka cost aur coordination ki complexity badhti hai. Chhote kaam ke liye main thread hi theek."
    },
-   "pause": "Ek hi thread clicks, paint aur hisaab sab karta hai, aur hisaab 2.5 second ka hai. Hisaab kahan bhejoge?",
+   "pause": "Ek 2,500ms ka kaam chal raha hai, aur jab tak woh khatam na ho, na koi tap sunta hai na screen hilti hai. Page ko kaise zinda rakhoge?",
    "scoreboard": [
     [
      "Page freeze",
@@ -6081,7 +6081,7 @@
    "format": 3,
    "title": "Tapri ki do lines",
    "frame": {
-    "problem": "setTimeout(fn, 0) 1.5 second late chala aur clicks atke rahe."
+    "problem": "Jise 'abhi' chalna tha, woh line mein peeche kyun khada raha?"
    },
    "hook": "Kulhad Labs ke order page pe 'Pay' button. Users bolte: click kiya, 1.5 second kuch nahi hua, phir galti se do orders. Code mein ek `setTimeout(fn, 0)` bhi tha jo 'turant' chalna chahiye tha. Zero millisecond wala timer 1.5 second late kaise?",
    "beats": {
@@ -6193,8 +6193,8 @@
     "q": "Kaam ko Promise.then chunks mein toda, phir bhi page jama. Kyun?",
     "options": [
      "Microtasks render se pehle saare chal jaate hain",
-     "Promises alag thread pe chalte hain",
-     "setTimeout bhi microtask hai"
+     "Promises background thread pe chalte hain aur results jama karte hain",
+     "setTimeout bhi microtask hai, toh woh bhi turant chalta hai"
     ],
     "answer": 0,
     "why": "Microtask queue har task ke baad poori khaali hoti hai, toh beech mein paint ka mauka nahi milta.",
@@ -6214,7 +6214,7 @@
    "format": 3,
    "title": "Har bench ke baad poora naap",
    "frame": {
-    "problem": "20 items ka side menu 18 fps pe jhatke khaata."
+    "problem": "Chhoti si animation bhi jhatke kyun khaati hai?"
    },
    "hook": "Kulhad Labs app ka side menu phone pe slide hota toh jhatke khaata: 60 ki jagah 18 frames per second. Menu mein sirf 20 items the, koi badi image nahi. Itna halka UI itna bhaari kaise pad gaya?",
    "beats": {
@@ -6326,14 +6326,14 @@
     "q": "Smooth slide animation ke liye kaunsi property best?",
     "options": [
      "transform",
-     "left",
+     "left aur top",
      "width"
     ],
     "answer": 0,
     "why": "transform compositor pe chal sakta hai; left aur width har frame layout trigger karte hain.",
     "whyNot": [
      "",
-     "left badalne se har frame layout aur paint hota hai.",
+     "left aur top badalne se har frame layout aur paint hota hai.",
      "width se bhi layout har frame pe chalta hai."
     ]
    },
@@ -6347,7 +6347,7 @@
    "format": 3,
    "title": "Dabba gaya, receipt lauti",
    "frame": {
-    "problem": "'Add to cart' dabaya aur detail page bhi khul gaya."
+    "problem": "Ek tap ka asar wahan bhi kyun hua jahan nahi hona tha?"
    },
    "hook": "Kulhad Labs ke menu mein har product card clickable hai, detail page kholta hai. Card ke andar ek 'Add to cart' button. Riya ne button dabaya: item cart mein gaya, aur saath mein detail page bhi khul gaya. Ek click, do kaam. Kyun?",
    "beats": {
@@ -6358,7 +6358,7 @@
     "fix": "Riya ne button handler mein `event.stopPropagation()` lagaya. Ab click card tak nahi pahuncha. 100 mein se 0 baar galat page khula. Riya khush.",
     "tradeoff": "Agle hafte analytics team boli: 'Add to cart' clicks dashboard pe zero, kyunki unka listener document pe tha aur event wahan pahuncha hi nahi. Fix: stopPropagation hataya, aur card handler mein check: `if (event.target.closest('button')) return;`. Trade-off: stopPropagation double-handling turant rokta hai, par upar ke listeners andhe ho jaate hain."
    },
-   "pause": "Click button pe hua par card ka handler bhi chal gaya. Card ko kaise batayega ki click button se aaya tha, bina baaki listeners tode?",
+   "pause": "Button ka kaam ho gaya, par wahi tap upar card tak pahunch ke page bhi khol deta hai. Ise kaise rokoge, bina card ka apna click tode?",
    "scoreboard": [
     [
      "Wrong page opens",
@@ -6458,9 +6458,9 @@
    "check": {
     "q": "Button click pe parent card ka handler bhi chal raha hai. Wajah?",
     "options": [
-     "Event bubbling",
+     "Event bubbling (parent tak)",
      "preventDefault",
-     "Event loop"
+     "Event loop ka delay"
     ],
     "answer": 0,
     "why": "Click target se ancestors tak bubble hota hai, toh card ka listener bhi chalta hai.",
@@ -6480,7 +6480,7 @@
    "format": 3,
    "title": "Har table pe waiter nahi",
    "frame": {
-    "problem": "2,000 listeners, 900ms load, aur naye buttons bejaan."
+    "problem": "Hazaaron chhote kaan lagaane ka kharcha, aur naye bachche phir bhi bahre?"
    },
    "hook": "Kulhad Labs ke order history page pe 2,000 rows, har row pe 'Reorder' button aur uska apna click listener. Page kholne mein 900ms lagte, aur infinite scroll se nayi rows aati toh unke buttons kaam hi nahi karte. Listeners lagaye toh the. Gaye kahan?",
    "beats": {
@@ -6589,7 +6589,7 @@
     "options": [
      "List ke parent pe delegated listener",
      "Har scroll pe saare listeners dobara lagao",
-     "Buttons ko links bana do"
+     "Buttons ko links bana do jo naya page kholein"
     ],
     "answer": 0,
     "why": "Parent ka listener bubbling se future children ke clicks bhi pakad leta hai.",
@@ -6609,7 +6609,7 @@
    "format": 3,
    "title": "Mele mein kanch ka cabin",
    "frame": {
-    "problem": "Same widget teen partner sites pe teen alag tarah toota."
+    "problem": "Ek hi widget har ghar mein alag kyun dikhta hai?"
    },
    "hook": "Kulhad Labs ka 'Order now' widget teen partner cafes ki websites pe lagaya. Ek site pe button gayab, doosri pe font bahut bada, teesri pe sab pink. Widget ka code teeno jagah same tha. Toh har site pe alag kyun dikh raha tha?",
    "beats": {
@@ -6711,7 +6711,7 @@
    "check": {
     "q": "Page ki `button {}` CSS widget ke shadow root ke andar ke buttons pe lagegi?",
     "options": [
-     "Nahi lagegi",
+     "Nahi, shadow root ke andar nahi lagegi",
      "Hamesha lagegi",
      "Sirf closed mode mein lagegi"
     ],
@@ -6733,7 +6733,7 @@
    "format": 3,
    "title": "Ek kulhad, har dukaan",
    "frame": {
-    "problem": "Teen apps, teen rating components, har bug teen baar fix."
+    "problem": "Ek hi cheez teen jagah teen baar kyun banani pade?"
    },
    "hook": "Kulhad Labs ke paas teen apps: customer app ek framework mein, admin doosre mein, partner page plain HTML. Teeno mein 'Rating stars' component alag alag likha tha, aur teeno ka behaviour alag. Har bug teen baar fix. Kya ek component sab jagah chal sakta hai?",
    "beats": {
@@ -6854,8 +6854,8 @@
     "q": "Teen alag frameworks wale apps mein ek rating component share karna hai. Sabse fit?",
     "options": [
      "Web Component (custom element)",
-     "Teeno mein copy-paste",
-     "Har app mein iframe"
+     "Teeno apps mein code copy-paste karke maintain karo",
+     "Har app mein ek iframe jo widget dikhaye"
     ],
     "answer": 0,
     "why": "Custom elements browser natively samajhta hai, toh har framework ya plain HTML unhe use kar sakta hai.",
@@ -6875,7 +6875,7 @@
    "format": 3,
    "title": "Purani list, nayi list",
    "frame": {
-    "problem": "Har 2 second poore 300 orders ka innerHTML, jabki badle sirf 3."
+    "problem": "Thoda sa badla, par poora list dobara kyun bana?"
    },
    "hook": "Kulhad Labs ke live order board pe 300 orders. Har 2 second status update aata. Riya ka pehla version poori list ka `innerHTML` dobara likhta: screen flicker karti, scroll upar bhaagta, input se focus chala jaata. Badle sirf 3 orders the. Toh 300 dobara kyun?",
    "beats": {
@@ -7008,7 +7008,7 @@
    "format": 3,
    "title": "Ek patila, teen size ke kulhad",
    "frame": {
-    "problem": "Phone pe menu tiny aur side-scroll, checkout drop 40%."
+    "problem": "Ek hi panna har screen pe theek kaise dikhe?"
    },
    "hook": "Kulhad Labs ka menu desktop pe sundar tha, par 360px ke phone pe text tiny, buttons chipke hue, aur side-scroll. Mobile users 70% the, aur unka checkout drop 40%. Riya ko alag mobile site banane ka idea aaya. Kya sahi raasta wahi tha?",
    "beats": {
@@ -7019,7 +7019,7 @@
     "fix": "Riya ne viewport meta lagaya, fixed width hata ke Grid aur Flexbox, do breakpoints (600px aur 1024px), aur images pe `srcset`. Phone pe page weight 3.2 MB se 900 KB, side-scroll khatam, aur checkout drop 40% se 12%.",
     "tradeoff": "Pehle Riya ne 8 breakpoints banaye, har phone model ke liye ek. 412px aur 540px ke beech layout toot gaya, kyunki wahan koi rule tha hi nahi. Fix: kam breakpoints, content ke hisaab se, aur beech mein fluid layout. Trade-off: zyada breakpoints tight control dete hain, par kam aur fluid zyada robust. Aur desktop ki bhaari image CSS se chhupao mat; chhoti bhejo."
    },
-   "pause": "70% users phone pe hain aur page desktop ke liye fixed hai. Alag mobile site banaoge ya ek hi page ko har screen ke liye dhaloge?",
+   "pause": "70% users phone pe hain, aur unke liye page chhota, bhaari aur aada-tircha hai. Unhe poora page theek se kaise dikhaoge?",
    "scoreboard": [
     [
      "Mobile checkout drop",
@@ -7111,8 +7111,8 @@
     "q": "Phone pe poora desktop page zoomed-out dikhta hai. Sabse pehle kya missing hai?",
     "options": [
      "Viewport meta tag",
-     "Service worker",
-     "Web Component"
+     "Service worker registration",
+     "Responsive Web Component"
     ],
     "answer": 0,
     "why": "Viewport meta ke bina mobile browser page ko desktop width pe render karke zoom out kar deta hai.",
@@ -7132,7 +7132,7 @@
    "format": 3,
    "title": "Line mein ya rows mein",
    "frame": {
-    "problem": "Absolute positioning se 120 mein se 18 cards toote."
+    "problem": "Cards ek doosre pe chadh kyun jaate hain?"
    },
    "hook": "Kulhad Labs ke menu page pe product cards. Kisi card ka naam lamba ho toh price naam pe chadh jaata, aur 'Add' button card se bahar latakta. Riya ne har cheez absolute position se set ki thi. Phir bhi har hafte naya overlap. Kyun?",
    "beats": {
@@ -7243,7 +7243,7 @@
    "check": {
     "q": "Product cards ki rows aur columns wali page grid. Sabse fit?",
     "options": [
-     "CSS Grid",
+     "CSS Grid (rows aur columns)",
      "Absolute positioning",
      "Har card pe fixed margin"
     ],
@@ -7265,7 +7265,7 @@
    "format": 3,
    "title": "Galla, jeb aur godown",
    "frame": {
-    "problem": "Token localStorage mein, aur 4 MB menu save pe 300ms freeze."
+    "problem": "Browser mein kya kahan rakhein ki na UI ruke, na raaz khule?"
    },
    "hook": "Kulhad Labs ke security review mein ek line aayi: 'Login token localStorage mein hai; page ki koi bhi script ise padh sakti hai.' Saath mein ek shikayat: menu offline save karte waqt app atakta hai. Browser mein itne storage hain. Galti kahan hui?",
    "beats": {
@@ -7412,7 +7412,7 @@
    "format": 3,
    "title": "Bina mouse ka order",
    "frame": {
-    "problem": "Screen reader user checkout button tak pahunch hi nahi pa raha tha."
+    "problem": "Kya har user, aankh ya mouse ke bina bhi, kaam poora kar sakta hai?"
    },
    "hook": "Kulhad Labs ko ek email aaya: 'Main screen reader use karta hoon. Chai cart mein daal leta hoon, par checkout button tak pahunch hi nahi paata.' Riya ne mouse se test kiya, sab theek. Toh keyboard aur screen reader ke liye kya toota tha?",
    "beats": {
@@ -7538,14 +7538,14 @@
     "q": "Custom div 'button' keyboard se kaam nahi karta. Best fix?",
     "options": [
      "Native <button> use karo",
-     "Sirf role=\"button\" lagao",
+     "Sirf role=\"button\" aur tabindex lagao",
      "Font bada kar do"
     ],
     "answer": 0,
     "why": "Native button focus, Enter/Space aur role khud deta hai; role akela behaviour nahi jodta.",
     "whyNot": [
      "",
-     "role batata hai par Enter, Space aur focus khud nahi deta.",
+     "role aur tabindex focus dete hain par Enter aur Space ka behaviour khud nahi.",
      "Bada font keyboard focus ki problem theek nahi karta."
     ]
    },
@@ -7559,7 +7559,7 @@
    "format": 3,
    "title": "Counter aur customer",
    "frame": {
-    "problem": "40 tablets pe 40 alag menu, aur rate change mein 2 din."
+    "problem": "Ek hi sach kai devices pe bikhra ho, toh kaunsa maanein?"
    },
    "hook": "Kulhad Labs ke shuru ke din: har cafe ka order system uske apne tablet pe chalta. Menu ka rate badla toh 40 tablets pe alag alag update. Kisi pe purana rate, kisi pe naya, aur hisaab mismatch. Sab kuch ek jagah se kaise chale?",
    "beats": {
@@ -7692,7 +7692,7 @@
    "format": 3,
    "title": "Postcard ya seal wala lifafa",
    "frame": {
-    "problem": "Public wifi pe admin password beech raaste se padh liya gaya."
+    "problem": "Raaste mein koi aapki baat padh le, toh kaise bachein?"
    },
    "hook": "Ek partner cafe ke public wifi pe kisi ne Kulhad Labs ke admin login ka password pakad liya. Server hack nahi hua tha, database bhi safe tha. Phir password beech raaste se kaise nikal gaya?",
    "beats": {
@@ -7825,7 +7825,7 @@
    "format": 3,
    "title": "Mohalle ki phone diary",
    "frame": {
-    "problem": "Server ka pata badla, par 6 ghante baad bhi aadhe users purane server pe."
+    "problem": "Pata badal gaya, par log purani jagah kyun pahunch rahe hain?"
    },
    "hook": "Kulhad Labs ne naye, saste server pe shift kiya aur domain ka record badla. Aadhe users naye server pe, aadhe purane pe, jo raat ko band hona tha. 6 ghante baad bhi kuch users purane pe. Naam ek, toh pate do kaise?",
    "beats": {
@@ -7836,7 +7836,7 @@
     "fix": "Agli migration mein Riya ne plan kiya: do din pehle TTL 86,400 se 300 second kiya. Phir record badla. 5-10 minute mein zyada tar traffic naye server pe. Purana server 48 ghante chalu rakha, safety ke liye. Downtime zero. Kaam ke baad TTL wapas 3,600.",
     "tradeoff": "Pehle Riya ne socha TTL hamesha 60 second rakh do. DNS queries 30 guna badh gayi, aur naye visitors ki pehli request thodi slow. Trade-off: lamba TTL tez aur sasta, par badlav dheere; chhota TTL badlav tez, par lookups zyada. Aur DNS server ka load nahi dekh sakta, toh DNS-based load balancing coarse hai."
    },
-   "pause": "Resolvers ne purana pata 24 ghante ke liye yaad rakha hai. Agli migration mein record badalne se pehle kya karoge?",
+   "pause": "Resolvers purana pata ek din tak yaad rakhte hain. Agli baar server badalna ho toh users ko naye pate tak jaldi kaise pahunchaoge?",
    "scoreboard": [
     [
      "Traffic moved in",
@@ -7936,7 +7936,7 @@
    "check": {
     "q": "Kal server badalna hai. Aaj DNS mein kya karo?",
     "options": [
-     "TTL kam karo",
+     "TTL kam karo, jaise 60 second",
      "TTL ek hafta kar do",
      "DNS record delete karo"
     ],
@@ -7958,7 +7958,7 @@
    "format": 3,
    "title": "Building ka darbaan",
    "frame": {
-    "problem": "Teen servers, teen certificates, ek expire hua aur bots seedhe andar."
+    "problem": "Har machine apni suraksha khud sambhale, toh ek bhool kitni mehengi?"
    },
    "hook": "Kulhad Labs ke teen app servers seedhe internet pe the, har ek pe apna TLS certificate aur apna compression. Ek certificate expire hua aur ek tihaai users ko error. Upar se bots seedhe app servers ko scan karte. Teen darwaze sambhalna mushkil. Ek kaafi hota?",
    "beats": {
@@ -8084,7 +8084,7 @@
     "q": "Proxy lagane ke baad saari requests ek IP se dikhti hain. Fix?",
     "options": [
      "X-Forwarded-For header use karo",
-     "Proxy hata do",
+     "Proxy hata do aur servers ko seedha internet pe khol do",
      "Har server pe TLS wapas lagao"
     ],
     "answer": 0,
@@ -8105,7 +8105,7 @@
    "format": 3,
    "title": "Food court ka reception",
    "frame": {
-    "problem": "5 services, 5 auth checks, aur ek bhool se bina login offers dikh gaye."
+    "problem": "Har service apni suraksha khud likhe, toh chook ka khatra kitna?"
    },
    "hook": "Kulhad Labs ka app ab 5 services se baat karta: menu, orders, payments, offers, profile. Har service ne apna login check aur rate limit likha, teeno languages mein alag. Ek service mein check bhool gaye, aur bina login offers dikh gaye. Ek darwaza kaafi nahi hota?",
    "beats": {
@@ -8249,8 +8249,8 @@
     "q": "Sirf ek monolith backend hai. Kya chahiye?",
     "options": [
      "Aksar reverse proxy kaafi hai",
-     "Zaroor API gateway",
-     "Service mesh"
+     "Zaroor ek API gateway, auth aur routing ke liye",
+     "Service mesh, har request ke saath sidecar"
     ],
     "answer": 0,
     "why": "Gateway kai services ke saamne useful hai; ek monolith ke liye reverse proxy aksar kaafi hai.",
@@ -8270,7 +8270,7 @@
    "format": 3,
    "title": "Fixed thali ya a la carte",
    "frame": {
-    "problem": "Mobile screen ko 3 fields chahiye the, mila 180 KB aur 3 calls."
+    "problem": "Thoda chahiye tha, itna saara aur itni baar kyun aaya?"
    },
    "hook": "Kulhad Labs ki mobile order screen ko chahiye: chai ka naam, price aur cafe ka naam. API ne poora item object bheja, 40 fields aur 180 KB, phir cafe ke liye alag call. Kamzor 3G pe screen 4 second. Data bhi zyada, calls bhi zyada. Ilaaj?",
    "beats": {
@@ -8395,7 +8395,7 @@
    "check": {
     "q": "Public, cache-friendly, resource-oriented API banana hai. Kya chuno?",
     "options": [
-     "REST",
+     "REST with HTTP caching",
      "GraphQL",
      "Koi API nahi"
     ],
@@ -8417,7 +8417,7 @@
    "format": 3,
    "title": "Hamesha khuli hotline",
    "frame": {
-    "problem": "Chat har 2 second poll karti, 5,000 req/s, 99% khaali jawab."
+    "problem": "Baar baar 'kuch naya?' poochna kitna mehenga pad sakta hai?"
    },
    "hook": "Kulhad Labs ne cafe aur customer ke beech chat shuru ki: 'Chai mein elaichi daalein?' App har 2 second server se poochta, 'naya message?' 10,000 users, 5,000 requests per second, aur 99% ka jawab 'kuch nahi'. Phir bhi message late. Behtar tareeka?",
    "beats": {
@@ -8542,7 +8542,7 @@
    "check": {
     "q": "Live two-way chat banana hai. Sabse fit?",
     "options": [
-     "WebSocket",
+     "WebSocket connection",
      "Har 5 second polling",
      "HTTP caching"
     ],
@@ -8564,7 +8564,7 @@
    "format": 3,
    "title": "Counter pe intezaar ya radio",
    "frame": {
-    "problem": "Order tracker 600 polls karta, sirf 4 kaam ke, aur WebSocket block."
+    "problem": "Sirf ek taraf se khabar chahiye, toh sabse halka raasta kya?"
    },
    "hook": "Kulhad Labs ka order tracker: 'Ban rahi hai', 'Raste mein', 'Pahunch gayi'. User kuch nahi bhejta, sirf server batata hai. Team WebSocket lagane wali thi, par kuch offices ke network WebSockets block karte the. Bina WebSocket live update kaise mile?",
    "beats": {
@@ -8675,7 +8675,7 @@
    "check": {
     "q": "Server se one-way live order status bhejna hai. Sabse simple?",
     "options": [
-     "SSE",
+     "SSE (Server-Sent Events)",
      "WebSocket",
      "Har second polling"
     ],
@@ -8697,7 +8697,7 @@
    "format": 3,
    "title": "Kitchen ki printed parchi",
    "frame": {
-    "problem": "Field ka naam badla aur 2 ghante har chai Rs 0 mein biki."
+    "problem": "Do services ki baatcheet mein ek naam badla aur sab ulta: kaise?"
    },
    "hook": "Kulhad Labs ke andar order service har order pe pricing service ko 8 JSON calls karti thi. Ek din pricing team ne field `price` ka naam `amount` kar diya, aur 2 ghante tak har chai Rs 0 mein biki. Yeh galti deploy se pehle kyun nahi pakdi gayi?",
    "beats": {
@@ -8830,7 +8830,7 @@
    "format": 3,
    "title": "Aaj kaunsa counter khula hai",
    "frame": {
-    "problem": "Hardcoded IPs: mare instances ko calls, naye ko kuch nahi."
+    "problem": "Machines aati jaati rahein, toh unka pata kaun rakhe?"
    },
    "hook": "Kulhad Labs ki config file mein pricing service ke 3 IPs hardcoded the. Auto-scaling ne 6 naye instances banaye aur 2 purane hata diye. Order service ab bhi un 2 mare hue IPs pe call karti rahi, aur 30% orders fail. Instances zinda the. Mile kyun nahi?",
    "beats": {
@@ -8841,7 +8841,7 @@
     "fix": "Riya ne platform ka built-in discovery use kiya: order service ab `pricing` naam se call karti, aur platform zinda instances tak bhejta. Failed orders 30% se 0.2%, deploy pe config change zero, aur scaling 2 se 12 bina restart.",
     "tradeoff": "Pehle din bhi kuch calls mare instances pe gayi, kyunki registry ko pata chalne mein 30 second lagte the. Fix: health check interval 5 second, aur graceful shutdown: instance pehle registry se hat-ta, phir 10 second baad band hota. Trade-off: registry critical infrastructure hai; woh giri toh koi kisi ko nahi dhoondh paata, isliye use highly available rakho."
    },
-   "pause": "Instances roz aate jaate hain par config mein pate fixed hain. Order service ko zinda instances kaise milenge?",
+   "pause": "Machines roz aati jaati hain, par calls ek likhi hui fixed list pe ja rahi hain. Caller ko kaise pata chalega ki abhi kaun jawab dene ko khada hai?",
    "scoreboard": [
     [
      "Failed orders",
@@ -8942,8 +8942,8 @@
     "q": "Auto-scaled instances ke IPs hardcoded hain aur calls fail ho rahi hain. Fix?",
     "options": [
      "Service discovery / registry",
-     "Aur IPs hardcode karo",
-     "Timeout badha do"
+     "Naye IPs bhi config file mein hardcode karo",
+     "Timeout badha do taaki slow instance ko time mile"
     ],
     "answer": 0,
     "why": "Registry zinda instances ki live list rakhti hai, toh naye instances milte hain aur mare hue hat jaate hain.",
@@ -8963,7 +8963,7 @@
    "format": 3,
    "title": "Har stall ka apna munshi",
    "frame": {
-    "problem": "40 services, teen languages, aur encryption plus metrics sab jagah chahiye."
+    "problem": "Dozens services, har ek mein wahi suraksha aur naap-tol: kaun likhe?"
    },
    "hook": "Kulhad Labs 40 services tak pahunch gaya, teen languages mein. Security team boli: services ke beech saara traffic encrypted chahiye, aur har call ka metric. Har service ka code badalna matlab 40 PRs aur teen alag libraries. Koi aur raasta hai?",
    "beats": {
@@ -9079,8 +9079,8 @@
     "q": "Chaar services wali chhoti team. Service mesh?",
     "options": [
      "Aksar overkill, complexity zyada",
-     "Hamesha zaroori",
-     "Sirf frontend ke liye"
+     "Hamesha zaroori, har service ke saath sidecar",
+     "Sirf frontend aur browser traffic ke liye"
     ],
     "answer": 0,
     "why": "Mesh ki operational complexity aur latency dozens of services pe justify hoti hai, chand services pe nahi.",
@@ -9100,7 +9100,7 @@
    "format": 3,
    "title": "Shaadi ka card aur kitchen ka darwaza",
    "frame": {
-    "problem": "Logged-in staff ne URL ka order id badla aur doosre cafe ke orders dekh liye."
+    "problem": "Andar aa jaana aur sab dekh paana ek hi baat hai kya?"
    },
    "hook": "Kulhad Labs mein ek cafe ke staff ne URL mein order id badla aur doosre cafe ke orders dekh liye. Woh properly logged in tha, password sahi tha. Login check toh lagaya hi tha. Phir woh doosre ka data kaise dekh paaya?",
    "beats": {
@@ -9221,7 +9221,7 @@
     "q": "Logged-in user doosre ka order id daal ke uska order dekh leta hai. Kya missing hai?",
     "options": [
      "Authorization (ownership) check",
-     "Authentication",
+     "Authentication (login) aur session check",
      "HTTPS"
     ],
     "answer": 0,
@@ -9242,7 +9242,7 @@
    "format": 3,
    "title": "Khaata ya parchiyon ka jhola",
    "frame": {
-    "problem": "Orders NoSQL mein: report 6 ghante, aur cafe ke naam alag alag."
+    "problem": "Data ka shape aur sawaal jaane bina store chunna kitna mehenga?"
    },
    "hook": "Kulhad Labs ke ek developer ne kaha tha: 'Orders ke liye NoSQL lo, woh scale karta hai.' Teen mahine baad monthly report ke liye cafe, order aur payment jodne mein 6 ghante lage, aur kai orders pe cafe ka naam alag alag. Galat database chuna?",
    "beats": {
@@ -9375,7 +9375,7 @@
    "format": 3,
    "title": "Aadha lena-dena nahi chalega",
    "frame": {
-    "problem": "Wallet se paise kate par order nahi bana, hafte mein 37 baar."
+    "problem": "Do kaam saath hone the, ek hua ek nahi: ab kya?"
    },
    "hook": "Kulhad Labs pe ek customer ke Rs 180 wallet se kate, par order bana hi nahi, kyunki beech mein server restart hua. Ek hafte mein aisa 37 baar. Doosri taraf, likes ka count ek second late dikhe toh koi nahi rota. Dono ke liye ek hi niyam kyun?",
    "beats": {
@@ -9508,7 +9508,7 @@
    "format": 3,
    "title": "Kitaab ke peeche ki suchi",
    "frame": {
-    "problem": "20 orders ke liye database 50 lakh rows padh raha tha."
+    "problem": "Thoda sa dhoondhne ke liye poora dher kyun palatna pade?"
    },
    "hook": "Kulhad Labs ka 'Mere orders' page 4 second leta tha. Table mein 50 lakh orders, aur user ke sirf 20. Riya ne database server bada kiya: 3.8 second. Chahiye toh thoda sa data tha. Database itna saara kyun padh raha tha?",
    "beats": {
@@ -9641,7 +9641,7 @@
    "format": 3,
    "title": "Khaate ki do copy",
    "frame": {
-    "problem": "Akele database ki disk gayi: 6 ghante band aur 1,800 orders gayab."
+    "problem": "Data ki ek hi copy ho aur woh chali jaaye, toh?"
    },
    "hook": "Raat 2 baje Kulhad Labs ke akele database server ki disk kharab ho gayi. Backup 24 ghante purana tha. Subah tak app band, aur kal ke 1,800 orders cafes se phone karke dobara likhne pade. Saara data ek hi machine pe kyun tha?",
    "beats": {
@@ -9753,8 +9753,8 @@
     "q": "Order karte hi 'Mere orders' mein order nahi dikhta. Sabse sambhav wajah?",
     "options": [
      "Read replica pe replication lag",
-     "Index missing hai",
-     "DNS TTL"
+     "Orders table pe index missing hai",
+     "DNS TTL ki wajah se purana server"
     ],
     "answer": 0,
     "why": "Async replica leader se thodi peeche hai; read-your-writes ke liye apne writes ke baad leader se padho.",
@@ -9774,7 +9774,7 @@
    "format": 3,
    "title": "Tapri ka galla ya ghar ki tijori?",
    "frame": {
-    "problem": "Ek chhota toggle global store mein tha aur har click pe 180 components re-render."
+    "problem": "Chhoti si cheez poore app ko kyun hilaaye?"
    },
    "hook": "Kulhad Labs ke menu page pe ek chhota sa 'Add-ons dikhao' toggle tha. Riya ne usse global store mein daal diya. Ab har click pe poora app, header se footer tak, re-render hota tha. Ek toggle itna bhaari kaise ho gaya?",
    "beats": {
@@ -9785,7 +9785,7 @@
     "fix": "Riya ne toggle, modals aur form inputs wapas apne components mein bheje. Global store mein sirf 6 keys bachi: user, cart, theme jaisi cheezein. Ab toggle click pe sirf 4 components re-render, 3ms. Tests bhi aasaan, kyunki har component apni state khud sambhalta hai.",
     "tradeoff": "Phir ulti galti hui. Cart count header mein bhi chahiye tha aur checkout mein bhi, par Riya ne use local rakha aur 5 level tak **prop drilling** ki. Do copies bani aur count alag dikhne laga. Fix: cart ko ek baar shared store mein lift kiya, ek **source of truth**. Trade-off: local saaf aur tez hai, par der se lift karo toh drilling aur duplicate data; bada global store chhupi coupling aur slow renders deta hai."
    },
-   "pause": "Har chhoti UI state global store mein hai, toh har badlaav poora app hila deta hai. Kaunsi state wapas component mein bhejoge?",
+   "pause": "Ek chhoti si UI cheez badalti hai aur poora app dobara render hota hai. Yeh dayra kaise chhota karoge?",
    "scoreboard": [
     [
      "Re-renders per toggle",
@@ -9881,9 +9881,9 @@
    "check": {
     "q": "Search box ka typed text, jo sirf ek component use karta hai, kahan rakhna chahiye?",
     "options": [
-     "Global store mein",
+     "Global store mein, taaki baad mein koi bhi padh sake",
      "Usi component ki local state mein",
-     "Har component mein ek copy"
+     "Har component mein ek copy, props se sync"
     ],
     "answer": 1,
     "why": "Sirf ek component use karta hai, toh local state sabse saaf hai; global karne se bekaar re-renders aur coupling aati hai.",
@@ -9903,7 +9903,7 @@
    "format": 3,
    "title": "Society ka loudspeaker",
    "frame": {
-    "problem": "Har second badalne wala timer Context mein, aur 220 components har second re-render."
+    "problem": "Ek tez badalne wali value poore ped ko kyun jagaaye?"
    },
    "hook": "Riya ne Kulhad Labs ke app mein theme, language aur live order timer, teeno ek hi Context mein daal diye. Timer har second badalta tha. Ab menu ka har card har second re-render ho raha tha, aur scroll jhatke kha raha tha. Context ne kya galat kiya?",
    "beats": {
@@ -10010,7 +10010,7 @@
    "check": {
     "q": "Ek wide Context mein har second badalne wala timer rakhne se kya hoga?",
     "options": [
-     "Kuch nahi, Context smart hai",
+     "Kuch nahi, Context sirf badli value wale consumers ko render karta hai",
      "Us context ke saare consumers har second re-render",
      "Sirf timer component re-render"
     ],
@@ -10032,7 +10032,7 @@
    "format": 3,
    "title": "Railway parcel ka register",
    "frame": {
-    "problem": "Cart 23 jagah se seedha badalta tha aur bug ka koi trail nahi."
+    "problem": "Sab log seedha badlein, toh galti ka sira kaun pakde?"
    },
    "hook": "Ek customer ka cart achanak khaali ho gaya, bina kuch kiye. Kulhad Labs ke codebase mein 23 jagah cart ko seedha badla jaata tha. Riya teen din se bug dhoondh rahi thi. Kisne, kab, kyun cart badla, yeh koi kaise bataye?",
    "beats": {
@@ -10154,7 +10154,7 @@
     "options": [
      "Component mein store object seedha edit karo",
      "Action dispatch karo, reducer nayi state lautaye",
-     "Har component apni copy rakhe"
+     "Har component apni copy rakhe aur events se sync kare"
     ],
     "answer": 1,
     "why": "Redux ka core: actions batate hain kya hua, pure reducers nayi state banate hain; isi se log aur time-travel milta hai.",
@@ -10174,7 +10174,7 @@
    "format": 3,
    "title": "Tapri ka chhota sa notice board",
    "frame": {
-    "problem": "3 values ke widget ke liye Redux mein 4 files, 120 lines, 11 KB."
+    "problem": "Teen values sambhalne ke liye itna saara dhaancha kyun?"
    },
    "hook": "Kulhad Labs ka naya 'Chai subscription' widget sirf 3 values sambhalta tha. Redux ke saath usme 4 files aur 120 lines lagi, aur bundle 11 KB bada ho gaya. Riya sochi: itne chhote kaam ke liye itna ceremony zaroori hai kya?",
    "beats": {
@@ -10321,7 +10321,7 @@
    "format": 3,
    "title": "Ek naam, ek register",
    "frame": {
-    "problem": "Ek cafe ka naam badla aur teen screens pe teen naam dikhe."
+    "problem": "Ek hi cheez ki kai copies hon, toh kaunsi sahi?"
    },
    "hook": "Cafe 'Chai Kona' ne apna naam 'Chai Kona Express' kiya. Kulhad Labs ki list mein naya naam dikha, detail page pe purana, aur favourites mein teesra. Ek hi cafe, teen naam. Data mein kahan gadbad thi?",
    "beats": {
@@ -10433,7 +10433,7 @@
     "q": "Normalized store mein favourites list kya rakhegi?",
     "options": [
      "Har cafe ka poora object",
-     "Sirf cafe ids",
+     "Sirf cafe ids, jaise [12, 45]",
      "Cafe ka naam string"
     ],
     "answer": 1,
@@ -10454,7 +10454,7 @@
    "format": 3,
    "title": "Total kabhi likho mat",
    "frame": {
-    "problem": "2 samose hataye, par total 180 hi raha, 140 hona tha."
+    "problem": "Jo hisaab se nikal sakta hai, use alag likhna kitna khatarnak?"
    },
    "hook": "Ek customer ne cart se 2 samose hataye, par checkout pe total ab bhi 180 rupaye dikha raha tha, jabki hona chahiye tha 140. Payment se pehle hi complaint aa gayi. Items sahi the, toh total kaise galat?",
    "beats": {
@@ -10465,7 +10465,7 @@
     "fix": "Riya ne `total` aur `itemCount` store se hata diye. Ek selector `selectTotal` items se total nikalta. Ab koi bhi action items badle, total apne aap sahi. Store ki 4 values se 1, aur total wale 3 bugs ek saath band. Code bhi 35 lines chhota.",
     "tradeoff": "Phir 300 items wale bulk order mein har render pe tax calculation chala, aur typing atakne lagi. Riya ne memoized selector lagaya jo sirf items badalne pe dobara chale: 18ms se 0.2ms. Ek baar dependency list mein `discount` bhool gayi aur **stale** total dikha; fix kiya. Trade-off: derived values drift nahi karti, par naive recompute mehenga; memo galat dependencies pe stale deta hai."
    },
-   "pause": "Total, itemCount aur finalTotal sab alag rakhe hain aur har action ko sab update karne yaad rakhne padte hain. Inhe kaise hataoge?",
+   "pause": "Ek hi sach chaar jagah likha hai, aur saat jagah use update karna yaad rakhna padta hai. Yeh galti hone ka mauka hi kaise khatam karoge?",
    "scoreboard": [
     [
      "Stored values for one truth",
@@ -10561,8 +10561,8 @@
    "check": {
     "q": "Cart total ko sabse safe tareeke se kaise rakhein?",
     "options": [
-     "Store mein alag field, har action pe update",
-     "Items se selector se compute",
+     "Store mein alag total field",
+     "Items se selector se compute karo",
      "Har component apna total rakhe"
     ],
     "answer": 1,
@@ -10583,7 +10583,7 @@
    "format": 3,
    "title": "Menu card aur dopahar ka rate",
    "frame": {
-    "problem": "Ek page pe same menu API 5 baar, har tab switch pe phir 5."
+    "problem": "Wahi sawaal baar baar network se kyun poocha jaaye?"
    },
    "hook": "Kulhad Labs ke menu page pe 5 components the, aur page khulte hi same menu API 5 baar call hoti. Tab badlo aur wapas aao, phir 5 calls. Peak pe API pe 3 guna load. Ek hi data ke liye itni baar kyun poochna?",
    "beats": {
@@ -10717,8 +10717,8 @@
    "check": {
     "q": "Stale-while-revalidate kya karta hai?",
     "options": [
-     "Purana data hata ke loader dikhata hai",
-     "Purana data turant dikhata hai aur background mein naya laata hai",
+     "Purana data hata ke loader dikhata hai jab tak naya na aaye",
+     "Purana data turant, aur background mein naya fetch",
      "Data kabhi refresh nahi karta"
     ],
     "answer": 1,
@@ -10739,7 +10739,7 @@
    "format": 3,
    "title": "Cancel hua, board pe ab bhi chalu",
    "frame": {
-    "problem": "Cancel ke baad bhi list aur badge 'Preparing' dikhate rahe."
+    "problem": "Server ne haan bol diya, par screen purani kahani kyun suna rahi hai?"
    },
    "hook": "Riya ne order cancel kiya. Server ne 200 OK diya. Par 'Mere orders' list mein order abhi bhi 'Preparing' dikh raha tha, aur home page ka 'Active orders: 1' badge bhi. Customer ne dobara cancel dabaya. Cache ko kaun batata ki data badal gaya?",
    "beats": {
@@ -10877,7 +10877,7 @@
    "format": 3,
    "title": "Pehle chai rakho, paisa baad mein",
    "frame": {
-    "problem": "'Helpful' count 800ms baad badhta, toh log 4 baar dabate."
+    "problem": "Server ke jawab ka intezaar user ko itna kyun khale?"
    },
    "hook": "Kulhad Labs ke review section mein 'Helpful' button dabane ke baad count 800ms baad badhta. Slow 3G pe 2 second. Log baar baar dabate, aur ek review pe 4 votes chale jaate. Kya UI server ka intezaar kiye bina sach bol sakta hai?",
    "beats": {
@@ -11028,7 +11028,7 @@
    "format": 3,
    "title": "Purse mein kya, almari mein kya",
    "frame": {
-    "problem": "Reload pe 15 minute ka form gaya, aur logout ke baad bhi pichhla address dikha."
+    "problem": "Reload pe kya bachna chahiye, aur kya kabhi nahi?"
    },
    "hook": "Ek cafe owner ne 15 minute mein naya menu form bhara, phone pe call aayi, browser ne tab reload kiya, aur saara form khaali. Usi hafte ek doosre bug mein logout ke baad bhi pichle user ka address dikh raha tha. Kya yaad rakhein, kya bhoolein?",
    "beats": {
@@ -11139,7 +11139,7 @@
    "check": {
     "q": "Inmein se kya localStorage mein persist nahi karna chahiye?",
     "options": [
-     "Dark mode setting",
+     "Dark mode aur font size ki setting",
      "Adhoora form draft",
      "Auth token ya card number"
     ],
@@ -11161,7 +11161,7 @@
    "format": 3,
    "title": "Pata jo poora ho",
    "frame": {
-    "problem": "Filter wala link bheja, dost ko poora menu page 1 dikha."
+    "problem": "Jo dikh raha hai, woh link mein kyun nahi gaya?"
    },
    "hook": "Riya ne Kulhad Labs pe 'Veg, under 100 rupaye, page 3' filter lagaya aur link apne dost ko bheja. Dost ko poora unfiltered menu dikha, page 1. Back button dabaya toh filters bhi gaye. Filter app mein tha, toh link mein kyun nahi?",
    "beats": {
@@ -11273,8 +11273,8 @@
     "q": "Kya URL mein rakhna sabse theek hai?",
     "options": [
      "Search filters aur page number",
-     "Hover kiya hua card",
-     "Auth token"
+     "Kaunsa card abhi hover ho raha hai",
+     "User ka auth token, taaki link se login ho"
     ],
     "answer": 0,
     "why": "Filters aur page shareable view state hain; hover ephemeral hai, aur token URL mein leak ho sakta hai.",
@@ -11294,7 +11294,7 @@
    "format": 3,
    "title": "Do counter, ek rate list",
    "frame": {
-    "problem": "Laptop pe rate badla, tablet 10 minute purana, aur ek edit chupchap gaya."
+    "problem": "Do devices ek saath badlein, toh kiski baat bache?"
    },
    "hook": "Cafe 'Adda' ke owner ne laptop pe masala chai ka rate 25 se 30 kiya. Counter ke tablet pe 10 minute tak 25 chalta raha, 40 orders purane rate pe. Phir dono ne ek saath alag edit kiya, aur ek ka badlaav chupchap gayab. Kaun sahi?",
    "beats": {
@@ -11436,7 +11436,7 @@
    "format": 3,
    "title": "Har kadam ki ulti parchi",
    "frame": {
-    "problem": "18 items delete hue aur Ctrl+Z ne kuch nahi kiya."
+    "problem": "Galti palatne ka button kaam hi na kare, toh?"
    },
    "hook": "Kulhad Labs ke menu editor mein cafe owner ne galti se 'Snacks' category ke 18 items delete kar diye. Ctrl+Z dabaya, kuch nahi hua. Dobara se 18 items, photos aur prices bharne mein ek ghanta laga. Undo itna mushkil kyun tha?",
    "beats": {
@@ -11447,7 +11447,7 @@
     "fix": "Riya ne har editor action ko command banaya: `DeleteItems{ids, savedItems}`, jiska undo items wapas jodta. Server pe delete 10 second ke liye soft delete, aur undo ek restore API bulata. Memory 400 MB se 3 MB, kyunki snapshot ki jagah sirf badlaav. Ab 18 items ek click mein wapas.",
     "tradeoff": "Galti: koi naya action karne ke baad bhi redo stack bhara raha, aur redo ne ajeeb purani state laga di. Fix: naya action redo stack saaf karta hai. Trade-off: command stack precise undo deta hai par har action ko invert karna model karna padta hai, server acknowledgement ke baad bhi; full snapshot chhote documents ke liye simple hai par bade mein memory-heavy aur coarse."
    },
-   "pause": "Poore snapshots memory kha rahe hain aur server ke deletes wapas nahi aate. Har badlaav ko ulta kaise karoge?",
+   "pause": "Poori copies rakhne se tab 400 MB kha raha hai, aur server pe gayi cheezein laut ti nahi. Galti ko sasta aur poora kaise palatoge?",
    "scoreboard": [
     [
      "Memory for history",
@@ -11557,7 +11557,7 @@
     "q": "Undo ke baad user naya edit karta hai. Redo stack ka kya karein?",
     "options": [
      "Waise hi rakho",
-     "Saaf kar do",
+     "Saaf kar do, redo khatam",
      "Undo stack mein mila do"
     ],
     "answer": 1,
@@ -11578,7 +11578,7 @@
    "format": 3,
    "title": "Railway signal ki laal-hari batti",
    "frame": {
-    "problem": "Ek screen pe spinner, 'Payment failed' aur 'Order placed' teeno."
+    "problem": "Screen ek saath do ulti baatein kaise dikha sakti hai?"
    },
    "hook": "Kulhad Labs ke checkout pe ek user ko ek hi screen pe spinner, 'Payment failed' aur 'Order placed!' teeno dikhe. Customer ne support ko screenshot bheja: 'Paise kate ya nahi?' Code mein aisa combination possible kaise hua?",
    "beats": {
@@ -11589,7 +11589,7 @@
     "fix": "Riya ne checkout ko ek machine mein badla: ek `status` field, 5 booleans ki jagah. `success` state mein late `REJECT` event ignore hota hai. Ab impossible screens 0. Har transition ka ek test: 14 tests, sab chhote aur saaf. Ek diagram bana jo product team bhi samajh gayi.",
     "tradeoff": "Josh mein Riya ne ek simple 'Show more' toggle ke liye bhi poori machine likh di: 40 lines ek boolean ki jagah. Code review mein Naina di muskurayi. Fix: machine sirf un flows ke liye jahan kai states aur edge cases hain. Trade-off: explicit states impossible UI kam karti hain aur tests aasaan banati hain, par upfront modeling bhaari lag sakti hai; boolean flags jaldi shuru hote hain par flow badhne pe impossible combinations bana dete hain."
    },
-   "pause": "Booleans aise combinations bana rahe hain jo kabhi hone hi nahi chahiye. State ko kaise likhoge taaki impossible screen ban hi na sake?",
+   "pause": "Error aur success ek saath sach ho gaye, jo kabhi hona hi nahi chahiye tha. Code ko kaise likhoge taaki aisi haalat ban hi na sake?",
    "scoreboard": [
     [
      "Possible combinations",
@@ -11693,7 +11693,7 @@
    "check": {
     "q": "5 independent booleans se kya problem aati hai?",
     "options": [
-     "Bahut kam states",
+     "Bahut kam states, toh har case cover nahi hota",
      "32 combinations, jinmein kai impossible",
      "Re-render band ho jaate hain"
     ],
@@ -11715,7 +11715,7 @@
    "format": 3,
    "title": "Photo album ya godown?",
    "frame": {
-    "problem": "Photos database mein bytes ki tarah: 600 GB, 9 ghante backup, 30 MB page."
+    "problem": "Badi files aur chhota structured data ek hi jagah: sabko dheema kyun?"
    },
    "hook": "Kulhad Labs mein cafes apne menu ki photos upload karte the, aur Riya unhe database mein hi bytes ki tarah save karti thi. Database 40 GB se 600 GB ho gaya, backup 9 ghante ka, aur menu page dheema. Photos ko kahan rehna chahiye tha?",
    "beats": {
@@ -11726,7 +11726,7 @@
     "fix": "Riya ne saari photos bucket mein daali, database mein sirf `photo_key`. Upload ab browser seedha storage pe karta, ek short-lived signed URL se, app server beech mein nahi. Database 600 GB se 45 GB, backup 9 ghante se 40 minute. Menu API ka response 30 MB se 20 KB, aur photos alag se load hoti.",
     "tradeoff": "Phir galti hui. Riya ne ek order ka live status bhi har second blob mein ek JSON file ki tarah overwrite karna shuru kiya. Latency aur cost dono badhe, kyunki blobs mein in-place update ya rich query nahi hoti. Fix: status wapas database mein. Aur popular photos pe download bill bada aaya, toh aage CDN lagaya. Trade-off: sasta aur durable, par local disk se slow, aur egress kharcha."
    },
-   "pause": "Badi files structured data ke saath ek hi database mein hain aur sabko dheema kar rahi hain. Photos kahan rakhoge aur upload kaise hoga?",
+   "pause": "Photo bytes ne database ko bhar diya hai aur simple queries bhi 800ms le rahi hain. Itni badi files ka sahi thikana kya hai, aur woh wahan pahunchengi kaise?",
    "scoreboard": [
     [
      "Database size",
@@ -11840,9 +11840,9 @@
    "check": {
     "q": "Blob storage kis cheez ke liye theek nahi?",
     "options": [
-     "User ki profile photos",
+     "User ki profile photos aur unke thumbnails",
      "Har second badalne wala order status",
-     "Raat ke database backups"
+     "Raat ke database backups jo mahino rakhe jaate"
     ],
     "answer": 1,
     "why": "Blobs mein in-place update aur query nahi hoti, aur latency zyada hai; chhota badalta data database mein rakho.",
@@ -11862,7 +11862,7 @@
    "format": 3,
    "title": "Auto stand ki line",
    "frame": {
-    "problem": "Sale pe 3,000 naye connections, limit 500, aur orders fail."
+    "problem": "Har request ka naya rishta banana database pe kitna bhaari?"
    },
    "hook": "Diwali sale ke din Kulhad Labs ke API servers 10 se 60 hue. 9 baje database ne error diya: 'too many connections'. Queries simple thi, CPU 30% pe. Phir bhi orders fail. Database kis cheez se thak gaya?",
    "beats": {
@@ -11979,15 +11979,15 @@
     "q": "Pool mein connections dheere dheere khatam ho rahe hain, traffic normal hai. Sabse sambhav wajah?",
     "options": [
      "Connection leak: release nahi ho raha",
-     "Index missing",
-     "Pool bahut bada hai"
+     "Kisi query ka index missing hai",
+     "Pool bahut bada hai, toh database connections mana kar raha hai"
     ],
     "answer": 0,
     "why": "Jo connection borrow karke kabhi return nahi hota, woh pool se hamesha ke liye gaya; finally mein release karo.",
     "whyNot": [
      "",
      "Missing index query slow karta hai, connections nahi khaata.",
-     "Bada pool khaali hone ki wajah nahi; release na hona hai."
+     "Bada pool database ko dabata hai, khaali nahi hota; connections release na hona wajah hai."
     ]
    },
    "teaser": {
@@ -12000,7 +12000,7 @@
    "format": 3,
    "title": "Parchi pe hi naam likh do",
    "frame": {
-    "problem": "Har 'Mere orders' load pe 5 table joins, 900ms, 70% traffic pe."
+    "problem": "Sabse zyada khulne wala panna sabse mehenga kyun?"
    },
    "hook": "Kulhad Labs ka 'Mere orders' page har order ke liye 5 tables join karta: orders, cafes, items, users, payments. Ek page 900ms. Isi page pe 70% traffic. Data sab sahi tha, par itni jodne ki mehnat har baar kyun?",
    "beats": {
@@ -12112,7 +12112,7 @@
     "q": "Denormalize kab karna chahiye?",
     "options": [
      "Shuru se har table mein",
-     "Jab profiling dikhaye ki hot read path joins se slow hai",
+     "Jab profiling hot read path pe slow joins dikhaye",
      "Jab writes reads se zyada hon"
     ],
     "answer": 1,
@@ -12133,7 +12133,7 @@
    "format": 3,
    "title": "Pehle diary, phir galla",
    "frame": {
-    "problem": "Bijli gayi, aur 140 confirmed orders ka kya hua?"
+    "problem": "'Ho gaya' bolne ke baad bijli jaaye, toh vaada bacha ya nahi?"
    },
    "hook": "Raat 11:58 pe Kulhad Labs ke database server ki bijli gayi. Usi minute 140 orders ko 'Order confirmed' bola gaya tha. Server wapas aaya. Riya ka dil dhak dhak: kya woh 140 orders bache, ya aadhe likhe pages ke saath data kharab?",
    "beats": {
@@ -12249,9 +12249,9 @@
    "check": {
     "q": "Commit pe fsync band karne ka risk kya hai?",
     "options": [
-     "Reads slow ho jaate",
+     "Reads slow ho jaate hain kyunki har read disk tak jaata hai",
      "Crash pe haal ke committed writes kho sakte hain",
-     "Indexes toot jaate"
+     "Indexes toot jaate hain aur poore rebuild karne padte hain"
     ],
     "answer": 1,
     "why": "Bina fsync log OS buffer mein reh sakta hai; bijli gayi toh woh 'committed' writes disk tak nahi pahunche.",
@@ -12271,7 +12271,7 @@
    "format": 3,
    "title": "Almari ya roz ki tokri?",
    "frame": {
-    "problem": "50,000 location writes/s ne B-tree database ki disk 100% bhar di."
+    "problem": "Lagaataar likhne ki baarish mein disk kyun haar jaati hai?"
    },
    "hook": "Kulhad Labs ne har delivery rider ki location har 2 second save karni shuru ki: 50,000 writes per second. Orders wala database haanf gaya, disk 100% busy, aur checkout ki queries bhi slow. Kya har kaam ke liye ek hi tarah ki disk layout sahi hai?",
    "beats": {
@@ -12282,7 +12282,7 @@
     "fix": "Riya ne location events ko ek LSM-based store mein bheja, orders B-tree pe hi rahe. Location writes 50,000 per second aaram se, disk 100% se 45%. Compression se storage 3 guna kam. Checkout queries phir 5ms pe, kyunki ab unki disk akeli thi.",
     "tradeoff": "Galti: Riya ne socha LSM hi sab jagah lagao. Menu ke purane data pe reads kai SSTables chhoote aur slow hue, aur compaction ke time latency spikes aaye. **Bloom filters** ne madad ki, par orders B-tree pe wapas. Trade-off: B-tree read-heavy aur transactions ke liye, LSM write-heavy logs, metrics, time series ke liye."
    },
-   "pause": "Ek data sirf append hota hai, doosra sorted reads chahta hai. Dono ko ek hi engine pe rakhoge ya alag?",
+   "pause": "Ek workload din bhar sirf naya data jodta hai, doosra sorted reads pe chalta hai, aur dono ek disk pe lad rahe hain. Inki ladaai kaise khatam karoge?",
    "scoreboard": [
     [
      "Disk utilisation",
@@ -12414,7 +12414,7 @@
    "format": 3,
    "title": "Raju ki ungliyon ka hisaab",
    "frame": {
-    "problem": "95% usernames naye, phir bhi har check ek 8ms disk lookup."
+    "problem": "Jo zyada tar nahi milega, use har baar mehenge tareeke se kyun dhoondhein?"
    },
    "hook": "Kulhad Labs ke signup pe har naya username database mein check hota: 'Pehle se liya hua?' 95% naam naye hote, phir bhi har check ek disk lookup, 8ms. Signup campaign pe 2,000 checks per second. 'Nahi hai' batane ke liye itni mehnat kyun?",
    "beats": {
@@ -12543,7 +12543,7 @@
    "format": 3,
    "title": "Shehar ke daane wale khaane",
    "frame": {
-    "problem": "'Paas ke cafe' har baar 80,000 distances naapta, 3 second."
+    "problem": "'Paas kya hai' poochne pe poori duniya kyun naapi jaaye?"
    },
    "hook": "Kulhad Labs ka 'Paas ke cafe' feature har request pe 80,000 cafes ka distance calculate karta. 3 second. Weekend shaam ko 500 log ek saath kholte, aur server garam. Kya har cafe se distance naapna zaroori tha, jab chahiye sirf 2 km wale?",
    "beats": {
@@ -12645,15 +12645,15 @@
    "check": {
     "q": "Sirf user ke apne cell mein search karne se kya galti hogi?",
     "options": [
-     "Border ke paar ke paas wale cafe chhoot jaayenge",
-     "Query slow hogi",
-     "Duplicate results"
+     "Border ke paar wale paas ke cafe chhoot jaayenge",
+     "Query slow hogi kyunki ek cell mein lakhon cafe hain",
+     "Duplicate results aayenge, ek cafe do baar dikhega"
     ],
     "answer": 0,
     "why": "Nazdeeki cafe padosi cell mein ho sakta hai; isliye user ka cell aur uske padosi dono search karo.",
     "whyNot": [
      "",
-     "Ek cell dekhna tez hai, slow nahi.",
+     "Ek cell dekhna tez hai, slow nahi; problem chhoote hue cafes ki hai.",
      "Ek cell mein duplicate nahi aate; problem chhoote hue cafes ki hai."
     ]
    },
@@ -12667,7 +12667,7 @@
    "format": 3,
    "title": "Kitaab ke peeche shabdon ki suchi",
    "frame": {
-    "problem": "LIKE '%adrak%' se search 6 second aur 'adrak chai' pe kuch nahi."
+    "problem": "Shabd dhoondhne ke liye har panna kyun padha jaaye?"
    },
    "hook": "Kulhad Labs pe 'adrak wali chai' search karne pe 6 second lagte, aur 'adrak chai' type karo toh kuch nahi milta. 12 lakh menu items, aur query `LIKE '%adrak%'`. Users ne search use karna hi chhod diya. Dhoondhna itna mushkil kyun tha?",
    "beats": {
@@ -12678,7 +12678,7 @@
     "fix": "Riya ne ek search engine lagaya, menu items ka inverted index, shards aur replicas ke saath. 'adrak chai' 6 second se 25ms, 'adrk chai' typo bhi mil gaya, aur best match top pe. Veg aur price ke facets bhi. Database se search ka load poora hat gaya.",
     "tradeoff": "Phir naya item 'Kesar chai' add hua aur search mein 2 minute tak nahi dikha. Riya ki sync script raat ko chalti thi, aur kabhi fail ho jaati. Index **eventually consistent** hai: refresh aur sync ki der hoti hai. Fix: changes ko turant index tak bhejo, aur drift ho toh **reindex**. Trade-off: millisecond search, par ek doosra system chalana, size karna aur pay karna."
    },
-   "pause": "Database ka normal index beech ke shabd nahi dhoondh sakta, na typo samajhta hai. Search ke liye kaunsa structure chahiye?",
+   "pause": "Normal index beech ke shabd nahi dhoondh paata, na typo samajhta hai, aur har search 12 lakh rows padhta hai. Customer ko sahi chai jaldi kaise milegi?",
    "scoreboard": [
     [
      "Search time",
@@ -12800,7 +12800,7 @@
    "format": 3,
    "title": "Bank passbook ki har entry",
    "frame": {
-    "problem": "Teen jagah likhna: cache fail hua aur 3 ghante galat status."
+    "problem": "Ek badlaav kai jagah likhna pade, aur ek jagah chook jaaye, toh?"
    },
    "hook": "Kulhad Labs mein order update hone pe code teen jagah likhta: database, search index aur cache. Ek din cache wala write fail hua, aur 3 ghante tak app 'Out for delivery' dikhata raha jabki order deliver ho chuka tha. Teen jagah ek saath likhna itna nazuk kyun?",
    "beats": {
@@ -12931,7 +12931,7 @@
     "options": [
      "Dual writes se derived systems ka out-of-sync hona",
      "Slow joins",
-     "Bina index ke search"
+     "Bina index ke full-text search jo har row scan karta hai"
     ],
     "answer": 0,
     "why": "App sirf database mein likhta hai; CDC log se changes sab derived systems tak pahunchata hai, toh partial dual-write failures nahi hote.",
@@ -12951,7 +12951,7 @@
    "format": 3,
    "title": "Society ke gate ka notice",
    "frame": {
-    "problem": "Chaar services ek queue se padh rahi thi, har ek ko sirf 25% events."
+    "problem": "Ek khabar sabko chahiye, par har ek ko thodi hi mil rahi hai: kyun?"
    },
    "hook": "Order deliver hote hi Kulhad Labs ko chaar kaam karne the: SMS, loyalty points, rating request aur analytics. Riya ne ek queue lagayi. Ab SMS jaata, par points kabhi kabhi nahi milte, aur analytics mein aadhe orders gayab. Message kahan bant raha tha?",
    "beats": {
@@ -13089,9 +13089,9 @@
    "check": {
     "q": "Ek event pe chaar alag services ko react karna hai. Kya chunoge?",
     "options": [
-     "Ek shared queue",
+     "Ek shared queue jisse chaaron services padhein",
      "Pub/sub topic, har service ka subscription",
-     "Har service ko seedha HTTP call"
+     "Har service ko order service se seedha HTTP call"
     ],
     "answer": 1,
     "why": "Pub/sub har subscriber ko apni copy deta hai; shared queue mein event sirf ek service ko milta.",
@@ -13111,7 +13111,7 @@
    "format": 3,
    "title": "Shaadi ke ghar ki ghanti",
    "frame": {
-    "problem": "Order service 9 services ko seedha call karti, ek slow toh checkout slow."
+    "problem": "Ek kaam ke saath das aur kaam chipke hon, toh ek dheema sab dheema?"
    },
    "hook": "Kulhad Labs ki order service mein 9 services ke seedhe calls the: payment, kitchen, rider, SMS, points, aur aage. Har naya feature ek naya call, aur ek service down toh order hi fail. Team ka har release order service se atakta. Yeh jaal kaise khule?",
    "beats": {
@@ -13122,7 +13122,7 @@
     "fix": "Riya ne order service ko sirf `OrderPlaced` publish karne diya. Kitchen, SMS, points apne aap subscribe. Checkout latency 1.8 second se 250ms. Points service 20 minute down rahi, aur orders chalte rahe; wapas aake usne pending events process kar liye. Coupon feature ek nayi service, order service ko bina chhue.",
     "tradeoff": "Phir ek customer bola 'Points nahi mile', aur kisi ko pata nahi tha event kahan atka. Flow ab code mein ek jagah nahi, kai services mein bikhra tha. Fix: har event pe correlation id aur tracing. Duplicate events se double points bhi mile; fix: idempotent handlers. Trade-off: loose coupling aur scale, par debug mushkil, **eventual consistency**, aur event versioning ka dhyaan."
    },
-   "pause": "Har naya feature order service ka code badalta hai aur har slow service checkout rokti hai. Services ko kaise alag karoge bina flow khoye?",
+   "pause": "Checkout 9 cheezon ke poore hone ka intezaar karta hai, jabki user ko sirf payment ka jawab chahiye. Baaki kaam ko raste se kaise hataoge?",
    "scoreboard": [
     [
      "Checkout latency",
@@ -13249,8 +13249,8 @@
    "check": {
     "q": "Event-driven system mein ek bada nuksaan kya hai?",
     "options": [
-     "Services tightly coupled ho jaati hain",
-     "Flow bikhra hota hai, debug mushkil aur eventual consistency",
+     "Services ek doosre se tightly coupled ho jaati hain",
+     "Flow bikhra, debug mushkil, eventual consistency",
      "Naye features jodna mushkil"
     ],
     "answer": 1,
@@ -13271,7 +13271,7 @@
    "format": 3,
    "title": "Ek bada dhaba ya food court?",
    "frame": {
-    "problem": "6 logon ne app 14 services mein toda, aur 20 minute ka fix 2 din ka."
+    "problem": "Chhoti team ke liye kitne tukde kaafi hain?"
    },
    "hook": "Kulhad Labs ki 6 logon ki team ne ek hafte mein app ko 14 microservices mein tod diya. Ab ek chhota menu bug theek karne mein 4 repos, 3 deploys aur 2 din lage. Pehle yeh 20 minute ka kaam tha. Tarakki ulti kyun pad gayi?",
    "beats": {
@@ -13397,7 +13397,7 @@
     "q": "6 logon ki team, naya product. Sabse samajhdaar shuruaat?",
     "options": [
      "20 microservices",
-     "Modular monolith",
+     "Modular monolith, saaf modules ke saath",
      "Har function ek alag service"
     ],
     "answer": 1,
@@ -13418,7 +13418,7 @@
    "format": 3,
    "title": "Train, hotel aur cab ki booking",
    "frame": {
-    "problem": "Rider nahi mila, par paisa kata aur refund 3 din atka."
+    "problem": "Kai hisson mein bata kaam beech mein toote, toh pichhla kiya kaun palte?"
    },
    "hook": "Kulhad Labs mein ek 'Party order' ka paisa kat gaya, kitchen ne 50 samose bana diye, par koi rider nahi mila. Order cancel, par customer ka 2,000 rupaye ka refund 3 din tak atka raha. Teen services mein ek kaam adhoora reh jaaye toh?",
    "beats": {
@@ -13560,7 +13560,7 @@
    "format": 3,
    "title": "Kitchen ki parchi, counter ka board",
    "frame": {
-    "problem": "Dashboard ki bhaari reports orders database ko 85% CPU pe le gayi."
+    "problem": "Padhne aur likhne ki zarooratein bilkul alag hon, toh ek hi dhaancha kyun?"
    },
    "hook": "Kulhad Labs ke cafe dashboard pe 'aaj ki sales, top items, ghante wise orders' har 10 second refresh hota. 2,000 cafes. Orders database ka CPU 85%, aur checkout ke inserts 5ms se 60ms. Reports padhne ki keemat order lene wale kyun chuka rahe the?",
    "beats": {
@@ -13571,7 +13571,7 @@
     "fix": "Riya ne orders ko write model mein rakha. Har order event se ek `cafe_daily_stats` read model update hota, pehle se jode hue numbers. Dashboard ab us read store se padhta: query 1.2 second se 8ms. Database CPU 85% se 30%, checkout inserts wapas 5ms.",
     "tradeoff": "Galti: cafe owner ne order cancel kiya aur dashboard pe 3 second tak purani sale dikhi. Read model **eventually consistent** hai. Fix: UI pe 'kuch second pehle updated' label, aur cancel ke baad local update. Phir Riya ne simple 'settings' page pe bhi CQRS laga diya, aur team ne pucha kyun. Trade-off: alag scaling aur tailored reads, par zyada moving parts aur simple CRUD ke liye overkill."
    },
-   "pause": "Reports aur orders ek hi model aur database pe lad rahe hain, aur dono ka shape alag hai. Inhe kaise alag karoge?",
+   "pause": "Hazaaron dashboards baar baar bhaari GROUP BY chalate hain aur naye orders likhna usi ke peeche atak jaata hai. Dono ko ek doosre se kaise bachaoge?",
    "scoreboard": [
     [
      "Dashboard query",
@@ -13685,9 +13685,9 @@
    "check": {
     "q": "CQRS kab sabse zyada faydemand hai?",
     "options": [
-     "Simple CRUD settings page",
-     "Jab reads aur writes ka volume aur shape bahut alag ho",
-     "Jab sirf ek table ho"
+     "Simple CRUD settings page jahan har form ek table se juda",
+     "Jab reads aur writes ka load aur shape bahut alag ho",
+     "Jab app mein sirf ek hi table ho aur traffic bhi kam ho"
     ],
     "answer": 1,
     "why": "Alag models tab kaam aate hain jab reads aur writes ki zaroorat bahut alag ho; simple CRUD mein yeh bas extra complexity hai.",
@@ -13707,7 +13707,7 @@
    "format": 3,
    "title": "Udhaar ki diary, sirf jodte jao",
    "frame": {
-    "problem": "Balance 300 se 120 hua, aur database mein koi itihaas nahi."
+    "problem": "Aaj ka number pata hai, par wahan tak kaise pahunche, yeh kisi ko nahi pata?"
    },
    "hook": "Kulhad Labs ke wallet mein ek customer ka balance 300 se 120 ho gaya. Woh bola 'Maine itna kharch nahi kiya.' Database mein sirf `balance = 120` tha. Kab, kaise, kyun badla, koi saboot nahi. Support ke paas sirf sorry tha. Itihaas kahan gaya?",
    "beats": {
@@ -13818,7 +13818,7 @@
    "check": {
     "q": "Event sourcing mein current balance kaise milta hai?",
     "options": [
-     "Ek row mein seedha stored",
+     "Ek row mein seedha stored, har event pe overwrite",
      "Events replay karke ya unki projection se",
      "Har baar user se poochke"
     ],
@@ -13840,7 +13840,7 @@
    "format": 3,
    "title": "Raat ka hisaab ya live score",
    "frame": {
-    "problem": "Stolen card ke 60 orders, aur fraud report raat 2 baje chalti."
+    "problem": "Kuch faisle turant chahiye, kuch subah tak chal jaate hain: ek hi tareeka kyun?"
    },
    "hook": "Kulhad Labs mein ek stolen card se 2 ghante mein 60 orders hue, 18,000 rupaye. Fraud report raat 2 baje chalti thi, toh pata subah laga. Wahi raat ka job finance ke liye bilkul theek tha. Ek hi data pe do raftaar kaise?",
    "beats": {
@@ -13851,7 +13851,7 @@
     "fix": "Riya ne fraud rules ko stream pe daala: har card ke pichhle 10 minute ke orders ka **window** count. 5 se zyada? Turant block. Agla stolen card 3 orders ke baad, 2 minute mein ruk gaya: 900 rupaye ka nuksaan, 18,000 ki jagah. Finance report batch pe hi rahi, sasti aur aasaan debug.",
     "tradeoff": "Stream mein mushkilein aayi. Rider ka phone tunnel mein tha, toh events 5 minute late aaye aur galat window mein gine gaye; fix: event time aur late data ki grace period. Restart pe kuch events do baar gine; fix: checkpointed state aur idempotent output. Trade-off: batch simple aur efficient par stale; stream low-latency par ordering, late data, state aur always-on infra mushkil."
    },
-   "pause": "Fraud ka faisla minute mein chahiye, finance ka hisaab subah tak chalega. Ek hi data ko do raftaar se kaise process karoge?",
+   "pause": "Fraud ka faisla minute mein chahiye, par aaj ka system 14 ghante baad batata hai. Itni jaldi pakadne ke liye data ko kaise dekhna hoga?",
    "scoreboard": [
     [
      "Fraud detection",
@@ -13982,7 +13982,7 @@
    "format": 3,
    "title": "Ghanta bhar ki kiraaye wali dukaan",
    "frame": {
-    "problem": "Mahine mein 2 din ke kaam ke liye 4 servers 30 din chalte."
+    "problem": "Kabhi kabhi ke kaam ke liye roz ka kiraaya kyun?"
    },
    "hook": "Kulhad Labs ka 'Invoice PDF banao' feature mahine mein bas 2 din busy rehta, 1 tareekh aur 15 tareekh. Uske liye 4 servers 24 ghante chalte, 30 din ka bill, aur kaam 2 din ka. Riya sochi: jab kaam nahi, tab bhi kiraya kyun?",
    "beats": {
@@ -13993,7 +13993,7 @@
     "fix": "Riya ne invoice ko ek function banaya jo har order-complete event pe chalta. 1 tareekh ko 40,000 invoices pe 300 copies apne aap, queue 3 ghante se 8 minute. Baaki din zero instances, zero bill. Mahine ka kharcha 70% kam, aur patching ki ghantiyaan khatam.",
     "tradeoff": "Do galtiyaan hui. Har function ne apna database connection khola, aur 300 copies ne database ko bhar diya; fix: ek connection pooler. Phir Riya ne steady, din bhar chalne wali order API bhi functions pe daali: cold start se pehli request 900ms, aur high volume pe bill servers se mehenga. Woh wapas containers pe. Trade-off: spiky kaam ke liye shandar, steady bhaari load ke liye nahi."
    },
-   "pause": "Kaam spiky hai: do din bahut, baaki din kuch nahi. Kya servers ka size tay karoge, ya aisa kuch jo khud badhe aur ghate?",
+   "pause": "Kaam spiky hai: do din bahut, baaki din lagbhag kuch nahi, par bill roz poora lagta hai. Paisa kaam ke hisaab se kaise chukaoge?",
    "scoreboard": [
     [
      "Invoice queue on 1st",

@@ -24,4 +24,14 @@ function shuffleChecks(stories){
   return out;
 }
 function distribution(map){const d={};for(const v of map.values()){const L='ABCDEFG'[v.answer];d[L]=(d[L]||0)+1}return d}
-module.exports={fnv1a,shuffleChecks,distribution};
+// Length cue: if the right option is usually the longest (or the shortest), a learner can pass without knowing the
+// topic. Ties count against the check: right option >= every wrong one is "longest", <= every wrong one is "shortest".
+const LENGTH_BIAS_MAX=0.40;
+function lengthBias(checks){
+  let longest=0,shortest=0,n=0;
+  for(const c of checks){const o=(c.options||[]).map(x=>String(x).length);if(o.length<2)continue;n++;
+    const r=o[c.answer],w=o.filter((_,i)=>i!==c.answer);
+    if(r>=Math.max(...w))longest++;else if(r<=Math.min(...w))shortest++}
+  return {n,longest,shortest,middle:n-longest-shortest,longestShare:n?longest/n:0,shortestShare:n?shortest/n:0};
+}
+module.exports={fnv1a,shuffleChecks,distribution,lengthBias,LENGTH_BIAS_MAX};
