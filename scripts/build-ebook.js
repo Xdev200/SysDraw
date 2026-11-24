@@ -11,6 +11,8 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { execFileSync } = require('child_process');
+const { scan, tocNumbers, titleOnPage, pageTexts, contentLines } = require('./lib/ebook-checks');
+const { storyDiagramSVG } = require('../js/story-diagram.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const EBOOK_DIR = path.join(ROOT, 'ebook');
@@ -314,7 +316,7 @@ function backCover(meta) {
       <text x="36" y="192" font-family="Fraunces, serif" font-size="28" font-weight="600" fill="#111">that sticks.</text>
       <foreignObject x="36" y="220" width="504" height="140">
         <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Source Serif Pro,Georgia,serif;font-size:12px;line-height:1.45;color:#1d1a16">
-          SysDraw is a drag-and-drop workbook for backend and frontend system design. This guide is the reading companion: every concept card, every Hinglish story written so far, and every practice problem, compiled from the same source the app uses.
+          SysDraw is a drag-and-drop workbook for backend and frontend system design. This guide is the reading companion: every concept card, every Hinglish story written so far, and every practice problem, the same material you study in the app.
         </div>
       </foreignObject>
       ${archTile(36,380,150,150,'#F1DBB5','')}
@@ -325,11 +327,11 @@ function backCover(meta) {
       <text x="111" y="478" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="11" fill="#111">${counts.backend} topics</text>
       <text x="288" y="430" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="#A8431F">PART II</text>
       <text x="288" y="458" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="12" font-weight="700" fill="#111">Frontend</text>
-      <text x="288" y="478" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="11" fill="#111">${counts.frontend} topics</text>
+      <text x="288" y="478" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="11" fill="#111">${counts.frontend-counts.dups} topics + ${counts.dups} angles</text>
       <text x="465" y="430" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="600" fill="#A8431F">PART III</text>
       <text x="465" y="458" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="12" font-weight="700" fill="#111">Practice</text>
       <text x="465" y="478" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="11" fill="#111">${counts.practice} problems</text>
-      <text x="288" y="580" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="12" fill="#5a5146">${counts.stories} Hinglish stories in this edition, of ${counts.total} topics.</text>
+      <text x="288" y="580" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="12" fill="#5a5146">${counts.storyUnique} of ${counts.unique} unique topics have a Hinglish story in this edition.</text>
       <rect x="36" y="700" width="504" height="100" rx="16" fill="url(#wg2)" stroke="#111" stroke-width="3"/>
       <text x="288" y="744" text-anchor="middle" font-family="Fraunces, serif" font-size="22" font-weight="600" fill="#111">xdev200</text>
       <text x="288" y="772" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="11" fill="#5a5146">sysdraw  ·  ${esc(date)}  ·  Updated weekly</text>
@@ -337,11 +339,6 @@ function backCover(meta) {
   </div>`;
 }
 
-let INCLUDE_MARKS = true;
-function mark(id) {
-  if (!INCLUDE_MARKS) return `<div class="pg-anchor"></div>`;
-  return `<div class="pg-anchor">#MK:${esc(id)}#</div>`;
-}
 function tocRow(level, href, title, page='000') {
   return `<div class="toc-row ${level}"><a class="toc-title" href="#${esc(href)}">${esc(title)}</a><span class="toc-dots"></span><span class="toc-pg" data-toc="${esc(href)}">${esc(page)}</span></div>`;
 }
@@ -355,7 +352,26 @@ function splitTradeoffs(list) {
   }
   return {pros,cons,other};
 }
-function renderTopic(c, story, trackLabel, byId) {
+// Cross-reference to another heading, with its page number. Every printed reference is checked after the build.
+function xref(ctx, id, title) {
+  ctx.refs.push(id);
+  return `<a href="#${esc(id)}">${esc(title)}</a>, page&nbsp;<span class="xpg" data-ref="${esc(id)}">${esc(ctx.pg(id))}</span>`;
+}
+function renderTopic(c, story, trackLabel, ctx) {
+  const {byId}=ctx;
+  const kicker=`<div class="kicker">${esc(c.category||trackLabel)} · ${esc(trackLabel)}</div>`;
+  if (c.canonical) {
+    const canon=byId.get(c.canonical)||{title:c.canonical};
+    const canonTrack=String(c.canonical).startsWith('fsd-')?'Part II':'Part I';
+    return `<article class="topic alias">
+      <div class="topic-open">
+        <header id="topic-${esc(c.id)}">${kicker}<h3>${esc(c.title)}</h3></header>
+        <p class="xref">Same topic as <strong>${esc(canon.title)}</strong> (${canonTrack}). Full card: ${xref(ctx,'topic-'+c.canonical,canon.title)}.</p>
+      </div>
+      <div class="angle"><p class="angle-h">${esc(c.angleLabel||'Frontend angle')}</p><p>${esc(c.angle)}</p></div>
+      ${story?renderStory(story,ctx):''}
+    </article>`;
+  }
   const {pros,cons,other}=splitTradeoffs(c.tradeoffs);
   let trades='';
   if (pros.length||cons.length||other.length) {
@@ -365,63 +381,82 @@ function renderTopic(c, story, trackLabel, byId) {
     if (other.length) trades += `<ul>${other.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
     trades += `</div>`;
   }
-  const related=(c.related||[]).map(id=>topicTitle(id,byId)).filter(Boolean);
+  const related=(c.related||[]).filter(id=>id!==c.id&&byId.has(id)).slice(0,5).map(id=>topicTitle(id,byId));
   const when=(c.whenToUse||'').trim();
-  return `<article class="topic" id="topic-${esc(c.id)}">
-    ${mark('topic-'+c.id)}
-    <header>
-      <div class="kicker">${esc(c.category||trackLabel)} · ${esc(trackLabel)}</div>
-      <h3>${esc(c.title)}</h3>
-    </header>
-    <p class="summary">${esc(c.summary)}</p>
-    ${when?`<p class="sh">When to use</p><p class="when">${esc(when)}</p>`:''}
+  const dups=(ctx.dupsByCanon.get(c.id)||[]);
+  const seeAlso=dups.length?`<p class="related"><b>Also</b> ${dups.map(d=>`${esc(d.title)} (${esc(d.angleLabel.toLowerCase())}): ${xref(ctx,'topic-'+d.id,d.title).replace(/^<a[^>]*>[^<]*<\/a>, /,'')}`).join(' · ')}</p>`:'';
+  const snippet=ctx.snippets&&ctx.snippets[c.id]?renderSnippet(ctx.snippets[c.id]):'';
+  const mini=!story&&ctx.mini&&ctx.mini[c.id]?renderMini(ctx.mini[c.id]):'';
+  return `<article class="topic${(!story&&!snippet&&(c.summary||'').length+(c.tradeoffs||[]).join('').length<900)?' short':''}">
+    <div class="topic-open">
+      <header id="topic-${esc(c.id)}">${kicker}<h3>${esc(c.title)}</h3></header>
+      <p class="summary">${esc(c.summary)}</p>
+    </div>
+    ${when?`<div class="keep"><p class="sh">When to use</p><p class="when">${esc(when)}</p></div>`:''}
     ${trades}
     ${related.length?`<p class="related"><b>Related</b> ${esc(related.join(' · '))}</p>`:''}
-    ${story?renderStory(story,byId):''}
+    ${seeAlso}
+    ${mini}
+    ${snippet}
+    ${story?renderStory(story,ctx):''}
   </article>`;
 }
-function renderStory(s, byId) {
-  const paras=(s.paras||[]).map(p=>`<p>${inlineBold(p)}</p>`).join('');
+function renderMini(lines) {
+  return `<div class="mini"><p class="mini-h">☕ Mini-analogy</p>${lines.map(l=>`<p>${inlineBold(l)}</p>`).join('')}<p class="mini-note">Full Hinglish story coming in a later edition.</p></div>`;
+}
+function renderSnippet(sn) {
+  return `<div class="snippet"><p class="sh5">Try it in JavaScript${sn.title?` · ${esc(sn.title)}`:''}</p><pre><code>${esc(sn.code)}</code></pre>${sn.note?`<p class="snip-note">${esc(sn.note)}</p>`:''}</div>`;
+}
+const LETTERS='ABCDEFG';
+function renderCheck(s) {
+  const c=s.check; if(!c||!c.q) return '';
+  const opts=c.options.map((o,i)=>`<li><b class="ol">${LETTERS[i]}.</b> ${esc(o)}</li>`).join('');
+  const why=c.why?` ${esc(c.why)}`:'';
+  const nots=Array.isArray(c.whyNot)?c.options.map((o,i)=>i===c.answer||!c.whyNot[i]?'':`<li><b class="ol">${LETTERS[i]}</b> ✗ ${esc(c.whyNot[i])}</li>`).join(''):'';
+  return `<div class="check"><p class="sh5">Quick check</p><p>${esc(c.q)}</p><ul class="opts">${opts}</ul>
+    <p class="answer"><strong>Answer: ${LETTERS[c.answer]}.</strong> ${esc(c.options[c.answer])}.${why}</p>
+    ${nots?`<ul class="whynot">${nots}</ul>`:''}</div>`;
+}
+function renderStory(s, ctx) {
+  const {byId}=ctx;
   const rows=(s.kyaSeekha||[]).map(row=>`<tr>${(row||[]).map(cell=>`<td>${esc(cell)}</td>`).join('')}</tr>`).join('');
-  const optLetters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const opts=((s.check&&s.check.options)||[]).map(o=>`<li>${esc(o)}</li>`).join('');
-  const ansIdx=s.check?s.check.answer:null;
-  const ansLetter=Number.isInteger(ansIdx)?optLetters[ansIdx]:'';
-  const ansText=Number.isInteger(ansIdx)&&s.check.options?s.check.options[ansIdx]:'';
-  const why=s.check&&s.check.why?` ${esc(s.check.why)}`:'';
   const nextTitle=s.teaser&&s.teaser.next?topicTitle(s.teaser.next,byId):'';
-  const teaser=s.teaser&&s.teaser.text
-    ? `<p class="teaser">${esc(s.teaser.text)}${nextTitle?` Next up: ${esc(nextTitle)}.`:''}</p>` : '';
-  return `<section class="story" id="story-${esc(s.id)}">
-    ${mark('story-'+s.id)}
-    <div class="story-kicker">Hinglish story</div>
-    <div class="story-title">${esc(s.title)}</div>
-    ${s.hook?`<blockquote class="hook"><p>${inlineBold(s.hook)}</p></blockquote>`:''}
-    ${paras}
-    ${rows?`<p class="sh5">Kya seekha?</p>
+  const teaser=s.teaser&&s.teaser.text?`<p class="teaser">${esc(s.teaser.text)}${nextTitle?` Next up: ${esc(nextTitle)}.`:''}</p>`:'';
+  const tail=`${rows?`<div class="keep"><p class="sh5">Kya seekha?</p>
       <table class="kya"><thead><tr><th>In the story</th><th>In the system</th><th>What it means</th></tr></thead>
-      <tbody>${rows}</tbody></table>`:''}
+      <tbody>${rows}</tbody></table></div>`:''}
     ${s.limits?`<p class="limits"><strong>Where the analogy breaks.</strong> ${esc(s.limits)}</p>`:''}
     ${s.takeaway?`<p class="takeaway"><strong>Takeaway.</strong> ${esc(s.takeaway)}</p>`:''}
-    ${s.check&&s.check.q?`<div class="check"><p class="sh5">Quick check</p><p>${esc(s.check.q)}</p><ol>${opts}</ol>
-      <p class="answer"><strong>Answer.</strong> ${esc(ansLetter)}${ansText?` — ${esc(ansText)}.`:' .'}${why}</p></div>`:''}
-    ${teaser}
-  </section>`;
-}
-function scenarioHints(s, camp) {
-  const hints=[];
-  for (const [,why] of (s.forbidden||[])) { if (why) hints.push(why); }
-  for (const k of (s.rules||[])) {
-    const r=camp.RL[k];
-    if (r&&r.hint) hints.push(r.hint);
+    ${renderCheck(s)}
+    ${teaser}`;
+  const head=`<div class="story-kicker">Hinglish story</div><div class="story-title">${esc(s.title)}</div>`;
+  if (s.beats) {
+    const B=s.beats, beat=(k,label)=>`<div class="beat beat-${k}"><span class="beat-l">${label}</span><p>${inlineBold(B[k])}</p></div>`;
+    const frame=s.frame?`<p class="frame"><b>Problem:</b> ${esc(s.frame.problem)} <b>Idea:</b> ${esc(s.frame.idea)}</p>`:'';
+    const score=(s.scoreboard||[]).length?`<table class="score"><thead><tr><th>Scoreboard</th><th>Before</th><th>After</th></tr></thead><tbody>${s.scoreboard.map(([m,b,a])=>`<tr><td>${esc(m)}</td><td class="b">${esc(b)}</td><td class="a">${esc(a)}</td></tr>`).join('')}</tbody></table>`:'';
+    const diag=s.diagram?`<figure class="diagram sdfig">${storyDiagramSVG(s.diagram,{uid:'e'+s.id.replace(/[^a-z0-9]/gi,''),label:s.title+': before and after'})}<figcaption>Before → after</figcaption></figure>`:'';
+    return `<section class="story v2" id="story-${esc(s.id)}">
+      <div class="story-open">${head}${frame}${s.hook?`<blockquote class="hook"><p>${inlineBold(s.hook)}</p></blockquote>`:''}${beat('symptom','Symptom')}</div>
+      ${beat('measure','Measure')}${beat('cause','Cause')}
+      <div class="pause"><span class="beat-l">Pause: what would you do?</span><p>${esc(s.pause)}</p><p class="pause-n">Think for ten seconds, then read on.</p></div>
+      ${beat('fix','Fix')}${beat('tradeoff','Trade-off')}
+      <div class="keep">${score}${diag}</div>
+      ${tail}
+    </section>`;
   }
-  return [...new Set(hints)];
+  const paras=(s.paras||[]).map(p=>`<p>${inlineBold(p)}</p>`);
+  return `<section class="story" id="story-${esc(s.id)}">
+    <div class="story-open">${head}${s.hook?`<blockquote class="hook"><p>${inlineBold(s.hook)}</p></blockquote>`:''}${paras[0]||''}</div>
+    ${paras.slice(1).join('')}
+    ${tail}
+  </section>`;
 }
 function prettyStat(k){
   const map={QPS:'QPS',Latency:'Latency',ReadWrite:'Read/Write',Availability:'Availability',LCP:'LCP',INP:'INP',CLS:'CLS',bundle:'Bundle',offline:'Offline'};
   return map[k] || k.replace(/([a-z])([A-Z])/g,'$1 $2');
 }
-function renderScenario(s, camp, byId, track) {
+function renderScenario(s, camp, ctx, track, lead='') {
+  const {byId}=ctx;
   const badges = [
     `<span class="badge">${esc(s.tier||'')}</span>`,
     s.type==='incident'?'<span class="badge incident">Incident</span>':'',
@@ -432,39 +467,42 @@ function renderScenario(s, camp, byId, track) {
   const reqs=(s.reqs||[]).map(r=>`<li>${esc(r)}</li>`).join('');
   const required=(s.required||[]).map(t=>compName(t,camp));
   const forbidden=(s.forbidden||[]).map(([t])=>compName(t,camp));
-  const hints=scenarioHints(s,camp).map(h=>`<li>${esc(h)}</li>`).join('');
+  const hints=(s.tips||[]).map(h=>`<li>${esc(h)}</li>`).join('');
   const learn=((s.learn&&s.learn.concepts)||[]).map(id=>topicTitle(id,byId));
   let diagram='';
   if (track==='frontend' && camp.feSolutions[s.id]) diagram=renderDiagram(camp.feSolutions[s.id],'fe',camp,'Reference architecture');
   else if (camp.beSolutions[s.id]) diagram=renderDiagram(camp.beSolutions[s.id],'be',camp,'Reference architecture');
   const startDiag=s.start?renderDiagram(s.start,'start',camp,'Starting (broken) design'):'';
-  return `<article class="scenario" id="scenario-${esc(s.id)}">
-    ${mark('scenario-'+s.id)}
-    <header><div class="kicker">${badges}</div><h3>${esc(s.title)}</h3></header>
-    <p>${esc(s.brief)}</p>
+  return `<article class="scenario">
+    <div class="scenario-open">${lead}
+      <header id="scenario-${esc(s.id)}"><div class="kicker">${badges}</div><h3>${esc(s.title)}</h3></header>
+      <p>${esc(s.brief)}</p>
+    </div>
     ${stats}
-    ${reqs?`<p class="sh">Requirements</p><ul class="reqs">${reqs}</ul>`:''}
+    ${reqs?`<div class="keep"><p class="sh">Requirements</p><ul class="reqs">${reqs}</ul></div>`:''}
     ${required.length?`<p class="muted"><strong>Required components.</strong> ${esc(required.join(', '))}.</p>`:''}
     ${forbidden.length?`<p class="muted"><strong>Leave out.</strong> ${esc(forbidden.join(', '))}.</p>`:''}
     ${learn.length?`<p class="muted"><strong>Learn first.</strong> ${esc(learn.join(' · '))}.</p>`:''}
-    ${hints?`<p class="sh">Hints</p><ul class="hints">${hints}</ul>`:''}
+    ${hints?`<div class="keep"><p class="sh">Hints</p><ul class="hints">${hints}</ul></div>`:''}
     ${startDiag}
     ${s.model?`<div class="model"><p class="sh" style="margin-top:0">Reference design</p><p style="margin-bottom:0">${esc(s.model)}</p></div>`:''}
     ${diagram}
   </article>`;
 }
 function renderInterview(p, camp) {
-  const fn=((p.requirements&&p.requirements.functional)||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-  const nfn=((p.requirements&&p.requirements.nonFunctional)||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-  const good=(p.goodAnswerIncludes||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  const fn=li(p.requirements&&p.requirements.functional), nfn=li(p.requirements&&p.requirements.nonFunctional);
+  const good=li(p.goodAnswerIncludes), hints=li(p.hints);
   const blocks=p.suggestedBlocks||[];
   const diag=blocks.length?renderDiagram(blocks,'blocks',camp,'Suggested building blocks (left to right)'):'';
-  return `<article class="scenario" id="problem-${esc(p.id)}">
-    ${mark('problem-'+p.id)}
-    <header><div class="kicker"><span class="badge">Interview prompt</span></div><h3>${esc(p.title)}</h3></header>
-    ${fn?`<p class="sh">Functional requirements</p><ul class="reqs">${fn}</ul>`:''}
-    ${nfn?`<p class="sh">Non-functional requirements</p><ul class="reqs">${nfn}</ul>`:''}
-    ${good?`<p class="sh">A strong answer includes</p><ul class="reqs">${good}</ul>`:''}
+  return `<article class="scenario">
+    <div class="scenario-open">
+      <header id="problem-${esc(p.id)}"><div class="kicker"><span class="badge">Interview prompt</span></div><h3>${esc(p.title)}</h3></header>
+      ${fn?`<p class="sh">Functional requirements</p><ul class="reqs">${fn}</ul>`:''}
+    </div>
+    ${nfn?`<div class="keep"><p class="sh">Non-functional requirements</p><ul class="reqs">${nfn}</ul></div>`:''}
+    ${hints?`<div class="keep"><p class="sh">Hints</p><ul class="hints">${hints}</ul></div>`:''}
+    ${good?`<div class="keep"><p class="sh">A strong answer includes</p><ul class="reqs">${good}</ul></div>`:''}
     ${blocks.length?`<p class="muted"><strong>Suggested building blocks.</strong> ${esc(blocks.map(t=>compName(t,camp)).join(', '))}.</p>`:''}
     ${diag}
   </article>`;
@@ -472,21 +510,27 @@ function renderInterview(p, camp) {
 function tileRow(colors) {
   return `<div class="tiles">${colors.map(c=>`<div class="tile" style="background:${c}"></div>`).join('')}</div>`;
 }
-function coverageTable(heading, groups, storyById) {
-  let html=`<h3>${esc(heading)}</h3><table class="cov"><thead><tr><th>Topic</th><th>Module</th><th>Story</th></tr></thead><tbody>`;
-  for (const g of groups) {
-    for (const c of g.items) {
-      const has=storyById.has(c.id);
-      html += `<tr><td>${esc(c.title)}</td><td>${esc(g.label)}</td><td class="${has?'yes':'no'}">${has?'Yes':'—'}</td></tr>`;
-    }
+function coverageTable(heading, groups, ctx) {
+  const rows=[];
+  for (const g of groups) for (const c of g.items) {
+    const has=ctx.storyById.has(c.id);
+    const cell=has?'<td class="yes">Story</td>':c.canonical?`<td class="no">See ${esc(topicTitle(c.canonical,ctx.byId))}</td>`:(ctx.mini&&ctx.mini[c.id]?'<td class="no">Mini-analogy</td>':'<td class="no">—</td>');
+    rows.push(`<tr><td>${esc(c.title)}</td><td>${esc(g.label)}</td>${cell}</tr>`);
   }
-  return html+'</tbody></table>';
+  // The last rows go in a second, unbreakable table so a page never holds just one or two rows.
+  const tail=rows.splice(Math.max(0,rows.length-8));
+  const cols='<colgroup><col style="width:46%"><col style="width:34%"><col style="width:20%"></colgroup>';
+  return `<h3>${esc(heading)}</h3><table class="cov">${cols}<thead><tr><th>Topic</th><th>Module</th><th>Story</th></tr></thead><tbody>${rows.join('')}</tbody></table>`
+    + `<div class="keep"><table class="cov cont">${cols}<tbody>${tail.join('')}</tbody></table></div>`;
 }
-
-
-function buildInteriorHtml(data, tocPages) {
+function storyPara(meta) {
+  if (meta.v2) return `Where a Hinglish story exists, it follows the card. Stories use a running, original cast: Riya at Kulhad Labs in Pune, her mentor Naina di, and Bablu bhaiya at the chai tapri. Each one opens with a one-line Problem and Idea, then moves through five labelled beats: Symptom, Measure, Cause, Fix and Trade-off. A Pause box before the Fix asks what you would do. A before/after scoreboard and diagram show the change, followed by a Kya seekha? table, where the analogy breaks, a takeaway, and a quick check that also explains why the wrong answers are wrong. Topics without a story yet get a three-line mini-analogy instead, and some cards end with a short JavaScript snippet you can run.`;
+  return `Where a Hinglish story exists, it follows the card. Stories use a running, original cast: Riya at Kulhad Labs in Pune, her mentor Naina di, and Bablu bhaiya at the chai tapri. They end with a mapping table (Kya seekha?), a note on where the analogy breaks, a takeaway, and a quick check. Topics that do not have a story yet are printed with their standard card only.`;
+}
+function buildInteriorHtml(data, tocPages, refs) {
   const {backend, frontend, storyById, byId, syllabus, camp, meta} = data;
   const pg = (id) => (tocPages && tocPages[id]) ? String(tocPages[id]).padStart(3,'0') : '000';
+  const ctx = {byId, storyById, pg, refs, dupsByCanon:data.dupsByCanon, mini:data.mini, snippets:data.snippets};
   const toc=[];
   toc.push(tocRow('leaf','preface','How to use this book', pg('preface')));
   toc.push(tocRow('part','part-backend','Part I  ·  Backend System Design', pg('part-backend')));
@@ -513,9 +557,8 @@ function buildInteriorHtml(data, tocPages) {
   for (const [cat,label] of BACKEND_GROUPS) {
     const items=backend.filter(x=>x.category===cat);
     beChapters += `<section class="chapter" id="cat-${esc(cat)}">
-      ${mark('cat-'+cat)}
       <header class="chapter-head"><div class="kicker">Backend · ${items.length} topics</div><h2>${esc(label)}</h2></header>
-      ${items.map(c=>renderTopic(c, storyById.get(c.id),'Backend',byId)).join('\n')}
+      ${items.map(c=>renderTopic(c, storyById.get(c.id),'Backend',ctx)).join('\n')}
     </section>`;
   }
   let feChapters='';
@@ -523,13 +566,12 @@ function buildInteriorHtml(data, tocPages) {
     const ids=mod.topics.map(t=>'fsd-'+t.id.replace('.', '-'));
     const items=ids.map(id=>byId.get(id)).filter(Boolean);
     feChapters += `<section class="chapter" id="mod-${esc(mod.id)}">
-      ${mark('mod-'+mod.id)}
       <header class="chapter-head">
         <div class="kicker">Frontend · Module ${esc(String(mod.sectionNumber))} · Week ${esc(String(mod.week))} · ${items.length} topics</div>
         <h2>${esc(mod.title)}</h2>
         ${mod.summary?`<p class="sum">${esc(mod.summary)}</p>`:''}
       </header>
-      ${items.map(c=>renderTopic(c, storyById.get(c.id),'Frontend',byId)).join('\n')}
+      ${items.map(c=>renderTopic(c, storyById.get(c.id),'Frontend',ctx)).join('\n')}
     </section>`;
   }
   const beByTier=new Map();
@@ -538,20 +580,19 @@ function buildInteriorHtml(data, tocPages) {
   for (const [tier,items] of beByTier) {
     const note=tier==='Expert'
       ? `<p class="muted">The in-app campaign currently unlocks through Advanced. These Expert scenarios are included here as stretch problems.</p>` : '';
-    bePractice += `<h3>${esc(tier)}</h3>${note}${items.map(s=>renderScenario(s,camp,byId,'backend')).join('\n')}`;
+    bePractice += items.map((s,i)=>renderScenario(s,camp,ctx,'backend',i?'':`<h3 class="tier">${esc(tier)}</h3>${note}`)).join('\n');
   }
   const feByTier=new Map();
   for (const s of camp.frontend) { const k=s.tier||'Other'; if(!feByTier.has(k)) feByTier.set(k,[]); feByTier.get(k).push(s); }
   let fePractice='';
   for (const [tier,items] of feByTier) {
-    fePractice += `<h3>${esc(tier)}</h3>${items.map(s=>renderScenario(s,camp,byId,'frontend')).join('\n')}`;
+    fePractice += items.map((s,i)=>renderScenario(s,camp,ctx,'frontend',i?'':`<h3 class="tier">${esc(tier)}</h3>`)).join('\n');
   }
   const interview=(syllabus.practiceProblems||[]).map(pr=>renderInterview(pr,camp)).join('\n');
-  const cov = coverageTable('Backend', BACKEND_GROUPS.map(([cat,label])=>({label, items:backend.filter(c=>c.category===cat)})), storyById)
-    + coverageTable('Frontend', syllabus.modules.map(mod=>({label:mod.title, items:mod.topics.map(t=>byId.get('fsd-'+t.id.replace('.', '-'))).filter(Boolean)})), storyById);
+  const cov = coverageTable('Backend', BACKEND_GROUPS.map(([cat,label])=>({label, items:backend.filter(c=>c.category===cat)})), ctx)
+    + coverageTable('Frontend', syllabus.modules.map(mod=>({label:mod.title, items:mod.topics.map(t=>byId.get('fsd-'+t.id.replace('.', '-'))).filter(Boolean)})), ctx);
 
   const preface = `<section class="preface-page ragged" id="preface">
-    ${mark('preface')}
     <div class="kicker">Preface</div>
     <h1>How to use this book</h1>
     <p>SysDraw is a drag-and-drop system design workbook: you place real components on a canvas, wire them together, and get graded on story-driven scenarios. This book is the reading companion. It collects every concept card, every Hinglish story that has been written so far, and every practice problem in one place you can search, print, or reread offline.</p>
@@ -559,10 +600,10 @@ function buildInteriorHtml(data, tocPages) {
     <p><strong>Part I</strong> is the Backend System Design library — foundations, networking, data, scaling, distributed systems, and architecture patterns.</p>
     <p><strong>Part II</strong> is the Frontend System Design track, arranged in the same ten-module order as the in-app Learn guide.</p>
     <p><strong>Part III</strong> is practice: the Backend and Frontend campaign scenarios (briefs, requirements, hints, and a reference design) plus the interview-style frontend prompts from the syllabus.</p>
-    <p>Each topic opens with the standard definition you would see in the app: a short summary, when to use it, and the trade-offs. Where a Hinglish story exists, it follows immediately. Stories use a running, original cast — Riya at Kulhad Labs in Pune, her mentor Naina di, and Bablu bhaiya at the chai tapri — to make one idea concrete. They end with a mapping table (Kya seekha?), a note on where the analogy breaks, a takeaway, and a quick check. Topics that do not yet have a story are included with their standard definition only; new stories land in this PDF as they are written. The library is rebuilt weekly.</p>
-    <p>Read a chapter, then try the matching scenario in the app. Or flip it: get stuck on a design, jump to the concepts it lists, and come back.</p>
-    <p>This edition was generated from the SysDraw source data. The definitions and stories here are the same ones the site serves — not a parallel copy.</p>
-    <p style="margin-top:1.4em">— xdev200</p>
+    <p>Every topic card has the same shape in both tracks: a short summary, when to use it, the trade-offs as labelled pros and cons, and three to five related topics. Where a frontend card covers a topic that already has a full card elsewhere in the book (${meta.counts.dups} cards), it prints a short angle box and a page reference instead of repeating the definition, so the book has ${meta.counts.unique} unique topics across ${meta.counts.total} cards.</p>
+    <p>${storyPara(meta)}</p>
+    <div class="keep"><p>Read a chapter, then try the matching scenario in the app. Or flip it: get stuck on a design, jump to the concepts it lists, and come back.</p>
+    <p class="sign">— xdev200</p></div>
   </section>`;
 
   return `<!DOCTYPE html>
@@ -577,9 +618,8 @@ function buildInteriorHtml(data, tocPages) {
 </head>
 <body class="interior-body">
   <div class="interior-wrap">
-    <section class="half-title" id="half-title">${mark('half-title')}<h1>SysDraw</h1><p class="sub">The System Design Learning Guide</p></section>
+    <section class="half-title" id="half-title"><h1>SysDraw</h1><p class="sub">The System Design Learning Guide</p></section>
     <section class="title-page" id="title-page">
-      ${mark('title-page')}
       <div class="kicker">A SysDraw learning guide</div>
       <h1>SysDraw</h1>
       <p style="font-family:Fraunces,serif;font-size:16pt;margin:0 0 .2em">The System Design Learning Guide</p>
@@ -589,23 +629,20 @@ function buildInteriorHtml(data, tocPages) {
       <p class="ed">Edition ${esc(meta.date)} · build ${esc(meta.sha)}<br/>Updated weekly</p>
     </section>
     <section class="copyright" id="copyright">
-      ${mark('copyright')}
       <p>SysDraw: The System Design Learning Guide</p>
       <p>© 2026 xdev200. All rights reserved.</p>
       <p>Edition ${esc(meta.date)}, build ${esc(meta.sha)}. Updated weekly.</p>
-      <p>This edition compiles the SysDraw learning library: concept definitions, Hinglish stories, and practice problems. It is generated from the project source and may be regenerated at any time with <span style="font-family:'Source Sans Pro',sans-serif">node scripts/build-ebook.js</span>.</p>
+      <p>This edition collects the SysDraw learning library: concept definitions, Hinglish stories, and practice problems. A new edition is published weekly as stories are added.</p>
       <p>Published by xdev200.</p>
     </section>
     <section class="toc-page" id="toc">
-      ${mark('toc')}
       <div class="kicker">Contents</div>
       <h1>Table of contents</h1>
       <div class="toc">${toc.join('\n')}</div>
-      <p class="muted" style="margin-top:1.2em">Page numbers match the folio at the bottom of each page. The cover is unnumbered.</p>
+      <p class="muted" style="margin-top:1.2em">Page numbers refer to the number at the bottom of each page. The cover is unnumbered.</p>
     </section>
     ${preface}
     <section class="part-page" id="part-backend">
-      ${mark('part-backend')}
       <div class="num">Part I</div>
       <h1>Backend System Design</h1>
       <div class="part-intro"><p>These chapters are the backend vocabulary: the ideas you reach for when a design has to grow, stay up, or store something safely. Read them in order, or jump to the topic a scenario points you at. Where a Hinglish story is included, read that second — it is the same idea, told so it sticks.</p></div>
@@ -613,15 +650,13 @@ function buildInteriorHtml(data, tocPages) {
     </section>
     ${beChapters}
     <section class="part-page" id="part-frontend">
-      ${mark('part-frontend')}
       <div class="num">Part II</div>
       <h1>Frontend System Design</h1>
-      <div class="part-intro"><p>The frontend track follows the ten-module roadmap from the in-app Learn guide, starting with how the browser actually runs a page and ending with end-to-end design prompts. Each module opens with its syllabus summary, then the topics in order. Stories, when present, sit under the standard definition for that topic.</p></div>
+      <div class="part-intro"><p>The frontend track follows the ten-module roadmap from the in-app Learn guide, starting with how the browser actually runs a page and ending with end-to-end design prompts. Each module opens with its syllabus summary, then the topics in order. Where a frontend topic is the same idea as a backend card, you get a short frontend angle and a page reference instead of a second copy.</p></div>
       ${tileRow(['#2343D8','#E9A08A','#F1DBB5','#44D98A'])}
     </section>
     ${feChapters}
     <section class="part-page" id="part-practice">
-      ${mark('part-practice')}
       <div class="num">Part III</div>
       <h1>Practice Problems</h1>
       <div class="part-intro">
@@ -631,27 +666,23 @@ function buildInteriorHtml(data, tocPages) {
       ${tileRow(['#D9663E','#F1DBB5','#2343D8','#E9A08A'])}
     </section>
     <section class="chapter" id="prac-backend">
-      ${mark('prac-backend')}
       <header class="chapter-head"><div class="kicker">Part III</div><h2>Backend campaign</h2>
         <p class="sum">Twenty live scenarios, plus four Expert stretch problems. Tiers run from a single-server blog to multi-region and payments.</p></header>
       ${bePractice}
     </section>
     <section class="chapter" id="prac-frontend">
-      ${mark('prac-frontend')}
       <header class="chapter-head"><div class="kicker">Part III</div><h2>Frontend campaign</h2>
         <p class="sum">Fifteen live scenarios: feeds, uploads, search, chat, media, and collaborative editors. Targets are frontend-shaped — LCP, INP, CLS, bundle, offline.</p></header>
       ${fePractice}
     </section>
     <section class="chapter" id="prac-interview">
-      ${mark('prac-interview')}
       <header class="chapter-head"><div class="kicker">Part III</div><h2>Frontend interview prompts</h2>
         <p class="sum">Fifteen end-to-end design prompts from the frontend syllabus. Use them as timed drills: clarify requirements, sketch the blocks, then compare with the notes on a strong answer.</p></header>
       ${interview}
     </section>
     <section class="chapter appendix" id="appendix">
-      ${mark('appendix')}
       <header class="chapter-head"><div class="kicker">Appendix</div><h2>Coverage</h2>
-        <p class="sum">This edition includes ${meta.counts.stories} Hinglish stories out of ${meta.counts.total} topics. A check mark means a story is printed under that topic. The remaining stories are written on a weekly cadence and will appear in the next rebuild.</p></header>
+        <p class="sum">This edition has ${meta.counts.total} topic cards covering ${meta.counts.unique} unique topics: ${meta.counts.dups} frontend cards are short angles on a topic whose full card is elsewhere. ${meta.counts.storyUnique} of the ${meta.counts.unique} unique topics have a full Hinglish story${meta.counts.mini?`, and ${meta.counts.mini} more have a mini-analogy`:''}. New stories are added every week.</p></header>
       ${cov}
     </section>
   </div>
@@ -691,16 +722,9 @@ function footerTpl() {
   return `<div style="width:100%;font-size:8px;color:#7A6650;padding:0 0.62in 0 0.68in;font-family:'Source Sans Pro',sans-serif;display:flex;justify-content:space-between;margin:0;">
     <span>xdev200</span><span class="pageNumber"></span></div>`;
 }
-function extractPageMarks(pdfPath) {
-  const text = execFileSync('pdftotext', ['-layout','-enc','UTF-8',pdfPath,'-'], {encoding:'utf8', maxBuffer:80*1024*1024});
-  const pages = text.split('\f');
-  const map = {};
-  const re = /#MK:([a-zA-Z0-9._-]+)#/g;
-  pages.forEach((pg, i) => {
-    let m; re.lastIndex=0;
-    while ((m=re.exec(pg))) { if (map[m[1]]==null) map[m[1]]=i+1; }
-  });
-  return { map, pageCount: pages.length };
+// Page of every linked id (Chrome writes a named destination for each in-document link target).
+function readDests(pdfPath) {
+  return JSON.parse(execFileSync('python3', [path.join(__dirname,'ebook-dests.py'), pdfPath], {encoding:'utf8', maxBuffer:50*1024*1024}));
 }
 function pdfInfo(pdfPath) {
   const out = execFileSync('pdfinfo', [pdfPath], {encoding:'utf8'});
@@ -747,6 +771,30 @@ function assertIdsPresent(html, ids, errors) {
   if (missing.length) errors.push(`Missing topic ids in HTML (${missing.length}): ${missing.slice(0,8).join(', ')}`);
 }
 
+function loadStories() {
+  // data/stories.js is generated by build-stories.js (validated, quick-check options shuffled). Rebuild it first
+  // so the PDF and the web reader always print the same option order.
+  execFileSync(process.execPath, [path.join(__dirname,'build-stories.js')], {stdio:['ignore','ignore','inherit']});
+  const ctx={window:{}}; vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT,'data/stories.js'),'utf8'), ctx);
+  const d=ctx.window.SYSDRAW_STORIES;
+  return {stories:Object.values(d.stories||{}), mini:d.mini||{}};
+}
+const unescHtml=s=>s.replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+function printedRefs(html) {
+  const toc=[...html.matchAll(/<a class="toc-title" href="#([^"]+)">([^<]*)<\/a><span class="toc-dots"><\/span><span class="toc-pg" data-toc="[^"]+">(\d+)</g)].map(m=>({id:m[1],title:unescHtml(m[2]),printed:Number(m[3])}));
+  const xrefs=[...html.matchAll(/data-ref="([^"]+)">(\d+)</g)].map(m=>({id:m[1],printed:Number(m[2])}));
+  return {toc,xrefs};
+}
+function previewPng(name, pdfPage) {
+  const outPrefix=path.join(ROOT, name), dest=outPrefix+'.png';
+  for (const n of fs.readdirSync(ROOT)) if (n.startsWith(name+'-') && n.endsWith('.png')) fs.unlinkSync(path.join(ROOT,n));
+  execFileSync('pdftoppm',['-png','-r','130','-f',String(pdfPage),'-l',String(pdfPage),OUT_PDF,outPrefix]);
+  const found=fs.readdirSync(ROOT).filter(n=>n.startsWith(name+'-') && n.endsWith('.png'));
+  if (found.length) fs.renameSync(path.join(ROOT, found[0]), dest);
+  return path.relative(ROOT,dest);
+}
+
 async function main() {
   fs.mkdirSync(BUILD_DIR, {recursive:true});
   const date=editionDate();
@@ -754,22 +802,30 @@ async function main() {
   const concepts=readJson('data/concepts.json');
   const feConcepts=readJson('data/frontend-concepts.json');
   const syllabus=readJson('data/frontend-syllabus.json');
-  const storiesFile=readJson('data/stories.json');
+  const {stories, mini}=loadStories();
+  let snippets={};
+  if (fs.existsSync(path.join(ROOT,'data/snippets.json'))) snippets=readJson('data/snippets.json').snippets||{};
   const backend=concepts.concepts;
   const frontend=feConcepts.concepts;
-  const stories=storiesFile.stories||[];
   const storyById=new Map(stories.map(s=>[s.id,s]));
   const byId=new Map();
   for (const c of backend) byId.set(c.id,c);
   for (const c of frontend) byId.set(c.id,c);
+  const dupsByCanon=new Map();
+  for (const c of frontend) if (c.canonical) { if(!dupsByCanon.has(c.canonical)) dupsByCanon.set(c.canonical,[]); dupsByCanon.get(c.canonical).push(c); }
+  const dupIds=new Set(frontend.filter(c=>c.canonical).map(c=>c.id));
   const camp=loadCampaign();
   const counts={
     backend:backend.length, frontend:frontend.length,
     total:backend.length+frontend.length, stories:stories.length,
+    dups:dupIds.size, unique:backend.length+frontend.length-dupIds.size,
+    storyUnique:stories.filter(s=>!dupIds.has(s.id)).length,
+    mini:Object.keys(mini).filter(id=>!storyById.has(id)&&!dupIds.has(id)).length,
+    snippets:Object.keys(snippets).length,
     practice:camp.backend.length+camp.frontend.length+(syllabus.practiceProblems||[]).length
   };
-  const meta={date,sha,counts};
-  const data={backend,frontend,stories,storyById,byId,syllabus,camp,meta};
+  const meta={date,sha,counts,v2:stories.some(s=>s.beats)};
+  const data={backend,frontend,stories,storyById,byId,syllabus,camp,meta,dupsByCanon,mini,snippets};
   const allTopicIds=[...backend,...frontend].map(c=>c.id);
   const errors=[];
   let tocPages = {};
@@ -780,84 +836,99 @@ async function main() {
     args:['--no-sandbox','--font-render-hinting=none'],
     protocolTimeout:600000
   });
-
+  const coverPdf=path.join(BUILD_DIR,'cover.pdf');
+  const backPdf=path.join(BUILD_DIR,'back.pdf');
+  const interiorPdf=path.join(BUILD_DIR,'interior.pdf');
+  let html='', passes=0, printed=null;
   try {
-    const coverPdf=path.join(BUILD_DIR,'cover.pdf');
-    const backPdf=path.join(BUILD_DIR,'back.pdf');
-    const interiorPdf=path.join(BUILD_DIR,'interior.pdf');
     process.stdout.write('Rendering cover and back…\n');
     await htmlToPdf(browser, wrapBleedBook(coverArt(meta),'SysDraw cover'), coverPdf);
     await htmlToPdf(browser, wrapBleedBook(backCover(meta),'SysDraw back cover'), backPdf);
-
-    const interiorOpts={
-      headerFooter:true, headerTemplate:headerTpl(), footerTemplate:footerTpl(),
-      margin:MARGIN, outline:true
-    };
-    process.stdout.write('Rendering interior (pass 1, page map)…\n');
-    let html=buildInteriorHtml(data,null);
-    checkForbidden(html,'interior HTML',errors);
-    assertIdsPresent(html, allTopicIds, errors);
-    const storyCountInHtml=(html.match(/class="story"/g)||[]).length;
-    if (storyCountInHtml!==stories.length) errors.push(`Story blocks in HTML (${storyCountInHtml}) != stories.json (${stories.length})`);
-
-    await htmlToPdf(browser, html, interiorPdf, interiorOpts);
-    tocPages=extractPageMarks(interiorPdf).map;
-    const info1=pdfInfo(interiorPdf);
-    process.stdout.write(`  interior pages=${info1.pages}, marks=${Object.keys(tocPages).length}\n`);
-    if (info1.pages<1) errors.push('Interior page count is 0');
-    const needed=['preface','part-backend','part-frontend','part-practice','toc','appendix', ...allTopicIds.map(id=>'topic-'+id)];
-    const missingMarks=needed.filter(id=>tocPages[id]==null);
-    if (missingMarks.length) process.stderr.write(`  warning: missing ${missingMarks.length} page marks (e.g. ${missingMarks.slice(0,5).join(', ')})\n`);
-
-    process.stdout.write('Rendering interior (pass 2, TOC page numbers)…\n');
-    INCLUDE_MARKS = false;
-    html = buildInteriorHtml(data, tocPages);
-    await htmlToPdf(browser, html, interiorPdf, interiorOpts);
-    // Marks are omitted from the published file; keep the pass-1 page map.
-
-    const outline=buildOutline(data, tocPages);
-    const outlinePath=path.join(BUILD_DIR,'outline.json');
-    const metaPath=path.join(BUILD_DIR,'meta.json');
-    fs.writeFileSync(outlinePath, JSON.stringify(outline,null,2));
-    fs.writeFileSync(metaPath, JSON.stringify(meta,null,2));
-    process.stdout.write('Merging cover, interior, back, and bookmarks…\n');
-    execFileSync('python3', [path.join(__dirname,'ebook-merge.py'), coverPdf, interiorPdf, backPdf, OUT_PDF, outlinePath, metaPath], {stdio:'inherit'});
+    const interiorOpts={ headerFooter:true, headerTemplate:headerTpl(), footerTemplate:footerTpl(), margin:MARGIN, outline:true };
+    // Render, read the real page of every TOC target and cross-reference from the PDF's named destinations,
+    // re-render with those numbers, and repeat until the printed numbers match the pages they point to.
+    for (passes=1; passes<=6; passes++) {
+      html=buildInteriorHtml(data,tocPages,[]);
+      await htmlToPdf(browser, html, interiorPdf, interiorOpts);
+      const dests=readDests(interiorPdf), map={};
+      for (const [k,[folio]] of Object.entries(dests)) map[k]=folio;
+      printed=printedRefs(html);
+      const stale=[...printed.toc,...printed.xrefs].filter(r=>map[r.id]!==r.printed);
+      process.stdout.write(`  pass ${passes}: pages=${pdfInfo(interiorPdf).pages}, links=${Object.keys(map).length}, numbers off=${stale.length}\n`);
+      tocPages=map;
+      if (!stale.length) break;
+    }
   } finally {
     await browser.close();
   }
+  checkForbidden(html,'interior HTML',errors);
+  assertIdsPresent(html, allTopicIds, errors);
+  const storyCountInHtml=(html.match(/<section class="story[ "]/g)||[]).length;
+  if (storyCountInHtml!==stories.length) errors.push(`Story blocks in HTML (${storyCountInHtml}) != stories (${stories.length})`);
+
+  // ---- Checks on the final interior ----
+  const pages=pageTexts(interiorPdf);
+  const dests=readDests(interiorPdf);
+  const tocMismatch=[...printed.toc,...printed.xrefs].filter(r=>!dests[r.id]||dests[r.id][0]!==r.printed);
+  const tocFolios=[...new Set(pages.map((p,i)=>i+1).filter(f=>f<=12&&contentLines(pages[f-1]).some(l=>/\s\d{3}$/.test(l))))];
+  const tocText=tocNumbers(interiorPdf,tocFolios);
+  const seqOk=tocText.length===printed.toc.length&&tocText.every((n,i)=>n===printed.toc[i].printed);
+  const notOnPage=printed.toc.filter(r=>dests[r.id]&&!titleOnPage(pages,dests[r.id][0],r.title));
+  if (tocMismatch.length) errors.push(`TOC/cross-reference numbers off (${tocMismatch.length}): ${tocMismatch.slice(0,5).map(r=>`${r.id} printed ${r.printed} actual ${dests[r.id]&&dests[r.id][0]}`).join('; ')}`);
+  if (!seqOk) errors.push(`TOC text numbers (${tocText.length}) do not match the TOC entries (${printed.toc.length})`);
+  if (notOnPage.length) errors.push(`TOC headings not found on their page (${notOnPage.length}): ${notOnPage.slice(0,5).map(r=>r.title+' p'+dests[r.id][0]).join('; ')}`);
+  const headingList=[...allTopicIds.map(id=>byId.get(id).title), ...stories.map(s=>s.title), ...camp.backend.map(s=>s.title), ...camp.frontend.map(s=>s.title),
+    ...(syllabus.practiceProblems||[]).map(p=>p.title), ...syllabus.modules.map(m=>m.title), ...BACKEND_GROUPS.map(g=>g[1])];
+  const halfTitle=pages.findIndex(p=>/The System Design Learning Guide/.test(contentLines(p).join(' '))&&contentLines(p).join(' ').split(/\s+/).length<12)+1;
+  const layout=scan(interiorPdf,{headings:headingList,allowNearEmpty:[halfTitle]});
+  if (layout.orphans.length) errors.push(`Pages ending in a heading or tag (${layout.orphans.length}): ${layout.orphans.slice(0,6).map(o=>`p${o.folio} "${o.last}"`).join('; ')}`);
+  if (layout.nearEmpty.length) errors.push(`Near-empty pages (${layout.nearEmpty.length}): ${layout.nearEmpty.slice(0,6).map(o=>`p${o.folio} (${o.words} words) ${o.text}`).join('; ')}`);
+
+  const findFolio=re=>pages.findIndex(p=>re.test(contentLines(p).join(' ')))+1;
+  const extra={'title-page':findFolio(/by\s+xdev200/), toc:findFolio(/Table of contents/)};
+  const outline=buildOutline(data, {...tocPages, ...extra});
+  const outlinePath=path.join(BUILD_DIR,'outline.json');
+  const metaPath=path.join(BUILD_DIR,'meta.json');
+  fs.writeFileSync(outlinePath, JSON.stringify(outline,null,2));
+  fs.writeFileSync(metaPath, JSON.stringify(meta,null,2));
+  process.stdout.write('Merging cover, interior, back, and bookmarks…\n');
+  execFileSync('python3', [path.join(__dirname,'ebook-merge.py'), coverPdf, interiorPdf, backPdf, OUT_PDF, outlinePath, metaPath], {stdio:'inherit'});
 
   const info=pdfInfo(OUT_PDF);
   const stat=fs.statSync(OUT_PDF);
   const text=execFileSync('pdftotext',['-enc','UTF-8',OUT_PDF,'-'],{encoding:'utf8',maxBuffer:80*1024*1024});
   checkForbidden(text,'PDF text',errors);
-  if (info.pages<1) errors.push('Merged page count is 0');
+  for (const leak of [/node scripts\//, /build-ebook/, /not a parallel copy/, /stories\.json/]) if (leak.test(text)) errors.push(`Reader-facing text contains build/internal wording: ${leak}`);
+  if (/\bstrictens\b/.test(text)) errors.push('Typo "strictens" is back');
   const storyHits=stories.filter(s=>text.includes(s.title)).length;
   if (storyHits!==stories.length) errors.push(`PDF text contains ${storyHits} of ${stories.length} story titles`);
   const missingInPdf=allTopicIds.filter(id=>!text.includes(byId.get(id).title));
   if (missingInPdf.length) errors.push(`PDF text missing ${missingInPdf.length} topic titles, e.g. ${missingInPdf.slice(0,5).join(', ')}`);
 
-  const pdfPage = (id, fb) => (tocPages[id] || fb) + 1; // cover is page 1
-  const specs=[
-    {name:'ebook-preview-cover', page:1},
-    {name:'ebook-preview-toc', page:pdfPage('toc',4)},
-    {name:'ebook-preview-story', page:pdfPage('story-load-balancer', pdfPage('topic-load-balancer',20))},
-    {name:'ebook-preview-practice', page:pdfPage('scenario-b1',200)}
+  // Quick check labels: options and answers both use letters.
+  const checks=(html.match(/<div class="check">/g)||[]).length, lettered=(html.match(/<strong>Answer: [A-C]\.<\/strong>/g)||[]).length;
+  if (checks!==lettered) errors.push(`Quick checks with letter answers: ${lettered}/${checks}`);
+  const dist={A:0,B:0,C:0}; for (const s of stories) if (s.check) dist[LETTERS[s.check.answer]]++;
+
+  const pdfPage = id => (dests[id]?dests[id][0]:1) + 1; // cover is PDF page 1
+  const v2=stories.find(s=>s.beats);
+  const storyFolio = s => findFolio(new RegExp(s.title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+  const previews=[
+    previewPng('ebook-preview-cover',1),
+    previewPng('ebook-preview-toc',extra.toc+1),
+    previewPng('ebook-preview-story',(v2?storyFolio(v2):storyFolio(storyById.get('load-balancer')||stories[0]))+1),
+    previewPng('ebook-preview-frontend',pdfPage('topic-fsd-07-04')),
+    previewPng('ebook-preview-practice',pdfPage('scenario-b3'))
   ];
-  for (const spec of specs) {
-    const outPrefix=path.join(ROOT, spec.name);
-    const dest=outPrefix+'.png';
-    for (const n of fs.readdirSync(ROOT)) {
-      if (n.startsWith(spec.name) && n.endsWith('.png')) fs.unlinkSync(path.join(ROOT,n));
-    }
-    execFileSync('pdftoppm',['-png','-r','130','-f',String(spec.page),'-l',String(spec.page),OUT_PDF,outPrefix]);
-    const found=fs.readdirSync(ROOT).filter(n=>n.startsWith(spec.name) && n.endsWith('.png') && n!==spec.name+'.png');
-    if (found.length) fs.renameSync(path.join(ROOT, found[0]), dest);
-  }
 
   const report={
-    pdf:path.relative(ROOT,OUT_PDF), pages:info.pages, pageSize:info.size,
-    bytes:stat.size, stories:stories.length, topics:counts.total,
-    practice:counts.practice, edition:date, sha, errors
+    pdf:path.relative(ROOT,OUT_PDF), pages:info.pages, pageSize:info.size, bytes:stat.size,
+    cards:counts.total, uniqueTopics:counts.unique, duplicateCards:counts.dups,
+    stories:stories.length, storiesV2:stories.filter(s=>s.beats).length, miniAnalogies:counts.mini, snippets:counts.snippets,
+    practice:counts.practice, quickCheckAnswers:dist,
+    tocEntries:printed.toc.length, crossRefs:printed.xrefs.length, tocPasses:passes, tocMismatches:tocMismatch.length,
+    orphans:layout.orphans.length, nearEmptyPages:layout.nearEmpty.length,
+    previews, edition:date, sha, errors
   };
   fs.writeFileSync(path.join(BUILD_DIR,'report.json'), JSON.stringify(report,null,2));
   console.log(JSON.stringify(report,null,2));

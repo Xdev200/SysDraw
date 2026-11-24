@@ -1073,7 +1073,7 @@
         {
           "id": "06.05",
           "title": "Content Security Policy (CSP)",
-          "summary": "CSP is an HTTP header (or meta) that restricts where scripts, styles, and other resources may load from. It is a strong second line against XSS when it disallows unsafe-inline and strictens script sources.",
+          "summary": "CSP is an HTTP header (or meta) that restricts where scripts, styles, and other resources may load from. It is a strong second line against XSS when it disallows unsafe-inline and tightens script sources.",
           "tradeoffs": [
             "A strict CSP (nonces or hashes, no unsafe-inline) meaningfully contains XSS, but it takes work to retrofit third-party scripts and inline handlers.",
             "A loose CSP with unsafe-inline and wildcards is easy to ship and offers little protection."
@@ -1510,6 +1510,11 @@
         "upload-service",
         "cdn",
         "presence-service"
+      ],
+      "hints": [
+        "Start with the message list: virtualize it and page history with a cursor.",
+        "Model every message's states (pending, delivered, read, failed) and make retries idempotent with a client id.",
+        "Explain reconnect: how the socket resumes and how missed messages are fetched."
       ]
     },
     {
@@ -1554,6 +1559,11 @@
         "analytics",
         "feature-flags",
         "auth-service"
+      ],
+      "hints": [
+        "Say why cursor pagination beats offset for a feed that keeps inserting posts.",
+        "Reserve media aspect ratios and use an image CDN with srcset.",
+        "Prioritize the first few images and lazy-load the rest."
       ]
     },
     {
@@ -1598,6 +1608,11 @@
         "auth-service",
         "image-cdn",
         "edge-functions"
+      ],
+      "hints": [
+        "Keep the player independent of slower page data like comments and recommendations.",
+        "Explain adaptive bitrate and how startup quality is chosen.",
+        "Video segments come from a CDN with signed or authorized URLs."
       ]
     },
     {
@@ -1642,6 +1657,11 @@
         "state-store",
         "analytics",
         "feature-flags"
+      ],
+      "hints": [
+        "Decide how catalog pages render (SSR, edge or CSR) and what is cacheable per profile.",
+        "Virtualize rows and preload only the hero image.",
+        "Treat the profile as part of every cache key."
       ]
     },
     {
@@ -1686,6 +1706,11 @@
         "client-cache",
         "bff",
         "object-storage"
+      ],
+      "hints": [
+        "Pick a conflict model (OT or CRDT) and say why, including the server's role.",
+        "Edits apply locally first; remote operations merge in.",
+        "Presence and cursors are separate from the document and can be lossy."
       ]
     },
     {
@@ -1730,6 +1755,11 @@
         "state-store",
         "client-cache",
         "auth-service"
+      ],
+      "hints": [
+        "Use cursor pagination and decide what happens when new posts arrive while the user is scrolled down.",
+        "Explain fan-out on write vs read from the client's view: timeline API shape and freshness.",
+        "Virtualize the timeline and keep a shareable URL per post."
       ]
     },
     {
@@ -1771,6 +1801,11 @@
         "analytics",
         "origin-cache",
         "auth-service"
+      ],
+      "hints": [
+        "Debounce typeahead, cancel stale requests and dedupe identical in-flight prefixes.",
+        "Cache popular queries at the BFF or edge, with cache keys that keep personalization private.",
+        "Keep the query in the URL for sharing and back navigation."
       ]
     },
     {
@@ -1817,6 +1852,11 @@
         "origin-cache",
         "feature-flags",
         "analytics"
+      ],
+      "hints": [
+        "Render product and listing pages with SSR or SSG/ISR, and say how price and stock stay fresh.",
+        "Keep filters, sort and page in the URL.",
+        "The cart is authoritative on the server; checkout re-validates before charging."
       ]
     },
     {
@@ -1860,6 +1900,11 @@
         "object-storage",
         "presence-service",
         "upload-service"
+      ],
+      "hints": [
+        "Give each message a client id so retries never double-post.",
+        "Show optimistic send with receipts and a visible retry.",
+        "Paginate history with a cursor and plan the socket lifecycle (reconnect, resume)."
       ]
     },
     {
@@ -1903,6 +1948,11 @@
         "auth-service",
         "state-store",
         "analytics"
+      ],
+      "hints": [
+        "The inbox is durable, toasts are ephemeral, and the badge is a derived unread count.",
+        "Define aggregation rules (\"5 people liked your post\") and how they collapse in the UI.",
+        "Explain delivery: WebSocket or SSE when open, push through a service worker when closed."
       ]
     },
     {
@@ -1944,6 +1994,11 @@
         "web-worker",
         "auth-service",
         "analytics"
+      ],
+      "hints": [
+        "Pick the transport by direction and frequency: polling, SSE or WebSocket.",
+        "Down-sample and aggregate; subscribe per widget instead of one firehose.",
+        "Render many points on canvas and keep heavy parsing off the main thread."
       ]
     },
     {
@@ -1985,6 +2040,11 @@
         "analytics",
         "bff",
         "edge-functions"
+      ],
+      "hints": [
+        "Use segmented streaming (HLS or DASH) with an ABR decision on the client.",
+        "Explain buffering, startup quality and how seek is served from the CDN.",
+        "Authorize media URLs and say what happens when a token expires mid-playback."
       ]
     },
     {
@@ -2028,6 +2088,11 @@
         "auth-service",
         "bff",
         "analytics"
+      ],
+      "hints": [
+        "Upload directly to storage with signed URLs, not through your app server.",
+        "Use a chunked, resumable protocol with a stable upload id and checksums.",
+        "Limit concurrency and support pause, cancel and retry per chunk."
       ]
     },
     {
@@ -2067,6 +2132,11 @@
         "image-cdn",
         "state-store",
         "analytics"
+      ],
+      "hints": [
+        "Explain why cursor pagination avoids skipped or repeated items.",
+        "Virtualize with estimated heights and a plan for variable-size items.",
+        "Prefetch the next page near the viewport and restore scroll position on back."
       ]
     },
     {
@@ -2110,6 +2180,11 @@
         "object-storage",
         "cdn",
         "web-worker"
+      ],
+      "hints": [
+        "Choose a sync model (CRDT or operation log) and how conflicts on one object resolve.",
+        "Send incremental ops, plus compacted snapshots for late joiners.",
+        "Keep live cursors as ephemeral presence, separate from the document."
       ]
     }
   ],

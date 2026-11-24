@@ -204,6 +204,8 @@ body.track-frontend{--pal-w:240px}
 .rdsoon{text-align:center;background:#fff;border:3px solid var(--ink);border-radius:90px 90px 18px 18px;padding:40px 24px 28px;box-shadow:6px 6px 0 var(--ink)}.rdsoon svg{width:130px;height:98px}.rdsoon h2{margin:10px 0 6px;color:var(--ink)}.rdsoon p{max-width:46ch;margin:0 auto 16px}
 .rdpager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;padding-top:18px;border-top:3px dashed #cfc5b0}
 .rdpager button{display:flex;flex-direction:column;gap:2px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:10px 14px;white-space:normal;text-align:left;box-shadow:3px 3px 0 var(--ink);min-width:0}.rdpager .rdnext{grid-column:2;text-align:right}.rdpager small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--mut)}.rdpager b{font-size:15px;line-height:1.35}.rdpager button:hover{background:var(--salmon)}
+.rdangle{margin:18px 0 8px;background:#DDE3FB;border:2.5px solid var(--ink);border-radius:14px;padding:12px 16px;box-shadow:4px 4px 0 var(--ink)}.rdangle b{font-size:12.5px;text-transform:uppercase;letter-spacing:.9px;color:var(--cobalt)}.rdangle p{margin:6px 0 10px;font-size:17px}
+.rdalso{margin-top:14px!important;font-size:15px;color:var(--mut)}
 .gfull{font-size:12px!important;padding:3px 9px!important;border-radius:14px!important}
 body.reading #toasts{z-index:75}
 @media (max-width:768px){.rdtop{padding:8px 12px;gap:8px}.rdcrumb{order:3;flex-basis:100%}.rdtabs{order:2;margin-left:auto}.rdtabs button{padding:6px 9px;font-size:13px}

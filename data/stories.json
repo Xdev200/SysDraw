@@ -175,7 +175,7 @@
     "Riya ke chacha Mumbai mein dabbawala the. Unhone bataya: 'Ek aadmi saare dabbe nahi uthata. Har dabbe pe area ka code hota hai. Andheri wale dabbe ek team, Dadar wale doosri team. Har team sirf apna hissa sambhalti hai.'",
     "Naina di boli: 'Yeh hai **sharding**. Data ko kai databases mein baanto, jinhe **shards** kehte hain. Kaunsi row kis shard mein jayegi, yeh tay karti hai **shard key**, jaise dabbe ka area code. Har shard sirf apne hisse ke reads aur writes sambhalta hai.'",
     "Pehle Riya ne city ko shard key socha. Naina di ne roka: 'Mumbai ke orders sabse zyada hain, woh ek shard pe dher ho jayenge. Isse **hotspot** kehte hain.' Riya ne user_id ka hash shard key banaya. Load chaar machines mein barabar batt gaya, aur write latency 900ms se 120ms.",
-    "Ek catch bacha: 'saare shehron ka total revenue' jaisi query ab har shard se data maangti hai. Aisi **cross-shard query** mehngi hai. Isliye sharding tab karo jab replication, indexing aur bada machine sab try ho chuke hon."
+    "Ek catch bacha: 'saare shehron ka total revenue' jaisi query ab har shard se data maangti hai. Aisi **cross-shard query** mehengi hai. Isliye sharding tab karo jab replication, indexing aur bada machine sab try ho chuke hon."
    ],
    "kyaSeekha": [
     [
@@ -196,7 +196,7 @@
     [
      "Poore sheher ka hisaab",
      "Cross-shard query",
-     "Sab shards se data, mehnga"
+     "Sab shards se data, mehenga"
     ],
     [
      "Ek aadmi saare dabbe nahi uthata",
@@ -559,7 +559,7 @@
     "Riya ne dekha: 60 blog posts, sab ke liye wahi HTML, har visitor ke liye wahi. Phir bhi server har request pe template chalata, database se post laata aur page jodta. 40,000 requests matlab 40,000 baar ek hi kaam.",
     "Naina di ne Bablu bhaiya ki beti ki shaadi yaad dilayi: 'Card har mehmaan ke aane pe gate pe haath se likhe the kya? Nahi. Press mein ek baar 500 chhape, phir bas baant diye. Jab content pehle se pata ho, toh pehle se bana lo.'",
     "'Yeh hai **SSG**, yaani **Static Site Generation**. **Build time** pe har page ka HTML ek baar banta hai, aur phir **static files** ki tarah **CDN** se serve hota hai. Koi server render nahi, koi database call nahi. Files sasti, fast aur cache karna aasaan.'",
-    "Riya ne blog SSG pe daala. Pehla byte 900ms se 60ms, aur server ka bill lagbhag zero, kyunki CDN hi sab sambhaal raha tha. Viral post aaye ya na aaye, farak nahi padta.",
+    "Riya ne blog SSG pe daala. Pehla byte 900ms se 60ms, aur server ka bill lagbhag zero, kyunki CDN hi sab sambhal raha tha. Viral post aaye ya na aaye, farak nahi padta.",
     "Phir galti hui. Usne menu page bhi SSG kar diya, jismein chai ki price thi. Price badli, par site pe purani price tab tak dikhti rahi jab tak agla build nahi chala. Card chhap gaya toh chhap gaya! Fix: menu ki price browser mein API se fetch karo, baaki page static rakho. Naina di ne ek aur warning di: 'Agar 20,000 pages ho gaye, toh har build ghanta lega. Tab hybrid socho.'"
    ],
    "kyaSeekha": [
@@ -1273,7 +1273,7 @@
    "paras": [
     "Abhi ek app server tha, ek database, aur peak pe 500 orders per ghanta. Riya ka plan tha 12 microservices, sharding aur ek naya message system. Teen hafte ka kaam, aur fest chaar hafte mein.",
     "Bablu bhaiya Ganpati ke dino mein yahi karte hain. Bheed 10 guna, toh woh do aur stove lagaate hain, do helper bulaate hain. Tapri todke naya restaurant nahi banaate. Par ek baar ek hi galla tha jahan sab paise dete, aur wahi line ka bottleneck ban gaya. Doosra galla lagaya, line chal padi.",
-    "Naina di boli: 'Yeh hai **scalability**: system ki woh khoobi ki zyada users, data ya traffic aaye toh tum **resources add** karke sambhaal lo, bina redesign ke. Pehle **measure** karo, phir optimise. Aur utne scale ke liye design karo jo agle 1-2 saal mein sach mein aayega.'",
+    "Naina di boli: 'Yeh hai **scalability**: system ki woh khoobi ki zyada users, data ya traffic aaye toh tum **resources add** karke sambhal lo, bina redesign ke. Pehle **measure** karo, phir optimise. Aur utne scale ke liye design karo jo agle 1-2 saal mein sach mein aayega.'",
     "Riya ne **load test** chalaya. 1,200 orders per ghante pe system toot gaya. Do wajah nikli: orders table pe ek query bina index ke, aur login session server ki memory mein, isliye doosra server add hi nahi ho sakta tha. Index lagaya, sessions shared store mein daale, doosra server load balancer ke peeche lagaya. Load test: 6,000 orders per ghanta, aaram se.",
     "Microservices ka plan ruk gaya. Naina di ne samjhaaya: 'Scale ka fayda hai, par har naya hissa debugging aur complexity badhata hai. Jo scale kabhi aaya hi nahi, uske liye bana system paisa aur time khaata hai.' Fest mein peak 4,800 orders per ghanta aaya, aur system 55% CPU pe tha."
    ],
@@ -1300,7 +1300,7 @@
     ]
    ],
    "limits": "Tapri mein helper badhane se kaam seedha badhta hai; software mein zyada servers aksar database ya shared state pe naye bottleneck dikhate hain.",
-   "takeaway": "Scalability matlab resources add karke growth sambhaalna bina redesign ke; pehle measure karo, over-engineering mat karo.",
+   "takeaway": "Scalability matlab resources add karke growth sambhalna bina redesign ke; pehle measure karo, over-engineering mat karo.",
    "check": {
     "q": "Traffic 10 guna hone wala hai. Sabse pehla kadam?",
     "options": [
@@ -1775,7 +1775,7 @@
     "Bablu bhaiya har subah chaaron stove jalaake dekhte hain. Sirf cylinder juda hai, yeh kaafi nahi; flame neeli aur barabar honi chahiye. Ek stove ki flame peeli ho, toh usko side mein, aur baaki teen pe kaam.",
     "Naina di boli: 'Yeh hai **health checks**: har server se automatic sawaal, tum theek ho? Load balancer ya orchestrator sirf healthy instances ko traffic bhejta hai, aur kharab ko replace karta hai. Do tarah ke: **liveness**, process zinda hai ya nahi, simple rakho. **Readiness**, kya yeh sach mein traffic serve kar sakta hai.'",
     "Riya ne /ready endpoint banaya jo disk space aur apna local cache check karta. Har 10 second check, lagatar 3 fail toh server bahar. Detection do ghante se 30 second.",
-    "Phir galti: usne readiness mein payment provider aur SMS service bhi daal di, 'deep check better hai'. Ek din SMS provider 2 minute down, aur chaaron servers ek saath unhealthy, load balancer ne sab hata diye. Poora app band! Fix: readiness sirf apni zaroori cheezein check kare. Bahar ki dependency ki galti ko app degrade karke sambhaale, server hata ke nahi."
+    "Phir galti: usne readiness mein payment provider aur SMS service bhi daal di, 'deep check better hai'. Ek din SMS provider 2 minute down, aur chaaron servers ek saath unhealthy, load balancer ne sab hata diye. Poora app band! Fix: readiness sirf apni zaroori cheezein check kare. Bahar ki dependency ki galti ko app degrade karke sambhale, server hata ke nahi."
    ],
    "kyaSeekha": [
     [
@@ -1967,18 +1967,18 @@
     "why": "Same key se server pehchaanta hai ki yeh wahi operation hai aur dobara charge nahi karta."
    },
    "teaser": {
-    "text": "Sale mein order events 3,000 per second aa rahe hain, par receipt worker sirf 500 sambhaal sakta hai. Beech ka buffer phool raha hai. Kab tak?",
+    "text": "Sale mein order events 3,000 per second aa rahe hain, par receipt worker sirf 500 sambhal sakta hai. Beech ka buffer phool raha hai. Kab tak?",
     "next": "backpressure"
    }
   },
   {
    "id": "backpressure",
    "title": "Kulhad dhone ki rack",
-   "hook": "Sale ki raat Kulhad Labs ka order system 3,000 events per second bhej raha tha. Email-receipt worker sirf 500 per second sambhaal paata. Har 20 minute worker ki memory 8GB tak jaati, crash, aur buffer ke saare events gayab. Producer ko 'dheere' kaun bole?",
+   "hook": "Sale ki raat Kulhad Labs ka order system 3,000 events per second bhej raha tha. Email-receipt worker sirf 500 per second sambhal paata. Har 20 minute worker ki memory 8GB tak jaati, crash, aur buffer ke saare events gayab. Producer ko 'dheere' kaun bole?",
    "paras": [
     "Worker ke andar ek in-memory list thi jismein events jama hote. Uski koi limit nahi thi. Har second 2,500 events extra jud rahe the, aur list badhti rehti jab tak memory khatam.",
     "Bablu bhaiya ki tapri pe Raju kulhad dhota hai, 20 per minute. Ek din Bablu bhaiya 60 per minute bhejte rahe. Jhoothe kulhadon ka dher itna uncha hua ki gir ke toot gaya. Ab niyam hai: dhone ki rack mein sirf 30 jagah. Rack bhari, toh Bablu bhaiya rukte hain ya customer ko thoda wait karwaate hain.",
-    "Naina di boli: 'Yeh hai **backpressure**: slow **consumer** ka fast **producer** ko signal ki dheere chalo, taaki kaam jama hoke memory na udaaye. Tareeke: **bounded queue**, jo bhar jaaye toh producer ruke ya reject paaye; ya **pull-based** consumer, jo sirf utna maange jitna sambhaal sake.'",
+    "Naina di boli: 'Yeh hai **backpressure**: slow **consumer** ka fast **producer** ko signal ki dheere chalo, taaki kaam jama hoke memory na udaaye. Tareeke: **bounded queue**, jo bhar jaaye toh producer ruke ya reject paaye; ya **pull-based** consumer, jo sirf utna maange jitna sambhal sake.'",
     "Riya ne worker ki queue 10,000 pe bounded ki. Worker crash band. Par ab API gateway ki memory badhne lagi! Gateway ke paas apna unbounded buffer tha, dher bas aage khisak gaya. Naina di: 'Backpressure end-to-end chahiye. Ek bhi unbounded buffer sab tod deta hai.'",
     "Fix: har hop pe bounded buffer, gateway bhar jaaye toh clients ko 503 with Retry-After, aur payment events ki queue receipts se alag aur priority pe. Memory 8GB crash se steady 600MB, receipts 2 minute late par koi event nahi khoya. Trade-off: load ke time kuch requests delay ya reject hoti hain, par yeh khule mein dikhta hai."
    ],
@@ -2435,7 +2435,7 @@
     "Shaadi ki catering mein Bablu bhaiya ne dekha: 200 tables, har table pe alag waiter rakhna mehenga. Unhone ek supervisor beech mein khada kiya. Koi bhi table haath uthaye, supervisor table number dekh ke waiter bhejta. Nayi table lagi toh kuch karna nahi; supervisor pehle se khada hai.",
     "Naina di boli: 'Yeh hai **event delegation**. Ek listener **parent** pe, jaise list ke `<ul>` pe. Click **bubble** hoke wahan aata hai, aur `event.target` se pata chalta hai kis row ka button tha. Aaj ke aur aane wale, dono tarah ke children cover ho jaate hain.'",
     "Riya ne list pe ek listener lagaya: `const btn = e.target.closest('[data-reorder]'); if (!btn) return;`. 2,000 listeners se 1. Page load 900ms se 350ms, aur infinite scroll ke naye buttons bhi turant chalne lage.",
-    "Pehle Riya ne sirf `e.target.tagName === 'BUTTON'` check kiya. Button ke andar icon pe click hota toh target `<svg>` aata, aur click ignore ho jaata. Fix: `closest()` se upar dhundho. Aur `focus` jaise events bubble nahi karte; unke liye `focusin`. Trade-off: delegation badi lists ke liye scale karta hai, per-item listeners chhoti lists mein zyada seedhe hain."
+    "Pehle Riya ne sirf `e.target.tagName === 'BUTTON'` check kiya. Button ke andar icon pe click hota toh target `<svg>` aata, aur click ignore ho jaata. Fix: `closest()` se upar dhoondho. Aur `focus` jaise events bubble nahi karte; unke liye `focusin`. Trade-off: delegation badi lists ke liye scale karta hai, per-item listeners chhoti lists mein zyada seedhe hain."
    ],
    "kyaSeekha": [
     [
@@ -2961,7 +2961,7 @@
     [
      "Exchange se poochna",
      "Resolver / authoritative server",
-     "Asli jawab dhundhna"
+     "Asli jawab dhoondhna"
     ],
     [
      "Diary mein purana number",

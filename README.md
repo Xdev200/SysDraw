@@ -142,4 +142,10 @@ node scripts/build-ebook.js
 
 Writes `ebook/SysDraw-Learning-Guide.pdf`. Rebuild weekly as new stories land. The file is kept out of the Vercel deploy (see `.vercelignore`). Needs the Puppeteer install under `tests/e2e/` and Chrome (`CHROME=/path/to/chrome` to override).
 
+Build notes (kept out of the book itself):
 
+- The definitions and stories in the PDF are the same ones the site serves, not a parallel copy. The build runs `scripts/build-stories.js` first and reads the generated `data/stories.js`, so quick-check option order (shuffled deterministically by story id, `scripts/lib/quiz.js`) is identical in the app and the PDF.
+- Frontend cards get When to use, Pro/Con trade-offs and 3-5 curated related topics from `data/enrich/fe-*.json` (merged by `scripts/build-frontend-concepts.js`). Topics covered in both tracks are listed in `data/topic-overlap.json`: the duplicate prints an angle box and a page reference to the canonical card.
+- Practice hints are the `tips` arrays on each scenario (`js/scenarios.js`, `js/frontend-scenarios.js`) and `hints` on the interview prompts in `data/frontend-syllabus.json`.
+- Table of contents: the interior is rendered, the page of every TOC target and cross-reference is read from the PDF's named destinations (`scripts/ebook-dests.py`), and it is re-rendered until every printed number matches. The build then fails if any TOC number, cross-reference or TOC heading does not match its page.
+- Layout checks (`scripts/lib/ebook-checks.js`): the build fails on any page that ends in a heading, kicker, badge or section label, and on any page with fewer than 15 words (except the half-title). `ebook/build/report.json` has the counts.

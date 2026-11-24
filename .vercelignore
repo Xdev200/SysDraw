@@ -10,3 +10,5 @@ STORY-GUIDE.md
 data/stories.json
 ebook/
 ebook-preview-*.png
+data/enrich/
+data/topic-overlap.json
