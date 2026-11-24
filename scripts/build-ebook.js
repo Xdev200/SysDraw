@@ -215,6 +215,11 @@ function renderDiagram(raw, kind, Cmaps, caption) {
   if (!g || !g.nodes.length) return '';
   const hasCoords = g.nodes.every(n => n.x!=null && n.y!=null);
   g = hasCoords ? layoutWithCoords(g) : autoLayout(g);
+  // Labels keep their font size when a big canvas is scaled down, so widen any node whose label would spill out of
+  // its pill (it used to clip "WebSocket Server", "Browser / Client"), keeping the node's centre.
+  const fsOf=l=>l.length>16?7.5:l.length>12?8:8.5;
+  for (const n of g.nodes) { const l=compName(n.t,Cmaps), need=l.length*fsOf(l)*0.56+12; if (n.w<need) { const cx=n.x+n.w/2; n.w=need; n.x=cx-need/2; } }
+  const shiftX=Math.min(0,...g.nodes.map(n=>n.x)); if (shiftX<0) for (const n of g.nodes) n.x-=shiftX;
   const pad=10;
   const maxX = Math.max(...g.nodes.map(n=>n.x+(n.w||86))) + pad;
   const maxY = Math.max(...g.nodes.map(n=>n.y+(n.h||32))) + pad;
@@ -229,7 +234,7 @@ function renderDiagram(raw, kind, Cmaps, caption) {
   const boxes = g.nodes.map(n => {
     const {fill,ink}=nodeFill(n.t);
     const label=esc(compName(n.t,Cmaps));
-    const fs=label.length>16?7.5:label.length>12?8:8.5;
+    const fs=fsOf(compName(n.t,Cmaps));
     const rx=Math.min(14, n.h*0.45);
     return `<g>
       <rect x="${n.x+2}" y="${n.y+2}" width="${n.w}" height="${n.h}" rx="${rx}" ry="${rx}" fill="#111"/>
