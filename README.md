@@ -128,7 +128,7 @@ NOTES-MVP.md             module and data-shape notes for the MVP
 
 ## Hinglish stories (pilot)
 
-Topics open in a full-screen reader with a **Standard | Hinglish Story** switch (choice saved as `readMode`). Stories live in `data/stories.json`; run `node scripts/build-stories.js` to validate them and regenerate `data/stories.js`. Writing rules, template and cast: [STORY-GUIDE.md](STORY-GUIDE.md).
+Topics open in a full-screen reader with a **Standard | Hinglish Story** switch (choice saved as `readMode`). Stories live in `data/stories.json`; run `node scripts/build-stories.js` to validate them and regenerate `data/stories.js`. Writing rules, template and cast: [STORY-GUIDE.md](STORY-GUIDE.md). Stories use format v2 (Problem/Idea frame, Symptom → Measure → Cause → Fix → Trade-off beats, a Pause box that hides the Fix until "Fix dikhao", a before/after scoreboard and diagram, and a why-not line per wrong quick-check option). Topics without a story show a three-line mini-analogy from `data/mini-analogies.json`. Runnable JavaScript snippets live in `data/snippets.json` (built into `data/snippets.js`); `node tests/snippets.test.js` runs each one in Node and checks its output.
 
 ![Story reader](story-reader.png)
 
