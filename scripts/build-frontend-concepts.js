@@ -51,7 +51,7 @@ const allIds=new Set([...ids,...backendIds]);
 for(const c of concepts){
   if(!c.whenToUse)problems.push(c.id+': missing whenToUse');
   if(!c.tradeoffs.some(x=>/^Pro: /.test(x))||!c.tradeoffs.some(x=>/^Con: /.test(x)))problems.push(c.id+': needs at least one Pro and one Con');
-  const max=c.canonical?5:5,min=c.canonical?2:2;
+  const max=5,min=c.canonical?2:3; // the preface promises three to five related topics per full card
   if(c.related.length<min||c.related.length>max)problems.push(c.id+`: related must have ${min}-${max} ids (has ${c.related.length})`);
   for(const r of c.related){if(r===c.id)problems.push(c.id+': related lists itself');else if(!allIds.has(r))problems.push(c.id+': unknown related id '+r)}
 }

@@ -1,4 +1,4 @@
-// Before/after mini-diagram for a Hinglish story (v2). Same look as the Part III reference diagrams:
+// Before/after mini-diagram for a Hinglish story (format v3). Same look as the Part III reference diagrams:
 // rounded tiles with a hard offset shadow, ink arrows. Used by the web reader (window.storyDiagramSVG)
 // and by scripts/build-ebook.js (require). Input: {before:{nodes:[[id,label,kind]],edges:[[from,to]]}, after:{…}}
 // kinds: client | edge | compute | data | security | queue | warn

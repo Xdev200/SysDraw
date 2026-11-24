@@ -145,7 +145,7 @@ a{color:var(--cobalt);text-decoration:none}
 .interior-wrap section{position:relative}
 
 /* ---- Pagination: keep headings, tags and the first lines of a block together ---- */
-header,.topic-open,.story-open,.scenario-open,.keep,.topic.short,.angle,.pause,.mini,.snippet,.beat,.frame,.score{break-inside:avoid;page-break-inside:avoid}
+header,.topic-open,.scenario-open,.keep,.topic.short,.angle,.pause,.mini,.snippet,.frame,.score{break-inside:avoid;page-break-inside:avoid}
 .kicker,.sh,.sh5,.story-kicker,.story-title,.beat-l,h3.tier{break-after:avoid;page-break-after:avoid}
 p{orphans:3;widows:3}
 li{break-inside:avoid}
@@ -195,3 +195,23 @@ h3.tier{font-size:15pt;margin:.6em 0 .5em;color:var(--cobalt)}
 .snip-note{font-size:8.5pt;color:var(--mut)}
 .cov{table-layout:fixed}
 .cov.cont{margin-top:-1em;border-top:0}
+
+/* Story v3 pagination: long story cards may break between (and inside) beats, so a story no longer jumps whole to
+   the next page and leaves a gap. The title, frame and hook stay together and stay with the first beat. */
+.story-open,.story-open>*{break-after:avoid;page-break-after:avoid}
+.story-open>.story-head,.story-open>.frame{break-inside:avoid}
+.beat{break-inside:auto}
+.beat p{orphans:3;widows:3}
+.beat-cause .beat-l{background:#2343D8}.beat-analogy .beat-l{background:#7a4b1e}
+.check .akey-ref{margin:.1em 0 0;font-family:'Source Sans Pro',sans-serif;font-size:8.5pt;color:var(--mut)}
+.check .akey-ref a,.key-entry a{color:inherit;text-decoration:none}
+/* Answer keys at the end of Part I and Part II */
+.answer-key .key-entry{break-inside:avoid;margin:0 0 .55em;padding:0 0 .45em;border-bottom:1px solid #d8cfc2;font-size:9.5pt}
+.key-entry .key-h{margin:0 0 .15em}
+.key-entry .key-pg{font-family:'Source Sans Pro',sans-serif;font-size:8pt;color:var(--mut)}
+.key-entry .answer{margin:0 0 .15em}
+.key-entry .whynot{list-style:none;margin:0;padding-left:.2em;font-size:8.8pt;color:var(--mut)}
+.key-entry .whynot li{margin:0 0 .05em}
+/* A block-level label so break-after:avoid keeps it with its paragraph. */
+.beat>.beat-l{display:table;break-after:avoid;page-break-after:avoid}
+.answer-key .key-entry,.answer-key .key-entry p{text-align:left;hyphens:manual}

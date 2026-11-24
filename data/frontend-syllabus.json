@@ -1323,7 +1323,7 @@
       "sectionNumber": 10,
       "week": 10,
       "title": "Real-World Frontend System Design",
-      "summary": "Fifteen end-to-end design prompts from the syllabus. Use them as timed drills after the earlier weeks: clarify requirements, sketch UI and data flow, choose rendering and state, describe the API and realtime path, then cover performance, accessibility, security, failures, testing, and rollout. Detailed practice write-ups live in practiceProblems.",
+      "summary": "Fifteen end-to-end design prompts from the syllabus. Use them as timed drills after the earlier weeks: clarify requirements, sketch UI and data flow, choose rendering and state, describe the API and realtime path, then cover performance, accessibility, security, failures, testing, and rollout. Full practice write-ups are in the Practice Problems section.",
       "topics": [
         {
           "id": "10.01",

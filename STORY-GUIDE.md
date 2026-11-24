@@ -12,7 +12,7 @@ How we write the **Hinglish Story** tab for each topic: what the research says, 
 | Across 36 studies, science narrative texts help most on **delayed** recall and transfer, and when the topic is hard or less interesting. Immediate recall is often a tie with expository text. | Narrating science: a theoretical review, *Journal of Research in Science Teaching*\*, [doi.org/10.1002/tea.21851](https://doi.org/10.1002/tea.21851) | Story is for memory and intuition; the Standard tab stays for precise definitions. Both tabs are one click apart. |
 | A curiosity (information) gap motivates reading and improves memory a week later, **but** a surprise with no resolution does not sustain interest. The gap must be closed. | Singh & Manjaly, "Using Curiosity to Improve Learning Outcomes in Schools", *SAGE Open* (2022)\*, [journals.sagepub.com/doi/full/10.1177/21582440211069392](https://journals.sagepub.com/doi/full/10.1177/21582440211069392); curiosity and long-term memory, *Experimental Psychology* (2019)\*, [econtent.hogrefe.com/doi/10.1027/1618-3169/a000455](https://econtent.hogrefe.com/doi/10.1027/1618-3169/a000455) | Each story opens with a concrete problem/open question (**hook**) and the same story resolves it before the end. |
 | Analogies helped an OS-processes class score ~11% higher (hospital analogy, Indian university, n=119), but other CS studies show analogies help mainly novices and can be weaker than worked examples for students with more prior knowledge. | Saxena, Singh & Gupta, *Mathematics* (2023), [mdpi.com/2227-7390/11/15/3340](https://www.mdpi.com/2227-7390/11/15/3340); ChiQat-Tutor study, SIGCSE 2016\*, [doi.org/10.1145/2839509.2844637](https://doi.org/10.1145/2839509.2844637); upper-division analogies, SIGCSE 2024\*, [dl.acm.org/doi/10.1145/3626253.3635506](https://dl.acm.org/doi/10.1145/3626253.3635506) | Analogy is never left implicit: every story ends with an explicit **Kya seekha** table (story element → technical term) and a **"Analogy kahan tootti hai"** line naming where the analogy stops being true. A worked mini-example (numbers, before/after) sits inside the story. |
-| Retrieval practice beats re-reading for retention after 2 days and 1 week, even without feedback; students wrongly feel re-reading works better. | Roediger & Karpicke, "Test-Enhanced Learning", *Psychological Science* (2006), [PDF](https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf) | Each story ends with one **quick check** question; the answer is hidden until the learner picks an option. |
+| Retrieval practice beats re-reading for retention after 2 days and 1 week, even without feedback; students wrongly feel re-reading works better. | Roediger & Karpicke, "Test-Enhanced Learning", *Psychological Science* (2006), [PDF](https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf) | Each story ends with one **quick check** question; the answer is hidden until the learner picks an option (in print, the answers sit in an answer key at the end of each Part). |
 | Hinglish usually uses Hindi as the grammatical frame with English words (mostly nouns and noun phrases) embedded; usage is growing on social media. | Bali et al., "I am borrowing ya mixing?", Microsoft Research India, CodeSwitch workshop 2014, [aclanthology.org/W14-3914.pdf](https://aclanthology.org/W14-3914.pdf); Sengupta et al., *Humanities & Social Sciences Communications* (2024), [nature.com/articles/s41599-024-03058-6](https://www.nature.com/articles/s41599-024-03058-6) | Hindi sentence frame in Roman script, technical terms always in English (and **bold** the first time). |
 | A Hinglish version of a programming problem was understood as well as the English one by Hindi-preferring students (no loss in comprehension). | Bilingual problem specs in intro programming, COMPUTE 2023\*, [dl.acm.org/doi/fullHtml/10.1145/3627217.3627237](https://dl.acm.org/doi/fullHtml/10.1145/3627217.3627237) | Hinglish is safe to use for teaching, as long as the English technical vocabulary is kept (learners need it for interviews and docs). |
 | Adults read non-fiction silently at ~238 wpm (fiction ~260); second-language readers are slower. | Brysbaert, *Journal of Memory and Language* (2019), [doi.org/10.1016/j.jml.2019.104047](https://doi.org/10.1016/j.jml.2019.104047) | We estimate reading time at **200 wpm** (Roman-script Hinglish is slower to read than English). 250–400 words ≈ 2 minutes. |
@@ -25,36 +25,57 @@ How we write the **Hinglish Story** tab for each topic: what the research says, 
 
 ---
 
-## 2. Story template, format v2 (≈250–400 words, ~2 min)
+## 2. Story template, format v3 (≈250–400 words, ~2 min)
 
-Every story in `data/stories.json` uses this shape and sets `"format": 2`. `node scripts/build-stories.js` rejects a story that misses a field. (v1 stories with a flat `paras` list are no longer accepted.)
+Every story in `data/stories.json` uses this shape and sets `"format": 3`. `node scripts/build-stories.js` rejects a story that misses a field or breaks one of the rules in `scripts/lib/story-lint.js` (v1 and v2 stories are no longer accepted).
+
+**The rule behind v3: nothing before the Pause gives the fix away.** The reader meets the problem, sees the symptom, sees the measurement, and is asked what they would do, before any analogy, concept name or fix appears. Only then come the real cause, the analogy, the fix and the trade-off.
+
+**Beat order (fixed):** Problem → hook → **Symptom** → **Measure** → **Pause** → **Cause** → **Analogy / Idea** → **Fix** → **Trade-off** → scoreboard + diagram → Kya seekha → where the analogy breaks → takeaway → quick check → teaser.
 
 | Part | Field | Budget | Purpose |
 |---|---|---|---|
-| Title | `title` | 3–7 words | A desi, specific image ("Samosa ke 6 orders"). |
-| Frame | `frame.problem`, `frame.idea` | ≤ 20 words each | One line shown first: "**Problem:** p99 2.5s hai. **Idea:** average nahi, percentile dekho." The reader knows what to look for. |
+| Title | `title` | 3–7 words | A desi, specific image ("Samosa ke 6 orders"). Must not name the concept. |
+| Frame | `frame.problem` | ≤ 20 words | The only line above the hook: "**Problem:** Checkout p99 2.5s hai." No idea, no hint of the fix. (`frame.idea` is rejected.) |
 | Hook | `hook` | 30–50 words | A concrete problem with stakes, ending on an open question. No definitions yet. |
-| Beats | `beats.symptom`, `beats.measure`, `beats.cause`, `beats.fix`, `beats.tradeoff` | 20–150 words each | Always this order, each with a small label in the reader and the PDF. **Symptom**: what users and Riya see, with numbers. **Measure**: what she checks (log, graph, trace, count) and the number that proves it. **Cause**: the everyday analogy (tapri, dabbawala, local train, kirana) and Naina di naming the concept and key terms in **bold**. **Fix**: the change, with before → after numbers. **Trade-off**: the cost, a realistic mistake and its fix. The beats double as an interview answer structure. |
-| Pause | `pause` | ≤ 30 words, ends with `?` | Shown before the Fix: "Pause: what would you do?" In the web reader the Fix and Trade-off stay hidden behind a **Fix dikhao** button; the PDF prints a pause box. Ask the exact decision Riya faces. |
+| Symptom | `beats.symptom` | 20–150 words | What users and Riya see: errors, complaints, timings, with numbers. |
+| Measure | `beats.measure` | 20–150 words | What she checks (log, graph, trace, count, profile) and the new number that pins it down. It must add information the Symptom did not have: **no number may appear in both beats**, and the two beats may not reuse phrasing (3-gram Jaccard ≤ 0.12). |
+| Pause | `pause` | ≤ 30 words, ends with `?` | "Pause: what would you do?" Ask the exact decision Riya faces, in the reader's terms. Do not name the concept or the fix. In the web reader everything from Cause onward stays hidden behind **Fix dikhao**; the PDF prints a pause box with "Think for ten seconds, then read on." |
+| Cause | `beats.cause` | 20–80 words | The **real technical root cause** in plain words: what in the system makes the measured number bad (one server holding sessions in memory, a query without an index, N+1 calls). No analogy here. |
+| Analogy / Idea | `beats.analogy` | 20–150 words | The everyday picture (tapri, dabbawala, local train, kirana) and Naina di naming the concept, with key terms in **bold**. Must mention Naina di and bold at least one term. |
+| Fix | `beats.fix` | 20–150 words | The change, with before → after numbers that match the scoreboard. |
+| Trade-off | `beats.tradeoff` | 20–150 words | The cost, a realistic mistake and its fix. |
 | Scoreboard | `scoreboard` | 2–4 rows of `[metric, before, after]` | The numbers from the story as a small table ("Orders/hr", "1,200", "6,000"). Before and after must differ and match the prose. |
-| Diagram | `diagram` | `before` and `after`, 2–7 nodes each | `{"before":{"nodes":[[id,label,kind]],"edges":[[from,to]]},"after":{…}}`. `kind` is one of `client`, `edge`, `compute`, `data`, `security`, `queue`, `warn` (`warn` = the broken or overloaded part, drawn dashed). Labels ≤ 24 characters, English tech terms ("Load balancer", "Redis cache"). Rendered as SVG in the reader and the PDF, same style as the Part III reference diagrams. Edges flow left to right. |
+| Diagram | `diagram` | `before` and `after`, 2–7 nodes each | `{"before":{"nodes":[[id,label,kind]],"edges":[[from,to]]},"after":{…}}`. `kind` is one of `client`, `edge`, `compute`, `data`, `security`, `queue`, `warn` (`warn` = the broken or overloaded part, drawn dashed). Labels ≤ 24 characters, English tech terms. Rendered as SVG in the reader and the PDF. Edges flow left to right. |
 | Kya seekha | `kyaSeekha` | 3–5 rows | `[story element, technical term, one-line meaning]`. Makes the analogy explicit. |
 | Where the analogy breaks | `limits` | 1 sentence | Prevents a wrong mental model. |
 | Takeaway | `takeaway` | ≤ 25 words | One sentence a learner can repeat in an interview. |
-| Quick check | `check` | `q`, exactly 3 `options`, `answer`, `why`, `whyNot` | `whyNot` has one entry per option: `""` for the right one, and a one-line (≤ 25 words) reason for each wrong one. Write the right answer in any position: the build reorders options deterministically so answers spread evenly across A/B/C, in the app and the PDF. Never refer to an option by letter in `q`, `why` or `whyNot`. |
+| Quick check | `check` | `q`, exactly 3 `options`, `answer`, `why`, `whyNot` | `whyNot` has one entry per option: `""` for the right one, and a one-line (≤ 25 words) reason for each wrong one. Write the right answer in any position: the build reorders options so answers spread evenly across A/B/C. Never refer to an option by letter. The app reveals the answer on click; the PDF prints only the question and options, with a pointer to the answer key at the end of the Part. |
 | Teaser | `teaser` | ≤ 35 words + `next` id | Open loop to the next topic (prefer one that also has a story). |
 
-Word count = hook + the five beats (250–400). `readMinutes` = ceil(all words incl. frame, pause, mapping and check / 200), computed by `scripts/build-stories.js`.
+Word count = hook + the six beats (250–400). `readMinutes` = ceil(all words incl. frame, pause, mapping and check / 200), computed by `scripts/build-stories.js`.
+
+### What the validator checks (`scripts/lib/story-lint.js`)
+
+| Rule | How it is checked |
+|---|---|
+| Beat order | `beats` keys must be exactly `symptom, measure, cause, analogy, fix, tradeoff`, in that order. |
+| No idea in the frame | `frame` may only contain `problem`. |
+| No fix before the Pause | The fix terms (every **bold** term in the Fix beat, plus the concept's title) must not appear in the title, frame, hook, Symptom, Measure or Pause. No 4-word phrase from the Fix (ignoring phrases with digits) may appear before the Pause. |
+| Cause is technical | The Cause beat may not contain analogy words (tapri, Bablu, Raju, chai, dabbawala, …). |
+| Analogy names the idea | The Analogy / Idea beat mentions Naina di and bolds at least one term. |
+| Symptom ≠ Measure | No shared number tokens (0, 1 and labels like p99, HTTP/2, 4G are ignored) and 3-gram Jaccard ≤ 0.12. |
+| Budgets | Cause 20–80 words, other beats 20–150, hook + beats 250–400, Pause ≤ 30 words ending in `?`. |
 
 ### Example (shape only)
 
 ```json
 {
-  "id": "load-balancer", "format": 2,
+  "id": "load-balancer", "format": 3,
   "title": "Diwali sale aur ek akela server",
-  "frame": {"problem": "Sale ke 2 minute mein app 'Server busy' bolne laga.", "idea": "Traffic ko kai healthy servers mein baanto."},
+  "frame": {"problem": "Sale ke 2 minute mein app 'Server busy' bolne laga."},
   "hook": "Raat 8 baje … Jawab mila neeche chai ki tapri pe.",
-  "beats": {"symptom": "…", "measure": "…", "cause": "…", "fix": "…", "tradeoff": "…"},
+  "beats": {"symptom": "…", "measure": "…", "cause": "…", "analogy": "…", "fix": "…", "tradeoff": "…"},
   "pause": "Teen server chal rahe hain par saara traffic ek pe ja raha hai. Aap kya karoge?",
   "scoreboard": [["Response time", "4 s", "400 ms"], ["Servers doing work", "1 of 3", "3 of 3"]],
   "diagram": {
@@ -68,6 +89,8 @@ Word count = hook + the five beats (250–400). `readMinutes` = ceil(all words i
   "teaser": {"text": "…", "next": "caching"}
 }
 ```
+
+Here the Symptom gives what users see ("4 s", "'Server busy'"), the Measure gives what the dashboard shows that the Symptom did not ("Server 1 CPU 98%, Server 2 and 3 at 3%"), the Cause says why ("DNS mein sirf Server 1 ka IP hai, toh saari requests usi pe"), and only then does the Analogy bring in Raju at the gate and Naina di saying "Yeh hai **load balancer**".
 
 ### Mini-analogy (topics without a story yet)
 
@@ -115,10 +138,10 @@ Using the same three people across the 200 unique topics builds familiarity and 
 - Reading progress bar at the top, "⏱ 2 min" estimate before the hook.
 - Hook shown as a large card; story in a ~68ch column at 18px; key terms bold.
 - **Kya seekha?** mapping table, **Analogy kahan tootti hai** note, **Takeaway** box.
-- One-line **Problem / Idea** frame above the hook; beats labelled Symptom → Measure → Cause → Fix → Trade-off.
-- **Pause: what would you do?** box before the Fix; the Fix and Trade-off are revealed with a button (the PDF prints the pause box).
+- One-line **Problem** frame above the hook (no idea, no hint); beats labelled Symptom → Measure, then the **Pause: what would you do?** box.
+- **Fix dikhao** reveals everything from the Cause onward: Cause → Analogy / Idea → Fix → Trade-off, then the scoreboard and diagram. The PDF prints the same order with a pause box.
 - Before/after **scoreboard** table and **before → after diagram**.
-- Quick check with options labelled A/B/C; answer revealed on click with the *why* and a *why not* for each wrong option.
+- Quick check with options labelled A/B/C; answer revealed on click with the *why* and a *why not* for each wrong option. In the PDF the check shows no answer, only "check the answer key: page N"; the key at the end of Part I and Part II has the answer, the why and the why-nots, and points back to the story.
 - Topics without a story show their **mini-analogy** and a "Full story coming soon" note.
 - Teaser card with **Agli kahani →**, plus Prev/Next within the module and Back to guide.
 
@@ -127,7 +150,10 @@ Using the same three people across the 200 unique topics builds familiarity and 
 ## 6. Checklist (before a story ships)
 
 - [ ] Concept id exists in `data/concepts.json` or `data/frontend-concepts.json`, and is **not** a `dup` in `data/topic-overlap.json` (those 15 cards reuse the canonical topic's story; `build-stories.js` rejects a new one).
-- [ ] `"format": 2` with frame, five beats, pause, scoreboard, diagram and `whyNot` (`node scripts/build-stories.js` checks all of them).
+- [ ] `"format": 3` with `frame.problem` only, six beats in order (symptom, measure, cause, analogy, fix, tradeoff), pause, scoreboard, diagram and `whyNot` (`node scripts/build-stories.js` checks all of them).
+- [ ] Nothing before the Pause names the concept or the fix, or hints at it.
+- [ ] Measure adds a new number and new information; no number is repeated from the Symptom.
+- [ ] Cause is the real technical root cause, not the analogy.
 - [ ] Hook + beats = 250–400 words.
 - [ ] Hook has stakes and an open question; story resolves it.
 - [ ] Analogy from everyday Indian life; no brands, real people or creator names.

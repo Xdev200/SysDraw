@@ -1,4 +1,4 @@
-// Validates data/stories.json against the concept data and STORY-GUIDE.md rules, computes word counts and
+// Validates data/stories.json against the concept data and STORY-GUIDE.md rules (format v3, scripts/lib/story-lint.js), computes word counts and
 // readMinutes (200 wpm), shuffles quick-check options deterministically (scripts/lib/quiz.js), and writes
 // data/stories.js (window global, works on file://). Run: node scripts/build-stories.js
 'use strict';
@@ -13,46 +13,39 @@ const BANNED=/\b(shubham|codersoni|code_baithak|zomato|swiggy|flipkart|amazon|pa
 const SPELLING=[[/\bmehn(ga|gi|ge)\b/i,'mehenga / mehengi / mehenge'],[/\bsambhaal/i,'sambhal…'],[/\bdhoond(?!h)/i,'dhoondh…'],[/\bdhundh?(?!l)/i,'dhoondh…']];
 // Duplicate topics (data/topic-overlap.json) share the canonical topic's story; don't write a second one.
 const overlap=JSON.parse(fs.readFileSync(path.join(root,'data/topic-overlap.json'),'utf8')).overlaps;
-const dupOf=Object.fromEntries(overlap.map(o=>[o.dup,o.canonical])),DUP_WITH_OWN_STORY=new Set(['fsd-01-12']);
+const dupOf=Object.fromEntries(overlap.map(o=>[o.dup,o.canonical]));
 const errs=[],out={};
 const {validateDiagram}=require(path.join(root,'js/story-diagram.js'));
-const LEGACY=new Set(fs.existsSync(path.join(__dirname,'lib/legacy-v1.json'))?JSON.parse(fs.readFileSync(path.join(__dirname,'lib/legacy-v1.json'),'utf8')).ids:[]);
-const BEATS=['symptom','measure','cause','fix','tradeoff'];
+const {lint,BEATS}=require('./lib/story-lint');
+const titleOf=Object.fromEntries([...window.SYSDRAW_CONCEPTS.concepts,...window.SYSDRAW_FRONTEND_CONCEPTS.concepts].map(c=>[String(c.id),c.title]));
 const str=x=>typeof x==='string'&&x.trim().length>0;
 for(const s of src.stories){const e=m=>errs.push(`${s.id}: ${m}`);
   if(!ids.has(s.id))e('unknown concept id');if(out[s.id])e('duplicate');
-  if(dupOf[s.id]&&!DUP_WITH_OWN_STORY.has(s.id))e(`is a duplicate of ${dupOf[s.id]} (data/topic-overlap.json): its story tab shows that topic's story, so do not write a separate one`);
+  if(dupOf[s.id])e(`is a duplicate of ${dupOf[s.id]} (data/topic-overlap.json): its story tab shows that topic's story, so do not write a separate one`);
   for(const k of ['title','hook','takeaway','limits'])if(!str(s[k]))e('missing '+k);
-  const v2=s.format===2;
-  if(!v2&&!LEGACY.has(s.id))e('new stories must use format v2 ("format": 2, frame, beats, pause, scoreboard, diagram, check.whyNot); see STORY-GUIDE.md §2');
-  let body;
-  if(v2){
-    if(s.paras)e('v2 stories use beats, not paras');
-    const f=s.frame||{};if(!str(f.problem)||!str(f.idea))e('frame needs problem and idea');else{if(words(f.problem)>20)e('frame.problem > 20 words');if(words(f.idea)>20)e('frame.idea > 20 words')}
-    const B=s.beats||{};for(const k of BEATS){if(!str(B[k]))e('missing beats.'+k);else{const n=words(B[k]);if(n<20||n>150)e(`beats.${k} = ${n} words (want 20-150)`)}}
-    for(const k of Object.keys(B))if(!BEATS.includes(k))e('unknown beat '+k);
-    body=words(s.hook)+BEATS.reduce((n,k)=>n+words(B[k]),0);
-    if(!str(s.pause)||words(s.pause)>30||!/\?\s*$/.test(s.pause))e('pause must be one question, <= 30 words, ending in ?');
-    const sb=s.scoreboard;if(!Array.isArray(sb)||sb.length<2||sb.length>4||sb.some(r=>!Array.isArray(r)||r.length!==3||r.some(x=>!str(x))||r[1]===r[2]))e('scoreboard must be 2-4 rows of [metric, before, after] with before != after');
-    for(const m of validateDiagram(s.diagram))e(m);
-    const c=s.check||{};if(!Array.isArray(c.whyNot)||c.whyNot.length!==(c.options||[]).length||c.options.some((_,i)=>i===c.answer?c.whyNot[i]!=='':!str(c.whyNot[i])||words(c.whyNot[i])>25))e('check.whyNot needs one entry per option: "" for the right one, a one-line reason (<= 25 words) for each wrong one');
-  }else{
-    if(!Array.isArray(s.paras)||s.paras.length<3||s.paras.length>6)e('paras must be 3-6');
-    body=words(s.hook)+(s.paras||[]).reduce((n,p)=>n+words(p),0);
-  }
-  if(body<250||body>400)e(`hook+${v2?'beats':'paras'} = ${body} words (want 250-400)`);
+  if(s.format!==3)e('stories must use format v3 ("format": 3: frame.problem only; beats symptom, measure, cause, analogy, fix, tradeoff; Pause after MEASURE); see STORY-GUIDE.md §2');
+  if(s.paras)e('v3 stories use beats, not paras');
+  const f=s.frame||{};if(!str(f.problem))e('frame needs problem');else if(words(f.problem)>20)e('frame.problem > 20 words');
+  const B=s.beats||{};for(const k of BEATS)if(!str(B[k]))e('missing beats.'+k);
+  for(const m of lint(s,{conceptTitle:titleOf[s.id]}))e(m);
+  const body=words(s.hook)+BEATS.reduce((n,k)=>n+words(B[k]),0);
+  if(!str(s.pause)||words(s.pause)>30||!/\?\s*$/.test(s.pause))e('pause must be one question, <= 30 words, ending in ?');
+  const sb=s.scoreboard;if(!Array.isArray(sb)||sb.length<2||sb.length>4||sb.some(r=>!Array.isArray(r)||r.length!==3||r.some(x=>!str(x))||r[1]===r[2]))e('scoreboard must be 2-4 rows of [metric, before, after] with before != after');
+  for(const m of validateDiagram(s.diagram))e(m);
+  const c=s.check||{};
+  if(!Array.isArray(c.whyNot)||c.whyNot.length!==(c.options||[]).length||(c.options||[]).some((_,i)=>i===c.answer?c.whyNot[i]!=='':!str(c.whyNot[i])||words(c.whyNot[i])>25))e('check.whyNot needs one entry per option: "" for the right one, a one-line reason (<= 25 words) for each wrong one');
+  if(body<250||body>400)e(`hook+beats = ${body} words (want 250-400)`);
   if(words(s.hook)>55)e('hook > 55 words');if(words(s.takeaway)>25)e('takeaway > 25 words');
   if(!Array.isArray(s.kyaSeekha)||s.kyaSeekha.length<3||s.kyaSeekha.length>5||s.kyaSeekha.some(r=>!Array.isArray(r)||r.length!=3||r.some(x=>!x)))e('kyaSeekha must be 3-5 rows of [story, term, meaning]');
-  const c=s.check||{};if(!c.q||!Array.isArray(c.options)||c.options.length!==3||!(Number.isInteger(c.answer)&&c.answer>=0&&c.answer<c.options.length)||!c.why)e('bad check (need q, exactly 3 options, answer index, why)');
+  if(!c.q||!Array.isArray(c.options)||c.options.length!==3||!(Number.isInteger(c.answer)&&c.answer>=0&&c.answer<c.options.length)||!c.why)e('bad check (need q, exactly 3 options, answer index, why)');
   if(/\b(option|vikalp)\s+[ABC]\b|\(\s*[ABC]\s*\)/i.test([c.q,c.why,...(c.whyNot||[])].join(' ')))e('do not refer to options by letter; the build reorders them');
   const t=s.teaser||{};if(!t.text||!ids.has(t.next))e('teaser needs text and a real next id');if(t.text&&words(t.text)>35)e('teaser > 35 words');
   const all=JSON.stringify(s);if(BANNED.test(all))e('contains a brand or third-party name: '+all.match(BANNED)[0]);if(/[\u0900-\u097F]/.test(all))e('Devanagari found; use Roman script');
   for(const [re,want] of SPELLING){const m=all.match(re);if(m)e(`spelling "${m[0]}": use ${want}`)}
-  const extra=v2?words((s.frame||{}).problem)+words((s.frame||{}).idea)+words(s.pause)+(c.whyNot||[]).reduce((n,x)=>n+words(x),0):0;
+  const extra=words(f.problem)+words(s.pause)+(c.whyNot||[]).reduce((n,x)=>n+words(x),0);
   const total=body+extra+words(s.takeaway)+words(s.limits)+(s.kyaSeekha||[]).flat().reduce((n,x)=>n+words(x),0)+words(c.q)+(c.options||[]).reduce((n,x)=>n+words(x),0)+words(c.why);
   out[s.id]={...s,words:body,readMinutes:Math.max(1,Math.ceil(total/200))};
-  console.log(`${s.id.padEnd(14)} v${v2?2:1} ${String(body).padStart(3)} words · ${out[s.id].readMinutes} min · next → ${t.next}`)}
-for(const id of LEGACY)if(!src.stories.some(s=>s.id===id&&s.format!==2)&&src.stories.some(s=>s.id===id))console.log(`note: ${id} is v2 now; remove it from scripts/lib/legacy-v1.json`);
+  console.log(`${s.id.padEnd(14)} v${s.format} ${String(body).padStart(3)} words · ${out[s.id].readMinutes} min · next → ${t.next}`)}
 // Mini-analogies: every topic without a story (and not a duplicate) needs one.
 const miniPath=path.join(root,'data/mini-analogies.json');
 const miniSrc=fs.existsSync(miniPath)?JSON.parse(fs.readFileSync(miniPath,'utf8')).mini:{};
@@ -77,4 +70,4 @@ if(errs.length){console.error('\n'+[...new Set(errs)].join('\n'));process.exit(1
  for(const [id,x] of Object.entries(sn)){if(!ids.has(id)){console.error(`snippet ${id}: unknown concept id`);process.exit(1)}pub[id]={title:x.title,code:x.code,note:x.note}}
  fs.writeFileSync(path.join(root,'data/snippets.js'),`// Generated by scripts/build-stories.js from data/snippets.json. Do not edit by hand.\nwindow.SYSDRAW_SNIPPETS=${JSON.stringify({version:1,snippets:pub})};\n`)}
 fs.writeFileSync(path.join(root,'data/stories.js'),`// Generated by scripts/build-stories.js from data/stories.json. Do not edit by hand.\nwindow.SYSDRAW_STORIES=${JSON.stringify({version:src.version,count:Object.keys(out).length,stories:out,mini})};\n`);
-console.log(`wrote data/stories.js (${Object.keys(out).length} stories, ${Object.keys(out).filter(id=>out[id].format===2).length} in v2; ${Object.keys(mini).length} mini-analogies)`);
+console.log(`wrote data/stories.js (${Object.keys(out).length} stories, all v3; ${Object.keys(mini).length} mini-analogies)`);

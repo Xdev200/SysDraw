@@ -47,24 +47,28 @@ const Reader={open:false,id:null,mode:'standard',
       if(mini)return`<div class=rdmini><span class=gkick>☕ Chhoti si kahani</span><h1 class=rdh>${esc(c.title)}</h1>${mini.map((l,k)=>`<p class=rdml${k}>${md(l)}</p>`).join('')}<p class=rdminisoon>Full story coming soon. Tab tak <button class=rel onclick="Reader.setMode('standard')">📘 Standard padho</button></p></div>`;
       return`<div class=rdsoon><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 86V40a40 40 0 0 1 80 0v46z" fill="#F1DBB5" stroke="#111" stroke-width="3"/><rect x="42" y="44" width="36" height="30" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><path d="M78 50h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#111" stroke-width="3"/><path d="M52 36c0-6 6-6 6-12M64 36c0-6 6-6 6-12" fill="none" stroke="#2343D8" stroke-width="3" stroke-linecap="round"/></svg>
       <h2>Story coming soon ☕</h2><p>Is topic ki Hinglish kahani abhi likhi ja rahi hai. Tab tak Standard definition padho, wahan sab kuch hai.</p><button class=pri onclick="Reader.setMode('standard')">📘 Standard padho</button></div>`}
-    const v2=s.format===2,b=s.beats||{},beat=(k,l)=>`<section class="rdbeat b-${k}"><span class=rdbl>${l}</span><p>${md(b[k])}</p></section>`;
-    const body=v2?`<div class=rdstory>${beat('symptom','Symptom')}${beat('measure','Measure')}${beat('cause','Cause')}</div>
-     <div class=rdpause id=rdPause><span class=rdtag>Pause: aap kya karoge?</span><p>${md(s.pause)}</p><button class=pri id=rdReveal onclick="Reader.reveal()">Fix dikhao</button></div>
-     <div id=rdFix hidden><div class=rdstory>${beat('fix','Fix')}${beat('tradeoff','Trade-off')}</div>
-     <h3>Scoreboard</h3><table class=rdscore><thead><tr><th>Metric</th><th>Pehle</th><th>Baad mein</th></tr></thead><tbody>${s.scoreboard.map(([m,a,z])=>`<tr><td>${esc(m)}</td><td class=bef>${esc(a)}</td><td class=aft>${esc(z)}</td></tr>`).join('')}</tbody></table>
-     ${s.diagram&&typeof storyDiagramSVG==='function'?`<figure class=rddiag>${storyDiagramSVG(s.diagram,{uid:'rd',label:'Before and after: '+c.title})}<figcaption>Pehle → baad mein</figcaption></figure>`:''}</div>`
-     :`<div class=rdstory>${s.paras.map(p=>`<p>${md(p)}</p>`).join('')}</div>`;
-    return`<div class=rdmeta><span class=gkick>☕ Hinglish Story</span><span>⏱ ${s.readMinutes} min read</span><span>${s.words} words</span></div>
-     <h1 class=rdh>${esc(s.title)}</h1><p class=rdsub>${esc(c.title)}${s.id!==c.id&&Concepts.get(s.id)?` · kahani <b>${esc(Concepts.get(s.id).title)}</b> wali hai, idea same hai`:''}</p>
-     ${v2?`<p class=rdframe><b>Problem:</b> ${md(s.frame.problem)} <b>Idea:</b> ${md(s.frame.idea)}</p>`:''}
-     <div class=rdhook><span class=rdtag>Kahani shuru</span><p>${md(s.hook)}</p></div>
-     ${body}
-     <h3>Kya seekha?</h3><div class=rdmap role=table aria-label="Story to concept mapping"><div class=rdmr role=row><span role=columnheader>Kahani mein</span><span role=columnheader>Tech term</span><span role=columnheader>Matlab</span></div>${s.kyaSeekha.map(([a,b,d])=>`<div class=rdmr role=row><span role=cell>${esc(a)}</span><b role=cell>${esc(b)}</b><span role=cell>${esc(d)}</span></div>`).join('')}</div>
+    // Format v3 (STORY-GUIDE.md §2): Problem, Symptom, Measure, then the Pause. Everything that explains or solves the
+    // problem (Cause, Analogy / Idea, Fix, Trade-off, scoreboard, diagram, Kya seekha, takeaway, quick check) sits behind "Fix dikhao".
+    const v3=s.format===3,b=s.beats||{},beat=(k,l)=>`<section class="rdbeat b-${k}"><span class=rdbl>${l}</span><p>${md(b[k])}</p></section>`;
+    // Kya seekha, the takeaway and the quick check name the concept too, so they also wait behind the Pause.
+    const tail=`<h3>Kya seekha?</h3><div class=rdmap role=table aria-label="Story to concept mapping"><div class=rdmr role=row><span role=columnheader>Kahani mein</span><span role=columnheader>Tech term</span><span role=columnheader>Matlab</span></div>${s.kyaSeekha.map(([a,b,d])=>`<div class=rdmr role=row><span role=cell>${esc(a)}</span><b role=cell>${esc(b)}</b><span role=cell>${esc(d)}</span></div>`).join('')}</div>
      <p class=rdlimit><b>Analogy kahan tootti hai:</b> ${esc(s.limits)}</p>
      <div class=rdtake><b>Takeaway</b><p>${esc(s.takeaway)}</p></div>
      <h3>Quick check</h3><div class=rdcheck id=rdCheck><p class=rdq>${esc(s.check.q)}</p>${s.check.options.map((o,i)=>`<button class=rdopt onclick="Reader.answer(${i})">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')}<p class=rdwhy id=rdWhy hidden></p></div>
      ${this.snippetHTML(s.id)}
-     ${Concepts.get(s.teaser.next)?`<div class=rdteaser><span class=rdtag>Agla episode</span><p>${esc(s.teaser.text)}</p><button class=pri onclick="Reader.go('${esc(s.teaser.next)}')">Agli kahani: ${esc(Concepts.get(s.teaser.next).title)} →</button></div>`:''}`}};
+     ${Concepts.get(s.teaser.next)?`<div class=rdteaser><span class=rdtag>Agla episode</span><p>${esc(s.teaser.text)}</p><button class=pri onclick="Reader.go('${esc(s.teaser.next)}')">Agli kahani: ${esc(Concepts.get(s.teaser.next).title)} →</button></div>`:''}`;
+    const body=v3?`<div class=rdstory>${beat('symptom','Symptom')}${beat('measure','Measure')}</div>
+     <div class=rdpause id=rdPause><span class=rdtag>Pause: aap kya karoge?</span><p>${md(s.pause)}</p><button class=pri id=rdReveal onclick="Reader.reveal()">Fix dikhao</button></div>
+     <div id=rdFix hidden><div class=rdstory>${beat('cause','Cause')}${beat('analogy','Analogy / Idea')}${beat('fix','Fix')}${beat('tradeoff','Trade-off')}</div>
+     <h3>Scoreboard</h3><table class=rdscore><thead><tr><th>Metric</th><th>Pehle</th><th>Baad mein</th></tr></thead><tbody>${s.scoreboard.map(([m,a,z])=>`<tr><td>${esc(m)}</td><td class=bef>${esc(a)}</td><td class=aft>${esc(z)}</td></tr>`).join('')}</tbody></table>
+     ${s.diagram&&typeof storyDiagramSVG==='function'?`<figure class=rddiag>${storyDiagramSVG(s.diagram,{uid:'rd',label:'Before and after: '+c.title})}<figcaption>Pehle → baad mein</figcaption></figure>`:''}
+     ${tail}</div>`
+     :`<div class=rdstory>${s.paras.map(p=>`<p>${md(p)}</p>`).join('')}</div>${tail}`;
+    return`<div class=rdmeta><span class=gkick>☕ Hinglish Story</span><span>⏱ ${s.readMinutes} min read</span><span>${s.words} words</span></div>
+     <h1 class=rdh>${esc(s.title)}</h1><p class=rdsub>${esc(c.title)}${s.id!==c.id&&Concepts.get(s.id)?` · kahani <b>${esc(Concepts.get(s.id).title)}</b> wali hai, idea same hai`:''}</p>
+     ${v3?`<p class=rdframe><b>Problem:</b> ${md(s.frame.problem)}</p>`:''}
+     <div class=rdhook><span class=rdtag>Kahani shuru</span><p>${md(s.hook)}</p></div>
+     ${body}`}};
 function openReader(id,mode){return Reader.show(id,mode)}
 // A topic opened from the guide or a Learn-first card: keep the reading panel in sync, then go full screen.
 function openTopic(id){if(typeof closeModal==='function')closeModal();showConcept(id);openReader(id)}
