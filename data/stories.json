@@ -3635,6 +3635,1556 @@
     "text": "Reads replicas pe bant gaye. Par saare writes abhi bhi ek leader pe. Jab woh bhi bhar jaaye, toh data ko kaatna padta hai.",
     "next": "sharding"
    }
+  },
+  {
+   "id": "fsd-04-01",
+   "title": "Tapri ka galla ya ghar ki tijori?",
+   "hook": "Kulhad Labs ke menu page pe ek chhota sa 'Add-ons dikhao' toggle tha. Riya ne usse global store mein daal diya. Ab har click pe poora app, header se footer tak, re-render hota tha. Ek toggle itna bhaari kaise ho gaya?",
+   "paras": [
+    "Riya ki soch simple thi: sab kuch ek **global store** mein, taaki koi bhi component kuch bhi padh sake. Store mein 40 keys thi: cart, user, theme, aur saath mein har dropdown aur modal ka open/close bhi. Profiler ne dikhaya: toggle ke ek click pe 180 components re-render, 60ms ka kaam. Sasta phone pe click atakta tha.",
+    "Bablu bhaiya ki tapri pe Raju ke paas ek chhota galla hai, din ke chillar ke liye. Badi kamai ghar ki tijori mein jaati hai, jiski chaabi poore parivaar ke paas hai. Raju har 5 rupaye ke liye tijori nahi kholta. Aur tijori ka hisaab galle mein nahi rakhte.",
+    "Naina di boli: 'Yeh hai **local vs global state**. **Local state** us component ke paas rehti hai jo use own karta hai, jaise toggle ya input ka text. State ko **lift** karo sirf tab, jab door ke components ko same data chahiye ya data ki life ek component se lambi ho, jaise logged-in user ya cart. Default: jitna paas, utna achha.'",
+    "Riya ne toggle, modals aur form inputs wapas apne components mein bheje. Global store mein sirf 6 keys bachi: user, cart, theme jaisi cheezein. Ab toggle click pe sirf 4 components re-render, 3ms. Tests bhi aasaan, kyunki har component apni state khud sambhalta hai.",
+    "Phir ulti galti hui. Cart count header mein bhi chahiye tha aur checkout mein bhi, par Riya ne use local rakha aur 5 level tak **prop drilling** ki. Do copies bani aur count alag dikhne laga. Fix: cart ko ek baar shared store mein lift kiya, ek **source of truth**. Trade-off: local saaf aur tez hai, par der se lift karo toh drilling aur duplicate data; bada global store chhupi coupling aur slow renders deta hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Raju ka galla",
+     "Local state",
+     "Component ke paas, sirf uska kaam"
+    ],
+    [
+     "Ghar ki tijori",
+     "Global store",
+     "Door ke consumers ka shared data"
+    ],
+    [
+     "Har 5 rupaye pe tijori kholna",
+     "Oversized global store",
+     "Chhoti baat pe poora app re-render"
+    ],
+    [
+     "Do galle, do hisaab",
+     "Duplicate source of truth",
+     "Copies alag ho jaati hain"
+    ]
+   ],
+   "limits": "Tijori kholna sirf dheema hai; global store mein chhoti state rakhne se poore app ki coupling aur testing bhi bigadti hai, sirf speed nahi.",
+   "takeaway": "State ko us component ke jitna paas ho sake rakho; shared ya lambi life wala data hi global store mein lift karo.",
+   "check": {
+    "q": "Search box ka typed text, jo sirf ek component use karta hai, kahan rakhna chahiye?",
+    "options": [
+     "Global store mein",
+     "Usi component ki local state mein",
+     "Har component mein ek copy"
+    ],
+    "answer": 1,
+    "why": "Sirf ek component use karta hai, toh local state sabse saaf hai; global karne se bekaar re-renders aur coupling aati hai."
+   },
+   "teaser": {
+    "text": "Theme aur language 12 components ko chahiye the, par Riya har level pe props pass kar rahi thi. Kya bina haath-haath diye value neeche pahunch sakti hai?",
+    "next": "fsd-04-02"
+   }
+  },
+  {
+   "id": "fsd-04-02",
+   "title": "Society ka loudspeaker",
+   "hook": "Riya ne Kulhad Labs ke app mein theme, language aur live order timer, teeno ek hi Context mein daal diye. Timer har second badalta tha. Ab menu ka har card har second re-render ho raha tha, aur scroll jhatke kha raha tha. Context ne kya galat kiya?",
+   "paras": [
+    "Pehle theme aur language ko 6 level tak props se pass kiya jaata tha. Beech ke components ko unse koi matlab nahi tha, bas aage pass karte the. Riya ne **Context API** se ek **Provider** banaya aur saari values usme daal di. Props gayab, code saaf. Par profiler mein har second 220 components re-render dikhe.",
+    "Bablu bhaiya ki society mein ek loudspeaker hai. Secretary 'Kal paani band rahega' bolte hain, aur jo sunna chahe sun leta hai. Par jab koi us speaker pe har minute cricket score bolne laga, toh poori society pareshaan. Jo sirf paani ki khabar chahte the, unhe bhi har ball sunni padi.",
+    "Naina di boli: 'Yeh hai **Context**: built-in **dependency injection**. Provider value rakhta hai, aur koi bhi child bina **prop drilling** ke use padh leta hai. Par yeh poori state library nahi hai. Value badli, toh us context ke saare **consumers** aam taur pe re-render hote hain. Theme, locale, ek stable service jaisi kam badalne wali cheezon ke liye perfect.'",
+    "Riya ne context **split** kiya: ThemeContext aur LocaleContext alag, jo mahine mein ek baar badalte hain. Har second wala timer sirf us chhote badge ki local state mein gaya jo use dikhata tha. Ab har second sirf 1 component re-render, pehle 220. Scroll phir se makkhan.",
+    "Galti se seekh: ek bada context jismein tezi se badalti value ho, woh **re-render trap** hai. Har baar naya object banake value dena bhi same problem deta hai, isliye value ko memoize karo. Trade-off: zyada providers aur thoda mushkil mental model, par re-renders kam. Agar bahut saari shared aur tez badalti state hai, toh selectors wali store library behtar hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Society ka loudspeaker",
+     "Context Provider",
+     "Value sab children tak bina props"
+    ],
+    [
+     "Jo sunna chahe sun le",
+     "Consumer",
+     "Context padhne wala component"
+    ],
+    [
+     "Speaker pe har ball ka score",
+     "Fast-changing value in context",
+     "Saare consumers re-render"
+    ],
+    [
+     "Paani aur cricket ke alag speaker",
+     "Split contexts",
+     "Kam re-renders, zyada providers"
+    ]
+   ],
+   "limits": "Society mein log score sunke ignore kar sakte hain; context ka consumer value badalne pe ignore nahi karta, woh re-render hota hi hai jab tak aap split ya memo na karo.",
+   "takeaway": "Context kam badalne wali shared values ke liye dependency injection hai; tez badalti state ke liye split karo ya store use karo.",
+   "check": {
+    "q": "Ek wide Context mein har second badalne wala timer rakhne se kya hoga?",
+    "options": [
+     "Kuch nahi, Context smart hai",
+     "Us context ke saare consumers har second re-render",
+     "Sirf timer component re-render"
+    ],
+    "answer": 1,
+    "why": "Context value badalne pe aam taur pe uske saare consumers re-render hote hain; isliye tez values alag rakho."
+   },
+   "teaser": {
+    "text": "App bada hua, 5 developers aaye, aur koi nahi bata pa raha tha ki cart kisne, kab aur kyun badla. Kya har badlaav ki ek likhit parchi ho sakti hai?",
+    "next": "fsd-04-03"
+   }
+  },
+  {
+   "id": "fsd-04-03",
+   "title": "Railway parcel ka register",
+   "hook": "Ek customer ka cart achanak khaali ho gaya, bina kuch kiye. Kulhad Labs ke codebase mein 23 jagah cart ko seedha badla jaata tha. Riya teen din se bug dhoondh rahi thi. Kisne, kab, kyun cart badla, yeh koi kaise bataye?",
+   "paras": [
+    "Cart ek shared object tha, aur koi bhi component `cart.items = []` likh sakta tha. Kuch jagah coupon logic, kuch jagah logout, kuch jagah ek purana timer. Bug report aata, par koi trail nahi tha. Har fix ke baad ek naya side effect nikalta.",
+    "Bablu bhaiya ne Raju ko railway parcel counter dikhaya. Wahan koi bhi parcel godown mein seedha nahi rakhta. Pehle ek parchi bharni padti hai: 'Parcel jama, 5 kilo'. Clerk ek fixed niyam se register update karta hai. Galti ho toh register palat ke dekh lo, kaunsi parchi se kya hua.",
+    "Naina di boli: 'Yeh hai **Redux architecture**. Ek **single store**, jismein poori app state hai. State ko koi seedha nahi badalta; tum ek **action** **dispatch** karte ho, jaise `cart/itemRemoved`. Ek **pure reducer** purani state aur action leke nayi state lauta deta hai. Isse har change ka log banta hai, aur DevTools mein **time-travel** debugging milti hai.'",
+    "Riya ne cart ko ek **slice** mein badla. Ab cart sirf 6 actions se badal sakta tha. DevTools mein action log khola, aur 20 minute mein mila: `session/expired` action pe ek purana reducer cart bhi saaf kar raha tha. Teen din ka bug, 20 minute mein. Reducers pure the, toh 12 unit tests bina browser ke chal gaye.",
+    "Josh mein Riya ne ek chhote settings form ke har input ke liye bhi action, reducer aur selector likh diye: 3 files, 90 lines, ek checkbox ke liye. Team ne sar pakad liya. Fix: form ki temporary state local rakho, Redux sirf shared aur important state ke liye. Trade-off: debugging aur testing shandar, par boilerplate bhaari; slices galat bane toh har change global aur slow lagta hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Parcel ki parchi",
+     "Action",
+     "Kya hua, uska plain object"
+    ],
+    [
+     "Clerk ka fixed niyam",
+     "Pure reducer",
+     "(state, action) se nayi state"
+    ],
+    [
+     "Ek hi register",
+     "Single store",
+     "Ek source of truth"
+    ],
+    [
+     "Register palat ke dekhna",
+     "Action log / time-travel",
+     "Har change replay ho sakta hai"
+    ]
+   ],
+   "limits": "Clerk register ke purane panne mita nahi sakta; Redux mein history sirf DevTools ya middleware rakhte hain, production mein store sirf current state rakhta hai.",
+   "takeaway": "Redux mein state sirf dispatched actions aur pure reducers se badalti hai, isliye flow predictable aur debuggable hai, par boilerplate zyada hai.",
+   "check": {
+    "q": "Redux mein state badalne ka sahi tareeka kya hai?",
+    "options": [
+     "Component mein store object seedha edit karo",
+     "Action dispatch karo, reducer nayi state lautaye",
+     "Har component apni copy rakhe"
+    ],
+    "answer": 1,
+    "why": "Redux ka core: actions batate hain kya hua, pure reducers nayi state banate hain; isi se log aur time-travel milta hai."
+   },
+   "teaser": {
+    "text": "Redux ne bug pakda, par chhote naye feature ke liye itni files? Riya ne socha, kya ek halki store ho sakti hai jo kam bole aur zyada kaam kare?",
+    "next": "fsd-04-04"
+   }
+  },
+  {
+   "id": "fsd-04-04",
+   "title": "Tapri ka chhota sa notice board",
+   "hook": "Kulhad Labs ka naya 'Chai subscription' widget sirf 3 values sambhalta tha. Redux ke saath usme 4 files aur 120 lines lagi, aur bundle 11 KB bada ho gaya. Riya sochi: itne chhote kaam ke liye itna ceremony zaroori hai kya?",
+   "paras": [
+    "Subscription widget ko plan, quantity aur delivery din chahiye the, header aur checkout dono mein. Context mein daalti toh har change pe saare consumers re-render. Redux mein daala toh action types, reducer, selectors aur provider. Naya developer bola: 'Ek number badhane ke liye itna padhna padega?'",
+    "Bablu bhaiya ki tapri pe ek chhota notice board hai: 'Aaj adrak khatam'. Raju chalk se seedha likh deta hai, koi register nahi. Doodhwala sirf doodh wali line dekhta hai, cook sirf masale wali. Board ek hi hai, par har koi sirf apni line padhta hai, aur baaki lines badalne se use farak nahi padta.",
+    "Naina di boli: 'Yeh hai **Zustand**: ek chhoti **store** library, kam **boilerplate** ke saath. Ek function mein state aur update functions likho, aur components **selectors** se sirf apna hissa padhte hain. Jo slice badla, sirf uske readers re-render. Redux ke mukable bundle chhota, Context ke mukable re-renders narrow.'",
+    "Riya ne ek `useSubscription` store banaya: 25 lines, 1 file. Header sirf quantity select karta, checkout sirf plan. Bundle ka extra 11 KB se ghatke lagbhag 1 KB. Quantity badhane pe pehle 40 components re-render hote the, ab sirf 2.",
+    "Do mahine baad har developer ne apna alag store bana liya: cartStore, cart2Store, userPrefsStore. Teen stores mein cart ki alag copies! Fix: team ne niyam banaya, ek domain ek store, aur shared folder mein. Trade-off: Redux jaise built-in conventions aur mature time-travel tooling nahi, jab tak middleware na jodo; aur boundaries tay na ho toh stores phail jaate hain."
+   ],
+   "kyaSeekha": [
+    [
+     "Chalk wala notice board",
+     "Zustand store",
+     "Halki store, kam ceremony"
+    ],
+    [
+     "Har koi sirf apni line padhe",
+     "Selector",
+     "Sirf zaroori slice subscribe"
+    ],
+    [
+     "Register ki zaroorat nahi",
+     "Kam boilerplate",
+     "Action types/reducers optional"
+    ],
+    [
+     "Har kisi ka alag board",
+     "Store sprawl",
+     "Duplicate data, bina boundaries"
+    ]
+   ],
+   "limits": "Notice board pe kisi ne kya likha mita, uska koi record nahi; Zustand mein bhi default history nahi hoti, par devtools middleware jodke actions dekh sakte ho.",
+   "takeaway": "Zustand selectors ke saath halki store deta hai; kam boilerplate aur narrow re-renders, par team ko conventions khud tay karni padti hain.",
+   "check": {
+    "q": "Zustand mein component unnecessary re-render se kaise bachta hai?",
+    "options": [
+     "Selector se sirf zaroori slice padhkar",
+     "Har second store reset karke",
+     "Store ko Context mein lapetkar"
+    ],
+    "answer": 0,
+    "why": "Selector sirf us slice ko subscribe karta hai; doosri values badlein toh component re-render nahi hota."
+   },
+   "teaser": {
+    "text": "Store halki ho gayi, par ek order ka naam badla toh list mein naya, detail mein purana. Ek hi cheez do jagah alag kyun dikh rahi thi?",
+    "next": "fsd-04-05"
+   }
+  },
+  {
+   "id": "fsd-04-05",
+   "title": "Ek naam, ek register",
+   "hook": "Cafe 'Chai Kona' ne apna naam 'Chai Kona Express' kiya. Kulhad Labs ki list mein naya naam dikha, detail page pe purana, aur favourites mein teesra. Ek hi cafe, teen naam. Data mein kahan gadbad thi?",
+   "paras": [
+    "API se jo nested JSON aaya, Riya ne seedha store mein daal diya: orders ke andar cafe, favourites ke andar cafe, search results ke andar cafe. Ek cafe ki 4 copies. Naam badla toh sirf list wali copy update hui. Har copy ko dhoondh ke patch karna, aur ek bhool jao toh UI jhooth bole.",
+    "Bablu bhaiya ke udhaar register mein har customer ka ek hi panna hai, number ke saath: 'Customer 17: Verma ji, 2nd floor'. Roz ki parchi pe poora pata nahi likhte, sirf 'Customer 17, 2 chai'. Verma ji 3rd floor shift hue toh sirf ek panna badla, aur saari parchiyaan apne aap sahi.",
+    "Naina di boli: 'Yeh hai **state normalization**. Har **entity** ek hi baar store karo, ek map mein jo **id** se keyed ho: `cafes.byId[17]`. Lists mein poori copy nahi, sirf **ids** rakho: `favourites: [17, 42]`. Database ki tarah socho: ek fact, ek jagah.'",
+    "Riya ne cafes, orders aur users ko `byId` maps mein todha. Orders mein ab sirf `cafeId`. Naam badalne pe 4 jagah patch ki jagah 1 update, aur teeno screens turant same. Update ka code 60 lines se 8 lines. Memory bhi bachi, kyunki 500 orders mein cafe ki copies nahi.",
+    "Par ab detail page ko order ke saath cafe ka naam chahiye tha, aur har component khud join kar raha tha. Riya ne ek **selector** `selectOrderWithCafe` banaya, ek jagah join. Trade-off: normalized state consistent aur update sasti, par padhne ke liye selectors ya joins chahiye; nested state API se seedha daalna aasaan, par har copy patch karni padti hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Customer ka ek panna",
+     "Entity map by id",
+     "Har entity ek hi baar"
+    ],
+    [
+     "Parchi pe sirf number",
+     "List of ids",
+     "Copy nahi, reference"
+    ],
+    [
+     "Pata badla, ek panna update",
+     "Single source update",
+     "Saari screens consistent"
+    ],
+    [
+     "Number se panna dhoondhna",
+     "Selector / join",
+     "Padhte waqt jodna"
+    ]
+   ],
+   "limits": "Register mein panna dhoondhna Bablu bhaiya ko yaad hai; code mein har join ek selector likhna aur memoize karna padta hai, warna har render pe kaam badhta hai.",
+   "takeaway": "Normalized state mein har entity id-keyed map mein ek baar rehti hai aur lists ids rakhti hain, taaki copies kabhi alag na hon.",
+   "check": {
+    "q": "Normalized store mein favourites list kya rakhegi?",
+    "options": [
+     "Har cafe ka poora object",
+     "Sirf cafe ids",
+     "Cafe ka naam string"
+    ],
+    "answer": 1,
+    "why": "List sirf ids rakhti hai; poora object ek hi jagah byId map mein hai, toh update ek jagah hota hai."
+   },
+   "teaser": {
+    "text": "Cart mein items aur total dono store mein the. Item hata, par total wahi raha. Kya total ko store karna hi galti thi?",
+    "next": "fsd-04-06"
+   }
+  },
+  {
+   "id": "fsd-04-06",
+   "title": "Total kabhi likho mat",
+   "hook": "Ek customer ne cart se 2 samose hataye, par checkout pe total ab bhi 180 rupaye dikha raha tha, jabki hona chahiye tha 140. Payment se pehle hi complaint aa gayi. Items sahi the, toh total kaise galat?",
+   "paras": [
+    "Riya ke store mein `items` bhi tha aur `total` bhi, aur `itemCount` bhi. Add karte waqt teeno update hote. Remove wale code mein `total` update karna reh gaya. Teen values, ek truth, aur ek bhool ne 40 rupaye ka farak bana diya. Discount aaya toh chauthi value `finalTotal` judi, aur bugs double.",
+    "Bablu bhaiya kabhi din ka total pehle se nahi likhte. Unke paas sirf bechi gayi chai ki tally hai. Shaam ko tally ginke total nikalte hain. Raju ne ek din total alag se likhna shuru kiya, aur ek galti se hisaab 50 rupaye kam ho gaya. Bablu bhaiya bole: 'Tally sach hai, total uska hisaab.'",
+    "Naina di boli: 'Yeh hai **derived state**. Jo value source se calculate ho sakti hai, use store mat karo, compute karo. **Source state** sirf `items` hai; total, count aur discount usse nikalte hain. Mehenga calculation ho toh **memoize** karo, jaise **selector** ya memo, par likho sirf source mein.'",
+    "Riya ne `total` aur `itemCount` store se hata diye. Ek selector `selectTotal` items se total nikalta. Ab koi bhi action items badle, total apne aap sahi. Store ki 4 values se 1, aur total wale 3 bugs ek saath band. Code bhi 35 lines chhota.",
+    "Phir 300 items wale bulk order mein har render pe tax calculation chala, aur typing atakne lagi. Riya ne memoized selector lagaya jo sirf items badalne pe dobara chale: 18ms se 0.2ms. Ek baar dependency list mein `discount` bhool gayi aur **stale** total dikha; fix kiya. Trade-off: derived values drift nahi karti, par naive recompute mehenga; memo galat dependencies pe stale deta hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Chai ki tally",
+     "Source state",
+     "Sirf yahi likha jaata hai"
+    ],
+    [
+     "Shaam ko total ginna",
+     "Derived state",
+     "Source se compute"
+    ],
+    [
+     "Raju ka alag total",
+     "Duplicated stored value",
+     "Drift aur bugs"
+    ],
+    [
+     "Ek baar gino, yaad rakho",
+     "Memoized selector",
+     "Mehenga compute cache"
+    ]
+   ],
+   "limits": "Bablu bhaiya din mein ek baar ginte hain; UI har render pe compute kar sakta hai, isliye mehenge derivations memoize karne padte hain, aur memo ki dependencies galat hon toh woh bhi stale ho sakta hai.",
+   "takeaway": "Jo value source se nikal sakti hai use store mat karo, compute karo; mehenga ho toh memoize karo, likho sirf source mein.",
+   "check": {
+    "q": "Cart total ko sabse safe tareeke se kaise rakhein?",
+    "options": [
+     "Store mein alag field, har action pe update",
+     "Items se selector se compute",
+     "Har component apna total rakhe"
+    ],
+    "answer": 1,
+    "why": "Total items se derive hota hai; compute karne se woh kabhi items se alag nahi ho sakta."
+   },
+   "teaser": {
+    "text": "Store saaf ho gaya. Par cafe ka menu, jo server se aata hai, woh bhi Riya store mein rakh rahi thi. Kya server ka data bhi 'state' hai?",
+    "next": "fsd-04-07"
+   }
+  },
+  {
+   "id": "fsd-04-08",
+   "title": "Menu card aur dopahar ka rate",
+   "hook": "Kulhad Labs ke menu page pe 5 components the, aur page khulte hi same menu API 5 baar call hoti. Tab badlo aur wapas aao, phir 5 calls. Peak pe API pe 3 guna load. Ek hi data ke liye itni baar kyun poochna?",
+   "paras": [
+    "Har component mount hote hi apna fetch karta. Header ko categories chahiye thi, list ko items, sidebar ko offers, sab ek hi menu endpoint se. Har tab switch pe component remount hota aur loader dikhta. Network tab mein ek page load pe 5 requests, har ek 400ms. Server team ne bola: 'Yeh **stampede** band karo.'",
+    "Bablu bhaiya ki tapri pe menu card hai. Raju har customer ke liye kitchen mein jaake rate nahi poochta. Card subah chhapa, aur dopahar tak 'fresh' maana jaata hai. Agar paanch log ek saath poochein, Raju ek baar kitchen jaata hai aur sabko bata deta hai. Dopahar ke baad card dikhate hue hi chupke se naya rate check kar leta hai.",
+    "Naina di boli: 'Yeh hai client **cache management**. Har data ki ek stable **cache key** ho, jaise `['menu', cafeId]`. **Freshness rules** tay karo: kitni der data fresh hai. **Stale-while-revalidate** mein purana data turant dikhao aur background mein naya lao. Aur ek hi key ki in-flight requests **dedupe** karo, taaki mount aur remount API pe toot na padein.'",
+    "Riya ne menu ko shared cache mein daala, key `['menu', cafeId]` aur 60 second freshness. Paanchon components same key padhte, toh ek page load pe 5 se 1 request. Tab switch pe data turant cache se, 0ms loader, aur stale hone pe background refresh. API load 70% kam.",
+    "Josh mein Riya ne freshness 30 minute kar di. Ek item sold out hua, par app 20 minute tak 'Order karo' dikhata raha. Fix: menu 60 second, par stock wali key 5 second. Trade-off: lamba stale window instant lagta hai aur load bachata hai, par user thodi der purana data dekh sakta hai; bahut chhoti freshness sahi hai par zyada requests aur loaders."
+   ],
+   "kyaSeekha": [
+    [
+     "Subah chhapa menu card",
+     "Cached data",
+     "Baar baar fetch nahi"
+    ],
+    [
+     "Dopahar tak fresh",
+     "Freshness / stale time",
+     "Kitni der bharosa karein"
+    ],
+    [
+     "Card dikhao, chupke se check",
+     "Stale-while-revalidate",
+     "Purana turant, naya background mein"
+    ],
+    [
+     "Paanch sawal, ek chakkar",
+     "Request dedupe",
+     "Same key ki ek hi in-flight request"
+    ]
+   ],
+   "limits": "Raju ko pata hota hai rate kab badla; client cache ko server ka badlaav apne aap pata nahi chalta, isliye freshness timers aur invalidation chahiye.",
+   "takeaway": "Client cache ko stable keys, freshness rules, stale-while-revalidate aur dedupe chahiye, taaki UI tez rahe aur API pe stampede na ho.",
+   "check": {
+    "q": "Stale-while-revalidate kya karta hai?",
+    "options": [
+     "Purana data hata ke loader dikhata hai",
+     "Purana data turant dikhata hai aur background mein naya laata hai",
+     "Data kabhi refresh nahi karta"
+    ],
+    "answer": 1,
+    "why": "User ko turant cached data milta hai, aur peeche se fresh data aake use replace kar deta hai."
+   },
+   "teaser": {
+    "text": "Cache ne load bachaya. Par Riya ne order cancel kiya, aur 'Mere orders' list ab bhi use active dikha rahi thi. Write ke baad cache ko kaise batayein?",
+    "next": "fsd-04-09"
+   }
+  },
+  {
+   "id": "fsd-04-09",
+   "title": "Cancel hua, board pe ab bhi chalu",
+   "hook": "Riya ne order cancel kiya. Server ne 200 OK diya. Par 'Mere orders' list mein order abhi bhi 'Preparing' dikh raha tha, aur home page ka 'Active orders: 1' badge bhi. Customer ne dobara cancel dabaya. Cache ko kaun batata ki data badal gaya?",
+   "paras": [
+    "Cache mein teen keys thi: `['orders', 'list']`, `['order', 88]` aur `['orders', 'activeCount']`. Cancel mutation ne server pe data badla, par cache ki kisi key ko kuch nahi bataya. Freshness 60 second thi, toh ek minute tak teeno screens purana sach dikhati rahi. Support pe 'cancel nahi hua' ki 30 complaints ek din mein.",
+    "Bablu bhaiya ki tapri pe ek chalk board hai jispe pending orders likhe hote. Order cancel hua toh sirf parchi phaadna kaafi nahi. Board se naam mitana, Raju ko batana ki woh chai mat banaye, aur galle ka hisaab sahi karna. Ek badlaav, teen jagah asar. Ek bhi bhoole toh gadbad.",
+    "Naina di boli: 'Yeh hai **cache invalidation**, caching ka sabse mushkil hissa. Har **write** yaani **mutation** ke baad tay karo: kaunsi queries **refetch** hon, kaunsi **stale** mark hon, aur kaunsi jagah **patch in place** ho. Yeh mutation aur queries ke beech ke rishton se tay hona chahiye, andaaze se nahi.'",
+    "Riya ne cancel mutation ke saath likha: `order/88` ko response se seedha patch karo, `orders` prefix wali saari keys stale karo. Ab cancel dabate hi detail turant 'Cancelled', aur list aur badge 300ms mein refetch. Complaints 30 se 0. Duplicate cancel clicks bhi band.",
+    "Pehle Riya ne shortcut liya tha: har mutation pe poora cache saaf. Safe tha, par har chhote like pe 8 queries refetch aur poore page pe loaders. Phir surgical patch try kiya aur badge wali key bhool gayi. Beech ka raasta: affected entity patch, related lists invalidate. Trade-off: broad invalidation aasaan aur safe par extra loading; surgical patch tez par ek key bhoole toh views galat."
+   ],
+   "kyaSeekha": [
+    [
+     "Parchi phaadi, board pe naam",
+     "Stale cache after write",
+     "Server badla, cache nahi"
+    ],
+    [
+     "Board se naam mitana",
+     "Invalidate / mark stale",
+     "Agli baar refetch"
+    ],
+    [
+     "Galle mein seedha sahi karna",
+     "Patch in place",
+     "Response se cache update"
+    ],
+    [
+     "Ek badlaav, teen jagah",
+     "Mutation → query relations",
+     "Kaunsi keys affected hain"
+    ]
+   ],
+   "limits": "Bablu bhaiya ko yaad rehta hai kaun si teen jagah badalni hain; code mein yeh rishte explicit likhne padte hain, warna koi nayi screen invalidation list se chhoot jaati hai.",
+   "takeaway": "Har write ke baad explicitly tay karo kaunsi cache keys patch, stale ya refetch hon; invalidation andaaze pe nahi, rishton pe chale.",
+   "check": {
+    "q": "Har mutation pe poora cache clear karne ka nuksaan?",
+    "options": [
+     "Data galat dikhega",
+     "Bahut saari bekaar refetch aur loaders",
+     "Mutation fail ho jaayega"
+    ],
+    "answer": 1,
+    "why": "Broad invalidation safe hai, par har write pe saari queries dobara chalti hain, jo network aur UX dono pe bhaari hai."
+   },
+   "teaser": {
+    "text": "Cache ab sahi tha, par like button dabane ke baad heart 600ms baad laal hota. Users ko laga button toota hai. Kya server ka jawab aane se pehle hi heart laal ho sakta hai?",
+    "next": "fsd-04-10"
+   }
+  },
+  {
+   "id": "fsd-04-10",
+   "title": "Pehle chai rakho, paisa baad mein",
+   "hook": "Kulhad Labs ke review section mein 'Helpful' button dabane ke baad count 800ms baad badhta. Slow 3G pe 2 second. Log baar baar dabate, aur ek review pe 4 votes chale jaate. Kya UI server ka intezaar kiye bina sach bol sakta hai?",
+   "paras": [
+    "Flow tha: click, spinner, API call, response, phir count +1. Pune ke achhe WiFi pe 300ms, train mein 2 second. Analytics ne dikhaya: 22% users ne do ya zyada baar click kiya, kyunki pehle click pe kuch hota hi nahi dikhta tha. Duplicate votes aur gussa, dono.",
+    "Bablu bhaiya regular customers ke aate hi chai rakh dete hain, paisa baad mein. 99% baar sab theek. Kabhi koi bole 'Aaj nahi chahiye', toh woh kulhad wapas utha lete hain aur maafi maang lete hain. Customer ko intezaar nahi, aur galti ho toh saaf palat diya jaata hai.",
+    "Naina di boli: 'Yeh hai **optimistic update**. Expected result turant dikhao, phir server ke jawab pe **confirm** ya **rollback** karo. Iske liye do cheezein zaroori: ek saaf **pending state**, aur ek safe **rollback** path jo purani value yaad rakhe. Likes, comments, toggles ke liye perfect.'",
+    "Riya ne click pe purana count snapshot kiya, count turant +1 kiya, button disable kiya, phir API bheji. Success pe kuch nahi badla; error pe snapshot wapas aur ek toast: 'Vote nahi gaya, dobara try karo'. Perceived latency 800ms se lagbhag 0, aur double clicks 22% se 1%.",
+    "Josh mein Riya ne payment button pe bhi optimistic laga diya: 'Order placed!' turant. Card decline hua, toh customer ko lagta raha order aa raha hai. Fix: paise aur irreversible kaam ke liye server ka intezaar, saaf loader ke saath. Trade-off: optimistic UI instant lagta hai par failures dikhne aur palatne chahiye, warna trust jaata hai; intezaar simple aur hamesha sach, par dheema lagta hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Aate hi chai rakh dena",
+     "Optimistic update",
+     "Result pehle dikhao"
+    ],
+    [
+     "Paisa baad mein",
+     "Server confirmation",
+     "Jawab aane pe pakka"
+    ],
+    [
+     "Kulhad wapas uthana",
+     "Rollback",
+     "Error pe purani value"
+    ],
+    [
+     "Customer ka 'aaj nahi'",
+     "Failed mutation",
+     "Visible error + undo"
+    ]
+   ],
+   "limits": "Bablu bhaiya ko customer turant bata deta hai; server ka error kabhi der se ya timeout ke baad aata hai, isliye pending state aur timeout handling bhi chahiye.",
+   "takeaway": "Optimistic update result turant dikhata hai aur fail hone pe saaf rollback karta hai; irreversible kaam ke liye server ka intezaar karo.",
+   "check": {
+    "q": "Kis action ke liye optimistic update sabse kam theek hai?",
+    "options": [
+     "Like button",
+     "Payment confirm",
+     "Comment pe emoji"
+    ],
+    "answer": 1,
+    "why": "Payment irreversible aur high-stakes hai; galat 'success' dikhana trust todta hai, isliye server confirmation ka intezaar karo."
+   },
+   "teaser": {
+    "text": "Riya ne lamba review likha, galti se tab band hua, aur sab gayab. Reload ke baad bhi kya kuch bach sakta hai, aur kya nahi bachna chahiye?",
+    "next": "fsd-04-11"
+   }
+  },
+  {
+   "id": "fsd-04-11",
+   "title": "Purse mein kya, almari mein kya",
+   "hook": "Ek cafe owner ne 15 minute mein naya menu form bhara, phone pe call aayi, browser ne tab reload kiya, aur saara form khaali. Usi hafte ek doosre bug mein logout ke baad bhi pichle user ka address dikh raha tha. Kya yaad rakhein, kya bhoolein?",
+   "paras": [
+    "Form ki state sirf memory mein thi, toh reload pe sab gaya. Doosri taraf, Riya ne poora store, user profile aur address samet, localStorage mein dump kiya tha. Shared tablet pe logout ke baad agle user ko pichle ka address dikha. Upar se ek naye release mein store ka shape badla aur purana saved data app crash karne laga.",
+    "Bablu bhaiya ki tapri pe teen jagah cheezein rehti hain. Jeb mein aaj ka chillar, jo shaam ko khaali. Galle mein hafte ka hisaab. Almari mein saal bhar ka register. Aur tijori ki chaabi kabhi counter pe nahi chhodte. Har cheez ki jagah uski umar aur keemat se tay hoti hai.",
+    "Naina di boli: 'Yeh hai **state persistence**. Tay karo kya reload ke baad bachna chahiye, aur kahan: **memory** sirf is page tak, **sessionStorage** is tab tak, **localStorage** chhoti settings ke liye, **IndexedDB** bade data ke liye. **Secrets** jaise tokens kabhi persist mat karo, aur server cache persist karo toh **freshness** aur **version** ka plan rakho.'",
+    "Riya ne form draft ko har 2 second mein localStorage mein `draft:menu:v2` key se save kiya, submit pe delete. Address aur profile persist se hata diye; theme aur language rakhe. Logout pe user ki saari keys clear. Saved data mein version number, aur shape badle toh purana data discard. Lost drafts ki complaints 12 se 0, crash bhi khatam.",
+    "Ek galti aur: draft mein card number field bhi save ho raha tha. Fix: sensitive fields ko persist list se bahar. Trade-off: UI state persist karne se wapsi achhi lagti hai, par stale ya sensitive data logout ya schema change ke baad leak ya confuse kar sakta hai; kuch persist na karna safe hai, par drafts aur filters kho jaate hain."
+   ],
+   "kyaSeekha": [
+    [
+     "Jeb ka chillar",
+     "Memory state",
+     "Reload pe gayab"
+    ],
+    [
+     "Galla aur almari",
+     "sessionStorage / localStorage / IndexedDB",
+     "Alag umar, alag size"
+    ],
+    [
+     "Chaabi counter pe nahi",
+     "Don't persist secrets",
+     "Tokens, card data bahar"
+    ],
+    [
+     "Purana register naye format mein",
+     "Schema version",
+     "Shape badle toh discard ya migrate"
+    ]
+   ],
+   "limits": "Almari pe taala hota hai; localStorage pe koi taala nahi, us page ka koi bhi script use padh sakta hai, isliye wahan sensitive cheez kabhi nahi.",
+   "takeaway": "Har state ke liye tay karo kya bache aur kahan; drafts aur settings persist karo, secrets kabhi nahi, aur version rakho.",
+   "check": {
+    "q": "Inmein se kya localStorage mein persist nahi karna chahiye?",
+    "options": [
+     "Dark mode setting",
+     "Adhoora form draft",
+     "Auth token ya card number"
+    ],
+    "answer": 2,
+    "why": "Secrets ko koi bhi script padh sakta hai aur logout ke baad bhi reh sakte hain; settings aur drafts theek hain."
+   },
+   "teaser": {
+    "text": "Draft bach gaya. Par Riya ne filtered menu ka link dost ko bheja, aur dost ko bina filter wala page dikha. Filter kahan kho gaya?",
+    "next": "fsd-04-12"
+   }
+  },
+  {
+   "id": "fsd-04-12",
+   "title": "Pata jo poora ho",
+   "hook": "Riya ne Kulhad Labs pe 'Veg, under 100 rupaye, page 3' filter lagaya aur link apne dost ko bheja. Dost ko poora unfiltered menu dikha, page 1. Back button dabaya toh filters bhi gaye. Filter app mein tha, toh link mein kyun nahi?",
+   "paras": [
+    "Filters, tab aur page number sab component ki memory mein the. URL hamesha `/menu` hi rehta. Refresh karo toh sab reset. Marketing team ko 'Under 100' wala link campaign mein chahiye tha, par aisa koi link exist hi nahi karta tha. Support ko screenshot bhejne padte the.",
+    "Bablu bhaiya ko koi pata bataye 'Wahi gali, wahi building', toh delivery nahi hoti. Poora pata chahiye: 'Lane 4, Building B, 3rd floor, Flat 12'. Yeh pata kaagaz pe likh ke kisi ko bhi do, woh wahin pahunchega. Raju ne ek baar sirf 'B building' likha, aur chai galat flat pe gayi.",
+    "Naina di boli: 'Yeh hai **URL-based state**. Jo view state share karne laayak hai, jaise **filters**, **tabs**, **pagination**, selected item, use URL ki **query string** mein rakho: `/menu?diet=veg&max=100&page=3`. Phir view **bookmark** ho sakta hai, share ho sakta hai, aur **back button** se wapas aata hai.'",
+    "Riya ne filters ko URL se padhna aur URL mein likhna shuru kiya, ek hi helper function se. Ab link kholo toh wahi view. Back button pichla filter laata. Marketing ke 'Under 100' link pe pehle hafte 4,000 clicks. Support ke screenshot wale tickets 40% kam.",
+    "Pehle Riya ne har component ko khud URL edit karne diya. Do components ek saath likhte, ek doosre ka param mita dete, aur UI aur URL alag ho jaate. Fix: URL updates ek jagah se, aur modal open jaisi ephemeral cheezein URL se bahar. Trade-off: URL state shareable aur history-friendly hai, par lambi query strings bhaddi aur desync ho sakti hain; sirf memory saaf hai par refresh ya share pe view kho jaata hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Poora likha pata",
+     "URL query state",
+     "View ka shareable address"
+    ],
+    [
+     "Kaagaz pe pata kisi ko do",
+     "Shareable link / bookmark",
+     "Wahi view kahin bhi"
+    ],
+    [
+     "Pichli gali yaad",
+     "Browser history / back",
+     "Pichli state wapas"
+    ],
+    [
+     "Do log ek pata kaatein",
+     "Uncentralized URL updates",
+     "UI aur URL desync"
+    ]
+   ],
+   "limits": "Pata hamesha chhota hota hai; URL mein bahut saara state bharoge toh woh lamba, bhadda aur kuch limits se takra sakta hai, isliye sirf shareable view state rakho.",
+   "takeaway": "Filters, tabs aur pagination jaisi shareable view state URL mein rakho, taaki link, bookmark aur back button sab sahi chalein.",
+   "check": {
+    "q": "Kya URL mein rakhna sabse theek hai?",
+    "options": [
+     "Search filters aur page number",
+     "Hover kiya hua card",
+     "Auth token"
+    ],
+    "answer": 0,
+    "why": "Filters aur page shareable view state hain; hover ephemeral hai, aur token URL mein leak ho sakta hai."
+   },
+   "teaser": {
+    "text": "Cafe owner ne laptop pe menu badla, par counter wale tablet pe purana menu chal raha tha. Do devices, ek data. Unhe saath kaise rakhein?",
+    "next": "fsd-04-13"
+   }
+  },
+  {
+   "id": "fsd-04-13",
+   "title": "Do counter, ek rate list",
+   "hook": "Cafe 'Adda' ke owner ne laptop pe masala chai ka rate 25 se 30 kiya. Counter ke tablet pe 10 minute tak 25 chalta raha, 40 orders purane rate pe. Phir dono ne ek saath alag edit kiya, aur ek ka badlaav chupchap gayab. Kaun sahi?",
+   "paras": [
+    "Har device apni copy rakhta aur kabhi kabhi poora menu server pe overwrite kar deta. Laptop aur tablet ne 2 second ke andar save kiya, toh **last write wins** ne laptop ka rate mita diya, bina kisi warning. Wifi gaya toh tablet ke edits ka koi plan hi nahi tha.",
+    "Bablu bhaiya ki tapri ke do counter hain, aage aur peeche. Dono pe rate list hai. Rate badle toh Raju doosre counter pe bhaag ke batata hai. Kabhi Raju der se pahunche, toh do minute dono list alag. Agar dono ne ek saath alag rate likha, toh Bablu bhaiya ka niyam: jiski parchi pe naya version number, woh jeeta, aur doosre ko bataya jaata hai.",
+    "Naina di boli: 'Yeh hai **state synchronization**. Kai tabs, devices ya collaborators ko consistent rakhna, ya saaf taur pe **eventually consistent**. Iske liye **conflict rules**, **versioning** ya clocks, aur **offline edits** ka plan chahiye. **Strong consistency** samjhana aasaan, par live connection chahiye.'",
+    "Riya ne har menu item pe `version` lagaya. Save tabhi jab tumhara version server se match kare, warna 409 aur dono values dikhao: 'Laptop ne 30 kiya, aap 28 kar rahe ho. Kaunsa rakhein?' Server ne changes live push kiye, toh tablet 10 minute ki jagah 2 second mein update. Offline edits ek queue mein, wapas online hone pe bheje.",
+    "Galti: Riya ne pehle har change pe poora menu overwrite kiya tha, toh ek field ka conflict poore menu ko mita deta. Fix: field-level updates. Trade-off: strong consistency samjhana aasaan par live connection chahiye aur slow network pe UI block kar sakti hai; eventual consistency offline bhi responsive par conflicts aur thodi der ka farak users ko samjhana padta hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Do counter ki rate list",
+     "Replicas on devices",
+     "Same data ki copies"
+    ],
+    [
+     "Raju ka bhaagna",
+     "Sync / live push",
+     "Changes doosre device tak"
+    ],
+    [
+     "Do minute alag list",
+     "Eventual consistency",
+     "Thodi der divergence"
+    ],
+    [
+     "Parchi ka version number",
+     "Versioning + conflict rule",
+     "Kaun jeeta, saaf tay"
+    ]
+   ],
+   "limits": "Bablu bhaiya ek hi referee hain; devices pe koi central referee hamesha online nahi hota, isliye offline edits ke conflicts baad mein, kabhi user se poochke, sulajhane padte hain.",
+   "takeaway": "Multi-device state ko versioning, conflict rules aur offline plan chahiye; ya toh strong consistency, ya saaf samjhayi gayi eventual consistency.",
+   "check": {
+    "q": "Do devices ne ek saath same field edit kiya. 'Last write wins' ka risk?",
+    "options": [
+     "Ek ka badlaav chupchap kho jaata hai",
+     "Dono save ho jaate hain",
+     "Server crash hota hai"
+    ],
+    "answer": 0,
+    "why": "Baad wala write pehle wale ko overwrite karta hai bina bataye; versioning se conflict pakda aur dikhaya ja sakta hai."
+   },
+   "teaser": {
+    "text": "Sync theek hua. Par owner ne galti se poori category delete kar di aur Ctrl+Z dabaya. Kuch nahi hua. Undo button kaise banta hai?",
+    "next": "fsd-04-14"
+   }
+  },
+  {
+   "id": "fsd-04-14",
+   "title": "Har kadam ki ulti parchi",
+   "hook": "Kulhad Labs ke menu editor mein cafe owner ne galti se 'Snacks' category ke 18 items delete kar diye. Ctrl+Z dabaya, kuch nahi hua. Dobara se 18 items, photos aur prices bharne mein ek ghanta laga. Undo itna mushkil kyun tha?",
+   "paras": [
+    "Editor har action seedha state mein badal deta aur turant server pe bhej deta. Purani state ka koi record nahi. Riya ne pehla undo jugaad kiya: har action se pehle poore menu ka snapshot. 300 items ke menu pe 50 snapshots, aur tab 400 MB memory kha gaya. Upar se undo server pe gaye deletes ko wapas nahi la pata tha.",
+    "Bablu bhaiya ka hisaab notebook pe hota hai. Har entry ke saath woh likhte hain usko palatne ka tareeka: '2 chai udhaar' ke saath 'udhaar wapas: 2 chai'. Galti ho toh ulti entry likh do. Par jo paisa bank mein jama ho chuka, use notebook ki entry se wapas nahi nikal sakte; uske liye bank jaana padta hai.",
+    "Naina di boli: 'Yeh hai **undo/redo architecture**. Aksar ek **command pattern** aur **history stack**: har action ek command hai jismein `do` aur `undo` dono hain. Undo stack se pop karke undo chalao, redo stack mein daalo. Aur farak samjho: **local reversible edits** aur **server pe committed operations**. Committed delete ka undo ek naya server action hai, jaise restore.'",
+    "Riya ne har editor action ko command banaya: `DeleteItems{ids, savedItems}`, jiska undo items wapas jodta. Server pe delete 10 second ke liye soft delete, aur undo ek restore API bulata. Memory 400 MB se 3 MB, kyunki snapshot ki jagah sirf badlaav. Ab 18 items ek click mein wapas.",
+    "Galti: koi naya action karne ke baad bhi redo stack bhara raha, aur redo ne ajeeb purani state laga di. Fix: naya action redo stack saaf karta hai. Trade-off: command stack precise undo deta hai par har action ko invert karna model karna padta hai, server acknowledgement ke baad bhi; full snapshot chhote documents ke liye simple hai par bade mein memory-heavy aur coarse."
+   ],
+   "kyaSeekha": [
+    [
+     "Entry ke saath ulti entry",
+     "Command with do/undo",
+     "Har action invertible"
+    ],
+    [
+     "Notebook ke panne",
+     "History stack",
+     "Undo/redo stacks"
+    ],
+    [
+     "Bank mein jama paisa",
+     "Server-committed operation",
+     "Undo = naya server action"
+    ],
+    [
+     "Poore notebook ki photocopy",
+     "Snapshot undo",
+     "Simple par memory-heavy"
+    ]
+   ],
+   "limits": "Notebook mein entries ek hi insaan likhta hai; collaborative editor mein doosre log beech mein edit kar dein toh undo karna aur mushkil ho jaata hai aur extra rules chahiye.",
+   "takeaway": "Undo/redo ke liye har action ko invertible command banao aur history stack rakho; server pe committed kaam ka undo naya server action hai.",
+   "check": {
+    "q": "Undo ke baad user naya edit karta hai. Redo stack ka kya karein?",
+    "options": [
+     "Waise hi rakho",
+     "Saaf kar do",
+     "Undo stack mein mila do"
+    ],
+    "answer": 1,
+    "why": "Naya action history ki nayi shaakh banata hai; purana redo ab valid nahi, use saaf karna padta hai."
+   },
+   "teaser": {
+    "text": "Undo chal gaya. Par checkout mein ek user ko 'Payment failed' aur 'Order placed' dono ek saath dikhe. Kya UI aisi haalat mein pahunch hi na paaye?",
+    "next": "fsd-04-15"
+   }
+  },
+  {
+   "id": "fsd-04-15",
+   "title": "Railway signal ki laal-hari batti",
+   "hook": "Kulhad Labs ke checkout pe ek user ko ek hi screen pe spinner, 'Payment failed' aur 'Order placed!' teeno dikhe. Customer ne support ko screenshot bheja: 'Paise kate ya nahi?' Code mein aisa combination possible kaise hua?",
+   "paras": [
+    "Checkout ki state 5 booleans mein thi: `isLoading`, `isError`, `isSuccess`, `isRetrying`, `isCancelled`. Paanch booleans matlab 32 combinations, jinmein se sirf 5 valid. Retry ke beech ek purana success response aaya, aur `isError` aur `isSuccess` dono true. Har naye edge case pe ek aur `if`, aur ek aur bug.",
+    "Bablu bhaiya ne Raju ko railway crossing ka signal dikhaya. Batti laal, peeli ya hari, kabhi ek saath do nahi. Laal se seedha hari nahi, beech mein peeli. Gate tabhi khulta hai jab train guzar chuki ho. Niyam pehle se likhe hain, isliye koi ulti haalat nahi aati.",
+    "Naina di boli: 'Yeh hai **state machine**. Saari **states** saaf likho: `idle`, `paying`, `failed`, `success`. Saare **events** bhi: `PAY`, `RESOLVE`, `REJECT`, `RETRY`. Aur **transitions**: kis state mein kaunsa event kahan le jaata hai. Jo transition likha nahi, woh ho hi nahi sakta. Auth, checkout, multi-step forms jaise edge-case wale flows ke liye best.'",
+    "Riya ne checkout ko ek machine mein badla: ek `status` field, 5 booleans ki jagah. `success` state mein late `REJECT` event ignore hota hai. Ab impossible screens 0. Har transition ka ek test: 14 tests, sab chhote aur saaf. Ek diagram bana jo product team bhi samajh gayi.",
+    "Josh mein Riya ne ek simple 'Show more' toggle ke liye bhi poori machine likh di: 40 lines ek boolean ki jagah. Code review mein Naina di muskurayi. Fix: machine sirf un flows ke liye jahan kai states aur edge cases hain. Trade-off: explicit states impossible UI kam karti hain aur tests aasaan banati hain, par upfront modeling bhaari lag sakti hai; boolean flags jaldi shuru hote hain par flow badhne pe impossible combinations bana dete hain."
+   ],
+   "kyaSeekha": [
+    [
+     "Laal, peeli, hari batti",
+     "States",
+     "Ek waqt pe ek hi"
+    ],
+    [
+     "Train aana, guzarna",
+     "Events",
+     "Jo state badalte hain"
+    ],
+    [
+     "Laal se peeli, phir hari",
+     "Transitions",
+     "Sirf allowed raaste"
+    ],
+    [
+     "Do batti ek saath",
+     "Impossible state",
+     "Booleans se banta, machine se nahi"
+    ]
+   ],
+   "limits": "Signal ke paas sirf teen batti hain; asli apps mein states ke andar data (jaise error message) bhi hota hai aur machines nested ho sakti hain, isliye modeling zyada soch maangti hai.",
+   "takeaway": "State machine states, events aur allowed transitions explicit karti hai, taaki checkout jaise flows impossible states mein na pahunchein.",
+   "check": {
+    "q": "5 independent booleans se kya problem aati hai?",
+    "options": [
+     "Bahut kam states",
+     "32 combinations, jinmein kai impossible",
+     "Re-render band ho jaate hain"
+    ],
+    "answer": 1,
+    "why": "Booleans aapas mein bandhe nahi hote, toh invalid combos possible hain; state machine sirf valid states allow karti hai."
+   },
+   "teaser": {
+    "text": "Frontend ki state samajh aa gayi. Ab server se baat: ek page ko 6 endpoints, ya ek query jo bilkul utna hi laaye? REST aur GraphQL ki takkar.",
+    "next": "fsd-05-01"
+   }
+  },
+  {
+   "id": "blob-storage",
+   "title": "Photo album ya godown?",
+   "hook": "Kulhad Labs mein cafes apne menu ki photos upload karte the, aur Riya unhe database mein hi bytes ki tarah save karti thi. Database 40 GB se 600 GB ho gaya, backup 9 ghante ka, aur menu page dheema. Photos ko kahan rehna chahiye tha?",
+   "paras": [
+    "Har photo 2 MB ki thi, ek `menu_items` table ke column mein. 3 lakh photos. Menu API har row ke saath photo bhi kheenchta, toh ek page 30 MB ka response. App servers photo serve karne mein CPU aur bandwidth jalate. Database ki memory photos se bhar gayi aur asli queries slow.",
+    "Bablu bhaiya ki tapri ka hisaab register mein hai, par Diwali ki decoration, purane kulhad ke crate aur extra stove godown mein. Godown sasta aur bada hai. Har crate pe ek label: 'Rack 7, Crate 21'. Register mein sirf label likha hai, saamaan nahi. Godown se kuch laana thoda time leta hai, par register halka rehta hai.",
+    "Naina di boli: 'Yeh hai **blob storage**, ya **object storage**. Badi **unstructured files**, jaise images, videos, backups, ek **key** se rakhi jaati hain, jaise `menus/cafe17/samosa.jpg`. Capacity lagbhag unlimited, per GB bahut sasta, aur bahut **durable**. Database mein sirf key ya URL rakho, file nahi.'",
+    "Riya ne saari photos bucket mein daali, database mein sirf `photo_key`. Upload ab browser seedha storage pe karta, ek short-lived signed URL se, app server beech mein nahi. Database 600 GB se 45 GB, backup 9 ghante se 40 minute. Menu API ka response 30 MB se 20 KB, aur photos alag se load hoti.",
+    "Phir galti hui. Riya ne ek order ka live status bhi har second blob mein ek JSON file ki tarah overwrite karna shuru kiya. Latency aur cost dono badhe, kyunki blobs mein in-place update ya rich query nahi hoti. Fix: status wapas database mein. Aur popular photos pe download bill bada aaya, toh aage CDN lagaya. Trade-off: sasta aur durable, par local disk se slow, aur egress kharcha."
+   ],
+   "kyaSeekha": [
+    [
+     "Godown",
+     "Blob / object storage",
+     "Badi files, sasti aur durable"
+    ],
+    [
+     "Crate pe label",
+     "Object key",
+     "Path jaisa naam se file"
+    ],
+    [
+     "Register mein sirf label",
+     "DB mein sirf URL/key",
+     "Database halka rahe"
+    ],
+    [
+     "Godown se laana thoda dheema",
+     "Higher latency",
+     "Chhote, baar baar badalne wale data ke liye nahi"
+    ]
+   ],
+   "limits": "Godown mein crate ke andar ek cheez badal sakte ho; blob storage mein file ka hissa edit nahi hota, poori file dobara likhni padti hai.",
+   "takeaway": "Badi files blob storage mein key se rakho aur database mein sirf reference; sasta aur durable, par chhote badalte records ke liye nahi.",
+   "check": {
+    "q": "Blob storage kis cheez ke liye theek nahi?",
+    "options": [
+     "User ki profile photos",
+     "Har second badalne wala order status",
+     "Raat ke database backups"
+    ],
+    "answer": 1,
+    "why": "Blobs mein in-place update aur query nahi hoti, aur latency zyada hai; chhota badalta data database mein rakho."
+   },
+   "teaser": {
+    "text": "Photos godown gayi, database halka hua. Par Diwali sale pe 300 servers ne ek saath database se naye connections khole, aur database ne mana kar diya. Connection itna mehenga kyun?",
+    "next": "connection-pooling"
+   }
+  },
+  {
+   "id": "connection-pooling",
+   "title": "Auto stand ki line",
+   "hook": "Diwali sale ke din Kulhad Labs ke API servers 10 se 60 hue. 9 baje database ne error diya: 'too many connections'. Queries simple thi, CPU 30% pe. Phir bhi orders fail. Database kis cheez se thak gaya?",
+   "paras": [
+    "Har request ek naya database connection kholti: TCP handshake, TLS, login, session setup, lagbhag 30ms. Query khud sirf 3ms ki. Matlab har request ka 90% time sirf darwaza kholne mein. 60 servers, har ek pe 50 requests saath, toh 3,000 connections, jabki database ki limit 500 thi. Har connection memory bhi khata hai.",
+    "Pune station ke bahar auto stand hai. Har yaatri ke liye naya auto factory se nahi aata. 20 auto line mein khade hain; yaatri aaya, auto liya, chhoda, auto wapas line mein. Bheed ho toh yaatri thodi der line mein ruk jaate hain. Agar koi auto ghar le jaake kabhi wapas na laaye, toh stand dheere dheere khaali.",
+    "Naina di boli: 'Yeh hai **connection pooling**. Kuch khule, reusable connections ka **pool**. Request ek connection **borrow** karti hai, query chalati hai, aur **return** kar deti hai. Setup ka cost ek baar, aur database pe kabhi zyada connections nahi. Bahut saare instances ho toh beech mein ek **external pooler** bhi lagate hain.'",
+    "Riya ne har server pe 10 connections ka pool lagaya aur beech mein ek pooler jo database se sirf 200 connections rakhta. Request latency 35ms se 6ms. 'too many connections' errors 0. Bheed mein requests thoda queue mein rukti, fail nahi hoti, aur database CPU stable rehta.",
+    "Agle hafte pool khaali hone laga. Ek code path error pe connection return hi nahi karta tha: **connection leak**. Fix: `finally` mein release, aur pool ka timeout. Phir Riya ne pool 200 per server kar diya, aur database overload. Trade-off: chhota pool waiting deta hai, bada pool database ko dabata hai. Aur transaction-mode pooler prepared statements jaise session features tod sakta hai."
+   ],
+   "kyaSeekha": [
+    [
+     "Line mein khade auto",
+     "Connection pool",
+     "Pehle se khule connections"
+    ],
+    [
+     "Auto liya, chhoda",
+     "Borrow / return",
+     "Har request reuse kare"
+    ],
+    [
+     "Naya auto factory se",
+     "New connection per request",
+     "Mehenga setup har baar"
+    ],
+    [
+     "Auto ghar le jaana",
+     "Connection leak",
+     "Pool dheere dheere khaali"
+    ]
+   ],
+   "limits": "Auto ka koi bhi yaatri use kar sakta hai; database connection mein session state hoti hai, toh pooler connection badal de toh session features toot sakte hain.",
+   "takeaway": "Connection pool khule connections reuse karta hai, setup latency hatata hai aur database ko bachata hai; size sahi rakho aur leaks band karo.",
+   "check": {
+    "q": "Pool mein connections dheere dheere khatam ho rahe hain, traffic normal hai. Sabse sambhav wajah?",
+    "options": [
+     "Connection leak: release nahi ho raha",
+     "Index missing",
+     "Pool bahut bada hai"
+    ],
+    "answer": 0,
+    "why": "Jo connection borrow karke kabhi return nahi hota, woh pool se hamesha ke liye gaya; finally mein release karo."
+   },
+   "teaser": {
+    "text": "Connections theek hue. Par order history page abhi bhi 5 tables join karke 900ms leta. Kya data ki copy rakhna kabhi sahi ho sakta hai?",
+    "next": "denormalization"
+   }
+  },
+  {
+   "id": "denormalization",
+   "title": "Parchi pe hi naam likh do",
+   "hook": "Kulhad Labs ka 'Mere orders' page har order ke liye 5 tables join karta: orders, cafes, items, users, payments. Ek page 900ms. Isi page pe 70% traffic. Data sab sahi tha, par itni jodne ki mehnat har baar kyun?",
+   "paras": [
+    "Schema achha normalized tha: cafe ka naam sirf `cafes` table mein, item ka naam sirf `items` mein. Har order card ko cafe ka naam, item ke naam aur total chahiye. Har page load pe 20 orders, 5 joins, aur peak pe 1,500 aise reads per second. Writes sirf 30 per second. Database ka zyada time joins mein.",
+    "Bablu bhaiya ki asli rate list ek hi jagah hai. Par Raju roz ki parchi pe sirf 'Item 4' nahi likhta, 'Masala chai, 20 rupaye' poora likh deta hai. Shaam ko hisaab ke liye har parchi pe rate list palatni nahi padti. Haan, kabhi naam badla toh purani parchiyaan purane naam ke saath rehti hain.",
+    "Naina di boli: 'Yeh hai **denormalization**: jaan boojh ke data **duplicate** karna, taaki **reads** tez hon aur **joins** kam. Pehle normalized se shuru karo, aur sirf wahin denormalize karo jahan profiling bole. **NoSQL** aur **sharded** systems mein toh nodes ke paar join aksar hota hi nahi, wahan yeh normal hai.'",
+    "Riya ne `orders` mein `cafe_name`, `item_summary` aur `total` copy kiye, order bante waqt. 'Mere orders' ab sirf ek table, ek index se. 900ms se 12ms, database CPU 80% se 35%. Read code 40 lines se 10.",
+    "Do hafte baad ek cafe ne naam badla, aur purane orders mein purana naam dikhta raha, jabki cafe page pe naya. Copies **drift** ho gayi. Fix: tay kiya ki order pe naam ek historical fact hai, purana hi theek; par cafe ki live rating copy nahi ki, join se padhi. Trade-off: reads bahut tez, par writes complex, zyada storage, aur schema change kai jagah."
+   ],
+   "kyaSeekha": [
+    [
+     "Ek asli rate list",
+     "Normalized source table",
+     "Ek fact, ek jagah"
+    ],
+    [
+     "Parchi pe poora naam",
+     "Denormalized copy",
+     "Read ke liye duplicate data"
+    ],
+    [
+     "Rate list palatna",
+     "Join",
+     "Tables jodna, mehenga"
+    ],
+    [
+     "Purani parchi pe purana naam",
+     "Drift / stale copy",
+     "Source badla, copy nahi"
+    ]
+   ],
+   "limits": "Parchi ek baar likhi aur khatam; database copies ko aksar zinda rakhna padta hai, toh har write pe sab copies update karni padti hain, transaction ya events se.",
+   "takeaway": "Denormalization hot reads ke liye data copy karke joins hatata hai; reads tez, par writes complex aur copies drift kar sakti hain.",
+   "check": {
+    "q": "Denormalize kab karna chahiye?",
+    "options": [
+     "Shuru se har table mein",
+     "Jab profiling dikhaye ki hot read path joins se slow hai",
+     "Jab writes reads se zyada hon"
+    ],
+    "answer": 1,
+    "why": "Normalized se shuru karo aur sirf read-heavy hot paths pe chunke denormalize karo; write-heavy pe copies ka kharcha zyada."
+   },
+   "teaser": {
+    "text": "Reads tez hue. Par ek raat server ka power gaya, aur Riya ko dar laga: jo order 'committed' bola gaya, kya woh disk pe sach mein tha?",
+    "next": "write-ahead-log"
+   }
+  },
+  {
+   "id": "write-ahead-log",
+   "title": "Pehle diary, phir galla",
+   "hook": "Raat 11:58 pe Kulhad Labs ke database server ki bijli gayi. Usi minute 140 orders ko 'Order confirmed' bola gaya tha. Server wapas aaya. Riya ka dil dhak dhak: kya woh 140 orders bache, ya aadhe likhe pages ke saath data kharab?",
+   "paras": [
+    "Riya ne socha tha database har order seedha table ke data pages mein likhta hai. Par ek order mein 3 tables aur 2 indexes badalte hain, disk pe alag alag jagah. Bijli beech mein jaaye toh aadha update reh jaata. Agar database har commit pe saare pages random jagah fsync kare, toh har write 20ms ka hota.",
+    "Bablu bhaiya ka niyam hai: paisa galle mein daalne se pehle diary mein ek line likho, '11:58, Verma ji, 40 rupaye'. Diary mein bas neeche likhte jao, kabhi peeche palatna nahi. Galla shaam ko aaram se gino. Beech mein bijli jaaye ya galla gir jaaye, diary se poora hisaab dobara ban jaata hai.",
+    "Naina di boli: 'Yeh hai **write-ahead log** ya **WAL**. Data files badalne se pehle database change ko ek **sequential log** mein disk pe **append** karta hai aur **fsync** karta hai. Commit tabhi pakka. Data pages baad mein likhe jaate hain. Crash ke baad database log **replay** karta hai, aur jo promise kiya tha woh nahi khota. **Checkpoint** batata hai ki kahan tak pages likh chuke.'",
+    "Server uthte hi database ne WAL replay kiya: 140 ke 140 orders wapas, koi aadha page nahi. Sequential append random writes se kahin tez hai, aur **group commit** kai commits ek fsync mein bhejta, toh peak pe throughput 3 guna. Wahi log replicas ko bhi bheja jaata hai.",
+    "Pehle Riya ne speed ke liye commit pe fsync band kar diya tha: writes 6ms se 1ms. Ek crash mein aakhri 2 second ke orders gaye. Fix: fsync wapas on. Phir WAL files ne disk bhar di; fix: checkpointing aur archiving. Trade-off: durability aur fast sequential writes, par har write do baar likha jaata, fsync latency, aur logs ki safai."
+   ],
+   "kyaSeekha": [
+    [
+     "Pehle diary mein line",
+     "Write-ahead log",
+     "Change pehle log mein"
+    ],
+    [
+     "Sirf neeche likhte jao",
+     "Sequential append",
+     "Tez disk writes"
+    ],
+    [
+     "Diary se hisaab dobara",
+     "Crash recovery / replay",
+     "Committed data wapas"
+    ],
+    [
+     "Shaam ko galla ginna",
+     "Checkpoint",
+     "Pages likh diye, purana log hata sakte"
+    ]
+   ],
+   "limits": "Diary kabhi bharti nahi dikhti; WAL tezi se badhta hai aur use checkpoint, archive aur clean karna padta hai, warna disk bhar jaati hai.",
+   "takeaway": "WAL har change ko data files se pehle log mein append aur fsync karta hai, taaki crash ke baad replay se committed data na khoye.",
+   "check": {
+    "q": "Commit pe fsync band karne ka risk kya hai?",
+    "options": [
+     "Reads slow ho jaate",
+     "Crash pe haal ke committed writes kho sakte hain",
+     "Indexes toot jaate"
+    ],
+    "answer": 1,
+    "why": "Bina fsync log OS buffer mein reh sakta hai; bijli gayi toh woh 'committed' writes disk tak nahi pahunche."
+   },
+   "teaser": {
+    "text": "WAL samajh aaya. Par analytics team har second 50,000 events likhna chahti thi, aur database ki disk haanf rahi thi. Kya data ko disk pe rakhne ka koi aur tareeka hai?",
+    "next": "lsm-tree-vs-b-tree"
+   }
+  },
+  {
+   "id": "lsm-tree-vs-b-tree",
+   "title": "Almari ya roz ki tokri?",
+   "hook": "Kulhad Labs ne har delivery rider ki location har 2 second save karni shuru ki: 50,000 writes per second. Orders wala database haanf gaya, disk 100% busy, aur checkout ki queries bhi slow. Kya har kaam ke liye ek hi tarah ki disk layout sahi hai?",
+   "paras": [
+    "Orders database **B-tree** engine pe tha. Har insert sorted page dhoondhta, use jagah pe badalta, aur page bhar jaaye toh **split** karta. Matlab har write disk pe random jagah. Location events ka pattern bilkul alag tha: bas likhte jao, kabhi update nahi, aur padho sirf haal ke. Random writes ne disk ko dabaa diya.",
+    "Bablu bhaiya ki do aadatein hain. Rate list ek sorted almari mein hai, har cheez apni jagah, dhoondhna turant, par naya item daalne ke liye cheezein khiskaani padti. Roz ki parchiyaan seedha ek tokri mein. Raat ko Raju tokri ko sort karke ek bundle bana deta hai, aur hafte mein bundles ko jod deta hai. Parchi daalna turant; kuch dhoondhna ho toh kai bundle dekhne padte.",
+    "Naina di boli: 'Do tareeke. **B-tree** sorted pages ko **in place** update karta hai: tez, predictable reads aur **range scans**, mature transactions. **LSM tree** writes ko pehle memory ke **memtable** mein rakhta hai, phir sorted files yaani **SSTables** disk pe flush karta hai, aur background mein **compaction** se merge karta. Writes sequential aur bahut tez, compression bhi achha.'",
+    "Riya ne location events ko ek LSM-based store mein bheja, orders B-tree pe hi rahe. Location writes 50,000 per second aaram se, disk 100% se 45%. Compression se storage 3 guna kam. Checkout queries phir 5ms pe, kyunki ab unki disk akeli thi.",
+    "Galti: Riya ne socha LSM hi sab jagah lagao. Menu ke purane data pe reads kai SSTables chhoote aur slow hue, aur compaction ke time latency spikes aaye. **Bloom filters** ne madad ki, par orders B-tree pe wapas. Trade-off: B-tree read-heavy aur transactions ke liye, LSM write-heavy logs, metrics, time series ke liye."
+   ],
+   "kyaSeekha": [
+    [
+     "Sorted almari",
+     "B-tree",
+     "In-place sorted pages, tez reads"
+    ],
+    [
+     "Parchiyon ki tokri",
+     "Memtable + sequential writes",
+     "Writes turant, sort baad mein"
+    ],
+    [
+     "Raat ke bundles",
+     "SSTables",
+     "Sorted files on disk"
+    ],
+    [
+     "Bundles jodna",
+     "Compaction",
+     "Background merge, CPU aur I/O"
+    ]
+   ],
+   "limits": "Raju ek hi baar bundles jodta hai; LSM compaction lagataar background mein chalta hai aur production traffic ke saath disk aur CPU share karta hai, isliye spikes aa sakte hain.",
+   "takeaway": "B-tree in-place update se reads aur range queries tez rakhta hai; LSM tree buffer aur merge se writes bahut tez karta hai.",
+   "check": {
+    "q": "Har second lakhon metrics likhne hain, kabhi update nahi. Kaunsa engine?",
+    "options": [
+     "B-tree",
+     "LSM tree",
+     "Koi farak nahi"
+    ],
+    "answer": 1,
+    "why": "LSM writes ko sequential batches mein likhta hai, jo write-heavy append workloads ke liye bana hai."
+   },
+   "teaser": {
+    "text": "LSM mein reads kai files mein dhoondhte. Agar key kisi file mein hai hi nahi, toh bhi kholni padti? Kya ek chhota sa jaadu 'pakka nahi hai' bata sakta hai?",
+    "next": "bloom-filter"
+   }
+  },
+  {
+   "id": "bloom-filter",
+   "title": "Raju ki ungliyon ka hisaab",
+   "hook": "Kulhad Labs ke signup pe har naya username database mein check hota: 'Pehle se liya hua?' 95% naam naye hote, phir bhi har check ek disk lookup, 8ms. Signup campaign pe 2,000 checks per second. 'Nahi hai' batane ke liye itni mehnat kyun?",
+   "paras": [
+    "Har keystroke pe username availability check hoti, aur zyaadatar jawab 'available' hota. Matlab database us cheez ko dhoondh raha tha jo hai hi nahi, aur 'nahi hai' sabit karne ke liye bhi index padhna padta. 2 crore usernames ka set memory mein rakhna 1.5 GB leta. Database CPU 70%.",
+    "Bablu bhaiya ki tapri ka ek khel hai. Raju ke paas 10 khooti hain. Har regular customer ke naam se teen khooti tay hoti hain, aur unpe dhaaga baandh diya jaata hai. Naya naam aaya, uski teeno khooti dekho. Ek bhi khaali, toh pakka yeh pehle nahi aaya. Teeno pe dhaaga, toh shayad aaya hai, register dekh lo.",
+    "Naina di boli: 'Yeh hai **bloom filter**: ek **bit array** aur kuch **hash functions**. Insert pe har hash ek bit 1 karta hai. Check pe saare bits dekho: koi bhi 0, toh item **definitely NOT** in set. Saare 1, toh **maybe**. **False positive** ho sakta hai, **false negative** kabhi nahi. Memory bahut kam, aur insert aur lookup constant time.'",
+    "Riya ne 2 crore usernames ka bloom filter banaya, 1% false positive rate pe: sirf 24 MB, 1.5 GB ki jagah. Ab har check pehle filter pe, 0.01ms. 'Definitely not' pe seedha 'Available'. Sirf 'maybe' pe database check. Database lookups 95% kam, CPU 70% se 15%.",
+    "Ek mahine baad false positives 1% se 9% ho gaye; Riya ne filter 2 crore ke liye banaya tha, users 5 crore ho gaye. Fix: bade size ke saath naya filter. Phir kisi ne account delete kiya, par standard filter se item hata nahi sakte. Trade-off: memory mein bahut sasta, par maybe ko asli check chahiye, delete nahi hota, aur pehle se size tay karna padta."
+   ],
+   "kyaSeekha": [
+    [
+     "10 khooti",
+     "Bit array",
+     "Chhoti si memory"
+    ],
+    [
+     "Naam se teen khooti",
+     "Hash functions",
+     "Har item ke kuch bit positions"
+    ],
+    [
+     "Ek khooti khaali",
+     "Definitely not in set",
+     "Lookup skip"
+    ],
+    [
+     "Teeno pe dhaaga, register dekho",
+     "Maybe / false positive",
+     "Asli check zaroori"
+    ]
+   ],
+   "limits": "Raju dhaaga khol sakta hai; standard bloom filter mein bit hatane se doosre items ke bits bhi mit sakte hain, isliye delete ke liye counting bloom filter jaisa variant chahiye.",
+   "takeaway": "Bloom filter kam memory mein batata hai 'pakka nahi' ya 'shayad'; absent items ke mehenge lookups bachata hai, par maybe ko verify karo.",
+   "check": {
+    "q": "Bloom filter ne 'maybe present' bola. Iska matlab?",
+    "options": [
+     "Item pakka set mein hai",
+     "Item shayad hai, asli check karo",
+     "Item pakka nahi hai"
+    ],
+    "answer": 1,
+    "why": "False positives possible hain; sirf 'definitely not' pe bharosa kar sakte ho, maybe pe asli lookup karo."
+   },
+   "teaser": {
+    "text": "Username check tez ho gaya. Ab naya feature: 'Mere paas 2 km mein kaunse cafe?' Har cafe se distance nikaalna 3 second leta. Naksha kaise kaatein?",
+    "next": "geohashing"
+   }
+  },
+  {
+   "id": "geohashing",
+   "title": "Shehar ke daane wale khaane",
+   "hook": "Kulhad Labs ka 'Paas ke cafe' feature har request pe 80,000 cafes ka distance calculate karta. 3 second. Weekend shaam ko 500 log ek saath kholte, aur server garam. Kya har cafe se distance naapna zaroori tha, jab chahiye sirf 2 km wale?",
+   "paras": [
+    "Query thi: saare cafes lao, har ek ke latitude aur longitude se distance nikaalo, sort karo, top 20. Latitude pe index tha, par 'paas' do dimensions mein hota hai, aur ek column ka index do dimension ki nazdeeki nahi samajhta. Har query 80,000 rows, aur Mumbai, Pune, Jaipur sab mila ke.",
+    "Bablu bhaiya ki delivery ke liye Raju ne mohalle ka naksha khaano mein baant diya. Bada khaana 'P', uske andar 'P3', uske andar 'P3k'. Jitne zyada akshar, utna chhota khaana. Kisi ka order aaye toh Raju sirf uske khaane aur aas paas ke 8 khaano mein dekhta hai, poora shehar nahi.",
+    "Naina di boli: 'Yeh hai **geohashing** ya **spatial indexing**. Naksha **cells** mein baanto, har cell ki ek **ID**, aur nazdeeki cells ki IDs ka prefix aksar same. 2D proximity search ek 1D index lookup ban jaata hai. Precision adjustable: lambi ID matlab chhota cell. Pehle database ke built-in geo features use karo, khud mat banao.'",
+    "Riya ne har cafe ke saath ek 6-character geohash store kiya, jo lagbhag 1 km ka cell hai, aur us pe index lagaya. Query: user ka cell aur uske 8 padosi, phir sirf un 200 cafes ka exact distance. 3 second se 15ms. Cells se cache bhi aasaan: ek cell ke cafes 5 minute cache.",
+    "Pehla version sirf user ka khud ka cell dekhta tha. Jo cafe 50 meter door, par border ke paar, woh gayab! Fix: padosi cells hamesha. Phir dense city cells mein 2,000 cafes aur gaon ke cells khaali; wahan **quadtree** jaisa adaptive split behtar hai. Riders ki location har kuch second re-index karni padti. Trade-off: tez lookup aur sharding, par boundary aur density ke issues."
+   ],
+   "kyaSeekha": [
+    [
+     "Naksha khaano mein",
+     "Cells / grid",
+     "Map ko IDs mein baantna"
+    ],
+    [
+     "P3k jaisa naam",
+     "Geohash",
+     "Prefix share = aksar paas"
+    ],
+    [
+     "Aas paas ke 8 khaane",
+     "Neighbour cells",
+     "Boundary pe miss se bachna"
+    ],
+    [
+     "Bheed wale khaane bhare",
+     "Uneven density",
+     "Quadtree jaisa split madad kare"
+    ]
+   ],
+   "limits": "Raju ke khaane seedhe kaagaz pe hain; asli geohash prefix kabhi kabhi border ke do paas wale cells ke liye bilkul alag hota hai, isliye sirf prefix match pe bharosa nahi kar sakte.",
+   "takeaway": "Geohashing naksha cells mein baant ke 'paas kya hai' ko index lookup banata hai; boundary ke liye padosi cells bhi dekho.",
+   "check": {
+    "q": "Sirf user ke apne cell mein search karne se kya galti hogi?",
+    "options": [
+     "Border ke paar ke paas wale cafe chhoot jaayenge",
+     "Query slow hogi",
+     "Duplicate results"
+    ],
+    "answer": 0,
+    "why": "Nazdeeki cafe padosi cell mein ho sakta hai; isliye user ka cell aur uske padosi dono search karo."
+   },
+   "teaser": {
+    "text": "Location search tez hua. Par users ab type kar rahe the 'masaala chai near' galat spelling ke saath, aur SQL LIKE kuch nahi dhoondh paata. Search ka asli raaz kya hai?",
+    "next": "search-indexing"
+   }
+  },
+  {
+   "id": "search-indexing",
+   "title": "Kitaab ke peeche shabdon ki suchi",
+   "hook": "Kulhad Labs pe 'adrak wali chai' search karne pe 6 second lagte, aur 'adrak chai' type karo toh kuch nahi milta. 12 lakh menu items, aur query `LIKE '%adrak%'`. Users ne search use karna hi chhod diya. Dhoondhna itna mushkil kyun tha?",
+   "paras": [
+    "`LIKE '%adrak%'` aage wildcard ki wajah se normal index use nahi kar sakta, toh har query 12 lakh rows scan karti. Shabd alag order mein hon ya 'adrakwali' jaisa likha ho, toh match hi nahi. Ranking ka koi tareeka nahi: sabse relevant item 40th position pe. Peak pe 300 searches per second ne database ko dabaa diya.",
+    "Bablu bhaiya ki recipe kitaab ke peeche ek suchi hai, par recipes ke naam ki nahi, shabdon ki: 'Adrak: page 12, 45, 88'. 'Elaichi: page 12, 70'. Adrak aur elaichi dono chahiye? Dono line dekho, common page 12. Kitaab palatni hi nahi padti. Nayi recipe judi, toh Raju suchi baad mein update karta hai.",
+    "Naina di boli: 'Yeh hai **search** ka **inverted index**. Har shabd yaani **term** se un documents ki list jinmein woh hai. Text pehle **tokenize** hota hai, lowercase, aur **stemming** se 'wali' jaise roop ek jaise. Query ke terms ki lists milao aur **relevance** se rank karo. **Typos**, synonyms, **autocomplete**, **facets** sab yahin se.'",
+    "Riya ne ek search engine lagaya, menu items ka inverted index, shards aur replicas ke saath. 'adrak chai' 6 second se 25ms, 'adrk chai' typo bhi mil gaya, aur best match top pe. Veg aur price ke facets bhi. Database se search ka load poora hat gaya.",
+    "Phir naya item 'Kesar chai' add hua aur search mein 2 minute tak nahi dikha. Riya ki sync script raat ko chalti thi, aur kabhi fail ho jaati. Index **eventually consistent** hai: refresh aur sync ki der hoti hai. Fix: changes ko turant index tak bhejo, aur drift ho toh **reindex**. Trade-off: millisecond search, par ek doosra system chalana, size karna aur pay karna."
+   ],
+   "kyaSeekha": [
+    [
+     "Shabdon ki suchi",
+     "Inverted index",
+     "Term se document list"
+    ],
+    [
+     "Adrak aur elaichi ki common line",
+     "Posting list intersection",
+     "Saare terms wale docs"
+    ],
+    [
+     "'wali' hatana",
+     "Tokenize + stemming",
+     "Shabd ke roop ek jaise"
+    ],
+    [
+     "Suchi baad mein update",
+     "Eventual consistency / reindex",
+     "Naya data der se dikhe"
+    ]
+   ],
+   "limits": "Kitaab ki suchi sirf page batati hai; search engine relevance score bhi nikalta hai, aur woh scoring tuning maangti hai, warna 'sahi' result neeche reh sakta hai.",
+   "takeaway": "Inverted index har shabd ko documents se map karta hai, isliye full-text search aur ranking milliseconds mein; par index source se thoda peeche rehta hai.",
+   "check": {
+    "q": "Database mein naya item add hua par search mein nahi dikh raha. Sabse sambhav wajah?",
+    "options": [
+     "Search index sync/refresh delay",
+     "Database crash",
+     "Inverted index sirf numbers rakhta hai"
+    ],
+    "answer": 0,
+    "why": "Search index alag system hai jo eventually consistent hai; sync pipeline ki der ya failure se naya data der se aata hai."
+   },
+   "teaser": {
+    "text": "Raat ki sync script phir fail hui. Kya database khud har insert, update aur delete ki khabar baaki systems ko de sakta hai, bina app code badle?",
+    "next": "change-data-capture"
+   }
+  },
+  {
+   "id": "change-data-capture",
+   "title": "Bank passbook ki har entry",
+   "hook": "Kulhad Labs mein order update hone pe code teen jagah likhta: database, search index aur cache. Ek din cache wala write fail hua, aur 3 ghante tak app 'Out for delivery' dikhata raha jabki order deliver ho chuka tha. Teen jagah ek saath likhna itna nazuk kyun?",
+   "paras": [
+    "Isse kehte hain **dual write**. Har service ko yaad rakhna padta ki kahan kahan likhna hai. Database commit hua, phir network gaya, toh search purana. Order of writes bhi gadbad: do updates ulte order mein pahunche aur cache mein purani state. Hafte mein 2-3 aise mismatches, aur raat ki repair script.",
+    "Bablu bhaiya ke bank khaate ki passbook mein har jama, nikaal aur sudhaar kram se chhap jaata hai, kyunki bank khud apne register se entry chhaapta hai. Bablu bhaiya ko yaad nahi rakhna padta. Raju passbook dekh ke apni diary update karta hai, aur kabhi peeche ho toh wahin se aage padh leta hai.",
+    "Naina di boli: 'Yeh hai **change data capture** ya **CDC**. Database ka har **insert, update, delete** ek **event stream** ban jaata hai, aksar seedha **write-ahead log** padhke, **commit order** mein. Search, cache, analytics us stream ko **consume** karte hain. App code ko teen jagah likhna nahi padta. Events publish karne hon toh **outbox** table bhi isi se reliable banti hai.'",
+    "Riya ne app ko sirf database mein likhne diya. Ek CDC connector WAL padhta aur changes ek stream mein daalta; search aur cache ke consumers wahan se update hote. Mismatches 2-3 per hafte se 0, deletes bhi pakde gaye, aur search ka lag 2 minute se 1 second. Raat ki repair script band.",
+    "Galti: consumers raw table rows padh rahe the. Riya ne `orders` table ka column rename kiya, aur search consumer toot gaya. Fix: events ko ek stable format mein transform karo. Ek din connector ruka, lag 40 minute, kisi ko pata nahi; ab lag ka alert hai. Trade-off: near real-time sync aur dual-write se mukti, par ek aur pipeline, aur derived systems **eventually consistent**."
+   ],
+   "kyaSeekha": [
+    [
+     "Bank khud entry chhaape",
+     "CDC from the log",
+     "DB khud changes batata hai"
+    ],
+    [
+     "Passbook ki line",
+     "Change event",
+     "Insert/update/delete commit order mein"
+    ],
+    [
+     "Raju ki diary update",
+     "Consumer (search, cache)",
+     "Derived system sync"
+    ],
+    [
+     "Teen jagah khud likhna",
+     "Dual write",
+     "Partial failure se mismatch"
+    ]
+   ],
+   "limits": "Passbook sirf ek khaata dikhati hai; CDC events internal table schema leak kar sakte hain, isliye consumers ko stable, transformed events dena padta hai.",
+   "takeaway": "CDC database ke har change ko commit order mein stream banata hai, taaki search, cache aur analytics bina dual writes ke sync rahein.",
+   "check": {
+    "q": "CDC kis problem ko hal karta hai?",
+    "options": [
+     "Dual writes se derived systems ka out-of-sync hona",
+     "Slow joins",
+     "Bina index ke search"
+    ],
+    "answer": 0,
+    "why": "App sirf database mein likhta hai; CDC log se changes sab derived systems tak pahunchata hai, toh partial dual-write failures nahi hote."
+   },
+   "teaser": {
+    "text": "Ek order event ko ab search, cache, SMS aur analytics, chaaron ko chahiye tha. Ek message, kai sunne wale. Queue mein toh ek hi le jaata hai, phir?",
+    "next": "pub-sub"
+   }
+  },
+  {
+   "id": "pub-sub",
+   "title": "Society ke gate ka notice",
+   "hook": "Order deliver hote hi Kulhad Labs ko chaar kaam karne the: SMS, loyalty points, rating request aur analytics. Riya ne ek queue lagayi. Ab SMS jaata, par points kabhi kabhi nahi milte, aur analytics mein aadhe orders gayab. Message kahan bant raha tha?",
+   "paras": [
+    "Queue mein har message sirf ek consumer uthata hai. Chaaron services ek hi queue se padh rahi thi, toh ek order event SMS service le gayi, agla points service. Har service ko lagbhag 25% events mile. Pehle Riya ne order service se chaaron ko seedha call kiya tha, aur ek service slow hui toh delivery confirm 4 second atka.",
+    "Society ke gate pe secretary ka ek notice board hai, aur har flat ne apna naam 'Paani' wale notice ke liye likhwaya hai. Secretary ek baar notice lagate hain, aur har flat ko apni copy milti hai. Naya flat aaya, bas naam likhwa lo; secretary ko kuch nahi badalna.",
+    "Naina di boli: 'Yeh hai **pub/sub**. **Publisher** message ek **topic** pe bhejta hai, aur us topic ke har **subscriber** ko apni copy milti hai. **Message queue** mein ek message ek worker ko jaata hai, kaam baantne ke liye. Pub/sub mein ek event kai alag features chalata hai. **Log-based** systems mein replay bhi ho sakta hai.'",
+    "Riya ne `order.delivered` topic banaya. Chaaron services ki apni subscription, aur har ek ko 100% events. Order service ab sirf ek publish karti, 5ms, chahe neeche koi slow ho. Do hafte baad 'Thank you coupon' service judi, bina order service ko chhue, ek din mein live.",
+    "Galti: Riya ne event mein `amount` ko `total` rename kar diya. Teen subscribers ek saath toote. Fix: events ka schema versioned, purane fields kuch time tak saath. Phir ek order ke events ulte order mein aaye aur duplicates bhi; consumers ko **idempotent** banaya. Trade-off: ek event se kai features aur aasaan naye subscribers, par tracing mushkil, ordering aur exactly-once tricky."
+   ],
+   "kyaSeekha": [
+    [
+     "Secretary ka notice",
+     "Publisher → topic",
+     "Ek baar bhejo"
+    ],
+    [
+     "Har flat ki copy",
+     "Subscribers",
+     "Har ek ko apna message"
+    ],
+    [
+     "Ek hi copy, ek flat",
+     "Message queue",
+     "Ek message, ek worker"
+    ],
+    [
+     "Naya flat, sirf naam likhwao",
+     "Loose coupling",
+     "Publisher badle bina naya subscriber"
+    ]
+   ],
+   "limits": "Notice board pe notice sab dekh lete hain; pub/sub mein jo subscriber us waqt subscribe nahi tha ya down tha, use message tabhi milta hai jab system retention ya durable subscription deta hai.",
+   "takeaway": "Pub/sub mein publisher topic pe ek baar bhejta hai aur har subscriber ko apni copy milti hai; queue mein ek message ek worker ko.",
+   "check": {
+    "q": "Ek event pe chaar alag services ko react karna hai. Kya chunoge?",
+    "options": [
+     "Ek shared queue",
+     "Pub/sub topic, har service ka subscription",
+     "Har service ko seedha HTTP call"
+    ],
+    "answer": 1,
+    "why": "Pub/sub har subscriber ko apni copy deta hai; shared queue mein event sirf ek service ko milta."
+   },
+   "teaser": {
+    "text": "Ek topic chal gaya. Riya ne socha, kya poora Kulhad Labs aise hi 'kuch hua' ke elaanon pe chal sakta hai, bina services ek doosre ko bulaaye?",
+    "next": "event-driven-architecture"
+   }
+  },
+  {
+   "id": "event-driven-architecture",
+   "title": "Shaadi ke ghar ki ghanti",
+   "hook": "Kulhad Labs ki order service mein 9 services ke seedhe calls the: payment, kitchen, rider, SMS, points, aur aage. Har naya feature ek naya call, aur ek service down toh order hi fail. Team ka har release order service se atakta. Yeh jaal kaise khule?",
+   "paras": [
+    "Order place hone pe order service ek ek service ko bulati aur jawab ka intezaar karti. Points service 2 second slow hui, toh checkout 2 second slow. Marketing ko 'pehla order coupon' chahiye tha, toh phir order service ka code badla, test hua, deploy hua. Ek service ka bug poori chain gira deta.",
+    "Shaadi ke ghar mein mausi har kisi ko alag se phone nahi karti. Baraat aate hi ek dhol bajta hai. Halwai sunke jalebi talta hai, photographer camera uthata hai, pandit ji mantra shuru. Dhol bajane wale ko nahi pata kaun kya karega. Naya rishtedaar aaye toh bas dhol pe dhyan de.",
+    "Naina di boli: 'Yeh hai **event-driven architecture**. Services ek doosre ko call nahi karti; woh **events** emit karti hain, jaise `OrderPlaced`, matlab kuch ho chuka hai, aur jo chahe **react** karta hai. **Loose coupling**: services alag evolve aur deploy hoti hain. Sab **asynchronous**, toh ek slow consumer baaki ko nahi rokta.'",
+    "Riya ne order service ko sirf `OrderPlaced` publish karne diya. Kitchen, SMS, points apne aap subscribe. Checkout latency 1.8 second se 250ms. Points service 20 minute down rahi, aur orders chalte rahe; wapas aake usne pending events process kar liye. Coupon feature ek nayi service, order service ko bina chhue.",
+    "Phir ek customer bola 'Points nahi mile', aur kisi ko pata nahi tha event kahan atka. Flow ab code mein ek jagah nahi, kai services mein bikhra tha. Fix: har event pe correlation id aur tracing. Duplicate events se double points bhi mile; fix: idempotent handlers. Trade-off: loose coupling aur scale, par debug mushkil, **eventual consistency**, aur event versioning ka dhyaan."
+   ],
+   "kyaSeekha": [
+    [
+     "Dhol bajna",
+     "Event emit",
+     "Kuch ho chuka hai, elaan"
+    ],
+    [
+     "Halwai, photographer, pandit",
+     "Event consumers",
+     "Apne aap react karte"
+    ],
+    [
+     "Mausi ke 9 phone",
+     "Direct synchronous calls",
+     "Tight coupling"
+    ],
+    [
+     "Kaun kya kar raha, pata nahi",
+     "Distributed flow",
+     "Tracing aur correlation id chahiye"
+    ]
+   ],
+   "limits": "Shaadi mein sab ek hi ghar mein hain aur dhol sab sunte hain; services alag machines pe hain, events late, duplicate ya ulte order mein aa sakte hain.",
+   "takeaway": "Event-driven architecture mein services events emit aur react karti hain; coupling kam aur scale achha, par flow trace aur debug karna mushkil.",
+   "check": {
+    "q": "Event-driven system mein ek bada nuksaan kya hai?",
+    "options": [
+     "Services tightly coupled ho jaati hain",
+     "Flow bikhra hota hai, debug mushkil aur eventual consistency",
+     "Naye features jodna mushkil"
+    ],
+    "answer": 1,
+    "why": "Logic kai services aur events mein phaila hota hai, aur data turant consistent nahi hota; tracing chahiye."
+   },
+   "teaser": {
+    "text": "Events se services alag ho gayi. Par kya Kulhad Labs ko sach mein 14 services chahiye thi, jab team sirf 6 log ki thi? Monolith ya microservices?",
+    "next": "monolith-vs-microservices"
+   }
+  },
+  {
+   "id": "monolith-vs-microservices",
+   "title": "Ek bada dhaba ya food court?",
+   "hook": "Kulhad Labs ki 6 logon ki team ne ek hafte mein app ko 14 microservices mein tod diya. Ab ek chhota menu bug theek karne mein 4 repos, 3 deploys aur 2 din lage. Pehle yeh 20 minute ka kaam tha. Tarakki ulti kyun pad gayi?",
+   "paras": [
+    "Pehle ek **monolith** tha: ek codebase, ek deploy, saare modules ek process mein. Function call 0.01ms. Toda toh har call network pe, 15ms, aur kabhi timeout. Ek order mein 6 services ka chakkar, toh latency 80ms se 300ms. Ek transaction ki jagah ab data 4 databases mein, aur 6 log 14 services ke dashboards dekh rahe the.",
+    "Bablu bhaiya ke dost ka ek dhaba hai: ek kitchen, ek cook team, sab ek chhat ke neeche. Chalana aasaan. Mall ka food court alag hai: har stall ka apna maalik, apna menu, apne timing. Ek stall band ho toh baaki chalte hain. Par 4 log ke liye 12 stall chalana pagalpan hai, har stall ka rent, gas aur hisaab alag.",
+    "Naina di boli: 'Yeh hai **monolith vs microservices**. Monolith ek unit mein deploy hota hai: develop, test, debug aasaan, transactions simple. **Microservices** chhoti services hain, har ek ek **business capability** ki maalik, **independently deployable**. Fayda: alag deploy, alag scaling, **fault isolation**, team autonomy. Kharcha: network failures, **distributed data** aur bhaari operations.'",
+    "Riya aur team ne wapas ek **modular monolith** banaya: ek deploy, par andar saaf modules aur boundaries. Menu bug fix phir 20 minute. Sirf rider tracking alag service bani, kyunki uska load 50 guna tha aur alag scale karna tha. Latency 300ms se 90ms, aur on-call ki raat ki ghantiyaan 70% kam.",
+    "Seekh: galti microservices nahi, waqt se pehle todna thi. Jab 40 developers aur 6 teams honge, aur sab ek hi deploy pe atkenge, tab modules ko services banana aasaan hoga kyunki boundaries pehle se saaf hain. Trade-off: monolith simple par bada hone pe slow teams aur ek bug sab gira sakta; microservices independent par network, consistency aur ops ka bojh."
+   ],
+   "kyaSeekha": [
+    [
+     "Ek chhat ka dhaba",
+     "Monolith",
+     "Ek codebase, ek deploy"
+    ],
+    [
+     "Food court ke stall",
+     "Microservices",
+     "Alag deploy aur scaling"
+    ],
+    [
+     "Ek stall band, baaki chalu",
+     "Fault isolation",
+     "Ek service gire, sab nahi"
+    ],
+    [
+     "4 log, 12 stall",
+     "Premature split",
+     "Ops aur network ka bojh"
+    ]
+   ],
+   "limits": "Stalls aapas mein baat nahi karte; microservices ko lagataar network pe baat karni padti hai, isliye failures aur latency unka roz ka hissa hain.",
+   "takeaway": "Modular monolith se shuru karo; microservices tab jab kai teams ko independent deploy ya alag scaling chahiye, kyunki unka operational kharcha bhaari hai.",
+   "check": {
+    "q": "6 logon ki team, naya product. Sabse samajhdaar shuruaat?",
+    "options": [
+     "20 microservices",
+     "Modular monolith",
+     "Har function ek alag service"
+    ],
+    "answer": 1,
+    "why": "Chhoti team ke liye monolith simple aur tez hai; saaf modules baad mein zaroorat pe services ban sakte hain."
+   },
+   "teaser": {
+    "text": "Rider service alag hui. Ab ek order mein payment, kitchen aur rider teen services. Payment hua, rider nahi mila. Paisa wapas kaise, bina global lock ke?",
+    "next": "saga-pattern"
+   }
+  },
+  {
+   "id": "saga-pattern",
+   "title": "Train, hotel aur cab ki booking",
+   "hook": "Kulhad Labs mein ek 'Party order' ka paisa kat gaya, kitchen ne 50 samose bana diye, par koi rider nahi mila. Order cancel, par customer ka 2,000 rupaye ka refund 3 din tak atka raha. Teen services mein ek kaam adhoora reh jaaye toh?",
+   "paras": [
+    "Party order teen services se guzarta: payment, kitchen, rider. Har ek ka apna database. Pehle Riya ne socha ek **distributed transaction** lagao jo teeno ko lock kare. Par rider dhoondhne mein 3 minute lagte, aur itni der payment aur kitchen ke rows lock rehte. Ek service down, toh poora flow ruka.",
+    "Bablu bhaiya ki behen ki shaadi ke liye unhone train, hotel aur cab alag alag book kiye. Train aur hotel ho gaye, cab nahi mili. Toh unhone train cancel karke refund liya aur hotel bhi cancel kiya. Koi ek saath sab lock nahi karta; har booking alag, aur gadbad pe ulte kadam se sudhaar.",
+    "Naina di boli: 'Yeh hai **saga pattern**. Ek business transaction ko **local transactions** ki sequence mein todo, har service apna step karti hai. Koi step fail ho, toh pichhle steps ke **compensating actions** chalao: refund, kitchen cancel. Global lock nahi. **Orchestrator** saga chalata hai, ya services events se **choreography** karti hain.'",
+    "Riya ne ek order orchestrator banaya: payment charge, kitchen confirm, rider assign. Rider fail? Toh kitchen cancel aur payment refund, apne aap. Refund 3 din se 2 minute. Services independent rahi, aur bina locks ke peak pe 3 guna zyada orders. Har step idempotent, taaki retry pe double refund na ho.",
+    "Galti: compensation ka code likha, par test nahi kiya. Ek din refund API khud fail hui aur saga beech mein atka; fix: compensation pe retries aur alert. Ek aur baat: beech ki state dikhti hai, jaise customer ne 'Kitchen preparing' dekha jo baad mein cancel hua. Trade-off: scale aur independence 2PC se behtar, par isolation nahi, compensation extra code, aur debugging mushkil."
+   ],
+   "kyaSeekha": [
+    [
+     "Train, hotel, cab alag booking",
+     "Local transactions",
+     "Har service apna step"
+    ],
+    [
+     "Train cancel karke refund",
+     "Compensating action",
+     "Pichhla step palatna"
+    ],
+    [
+     "Sab ek saath lock nahi",
+     "No global lock",
+     "2PC se alag"
+    ],
+    [
+     "Bablu bhaiya ki list",
+     "Orchestrator",
+     "Steps ka order aur failure handling"
+    ]
+   ],
+   "limits": "Train cancel hone pe paisa aksar poora nahi lautta aur log maan lete hain; software mein compensation ko business rules ke saath sahi design karna padta hai, aur kuch kaam, jaise bheja hua SMS, palat hi nahi sakte.",
+   "takeaway": "Saga multi-service transaction ko local steps mein todta hai aur failure pe compensating steps chalata hai, bina global lock ke, par isolation nahi deta.",
+   "check": {
+    "q": "Saga mein teesra step fail hua. Kya hota hai?",
+    "options": [
+     "Sab rows lock karke wait",
+     "Pichhle steps ke compensating actions chalte hain",
+     "Kuch nahi, pehle do steps rehte hain"
+    ],
+    "answer": 1,
+    "why": "Saga global rollback nahi karta; pehle ho chuke local steps ko compensations se palatta hai."
+   },
+   "teaser": {
+    "text": "Orders sambhal gaye. Par cafe owners ke dashboard ki reports orders database ko roz 40% CPU kha rahi thi. Kya likhne aur padhne ka model alag ho sakta hai?",
+    "next": "cqrs"
+   }
+  },
+  {
+   "id": "cqrs",
+   "title": "Kitchen ki parchi, counter ka board",
+   "hook": "Kulhad Labs ke cafe dashboard pe 'aaj ki sales, top items, ghante wise orders' har 10 second refresh hota. 2,000 cafes. Orders database ka CPU 85%, aur checkout ke inserts 5ms se 60ms. Reports padhne ki keemat order lene wale kyun chuka rahe the?",
+   "paras": [
+    "Ek hi `orders` model sab kuch karta: naye orders likhna, status badalna, aur reports ke liye bhaari GROUP BY queries. Reads writes se 50 guna zyada the, aur unka shape bilkul alag. Writes ko chahiye tha strict validation aur normalized tables; reports ko chahiye tha pre-summed numbers. Ek model dono ko khush nahi kar pa raha tha.",
+    "Bablu bhaiya ki tapri pe Raju kitchen mein parchiyon se orders leta hai: kaun, kya, kitne, sab niyam se. Bahar counter pe ek board hai: 'Aaj 312 chai, top: adrak'. Board parchiyon se banta hai, par customer parchiyaan nahi ginta, board dekhta hai. Raju har 5 minute board update karta hai.",
+    "Naina di boli: 'Yeh hai **CQRS**, **Command Query Responsibility Segregation**. Writes yaani **commands** ek **write model** sambhalta hai, jahan business rules hain. Reads yaani **queries** ek alag **read model** se, jo bilkul screen ke shape mein bana hai. Dono alag scale aur evolve hote hain, aur read model events se update hota hai.'",
+    "Riya ne orders ko write model mein rakha. Har order event se ek `cafe_daily_stats` read model update hota, pehle se jode hue numbers. Dashboard ab us read store se padhta: query 1.2 second se 8ms. Orders database ka CPU 85% se 30%, checkout inserts wapas 5ms.",
+    "Galti: cafe owner ne order cancel kiya aur dashboard pe 3 second tak purani sale dikhi. Read model **eventually consistent** hai. Fix: UI pe 'kuch second pehle updated' label, aur cancel ke baad local update. Phir Riya ne simple 'settings' page pe bhi CQRS laga diya, aur team ne pucha kyun. Trade-off: alag scaling aur tailored reads, par zyada moving parts aur simple CRUD ke liye overkill."
+   ],
+   "kyaSeekha": [
+    [
+     "Kitchen ki parchi",
+     "Command / write model",
+     "Business rules ke saath likhna"
+    ],
+    [
+     "Counter ka board",
+     "Query / read model",
+     "Screen ke shape ka data"
+    ],
+    [
+     "Raju har 5 minute update",
+     "Projection via events",
+     "Read model ko sync karna"
+    ],
+    [
+     "Board thoda purana",
+     "Eventual consistency",
+     "Read side thoda peeche"
+    ]
+   ],
+   "limits": "Board ek hi hai; CQRS mein ek write model se kai read models ban sakte hain, aur har ek ko sync rakhna aur rebuild karna padta hai.",
+   "takeaway": "CQRS writes aur reads ke models alag karta hai taaki dono alag optimise hon; read side eventually consistent, aur simple CRUD ke liye overkill.",
+   "check": {
+    "q": "CQRS kab sabse zyada faydemand hai?",
+    "options": [
+     "Simple CRUD settings page",
+     "Jab reads aur writes ka volume aur shape bahut alag ho",
+     "Jab sirf ek table ho"
+    ],
+    "answer": 1,
+    "why": "Alag models tab kaam aate hain jab reads aur writes ki zaroorat bahut alag ho; simple CRUD mein yeh bas extra complexity hai."
+   },
+   "teaser": {
+    "text": "Ek customer ne pucha: 'Mera wallet balance 300 se 120 kaise hua?' Database mein sirf aakhri number tha. Kya har badlaav ka poora itihaas rakh sakte the?",
+    "next": "event-sourcing"
+   }
+  },
+  {
+   "id": "event-sourcing",
+   "title": "Udhaar ki diary, sirf jodte jao",
+   "hook": "Kulhad Labs ke wallet mein ek customer ka balance 300 se 120 ho gaya. Woh bola 'Maine itna kharch nahi kiya.' Database mein sirf `balance = 120` tha. Kab, kaise, kyun badla, koi saboot nahi. Support ke paas sirf sorry tha. Itihaas kahan gaya?",
+   "paras": [
+    "Wallet table mein har user ki ek row thi, aur har order pe `UPDATE balance` purani value mita deta. Teen jagah se balance badalta tha: orders, refunds, cashback. Ek bug mein refund do baar kata, par pakadne ka tareeka nahi tha. Audit team ko pichhle mahine ka balance chahiye tha, woh bhi nahi mila.",
+    "Bablu bhaiya ki udhaar diary mein woh kabhi number kaat ke naya nahi likhte. Har line nayi: 'Jama 300', 'Chai 40', 'Samosa 60'. Aaj ka udhaar chahiye? Upar se jodte jao. Galti hui? Kaato mat, nayi line: 'Sudhaar +40'. Kisi bhi din ka hisaab wapas ban sakta hai.",
+    "Naina di boli: 'Yeh hai **event sourcing**. State ka har badlaav ek **immutable event** ki tarah **append** karo: `WalletCredited`, `OrderPaid`. Current state events ko **replay** karke banti hai. Poora **audit trail**, aur kisi bhi pichhle waqt ki state, yaani **time travel**. Tez reads ke liye events se **projections** banao, aur bahut lambi history ho toh **snapshots**.'",
+    "Riya ne wallet ko event store pe le aaya. Customer ka itihaas khola: 6 events, aur ek `RefundReversed` jo bug se do baar chala tha. 180 rupaye wapas, 10 minute mein. Balance ab ek projection, 2ms mein. Baad mein finance ne naya 'monthly cashback' report maanga; purane events replay karke poore saal ka report ek din mein.",
+    "Galti: Riya ne event mein `amount` ko rupaye se paise mein badal diya. Purane events galat padhe gaye. Fix: events kabhi edit nahi, naya version aur upcaster. Ek user ne data delete karne ko kaha, par events immutable; personal data alag rakhke ya encrypt karke key mitana padta hai. Trade-off: audit aur replay shandar, par seekhna mushkil, schema evolution kathin, aur queries ko projections chahiye."
+   ],
+   "kyaSeekha": [
+    [
+     "Har line nayi, kaato mat",
+     "Immutable event log",
+     "Append-only changes"
+    ],
+    [
+     "Upar se jodte jao",
+     "Replay",
+     "Events se current state"
+    ],
+    [
+     "Kisi din ka hisaab",
+     "Time travel / audit trail",
+     "Pichhli state wapas"
+    ],
+    [
+     "Aaj ka total alag likha",
+     "Projection / snapshot",
+     "Tez read ke liye derived state"
+    ]
+   ],
+   "limits": "Diary mein Bablu bhaiya jab chahein ek line mita sakte hain; event store mein events ko badalna mana hai, isliye galtiyaan sirf naye correcting events se sudharti hain aur schema badlaav mehenga hai.",
+   "takeaway": "Event sourcing har badlaav immutable event ki tarah store karke replay se state banata hai; poora audit trail, par schema evolution mushkil.",
+   "check": {
+    "q": "Event sourcing mein current balance kaise milta hai?",
+    "options": [
+     "Ek row mein seedha stored",
+     "Events replay karke ya unki projection se",
+     "Har baar user se poochke"
+    ],
+    "answer": 1,
+    "why": "Source of truth events hain; balance unka hisaab hai, jo replay ya ek maintained projection se aata hai."
+   },
+   "teaser": {
+    "text": "Events ka dher badhta gaya. Finance ko raat bhar mein report chahiye, fraud team ko 2 second mein alert. Ek hi data, do raftaar. Batch ya stream?",
+    "next": "batch-vs-stream-processing"
+   }
+  },
+  {
+   "id": "batch-vs-stream-processing",
+   "title": "Raat ka hisaab ya live score",
+   "hook": "Kulhad Labs mein ek stolen card se 2 ghante mein 60 orders hue, 18,000 rupaye. Fraud report raat 2 baje chalti thi, toh pata subah laga. Wahi raat ka job finance ke liye bilkul theek tha. Ek hi data pe do raftaar kaise?",
+   "paras": [
+    "Saare order events din bhar ek storage mein jama hote. Raat 2 baje ek bada job sab padhta, totals, cashback aur fraud rules chalata, aur subah 6 baje report. 4 ghante ka job, aur kabhi 3.5 ghante baad fail hota toh poora dobara. Fraud ke liye 20 ghante purana jawab bekaar tha.",
+    "Bablu bhaiya din ka hisaab raat ko ek saath karte hain: saari parchiyaan ek baar mein ginna, sasta aur pakka. Par cricket match ka score woh radio pe ball by ball sunte hain, kyunki aakhri over ka score agle din kis kaam ka? Galle mein nakli note aaye toh Raju usi waqt bolta hai, raat ko nahi.",
+    "Naina di boli: 'Yeh hai **batch vs stream processing**. **Batch** bade, **bounded** data ke chunks ko schedule pe process karta hai: reports, ML training, **backfills**. **Stream** ek **unbounded** flow of events ko lagataar, kuch second mein process karta hai: fraud, monitoring, live features. Jab value seconds mein girti hai, stream; jab ghante purana chalega, batch.'",
+    "Riya ne fraud rules ko stream pe daala: har card ke pichhle 10 minute ke orders ka **window** count. 5 se zyada? Turant block. Agla stolen card 3 orders ke baad, 2 minute mein ruk gaya: 900 rupaye ka nuksaan, 18,000 ki jagah. Finance report batch pe hi rahi, sasti aur aasaan debug.",
+    "Stream mein mushkilein aayi. Rider ka phone tunnel mein tha, toh events 5 minute late aaye aur galat window mein gine gaye; fix: event time aur late data ki grace period. Restart pe kuch events do baar gine; fix: checkpointed state aur idempotent output. Trade-off: batch simple aur efficient par stale; stream low-latency par ordering, late data, state aur always-on infra mushkil."
+   ],
+   "kyaSeekha": [
+    [
+     "Raat ka hisaab",
+     "Batch processing",
+     "Bounded data, schedule pe"
+    ],
+    [
+     "Ball by ball score",
+     "Stream processing",
+     "Unbounded events, lagataar"
+    ],
+    [
+     "Pichhle 10 minute ki ginti",
+     "Windowing",
+     "Time ke tukdon mein aggregate"
+    ],
+    [
+     "Der se aayi parchi",
+     "Late data",
+     "Event time vs processing time"
+    ]
+   ],
+   "limits": "Radio ka score kabhi late nahi aata; stream events network ki wajah se late, duplicate ya ulte order mein aa sakte hain, isliye windows aur state ko dhyaan se sambhalna padta hai.",
+   "takeaway": "Ghante purane results chalein toh batch, sasta aur simple; value seconds mein girti ho toh stream, par ordering, late data aur state mushkil.",
+   "check": {
+    "q": "Card fraud pakadna ho, kaunsa tareeka?",
+    "options": [
+     "Raat ka batch job",
+     "Stream processing",
+     "Mahine ka report"
+    ],
+    "answer": 1,
+    "why": "Fraud ki value seconds mein girti hai; stream turant events pe react karta hai, batch ghanton baad."
+   },
+   "teaser": {
+    "text": "Fraud stream din mein bas kuch minute busy rehta, baaki time server khaali. Kya code sirf tab chal sakta hai jab event aaye, aur bill bhi utna hi?",
+    "next": "serverless"
+   }
+  },
+  {
+   "id": "serverless",
+   "title": "Ghanta bhar ki kiraaye wali dukaan",
+   "hook": "Kulhad Labs ka 'Invoice PDF banao' feature mahine mein bas 2 din busy rehta, 1 tareekh aur 15 tareekh. Uske liye 4 servers 24 ghante chalte, 30 din ka bill, aur kaam 2 din ka. Riya sochi: jab kaam nahi, tab bhi kiraya kyun?",
+   "paras": [
+    "Invoice service ke 4 servers 95% time khaali baithe rehte, par patching, monitoring aur raat ke alerts poore mahine. 1 tareekh ko 40,000 invoices aate aur 4 servers kam pad jaate, queue 3 ghante lambi. Baaki 28 din bill bekaar. Ek hi system, ek saath zyada bhi aur kam bhi.",
+    "Bablu bhaiya Diwali mela mein stall ka saal bhar kiraya nahi dete. Mela committee ghante ke hisaab se jagah, bijli aur table deti hai; bheed badhi toh do stall aur. Mela khatam, kiraya khatam. Par subah pehla customer aaye toh stall sajane mein 10 minute lagte, aur committee ke niyam, jaise raat 10 baje band, maanne padte.",
+    "Naina di boli: 'Yeh hai **serverless**. Code chhote **functions** ya managed services mein chalta hai; cloud provider unhe **event** pe start karta hai, **auto-scale** karta hai, **scale to zero** bhi, aur **pay per use** bill karta hai. Servers manage karna tumhara kaam nahi. Kamzoriyan: **cold start**, **execution time limits**, aur **vendor lock-in**.'",
+    "Riya ne invoice ko ek function banaya jo har order-complete event pe chalta. 1 tareekh ko 40,000 invoices pe 300 copies apne aap, queue 3 ghante se 8 minute. Baaki din zero instances, zero bill. Mahine ka kharcha 70% kam, aur patching ki ghantiyaan khatam.",
+    "Do galtiyaan hui. Har function ne apna database connection khola, aur 300 copies ne database ko bhar diya; fix: ek connection pooler. Phir Riya ne steady, din bhar chalne wali order API bhi functions pe daali: cold start se pehli request 900ms, aur high volume pe bill servers se mehenga. Woh wapas containers pe. Trade-off: spiky kaam ke liye shandar, steady bhaari load ke liye nahi."
+   ],
+   "kyaSeekha": [
+    [
+     "Ghante ka kiraya",
+     "Pay per use",
+     "Jitna chala, utna bill"
+    ],
+    [
+     "Mela khatam, kiraya khatam",
+     "Scale to zero",
+     "Kaam nahi toh instance nahi"
+    ],
+    [
+     "Stall sajane ke 10 minute",
+     "Cold start",
+     "Pehli request slow"
+    ],
+    [
+     "Committee ke niyam",
+     "Limits + vendor lock-in",
+     "Time limit, provider pe nirbharta"
+    ]
+   ],
+   "limits": "Mela stall mein Bablu bhaiya saamaan raat bhar rakh sakte hain; serverless functions stateless hote hain, state har baar bahar ke database ya storage mein rakhni padti hai.",
+   "takeaway": "Serverless functions events pe chalte, apne aap scale karte aur per use bill hote; spiky kaam ke liye best, steady bhaari load pe mehenge.",
+   "check": {
+    "q": "Serverless sabse kam theek kahan hai?",
+    "options": [
+     "Mahine mein do baar ka spiky batch",
+     "Webhook handler",
+     "Din raat lagataar bhaari traffic wali API"
+    ],
+    "answer": 2,
+    "why": "Steady high volume pe per-use bill servers se mehenga ho sakta hai, aur cold starts aur limits bhi chubhte hain."
+   },
+   "teaser": {
+    "text": "Servers chhote, functions zyada, data kai jagah. Network ka ek taar kata, aur do datacenter alag sach bolne lage. Consistency chunein ya availability?",
+    "next": "cap-theorem"
+   }
   }
  ]
 }
