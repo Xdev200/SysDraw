@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { execFileSync } = require('child_process');
-const { scan, tocNumbers, titleOnPage, pageTexts, contentLines } = require('./lib/ebook-checks');
+const { scan, tocNumbers, titleOnPage, pageTexts, contentLines, gaps } = require('./lib/ebook-checks');
 const { storyDiagramSVG } = require('../js/story-diagram.js');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -355,7 +355,7 @@ function splitTradeoffs(list) {
 // Cross-reference to another heading, with its page number. Every printed reference is checked after the build.
 function xref(ctx, id, title) {
   ctx.refs.push(id);
-  return `<a href="#${esc(id)}">${esc(title)}</a>, page&nbsp;<span class="xpg" data-ref="${esc(id)}">${esc(ctx.pg(id))}</span>`;
+  return `<a href="#${esc(id)}">${esc(title)}</a>, page&nbsp;<span class="xpg" data-ref="${esc(id)}">${Number(ctx.pg(id))}</span>`;
 }
 function renderTopic(c, story, trackLabel, ctx) {
   const {byId}=ctx;
@@ -381,13 +381,14 @@ function renderTopic(c, story, trackLabel, ctx) {
     if (other.length) trades += `<ul>${other.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
     trades += `</div>`;
   }
-  const related=(c.related||[]).filter(id=>id!==c.id&&byId.has(id)).slice(0,5).map(id=>topicTitle(id,byId));
-  const when=(c.whenToUse||'').trim();
   const dups=(ctx.dupsByCanon.get(c.id)||[]);
+  // Three to five related topics per card, counting the 'Also' angle cross-references (preface promise; checked after the build).
+  const related=(c.related||[]).filter(id=>id!==c.id&&byId.has(id)).slice(0,Math.max(0,5-dups.length)).map(id=>topicTitle(id,byId));
+  const when=(c.whenToUse||'').trim();
   const seeAlso=dups.length?`<p class="related"><b>Also</b> ${dups.map(d=>`${esc(d.title)} (${esc(d.angleLabel.toLowerCase())}): ${xref(ctx,'topic-'+d.id,d.title).replace(/^<a[^>]*>[^<]*<\/a>, /,'')}`).join(' · ')}</p>`:'';
   const snippet=ctx.snippets&&ctx.snippets[c.id]?renderSnippet(ctx.snippets[c.id]):'';
   const mini=!story&&ctx.mini&&ctx.mini[c.id]?renderMini(ctx.mini[c.id]):'';
-  return `<article class="topic${(!story&&!snippet&&(c.summary||'').length+(c.tradeoffs||[]).join('').length<900)?' short':''}">
+  return `<article class="topic${(!story&&!snippet&&(c.summary||'').length+(c.tradeoffs||[]).join('').length<900)?' short':''}" data-related="${related.length}" data-also="${dups.length}">
     <div class="topic-open">
       <header id="topic-${esc(c.id)}">${kicker}<h3>${esc(c.title)}</h3></header>
       <p class="summary">${esc(c.summary)}</p>
@@ -408,14 +409,30 @@ function renderSnippet(sn) {
   return `<div class="snippet"><p class="sh5">Try it in JavaScript${sn.title?` · ${esc(sn.title)}`:''}</p><pre><code>${esc(sn.code)}</code></pre>${sn.note?`<p class="snip-note">${esc(sn.note)}</p>`:''}</div>`;
 }
 const LETTERS='ABCDEFG';
-function renderCheck(s) {
+// Print: the quick check shows the question and options only. The answer, the why and the why-nots live in the
+// answer key at the end of the Part, so the reader has to commit before turning there.
+function renderCheck(s, ctx) {
   const c=s.check; if(!c||!c.q) return '';
   const opts=c.options.map((o,i)=>`<li><b class="ol">${LETTERS[i]}.</b> ${esc(o)}</li>`).join('');
-  const why=c.why?` ${esc(c.why)}`:'';
-  const nots=Array.isArray(c.whyNot)?c.options.map((o,i)=>i===c.answer||!c.whyNot[i]?'':`<li><b class="ol">${LETTERS[i]}</b> ✗ ${esc(c.whyNot[i])}</li>`).join(''):'';
+  const key='key-'+s.id; ctx.refs.push(key);
   return `<div class="check"><p class="sh5">Quick check</p><p>${esc(c.q)}</p><ul class="opts">${opts}</ul>
-    <p class="answer"><strong>Answer: ${LETTERS[c.answer]}.</strong> ${esc(c.options[c.answer])}.${why}</p>
+    <p class="akey-ref">Pick one, then check the answer key: <a href="#${esc(key)}">page&nbsp;<span class="xpg" data-ref="${esc(key)}">${Number(ctx.pg(key))}</span></a>.</p></div>`;
+}
+function renderKeyEntry(s, ctx) {
+  const c=s.check; if(!c||!c.q) return '';
+  const back='story-'+s.id; ctx.refs.push(back);
+  const topic=topicTitle(s.id,ctx.byId);
+  const nots=Array.isArray(c.whyNot)?c.options.map((o,i)=>i===c.answer||!c.whyNot[i]?'':`<li><b class="ol">${LETTERS[i]}</b> ✗ ${esc(c.whyNot[i])}</li>`).join(''):'';
+  return `<div class="key-entry" id="${esc('key-'+s.id)}"><p class="key-h"><b>${esc(s.title)}</b> <span class="key-pg">${esc(topic)}, <a href="#${esc(back)}">page&nbsp;<span class="xpg" data-ref="${esc(back)}">${Number(ctx.pg(back))}</span></a></span></p>
+    <p class="answer"><strong>Answer: ${LETTERS[c.answer]}.</strong> ${esc(c.options[c.answer])}. ${esc(c.why||'')}</p>
     ${nots?`<ul class="whynot">${nots}</ul>`:''}</div>`;
+}
+function renderAnswerKey(id, partLabel, stories, ctx) {
+  return `<section class="chapter answer-key" id="${esc(id)}">
+    <header class="chapter-head"><div class="kicker">Quick check answers</div><h2>Answer key · ${esc(partLabel)}</h2>
+      <p class="sum">The answer to every quick check in ${esc(partLabel)}, in book order, with why it is right and why each other option is wrong. Each entry points back to its story.</p></header>
+    ${stories.map(st=>renderKeyEntry(st,ctx)).join('\n')}
+  </section>`;
 }
 function renderStory(s, ctx) {
   const {byId}=ctx;
@@ -427,20 +444,23 @@ function renderStory(s, ctx) {
       <tbody>${rows}</tbody></table></div>`:''}
     ${s.limits?`<p class="limits"><strong>Where the analogy breaks.</strong> ${esc(s.limits)}</p>`:''}
     ${s.takeaway?`<p class="takeaway"><strong>Takeaway.</strong> ${esc(s.takeaway)}</p>`:''}
-    ${renderCheck(s)}
+    ${renderCheck(s, ctx)}
     ${teaser}`;
   const head=`<div class="story-kicker">Hinglish story</div><div class="story-title">${esc(s.title)}</div>`;
   if (s.beats) {
+    // Format v3: Problem, hook, Symptom, Measure, Pause, then Cause, Analogy / Idea, Fix, Trade-off. Nothing before
+    // the Pause explains or names the fix (scripts/lib/story-lint.js). Beats may break across pages between
+    // paragraphs; the title, frame and hook stay together and stay with the first beat.
     const B=s.beats, beat=(k,label)=>`<div class="beat beat-${k}"><span class="beat-l">${label}</span><p>${inlineBold(B[k])}</p></div>`;
-    const frame=s.frame?`<p class="frame"><b>Problem:</b> ${esc(s.frame.problem)} <b>Idea:</b> ${esc(s.frame.idea)}</p>`:'';
+    const frame=s.frame?`<p class="frame"><b>Problem:</b> ${esc(s.frame.problem)}</p>`:'';
     const score=(s.scoreboard||[]).length?`<table class="score"><thead><tr><th>Scoreboard</th><th>Before</th><th>After</th></tr></thead><tbody>${s.scoreboard.map(([m,b,a])=>`<tr><td>${esc(m)}</td><td class="b">${esc(b)}</td><td class="a">${esc(a)}</td></tr>`).join('')}</tbody></table>`:'';
     const diag=s.diagram?`<figure class="diagram sdfig">${storyDiagramSVG(s.diagram,{uid:'e'+s.id.replace(/[^a-z0-9]/gi,''),label:s.title+': before and after'})}<figcaption>Before → after</figcaption></figure>`:'';
-    return `<section class="story v2" id="story-${esc(s.id)}">
-      <div class="story-open">${head}${frame}${s.hook?`<blockquote class="hook"><p>${inlineBold(s.hook)}</p></blockquote>`:''}${beat('symptom','Symptom')}</div>
-      ${beat('measure','Measure')}${beat('cause','Cause')}
+    return `<section class="story v3" id="story-${esc(s.id)}">
+      <div class="story-open">${head}${frame}${s.hook?`<blockquote class="hook"><p>${inlineBold(s.hook)}</p></blockquote>`:''}</div>
+      ${beat('symptom','Symptom')}${beat('measure','Measure')}
       <div class="pause"><span class="beat-l">Pause: what would you do?</span><p>${esc(s.pause)}</p><p class="pause-n">Think for ten seconds, then read on.</p></div>
-      ${beat('fix','Fix')}${beat('tradeoff','Trade-off')}
-      <div class="keep">${score}${diag}</div>
+      ${beat('cause','Cause')}${beat('analogy','Analogy / Idea')}${beat('fix','Fix')}${beat('tradeoff','Trade-off')}
+      ${score}${diag}
       ${tail}
     </section>`;
   }
@@ -524,8 +544,7 @@ function coverageTable(heading, groups, ctx) {
     + `<div class="keep"><table class="cov cont">${cols}<tbody>${tail.join('')}</tbody></table></div>`;
 }
 function storyPara(meta) {
-  if (meta.v2) return `Where a Hinglish story exists, it follows the card. Stories use a running, original cast: Riya at Kulhad Labs in Pune, her mentor Naina di, and Bablu bhaiya at the chai tapri. Each one opens with a one-line Problem and Idea, then moves through five labelled beats: Symptom, Measure, Cause, Fix and Trade-off. A Pause box before the Fix asks what you would do. A before/after scoreboard and diagram show the change, followed by a Kya seekha? table, where the analogy breaks, a takeaway, and a quick check that also explains why the wrong answers are wrong. Topics without a story yet get a three-line mini-analogy instead, and some cards end with a short JavaScript snippet you can run.`;
-  return `Where a Hinglish story exists, it follows the card. Stories use a running, original cast: Riya at Kulhad Labs in Pune, her mentor Naina di, and Bablu bhaiya at the chai tapri. They end with a mapping table (Kya seekha?), a note on where the analogy breaks, a takeaway, and a quick check. Topics that do not have a story yet are printed with their standard card only.`;
+  return `Where a Hinglish story exists, it follows the card. This edition has <span data-count="preface">${meta.counts.stories}</span> stories, one each for ${meta.counts.stories} of the ${meta.counts.unique} unique topics. Stories use a running, original cast: Riya at Kulhad Labs in Pune, her mentor Naina di, and Bablu bhaiya at the chai tapri. Each one opens with a one-line Problem and a short scene, then two labelled beats, Symptom and Measure, that show what broke and the numbers. A Pause box then asks what you would do, before anything explains it. After the Pause come the Cause (the real technical root cause), the Analogy / Idea (the everyday picture and the concept's name), the Fix and the Trade-off. A before/after scoreboard and diagram show the change, followed by a Kya seekha? table, where the analogy breaks, a takeaway, and a quick check. Quick check answers, with why the wrong options are wrong, are in the answer key at the end of Part I and Part II. Topics without a story yet get a three-line mini-analogy instead, and some cards end with a short JavaScript snippet you can run.`;
 }
 function buildInteriorHtml(data, tocPages, refs) {
   const {backend, frontend, storyById, byId, syllabus, camp, meta} = data;
@@ -538,12 +557,14 @@ function buildInteriorHtml(data, tocPages, refs) {
     toc.push(tocRow('chap','cat-'+cat,label, pg('cat-'+cat)));
     for (const c of backend.filter(x=>x.category===cat)) toc.push(tocRow('leaf','topic-'+c.id,c.title, pg('topic-'+c.id)));
   }
+  toc.push(tocRow('chap','key-backend','Answer key · Part I', pg('key-backend')));
   toc.push(tocRow('part','part-frontend','Part II  ·  Frontend System Design', pg('part-frontend')));
   for (const mod of syllabus.modules) {
     toc.push(tocRow('chap','mod-'+mod.id,mod.title, pg('mod-'+mod.id)));
     const ids=new Set(mod.topics.map(t=>'fsd-'+t.id.replace('.', '-')));
     for (const c of frontend.filter(x=>ids.has(x.id))) toc.push(tocRow('leaf','topic-'+c.id,c.title, pg('topic-'+c.id)));
   }
+  toc.push(tocRow('chap','key-frontend','Answer key · Part II', pg('key-frontend')));
   toc.push(tocRow('part','part-practice','Part III  ·  Practice Problems', pg('part-practice')));
   toc.push(tocRow('chap','prac-backend','Backend campaign', pg('prac-backend')));
   for (const s of camp.backend) toc.push(tocRow('leaf','scenario-'+s.id,s.title, pg('scenario-'+s.id)));
@@ -589,6 +610,11 @@ function buildInteriorHtml(data, tocPages, refs) {
     fePractice += items.map((s,i)=>renderScenario(s,camp,ctx,'frontend',i?'':`<h3 class="tier">${esc(tier)}</h3>`)).join('\n');
   }
   const interview=(syllabus.practiceProblems||[]).map(pr=>renderInterview(pr,camp)).join('\n');
+  // Answer keys list the stories in the order they are printed.
+  const beStories=BACKEND_GROUPS.flatMap(([cat])=>backend.filter(x=>x.category===cat)).map(c=>storyById.get(c.id)).filter(Boolean);
+  const feStories=syllabus.modules.flatMap(mod=>mod.topics.map(t=>'fsd-'+t.id.replace('.', '-'))).map(id=>byId.get(id)).filter(c=>c&&!c.canonical).map(c=>storyById.get(c.id)).filter(Boolean);
+  data.keyOrder={backend:beStories.map(x=>x.id),frontend:feStories.map(x=>x.id)};
+  const beKey=renderAnswerKey('key-backend','Part I',beStories,ctx), feKey=renderAnswerKey('key-frontend','Part II',feStories,ctx);
   const cov = coverageTable('Backend', BACKEND_GROUPS.map(([cat,label])=>({label, items:backend.filter(c=>c.category===cat)})), ctx)
     + coverageTable('Frontend', syllabus.modules.map(mod=>({label:mod.title, items:mod.topics.map(t=>byId.get('fsd-'+t.id.replace('.', '-'))).filter(Boolean)})), ctx);
 
@@ -649,6 +675,7 @@ function buildInteriorHtml(data, tocPages, refs) {
       ${tileRow(['#E9A08A','#F1DBB5','#44D98A','#2343D8'])}
     </section>
     ${beChapters}
+    ${beKey}
     <section class="part-page" id="part-frontend">
       <div class="num">Part II</div>
       <h1>Frontend System Design</h1>
@@ -656,6 +683,7 @@ function buildInteriorHtml(data, tocPages, refs) {
       ${tileRow(['#2343D8','#E9A08A','#F1DBB5','#44D98A'])}
     </section>
     ${feChapters}
+    ${feKey}
     <section class="part-page" id="part-practice">
       <div class="num">Part III</div>
       <h1>Practice Problems</h1>
@@ -682,7 +710,7 @@ function buildInteriorHtml(data, tocPages, refs) {
     </section>
     <section class="chapter appendix" id="appendix">
       <header class="chapter-head"><div class="kicker">Appendix</div><h2>Coverage</h2>
-        <p class="sum">This edition has ${meta.counts.total} topic cards covering ${meta.counts.unique} unique topics: ${meta.counts.dups} frontend cards are short angles on a topic whose full card is elsewhere. ${meta.counts.storyUnique} of the ${meta.counts.unique} unique topics have a full Hinglish story${meta.counts.mini?`, and ${meta.counts.mini} more have a mini-analogy`:''}. New stories are added every week.</p></header>
+        <p class="sum">This edition has ${meta.counts.total} topic cards covering ${meta.counts.unique} unique topics: ${meta.counts.dups} frontend cards are short angles on a topic whose full card is elsewhere. <span data-count="appendix">${meta.counts.storyUnique}</span> of the ${meta.counts.unique} unique topics have a full Hinglish story${meta.counts.mini?`, and ${meta.counts.mini} more have a mini-analogy`:''}. New stories are added every week.</p></header>
       ${cov}
     </section>
   </div>
@@ -750,8 +778,8 @@ function buildOutline(data, tocPages) {
     {title:'Title page', page:p('title-page')},
     {title:'Table of contents', page:p('toc')},
     {title:'How to use this book', page:p('preface')},
-    {title:'Part I · Backend System Design', page:p('part-backend'), children:beChildren},
-    {title:'Part II · Frontend System Design', page:p('part-frontend'), children:feChildren},
+    {title:'Part I · Backend System Design', page:p('part-backend'), children:[...beChildren,{title:'Answer key · Part I', page:p('key-backend')}]},
+    {title:'Part II · Frontend System Design', page:p('part-frontend'), children:[...feChildren,{title:'Answer key · Part II', page:p('key-frontend')}]},
     {title:'Part III · Practice Problems', page:p('part-practice'), children:[
       {title:'Backend campaign', page:p('prac-backend'), children:data.camp.backend.map(s=>({title:s.title, page:p('scenario-'+s.id)}))},
       {title:'Frontend campaign', page:p('prac-frontend'), children:data.camp.frontend.map(s=>({title:s.title, page:p('scenario-'+s.id)}))},
@@ -882,6 +910,12 @@ async function main() {
   const halfTitle=pages.findIndex(p=>/The System Design Learning Guide/.test(contentLines(p).join(' '))&&contentLines(p).join(' ').split(/\s+/).length<12)+1;
   const layout=scan(interiorPdf,{headings:headingList,allowNearEmpty:[halfTitle]});
   if (layout.orphans.length) errors.push(`Pages ending in a heading or tag (${layout.orphans.length}): ${layout.orphans.slice(0,6).map(o=>`p${o.folio} "${o.last}"`).join('; ')}`);
+  if (layout.storySplits.length) errors.push(`Story titles split from their first beat (${layout.storySplits.length}): ${layout.storySplits.slice(0,6).map(o=>`p${o.folio} ${o.text}`).join('; ')}`);
+  const frontStart=dests['part-backend']?dests['part-backend'][0]:1;
+  const starts=Object.entries(dests).filter(([k])=>/^(part-|cat-|mod-|key-(backend|frontend)$|prac-|appendix$|preface$)/.test(k)).map(([,v])=>v[0]);
+  const gap=gaps(interiorPdf,{starts}), bigGaps=gap.big.filter(g=>g.folio>=frontStart);
+  const hugeGaps=bigGaps.filter(g=>g.gap>0.8);
+  if (hugeGaps.length) errors.push(`Pages more than 80% blank mid-chapter (${hugeGaps.length}): ${hugeGaps.slice(0,6).map(g=>'p'+g.folio).join(', ')}`);
   if (layout.nearEmpty.length) errors.push(`Near-empty pages (${layout.nearEmpty.length}): ${layout.nearEmpty.slice(0,6).map(o=>`p${o.folio} (${o.words} words) ${o.text}`).join('; ')}`);
 
   const findFolio=re=>pages.findIndex(p=>re.test(contentLines(p).join(' ')))+1;
@@ -898,7 +932,7 @@ async function main() {
   const stat=fs.statSync(OUT_PDF);
   const text=execFileSync('pdftotext',['-enc','UTF-8',OUT_PDF,'-'],{encoding:'utf8',maxBuffer:80*1024*1024});
   checkForbidden(text,'PDF text',errors);
-  for (const leak of [/node scripts\//, /build-ebook/, /not a parallel copy/, /stories\.json/]) if (leak.test(text)) errors.push(`Reader-facing text contains build/internal wording: ${leak}`);
+  for (const leak of [/node scripts\//, /build-ebook/, /not a parallel copy/, /stories\.json/, /practiceProblems/, /\bframe\.idea\b/]) if (leak.test(text)) errors.push(`Reader-facing text contains build/internal wording: ${leak}`);
   if (/\bstrictens\b/.test(text)) errors.push('Typo "strictens" is back');
   const storyHits=stories.filter(s=>text.includes(s.title)).length;
   if (storyHits!==stories.length) errors.push(`PDF text contains ${storyHits} of ${stories.length} story titles`);
@@ -906,17 +940,49 @@ async function main() {
   if (missingInPdf.length) errors.push(`PDF text missing ${missingInPdf.length} topic titles, e.g. ${missingInPdf.slice(0,5).join(', ')}`);
 
   // Quick check labels: options and answers both use letters.
-  const checks=(html.match(/<div class="check">/g)||[]).length, lettered=(html.match(/<strong>Answer: [A-C]\.<\/strong>/g)||[]).length;
-  if (checks!==lettered) errors.push(`Quick checks with letter answers: ${lettered}/${checks}`);
+  // Quick checks print no answer; every one points to an answer-key entry, and every key entry has a letter answer.
+  const checkDivs=html.match(/<div class="check">[\s\S]*?<\/div>/g)||[];
+  const keyEntries=(html.match(/<div class="key-entry" id="key-[^"]+">/g)||[]).length, lettered=(html.match(/<div class="key-entry"[^>]*>[\s\S]*?<strong>Answer: [A-C]\.<\/strong>/g)||[]).length;
+  const answersInChecks=checkDivs.filter(d=>/Answer:|class="answer"|whynot/.test(d)).length;
+  const checksWithoutKey=checkDivs.filter(d=>!/data-ref="key-/.test(d)).length;
+  if (answersInChecks) errors.push(`Quick checks that still print their answer: ${answersInChecks}`);
+  if (checksWithoutKey) errors.push(`Quick checks without an answer-key page pointer: ${checksWithoutKey}`);
+  if (keyEntries!==checkDivs.length||lettered!==checkDivs.length) errors.push(`Answer-key entries ${keyEntries} (lettered ${lettered}) != quick checks ${checkDivs.length}`);
+  const keyMissing=['backend','frontend'].flatMap(k=>data.keyOrder[k]).length!==stories.filter(s=>s.check).length;
+  if (keyMissing) errors.push('Answer keys do not list every story with a quick check exactly once');
+  // Story frames show only the Problem; the Idea is revealed after the Pause.
+  const frameIdea=(html.match(/<p class="frame">[^\n]*?<\/p>/g)||[]).filter(f=>/Idea:/.test(f)).length;
+  if (frameIdea) errors.push(`Story frames that show the Idea before the Pause: ${frameIdea}`);
+  // Related lists: 3 to 5 cross-references per full card, counting the 'Also' angle lines.
+  const relBad=[];
+  for (const m of html.matchAll(/<article class="topic[^"]*" data-related="(\d+)" data-also="(\d+)">\s*<div class="topic-open">\s*<header id="topic-([^"]+)"/g)) {
+    const n=+m[1]+ +m[2]; if (n>5||n<3) relBad.push(`${m[3]} (${m[1]}+${m[2]})`);
+  }
+  if (relBad.length) errors.push(`Cards with Related + Also outside 3–5 (${relBad.length}): ${relBad.slice(0,6).join(', ')}`);
+  // The story count must agree everywhere it is printed: body, preface, appendix, back cover.
+  const backText=execFileSync('pdftotext',['-enc','UTF-8',backPdf,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
+  const flat=text.replace(/\s+/g,' ');
+  const said={
+    body:storyCountInHtml,
+    bodyTitles:pages.filter(p=>p.some(l=>/^\s*H\s?I\s?N\s?G\s?L\s?I\s?S\s?H\s+S\s?T\s?O\s?R\s?Y\s*$/.test(l))).length&&stories.filter(s=>text.includes(s.title)).length,
+    preface:+((/This edition has (\d+) stories/.exec(flat)||[])[1]||NaN),
+    appendix:+((/(\d+) of the \d+ unique topics have a full Hinglish story/.exec(flat)||[])[1]||NaN),
+    backCover:+((/(\d+) of \d+ unique topics have a Hinglish story/.exec(backText)||[])[1]||NaN),
+    answerKey:keyEntries, storyUnique:counts.storyUnique
+  };
+  if (new Set(Object.values(said)).size!==1) errors.push(`Story counts disagree: ${JSON.stringify(said)}`);
   const dist={A:0,B:0,C:0}; for (const s of stories) if (s.check) dist[LETTERS[s.check.answer]]++;
 
   const pdfPage = id => (dests[id]?dests[id][0]:1) + 1; // cover is PDF page 1
-  const v2=stories.find(s=>s.beats);
   const storyFolio = s => findFolio(new RegExp(s.title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+  const v3=storyById.get('scalability')||stories.find(s=>s.beats);
+  // The story preview is the page where the Pause sits, so it shows Symptom/Measure/Pause before the Cause.
+  const sFolio=storyFolio(v3); const pauseFolio=[sFolio,sFolio+1,sFolio+2].find(f=>/PAUSE|P A U S E/.test(contentLines(pages[f-1]||[]).join(' ')))||sFolio;
   const previews=[
     previewPng('ebook-preview-cover',1),
     previewPng('ebook-preview-toc',extra.toc+1),
-    previewPng('ebook-preview-story',(v2?storyFolio(v2):storyFolio(storyById.get('load-balancer')||stories[0]))+1),
+    previewPng('ebook-preview-story',pauseFolio+1),
+    previewPng('ebook-preview-answer-key',pdfPage('key-backend')),
     previewPng('ebook-preview-frontend',pdfPage('topic-fsd-07-04')),
     previewPng('ebook-preview-practice',pdfPage('scenario-b3'))
   ];
@@ -924,10 +990,11 @@ async function main() {
   const report={
     pdf:path.relative(ROOT,OUT_PDF), pages:info.pages, pageSize:info.size, bytes:stat.size,
     cards:counts.total, uniqueTopics:counts.unique, duplicateCards:counts.dups,
-    stories:stories.length, storiesV2:stories.filter(s=>s.beats).length, miniAnalogies:counts.mini, snippets:counts.snippets,
+    stories:stories.length, storiesV3:stories.filter(s=>s.format===3).length, storyCounts:said, miniAnalogies:counts.mini, snippets:counts.snippets,
     practice:counts.practice, quickCheckAnswers:dist,
     tocEntries:printed.toc.length, crossRefs:printed.xrefs.length, tocPasses:passes, tocMismatches:tocMismatch.length,
-    orphans:layout.orphans.length, nearEmptyPages:layout.nearEmpty.length,
+    orphans:layout.orphans.length, nearEmptyPages:layout.nearEmpty.length, storySplits:layout.storySplits.length,
+    gapPages30:bigGaps.length, gapPages50:bigGaps.filter(g=>g.gap>.5).length, meanGap:+(gap.all.reduce((a,b)=>a+b.gap,0)/gap.all.length).toFixed(3), gapList:bigGaps.map(g=>g.folio+':'+Math.round(g.gap*100)),
     previews, edition:date, sha, errors
   };
   fs.writeFileSync(path.join(BUILD_DIR,'report.json'), JSON.stringify(report,null,2));

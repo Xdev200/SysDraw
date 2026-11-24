@@ -2,7 +2,7 @@
   "source": {
     "name": "Frontend System Design"
   },
-  "generated": "2026-11-24T07:40:03.335Z",
+  "generated": "2026-11-24T09:58:12.270Z",
   "moduleOrder": [
     "07-browser-ui-architecture",
     "01-rendering-architecture",
@@ -237,7 +237,7 @@
       "sectionNumber": 10,
       "week": 10,
       "title": "Real-World Frontend System Design",
-      "summary": "Fifteen end-to-end design prompts from the syllabus. Use them as timed drills after the earlier weeks: clarify requirements, sketch UI and data flow, choose rendering and state, describe the API and realtime path, then cover performance, accessibility, security, failures, testing, and rollout. Detailed practice write-ups live in practiceProblems.",
+      "summary": "Fifteen end-to-end design prompts from the syllabus. Use them as timed drills after the earlier weeks: clarify requirements, sketch UI and data flow, choose rendering and state, describe the API and realtime path, then cover performance, accessibility, security, failures, testing, and rollout. Full practice write-ups are in the Practice Problems section.",
       "topicIds": [
         "fsd-10-01",
         "fsd-10-02",
@@ -2866,7 +2866,8 @@
       ],
       "related": [
         "fsd-03-08",
-        "fsd-03-01"
+        "fsd-03-01",
+        "fsd-03-03"
       ],
       "references": []
     },
@@ -3011,7 +3012,8 @@
       ],
       "related": [
         "fsd-06-05",
-        "fsd-06-01"
+        "fsd-06-01",
+        "fsd-06-04"
       ],
       "references": []
     },
@@ -3422,7 +3424,8 @@
       ],
       "related": [
         "fsd-09-07",
-        "fsd-09-01"
+        "fsd-09-01",
+        "fsd-09-11"
       ],
       "references": []
     },
@@ -3445,7 +3448,8 @@
       ],
       "related": [
         "fsd-09-03",
-        "fsd-09-10"
+        "fsd-09-10",
+        "fsd-09-05"
       ],
       "references": []
     },
@@ -3468,7 +3472,8 @@
       ],
       "related": [
         "fsd-09-03",
-        "fsd-09-09"
+        "fsd-09-09",
+        "fsd-09-04"
       ],
       "references": []
     },
