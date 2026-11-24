@@ -1,6 +1,7 @@
 // Full-screen reader: one topic at a time, with a Standard | Hinglish Story switch.
 // Uses globals from guide.js/app.js at call time ($, esc, Concepts, STORE, groupOf, linksHTML, Viewed, backToGuide, closeModal, showConcept).
-const Stories={get(id){const d=window.SYSDRAW_STORIES;return d&&d.stories&&d.stories[id]||null},count(){const d=window.SYSDRAW_STORIES;return d?Object.keys(d.stories||{}).length:0}};
+// A duplicate topic (concept.canonical set, see data/topic-overlap.json) shows its canonical topic's story.
+const Stories={get(id){const d=window.SYSDRAW_STORIES;if(!d||!d.stories)return null;if(d.stories[id])return d.stories[id];const c=typeof Concepts!=='undefined'&&Concepts.get(id);return c&&c.canonical&&d.stories[c.canonical]||null},count(){const d=window.SYSDRAW_STORIES;return d?Object.keys(d.stories||{}).length:0}};
 const Reader={open:false,id:null,mode:'standard',
   // Default: Story when one exists and the learner hasn't picked yet (see STORY-GUIDE.md, "Default tab decision").
   pref(){const p=STORE.get('readMode');return p==='story'||p==='standard'?p:null},
@@ -30,15 +31,18 @@ const Reader={open:false,id:null,mode:'standard',
      <div class=rdprog role=progressbar aria-label="Reading progress" aria-valuemin=0 aria-valuemax=100><i id=rdBar></i></div>
      <div id=readerBody><article class="rdcol ${m}">${m==='story'?this.storyHTML(c,s):this.standardHTML(c)}${pager}</article></div>`},
   standardHTML(c){const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join(''),rel=c.related.filter(r=>Concepts.get(r)&&r!==c.id),s=Stories.get(c.id);
-    return`<div class=chead><div class=ckicker>📖 Standard definition</div><h1 class=rdh>${esc(c.title)}</h1></div><p class=clead>${esc(c.summary)}</p>
+    const canon=c.canonical&&Concepts.get(c.canonical),dups=Object.values(Concepts.byId).filter(x=>x.canonical===c.id);
+    const angle=canon?`<div class=rdangle><b>${esc(c.angleLabel||'Frontend angle')}</b><p>${esc(c.angle)}</p><button class=rel onclick="Reader.go('${esc(canon.id)}')">Full card: ${esc(canon.title)} →</button></div>`:'';
+    const also=dups.length?`<p class=rdalso>Also: ${dups.map(d=>`<button class=rel onclick="Reader.go('${esc(d.id)}')">${esc(d.title)} (${esc(d.angleLabel.toLowerCase())})</button>`).join(' ')}</p>`:'';
+    return`<div class=chead><div class=ckicker>📖 Standard definition</div><h1 class=rdh>${esc(c.title)}</h1></div><p class=clead>${esc(c.summary)}</p>${angle}
      ${c.whenToUse?`<h3>When to use</h3><p>${esc(c.whenToUse)}</p>`:''}${c.pros.length?`<h3>Pros</h3><ul class="pc pro">${li(c.pros)}</ul>`:''}${c.cons.length?`<h3>Cons</h3><ul class="pc con">${li(c.cons)}</ul>`:''}${c.other.length?`<h3>Trade-offs</h3><ul class=pc>${li(c.other)}</ul>`:''}
-     ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel onclick="Reader.go('${esc(r)}')">${esc(Concepts.get(r).title)}${Stories.get(r)?' ☕':''}</button>`).join('')}</div>`:''}${linksHTML(c.links)}
+     ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel onclick="Reader.go('${esc(r)}')">${esc(Concepts.get(r).title)}${Stories.get(r)?' ☕':''}</button>`).join('')}</div>`:''}${also}${linksHTML(c.links)}
      ${s?`<div class=rdnudge>☕ Is topic ki ek ${s.readMinutes}-minute Hinglish kahani bhi hai. <button onclick="Reader.setMode('story')">Kahani padho →</button></div>`:''}`},
   storyHTML(c,s){if(!s)return`<div class=rdsoon><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 86V40a40 40 0 0 1 80 0v46z" fill="#F1DBB5" stroke="#111" stroke-width="3"/><rect x="42" y="44" width="36" height="30" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><path d="M78 50h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#111" stroke-width="3"/><path d="M52 36c0-6 6-6 6-12M64 36c0-6 6-6 6-12" fill="none" stroke="#2343D8" stroke-width="3" stroke-linecap="round"/></svg>
       <h2>Story coming soon ☕</h2><p>Is topic ki Hinglish kahani abhi likhi ja rahi hai. Tab tak Standard definition padho, wahan sab kuch hai.</p><button class=pri onclick="Reader.setMode('standard')">📘 Standard padho</button></div>`;
     const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
     return`<div class=rdmeta><span class=gkick>☕ Hinglish Story</span><span>⏱ ${s.readMinutes} min read</span><span>${s.words} words</span></div>
-     <h1 class=rdh>${esc(s.title)}</h1><p class=rdsub>${esc(c.title)}</p>
+     <h1 class=rdh>${esc(s.title)}</h1><p class=rdsub>${esc(c.title)}${s.id!==c.id&&Concepts.get(s.id)?` · kahani <b>${esc(Concepts.get(s.id).title)}</b> wali hai, idea same hai`:''}</p>
      <div class=rdhook><span class=rdtag>Kahani shuru</span><p>${md(s.hook)}</p></div>
      <div class=rdstory>${s.paras.map(p=>`<p>${md(p)}</p>`).join('')}</div>
      <h3>Kya seekha?</h3><div class=rdmap role=table aria-label="Story to concept mapping"><div class=rdmr role=row><span role=columnheader>Kahani mein</span><span role=columnheader>Tech term</span><span role=columnheader>Matlab</span></div>${s.kyaSeekha.map(([a,b,d])=>`<div class=rdmr role=row><span role=cell>${esc(a)}</span><b role=cell>${esc(b)}</b><span role=cell>${esc(d)}</span></div>`).join('')}</div>

@@ -1,25 +1,41 @@
 // Validates data/stories.json against the concept data and STORY-GUIDE.md rules, computes word counts and
-// readMinutes (200 wpm), and writes data/stories.js (window global, works on file://). Run: node scripts/build-stories.js
+// readMinutes (200 wpm), shuffles quick-check options deterministically (scripts/lib/quiz.js), and writes
+// data/stories.js (window global, works on file://). Run: node scripts/build-stories.js
+'use strict';
 const fs=require('fs'),path=require('path');const root=path.resolve(__dirname,'..');
+const {shuffleChecks,distribution}=require('./lib/quiz');
 global.window={};require(path.join(root,'data/concepts.js'));require(path.join(root,'data/frontend-concepts.js'));
 const ids=new Set([...window.SYSDRAW_CONCEPTS.concepts,...window.SYSDRAW_FRONTEND_CONCEPTS.concepts].map(c=>String(c.id)));
 const src=JSON.parse(fs.readFileSync(path.join(root,'data/stories.json'),'utf8'));
-const words=s=>String(s).replace(/\*\*/g,'').split(/\s+/).filter(Boolean).length;
-const BANNED=/\b(shubham|codersoni|code_baithak|zomato|swiggy|flipkart|amazon|paytm|google|netflix|irctc)\b/i;
+const words=s=>String(s||'').replace(/\*\*/g,'').split(/\s+/).filter(Boolean).length;
+const BANNED=/\b(shubham|codersoni|code_baithak|zomato|swiggy|flipkart|amazon|paytm|google|netflix|irctc|whatsapp|instagram|youtube|twitter)\b/i;
+// One spelling per word (STORY-GUIDE.md §3, spelling list). Left: banned variant, right: the spelling we use.
+const SPELLING=[[/\bmehn(ga|gi|ge)\b/i,'mehenga / mehengi / mehenge'],[/\bsambhaal/i,'sambhal…'],[/\bdhoond(?!h)/i,'dhoondh…'],[/\bdhundh?(?!l)/i,'dhoondh…']];
+// Duplicate topics (data/topic-overlap.json) share the canonical topic's story; don't write a second one.
+const overlap=JSON.parse(fs.readFileSync(path.join(root,'data/topic-overlap.json'),'utf8')).overlaps;
+const dupOf=Object.fromEntries(overlap.map(o=>[o.dup,o.canonical])),DUP_WITH_OWN_STORY=new Set(['fsd-01-12']);
 const errs=[],out={};
 for(const s of src.stories){const e=m=>errs.push(`${s.id}: ${m}`);
   if(!ids.has(s.id))e('unknown concept id');if(out[s.id])e('duplicate');
+  if(dupOf[s.id]&&!DUP_WITH_OWN_STORY.has(s.id))e(`is a duplicate of ${dupOf[s.id]} (data/topic-overlap.json): its story tab shows that topic's story, so do not write a separate one`);
   for(const k of ['title','hook','takeaway','limits'])if(!s[k]||typeof s[k]!='string')e('missing '+k);
   if(!Array.isArray(s.paras)||s.paras.length<3||s.paras.length>6)e('paras must be 3-6');
-  const body=words(s.hook)+s.paras.reduce((n,p)=>n+words(p),0);if(body<250||body>400)e(`hook+paras = ${body} words (want 250-400)`);
+  const body=words(s.hook)+(s.paras||[]).reduce((n,p)=>n+words(p),0);if(body<250||body>400)e(`hook+paras = ${body} words (want 250-400)`);
   if(words(s.hook)>55)e('hook > 55 words');if(words(s.takeaway)>25)e('takeaway > 25 words');
   if(!Array.isArray(s.kyaSeekha)||s.kyaSeekha.length<3||s.kyaSeekha.length>5||s.kyaSeekha.some(r=>!Array.isArray(r)||r.length!=3||r.some(x=>!x)))e('kyaSeekha must be 3-5 rows of [story, term, meaning]');
-  const c=s.check||{};if(!c.q||!Array.isArray(c.options)||c.options.length<2||!(c.answer>=0&&c.answer<c.options.length)||!c.why)e('bad check');
+  const c=s.check||{};if(!c.q||!Array.isArray(c.options)||c.options.length!==3||!(Number.isInteger(c.answer)&&c.answer>=0&&c.answer<c.options.length)||!c.why)e('bad check (need q, exactly 3 options, answer index, why)');
   const t=s.teaser||{};if(!t.text||!ids.has(t.next))e('teaser needs text and a real next id');if(t.text&&words(t.text)>35)e('teaser > 35 words');
   const all=JSON.stringify(s);if(BANNED.test(all))e('contains a brand or third-party name: '+all.match(BANNED)[0]);if(/[\u0900-\u097F]/.test(all))e('Devanagari found; use Roman script');
-  const total=body+words(s.takeaway)+words(s.limits)+s.kyaSeekha.flat().reduce((n,x)=>n+words(x),0)+words(c.q)+c.options.reduce((n,x)=>n+words(x),0)+words(c.why);
+  for(const [re,want] of SPELLING){const m=all.match(re);if(m)e(`spelling "${m[0]}": use ${want}`)}
+  const total=body+words(s.takeaway)+words(s.limits)+(s.kyaSeekha||[]).flat().reduce((n,x)=>n+words(x),0)+words(c.q)+(c.options||[]).reduce((n,x)=>n+words(x),0)+words(c.why);
   out[s.id]={...s,words:body,readMinutes:Math.max(1,Math.ceil(total/200))};
   console.log(`${s.id.padEnd(14)} ${String(body).padStart(3)} words · ${out[s.id].readMinutes} min · next → ${t.next}`)}
-if(errs.length){console.error('\n'+errs.join('\n'));process.exit(1)}
+// Quick check: deterministic order, answer spread across A/B/C.
+const shuffled=shuffleChecks(src.stories.filter(s=>out[s.id]&&s.check&&Array.isArray(s.check.options)));
+for(const [id,v] of shuffled)out[id].check={...out[id].check,options:v.options,answer:v.answer,...(v.whyNot?{whyNot:v.whyNot}:{})};
+const dist=distribution(shuffled),n=shuffled.size,letters=['A','B','C'];
+for(const L of letters){const k=dist[L]||0,exp=n/3;if(n>=6&&Math.abs(k-exp)>Math.max(1,exp*0.15))errs.push(`answer distribution unbalanced: ${JSON.stringify(dist)}`)}
+console.log(`\nquick-check answers: ${letters.map(L=>`${L}=${dist[L]||0}`).join(' ')}`);
+if(errs.length){console.error('\n'+[...new Set(errs)].join('\n'));process.exit(1)}
 fs.writeFileSync(path.join(root,'data/stories.js'),`// Generated by scripts/build-stories.js from data/stories.json. Do not edit by hand.\nwindow.SYSDRAW_STORIES=${JSON.stringify({version:src.version,count:Object.keys(out).length,stories:out})};\n`);
-console.log(`\nwrote data/stories.js (${Object.keys(out).length} stories)`);
+console.log(`wrote data/stories.js (${Object.keys(out).length} stories)`);

@@ -19,7 +19,7 @@ const COMPONENT_CONCEPTS={
 const FRONTEND_COMPONENT_CONCEPTS={
   'browser-client':'fsd-07-01','service-worker':'fsd-07-14','state-store':'fsd-04-01',
   'client-cache':'fsd-08-10','web-worker':'fsd-02-14','design-system':'fsd-03-05',
-  dns:'fsd-08-01',cdn:'fsd-08-05','image-cdn':'fsd-02-08','edge-functions':'fsd-08-06',
+  'image-cdn':'fsd-02-08','edge-functions':'fsd-08-06',
   'reverse-proxy':'fsd-08-07','load-balancer':'fsd-08-08','api-gateway':'api-gateway',
   bff:'fsd-05-03','rest-api':'fsd-05-01','graphql-layer':'fsd-05-01',
   'websocket-server':'fsd-05-13','sse-endpoint':'fsd-05-14','presence-service':'fsd-04-13',
@@ -33,7 +33,8 @@ function safeLinks(arr){return(Array.isArray(arr)?arr:[]).map(x=>typeof x=='stri
 function normConcept(c){const pros=[],cons=[],other=[];
   (c.tradeoffs||[]).forEach(t=>{if(typeof t!='string')return;const m=t.match(/^\s*(pro|con)\s*:\s*(.*)$/i);if(!m)other.push(t);else(m[1].toLowerCase()=='pro'?pros:cons).push(m[2])});
   return{id:String(c.id),title:c.title||c.id,category:c.category||'',aliases:c.aliases||[],summary:c.summary||'',whenToUse:c.whenToUse||'',
-    pros,cons,other,related:(c.related||[]).map(String),links:safeLinks(c.links||c.references),dictionaryPath:c.dictionaryPath||''}}
+    pros,cons,other,related:(c.related||[]).map(String),links:safeLinks(c.links||c.references),dictionaryPath:c.dictionaryPath||'',
+    canonical:c.canonical||'',angleLabel:c.angleLabel||'',angle:c.angle||''}}
 const Concepts={byId:{},source:null,ready:null,
   ingest(d,src){const arr=Array.isArray(d)?d:(d&&d.concepts)||[];arr.forEach(c=>{if(c&&c.id){const n=normConcept(c);this.byId[n.id]=n}});this.source=src;return this},
   load(){const jobs=[];

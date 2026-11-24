@@ -35,11 +35,10 @@ p{margin:0 0 .55em;text-align:justify}
 .ragged p,.story p,.preface-page p,.part-intro p,.copyright p{text-align:left}
 a{color:var(--cobalt);text-decoration:none}
 
-.pg-anchor{display:block;height:7pt;line-height:7pt;font-size:6pt;overflow:hidden;margin:0;padding:0;border:0;color:#f7f7f7;font-family:'Source Sans Pro',sans-serif;white-space:nowrap}
 
 .kicker{font-family:'Source Sans Pro',sans-serif;font-size:8pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:0 0 .3em}
 
-.half-title,.title-page,.copyright,.toc-page,.preface-page,.part-page,.chapter-head,.back-cover{break-before:page;page-break-before:always}
+.half-title,.title-page,.copyright,.toc-page,.preface-page,.part-page,.chapter,.back-cover{break-before:page;page-break-before:always}
 .half-title,.title-page{height:7.5in;display:flex;flex-direction:column;justify-content:center;position:relative}
 .half-title h1{font-size:32pt;margin:0;font-weight:600}
 .half-title .sub{font-family:'Source Sans Pro',sans-serif;color:var(--brown);margin-top:.6em;font-size:11pt}
@@ -144,3 +143,55 @@ a{color:var(--cobalt);text-decoration:none}
 .copyright{position:relative}
 .story{position:relative}
 .interior-wrap section{position:relative}
+
+/* ---- Pagination: keep headings, tags and the first lines of a block together ---- */
+header,.topic-open,.story-open,.scenario-open,.keep,.topic.short,.angle,.pause,.mini,.snippet,.beat,.frame,.score{break-inside:avoid;page-break-inside:avoid}
+.kicker,.sh,.sh5,.story-kicker,.story-title,.beat-l,h3.tier{break-after:avoid;page-break-after:avoid}
+p{orphans:3;widows:3}
+li{break-inside:avoid}
+.sign{margin-top:1em}
+h3.tier{font-size:15pt;margin:.6em 0 .5em;color:var(--cobalt)}
+
+/* ---- Duplicates: angle box + cross-reference ---- */
+.xref{font-size:10pt;color:var(--mut)}
+.xref a,.related a{color:var(--cobalt)}
+.angle{background:var(--cobalt-t);border:2px solid var(--ink);border-radius:10px;padding:.5em .7em;margin:.3em 0 .5em;box-shadow:2px 2px 0 var(--ink);font-size:10pt}
+.angle p{margin:0 0 .3em;text-align:left}
+.angle p:last-child{margin:0}
+.angle-h{font-family:'Source Sans Pro',sans-serif;font-weight:700;font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt)}
+
+/* ---- Quick check ---- */
+.check .opts{list-style:none;margin:.2em 0 .4em;padding-left:.2em}
+.check .opts li{margin:0 0 .15em}
+.check .ol{font-family:'Source Sans Pro',sans-serif;margin-right:.25em}
+.check .whynot{list-style:none;margin:.3em 0 0;padding-left:.2em;font-size:9pt;color:var(--mut)}
+.check .whynot li{margin:0 0 .1em}
+
+/* ---- Story v2 ---- */
+.frame{font-family:'Source Sans Pro',sans-serif;font-size:9.5pt;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:.35em .6em;margin:0 0 .6em}
+.frame b{color:var(--terra-d)}
+.beat{margin:0 0 .45em}
+.beat p{margin:0}
+.beat-l{display:inline-block;font-family:'Source Sans Pro',sans-serif;font-size:7pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--ink);border-radius:6px;padding:1px 6px;margin:0 0 .2em}
+.beat-fix .beat-l{background:#185e38}.beat-tradeoff .beat-l{background:var(--terra-d)}.beat-measure .beat-l{background:var(--cobalt)}
+.pause{background:var(--wood);border:2px dashed var(--ink);border-radius:10px;padding:.45em .7em;margin:.3em 0 .6em}
+.pause .beat-l{background:var(--terra)}
+.pause p{margin:0;font-style:italic}
+.pause .pause-n{font-style:normal;font-family:'Source Sans Pro',sans-serif;font-size:8pt;color:var(--brown);margin-top:.2em}
+.score{width:100%;border-collapse:collapse;margin:.3em 0 .5em;font-family:'Source Sans Pro',sans-serif;font-size:8.5pt;border:2px solid var(--ink);background:#fff}
+.score th{background:var(--wood);text-align:left;padding:4px 7px;border-bottom:2px solid var(--ink)}
+.score td{padding:4px 7px;border-bottom:1px solid var(--rule)}
+.score td.b{color:#8a2f12}.score td.a{color:#185e38;font-weight:700}
+.sdfig{padding:6px 6px 2px}
+.sdfig svg{display:block;margin:0 auto;max-height:2.6in}
+
+/* ---- Mini-analogy and snippets ---- */
+.mini{background:var(--salmon-t);border:2px solid var(--ink);border-radius:12px;padding:.5em .7em;margin:.4em 0 .4em;box-shadow:2px 2px 0 var(--ink);font-size:10pt;hyphens:none}
+.mini p{margin:0 0 .2em;text-align:left}
+.mini-h{font-family:'Source Sans Pro',sans-serif;font-weight:700;font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--terra-d)}
+.mini .mini-note{font-family:'Source Sans Pro',sans-serif;font-size:8pt;color:var(--brown);margin:.2em 0 0}
+.snippet{margin:.4em 0 .5em}
+.snippet pre{margin:.2em 0 .2em;padding:.5em .6em;background:#1d1a16;color:#F7F4EE;border-radius:8px;border:2px solid var(--ink);font-family:'DejaVu Sans Mono',Menlo,monospace;font-size:7.4pt;line-height:1.38;white-space:pre-wrap;overflow-wrap:anywhere}
+.snip-note{font-size:8.5pt;color:var(--mut)}
+.cov{table-layout:fixed}
+.cov.cont{margin-top:-1em;border-top:0}

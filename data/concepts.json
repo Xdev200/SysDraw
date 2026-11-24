@@ -23,12 +23,11 @@
         "Con: Over-engineering for scale you never reach wastes time and money"
       ],
       "related": [
+        "auto-scaling",
+        "sharding",
         "vertical-vs-horizontal-scaling",
         "load-balancer",
-        "sharding",
-        "caching",
-        "auto-scaling",
-        "throughput"
+        "caching"
       ],
       "references": [],
       "dictionaryPath": "#/concept/scalability"
@@ -52,8 +51,8 @@
       ],
       "related": [
         "scalability",
-        "load-balancer",
         "stateless-vs-stateful",
+        "load-balancer",
         "auto-scaling",
         "sharding"
       ],
@@ -80,12 +79,11 @@
         "Con: Physics sets a floor: light can only travel so fast between continents"
       ],
       "related": [
-        "throughput",
         "caching",
-        "cdn",
-        "database-indexing",
         "availability",
-        "observability"
+        "cdn",
+        "observability",
+        "throughput"
       ],
       "references": [],
       "dictionaryPath": "#/concept/latency"
@@ -112,12 +110,10 @@
       ],
       "related": [
         "latency",
-        "scalability",
-        "message-queue",
-        "load-balancer",
         "rate-limiting",
-        "backpressure",
-        "batch-vs-stream-processing"
+        "batch-vs-stream-processing",
+        "message-queue",
+        "scalability"
       ],
       "references": [],
       "dictionaryPath": "#/concept/throughput"
@@ -143,14 +139,11 @@
         "Con: More replicas mean more things to keep in sync and monitor"
       ],
       "related": [
+        "replication",
         "reliability",
         "health-checks",
-        "replication",
         "load-balancer",
-        "cap-theorem",
-        "circuit-breaker",
-        "bulkhead",
-        "leader-election"
+        "cap-theorem"
       ],
       "references": [],
       "dictionaryPath": "#/concept/availability"
@@ -174,13 +167,11 @@
         "Con: Extra safety checks (sync replication, fsync) can add latency"
       ],
       "related": [
-        "availability",
         "replication",
-        "idempotency",
+        "availability",
         "circuit-breaker",
-        "health-checks",
-        "observability",
-        "retries-exponential-backoff"
+        "idempotency",
+        "health-checks"
       ],
       "references": [],
       "dictionaryPath": "#/concept/reliability"
@@ -206,9 +197,9 @@
         "Con: Server costs grow with the number of clients"
       ],
       "related": [
+        "load-balancer",
         "http-https",
         "dns",
-        "load-balancer",
         "stateless-vs-stateful",
         "rest-vs-graphql"
       ],
@@ -239,14 +230,11 @@
         "Con: TLS handshakes add a round trip or two of latency (mitigated by session resumption, HTTP/3)"
       ],
       "related": [
+        "websockets",
+        "long-polling-vs-sse",
         "client-server-model",
         "rest-vs-graphql",
-        "websockets",
-        "dns",
-        "reverse-proxy",
-        "cdn",
-        "long-polling-vs-sse",
-        "grpc"
+        "dns"
       ],
       "references": [],
       "dictionaryPath": "#/concept/http-https"
@@ -274,12 +262,11 @@
         "Con: DNS-based load balancing is coarse and cannot see server load"
       ],
       "related": [
+        "service-discovery",
+        "http-https",
         "client-server-model",
         "cdn",
-        "load-balancer",
-        "http-https",
-        "availability",
-        "service-discovery"
+        "load-balancer"
       ],
       "references": [],
       "dictionaryPath": "#/concept/dns"
@@ -307,13 +294,11 @@
         "Con: Sticky sessions undermine even distribution"
       ],
       "related": [
-        "vertical-vs-horizontal-scaling",
-        "health-checks",
-        "reverse-proxy",
-        "consistent-hashing",
-        "auto-scaling",
+        "service-discovery",
         "stateless-vs-stateful",
-        "service-discovery"
+        "reverse-proxy",
+        "vertical-vs-horizontal-scaling",
+        "health-checks"
       ],
       "references": [],
       "dictionaryPath": "#/concept/load-balancer"
@@ -341,12 +326,11 @@
         "Con: Misconfiguration can expose or break everything behind it"
       ],
       "related": [
-        "load-balancer",
         "api-gateway",
-        "cdn",
+        "load-balancer",
+        "service-mesh",
         "http-https",
-        "rate-limiting",
-        "service-mesh"
+        "cdn"
       ],
       "references": [],
       "dictionaryPath": "#/concept/reverse-proxy"
@@ -376,8 +360,8 @@
       "related": [
         "caching",
         "latency",
-        "dns",
         "blob-storage",
+        "dns",
         "reverse-proxy"
       ],
       "references": [],
@@ -406,13 +390,11 @@
         "Con: Risk of business logic creeping in and coupling everything"
       ],
       "related": [
-        "reverse-proxy",
-        "monolith-vs-microservices",
         "rate-limiting",
         "load-balancer",
-        "rest-vs-graphql",
+        "reverse-proxy",
         "service-mesh",
-        "authentication-authorization"
+        "monolith-vs-microservices"
       ],
       "references": [],
       "dictionaryPath": "#/concept/api-gateway"
@@ -437,11 +419,11 @@
         "Con: GraphQL: harder caching, query-cost control and monitoring; more server complexity"
       ],
       "related": [
+        "grpc",
         "http-https",
         "api-gateway",
         "client-server-model",
-        "websockets",
-        "grpc"
+        "websockets"
       ],
       "references": [],
       "dictionaryPath": "#/concept/rest-vs-graphql"
@@ -470,12 +452,11 @@
         "Con: Some proxies/firewalls handle them poorly; no built-in HTTP caching"
       ],
       "related": [
+        "long-polling-vs-sse",
         "http-https",
         "stateless-vs-stateful",
         "pub-sub",
-        "load-balancer",
-        "rest-vs-graphql",
-        "long-polling-vs-sse"
+        "load-balancer"
       ],
       "references": [],
       "dictionaryPath": "#/concept/websockets"
@@ -505,14 +486,11 @@
         "Con: NoSQL: limited joins and ad-hoc queries; weaker consistency in many systems; data duplication"
       ],
       "related": [
-        "acid-vs-base",
-        "database-indexing",
-        "sharding",
         "denormalization",
-        "replication",
-        "cap-theorem",
+        "sharding",
         "lsm-tree-vs-b-tree",
-        "search-indexing"
+        "search-indexing",
+        "acid-vs-base"
       ],
       "references": [],
       "dictionaryPath": "#/concept/sql-vs-nosql"
@@ -538,14 +516,11 @@
         "Con: BASE: application must tolerate stale reads and resolve conflicts"
       ],
       "related": [
-        "sql-vs-nosql",
         "eventual-consistency",
-        "cap-theorem",
+        "strong-vs-weak-consistency",
         "replication",
-        "idempotency",
         "two-phase-commit",
-        "saga-pattern",
-        "strong-vs-weak-consistency"
+        "cap-theorem"
       ],
       "references": [],
       "dictionaryPath": "#/concept/acid-vs-base"
@@ -572,15 +547,11 @@
         "Con: Wrong or unused indexes waste resources; too many confuse the query planner"
       ],
       "related": [
-        "sql-vs-nosql",
-        "latency",
-        "denormalization",
-        "sharding",
-        "caching",
-        "lsm-tree-vs-b-tree",
-        "geohashing",
         "bloom-filter",
-        "search-indexing"
+        "lsm-tree-vs-b-tree",
+        "search-indexing",
+        "denormalization",
+        "sharding"
       ],
       "references": [],
       "dictionaryPath": "#/concept/database-indexing"
@@ -609,15 +580,11 @@
         "Con: Failover and conflict resolution are tricky to get right"
       ],
       "related": [
-        "sharding",
-        "availability",
-        "eventual-consistency",
-        "consensus",
-        "cap-theorem",
-        "reliability",
-        "write-ahead-log",
         "quorum",
-        "leader-election"
+        "leader-election",
+        "eventual-consistency",
+        "sharding",
+        "write-ahead-log"
       ],
       "references": [],
       "dictionaryPath": "#/concept/replication"
@@ -647,11 +614,9 @@
       "related": [
         "consistent-hashing",
         "replication",
-        "sql-vs-nosql",
-        "scalability",
         "denormalization",
-        "geohashing",
-        "search-indexing"
+        "sql-vs-nosql",
+        "scalability"
       ],
       "references": [],
       "dictionaryPath": "#/concept/sharding"
@@ -687,9 +652,7 @@
         "latency",
         "consistent-hashing",
         "eventual-consistency",
-        "database-indexing",
-        "denormalization",
-        "bloom-filter"
+        "denormalization"
       ],
       "references": [],
       "dictionaryPath": "#/concept/caching"
@@ -748,11 +711,10 @@
       ],
       "related": [
         "sql-vs-nosql",
+        "change-data-capture",
         "database-indexing",
-        "cqrs",
         "caching",
-        "eventual-consistency",
-        "change-data-capture"
+        "cqrs"
       ],
       "references": [],
       "dictionaryPath": "#/concept/denormalization"
@@ -777,13 +739,11 @@
         "Con: Stateful: hard to scale and fail over; sticky sessions cause uneven load"
       ],
       "related": [
-        "vertical-vs-horizontal-scaling",
-        "load-balancer",
-        "auto-scaling",
+        "authentication-authorization",
         "websockets",
-        "caching",
-        "serverless",
-        "authentication-authorization"
+        "load-balancer",
+        "vertical-vs-horizontal-scaling",
+        "caching"
       ],
       "references": [],
       "dictionaryPath": "#/concept/stateless-vs-stateful"
@@ -811,12 +771,11 @@
         "Con: Does not help if the bottleneck is a database that cannot scale"
       ],
       "related": [
-        "vertical-vs-horizontal-scaling",
+        "scalability",
+        "serverless",
         "load-balancer",
         "health-checks",
-        "stateless-vs-stateful",
-        "scalability",
-        "serverless"
+        "stateless-vs-stateful"
       ],
       "references": [],
       "dictionaryPath": "#/concept/auto-scaling"
@@ -843,13 +802,11 @@
         "Con: A check that passes while the app is actually broken gives false confidence"
       ],
       "related": [
-        "load-balancer",
-        "availability",
         "auto-scaling",
+        "service-discovery",
+        "load-balancer",
         "circuit-breaker",
-        "consensus",
-        "observability",
-        "service-discovery"
+        "availability"
       ],
       "references": [],
       "dictionaryPath": "#/concept/health-checks"
@@ -877,14 +834,11 @@
         "Con: Choosing the right limits requires usage data and tuning"
       ],
       "related": [
-        "api-gateway",
-        "reverse-proxy",
-        "circuit-breaker",
-        "throughput",
-        "availability",
         "backpressure",
-        "retries-exponential-backoff",
-        "authentication-authorization"
+        "api-gateway",
+        "circuit-breaker",
+        "reverse-proxy",
+        "throughput"
       ],
       "references": [],
       "dictionaryPath": "#/concept/rate-limiting"
@@ -912,13 +866,10 @@
         "Con: Can trip on transient blips and briefly reject good traffic"
       ],
       "related": [
-        "health-checks",
-        "rate-limiting",
-        "idempotency",
-        "monolith-vs-microservices",
-        "reliability",
-        "availability",
         "retries-exponential-backoff",
+        "rate-limiting",
+        "reliability",
+        "health-checks",
         "bulkhead"
       ],
       "references": [],
@@ -946,13 +897,11 @@
         "Con: Designing some operations to be idempotent takes careful thought"
       ],
       "related": [
-        "message-queue",
-        "circuit-breaker",
-        "reliability",
-        "acid-vs-base",
-        "event-driven-architecture",
         "retries-exponential-backoff",
-        "saga-pattern"
+        "message-queue",
+        "reliability",
+        "circuit-breaker",
+        "acid-vs-base"
       ],
       "references": [],
       "dictionaryPath": "#/concept/idempotency"
@@ -977,13 +926,11 @@
         "Con: 'Consistency' in CAP is a specific, strict definition, different from ACID's C"
       ],
       "related": [
-        "eventual-consistency",
-        "acid-vs-base",
-        "replication",
-        "consensus",
         "availability",
+        "quorum",
         "strong-vs-weak-consistency",
-        "quorum"
+        "acid-vs-base",
+        "eventual-consistency"
       ],
       "references": [],
       "dictionaryPath": "#/concept/cap-theorem"
@@ -1011,13 +958,10 @@
         "Con: Harder to test and reason about"
       ],
       "related": [
-        "cap-theorem",
+        "strong-vs-weak-consistency",
         "acid-vs-base",
         "replication",
-        "caching",
-        "cqrs",
-        "strong-vs-weak-consistency",
-        "vector-clocks",
+        "cap-theorem",
         "gossip-protocol"
       ],
       "references": [],
@@ -1044,11 +988,11 @@
         "Con: Hot keys still overload whichever node owns them"
       ],
       "related": [
+        "gossip-protocol",
+        "replication",
         "sharding",
         "caching",
-        "load-balancer",
-        "replication",
-        "gossip-protocol"
+        "load-balancer"
       ],
       "references": [],
       "dictionaryPath": "#/concept/consistent-hashing"
@@ -1077,12 +1021,11 @@
         "Con: Complex; subtle bugs are dangerous — use proven implementations"
       ],
       "related": [
-        "cap-theorem",
         "replication",
-        "health-checks",
-        "eventual-consistency",
         "leader-election",
-        "quorum"
+        "quorum",
+        "cap-theorem",
+        "health-checks"
       ],
       "references": [],
       "dictionaryPath": "#/concept/consensus"
@@ -1112,13 +1055,11 @@
         "Con: Another system to operate and monitor; harder end-to-end debugging"
       ],
       "related": [
-        "pub-sub",
-        "event-driven-architecture",
-        "idempotency",
-        "throughput",
-        "monolith-vs-microservices",
         "backpressure",
-        "batch-vs-stream-processing"
+        "idempotency",
+        "event-driven-architecture",
+        "pub-sub",
+        "throughput"
       ],
       "references": [],
       "dictionaryPath": "#/concept/message-queue"
@@ -1148,13 +1089,11 @@
         "Con: Schema changes can break many subscribers at once"
       ],
       "related": [
-        "message-queue",
-        "event-driven-architecture",
+        "batch-vs-stream-processing",
         "websockets",
-        "cqrs",
-        "eventual-consistency",
         "change-data-capture",
-        "batch-vs-stream-processing"
+        "event-driven-architecture",
+        "message-queue"
       ],
       "references": [],
       "dictionaryPath": "#/concept/pub-sub"
@@ -1182,15 +1121,11 @@
         "Con: Needs careful event versioning, ordering and duplicate handling"
       ],
       "related": [
-        "pub-sub",
+        "monolith-vs-microservices",
+        "eventual-consistency",
         "message-queue",
         "cqrs",
-        "monolith-vs-microservices",
-        "idempotency",
-        "eventual-consistency",
-        "event-sourcing",
-        "saga-pattern",
-        "change-data-capture"
+        "event-sourcing"
       ],
       "references": [],
       "dictionaryPath": "#/concept/event-driven-architecture"
@@ -1215,16 +1150,11 @@
         "Con: Microservices: network latency and failures, distributed data consistency, heavy operational overhead"
       ],
       "related": [
+        "saga-pattern",
+        "distributed-tracing",
         "api-gateway",
         "event-driven-architecture",
-        "circuit-breaker",
-        "message-queue",
-        "cqrs",
-        "scalability",
-        "service-mesh",
-        "service-discovery",
-        "saga-pattern",
-        "distributed-tracing"
+        "service-mesh"
       ],
       "references": [],
       "dictionaryPath": "#/concept/monolith-vs-microservices"
@@ -1251,10 +1181,8 @@
         "Con: Overkill for simple CRUD domains"
       ],
       "related": [
-        "denormalization",
-        "event-driven-architecture",
         "eventual-consistency",
-        "pub-sub",
+        "event-driven-architecture",
         "monolith-vs-microservices",
         "event-sourcing",
         "change-data-capture"
@@ -1289,11 +1217,11 @@
         "Con: Instrumentation adds a little overhead and needs ongoing care; logs can leak sensitive data"
       ],
       "related": [
-        "distributed-tracing",
-        "health-checks",
         "latency",
+        "distributed-tracing",
+        "monolith-vs-microservices",
         "reliability",
-        "monolith-vs-microservices"
+        "health-checks"
       ],
       "references": [],
       "dictionaryPath": "#/concept/observability"
@@ -1323,11 +1251,11 @@
         "Con: Small runtime overhead and a lot of data to make sense of"
       ],
       "related": [
-        "observability",
         "monolith-vs-microservices",
         "service-mesh",
         "latency",
-        "api-gateway"
+        "api-gateway",
+        "observability"
       ],
       "references": [],
       "dictionaryPath": "#/concept/distributed-tracing"
@@ -1358,9 +1286,9 @@
       "related": [
         "websockets",
         "http-https",
+        "load-balancer",
         "client-server-model",
-        "pub-sub",
-        "load-balancer"
+        "pub-sub"
       ],
       "references": [],
       "dictionaryPath": "#/concept/long-polling-vs-sse"
@@ -1390,8 +1318,8 @@
       ],
       "related": [
         "rest-vs-graphql",
-        "http-https",
         "monolith-vs-microservices",
+        "http-https",
         "service-mesh",
         "client-server-model"
       ],
@@ -1423,9 +1351,8 @@
       "related": [
         "load-balancer",
         "health-checks",
-        "dns",
         "service-mesh",
-        "consensus",
+        "dns",
         "monolith-vs-microservices"
       ],
       "references": [],
@@ -1455,13 +1382,11 @@
         "Con: Debugging gets harder when the network layer is doing a lot of magic"
       ],
       "related": [
+        "distributed-tracing",
         "reverse-proxy",
         "service-discovery",
         "monolith-vs-microservices",
-        "circuit-breaker",
-        "distributed-tracing",
-        "grpc",
-        "authentication-authorization"
+        "circuit-breaker"
       ],
       "references": [],
       "dictionaryPath": "#/concept/service-mesh"
@@ -1488,9 +1413,9 @@
         "Con: Must be sized up front; overfilling raises the false-positive rate"
       ],
       "related": [
+        "database-indexing",
         "lsm-tree-vs-b-tree",
         "caching",
-        "database-indexing",
         "sql-vs-nosql"
       ],
       "references": [],
@@ -1520,12 +1445,11 @@
         "Con: Logs grow quickly and need checkpointing, archiving and cleanup"
       ],
       "related": [
-        "reliability",
-        "replication",
         "change-data-capture",
         "lsm-tree-vs-b-tree",
-        "acid-vs-base",
-        "consensus"
+        "replication",
+        "consensus",
+        "reliability"
       ],
       "references": [],
       "dictionaryPath": "#/concept/write-ahead-log"
@@ -1554,11 +1478,11 @@
         "Con: LSM: reads may touch many files; compaction uses background CPU and I/O and can cause latency spikes"
       ],
       "related": [
-        "database-indexing",
         "write-ahead-log",
-        "bloom-filter",
+        "database-indexing",
         "sql-vs-nosql",
-        "throughput"
+        "throughput",
+        "bloom-filter"
       ],
       "references": [],
       "dictionaryPath": "#/concept/lsm-tree-vs-b-tree"
@@ -1587,10 +1511,10 @@
       ],
       "related": [
         "latency",
+        "backpressure",
         "sql-vs-nosql",
         "auto-scaling",
-        "serverless",
-        "backpressure"
+        "serverless"
       ],
       "references": [],
       "dictionaryPath": "#/concept/connection-pooling"
@@ -1622,8 +1546,8 @@
       ],
       "related": [
         "database-indexing",
-        "sharding",
         "caching",
+        "sharding",
         "lsm-tree-vs-b-tree"
       ],
       "references": [],
@@ -1653,12 +1577,10 @@
       ],
       "related": [
         "write-ahead-log",
-        "event-driven-architecture",
+        "search-indexing",
         "pub-sub",
-        "cqrs",
-        "eventual-consistency",
-        "batch-vs-stream-processing",
-        "search-indexing"
+        "event-driven-architecture",
+        "cqrs"
       ],
       "references": [],
       "dictionaryPath": "#/concept/change-data-capture"
@@ -1685,12 +1607,11 @@
         "Con: Choosing limits and priorities takes tuning"
       ],
       "related": [
-        "message-queue",
         "rate-limiting",
-        "throughput",
-        "bulkhead",
+        "message-queue",
+        "circuit-breaker",
         "batch-vs-stream-processing",
-        "circuit-breaker"
+        "throughput"
       ],
       "references": [],
       "dictionaryPath": "#/concept/backpressure"
@@ -1750,10 +1671,10 @@
         "Con: Cell architectures add routing and deployment complexity"
       ],
       "related": [
+        "rate-limiting",
+        "availability",
         "circuit-breaker",
         "backpressure",
-        "availability",
-        "rate-limiting",
         "monolith-vs-microservices"
       ],
       "references": [],
@@ -1814,9 +1735,9 @@
         "Con: Harder to debug, since there is no single place showing 'the truth'"
       ],
       "related": [
-        "eventual-consistency",
-        "consistent-hashing",
         "health-checks",
+        "consistent-hashing",
+        "eventual-consistency",
         "service-discovery",
         "vector-clocks"
       ],
@@ -1847,12 +1768,11 @@
         "Con: Edge cases (sloppy quorums, clock skew) can still return stale data"
       ],
       "related": [
-        "replication",
-        "consensus",
-        "cap-theorem",
         "strong-vs-weak-consistency",
-        "leader-election",
-        "eventual-consistency"
+        "replication",
+        "cap-theorem",
+        "consensus",
+        "leader-election"
       ],
       "references": [],
       "dictionaryPath": "#/concept/quorum"
@@ -1881,11 +1801,11 @@
         "Con: Harder to understand than simple timestamps"
       ],
       "related": [
-        "eventual-consistency",
+        "quorum",
         "replication",
+        "eventual-consistency",
         "gossip-protocol",
-        "strong-vs-weak-consistency",
-        "quorum"
+        "strong-vs-weak-consistency"
       ],
       "references": [],
       "dictionaryPath": "#/concept/vector-clocks"
@@ -1915,8 +1835,8 @@
       "related": [
         "saga-pattern",
         "acid-vs-base",
-        "consensus",
         "write-ahead-log",
+        "consensus",
         "strong-vs-weak-consistency"
       ],
       "references": [],
@@ -1945,11 +1865,10 @@
       ],
       "related": [
         "eventual-consistency",
-        "cap-theorem",
-        "consensus",
-        "quorum",
         "acid-vs-base",
-        "replication"
+        "consensus",
+        "replication",
+        "quorum"
       ],
       "references": [],
       "dictionaryPath": "#/concept/strong-vs-weak-consistency"
@@ -1978,11 +1897,10 @@
       ],
       "related": [
         "two-phase-commit",
-        "event-driven-architecture",
-        "idempotency",
         "monolith-vs-microservices",
+        "event-sourcing",
         "acid-vs-base",
-        "event-sourcing"
+        "event-driven-architecture"
       ],
       "references": [],
       "dictionaryPath": "#/concept/saga-pattern"
@@ -2010,11 +1928,11 @@
         "Con: Queries need projections; deleting personal data (GDPR) needs special handling"
       ],
       "related": [
-        "cqrs",
         "event-driven-architecture",
-        "write-ahead-log",
+        "cqrs",
         "saga-pattern",
-        "change-data-capture"
+        "change-data-capture",
+        "write-ahead-log"
       ],
       "references": [],
       "dictionaryPath": "#/concept/event-sourcing"
@@ -2044,11 +1962,10 @@
       ],
       "related": [
         "auto-scaling",
+        "blob-storage",
         "stateless-vs-stateful",
         "event-driven-architecture",
-        "connection-pooling",
-        "api-gateway",
-        "blob-storage"
+        "connection-pooling"
       ],
       "references": [],
       "dictionaryPath": "#/concept/serverless"
@@ -2078,12 +1995,11 @@
         "Con: Stream: harder to build correctly (ordering, late data, state, exactly-once); always-on infrastructure"
       ],
       "related": [
-        "message-queue",
         "pub-sub",
-        "change-data-capture",
+        "event-driven-architecture",
         "backpressure",
         "throughput",
-        "event-driven-architecture"
+        "message-queue"
       ],
       "references": [],
       "dictionaryPath": "#/concept/batch-vs-stream-processing"
@@ -2111,13 +2027,11 @@
         "Con: Sync pipelines can drift and need reindexing to repair"
       ],
       "related": [
-        "database-indexing",
         "change-data-capture",
-        "sharding",
-        "replication",
         "eventual-consistency",
-        "message-queue",
-        "lsm-tree-vs-b-tree"
+        "database-indexing",
+        "sharding",
+        "message-queue"
       ],
       "references": [],
       "dictionaryPath": "#/concept/search-indexing"
@@ -2149,13 +2063,11 @@
         "Con: OAuth/OIDC flows are easy to get subtly wrong (redirect URIs, token storage, PKCE)"
       ],
       "related": [
-        "api-gateway",
         "stateless-vs-stateful",
-        "rate-limiting",
+        "api-gateway",
         "http-https",
-        "caching",
         "service-mesh",
-        "monolith-vs-microservices"
+        "rate-limiting"
       ],
       "references": [],
       "dictionaryPath": "#/concept/authentication-authorization"

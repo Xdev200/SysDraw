@@ -35,7 +35,7 @@ How we write the **Hinglish Story** tab for each topic: what the research says, 
 | Kya seekha | `kyaSeekha` | 3–5 rows | `[story element, technical term, one-line meaning]`. Makes the analogy explicit. |
 | Where the analogy breaks | `limits` | 1 sentence | Prevents a wrong mental model. |
 | Takeaway | `takeaway` | ≤ 25 words | One sentence a learner can repeat in an interview. |
-| Quick check | `check` | 1 question, 3 options | Retrieval practice; `answer` index + `why`. |
+| Quick check | `check` | 1 question, exactly 3 options | Retrieval practice; `answer` index + `why`. Write the right answer in any position: the build reorders options deterministically so answers spread evenly across A/B/C, in the app and the PDF. Never refer to an option by letter in `q` or `why`. |
 | Teaser | `teaser` | ≤ 35 words + `next` id | Open loop to the next topic (prefer one that also has a story). |
 
 Word count = hook + paragraphs. `readMinutes` = ceil(total words incl. mapping and check / 200), computed by `scripts/build-stories.js`.
@@ -50,10 +50,17 @@ Word count = hook + paragraphs. `readMinutes` = ceil(total words incl. mapping a
 4. **Real numbers.** Every story has a before/after: 300ms → 5ms, 6 requests → 1.
 5. **Technically correct first.** The story must agree with the Standard tab (summary, trade-offs). If the analogy needs a lie to work, pick another analogy.
 6. **Everyday India, no brands or real people.** Chai tapri, dabbawala, Mumbai/Pune local, railway parcel counter, kirana diary, shaadi buffet, cricket, Diwali sale. No company, product, celebrity or creator names. Generic tech names that are the concept itself (Redis, HTTPS) are fine.
-7. **Respectful humour.** Jokes on situations, not on people, regions, accents or jobs. Adults only as helpers (no child workers).
-8. **Resolve the hook.** The problem in the hook is solved before the takeaway.
-9. **One mistake per story.** Show a realistic wrong turn and its fix; this is where trade-offs live.
-10. **Teaser is the only cliffhanger** and always has a button to the next topic.
+7. **One spelling per word.** Use the spellings in the list below; `scripts/build-stories.js` rejects the variants.
+
+   | Use | Not |
+   |---|---|
+   | mehenga, mehengi, mehenge | mehnga, mehngi, mehnge |
+   | sambhal, sambhalna, sambhalta | sambhaal, sambhaalna |
+   | dhoondh, dhoondhna, dhoondho | dhoond, dhundh, dhundhna |
+8. **Respectful humour.** Jokes on situations, not on people, regions, accents or jobs. Adults only as helpers (no child workers).
+9. **Resolve the hook.** The problem in the hook is solved before the takeaway.
+10. **One mistake per story.** Show a realistic wrong turn and its fix; this is where trade-offs live.
+11. **Teaser is the only cliffhanger** and always has a button to the next topic.
 
 ---
 
@@ -80,7 +87,7 @@ Using the same three people across 215 topics builds familiarity and lets later 
 
 ## 6. Checklist (before a story ships)
 
-- [ ] Concept id exists in `data/concepts.json` or `data/frontend-concepts.json`.
+- [ ] Concept id exists in `data/concepts.json` or `data/frontend-concepts.json`, and is **not** a `dup` in `data/topic-overlap.json` (those 15 cards reuse the canonical topic's story; `build-stories.js` rejects a new one).
 - [ ] Hook + paragraphs = 250–400 words (`node scripts/build-stories.js` checks this).
 - [ ] Hook has stakes and an open question; story resolves it.
 - [ ] Analogy from everyday Indian life; no brands, real people or creator names.
