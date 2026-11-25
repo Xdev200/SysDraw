@@ -33,7 +33,13 @@ const {launch,api,sleep}=require('./lib');
  t(m.lines===3&&m.soon&&!m.old,'mini-analogy: 3 lines plus "Full story coming soon" '+JSON.stringify(m));
  // JS snippet in the Standard view.
  await A.ev(()=>{Reader.close();openReader('fsd-05-07','standard')});await sleep(120);
- t(await A.ev(()=>{const e=document.querySelector('.rdsnip pre code');return !!e&&/function debounce/.test(e.textContent)&&e.textContent.split('\n').length<=15}),'Standard view shows the runnable debounce snippet');
+ t(await A.ev(()=>{const e=document.querySelector('.rdsnip pre code');return !!e&&/function debounce/.test(e.textContent)&&e.textContent===window.SYSDRAW_SNIPPETS.snippets['fsd-05-07'].code&&e.textContent.split('\n').every(l=>l.length<=60)}),'Standard view shows the runnable debounce snippet, same code as the ebook, within 60 columns');
+ t(await A.ev(()=>{const s=window.SYSDRAW_SNIPPETS.snippets;return Object.keys(s).length===15&&['fsd-06-08','fsd-04-10','fsd-07-14','fsd-05-06'].every(id=>s[id])}),'app ships all 15 snippets, including JWT verify, optimistic rollback, cache-first and virtual list');
+ await A.ev(()=>{Reader.close();openReader('fsd-06-08','standard')});for(let i=0;i<20&&!(await A.ev(()=>/subtle\.importKey/.test((document.querySelector('.rdsnip pre')||{}).textContent||'')));i++)await sleep(100);
+ t(await A.ev(()=>{const e=document.querySelector('.rdsnip pre code');const pre=e&&e.parentElement;return !!e&&/subtle\.importKey/.test(e.textContent)&&pre.scrollWidth<=pre.clientWidth+1}),'JWT snippet (60 columns) shows in the reader without horizontal scroll');
+ await p.setViewport({width:390,height:844});await sleep(120);
+ t(await A.ev(()=>{const pre=document.querySelector('.rdsnip pre');return !!pre&&pre.scrollWidth<=pre.clientWidth+1&&parseFloat(getComputedStyle(pre).fontSize)>=7.5}),'JWT snippet fits a 390px phone without horizontal scroll');
+ await p.setViewport({width:1440,height:900});await sleep(80);
  await p.setViewport({width:768,height:900});await A.ev(id=>{STORE.set('readMode','story');openReader(id)},id);await sleep(150);await p.click('#rdReveal');await sleep(80);
  t(await A.ev(()=>{const b=document.querySelector('#readerBody');return b.scrollWidth<=b.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1}),'no horizontal scroll for a v3 story at 768px');
  t(!errs.length,'no console/page errors '+errs.join('|'));

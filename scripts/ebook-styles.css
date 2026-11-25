@@ -54,6 +54,9 @@ a{color:var(--cobalt);text-decoration:none}
 .toc-page h1{margin-bottom:.8em}
 .toc{font-family:'Source Sans Pro',sans-serif;font-size:9.5pt;line-height:1.35}
 .toc a{color:var(--ink)}
+a.toc-row{text-decoration:none}
+.cov a.cov-a{color:inherit}
+a.xref{color:var(--cobalt)}
 .toc-row{display:flex;align-items:baseline;gap:6px;margin:0 0 3px;break-inside:avoid}
 .toc-row.part{margin-top:11px;font-weight:700;font-family:'Fraunces',serif;font-size:11pt}
 .toc-row.chap{margin-top:5px;padding-left:0;font-weight:700}

@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { execFileSync } = require('child_process');
+const {checkSnippets}=require('./lib/snippet-check.js');
 const { scan, tocNumbers, titleOnPage, pageTexts, contentLines, gaps, thinPages } = require('./lib/ebook-checks');
 const { storyDiagramSVG } = require('../js/story-diagram.js');
 
@@ -350,7 +351,8 @@ function backCover(meta) {
 }
 
 function tocRow(level, href, title, page='000') {
-  return `<div class="toc-row ${level}"><a class="toc-title" href="#${esc(href)}">${esc(title)}</a><span class="toc-dots"></span><span class="toc-pg" data-toc="${esc(href)}">${esc(page)}</span></div>`;
+  // The whole row (title, dots and page number) is one internal link; ebook-merge.py points it at the page.
+  return `<a class="toc-row ${level}" href="#${esc(href)}"><span class="toc-title">${esc(title)}</span><span class="toc-dots"></span><span class="toc-pg" data-toc="${esc(href)}">${esc(page)}</span></a>`;
 }
 function splitTradeoffs(list) {
   const pros=[], cons=[], other=[];
@@ -365,7 +367,7 @@ function splitTradeoffs(list) {
 // Cross-reference to another heading, with its page number. Every printed reference is checked after the build.
 function xref(ctx, id, title) {
   ctx.refs.push(id);
-  return `<a href="#${esc(id)}">${esc(title)}</a>, page&nbsp;<span class="xpg" data-ref="${esc(id)}">${Number(ctx.pg(id))}</span>`;
+  return `<a class="xref" href="#${esc(id)}">${title==null?'':esc(title)+', '}page&nbsp;<span class="xpg" data-ref="${esc(id)}">${Number(ctx.pg(id))}</span></a>`;
 }
 function renderTopic(c, story, trackLabel, ctx) {
   const {byId}=ctx;
@@ -395,7 +397,7 @@ function renderTopic(c, story, trackLabel, ctx) {
   // Three to five related topics per card, counting the 'Also' angle cross-references (preface promise; checked after the build).
   const related=(c.related||[]).filter(id=>id!==c.id&&byId.has(id)).slice(0,Math.max(0,5-dups.length)).map(id=>topicTitle(id,byId));
   const when=(c.whenToUse||'').trim();
-  const seeAlso=dups.length?`<p class="related"><b>Also</b> ${dups.map(d=>`${esc(d.title)} (${esc(d.angleLabel.toLowerCase())}): ${xref(ctx,'topic-'+d.id,d.title).replace(/^<a[^>]*>[^<]*<\/a>, /,'')}`).join(' · ')}</p>`:'';
+  const seeAlso=dups.length?`<p class="related"><b>Also</b> ${dups.map(d=>`${esc(d.title)} (${esc(d.angleLabel.toLowerCase())}): ${xref(ctx,'topic-'+d.id,null)}`).join(' · ')}</p>`:'';
   const snippet=ctx.snippets&&ctx.snippets[c.id]?renderSnippet(ctx.snippets[c.id]):'';
   const mini=!story&&ctx.mini&&ctx.mini[c.id]?renderMini(ctx.mini[c.id]):'';
   return `<article class="topic${(!story&&!snippet&&(c.summary||'').length+(c.tradeoffs||[]).join('').length<900)?' short':''}" data-related="${related.length}" data-also="${dups.length}">
@@ -542,8 +544,9 @@ function coverageTable(heading, groups, ctx) {
   const rows=[];
   for (const g of groups) for (const c of g.items) {
     const has=ctx.storyById.has(c.id);
-    const cell=has?'<td class="yes">Story</td>':c.canonical?`<td class="no">See ${esc(topicTitle(c.canonical,ctx.byId))}</td>`:(ctx.mini&&ctx.mini[c.id]?'<td class="no">Mini-analogy</td>':'<td class="no">—</td>');
-    rows.push(`<tr><td>${esc(c.title)}</td><td>${esc(g.label)}</td>${cell}</tr>`);
+    const cell=has?'<td class="yes">Story</td>':c.canonical?`<td class="no"><a class="cov-a" href="#${esc('topic-'+c.canonical)}">See ${esc(topicTitle(c.canonical,ctx.byId))}</a></td>`:(ctx.mini&&ctx.mini[c.id]?'<td class="no">Mini-analogy</td>':'<td class="no">—</td>');
+    // Index rows link to the topic card (or, for a short angle, to the full card).
+    rows.push(`<tr><td><a class="cov-a" href="#${esc('topic-'+c.id)}">${esc(c.title)}</a></td><td>${esc(g.label)}</td>${cell}</tr>`);
   }
   // The last rows go in a second, unbreakable table so a page never holds just one or two rows.
   const tail=rows.splice(Math.max(0,rows.length-8));
@@ -818,7 +821,7 @@ function loadStories() {
 }
 const unescHtml=s=>s.replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 function printedRefs(html) {
-  const toc=[...html.matchAll(/<a class="toc-title" href="#([^"]+)">([^<]*)<\/a><span class="toc-dots"><\/span><span class="toc-pg" data-toc="[^"]+">(\d+)</g)].map(m=>({id:m[1],title:unescHtml(m[2]),printed:Number(m[3])}));
+  const toc=[...html.matchAll(/<a class="toc-row [a-z]+" href="#([^"]+)"><span class="toc-title">([^<]*)<\/span><span class="toc-dots"><\/span><span class="toc-pg" data-toc="[^"]+">(\d+)</g)].map(m=>({id:m[1],title:unescHtml(m[2]),printed:Number(m[3])}));
   const xrefs=[...html.matchAll(/data-ref="([^"]+)">(\d+)</g)].map(m=>({id:m[1],printed:Number(m[2])}));
   return {toc,xrefs};
 }
@@ -864,6 +867,10 @@ async function main() {
   const data={backend,frontend,stories,storyById,byId,syllabus,camp,meta,dupsByCanon,mini,snippets};
   const allTopicIds=[...backend,...frontend].map(c=>c.id);
   const errors=[];
+  // Every "Try it in JavaScript" snippet must run in node:vm and print its stored output, within 60 columns.
+  const snippetResults=await checkSnippets(snippets);
+  for (const r of snippetResults) if (r.errs.length) errors.push(`Snippet ${r.id} (${r.title}): ${r.errs.join('; ')}`);
+  process.stdout.write(`Snippets: ${snippetResults.filter(r=>!r.errs.length).length}/${snippetResults.length} ran in node:vm and matched their expected output (widest line ${Math.max(0,...snippetResults.map(r=>r.cols))} columns)\n`);
   let tocPages = {};
 
   const puppeteer=require(PUPPETEER);
@@ -957,6 +964,53 @@ async function main() {
   checkForbidden(text,'PDF text',errors);
   for (const leak of [/node scripts\//, /build-ebook/, /not a parallel copy/, /stories\.json/, /practiceProblems/, /\bframe\.idea\b/]) if (leak.test(text)) errors.push(`Reader-facing text contains build/internal wording: ${leak}`);
   if (/\bstrictens\b/.test(text)) errors.push('Typo "strictens" is back');
+  // Clickable TOC, index and page references: every link must land on the page it names.
+  // Merged PDF page = interior folio + 1 (the cover is page 1).
+  const links=JSON.parse(execFileSync('python3',[path.join(__dirname,'ebook-links.py'),OUT_PDF],{encoding:'utf8',maxBuffer:64*1024*1024}));
+  // Chromium writes one annotation per text run, so "page&nbsp;<span>244</span>" can arrive as "page" + "244.":
+  // join a run that ends in "page" with the next run on the same page and target.
+  const internal=[];
+  for (const l of links.filter(l=>!l.uri)) {
+    const prev=internal[internal.length-1];
+    if (prev&&prev.page===l.page&&prev.target===l.target&&/\bpage$/.test(prev.text)) prev.text=(prev.text+' '+l.text).trim();
+    else internal.push({...l, text:l.text.trim()});
+  }
+  const endNum=t=>{const m=t.match(/(\d+)\W*$/);return m?Number(m[1]):null};
+  const dead=internal.filter(l=>!l.target);
+  if (dead.length) errors.push(`Internal links that go nowhere (${dead.length}): ${dead.slice(0,4).map(l=>`p${l.page-1} "${l.text.slice(0,30)}"`).join('; ')}`);
+  const tocEnd=dests.preface?dests.preface[0]:extra.toc+10;
+  const tocLinks=internal.filter(l=>l.page-1>=extra.toc&&l.page-1<tocEnd&&endNum(l.text)!=null);
+  const norm=t=>t.replace(/\s+/g,' ').replace(/\s*·\s*/g,' · ').trim();
+  const tocBad=[];
+  const used=new Set();
+  for (const e of printed.toc) {
+    const i=tocLinks.findIndex((l,k)=>!used.has(k)&&endNum(l.text)===e.printed&&norm(l.text).startsWith(norm(e.title).slice(0,18).trim()));
+    if (i<0) { tocBad.push(`${e.title} (no link)`); continue; }
+    used.add(i);
+    if (tocLinks[i].target-1!==e.printed) tocBad.push(`${e.title} -> p${tocLinks[i].target-1}, printed ${e.printed}`);
+  }
+  if (tocBad.length) errors.push(`TOC entries without a link to their page (${tocBad.length}): ${tocBad.slice(0,5).join('; ')}`);
+  const pageLinks=internal.filter(l=>/\bpage\s+\d+\W*$/.test(l.text));
+  const pageBad=pageLinks.filter(l=>l.target-1!==endNum(l.text));
+  if (pageBad.length) errors.push(`"page N" links that land elsewhere (${pageBad.length}): ${pageBad.slice(0,4).map(l=>`p${l.page-1} "${l.text}" -> p${l.target-1}`).join('; ')}`);
+  if (pageLinks.length<printed.xrefs.length) errors.push(`Only ${pageLinks.length} of ${printed.xrefs.length} printed page references are clickable`);
+  // Index (Appendix coverage table): each linked topic name must be a heading on the page it lands on.
+  const appendixStart=dests.appendix?dests.appendix[0]:Infinity;
+  // A wrapped "See X" cell can arrive as "See" + "X"; the bare "See" run carries no title to check.
+  const indexLinks=internal.filter(l=>l.page-1>=appendixStart&&l.text!=='See');
+  const flatT=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const indexBad=indexLinks.filter(l=>{const want=flatT(l.text.replace(/^See\s+/,''));const pt=pages[l.target-2];return !pt||!flatT(contentLines(pt).join(' ')).includes(want)});
+  if (indexBad.length) errors.push(`Index links that do not land on their topic (${indexBad.length}): ${indexBad.slice(0,4).map(l=>`"${l.text}" -> p${l.target-1}`).join('; ')}`);
+  if (indexLinks.length<allTopicIds.length) errors.push(`Only ${indexLinks.length} index links for ${allTopicIds.length} topic rows`);
+  counts.links={total:links.length, internal:internal.length, dead:dead.length, toc:printed.toc.length-tocBad.length, tocEntries:printed.toc.length, pageRefs:pageLinks.length, pageRefsWrong:pageBad.length, printedRefs:printed.xrefs.length, index:indexLinks.length, indexWrong:indexBad.length};
+  process.stdout.write(`Links: ${internal.length} internal (${dead.length} dead); TOC ${counts.links.toc}/${printed.toc.length} link to the right page; ${pageLinks.length} "page N" links, ${pageBad.length} wrong; index ${indexLinks.length-indexBad.length}/${indexLinks.length} land on their topic\n`);
+  // Snippet code must print unwrapped: every code line appears as one whole line of PDF text.
+  {const ws=l=>l.trim().replace(/\s+/g,' ');
+   const pdfLines=new Set(text.split('\n').map(ws));
+   const wrapped=[];
+   for (const [id,sn] of Object.entries(snippets)) for (const l of sn.code.split('\n')) if (l.trim()&&!pdfLines.has(ws(l))) wrapped.push(`${id}: ${l.trim().slice(0,40)}`);
+   if (wrapped.length) errors.push(`Snippet lines wrapped or missing in the PDF (${wrapped.length}): ${wrapped.slice(0,4).join(' | ')}`);
+   counts.snippetLinesWrapped=wrapped.length;}
   const storyHits=stories.filter(s=>text.includes(s.title)).length;
   if (storyHits!==stories.length) errors.push(`PDF text contains ${storyHits} of ${stories.length} story titles`);
   const missingInPdf=allTopicIds.filter(id=>!text.includes(byId.get(id).title));
@@ -1013,9 +1067,9 @@ async function main() {
   const report={
     pdf:path.relative(ROOT,OUT_PDF), pages:info.pages, pageSize:info.size, bytes:stat.size,
     cards:counts.total, uniqueTopics:counts.unique, duplicateCards:counts.dups,
-    stories:stories.length, storiesV3:stories.filter(s=>s.format===3).length, storyCounts:said, miniAnalogies:counts.mini, snippets:counts.snippets,
+    stories:stories.length, storiesV3:stories.filter(s=>s.format===3).length, storyCounts:said, miniAnalogies:counts.mini, snippets:counts.snippets, snippetsVerified:snippetResults.filter(r=>!r.errs.length).length, snippetLinesWrapped:counts.snippetLinesWrapped,
     practice:counts.practice, quickCheckAnswers:dist,
-    tocEntries:printed.toc.length, crossRefs:printed.xrefs.length, tocPasses:passes, tocMismatches:tocMismatch.length,
+    tocEntries:printed.toc.length, crossRefs:printed.xrefs.length, tocPasses:passes, tocMismatches:tocMismatch.length, links:counts.links,
     orphans:layout.orphans.length, nearEmptyPages:layout.nearEmpty.length, storySplits:layout.storySplits.length, teaserSplits:teaserSplits.length, thinPages:thin.length,
     gapPages30:bigGaps.length, gapPages50:bigGaps.filter(g=>g.gap>.5).length, meanGap:+(gap.all.reduce((a,b)=>a+b.gap,0)/gap.all.length).toFixed(3), gapList:bigGaps.map(g=>g.folio+':'+Math.round(g.gap*100)),
     previews, edition:date, sha, errors

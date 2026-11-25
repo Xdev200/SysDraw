@@ -42,10 +42,17 @@ assert(has(s,/shares \d+ long words with the Fix/),'pause echoes the fix');
 s=base(); s.pause='Teen server hain par traffic ek pe ja raha hai. Kya pata karoge ki kaun sa jawab de?'; assert(!has(s,/either\/or/),'"pata karoge ki" is not either/or');
 // Problem line vs hook: no repeated scene.
 s=base(); s.frame.problem='Raat ko order aaye aur app ruk gaya.'; assert(has(s,/frame\.problem repeats the hook/),'problem repeats hook');
+// The three cases the fourth review found: the Problem re-asks the hook's closing question.
+s=base(); s.hook='Order aaye. Har call tez thi. Phir bhi kaam itna dheema kyun? '+filler(30); s.frame.problem='Har kadam tez hai, phir bhi poora kaam itna lamba kyun?';
+assert(has(s,/echoes the hook's wording/),'problem echoes the hook question (word pairs)');
+s=base(); s.hook="Menu page 1 second mein dikh jaata. Users tap karte aur kuch nahi hota: 'Button kharab hai.' Button toh dikh raha tha. Phir chal kyun nahi raha tha? "+filler(30); s.frame.problem='Jo dikh raha hai woh kaam kyun nahi kar raha?';
+assert(has(s,/reuses \d+% of its words from the hook/),'problem reuses most of the hook words');
+s=base(); s.hook='Filter app mein tha, toh link mein kyun nahi? '+filler(30); s.frame.problem='Screen ki state ko share karne layak address kaise banayein?';
+assert(!has(s,/frame\.problem/),'a general question in new words passes');
 // Quick-check length cue (scripts/lib/quiz.js)
 const {lengthBias,LENGTH_BIAS_MAX}=require('../scripts/lib/quiz');
 const longQ={options:['Chhota','Yeh sahi jawab sabse lamba aur detail wala hai','Thoda'],answer:1};
 const midQ={options:['Ek kaafi lamba galat jawab jo detail deta hai','Sahi jawab beech ka','Galat'],answer:1};
 let lb=lengthBias([longQ,longQ,midQ]); assert(lb.longest===2&&lb.longestShare>LENGTH_BIAS_MAX,'length bias detected');
 lb=lengthBias([longQ,midQ,midQ]); assert(lb.longest===1&&lb.longestShare<=LENGTH_BIAS_MAX,'balanced set passes');
-console.log('story-lint tests: PASS (19 cases)');
+console.log('story-lint tests: PASS (22 cases)');
