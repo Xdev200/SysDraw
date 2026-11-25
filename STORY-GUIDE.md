@@ -36,7 +36,7 @@ Every story in `data/stories.json` uses this shape and sets `"format": 3`. `node
 | Part | Field | Budget | Purpose |
 |---|---|---|---|
 | Title | `title` | 3–7 words | A desi, specific image ("Samosa ke 6 orders"). Must not name the concept. |
-| Frame | `frame.problem` | ≤ 20 words | The only line above the hook: the general question the story answers, not the scene ("**Problem:** Achanak bheed aaye aur saara bojh ek hi machine pe gire, toh baaki capacity kaam kaise aaye?"). It must not retell the hook (at most 2 shared content words, no shared 3-word phrase), and gives no idea or hint of the fix. (`frame.idea` is rejected.) |
+| Frame | `frame.problem` | ≤ 20 words | The only line above the hook: the general question the story answers, not the scene ("**Problem:** Achanak bheed aaye aur saara bojh ek hi machine pe gire, toh baaki capacity kaam kaise aaye?"). It must not retell the hook or re-ask the hook's closing question (at most 2 shared content words, at most 1 shared word pair such as "phir bhi" or "link mein", no shared 3-word phrase, and under 60% of its words found in the hook), and gives no idea or hint of the fix. (`frame.idea` is rejected.) |
 | Hook | `hook` | 30–50 words | A concrete problem with stakes, ending on an open question. No definitions yet. |
 | Symptom | `beats.symptom` | 20–150 words | What users and Riya see: errors, complaints, timings, with numbers. |
 | Measure | `beats.measure` | 20–150 words | What she checks (log, graph, trace, count, profile) and the new number that pins it down. It must add information the Symptom did not have: **no number may appear in both beats**, and the two beats may not reuse phrasing (3-gram Jaccard ≤ 0.12). |
@@ -66,7 +66,7 @@ Word count = hook + the six beats (250–400). `readMinutes` = ceil(all words in
 | Analogy names the idea | The Analogy / Idea beat mentions Naina di and bolds at least one term. |
 | Symptom ≠ Measure | No shared number tokens (0, 1 and labels like p99, HTTP/2, 4G are ignored) and 3-gram Jaccard ≤ 0.12. |
 | Open Pause | Rejects an either/or Pause (a future-tense verb such as *karoge, badhaoge, rakhoge* followed by *ya*), and a Pause that shares more than 2 long words (5+ letters, Hinglish function words ignored) with the Fix. |
-| Problem ≠ hook | `frame.problem` may share at most 2 content words (4+ letters) with the hook and no 3-word phrase. |
+| Problem ≠ hook | `frame.problem` may share at most 2 content words (4+ letters) with the hook, at most 1 adjacent word pair, no 3-word phrase, and less than 60% of its words (3+ letters). |
 | Quiz length cue | `scripts/lib/quiz.js` `lengthBias`: the build fails if the right option is the longest (ties count) in more than 40% of quick checks, or the shortest in more than 40%. |
 | Budgets | Cause 20–80 words, other beats 20–150, hook + beats 250–400, Pause ≤ 30 words ending in `?`. |
 

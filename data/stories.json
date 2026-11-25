@@ -1881,7 +1881,7 @@
    "format": 3,
    "title": "Counter taiyaar, Raju gayab",
    "frame": {
-    "problem": "Jo dikh raha hai woh kaam kyun nahi kar raha?"
+    "problem": "Page screen pe aa jaaye, toh kya woh use karne layak bhi ho gaya?"
    },
    "hook": "Kulhad Labs ka SSR menu page 1 second mein dikh jaata. Par sasta phone wale users 'Add to cart' pe teen-chaar baar tap karte aur kuch nahi hota. Support pe shikayat: 'Button kharab hai.' Button toh dikh raha tha. Phir chal kyun nahi raha tha?",
    "beats": {
@@ -2409,7 +2409,7 @@
    "format": 3,
    "title": "Har shehar mein chhota counter",
    "frame": {
-    "problem": "Har user ke liye alag panna, par door se bankar aaye toh?"
+    "problem": "Har kisi ka alag page, phir bhi door ke shehron mein tez kaise?"
    },
    "hook": "Kulhad Labs ka homepage personalised tha: 'Namaste, aapki usual adrak chai?' Har request Pune ke server tak jaati. Kochi aur Jaipur ke users ko pehla byte 450ms mein milta. CDN sirf static files ke liye tha. Kya dynamic HTML bhi user ke paas ban sakta hai?",
    "beats": {
@@ -3688,7 +3688,7 @@
    "format": 3,
    "title": "Ek cup ya poori tray?",
    "frame": {
-    "problem": "Har kadam tez hai, phir bhi poora kaam itna lamba kyun?"
+    "problem": "Ek request ki speed aur poore batch ka time alag kyun hote hain?"
    },
    "hook": "Kulhad Labs ko har raat partner cafes ke 2 lakh invoices banane the. Job ek invoice per API call bhejta, 50 per second. Poora kaam 66 minute, aur kabhi kabhi subah ki reporting tak khatam nahi hota. Har call tez thi. Phir bhi kaam itna dheema kyun?",
    "beats": {
@@ -10174,7 +10174,7 @@
    "format": 3,
    "title": "Tapri ka chhota sa notice board",
    "frame": {
-    "problem": "Teen values sambhalne ke liye itna saara dhaancha kyun?"
+    "problem": "Chhoti si state ko sambhalne mein bhaari setup kab sahi hai?"
    },
    "hook": "Kulhad Labs ka naya 'Chai subscription' widget sirf 3 values sambhalta tha. Redux ke saath usme 4 files aur 120 lines lagi, aur bundle 11 KB bada ho gaya. Riya sochi: itne chhote kaam ke liye itna ceremony zaroori hai kya?",
    "beats": {
@@ -10739,7 +10739,7 @@
    "format": 3,
    "title": "Cancel hua, board pe ab bhi chalu",
    "frame": {
-    "problem": "Server ne haan bol diya, par screen purani kahani kyun suna rahi hai?"
+    "problem": "Data badalne ke baad bhi purani tasveer kyun dikhti rehti hai?"
    },
    "hook": "Riya ne order cancel kiya. Server ne 200 OK diya. Par 'Mere orders' list mein order abhi bhi 'Preparing' dikh raha tha, aur home page ka 'Active orders: 1' badge bhi. Customer ne dobara cancel dabaya. Cache ko kaun batata ki data badal gaya?",
    "beats": {
@@ -11161,7 +11161,7 @@
    "format": 3,
    "title": "Pata jo poora ho",
    "frame": {
-    "problem": "Jo dikh raha hai, woh link mein kyun nahi gaya?"
+    "problem": "Screen ki state ko share karne layak address kaise banayein?"
    },
    "hook": "Riya ne Kulhad Labs pe 'Veg, under 100 rupaye, page 3' filter lagaya aur link apne dost ko bheja. Dost ko poora unfiltered menu dikha, page 1. Back button dabaya toh filters bhi gaye. Filter app mein tha, toh link mein kyun nahi?",
    "beats": {

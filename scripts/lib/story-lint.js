@@ -25,7 +25,12 @@ const longWords=x=>new Set([...contentWords(x)].filter(w=>w.length>=5&&!/\d/.tes
 const grams3=t=>{const o=new Set();for(let i=0;i+3<=t.length;i++){const g=t.slice(i,i+3);if(g.filter(w=>!STOP.has(w)&&!FUNC.has(w)).length>=2)o.add(g.join(' '))}return o};
 // "X karoge ya Y", "X karoge, ya pehle Y?": a future-tense verb (…oge/…ogi/…enge) followed by "ya".
 const EITHER_OR=/\b[a-z]+(?:oge|ogi|enge|engi)\b[^?.]{0,40}?,?\s+ya\b/;
-const PAUSE_FIX_MAX=2, PROBLEM_HOOK_MAX=2;
+const PAUSE_FIX_MAX=2, PROBLEM_HOOK_MAX=2, PROBLEM_HOOK_PAIRS=1, PROBLEM_HOOK_SHARE=0.6;
+// Adjacent word pairs, function words included: "phir bhi", "kyun nahi" echo the hook's closing question.
+const grams2=t=>{const o=new Set();for(let i=0;i+2<=t.length;i++)o.add(t[i]+' '+t[i+1]);return o};
+// Share of the Problem's words (3+ letters, light stemming) that also appear in the hook.
+const stem=w=>w.replace(/(ing|es|s|ed)$/,'');
+const shareOf=(a,b)=>{const A=new Set(toks(a).filter(w=>w.length>=3).map(stem)),Bs=new Set(toks(b).filter(w=>w.length>=3).map(stem));return A.size?[...A].filter(w=>Bs.has(w)).length/A.size:0};
 function fixTerms(s,conceptTitle){
   // Bold terms the FIX introduces, plus the topic's own name: if either shows up before the Pause, the reader
   // has been handed the answer. (Analogy terms such as LCP in a Web Vitals story may already be the measurement.)
@@ -59,7 +64,11 @@ function lint(s,{conceptTitle}={}){
   // The Problem line frames the story; the hook tells it. They must not say the same thing twice.
   const ph=[...contentWords(f.problem)].filter(x=>contentWords(s.hook).has(x));
   const p3=[...grams3(toks(f.problem))].filter(x=>grams3(toks(s.hook)).has(x));
+  const p2=[...grams2(toks(f.problem))].filter(x=>grams2(toks(s.hook)).has(x));
+  const share=shareOf(f.problem,s.hook);
+  if(p2.length>PROBLEM_HOOK_PAIRS)e(`frame.problem echoes the hook's wording (${p2.length} shared word pairs: ${p2.map(x=>'"'+x+'"').join(', ')}; max ${PROBLEM_HOOK_PAIRS}): ask the general question in new words`);
+  if(share>=PROBLEM_HOOK_SHARE)e(`frame.problem reuses ${Math.round(share*100)}% of its words from the hook (max ${Math.round(PROBLEM_HOOK_SHARE*100)-1}%): ask the general question in new words`);
   if(ph.length>PROBLEM_HOOK_MAX||p3.length)e(`frame.problem repeats the hook (${[...ph,...p3.map(x=>'"'+x+'"')].join(', ')}): make the Problem the general question, the hook the scene`);
   return errs;
 }
-module.exports={lint,BEATS,BUDGET,fixTerms,nums,EITHER_OR,longWords,PAUSE_FIX_MAX,PROBLEM_HOOK_MAX};
+module.exports={lint,BEATS,BUDGET,fixTerms,nums,EITHER_OR,longWords,PAUSE_FIX_MAX,PROBLEM_HOOK_MAX,PROBLEM_HOOK_PAIRS,PROBLEM_HOOK_SHARE};

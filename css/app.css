@@ -223,4 +223,4 @@ body.reading #toasts{z-index:75}
 .rdwhynot{display:block;margin-top:8px;font-size:15px}.rdwhynot span{display:block;margin-top:4px}
 .rdmini{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:22px 22px 16px;box-shadow:6px 6px 0 var(--ink)}.rdmini p{font-size:18px;line-height:1.55}.rdml0{font-weight:700}
 .rdminisoon{font-size:15px!important;color:var(--mut);border-top:1.5px dashed #ccc;padding-top:10px}
-.rdsnip pre{background:#111;color:#f4f1ea;border-radius:12px;padding:14px;overflow:auto;font-size:13.5px;line-height:1.5}.rdsnip p{font-size:15px;color:var(--mut)}
+.rdsnip{container-type:inline-size}.rdsnip pre{background:#111;color:#f4f1ea;border-radius:12px;padding:14px;overflow:auto;font-size:13.5px;font-size:min(13.5px,calc((100cqw - 30px) / 36.6));line-height:1.5}.rdsnip p{font-size:15px;color:var(--mut)}
