@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;height:100vh;overflow:hidden}
 a{color:var(--cobalt)}
 header{display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(--brown);border-bottom:3px solid var(--ink);min-width:0;color:#fff}
-.logo{font-weight:900;font-size:18px;color:#fff;margin-right:6px;letter-spacing:.2px;white-space:nowrap}.logo .hex{color:var(--mint)}.logo #proTag{color:var(--ink);background:var(--mint);border:2px solid var(--ink);border-radius:6px;font-size:11px;padding:0 5px}
+.logo{font-weight:900;font-size:18px;color:#fff;margin-right:6px;letter-spacing:.2px;white-space:nowrap;cursor:pointer}.logo .hex{color:var(--mint)}.logo #proTag{color:var(--ink);background:var(--mint);border:2px solid var(--ink);border-radius:6px;font-size:11px;padding:0 5px}
 button,select,input,textarea{font:inherit}
 button{background:#fff;color:var(--ink);border:var(--bw) solid var(--ink);border-radius:10px;padding:5px 11px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap;transition:transform .12s,box-shadow .12s,background .12s;box-shadow:2px 2px 0 var(--ink)}
 button:hover{background:var(--wood)}button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}

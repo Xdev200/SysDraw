@@ -81,11 +81,11 @@ function resultHTML(){if(!lastRes)return'';const r=lastRes;
  return h+'</div>'}
 function nextScenario(){const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;const i=list.indexOf(cur);return i>=0?list.slice(i+1).find(playable):null}
 // ---------- scenario flow ----------
-function openScenario(id){const s=findS(id);if(!s)return false;
+function openScenario(id,opts){const s=findS(id);if(!s)return false;
  if(s.track&&typeof setTrack==='function'&&s.track!==curTrack)setTrack(s.track,{keepScenario:true});
  if(!s.custom&&!isLive(s)){toast('🚧 Coming soon',`${s.tier} scenarios are on the way.`);return false}
  if(proLocked(s)){showPricing(`"${s.title}" is a Pro scenario`);return false}
- if(!playable(s)){toast('🔒 Locked','Solve the previous scenario to unlock this one.');return false}
+ if(!(opts&&opts.fromLanding)&&!playable(s)){toast('🔒 Locked','Solve the previous scenario to unlock this one.');return false}
  cur=s;attemptHints=0;revealed=new Set();lastRes=null;closeModal();track('scenario_start',{id:s.id,tier:s.tier,type:s.type});
  const saved=STORE.get('design.'+s.id);setGraph(saved?JSON.parse(saved):s.start);
  $('#banner').style.display=s.type=='incident'?'block':'none';$('#banner').textContent=s.type=='incident'?'🚨 Incident: fix the existing (broken) design':'';
@@ -222,7 +222,7 @@ applyTrack();updateHeader();
 const H0=location.hash;
 if(H0=='#selftest')runSelfTest();
 else if(H0.startsWith('#show=')){document.body.classList.add('nofx');const w=H0.slice(6);if(['demo','campaign','pricing','profile'].includes(w))seedDemo();if(w=='campaign')showCampaign();if(w=='pricing')showPricing('Advanced & Expert scenarios');if(w=='profile')showProfile();if(w=='frontend'||w=='learn'){setTrack('frontend',{keepScenario:true});if(w=='learn')showLearn();else{openScenario('fb1');if(FRONTEND_SOLUTIONS&&FRONTEND_SOLUTIONS.fb1){const sol=FRONTEND_SOLUTIONS.fb1;build(sol.nodes,sol.edges)}}}}
-else if(!P.solves&&!STORE.get('seen')){STORE.set('seen',1);openScenario('b1');Onboarding.start()}
+else if(!P.solves&&!STORE.get('seen')){STORE.set('seen',1);openScenario('b1');const skipLand=new URLSearchParams(location.search).get('app')==='1'||/^(#show=|#selftest)/.test(location.hash||'');if(skipLand)Onboarding.start();else window._pendingTour=true}
 else{const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;const first=list[0]&&list[0].id||'b1';openScenario(Object.keys(P.best).length?(list.find(s=>playable(s)&&!(P.best[s.id]||{}).stars)||list[0]).id:first)}
 // --- dev hooks (screenshots / smoke test) ---
 function build(spec,edges){setGraph({nodes:spec.map(([t,x,y],i)=>({id:i+1,t,x,y})),edges:edges.map(([a,b])=>({a,b}))})}

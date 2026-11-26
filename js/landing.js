@@ -1,0 +1,353 @@
+// Animated landing page for a normal visit to / (or index.html).
+// Skip it with ?app=1, or with the existing #selftest / #show=… test routes.
+// Workspace e2e tests use ?app=1 (see tests/e2e/lib.js) so they still boot on the canvas.
+const Landing=(()=>{
+  const root=()=>document.getElementById('landing');
+  const reduced=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CHIP_IDS=['b5','i4','fb1'];
+  const NW=158,NH=58;
+  const CHECKS={
+    problem:[
+      {on:false,label:'SPOF on one server'},
+      {on:false,label:'p99 840ms'},
+      {on:false,label:'No cache layer'},
+      {on:false,label:'Scale: 1 instance'}
+    ],
+    fix:[
+      {on:true,label:'No SPOF'},
+      {on:true,label:'p99 < 25ms'},
+      {on:true,label:'Cache layer active'},
+      {on:true,label:'Scale: 100K RPS'}
+    ]
+  };
+  let state='fix',timer=null,paused=false,built=false,fromStories=false;
+
+  function skip(){
+    const q=new URLSearchParams(location.search);
+    if(q.get('app')==='1')return true;
+    if(/^(#show=|#selftest)/.test(location.hash||''))return true;
+    return false;
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+  function counts(){
+    const scenarios=(typeof BACKEND_SCENARIOS!=='undefined'?BACKEND_SCENARIOS.length:typeof SCENARIOS!=='undefined'?SCENARIOS.length:0)
+      +(typeof FRONTEND_SCENARIOS!=='undefined'?FRONTEND_SCENARIOS.length:0);
+    const components=Object.keys(typeof BACKEND_C!=='undefined'?BACKEND_C:{}).length
+      +Object.keys(typeof FRONTEND_C!=='undefined'?FRONTEND_C:{}).length;
+    const stories=typeof Stories!=='undefined'?Stories.count():0;
+    return {scenarios,components,stories};
+  }
+
+  function firstStoryId(){
+    const d=window.SYSDRAW_STORIES;if(!d||!d.stories)return null;
+    const ok=id=>d.stories[id]&&typeof Concepts!=='undefined'&&Concepts.get(id);
+    return ok('load-balancer')?'load-balancer':Object.keys(d.stories).find(ok)||null;
+  }
+
+  function findChip(id){
+    if(typeof findS==='function'){const s=findS(id);if(s)return s}
+    const all=[].concat(typeof BACKEND_SCENARIOS!=='undefined'?BACKEND_SCENARIOS:[],typeof FRONTEND_SCENARIOS!=='undefined'?FRONTEND_SCENARIOS:[]);
+    return all.find(s=>s.id===id)||null;
+  }
+
+  // ---- demo canvas ----
+  const nodes={
+    client:{x:24,y:222,t:'client',label:'Client',cls:'n-shared'},
+    cdn:{x:214,y:48,t:'cdn',label:'CDN',cls:'n-fix'},
+    lb:{x:214,y:222,t:'lb',label:'Load Balancer',cls:'n-fix'},
+    hot:{x:280,y:222,t:'server',label:'App Server',cls:'n-problem'},
+    sqlP:{x:536,y:222,t:'sql',label:'Database',cls:'n-problem'},
+    srvA:{x:404,y:100,t:'server',label:'API Server',cls:'n-fix'},
+    srvB:{x:404,y:300,t:'server',label:'API Server',cls:'n-fix'},
+    cache:{x:594,y:36,t:'cache',label:'Redis Cache',cls:'n-fix'},
+    queue:{x:594,y:168,t:'queue',label:'Message Queue',cls:'n-fix'},
+    sql:{x:594,y:300,t:'sql',label:'Database',cls:'n-fix'},
+    replica:{x:594,y:414,t:'replica',label:'Replica',cls:'n-fix'}
+  };
+  const edgesProblem=[['client','hot'],['hot','sqlP']];
+  const edgesFix=[['client','cdn'],['client','lb'],['lb','srvA'],['lb','srvB'],['srvA','cache'],['srvB','cache'],['srvA','queue'],['srvA','sql'],['srvB','sql'],['sql','replica']];
+
+  function pr(n){return {x:n.x+NW,y:n.y+NH/2}}
+  function pl(n){return {x:n.x,y:n.y+NH/2}}
+  function dstr(a,b){
+    // Same-column stacks connect bottom → top so the arrow does not hook sideways.
+    if(Math.abs(a.x-b.x)<24&&b.y>a.y)return`M${a.x+NW/2},${a.y+NH}L${b.x+NW/2},${b.y}`;
+    if(Math.abs(a.x-b.x)<24&&a.y>b.y)return`M${a.x+NW/2},${a.y}L${b.x+NW/2},${b.y+NH}`;
+    const p=pr(a),q=pl(b);return`M${p.x},${p.y}L${q.x},${q.y}`}
+
+  function nodeSVG(id,n,delay){
+    const ic=(typeof ICON!=='undefined'&&ICON[n.t])?ICON[n.t]():'';
+    const badge=id==='hot'?`<g class="lbadge n-problem" transform="translate(96,-12)">
+      <rect class="lbadge-bg" x="0" y="0" width="58" height="20" rx="9"/>
+      <text class="lbadge-txt" x="29" y="14" text-anchor="middle">SPOF</text></g>`:'';
+    // Position lives on the outer <g> (SVG transform). The pop animation uses CSS
+    // transform on an inner group so it cannot override the node's placement.
+    return`<g class="ln ${n.cls}" data-node="${id}" transform="translate(${n.x},${n.y})">
+      <g class="n-enter" style="animation-delay:${delay}s">
+      <rect class="ln-bg" width="${NW}" height="${NH}" rx="12"/>
+      <svg x="5" y="5" width="48" height="48" viewBox="0 0 64 64">${ic}</svg>
+      <text class="ln-label" x="58" y="35">${esc(n.label)}</text>${badge}</g></g>`;
+  }
+
+  function edgeSVG(a,b,kind,i){
+    const d=dstr(nodes[a],nodes[b]);
+    return`<path class="ledge e-draw e-${kind}" data-edge="${a}-${b}" d="${d}" style="animation-delay:${.18+i*.06}s"/>`;
+  }
+
+  function pktSVG(a,b,kind,cls,pathId){
+    const d=dstr(nodes[a],nodes[b]);
+    return`<circle class="lpkt ${kind==='problem'?'warn':''} ${cls} p-${kind}" r="5.5" style="offset-path:path('${d}')" data-pkt="${pathId}"></circle>`;
+  }
+
+  function canvasHTML(){
+    const order=['client','hot','sqlP','cdn','lb','srvA','srvB','cache','queue','sql','replica'];
+    const nodeH=order.map((id,i)=>nodeSVG(id,nodes[id],.05*i)).join('');
+    const eH=edgesProblem.map((e,i)=>edgeSVG(e[0],e[1],'problem',i)).join('')
+      +edgesFix.map((e,i)=>edgeSVG(e[0],e[1],'fix',i)).join('');
+    const packets=[
+      pktSVG('client','hot','problem','','c-hot'),
+      pktSVG('client','hot','problem','d2','c-hot-2'),
+      pktSVG('hot','sqlP','problem','d3','hot-sql'),
+      pktSVG('client','lb','fix','','c-lb'),
+      pktSVG('client','cdn','fix','d2','c-cdn'),
+      pktSVG('lb','srvA','fix','','lb-a'),
+      pktSVG('lb','srvB','fix','d2','lb-b'),
+      pktSVG('srvA','cache','fix','d3','a-cache'),
+      pktSVG('srvA','sql','fix','d2','a-sql'),
+      pktSVG('sql','replica','fix','','sql-r')
+    ].join('');
+    return`<svg id="lCanvas" viewBox="0 0 770 520" role="img" aria-label="Animated system design: a single overloaded server, then a scaled architecture with a load balancer, cache, and replica.">
+      <defs>
+        <marker id="lar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#111"/></marker>
+      </defs>
+      <g id="lEdges">${eH}</g>
+      <g id="lPackets">${packets}</g>
+      <g id="lNodes">${nodeH}</g>
+    </svg>`;
+  }
+
+  function checksHTML(){
+    return CHECKS[state].map(c=>`<li class="lcheck ${c.on?'on':'off'}"><i>${c.on?'✓':'!'}</i><span>${esc(c.label)}</span></li>`).join('');
+  }
+
+  function miniPick(){
+    return`<svg viewBox="0 0 260 92" aria-hidden="true">
+      <rect x="16" y="28" width="68" height="36" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
+      <text x="50" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">URL</text>
+      <rect x="96" y="28" width="68" height="36" rx="10" fill="#F1DBB5" stroke="#111" stroke-width="2"/>
+      <text x="130" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">Chat</text>
+      <rect x="176" y="28" width="68" height="36" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
+      <text x="210" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">Feed</text>
+    </svg>`;
+  }
+  function miniWire(){
+    return`<svg viewBox="0 0 260 92" aria-hidden="true">
+      <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#111"/></marker></defs>
+      <rect x="18" y="27" width="70" height="38" rx="10" fill="#fff" stroke="#111" stroke-width="2.2"/>
+      <text x="53" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">Client</text>
+      <path d="M88,46 L122,46" stroke="#111" stroke-width="2.2" fill="none" marker-end="url(#m2)"/>
+      <rect x="128" y="27" width="70" height="38" rx="10" fill="#fff" stroke="#111" stroke-width="2.2"/>
+      <text x="163" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">Cache</text>
+      <circle cx="104" cy="46" r="4.5" fill="#44D98A" stroke="#111" stroke-width="1.4"/>
+    </svg>`;
+  }
+  function miniFeedback(){
+    return`<svg viewBox="0 0 260 92" aria-hidden="true">
+      <rect x="20" y="18" width="220" height="24" rx="8" fill="#D9F6E6" stroke="#111" stroke-width="2"/>
+      <circle cx="36" cy="30" r="6" fill="#44D98A" stroke="#111" stroke-width="1.6"/>
+      <text x="50" y="34" font-size="11" font-weight="800" font-family="Inter,sans-serif" fill="#111">No SPOF</text>
+      <rect x="20" y="50" width="220" height="24" rx="8" fill="#D9F6E6" stroke="#111" stroke-width="2"/>
+      <circle cx="36" cy="62" r="6" fill="#44D98A" stroke="#111" stroke-width="1.6"/>
+      <text x="50" y="66" font-size="11" font-weight="800" font-family="Inter,sans-serif" fill="#111">p99 &lt; 25ms</text>
+    </svg>`;
+  }
+
+  function pageHTML(){
+    const {scenarios,components,stories}=counts();
+    const chips=CHIP_IDS.map(id=>{
+      const s=findChip(id);if(!s)return'';
+      const track=s.track==='frontend'||(id||'').startsWith('f')?'Frontend':'Backend';
+      return`<button class="lchip" type="button" data-act="scenario" data-id="${esc(s.id)}"><small>${esc(track)}</small>${esc(s.title)}</button>`;
+    }).join('');
+    return`<header class="lhead">
+      <div class="logo"><span class="hex">⬡</span> SysDraw</div>
+      <div class="lhead-sp"></div>
+      <button class="lskip" type="button" data-act="enter">Open canvas</button>
+    </header>
+    <div class="lmain">
+      <section class="lhero">
+        <div class="lcopy">
+          <p class="lkicker">System design, hands on</p>
+          <h1>Learn system design by building it.</h1>
+          <p class="llead">Drag real components onto a canvas, wire them up, and see what breaks. Then fix the design and watch the checks go green.</p>
+          <div class="lcta">
+            <button class="pri lcta-pri" type="button" data-act="enter">Start Designing</button>
+            <button class="lcta-sec" type="button" data-act="stories">Read Hinglish Stories</button>
+          </div>
+          <p class="lchips-label">Or jump into a problem</p>
+          <div class="lchips" id="lChips">${chips}</div>
+        </div>
+        <div class="ldemo" id="lDemo">
+          <div class="ldemo-card">
+            <div class="ldemo-top">
+              <span class="ldemo-live"><i></i>Live demo</span>
+              <div class="ldemo-toggle" role="tablist" aria-label="Demo state">
+                <button type="button" role="tab" data-state="problem" aria-selected="false">Problem: Bottleneck</button>
+                <button type="button" role="tab" data-state="fix" aria-selected="true">Wired Fix: Scaled</button>
+              </div>
+            </div>
+            <div class="ldemo-stage">${canvasHTML()}</div>
+            <ul class="lchecks" id="lChecks" aria-live="polite">${checksHTML()}</ul>
+          </div>
+        </div>
+      </section>
+      <section class="lstats" aria-label="What's in SysDraw">
+        <div class="lstat"><b data-stat="scenarios">${scenarios}</b><span>practice problems</span></div>
+        <div class="lstat"><b data-stat="components">${components}</b><span>component types</span></div>
+        <div class="lstat"><b data-stat="stories">${stories}</b><span>Hinglish stories</span></div>
+      </section>
+      <section class="lhow">
+        <h2>How SysDraw works</h2>
+        <div class="lsteps">
+          <article class="lstep">
+            <span class="lstep-num">1</span>
+            <h3>Pick a practice problem</h3>
+            <div class="lmini">${miniPick()}</div>
+            <p>Backend and Frontend system design scenarios, from a URL shortener to a live feed.</p>
+          </article>
+          <article class="lstep">
+            <span class="lstep-num">2</span>
+            <h3>Drag, drop &amp; wire components</h3>
+            <div class="lmini">${miniWire()}</div>
+            <p>Drop a load balancer, a cache, a queue. Connect them the way you would on a whiteboard — only this one talks back.</p>
+          </article>
+          <article class="lstep">
+            <span class="lstep-num">3</span>
+            <h3>Get instant architecture feedback</h3>
+            <div class="lmini">${miniFeedback()}</div>
+            <p>SPOFs, bottlenecks, latency, hints, and a reference design. Plus ${stories} Hinglish stories when you want the why.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+    <footer class="lfoot">Built for learning, not for sitting through slides.</footer>`;
+  }
+
+  function setState(next,manual){
+    state=next==='problem'?'problem':'fix';
+    const el=root();if(!el)return;
+    el.dataset.demo=state;
+    const checks=document.getElementById('lChecks');
+    if(checks)checks.innerHTML=checksHTML();
+    el.querySelectorAll('.ldemo-toggle [data-state]').forEach(b=>b.setAttribute('aria-selected',b.dataset.state===state?'true':'false'));
+    // retrigger edge/node animations on a manual or auto switch
+    const cv=document.getElementById('lCanvas');
+    if(cv&&!reduced()){
+      const sel=state==='fix'?'.n-fix .n-enter,.e-fix':'.n-problem .n-enter,.e-problem';
+      cv.querySelectorAll(sel).forEach(n=>{n.style.animation='none';void n.getBoundingClientRect();n.style.animation=''});
+    }
+    if(manual){paused=true;armCycle(8000)}
+  }
+
+  function armCycle(ms){
+    clearTimeout(timer);timer=null;
+    if(reduced())return;
+    timer=setTimeout(()=>{
+      if(!root()||!root().classList.contains('on'))return;
+      if(paused){armCycle(4000);return}
+      setState(state==='fix'?'problem':'fix',false);
+      armCycle(6500);
+    },ms);
+  }
+
+  function bind(){
+    const el=root();if(!el)return;
+    el.addEventListener('click',e=>{
+      const btn=e.target.closest('[data-act],[data-state]');if(!btn)return;
+      if(btn.dataset.state){setState(btn.dataset.state,true);return}
+      const act=btn.dataset.act;
+      if(act==='enter')enter();
+      else if(act==='stories')openStories();
+      else if(act==='scenario')enter({scenario:btn.dataset.id});
+    });
+    const demo=document.getElementById('lDemo');
+    if(demo){
+      demo.addEventListener('mouseenter',()=>{paused=true;clearTimeout(timer)});
+      demo.addEventListener('mouseleave',()=>{if(!reduced()){paused=false;armCycle(5000)}});
+      demo.addEventListener('focusin',()=>{paused=true;clearTimeout(timer)});
+      demo.addEventListener('focusout',e=>{if(!demo.contains(e.relatedTarget)&&!reduced()){paused=false;armCycle(5000)}});
+    }
+  }
+
+  function show(){
+    const el=root();if(!el)return;
+    if(!built){el.innerHTML=pageHTML();built=true;bind()}
+    else{
+      const {scenarios,components,stories}=counts();
+      const set=(k,v)=>{const n=el.querySelector(`[data-stat="${k}"]`);if(n)n.textContent=v};
+      set('scenarios',scenarios);set('components',components);set('stories',stories);
+    }
+    state=reduced()?'fix':'problem';
+    el.dataset.demo=state;
+    const checks=document.getElementById('lChecks');
+    if(checks)checks.innerHTML=checksHTML();
+    el.querySelectorAll('.ldemo-toggle [data-state]').forEach(b=>b.setAttribute('aria-selected',b.dataset.state===state?'true':'false'));
+    el.hidden=false;el.classList.add('on');
+    document.body.classList.add('landing-on');
+    el.scrollTop=0;
+    if(typeof Onboarding!=='undefined'&&Onboarding.active)Onboarding.finish(true),window._pendingTour=true;
+    if(!reduced())armCycle(5500);
+    else{clearTimeout(timer);timer=null}
+  }
+
+  function hide(){
+    const el=root();if(!el)return;
+    el.classList.remove('on');el.hidden=true;
+    document.body.classList.remove('landing-on');
+    clearTimeout(timer);timer=null;
+  }
+
+  function enter(opts){
+    hide();
+    fromStories=false;
+    if(opts&&opts.scenario&&typeof openScenario==='function'){
+      const ok=openScenario(opts.scenario,{fromLanding:true});
+      if(!ok&&typeof toast==='function')toast('Could not open that problem','Try Start Designing for the first scenario.');
+    }
+    if(window._pendingTour){window._pendingTour=false;if(typeof Onboarding!=='undefined')Onboarding.start()}
+    if(typeof draw==='function')draw();
+  }
+
+  function openStories(){
+    const id=firstStoryId();
+    fromStories=true;
+    // Keep the landing under the reader so closing it returns here.
+    if(!id||typeof Reader==='undefined'||!Reader.show(id,'story')){
+      hide();
+      if(typeof showLearn==='function')showLearn();
+      if(window._pendingTour){window._pendingTour=false}
+    }
+  }
+
+  function home(){
+    if(typeof Reader!=='undefined'&&Reader.open)Reader.close();
+    if(typeof closeModal==='function')closeModal();
+    if(typeof Onboarding!=='undefined'&&Onboarding.active)Onboarding.finish(true);
+    show();
+  }
+
+  function boot(){
+    const brand=document.getElementById('brand');
+    if(brand){
+      brand.addEventListener('click',()=>home());
+      brand.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();home()}});
+    }
+    if(skip())return;
+    show();
+  }
+
+  boot();
+  return{show,hide,enter,home,openStories,setState,skip,counts,get state(){return state},get visible(){const el=root();return!!(el&&el.classList.contains('on'))}};
+})();
+window.Landing=Landing;
