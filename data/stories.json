@@ -20092,6 +20092,4152 @@
     "text": "Network ki galtiyan sambhal li. Agla sawaal: saara frontend ek hi bade codebase mein rahe ya modules mein, taaki teams ek doosre ka kaam na todein?",
     "next": "fsd-03-01"
    }
+  },
+  {
+   "id": "fsd-03-01",
+   "format": 3,
+   "title": "Banner badla, payment button gayab",
+   "frame": {
+    "problem": "Codebase badhta jaaye aur har chhota badlaav anjaan jagah tode, toh dikkat asal mein kis cheez mein hai?"
+   },
+   "hook": "Kulhad Labs ka frontend teen saal purana ho chuka tha. Riya ne coupon banner ka rang badla, aur checkout ka payment button gayab ho gaya. Release ruki, team ka weekend gaya. Ek banner ka rang payment tak kaise pahuncha?",
+   "beats": {
+    "symptom": "Pichhle mahine 9 releases mein se 4 rollback hui. Har baar wajah kisi aur team ka chhota change tha. Teen teams ek hi codebase pe kaam karti hain, aur har PR ke baad QA poora app dobara test karta hai, jismein do din lagte hain.",
+    "measure": "Riya ne import graph nikala. 1,840 files mein se 620 files doosre features ki andar wali files seedha import karti thi, aur utils/helpers.js ko 310 jagah se use kiya jaata tha. Banner ki CSS class ka naam checkout ke button se bhi match karta tha, kyunki saari styling global thi.",
+    "cause": "App ek hi deployable tha, aur yeh theek tha. Dikkat yeh thi ki andar koi boundary nahi thi. Koi bhi file kisi bhi file ko import kar sakti thi, CSS global thi, aur shared helpers mein har feature ka logic ghus gaya tha. Isliye ek change ka asar kahan tak jaayega, yeh na compiler bata sakta tha na reviewer.",
+    "analogy": "Naina di ne joint family ke ghar ka example diya: 'Sab ek hi ghar mein rehte hain, theek hai. Par kamron ki deewar hi na ho, toh kitchen ka dhuaan bedroom tak jaayega.' Phir boli: 'Yeh hai **modular monolith**: ek hi build aur deploy, par andar saaf **module boundaries**. Har module apna public API export karta hai, baaki sab private.'",
+    "fix": "Riya ne app ko paanch modules mein baanta: catalog, cart, checkout, profile aur shared UI. Har module ka ek index.ts public API bana, aur ek **lint boundary rule** ne doosre module ki private files import karna band kiya. Styling ko **CSS Modules** se scope kiya. Cross-module imports 620 se 48, rollbacks 4 of 9 se 0 of 8 releases, aur QA ab sirf badla hua module test karta hai: do din se aadha din.",
+    "tradeoff": "Galti: joshe mein Riya ne har module ko alag package bana ke alag repo mein daal diya. Versioning aur release ka kaam itna badha ki ek chhota fix teen PR maangne laga. Wapas ek repo aur ek deploy, boundaries sirf lint se. Cost: boundaries roz enforce karni padti hain, warna code phir se uljha jaal ban jaata hai, aur sab teams abhi bhi ek hi release train pe hain."
+   },
+   "pause": "Ek hi deployable app hai, par andar koi deewar nahi. Agla badlaav kisi aur ka kaam na tode, iske liye kya karogi?",
+   "scoreboard": [
+    [
+     "Cross-module imports",
+     "620",
+     "48"
+    ],
+    [
+     "Rollbacks",
+     "4 of 9",
+     "0 of 8"
+    ],
+    [
+     "QA cycle",
+     "2 days",
+     "Half day"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "t",
+       "3 teams",
+       "client"
+      ],
+      [
+       "m",
+       "Tangled monolith",
+       "warn"
+      ],
+      [
+       "r",
+       "One release",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "m"
+      ],
+      [
+       "m",
+       "r"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "t",
+       "3 teams",
+       "client"
+      ],
+      [
+       "c",
+       "Catalog module",
+       "compute"
+      ],
+      [
+       "k",
+       "Checkout module",
+       "compute"
+      ],
+      [
+       "ui",
+       "Shared UI module",
+       "data"
+      ],
+      [
+       "r",
+       "One release",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "c"
+      ],
+      [
+       "t",
+       "k"
+      ],
+      [
+       "c",
+       "ui"
+      ],
+      [
+       "k",
+       "ui"
+      ],
+      [
+       "ui",
+       "r"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Ek ghar, sab ek saath",
+     "Monolith",
+     "Ek build, ek deploy"
+    ],
+    [
+     "Kamron ki deewar",
+     "Module boundaries",
+     "Har module ka public API, baaki private"
+    ],
+    [
+     "Ghar todna",
+     "Alag repo/packages",
+     "Zyada overhead, har jagah zaroori nahi"
+    ],
+    [
+     "Har kamre ka darwaza",
+     "index.ts + lint rule",
+     "Bahar se sirf public cheez import"
+    ]
+   ],
+   "limits": "Ghar ki deewar apne aap khadi rehti hai; code ki boundary tabhi tikti hai jab lint aur review use har PR pe enforce karein.",
+   "takeaway": "Monolith bura nahi; boundary-less monolith bura hai. Ek deploy rakho, andar module boundaries enforce karo, split tab karo jab coordination cost zyada ho.",
+   "check": {
+    "q": "Teen teams ek frontend pe hain, ek deploy simple chal raha hai, par har change kahin aur todta hai. Pehla kadam kya ho?",
+    "options": [
+     "Har team ka alag repo aur alag deploy turant",
+     "Andar module boundaries banao aur lint se enforce karo",
+     "QA team badhao taaki har PR pe poora app test ho"
+    ],
+    "answer": 1,
+    "why": "Problem deploy nahi, boundaries ki kami hai; modular monolith ek deploy ki simplicity rakh ke tangle rokta hai.",
+    "whyNot": [
+     "Bina zarurat ke split versioning aur release ka overhead laata hai; tangle naye repos mein bhi aa sakta hai.",
+     "",
+     "Zyada testing tootna pakadti hai, rokti nahi; jaal waisa hi rehta hai."
+    ]
+   },
+   "teaser": {
+    "text": "Boundaries ban gayi. Par 'Add to cart' button 14 jagah alag-alag likha hai, aur ek jagah double order lag raha hai.",
+    "next": "fsd-03-02"
+   }
+  },
+  {
+   "id": "fsd-03-02",
+   "format": 3,
+   "title": "Chaudah jagah, chaudah alag button",
+   "frame": {
+    "problem": "Ek jaisa UI tukda har jagah dobara likha jaaye, toh sudhaar sab tak kaise pahunche?"
+   },
+   "hook": "Kulhad Labs ne 'Add to cart' ka rang aur loading state badalne ka faisla kiya. Riya ko laga aadhe ghante ka kaam hai. Teen din baad bhi kuch screens purana button dikha rahi thi, aur ek screen pe double order lag raha tha. Kyun?",
+   "beats": {
+    "symptom": "Users ne shikayat ki: kuch pages pe button dabane ke baad spinner nahi aata, toh log do baar tap karte. Ek hafte mein 37 double orders aaye. Designer ne naye rang ka screenshot bheja, par app mein abhi bhi teen alag shades dikh rahe the.",
+    "measure": "Riya ne code mein 'Add' search kiya. 14 alag files mein button ka apna markup tha, har ek ka thoda alag onClick. Sirf 5 mein request chalte waqt disable karne ka logic tha, baaki 9 mein nahi. Har nayi screen ne pichhli screen se copy-paste kiya tha.",
+    "cause": "Har screen ne button ka markup aur behaviour khud likha tha. Koi ek source of truth nahi tha, toh styling, loading state aur double-tap protection har copy mein alag the. Bug ek copy mein theek hota, baaki 13 mein waise hi rehta.",
+    "analogy": "Bablu bhaiya ke kulhad ek hi saanche se bante hain. Saancha sudhaaro, toh agla har kulhad sudhar jaata hai. Naina di boli: 'Yeh hai **component-based architecture**. UI ko chhote reusable **components** se banao, har ek ke saaf **props** hon, aur state ka ek tay ghar ho.'",
+    "fix": "Riya ne ek **AddToCartButton** banaya: props mein itemId, size aur variant; loading state andar, aur request chalte waqt button disabled. 14 copies hata ke sab jagah yahi lagaya. Naye rang ka change ab ek file mein hota hai. Double orders 37 se 0 per hafte, aur style change ka time teen din se 20 minute.",
+    "tradeoff": "Galti: Riya ne phir ek super Button banaya jismein 23 props the, har team ki har zarurat ke liye. Koi use badalne se darta tha. Naina di ne kaha: shared primitive simple rakho (Button), feature wala block alag (AddToCartButton, jo Button use karta hai). Aur state ko paanch level neeche props se mat bhejo; use wahan rakho jahan uski zarurat ho."
+   },
+   "pause": "Ek hi kaam karne wala UI 14 jagah alag-alag likha hai. Agla sudhaar ek hi baar mein har jagah pahunche, iske liye kya banaogi?",
+   "scoreboard": [
+    [
+     "Button copies",
+     "14",
+     "1"
+    ],
+    [
+     "Double orders/week",
+     "37",
+     "0"
+    ],
+    [
+     "Style change time",
+     "3 days",
+     "20 min"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "s1",
+       "Menu screen",
+       "client"
+      ],
+      [
+       "s2",
+       "Cart screen",
+       "client"
+      ],
+      [
+       "b",
+       "14 copied buttons",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "s1",
+       "b"
+      ],
+      [
+       "s2",
+       "b"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "s1",
+       "Menu screen",
+       "client"
+      ],
+      [
+       "s2",
+       "Cart screen",
+       "client"
+      ],
+      [
+       "a",
+       "AddToCartButton",
+       "compute"
+      ],
+      [
+       "p",
+       "Button primitive",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "s1",
+       "a"
+      ],
+      [
+       "s2",
+       "a"
+      ],
+      [
+       "a",
+       "p"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Ek saancha",
+     "Reusable component",
+     "Ek jagah likho, har jagah use"
+    ],
+    [
+     "Saanche ka size",
+     "Props",
+     "Bahar se aane wali settings"
+    ],
+    [
+     "Kulhad ke andar ki garmi",
+     "Local state",
+     "Component ke andar ka data"
+    ],
+    [
+     "Har cheez ka ek saancha",
+     "Over-abstraction",
+     "Ek component mein bahut props"
+    ]
+   ],
+   "limits": "Saancha sirf shape deta hai; component mein behaviour aur state bhi hoti hai, isliye uski public API soch ke chhoti rakhni padti hai.",
+   "takeaway": "UI ko reusable components se banao: saaf props, state ka tay ghar, primitives chhote aur feature blocks unke upar.",
+   "check": {
+    "q": "Ek shared Button mein 23 props ho gaye aur koi use chhoona nahi chahta. Sahi kadam?",
+    "options": [
+     "Har team ki zarurat ke liye aur props jodte raho",
+     "Primitive chhota rakho, feature blocks usse banao",
+     "Button ko har feature folder mein copy kar do"
+    ],
+    "answer": 1,
+    "why": "Chhota primitive stable rehta hai; feature-specific logic uske upar alag components mein jaata hai.",
+    "whyNot": [
+     "Aur props jodne se component aur bhaari aur nazuk hota hai.",
+     "",
+     "Copies se wahi purani problem wapas: sudhaar har jagah nahi pahunchta."
+    ]
+   },
+   "teaser": {
+    "text": "Components saaf ho gaye. Par ab chaar teams ek hi app pe hain, aur checkout ka zaroori fix do hafte release ka intezaar kar raha hai.",
+    "next": "fsd-03-03"
+   }
+  },
+  {
+   "id": "fsd-03-03",
+   "format": 3,
+   "title": "Checkout team ka do hafte ka intezaar",
+   "frame": {
+    "problem": "Bahut saare log ek hi UI pe kaam karein, toh har group apni speed se users tak kaise pahunche?"
+   },
+   "hook": "Kulhad Labs ab chaar teams ki company thi. Checkout team ne UPI ka zaroori fix Monday ko taiyaar kar liya, par release agle Thursday ko thi, kyunki catalog team ka feature adhoora tha. Do hafte payment fail hote rahe. Fix taiyaar tha, toh atka kyun?",
+   "beats": {
+    "symptom": "Har din lagbhag 120 payments fail hote, support pe roz shikayatein. Checkout team ke paas fix tha par deploy karne ka haq nahi tha. Retro mein sab teams ne ek hi baat boli: 'Hum doosri team ke liye ruke rehte hain.'",
+    "measure": "Riya ne pichhle quarter ka release data dekha. PR merge se production tak median 9 din lagte. 38% releases kisi doosri team ke adhoore kaam ki wajah se aage khiski. Pipeline 42 minute leti, aur chaaron teams ek hi branch pe merge karti.",
+    "cause": "Poora frontend ek hi deployable tha. Sab teams ka code ek build mein compile hota aur ek saath release hota, toh sabse dheemi team sabki speed tay karti. Ek team ka adhoora feature ya failing test poore release ko rok deta.",
+    "analogy": "Naina di ne food court ka example diya: 'Ek bada restaurant ho toh naya dish tabhi aata hai jab poora menu chhapta hai. Food court mein har stall apna menu khud badalta hai; bas hall, table aur billing common hain.' Phir boli: 'Yeh hai **micro frontends**: UI ke alag slices, alag teams, alag deploy, ek common shell ke andar.'",
+    "fix": "Team ne app ko teen slices mein baanta: catalog, checkout aur account. Har slice ka apna repo, pipeline aur deploy. Ek patla **app shell** routing aur login sambhalta hai aur URL ke hisaab se sahi slice load karta hai. Checkout ka fix ab usi din live hota hai: merge se production 9 din se 4 ghante. Doosri team ki wajah se khiski releases 38% se 3%.",
+    "tradeoff": "Cost bhi aaya. Pehle mahine teeno slices ne UI library ki apni copy bundle ki, aur page ka JS 310 KB se 520 KB ho gaya. Buttons bhi teen tarah ke dikhne lage. Fix: shared dependencies shell se ek baar load hoti hain, aur sab slices ek design system use karte hain. Chhoti team ke liye yeh setup mehenga hai; yeh tab kaam aata hai jab teams sach mein ek doosre ka intezaar kar rahi hon."
+   },
+   "pause": "Chaar teams ka code ek hi build aur ek hi release mein bandha hai. Har team apna kaam apne time pe users tak le jaaye, uske liye kya badlogi?",
+   "scoreboard": [
+    [
+     "Merge to production",
+     "9 days",
+     "4 hours"
+    ],
+    [
+     "Releases delayed by others",
+     "38%",
+     "3%"
+    ],
+    [
+     "Page JS (after dedupe)",
+     "520 KB",
+     "330 KB"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "t",
+       "4 teams",
+       "client"
+      ],
+      [
+       "b",
+       "One build",
+       "warn"
+      ],
+      [
+       "r",
+       "One release",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "b"
+      ],
+      [
+       "b",
+       "r"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "u",
+       "Users",
+       "client"
+      ],
+      [
+       "sh",
+       "App shell",
+       "edge"
+      ],
+      [
+       "c",
+       "Catalog slice",
+       "compute"
+      ],
+      [
+       "k",
+       "Checkout slice",
+       "compute"
+      ],
+      [
+       "a",
+       "Account slice",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "u",
+       "sh"
+      ],
+      [
+       "sh",
+       "c"
+      ],
+      [
+       "sh",
+       "k"
+      ],
+      [
+       "sh",
+       "a"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Food court ke stall",
+     "Micro frontends",
+     "Alag team, alag deploy wale UI slices"
+    ],
+    [
+     "Common hall aur billing",
+     "App shell",
+     "Routing, login aur shared deps"
+    ],
+    [
+     "Har stall ki alag plate",
+     "Duplicate dependencies",
+     "Bundle bada, UX alag"
+    ],
+    [
+     "Ek bada restaurant",
+     "Single deployable",
+     "Sabse dheemi team sabki speed"
+    ]
+   ],
+   "limits": "Food court ke stall ek doosre ko nahi chhoote; UI slices ek hi page pe milte hain, isliye routing, shared state aur design ko jodna padta hai.",
+   "takeaway": "Micro frontends team autonomy kharidte hain, kimat consistency, duplicate dependencies aur ops complexity. Tabhi lo jab teams sach mein ek doosre ko rok rahi hon.",
+   "check": {
+    "q": "Do developers ka chhota sa app hai. Use teen alag-alag deploy hone wale slices mein todna chahiye?",
+    "options": [
+     "Haan, har app ko shuru se aise hi todna best practice hai",
+     "Nahi, overhead fayde se zyada hai; ek modular app kaafi hai",
+     "Haan, kyunki todne se bundle size apne aap kam ho jaata hai"
+    ],
+    "answer": 1,
+    "why": "Slices tab kaam aate hain jab teams ek doosre ka intezaar karti hon; do logon ke liye yeh sirf overhead hai.",
+    "whyNot": [
+     "Best practice context pe nirbhar hai; chhoti team ke liye extra repos aur pipelines sirf bojh hain.",
+     "",
+     "Ulta, har slice apni dependencies laata hai aur bundle aksar badhta hai."
+    ]
+   },
+   "teaser": {
+    "text": "Slices alag ho gaye. Par teen apps mein ek hi header hai, aur usmein ek banner jodne mein hafta lag raha hai.",
+    "next": "fsd-03-04"
+   }
+  },
+  {
+   "id": "fsd-03-04",
+   "format": 3,
+   "title": "Ek header, teen apps, paanch din",
+   "frame": {
+    "problem": "Alag-alag apps ek common UI tukda use karein, toh uska badlaav sab tak jaldi kaise pahunche?"
+   },
+   "hook": "Kulhad Labs ke paas teen web apps the: customer app, partner dashboard aur admin. Teeno mein ek hi top header. Diwali offer ka banner header mein aaj raat tak jodna tha. Riya ne code 20 minute mein likh diya, par teeno jagah dikhne mein hafta lagne wala tha. Kyun?",
+   "beats": {
+    "symptom": "Offer raat 9 baje live hona tha. Customer app mein banner aa gaya, par partner dashboard aur admin purana header dikha rahe the. Teeno jagah alag text, aur marketing pooch rahi thi ki teen alag offers chal rahe hain kya.",
+    "measure": "Riya ne header ka release process likha. Header ek npm package tha: version bump, publish, phir har app mein upgrade PR, review, build aur deploy. Pichhle 6 header changes ko teeno apps tak pahunchne mein median 5 din lage. Har app ka build 25 minute ka tha.",
+    "cause": "Header build time pe har app ke bundle mein bake ho jaata tha. Package publish karna kaafi nahi tha; jab tak har app naya version install karke dobara build aur deploy na kare, users ko purana header hi milta. Teen apps matlab teen pipelines aur teen review queues.",
+    "analogy": "Naina di ne kaha: 'Teen dukaanein har mahine apna rate card chhapwa ke laminate karti hain. Rate badla toh teeno ko dobara chhapwana. Usse achha, deewar pe ek board lagao jo ek jagah se update hota hai, aur har dukaan wahi padhti hai.' Phir boli: 'Yeh hai **Module Federation**: ek app apna module expose karta hai, doosre apps use runtime pe load karte hain, bina package publish kiye.'",
+    "fix": "Header team ne header ko alag build banaya jo remoteEntry.js expose karta hai. Teeno apps ab header runtime pe CDN se load karte hain. React ko **shared singleton** rakha, taaki page pe ek hi copy chale. Banner jaisa badlaav ab ek deploy mein: sab apps tak 5 din se 15 minute. Har header change pe upgrade PRs 3 se 0.",
+    "tradeoff": "Galti: header team ne naye React version ke saath build kiya, admin app purane pe tha. Build pass hua, par admin production mein khaali screen dikhane laga, kyunki mismatch runtime pe pakda gaya. Fix: shared config mein requiredVersion, ek contract test jo teeno apps mein header load karke dekhta hai, aur header load fail ho toh simple fallback header. Cost: debugging mushkil, aur galti build pe nahi, users ke saamne dikhti hai."
+   },
+   "pause": "Header ka code ek jagah hai, par har app use build ke waqt apne andar copy kar leta hai. Ek sudhaar turant sab apps mein dikhe, iske liye kya karogi?",
+   "scoreboard": [
+    [
+     "Header change to all apps",
+     "5 days",
+     "15 min"
+    ],
+    [
+     "Upgrade PRs per change",
+     "3",
+     "0"
+    ],
+    [
+     "React copies on page",
+     "2",
+     "1"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "p",
+       "Header package",
+       "data"
+      ],
+      [
+       "a1",
+       "Customer app build",
+       "compute"
+      ],
+      [
+       "a2",
+       "Admin app build",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "p",
+       "a1"
+      ],
+      [
+       "p",
+       "a2"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "u",
+       "Browser",
+       "client"
+      ],
+      [
+       "h",
+       "Host apps",
+       "compute"
+      ],
+      [
+       "r",
+       "Header remote (CDN)",
+       "edge"
+      ],
+      [
+       "s",
+       "Shared React",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "u",
+       "h"
+      ],
+      [
+       "h",
+       "r"
+      ],
+      [
+       "h",
+       "s"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Laminated rate card",
+     "Build-time package",
+     "Badlaav ke liye har app ka rebuild"
+    ],
+    [
+     "Deewar ka board",
+     "Remote module",
+     "Runtime pe ek jagah se load"
+    ],
+    [
+     "Har dukaan wahi board padhe",
+     "Host app",
+     "Remote ko consume karta hai"
+    ],
+    [
+     "Ek hi stand",
+     "Shared singleton",
+     "Ek library ki ek copy"
+    ]
+   ],
+   "limits": "Board badalne se kisi dukaan ka kaam nahi tootta; runtime pe aaya module host se mismatch kare toh app production mein toot sakta hai.",
+   "takeaway": "Module Federation apps ko runtime pe code share karne deta hai: alag deploy, kam duplicate bundles, par version mismatch runtime pe dikhta hai.",
+   "check": {
+    "q": "Federated header naye shared library version pe bana, host purane pe hai. Yeh galti kab pakdi jaati hai?",
+    "options": [
+     "Host ke build ke waqt, TypeScript error ke saath",
+     "Runtime pe, jab browser remote load karta hai",
+     "Kabhi nahi, kyunki federation versions khud milata hai"
+    ],
+    "answer": 1,
+    "why": "Remote alag build hota hai; host ko uska code runtime pe hi milta hai, isliye mismatch wahin dikhta hai.",
+    "whyNot": [
+     "Host remote ka code compile nahi karta, toh build pass ho jaata hai.",
+     "",
+     "Shared config madad karta hai, par galat version range apne aap theek nahi hoti."
+    ]
+   },
+   "teaser": {
+    "text": "Header ek jagah se aane laga. Par rebrand ke baad app mein kesariya rang ke chhe alag shades dikh rahe hain.",
+    "next": "fsd-03-05"
+   }
+  },
+  {
+   "id": "fsd-03-05",
+   "format": 3,
+   "title": "Chhe tarah ka kesariya",
+   "frame": {
+    "problem": "Bahut log milkar screens banayein, toh poora product ek jaisa aur sabke liye usable kaise rahe?"
+   },
+   "hook": "Kulhad Labs ka rebrand hua: naya kesariya rang, naya font. Teen hafte baad founder ne app khola aur poocha, 'Yeh teen alag apps kyun lag rahe hain?' Upar se ek blind user ne email kiya ki woh order hi nahi kar pa raha. Itni gadbad kaise?",
+   "beats": {
+    "symptom": "Checkout pe button ka text kesariya background pe safed tha, dhoop mein padhna mushkil. Do screens pe date picker alag tarah se chalta. Blind user ka screen reader 'Order' button ko sirf 'button' bolta tha. App store rating 2.8 pe aa gayi.",
+    "measure": "Riya ne CSS aur components ka audit kiya. Brand colour ki 6 alag hex values, 4 date picker implementations aur 11 tarah ke button styles mile. Accessibility scan mein 63 issues: contrast ratio 2.9, jabki zarurat 4.5 ki hai, aur 17 buttons bina accessible naam ke.",
+    "cause": "Koi shared foundation nahi tha. Har feature team ne colours, spacing aur components khud likhe, aksar purani screen se copy karke. Na tokens the, na accessible defaults, na koi rule ki kaunsa component kab use ho. Isliye rebrand har copy tak nahi pahuncha aur accessibility har screen pe alag tootti.",
+    "analogy": "Bablu bhaiya ki teen branches hain. Har branch pe ek hi recipe card, ek hi kulhad size aur ek hi menu board, isliye chai har jagah same lagti hai. Naina di boli: 'Yeh hai **design system**: reusable **components**, colour aur spacing jaise **design tokens**, aur usage rules, sab ek jagah. Ek baar sahi banao, har screen ko default se sahi milta hai.'",
+    "fix": "Riya aur designer ne ek kit banaya: colour, font aur spacing ke tokens, aur Button, DatePicker, Input jaise components jinmein label, focus ring aur contrast pehle se sahi hain. Har screen ne apne custom styles hata ke kit use kiya. Brand colours 6 se 1 token, date pickers 4 se 1, accessibility issues 63 se 7, aur nayi screen ka time 5 din se 2 din.",
+    "tradeoff": "Galti: promo team ko Diwali ke liye ek chamakta badge chahiye tha jo kit mein nahi tha, toh Riya ne mana kar diya. Team ne chupke se apna CSS likh diya, aur gadbad wapas. Fix: ek contribution process, jismein nayi zarurat review hokar kit mein judti hai. Cost: kit ko ek owner, versioning aur docs chahiye; bina owner ke woh purani pad jaati hai."
+   },
+   "pause": "Har team apna rang, apna picker aur apna button khud bana rahi hai. Poore app ko ek jaisa aur accessible rakhne ke liye kya banaogi?",
+   "scoreboard": [
+    [
+     "Brand colour values",
+     "6",
+     "1 token"
+    ],
+    [
+     "Accessibility issues",
+     "63",
+     "7"
+    ],
+    [
+     "New screen build time",
+     "5 days",
+     "2 days"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "t",
+       "Feature teams",
+       "client"
+      ],
+      [
+       "c",
+       "Copied styles",
+       "warn"
+      ],
+      [
+       "s",
+       "Screens",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "c"
+      ],
+      [
+       "c",
+       "s"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "tk",
+       "Design tokens",
+       "data"
+      ],
+      [
+       "k",
+       "Component kit",
+       "compute"
+      ],
+      [
+       "s",
+       "Screens",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "tk",
+       "k"
+      ],
+      [
+       "k",
+       "s"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Ek recipe card",
+     "Design tokens",
+     "Colour, font, spacing ki ek source"
+    ],
+    [
+     "Ek kulhad size",
+     "Shared components",
+     "Accessible defaults ke saath"
+    ],
+    [
+     "Branch ka menu board",
+     "Usage rules",
+     "Kaunsa component kab"
+    ],
+    [
+     "Naya item review se",
+     "Contribution process",
+     "Kit badhe, toote nahi"
+    ]
+   ],
+   "limits": "Recipe card badalne se kal ki chai badal jaati hai; design system ka naya version har app tabhi paata hai jab woh upgrade kare.",
+   "takeaway": "Design system tokens, accessible components aur usage rules ek jagah deta hai; isse UI consistent aur accessible by default rehta hai, par owner chahiye.",
+   "check": {
+    "q": "Kit mein ek component nahi hai jo product ko sach mein chahiye. Sabse sahi kadam?",
+    "options": [
+     "Contribution process se review karke kit mein jodo",
+     "Mana kar do; kit mein nahi toh feature bhi nahi",
+     "Team ko apna CSS likhne do, kit ko baad mein dekhenge"
+    ],
+    "answer": 0,
+    "why": "Contribution process asli zarurat poori karta hai aur consistency bhi bachata hai.",
+    "whyNot": [
+     "",
+     "Rigid kit product ko rokta hai aur teams chupke se bypass karti hain.",
+     "Har team ka apna CSS wahi bikhri hui gadbad wapas laata hai."
+    ]
+   },
+   "teaser": {
+    "text": "Kit ban gaya. Par designer 'card' bolti hai toh Riya kuch aur samajhti hai. Do din ka kaam ek shabd pe bekaar.",
+    "next": "fsd-03-06"
+   }
+  },
+  {
+   "id": "fsd-03-06",
+   "format": 3,
+   "title": "Card bola toh kaunsa card?",
+   "frame": {
+    "problem": "Design aur code mein UI ke tukdon ka koi saajha naam na ho, toh kaam kaise bigadta hai?"
+   },
+   "hook": "Kulhad Labs ki designer ne bola, 'Menu card ka padding badha do.' Riya ne har chai ka product card badal diya. Designer ka matlab tha poora menu section. Do din ka kaam bekaar gaya. Ek hi shabd pe do log alag cheez kyun samajh rahe the?",
+   "beats": {
+    "symptom": "Is mahine 7 tickets 'galat cheez badal di' ki wajah se reopen hue. Har nayi screen ke liye designer poora naya mockup bhejti aur Riya poora naya component likhti, chahe usmein wahi button aur wahi search box ho. Ek simple offers page mein 4 din lag gaye.",
+    "measure": "Riya ne design file aur code dono ki list banayi. Design mein 'card' naam ke 12 alag elements the, code mein 9 alag Card components. Sirf 30% UI pieces kisi doosri screen pe dobara use hote the; baaki ek hi jagah ke liye bane the.",
+    "cause": "Team ke paas UI ke tukdon ke liye koi shared vocabulary aur hierarchy nahi thi. Har screen ek bada akhand block bani, chhote reusable pieces mein nahi tooti. Isliye 'card' kisi ke liye ek chhota element tha aur kisi ke liye poora section, aur reuse lagbhag nahi hota tha.",
+    "analogy": "Naina di ne rasoi ka example liya: 'Masala aur sabzi alag cheez hain; unse tadka banta hai, tadke se daal, aur daal-chawal-roti se thali. Har level ka naam pata ho toh koi galat cheez nahi badalta.' Phir boli: 'Yeh hai **Atomic Design**: **atoms** jaise button aur input, **molecules** jaise search box, **organisms** jaise menu section, phir templates aur pages.'",
+    "fix": "Riya aur designer ne ek list banayi: atoms jaise Button, PriceTag aur Input; molecules jaise SearchBox aur QtyStepper; organisms jaise MenuSection. Mockup aur repo, dono jagah yahi naam rakhe. Nayi screen ab inhi tukdon ko jod ke banti hai. Reopen tickets 7 se 1 per mahina, reused pieces 30% se 75%, offers jaisa page 4 din se 1.5 din.",
+    "tradeoff": "Galti: team ne do ghante bahas ki ki ProductCard molecule hai ya organism. Koi user isse tez nahi hua. Naina di ne kaha: levels ek soch hain, kanoon nahi; jo naam team samjhe aur reuse badhe, wahi rakho. Cost: har app pe paanch level fit nahi hote, aur classification pe time zaaya ho sakta hai."
+   },
+   "pause": "Design aur code dono mein tukdon ke naam aur size ka koi saajha dhaancha nahi hai. Dono ko ek bhasha mein laane ke liye kya karogi?",
+   "scoreboard": [
+    [
+     "Reopened tickets/month",
+     "7",
+     "1"
+    ],
+    [
+     "Reused UI pieces",
+     "30%",
+     "75%"
+    ],
+    [
+     "Offers-type page",
+     "4 days",
+     "1.5 days"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "d",
+       "Design file",
+       "client"
+      ],
+      [
+       "b",
+       "One-off screen blocks",
+       "warn"
+      ],
+      [
+       "p",
+       "Pages",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "d",
+       "b"
+      ],
+      [
+       "b",
+       "p"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "a",
+       "Atoms",
+       "data"
+      ],
+      [
+       "m",
+       "Molecules",
+       "data"
+      ],
+      [
+       "o",
+       "Organisms",
+       "compute"
+      ],
+      [
+       "t",
+       "Templates",
+       "compute"
+      ],
+      [
+       "p",
+       "Pages",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "a",
+       "m"
+      ],
+      [
+       "m",
+       "o"
+      ],
+      [
+       "o",
+       "t"
+      ],
+      [
+       "t",
+       "p"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Masala, sabzi",
+     "Atoms",
+     "Sabse chhote UI tukde"
+    ],
+    [
+     "Tadka",
+     "Molecules",
+     "Kuch atoms ka chhota group"
+    ],
+    [
+     "Daal",
+     "Organisms",
+     "Screen ka bada section"
+    ],
+    [
+     "Thali",
+     "Templates aur pages",
+     "Poori screen ka dhaancha aur asli data"
+    ]
+   ],
+   "limits": "Rasoi mein tadka hamesha tadka hai; UI mein ek tukda kis level ka hai, yeh aksar raay ki baat hoti hai, isliye levels ko guide maano, niyam nahi.",
+   "takeaway": "Atomic Design atoms se pages tak ek saajha vocabulary deta hai; chhote, composable tukde banao, par classification pe bahas mat karo.",
+   "check": {
+    "q": "Team do ghante se bahas kar rahi hai ki ek card molecule hai ya organism. Kya karna chahiye?",
+    "options": [
+     "Jo naam team samjhe, wahi rakho aur aage badho",
+     "Jab tak sab sahmat na hon, component mat banao",
+     "Levels chhod ke har screen ek bada component"
+    ],
+    "answer": 0,
+    "why": "Levels ek shared language hain; inka maqsad reuse aur samajh hai, perfect classification nahi.",
+    "whyNot": [
+     "",
+     "Bahas mein atakna wahi time zaaya karta hai jo is approach ki jaani maani kamzori hai.",
+     "Bade one-off components wahi purani reuse ki problem wapas laate hain."
+    ]
+   },
+   "teaser": {
+    "text": "Naam saaf ho gaye. Par 'schedule order' feature ka code gyarah folders mein bikhra hai, aur ek PR mein 38 files badal gayi.",
+    "next": "fsd-03-07"
+   }
+  },
+  {
+   "id": "fsd-03-07",
+   "format": 3,
+   "title": "Ek feature, gyarah folder",
+   "frame": {
+    "problem": "Code sirf technical type ke hisaab se jamaaya ho, toh ek product badlaav kitni jagah failta hai?"
+   },
+   "hook": "Kulhad Labs ko 'schedule order' chahiye tha: subah 8 baje ki chai raat ko book karo. Riya ko laga do din ka kaam hai. Ek hafte baad bhi PR adhoora tha, aur reviewer pooch raha tha ki yeh file kyun badli. Itna bikhra kyun?",
+   "beats": {
+    "symptom": "PR mein 38 files badli. Reviewer ne do din liye kyunki samajh nahi aa raha tha kaunsa change schedule order ka hai aur kaunsa kisi aur ka. Merge ke baad wallet screen toot gayi, kyunki ek shared hook badla tha.",
+    "measure": "Riya ne folders gine. Schedule order ka code 11 folders mein tha: components, hooks, utils, services, store, types, constants aur aur bhi. hooks folder mein 140 files thi, kisi ka owner pata nahi. Pichhle mahine 60% bugs ek feature ke change se doosre feature mein aaye the.",
+    "cause": "Folders sirf technical layer ke hisaab se bane the: saare components ek jagah, saare hooks ek jagah. Ek feature ka UI, state aur API call alag-alag folders mein the, aur un folders ko har feature share karta tha. Isliye ek feature ka change doosre ke code se takrata aur ownership kisi ki nahi thi.",
+    "analogy": "Naina di ne shaadi ki rasoi ka example diya: 'Saare bartan ek kamre mein, saari sabzi doosre mein, saare masale teesre mein, toh har dish banane wala teeno kamron mein bhaagega. Har station pe uski dish ka poora saaman rakho.' Phir boli: 'Yeh hai **feature-based architecture**: code product feature ke hisaab se, aur har feature apna UI, state aur data access ek boundary ke andar rakhe.'",
+    "fix": "Riya ne features/schedule-order folder banaya jismein uske components, hooks, API calls aur state sab hain, aur ek **public index** jo sirf zaroori cheezein export karta hai. Baaki features ne bhi yahi kiya. Agla change sirf 6 files mein hua, review do din se 3 ghante, aur cross-feature bugs 60% se 15%.",
+    "tradeoff": "Galti: wallet aur schedule order dono ne apna date formatter likh liya, aur dono alag time dikhane lage. Fix: sach mein shared cheezein ek shared folder mein, aur ek lint rule jo features ko ek doosre ki andar wali files import karne se rokta hai. Cost: kya shared hai aur kya feature ka, yeh baar-baar decide karna padta hai."
+   },
+   "pause": "Ek product feature ka code gyarah technical folders mein bikhra hai aur har folder sabka hai. Code ko kaise jamaogi taaki badlaav ek jagah rahe?",
+   "scoreboard": [
+    [
+     "Files touched per feature",
+     "38",
+     "6"
+    ],
+    [
+     "Review time",
+     "2 days",
+     "3 hours"
+    ],
+    [
+     "Cross-feature bugs",
+     "60%",
+     "15%"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "f",
+       "Schedule order",
+       "client"
+      ],
+      [
+       "c",
+       "components/",
+       "warn"
+      ],
+      [
+       "h",
+       "hooks/",
+       "warn"
+      ],
+      [
+       "s",
+       "services/",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "f",
+       "c"
+      ],
+      [
+       "f",
+       "h"
+      ],
+      [
+       "f",
+       "s"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "f",
+       "Schedule order",
+       "client"
+      ],
+      [
+       "fs",
+       "features/schedule-order",
+       "compute"
+      ],
+      [
+       "sh",
+       "shared/",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "f",
+       "fs"
+      ],
+      [
+       "fs",
+       "sh"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Har dish ka station",
+     "Feature folder",
+     "Feature ka UI, state, API ek jagah"
+    ],
+    [
+     "Station ka counter",
+     "Public index",
+     "Bahar sirf zaroori exports"
+    ],
+    [
+     "Common masala rack",
+     "shared/",
+     "Sach mein saajha code"
+    ],
+    [
+     "Doosre station se mat uthao",
+     "Import rule",
+     "Cross-feature imports pe rok"
+    ]
+   ],
+   "limits": "Rasoi ke station kabhi milkar ek dish nahi banate; features ek doosre pe nirbhar hote hain, isliye unke beech ke rishte public API se tay karne padte hain.",
+   "takeaway": "Code ko feature ke hisaab se rakho: har feature ka UI, state aur data ek boundary mein, aur shared code ka saaf ghar.",
+   "check": {
+    "q": "Do features ko ek hi date formatter chahiye. Feature-based setup mein woh kahan jaaye?",
+    "options": [
+     "Dono features mein apni-apni copy, taaki woh azaad rahein",
+     "Shared folder mein, jise dono public import se lein",
+     "Pehle feature mein; doosra uski andar wali file import kare"
+    ],
+    "answer": 1,
+    "why": "Sach mein saajha code ek shared ghar mein jaata hai; features usse public API se use karte hain.",
+    "whyNot": [
+     "Copies alag-alag behave karne lagti hain, jaise yahan alag time dikha.",
+     "",
+     "Feature ki andar wali file import karna boundary todta hai aur coupling badhata hai."
+    ]
+   },
+   "teaser": {
+    "text": "Features alag ho gaye. Par 'Order' shabd ka matlab cart, kitchen aur billing ke liye alag hai, aur ek field ne kitchen screen tod di.",
+    "next": "fsd-03-08"
+   }
+  },
+  {
+   "id": "fsd-03-08",
+   "format": 3,
+   "title": "Ek 'Order', teen matlab",
+   "frame": {
+    "problem": "Business ke alag hisse ek hi shabd ko alag tarah samjhein, toh code ka model kaise bane?"
+   },
+   "hook": "Billing team ne invoice ke liye Order type mein GST field jodi. Agle din Kulhad Labs ki kitchen screen pe naye orders gayab hone lage, aur subah ki rush mein 40 orders late gaye. Billing ka chhota sa change kitchen tak kaise pahuncha?",
+   "beats": {
+    "symptom": "Kitchen staff ne bola ki screen pe naye orders aate hi nahi. Customers ko 25 minute intezaar, refunds ki line. Riya ne revert kiya toh kitchen theek ho gaya, par billing ka invoice phir galat.",
+    "measure": "Riya ne Order type khola: 54 fields, aur use 9 modules import karte the. Kitchen ko sirf 7 fields chahiye the, billing ko 18. Kitchen ka filter ek naye required field pe atak raha tha jo billing ne joda tha.",
+    "cause": "Poore frontend mein ek shared Order model tha. Cart ke liye order matlab items, kitchen ke liye banane ki ticket, billing ke liye tax aur invoice. Teeno ki zarurat ek type mein thoonsi thi, toh ek context ka badlaav baaki sab ke code aur filters ko tod deta.",
+    "analogy": "Naina di boli: 'Shaadi mein halwai ke liye order matlab kitni degchi, tent wale ke liye kitni kursiyan, aur accountant ke liye bill. Shabd ek, matlab teen, aur har koi apni diary rakhta hai.' Phir boli: 'Yeh hai **Domain-Driven Design**: **bounded contexts**, har context ka apna model aur apni **ubiquitous language**, jo business wale logon ki bhasha se milti hai.'",
+    "fix": "Riya ne teen modules banaye: cart, kitchen aur billing. Har ek ka apna chhota type: KitchenTicket mein 7 fields, Invoice mein 18. API response ko har module ki boundary pe ek **mapper** apne model mein badalta hai. Team ne ek glossary likhi jo product aur code mein same shabd rakhti hai. Billing changes se kitchen bugs 5 per mahine se 0, aur shared Order imports 9 modules se 0.",
+    "tradeoff": "Galti: Riya ne settings page pe bhi contexts, mappers aur glossary laga diye, jahan sirf teen fields ka form tha. Code teen guna bada, fayda zero. Fix: yeh tareeka wahan lagao jahan business logic ulajh raha ho; simple CRUD ko simple rakho. Cost: domain experts se lagatar baat karni padti hai, warna boundaries galat jagah khinchti hain."
+   },
+   "pause": "Ek hi Order object ko teen alag hisse apne-apne tareeke se maan rahe hain. Code ko business ke hisaab se kaise baantogi?",
+   "scoreboard": [
+    [
+     "Kitchen bugs from billing changes",
+     "5/month",
+     "0"
+    ],
+    [
+     "Modules importing shared Order",
+     "9",
+     "0"
+    ],
+    [
+     "Fields in kitchen model",
+     "54",
+     "7"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "k",
+       "Kitchen",
+       "client"
+      ],
+      [
+       "b",
+       "Billing",
+       "client"
+      ],
+      [
+       "o",
+       "Order type (54 fields)",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "k",
+       "o"
+      ],
+      [
+       "b",
+       "o"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "api",
+       "Order API",
+       "data"
+      ],
+      [
+       "m1",
+       "Kitchen mapper",
+       "compute"
+      ],
+      [
+       "m2",
+       "Billing mapper",
+       "compute"
+      ],
+      [
+       "k",
+       "KitchenTicket",
+       "client"
+      ],
+      [
+       "i",
+       "Invoice",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "api",
+       "m1"
+      ],
+      [
+       "api",
+       "m2"
+      ],
+      [
+       "m1",
+       "k"
+      ],
+      [
+       "m2",
+       "i"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Halwai, tent, accountant",
+     "Bounded contexts",
+     "Har domain ka apna model"
+    ],
+    [
+     "Har vibhag ki diary",
+     "Context ka model",
+     "Sirf wahi fields jo chahiye"
+    ],
+    [
+     "Sabki samajh wala shabd",
+     "Ubiquitous language",
+     "Product aur code mein ek bhasha"
+    ],
+    [
+     "Diary mein utaarna",
+     "Mapper",
+     "Boundary pe data ko apne model mein badalna"
+    ]
+   ],
+   "limits": "Shaadi ke vibhag ek din baad bikhar jaate hain; software ke contexts saalon chalte hain, isliye unki boundaries business ke saath dobara jaanchni padti hain.",
+   "takeaway": "DDD frontend modules ko business domains se jodta hai: bounded contexts, har context ka model aur saajha bhasha. Simple CRUD pe yeh overkill hai.",
+   "check": {
+    "q": "Teen fields wala ek settings form hai. Uspe DDD ke contexts aur mappers lagane chahiye?",
+    "options": [
+     "Haan, consistency ke liye har jagah same pattern ho",
+     "Nahi, simple CRUD pe yeh bhaari hai, simple rakho",
+     "Haan, warna baad mein migrate karna namumkin hoga"
+    ],
+    "answer": 1,
+    "why": "DDD wahan fayda deta hai jahan domain logic ulajhta hai; chhote CRUD pe sirf code badhta hai.",
+    "whyNot": [
+     "Har jagah ek pattern ka matlab chhoti cheezon pe bhi bhaari overhead.",
+     "",
+     "Simple code ko zarurat padne pe badalna aasaan hai; pehle se bojh lena zaroori nahi."
+    ]
+   },
+   "teaser": {
+    "text": "Domains saaf ho gaye. Par price formatter ka ek line ka fix chaar PRs se guzar raha hai, aur ek app pe bug ab bhi hai.",
+    "next": "fsd-03-09"
+   }
+  },
+  {
+   "id": "fsd-03-09",
+   "format": 3,
+   "title": "Chaar PR, ek paise ka bug",
+   "frame": {
+    "problem": "Saajha library aur use karne wale apps alag-alag ghar mein rahein, toh ek badlaav kitna mehenga padta hai?"
+   },
+   "hook": "Price mein paise round hone ka bug tha: ₹19.50 ki chai ₹20 dikh rahi thi. Riya ne shared formatter mein ek line badli. Par teen apps tak fix pahunchane mein chaar PR aur ek hafta laga, aur ek app pe bug ab bhi tha. Kyun?",
+   "beats": {
+    "symptom": "Customers ne shikayat ki ki cart aur bill mein alag amount dikhta hai. Ek hafte mein 212 refund requests. Admin app sahi tha, customer app galat, aur partner app ki kuch screens sahi, kuch galat.",
+    "measure": "Riya ne dependency versions dekhe. Shared library apne alag repo mein thi, aur teen apps uske teen alag versions pe the: 2.3, 2.7 aur 3.0. Ek line ke fix ke liye 4 PR, 3 review aur 4 pipelines lagi; median 6 din.",
+    "cause": "Library aur apps alag repositories mein the. Library ka change publish hota, phir har app ko alag PR se upgrade karna padta. Koi app upgrade bhool jaaye toh woh purane version pe reh jaata. Ek change ko uske saare users ke saath ek saath test karne ka koi tareeka nahi tha.",
+    "analogy": "Bablu bhaiya ka saara stock ek godown mein hai: patti, cheeni, kulhad, sab ek register mein. Supplier badla toh ek hi baar register mein likha, aur teeno tapriyon tak pahunch gaya. Naina di boli: 'Yeh hai **monorepo**: saare apps aur shared packages ek repository mein, ek CI graph ke saath.'",
+    "fix": "Riya ne teeno apps aur shared library ko ek repository mein **workspaces** ke saath rakha. Ab formatter ka fix aur teeno apps ke tests ek hi PR mein jaate hain, aur sab apps hamesha library ka current code use karte hain. CI sirf **affected packages** build karta hai, **build cache** ke saath. Fix ka time 6 din se ek din, versions 3 se 1.",
+    "tradeoff": "Galti: pehle hafte CI har PR pe sab kuch build karta tha, 9 minute se 47 minute. Fix: affected-only builds aur remote cache, wapas 8 minute. Cost: tooling seekhni padti hai, aur sab code ek jagah hai toh ownership ke liye CODEOWNERS jaisa rule chahiye, warna koi bhi kuch bhi badal deta hai."
+   },
+   "pause": "Ek line ka sudhaar chaar jagah review aur release maangta hai, aur apps alag versions pe atke hain. Is setup ko kaise badlogi?",
+   "scoreboard": [
+    [
+     "Library versions in use",
+     "3",
+     "1"
+    ],
+    [
+     "Time to ship a lib fix",
+     "6 days",
+     "1 day"
+    ],
+    [
+     "CI time per PR",
+     "47 min",
+     "8 min"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "l",
+       "UI lib repo",
+       "data"
+      ],
+      [
+       "a1",
+       "Customer app repo",
+       "warn"
+      ],
+      [
+       "a2",
+       "Admin app repo",
+       "compute"
+      ],
+      [
+       "a3",
+       "Partner app repo",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "l",
+       "a1"
+      ],
+      [
+       "l",
+       "a2"
+      ],
+      [
+       "l",
+       "a3"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "pr",
+       "One PR",
+       "client"
+      ],
+      [
+       "m",
+       "Monorepo",
+       "compute"
+      ],
+      [
+       "ci",
+       "Affected-only CI",
+       "edge"
+      ],
+      [
+       "c",
+       "Build cache",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "pr",
+       "m"
+      ],
+      [
+       "m",
+       "ci"
+      ],
+      [
+       "ci",
+       "c"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Ek godown",
+     "Monorepo",
+     "Saare apps aur packages ek repo mein"
+    ],
+    [
+     "Ek register",
+     "Workspaces",
+     "Packages ek doosre ka current code use karein"
+    ],
+    [
+     "Sirf badla shelf ginna",
+     "Affected-only CI",
+     "Sirf asar wale packages build"
+    ],
+    [
+     "Pichhli ginti yaad",
+     "Build cache",
+     "Same input ka output dobara nahi banana"
+    ]
+   ],
+   "limits": "Godown mein sab dikhta hai par sab chhoo nahi sakte; monorepo mein bina CODEOWNERS ke koi bhi kisi ka code badal sakta hai.",
+   "takeaway": "Monorepo ek change se library aur uske saare users update karta hai; tez rakhne ke liye affected-only CI aur build caching zaroori hai.",
+   "check": {
+    "q": "Monorepo mein har PR pe CI 47 minute le raha hai. Sabse pehle kya karoge?",
+    "options": [
+     "Sirf affected packages build karo, cache ke saath",
+     "Repos wapas alag kar do taaki har CI chhota ho",
+     "Tests band karo, production mein dekh lenge"
+    ],
+    "answer": 0,
+    "why": "Affected-only builds aur cache monorepo ko tez rakhte hain, uske fayde ganvaye bina.",
+    "whyNot": [
+     "",
+     "Split karne se wahi versions aur chaar PRs wali dikkat wapas aati hai.",
+     "Tests hatana bugs ko users tak bhejta hai; speed ka sahi ilaaj nahi."
+    ]
+   },
+   "teaser": {
+    "text": "Monorepo mein sab sahi. Par doosri team ka UI package weekend pe chhota sa update laya, aur Monday ko 'Confirm order' popup khulna band.",
+    "next": "fsd-03-10"
+   }
+  },
+  {
+   "id": "fsd-03-10",
+   "format": 3,
+   "title": "Chhota update, toota checkout",
+   "frame": {
+    "problem": "Kai apps ek saajha UI package pe tike hon, toh uska update bina jhatke kaise jaaye?"
+   },
+   "hook": "Shukravaar shaam Kulhad Labs ke UI package ka naya version nikla. Somvaar subah customer app ka 'Confirm order' popup khulta hi nahi tha. Kisi ne app ka code chhua bhi nahi tha. Phir toota kaise?",
+   "beats": {
+    "symptom": "Subah 10 se 11 ke beech 340 users ne order adhoora chhoda. Support pe screenshots aaye: button dabao, kuch nahi hota. Partner app mein bhi ek popup ka close button gayab tha.",
+    "measure": "Riya ne lockfile ka diff dekha. Package ki caret range ki wajah se weekend build mein 4.3 aa gaya tha, pehle 4.2 tha. Changelog khaali tha. Code diff mein Modal ka prop isOpen badal ke open ho gaya tha, aur yeh prop 23 jagah use hota tha.",
+    "cause": "Library ne breaking change, yaani prop ka naam badalna, ek minor version mein publish kiya. Apps caret range use karti thi, toh naya build use apne aap utha laya. Na changelog tha, na koi warning, na koi test jo app ke andar popup khol ke dekhe.",
+    "analogy": "Naina di boli: 'Kulhad ka size badla aur dukaanon ko bataya nahi, toh unke stand mein fit nahi hoga. Size badlo toh naya model number do, pehle se batao, aur purana kuch mahine chalne do.' Phir boli: 'Shared library mein yeh hai **semantic versioning**: breaking change sirf **major version** mein, saath mein changelog aur migration path.'",
+    "fix": "Riya ne release policy likhi: breaking change sirf major version mein. Ek release tak purana isOpen chalta raha par console mein **deprecation warning** deta tha, saath mein ek **codemod** jo props apne aap badalta hai. Library ke CI mein har component ke **visual regression tests** jode. Agle chhe mahine mein upgrade se toote apps 3 se 0, aur upgrade ke din order drop 340 se 0.",
+    "tradeoff": "Galti: ab har chhoti cheez major version ban gayi, aur apps v5, v6, v7 pe bikhar gaye. Teams ne upgrade karna hi chhod diya. Fix: breaking changes ko jod ke saal mein do baar major, aur sirf current aur ek pichhla major support. Cost: release discipline, aur purane versions ke liye security fixes."
+   },
+   "pause": "Package ne chupchaap ek prop ka naam badla aur range ne use apne aap andar le liya. Agli baar aisa na ho, iske liye kya niyam banaogi?",
+   "scoreboard": [
+    [
+     "Apps broken by upgrades",
+     "3",
+     "0"
+    ],
+    [
+     "Orders dropped on upgrade day",
+     "340",
+     "0"
+    ],
+    [
+     "Majors supported",
+     "Unclear",
+     "Current + 1"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "l",
+       "UI package 4.3",
+       "warn"
+      ],
+      [
+       "r",
+       "Caret range",
+       "edge"
+      ],
+      [
+       "a",
+       "Customer app",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "l",
+       "r"
+      ],
+      [
+       "r",
+       "a"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "l",
+       "UI package",
+       "data"
+      ],
+      [
+       "v",
+       "Visual tests + semver",
+       "security"
+      ],
+      [
+       "d",
+       "Deprecation + codemod",
+       "compute"
+      ],
+      [
+       "a",
+       "Customer app",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "l",
+       "v"
+      ],
+      [
+       "v",
+       "d"
+      ],
+      [
+       "d",
+       "a"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Naya model number",
+     "Major version",
+     "Breaking change ka saaf signal"
+    ],
+    [
+     "Pehle se batana",
+     "Deprecation warning",
+     "Purana API ek release tak, chetavni ke saath"
+    ],
+    [
+     "Stand khud badalne wala auzaar",
+     "Codemod",
+     "Consumer code apne aap update"
+    ],
+    [
+     "Purana model kuch mahine",
+     "Support policy",
+     "Current aur ek pichhla major"
+    ]
+   ],
+   "limits": "Dukaan naya kulhad dekh ke turant samajh jaati hai; app ko breaking change tabhi dikhta hai jab koi test us component ko chalaye.",
+   "takeaway": "Shared library semver maane: breaking change sirf major mein, pehle deprecation, codemod aur visual tests; aur support policy saaf ho.",
+   "check": {
+    "q": "Shared library ko ek prop ka naam badalna hai. Sahi tareeka kaunsa hai?",
+    "options": [
+     "Minor version mein badlo, changelog mein likh do",
+     "Major version mein, pehle deprecation aur codemod",
+     "Naam kabhi mat badlo, naya component bana do"
+    ],
+    "answer": 1,
+    "why": "Breaking change major version mein jaata hai; deprecation aur codemod consumers ko aasaan upgrade dete hain.",
+    "whyNot": [
+     "Caret range minor apne aap utha leti hai, toh apps chupchaap toot jaati hain.",
+     "",
+     "Har naam ke liye naya component library ko duplicates se bhar deta hai."
+    ]
+   },
+   "teaser": {
+    "text": "Upgrade surakshit hue. Par menu page phir bhi bhaari ho raha hai: ek date format ke liye 72 KB ki library aayi hai, aur kisi ko yaad nahi kisne jodi.",
+    "next": "fsd-03-11"
+   }
+  },
+  {
+   "id": "fsd-03-11",
+   "format": 3,
+   "title": "Ek function ke liye 72 KB",
+   "frame": {
+    "problem": "Har nayi library muft lagti hai, toh uski asli keemat kab aur kaise dikhti hai?"
+   },
+   "hook": "Kulhad Labs ka menu page saste phones pe 6 second mein khulta tha. Riya ka naya code sirf 3 KB ka tha. Phir bhi har mahine bundle badhta ja raha tha. Jo code kisi ne likha hi nahi, woh aa kahan se raha tha?",
+   "beats": {
+    "symptom": "Bundle teen mahine mein 410 KB se 690 KB ho gaya. Saste phones pe menu tap karne ke baad screen 2 second jam rehti. Ek din fresh install pe build fail hua, jabki Riya ke laptop pe sab chal raha tha.",
+    "measure": "Riya ne bundle analyzer chalaya. Ek date library 72 KB ki thi, saare 130 locales ke saath, sirf ek date format karne ke liye. Chart library ke do versions bundle mein the, 5.1 aur 6.0. Aur lockfile repo mein commit hi nahi tha, isliye CI har baar naye patch versions utha leta.",
+    "cause": "Har library 'bas ek function' ke liye jodi gayi thi, bina size dekhe. Do features ne chart library ke alag versions maange, toh dono bundle mein aa gaye. Lockfile commit na hone se har install naye minor ya patch versions laata, isliye build reproducible nahi tha.",
+    "analogy": "Bablu bhaiya ne ek baar elaichi ke liye poora masala dabba khareed liya, aadha kharab ho gaya. Ab woh har cheez register mein likhte hain: kya liya, kitne ka, kis supplier se. Naina di boli: 'Yeh hai **dependency management**: har package ek keemat hai, bytes, risk aur upgrade ka kaam. Version pin karo, duplicates hatao, soch ke jodo.'",
+    "fix": "Riya ne lockfile commit kiya aur CI mein clean install lagaya. Date ke liye platform ka Intl.DateTimeFormat use kiya aur library hatayi. Chart library ko ek version pe **dedupe** kiya. Har PR pe **size budget** check laga: 450 KB se upar fail. Bundle 690 se 430 KB, tap ke baad jam 2 second se 0.6 second, aur 'mere laptop pe chalta hai' wale builds khatam.",
+    "tradeoff": "Galti: Riya ne sab kuch pin karke ek saal tak koi update nahi kiya. Phir ek security fix aaya, aur upgrade mein 14 major bumps saath aaye; do hafte lage. Fix: har hafte chhote updates ka ek bot PR, tests ke saath. Cost: har update kuch tod sakta hai, aur peer dependency warnings dhyan se padhni padti hain."
+   },
+   "pause": "Bundle ka bada hissa aisi libraries ka hai jo kisi ne soch ke nahi jodi, aur build har install pe alag versions utha raha hai. Pehle kya karogi?",
+   "scoreboard": [
+    [
+     "Bundle size",
+     "690 KB",
+     "430 KB"
+    ],
+    [
+     "Freeze after tap",
+     "2 s",
+     "0.6 s"
+    ],
+    [
+     "Chart library copies",
+     "2",
+     "1"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "a",
+       "App code",
+       "compute"
+      ],
+      [
+       "d",
+       "Date lib 72 KB",
+       "warn"
+      ],
+      [
+       "c",
+       "2 chart versions",
+       "warn"
+      ],
+      [
+       "b",
+       "Bundle 690 KB",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "c"
+      ],
+      [
+       "d",
+       "b"
+      ],
+      [
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "a",
+       "App code",
+       "compute"
+      ],
+      [
+       "l",
+       "Lockfile + dedupe",
+       "security"
+      ],
+      [
+       "s",
+       "Size budget check",
+       "edge"
+      ],
+      [
+       "b",
+       "Bundle 430 KB",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "a",
+       "l"
+      ],
+      [
+       "l",
+       "s"
+      ],
+      [
+       "s",
+       "b"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Ek elaichi ke liye masala dabba",
+     "Heavy dependency",
+     "Chhote kaam ke liye bada package"
+    ],
+    [
+     "Register",
+     "Lockfile",
+     "Har install mein same versions"
+    ],
+    [
+     "Ek hi cheez do baar",
+     "Dedupe",
+     "Ek package ka ek version"
+    ],
+    [
+     "Kharche ki seema",
+     "Size budget",
+     "Bundle limit paar ho toh build fail"
+    ]
+   ],
+   "limits": "Kharab masala dikh jaata hai; ek bura ya bhaari package chupchaap bundle mein baitha rehta hai jab tak koi analyzer na chalaye.",
+   "takeaway": "Har dependency bytes, risk aur upgrade ka kaam hai: lockfile commit karo, duplicates hatao, size budget rakho, chhote updates regular karo.",
+   "check": {
+    "q": "CI har run mein dependencies ke alag patch versions utha leta hai. Pehla kaam?",
+    "options": [
+     "Har library ko latest pe rakho taaki bugs jaldi fix hon",
+     "Lockfile commit karo aur CI mein clean install chalao",
+     "Saare packages ka code copy karke repo mein rakh lo"
+    ],
+    "answer": 1,
+    "why": "Lockfile har install mein exact versions deta hai, toh build reproducible hota hai.",
+    "whyNot": [
+     "Hamesha latest lena hi yahan ki samasya hai; versions bina review ke badalte hain.",
+     "",
+     "Vendoring updates aur security fixes ko aur mushkil bana deta hai."
+    ]
+   },
+   "teaser": {
+    "text": "Bundle halka hua. Par ab har partner cafe apni farmaish laata hai, aur checkout mein 87 jagah if-else shartein jam gayi hain.",
+    "next": "fsd-03-12"
+   }
+  },
+  {
+   "id": "fsd-03-12",
+   "format": 3,
+   "title": "Har cafe ki apni farmaish",
+   "frame": {
+    "problem": "Core app ko chhue bina naye optional features kaise judein, jab har customer kuch naya maange?"
+   },
+   "hook": "Kulhad Labs ab doosre cafes ko bhi apna ordering app deta tha. Ek cafe ko loyalty points chahiye the, doosre ko local delivery wale ka integration, teesre ko alag bill. Har farmaish ke baad checkout mein kuch toot jaata. Riya ka code kab tak sehta?",
+   "beats": {
+    "symptom": "Checkout file 2,300 lines ki ho gayi. Pichhle mahine ek cafe ke bill wale change ne baaki 11 cafes ka checkout 3 ghante ke liye tod diya. Naye cafe ko onboard karne mein 5 hafte lag rahe the.",
+    "measure": "Riya ne code mein cafe-specific shartein gini: 87 jagah if (cafeId === ...) checks. Har naye cafe ke saath 12 se 15 aur jud jaate. Main code ke 40% commits kisi ek cafe ke liye the.",
+    "cause": "Main flow aur customisation ke beech koi seam nahi thi. Har cafe ka feature checkout ke andar if-else bana ke likha gaya, toh core code har customer ka bojh dhota tha. Ek cafe ka change shared flow ko badalta aur baaki sab cafes ke liye risk ban jaata.",
+    "analogy": "Bablu bhaiya ki tapri pe ek extension board hai. Naya toaster ho ya fridge, bas plug kar do; deewar ki wiring kabhi nahi khulti. Naina di boli: 'Yeh hai **plugin architecture**: core kuch extension points deta hai, features unme plug hote hain, core ko edit kiye bina.'",
+    "fix": "Riya ne core mein teen **extension points** banaye: cart mein extra line dikhana, payment se pehle ek step, aur bill ka format. Ek **plugin API** bana jismein har plugin register hota hai. Loyalty, delivery aur bill format alag plugins bane, sirf unhi cafes ke liye on. Core se cafe checks 87 se 0, onboarding 5 hafte se 4 din.",
+    "tradeoff": "Galti: Riya ne core mein ek hook ka naam badla, aur do cafes ke plugins chupchaap band ho gaye. Plugin API ab ek contract hai: use version karo aur purana naam ek release tak chalne do. Doosri cost: bahar ka likha plugin poore app ki permissions ke saath chalega, isliye untrusted plugins ko iframe sandbox aur limited permissions mein chalao."
+   },
+   "pause": "Har cafe ki zarurat seedha main checkout ke andar shartein bana ke ghusaayi ja rahi hai. Main code ko chhota aur stable rakhne ke liye kya design karogi?",
+   "scoreboard": [
+    [
+     "Cafe-specific checks in core",
+     "87",
+     "0"
+    ],
+    [
+     "New cafe onboarding",
+     "5 weeks",
+     "4 days"
+    ],
+    [
+     "Cafes broken by one cafe's change",
+     "11",
+     "0"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "c",
+       "Cafes",
+       "client"
+      ],
+      [
+       "k",
+       "Checkout (if-else)",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "c",
+       "k"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "c",
+       "Cafes",
+       "client"
+      ],
+      [
+       "core",
+       "Core checkout",
+       "compute"
+      ],
+      [
+       "api",
+       "Plugin API",
+       "edge"
+      ],
+      [
+       "p1",
+       "Loyalty plugin",
+       "compute"
+      ],
+      [
+       "p2",
+       "Bill plugin",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "c",
+       "core"
+      ],
+      [
+       "core",
+       "api"
+      ],
+      [
+       "api",
+       "p1"
+      ],
+      [
+       "api",
+       "p2"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Extension board",
+     "Extension points",
+     "Core mein tay jagah jahan features judte hain"
+    ],
+    [
+     "Plug ka shape",
+     "Plugin API",
+     "Plugins aur core ka contract"
+    ],
+    [
+     "Naya appliance",
+     "Plugin",
+     "Core ko chhue bina naya feature"
+    ],
+    [
+     "Fuse aur alag socket",
+     "Sandbox + permissions",
+     "Untrusted code ki seema"
+    ]
+   ],
+   "limits": "Extension board ka socket kabhi nahi badalta; plugin API badalti hai, aur har badlaav plugins ke saath ek contract ki tarah sambhalna padta hai.",
+   "takeaway": "Plugin architecture core ko chhota rakhta hai aur features ko extension points se jodta hai; API stable contract hai, untrusted plugins sandbox mein.",
+   "check": {
+    "q": "Core ki ek extension point ka naam badalna hai. Plugins ke saath kya karna sahi hai?",
+    "options": [
+     "Naam badlo, plugins wale khud dekh lenge",
+     "API version karo, purana naam ek release chalne do",
+     "Extension points hata do aur sab code core mein wapas"
+    ],
+    "answer": 1,
+    "why": "Plugin API ek contract hai; versioning aur deprecation period plugins ko bina toote upgrade karne deta hai.",
+    "whyNot": [
+     "Chupchaap badlaav plugins ko tod deta hai, jaise do cafes ke saath hua.",
+     "",
+     "Core mein wapas jaana wahi if-else aur risk laata hai."
+    ]
+   },
+   "teaser": {
+    "text": "Plugins chal gaye. Par teen cafe chains ke liye teen forked repos hain, aur ek payment fix sirf ek tak pahuncha.",
+    "next": "fsd-03-13"
+   }
+  },
+  {
+   "id": "fsd-03-13",
+   "format": 3,
+   "title": "Teen chains, teen copies",
+   "frame": {
+    "problem": "Ek hi product kai brands ko dena ho, toh code, look aur data kaise sambhalein?"
+   },
+   "hook": "Kulhad Labs ne apna app teen cafe chains ko unke naam aur rang ke saath becha. Riya ne har chain ke liye repo copy kar liya. Chhe mahine baad ek payment bug teeno mein tha, aur fix sirf ek mein pahuncha. Baaki do kyun chhoot gaye?",
+   "beats": {
+    "symptom": "Do chains ke customers ke payments 4 din tak fail hote rahe, jabki fix pehli chain mein live tha. Har naya feature teen baar banta, aur teeno apps ab alag dikhte aur alag chalte.",
+    "measure": "Riya ne teeno repos ka diff nikala: 1,900 lines ka farak, jismein sirf 120 lines asli branding thi, baaki drift. Har feature ka kaam 2.7 guna lagta. Ek security patch ko teen alag pipelines se guzarna pada.",
+    "cause": "Har customer ke liye poora codebase fork hua tha. Branding ke saath baaki logic bhi alag hota gaya, toh ek fix ko teen jagah haath se le jaana padta. Asli farak sirf logo, rang, menu aur kuch flags ka tha, par woh config ki jagah code mein hardcode tha.",
+    "analogy": "Naina di boli: 'Bablu bhaiya teen alag mele mein stall lagate hain. Kettle, recipe aur kulhad wahi; bas har mele ka banner aur rate list alag. Woh teen alag tapri nahi banate.' Phir boli: 'Yeh hai **multi-tenant frontend**: ek codebase aur deploy, har **tenant** ka apna theme aur config, aur data ka sakht alagav.'",
+    "fix": "Riya ne teeno forks ko ek codebase mein milaya. Edge pe hostname se tenant pehchana jaata hai aur ek **tenant config** load hota hai: logo, rang ke tokens, menu source aur feature flags. Ek deploy teeno ke liye. Payment jaisa fix ab teeno tak ek saath, 4 din ki deri se 0, aur code drift 1,900 lines se 0.",
+    "tradeoff": "Galti: CDN cache key mein tenant nahi tha, toh ek chain ke users ko 10 minute doosri chain ka menu aur logo dikha. Fix: cache key mein hostname, aur API har request pe tenant ko session se check kare, sirf header pe bharosa nahi. Cost: har tenant ke flags ke combination test karne padte hain, aur config badhte-badhte ulajh jaata hai."
+   },
+   "pause": "Teen chains ka code teen copies mein alag-alag bhatak gaya hai. Sabko ek saath sudhaarne aur phir bhi har chain ko apna rang dene ke liye kya karogi?",
+   "scoreboard": [
+    [
+     "Codebases",
+     "3",
+     "1"
+    ],
+    [
+     "Fix delay for other chains",
+     "4 days",
+     "0"
+    ],
+    [
+     "Code drift",
+     "1,900 lines",
+     "0"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "a",
+       "Chain A repo",
+       "compute"
+      ],
+      [
+       "b",
+       "Chain B repo",
+       "warn"
+      ],
+      [
+       "c",
+       "Chain C repo",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "u",
+       "Users (3 hostnames)",
+       "client"
+      ],
+      [
+       "e",
+       "Edge: resolve tenant",
+       "edge"
+      ],
+      [
+       "app",
+       "One app",
+       "compute"
+      ],
+      [
+       "cfg",
+       "Tenant config",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "u",
+       "e"
+      ],
+      [
+       "e",
+       "app"
+      ],
+      [
+       "app",
+       "cfg"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Ek stall, teen mele",
+     "Multi-tenant frontend",
+     "Ek codebase, kai customers"
+    ],
+    [
+     "Har mele ka banner",
+     "Tenant config",
+     "Logo, theme, menu, flags"
+    ],
+    [
+     "Mele ka naam dekh ke banner",
+     "Tenant resolution",
+     "Hostname se tenant pehchanna"
+    ],
+    [
+     "Galat mele ka banner",
+     "Cache leak",
+     "Cache key mein tenant zaroori"
+    ]
+   ],
+   "limits": "Mele mein galat banner sirf sharmindagi hai; software mein galat tenant ka data dikhna privacy ka leak hai.",
+   "takeaway": "Multi-tenant frontend: ek codebase aur deploy, per-tenant config aur theme, aur cache aur API mein tenant ka sakht alagav.",
+   "check": {
+    "q": "Multi-tenant app mein CDN ek tenant ka page doosre ko de raha hai. Kya badlo?",
+    "options": [
+     "Har tenant ke liye app ko alag repo mein fork karo",
+     "CDN cache poori tarah band kar do, sab origin se aaye",
+     "Cache key mein tenant (hostname) daalo"
+    ],
+    "answer": 2,
+    "why": "Tenant cache key ka hissa hoga toh har tenant ka page alag cache hoga.",
+    "whyNot": [
+     "Fork karna wahi drift wali problem wapas laata hai.",
+     "Cache band karna kaam karta hai par speed aur cost dono bigadta hai.",
+     ""
+    ]
+   },
+   "teaser": {
+    "text": "Ek codebase ban gaya. Par naya checkout sabke liye ek saath launch hua, toota, aur rollback mein ek ghanta laga.",
+    "next": "fsd-03-14"
+   }
+  },
+  {
+   "id": "fsd-03-14",
+   "format": 3,
+   "title": "Naya checkout, sabke liye ek saath",
+   "frame": {
+    "problem": "Bada badlaav galat nikle, toh nuksaan kitni jaldi aur kitne kam logon tak simit rakha ja sakta hai?"
+   },
+   "hook": "Kulhad Labs ka naya checkout teen hafte mein bana. Shaam 7 baje release hua, sabke liye ek saath. 7:20 tak orders girne lage. Riya ne rollback dabaya, par purana checkout wapas aane mein ek ghanta laga. Itni der kyun?",
+   "beats": {
+    "symptom": "Shaam ki peak mein orders per minute 85 se 31 aa gaye. Kuch phones pe 'Pay' button kaam nahi kar raha tha. Support pe 200 se zyada shikayatein. Rollback chalte waqt bhi sab users naya, toota checkout dekh rahe the.",
+    "measure": "Riya ne incident timeline banayi. Rollback ka matlab tha naya build aur deploy: 38 minute pipeline, 12 minute CDN invalidation. Bug sirf ek browser version pe tha, kul traffic ka 18%. Release all-or-nothing tha; pehle thode logon pe aazmaane ka koi tareeka nahi tha.",
+    "cause": "Code deploy hona aur feature users ko dikhna ek hi kaam tha. Naya checkout build mein aate hi sabke liye on ho jaata. Isliye na thode users pe test ho sakta tha, na bina naye deploy ke band. Recovery ka time pipeline ki speed se bandha tha.",
+    "analogy": "Bablu bhaiya naya masala chai pehle sirf do regular customers ko dete hain. Pasand na aaye toh Raju ko bol dete hain, 'Band kar.' Menu board dobara nahi likhwate. Naina di boli: 'Yeh hai **feature flag**: code deploy ho chuka hai, par feature ek switch ke peeche hai jo bina deploy on ya off hota hai.'",
+    "fix": "Riya ne naya checkout ek **feature flag** ke peeche rakha aur deploy kiya, sabke liye off. Pehle staff, phir 5% users, phir 25%, saath mein payment success rate dekhte hue. Ek browser pe bug dikha toh flag off: wapsi ka time 50 minute se 30 second. Bug theek karke 100% tak **gradual rollout** mein do din lage, aur orders 85 per minute pe tike rahe.",
+    "tradeoff": "Cost: chhe mahine baad code mein 140 flags the, aadhe 100% on. Ek purane flag aur naye flag ka combination kisi ne test nahi kiya tha, aur wallet toot gaya. Fix: har flag ka owner aur expiry date, aur rollout poora hote hi flag aur purana code hatao. Har flag ek aur test path hai."
+   },
+   "pause": "Naya code chalu karne ka ek hi tareeka hai, poora deploy, aur band karne ka bhi wahi. Agle bade launch ko surakshit banane ke liye kya badlogi?",
+   "scoreboard": [
+    [
+     "Time to switch off bad checkout",
+     "50 min",
+     "30 s"
+    ],
+    [
+     "Users exposed to the bug",
+     "100%",
+     "5%"
+    ],
+    [
+     "Orders/min during launch",
+     "31",
+     "85"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "d",
+       "Deploy",
+       "compute"
+      ],
+      [
+       "n",
+       "New checkout (all)",
+       "warn"
+      ],
+      [
+       "u",
+       "All users",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "d",
+       "n"
+      ],
+      [
+       "n",
+       "u"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "d",
+       "Deploy (flag off)",
+       "compute"
+      ],
+      [
+       "f",
+       "Feature flag",
+       "edge"
+      ],
+      [
+       "n",
+       "New checkout (5%)",
+       "compute"
+      ],
+      [
+       "o",
+       "Old checkout (95%)",
+       "compute"
+      ],
+      [
+       "u",
+       "Users",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "d",
+       "f"
+      ],
+      [
+       "f",
+       "n"
+      ],
+      [
+       "f",
+       "o"
+      ],
+      [
+       "n",
+       "u"
+      ],
+      [
+       "o",
+       "u"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Do regular customers",
+     "Gradual rollout",
+     "Pehle chhota cohort"
+    ],
+    [
+     "'Band kar' bolna",
+     "Kill switch",
+     "Bina deploy feature off"
+    ],
+    [
+     "Menu board na badalna",
+     "Deploy se alag release",
+     "Code live, feature off"
+    ],
+    [
+     "Purane switches ka jaal",
+     "Flag debt",
+     "Purane flags hatao"
+    ]
+   ],
+   "limits": "Bablu bhaiya ek recipe ek baar badalte hain; code mein bahut flags ek saath hon toh unke combinations alag-alag bugs bana sakte hain.",
+   "takeaway": "Feature flags deploy ko release se alag karte hain: dark ship, gradual rollout, turant off; par purane flags debt hain, unhe hatao.",
+   "check": {
+    "q": "Naya feature 100% users pe chal raha hai aur flag teen mahine se on hai. Ab kya karna chahiye?",
+    "options": [
+     "Flag aur purana code hata do, ek cleanup PR mein",
+     "Flag waise hi rehne do, shayad kabhi kaam aaye",
+     "Ek aur flag jodo taaki purana flag bhi control ho"
+    ],
+    "answer": 0,
+    "why": "Rollout poora hone ke baad flag sirf debt aur ek extra test path hai.",
+    "whyNot": [
+     "",
+     "Bekaar flags jamaa hote hain aur unke combinations bug laate hain.",
+     "Flag ke upar flag complexity badhata hai, ghatata nahi."
+    ]
+   },
+   "teaser": {
+    "text": "Flags saaf ho gaye. Par naya developer cart ki state library hatana chahta hai, aur kisi ko yaad nahi ki woh kyun chuni gayi thi.",
+    "next": "fsd-03-15"
+   }
+  },
+  {
+   "id": "fsd-03-15",
+   "format": 3,
+   "title": "Yeh kisne aur kyun chuna tha?",
+   "frame": {
+    "problem": "Purane technical faisle ki wajah kahin likhi na ho, toh team usse sahi tarah kaise badle?"
+   },
+   "hook": "Kulhad Labs mein naye developer ne cart ka state code dekha aur bola, 'Yeh purani library kyun? Main ise ek hafte mein badal deta hoon.' Kisi ko yaad nahi tha ki woh kyun chuni gayi. Riya ne haan kar di. Do hafte baad kya toota?",
+   "beats": {
+    "symptom": "Rewrite ke baad metro mein network jaate hi cart khaali hone laga. Pehle hafte 260 users ne cart dobara bhara ya chhod diya. Do developers ka do hafte ka kaam revert hua.",
+    "measure": "Riya ne git history aur purani chats khangaali. Original choice 2 saal pehle hui thi, aur us waqt ke dono engineers company chhod chuke the. Commit message tha 'state lib added'. 11 purane threads mein bas tukde mile; asli wajah ek code comment mein dabi thi.",
+    "cause": "Faisle ka context kahin record nahi tha. Library isliye chuni gayi thi kyunki woh offline cart ko local storage mein persist karti thi. Code sirf 'kya' batata hai, 'kyun' nahi. Naya developer constraint jaane bina use hata baitha.",
+    "analogy": "Bablu bhaiya ki diary mein likha hai: 'Naye supplier se doodh nahi lete, kyunki garmiyon mein phat jaata tha; fridge aa jaaye toh dobara sochna.' Naina di boli: 'Yeh hai **Architecture Decision Record**, yaani ADR: context, options, faisla aur consequences, ek chhote page mein.'",
+    "fix": "Riya ne repo mein docs/adr folder banaya. Pehla record purane faisle ka: context (offline cart zaroori), options (teen libraries), decision, consequences, aur kab dobara socho (jab offline ki zarurat khatam ho). Har bada technical faisla ab PR ke saath ek page ka **decision record** maangta hai. Agle naye developer ne wajah 10 minute mein padh li; 'yeh kyun chuna' wale sawaal 4 per hafte se lagbhag 0.",
+    "tradeoff": "Galti: ek saal baad offline feature hata diya gaya, par record update nahi hua, aur ek developer ne usi ka hawala de ke naya kaam roka. Fix: purane record ko delete nahi, 'superseded by' likh ke naye record se jodo. Cost: likhne ka time aur discipline; record chhota rakho, warna koi nahi likhta."
+   },
+   "pause": "Faisla sahi tha, par uski wajah sirf do logon ke dimaag mein thi jo ja chuke hain. Aage aisa na ho, uske liye team kya aadat daale?",
+   "scoreboard": [
+    [
+     "Time to learn why",
+     "2 weeks lost",
+     "10 min"
+    ],
+    [
+     "'Why this?' questions/week",
+     "4",
+     "~0"
+    ],
+    [
+     "Reverted rewrites",
+     "1",
+     "0"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "d",
+       "New developer",
+       "client"
+      ],
+      [
+       "c",
+       "Code only (no why)",
+       "warn"
+      ],
+      [
+       "r",
+       "Risky rewrite",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "r"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "d",
+       "New developer",
+       "client"
+      ],
+      [
+       "a",
+       "docs/adr",
+       "data"
+      ],
+      [
+       "x",
+       "Informed change",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "x"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Bablu bhaiya ki diary",
+     "ADR",
+     "Faisla aur uski wajah likhi hui"
+    ],
+    [
+     "'Fridge aaye toh sochna'",
+     "Revisit condition",
+     "Kab faisla dobara dekhna hai"
+    ],
+    [
+     "Doodh kyun nahi",
+     "Context + consequences",
+     "Constraint aur uska asar"
+    ],
+    [
+     "Purani entry pe nayi entry",
+     "Superseded",
+     "Purana record naye se juda"
+    ]
+   ],
+   "limits": "Diary sirf Bablu bhaiya padhte hain; ADR poori team ke liye hai, isliye use repo mein code ke paas rakhna padta hai, kisi ke laptop pe nahi.",
+   "takeaway": "ADR ek chhota note hai: context, options, decision, consequences aur kab revisit karna hai. Purane ADR ko superseded mark karo, delete mat karo.",
+   "check": {
+    "q": "Ek purana ADR ab galat ho gaya kyunki faisla badal gaya. Usse kya karna chahiye?",
+    "options": [
+     "Use delete kar do taaki koi confuse na ho",
+     "Naya ADR likho, purane ko superseded mark karo",
+     "Purane ADR ka text chupchaap naye se badal do"
+    ],
+    "answer": 1,
+    "why": "Superseded link history bachata hai aur saaf batata hai ki ab kaunsa faisla laagu hai.",
+    "whyNot": [
+     "Delete karne se purani wajah aur history kho jaati hai.",
+     "",
+     "Chupchaap edit se pata hi nahi chalta ki pehle kya socha gaya tha aur kyun badla."
+    ]
+   },
+   "teaser": {
+    "text": "Architecture saaf hui. Ab security: payment iframe se 'success' padhne ki koshish ki, aur browser ne laal error de diya.",
+    "next": "fsd-06-01"
+   }
+  },
+  {
+   "id": "fsd-06-01",
+   "format": 3,
+   "title": "Payment ho gaya, par dikha nahi",
+   "frame": {
+    "problem": "Ek tab mein do websites khuli hon, toh woh ek doosre ka data kyun nahi padh paati?"
+   },
+   "hook": "Kulhad Labs ka payment form ek payment company ke domain se iframe mein khulta tha. Payment ke baad Riya ko bas 'success' padh ke order confirm karna tha. Code chala, console laal ho gaya, aur customers ke paise kat ke bhi order pending. Browser rok kyun raha tha?",
+   "beats": {
+    "symptom": "Ek shaam mein 46 customers ke paise kate par order 'pending' dikha. Kuch ne dobara pay kar diya. Support pe double charge ki shikayatein aayi, aur refund mein 5 din lagne the.",
+    "measure": "Riya ne console padha: 'SecurityError: Blocked a frame from accessing a cross-origin frame.' Parent page https://kulhadlabs.example pe tha, iframe https://pay.partner.example pe. Usne iframe ke contentWindow.document se text padhne ki 3 alag koshishein ki; teeno baar wahi error.",
+    "cause": "Browser ki default isolation: do pages ka scheme, host aur port teeno same hon tabhi ek doosre ka DOM ya response padh sakte hain. Parent aur payment iframe ke host alag the, toh contentWindow.document padhna browser ne block kiya. Yeh bug nahi, security hai; warna koi bhi site tumhara bank wala tab padh leti.",
+    "analogy": "Naina di ne hostel ka example diya: 'Har kamre ki apni almaari hai. Padosi tumhari almaari nahi khol sakta, chahe ek hi floor ho. Baat karni hai toh darwaze ke neeche parchi daalo, aur padhne se pehle dekho ki parchi kisne bheji.' Phir boli: 'Yeh hai **Same-Origin Policy**: origin matlab scheme, host aur port. Alag origin ka data padhna mana hai.'",
+    "fix": "Payment page ab result ek message ki tarah bhejta hai: **postMessage** se, target origin mein sirf Kulhad Labs ka origin. Riya ka code message sunta hai, pehle **event.origin** check karta hai ki payment domain ka hi hai, phir order id server se verify karke confirm karta hai. Paid-but-pending orders 46 se 0, dobara pay karne wale cases bhi khatam.",
+    "tradeoff": "Galti: pehle version mein Riya ne origin check nahi kiya tha. Test mein ek anjaan page ne iframe khol ke fake 'success' bhej diya aur order confirm ho gaya. Fix: origin check aur server-side payment verification, kyunki browser mein aaya message bas ek hint hai. Cost: cross-origin kaam ke liye hamesha alag raasta chahiye, jaise postMessage, CORS ya proxy. Aur yeh policy request bhejna nahi rokti, sirf padhna."
+   },
+   "pause": "Iframe kisi aur domain ka hai, aur browser uska andar ka content tumhare code ko padhne nahi de raha. Result tum tak kaise pahunchega?",
+   "scoreboard": [
+    [
+     "Paid but pending orders",
+     "46",
+     "0"
+    ],
+    [
+     "Read attempts blocked",
+     "3 of 3",
+     "Not needed"
+    ],
+    [
+     "Fake success accepted",
+     "Yes (v1)",
+     "No"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "p",
+       "kulhadlabs.example",
+       "client"
+      ],
+      [
+       "x",
+       "Read iframe DOM",
+       "warn"
+      ],
+      [
+       "f",
+       "pay.partner.example",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "p",
+       "x"
+      ],
+      [
+       "x",
+       "f"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "f",
+       "pay.partner.example",
+       "compute"
+      ],
+      [
+       "m",
+       "postMessage",
+       "edge"
+      ],
+      [
+       "c",
+       "Check event.origin",
+       "security"
+      ],
+      [
+       "s",
+       "Server verifies",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "f",
+       "m"
+      ],
+      [
+       "m",
+       "c"
+      ],
+      [
+       "c",
+       "s"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Har kamre ki almaari",
+     "Origin",
+     "Scheme + host + port"
+    ],
+    [
+     "Padosi almaari nahi kholta",
+     "Same-Origin Policy",
+     "Alag origin ka data padhna mana"
+    ],
+    [
+     "Darwaze ke neeche parchi",
+     "postMessage",
+     "Origins ke beech surakshit message"
+    ],
+    [
+     "Parchi kisne bheji",
+     "event.origin check",
+     "Sirf bharose wale origin ka message"
+    ]
+   ],
+   "limits": "Hostel mein padosi darwaza khatkhata ke kuch bhi maang sakta hai; browser mein bhi doosri site request bhej sakti hai, bas jawab nahi padh sakti.",
+   "takeaway": "Same-Origin Policy alag origin (scheme, host, port) ka data padhne se rokti hai; cross-origin baat postMessage, CORS ya proxy se, origin check ke saath.",
+   "check": {
+    "q": "https://shop.example aur https://shop.example:8443, kya yeh same origin hain?",
+    "options": [
+     "Haan, domain same hai toh origin bhi same hai",
+     "Nahi, port alag hai toh origin alag hai",
+     "Haan, dono HTTPS hain toh browser same maanta hai"
+    ],
+    "answer": 1,
+    "why": "Origin scheme, host aur port teeno se banta hai; port badla toh origin badal gaya.",
+    "whyNot": [
+     "Sirf domain kaafi nahi; port aur scheme bhi milne chahiye.",
+     "",
+     "Scheme same hona sirf ek hissa hai; port alag hai."
+    ]
+   },
+   "teaser": {
+    "text": "Menu ki nayi site api subdomain se data maangti hai. Terminal mein JSON aata hai, browser mein khaali page.",
+    "next": "fsd-06-02"
+   }
+  },
+  {
+   "id": "fsd-06-02",
+   "format": 3,
+   "title": "Terminal mein chalta, browser mein nahi",
+   "frame": {
+    "problem": "Ek web app ko apne doosre subdomain wali API padhni ho, toh rukawat kahan se aati hai?"
+   },
+   "hook": "Riya ne Kulhad Labs ka naya menu site menu.kulhadlabs.example pe banaya. Data api.kulhadlabs.example se aata hai. Terminal se curl kiya toh JSON turant aaya. Par browser mein menu khaali, aur launch kal subah hai. Server sahi hai, toh browser kyun mana kar raha hai?",
+   "beats": {
+    "symptom": "Staging pe har user ko khaali menu dikh raha tha. Network tab mein request jaati dikhti, status 200 bhi aata, par JavaScript ko response milta hi nahi. Console mein laal error.",
+    "measure": "Riya ne console ka error padha: browser ne response page ki script ko dene se mana kiya tha. Network tab mein asli GET se pehle ek OPTIONS request bhi dikhi jo 404 laut rahi thi, kyunki server pe us method ka route hi nahi tha. Har menu load pe yeh extra round trip 180 ms le raha tha.",
+    "cause": "Menu site aur API ke origin alag the (alag subdomain). Browser cross-origin response tabhi script ko deta hai jab server headers se haan bole. API koi aisa header nahi bhejti thi, aur custom Authorization header ki wajah se browser pehle OPTIONS preflight bhejta, jiska route hi nahi tha.",
+    "analogy": "Naina di ne society gate ka example diya: 'Courier aaya toh guard pehle flat se poochta hai, ise andar aane doon? Flat haan bole tabhi parcel milta hai. Guard browser hai, haan bolna server ka kaam.' Phir boli: 'Yeh hai **CORS**: server opt-in karke batata hai kaunse origin uska response padh sakte hain.'",
+    "fix": "Riya ne API pe **Access-Control-Allow-Origin** mein sirf https://menu.kulhadlabs.example rakha, wildcard nahi. OPTIONS route banaya jo allowed methods aur headers batata hai, aur **Access-Control-Max-Age** 600 seconds set kiya taaki preflight baar-baar na ho. Khaali menu wale users 100% se 0, aur repeat loads pe 180 ms ka extra round trip gayab.",
+    "tradeoff": "Galti: login cookies bhejne ke liye Riya ne credentials allow kiye aur origin mein '*' rakha. Browser ne mana kar diya. Jaldbaazi mein usne request ka Origin waise hi wapas bhejna shuru kiya: ab koi bhi site logged-in user ka data padh sakti thi. Fix: ek allow-list. Yaad rakho, yeh access control nahi; curl ya server se koi bhi API call kar sakta hai, auth alag chahiye."
+   },
+   "pause": "Server jawab de raha hai, par browser woh jawab page ke code tak pahunchne nahi de raha. Server pe kya badlogi?",
+   "scoreboard": [
+    [
+     "Users seeing empty menu",
+     "100%",
+     "0"
+    ],
+    [
+     "Extra round trip on repeat loads",
+     "180 ms",
+     "0"
+    ],
+    [
+     "Origins allowed",
+     "None",
+     "1 (allow-list)"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "m",
+       "menu.kulhadlabs",
+       "client"
+      ],
+      [
+       "b",
+       "Browser blocks",
+       "warn"
+      ],
+      [
+       "a",
+       "api.kulhadlabs",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "m",
+       "b"
+      ],
+      [
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "m",
+       "menu.kulhadlabs",
+       "client"
+      ],
+      [
+       "p",
+       "Preflight (cached)",
+       "edge"
+      ],
+      [
+       "a",
+       "API + Allow-Origin",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "m",
+       "p"
+      ],
+      [
+       "p",
+       "a"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Guard flat se poochta hai",
+     "Preflight",
+     "OPTIONS request se pehle ijaazat"
+    ],
+    [
+     "Flat ka haan",
+     "Access-Control-Allow-Origin",
+     "Server batata hai kaun padh sakta hai"
+    ],
+    [
+     "Guard yaad rakhta hai",
+     "Access-Control-Max-Age",
+     "Preflight ka jawab cache"
+    ],
+    [
+     "Guard",
+     "Browser",
+     "Rule lagata hai; server tay karta hai"
+    ]
+   ],
+   "limits": "Society ka guard sabko rokta hai; CORS sirf browser lagata hai, curl ya server se aayi request ko koi nahi rokta.",
+   "takeaway": "CORS server ka opt-in hai jo browser mein cross-origin reads kholta hai; exact origins allow karo, credentials ke saath wildcard kabhi nahi.",
+   "check": {
+    "q": "API ko login cookies ke saath cross-origin call chahiye. Allow-Origin mein kya hona chahiye?",
+    "options": [
+     "'*', taaki koi bhi site aaram se call kar sake",
+     "Exact origin, jaise https://menu.example",
+     "Request ka Origin header bina check kiye wapas"
+    ],
+    "answer": 1,
+    "why": "Credentials ke saath browser wildcard nahi maanta; exact, allow-listed origin hi surakshit hai.",
+    "whyNot": [
+     "Credentials ke saath '*' browser reject karta hai, aur bina credentials bhi sabko khol deta hai.",
+     "",
+     "Bina check reflect karna kisi bhi site ko logged-in data padhne deta hai."
+    ]
+   },
+   "teaser": {
+    "text": "API khul gayi. Par ek chai ke reviews ke neeche ek toota image icon hai, aur raat mein 312 accounts se ajeeb orders hue.",
+    "next": "fsd-06-03"
+   }
+  },
+  {
+   "id": "fsd-06-03",
+   "format": 3,
+   "title": "Ek review jo chupchaap chalta tha",
+   "frame": {
+    "problem": "Logon ka likha text page pe dikhana ho, toh woh text kabhi code kaise ban jaata hai?"
+   },
+   "hook": "Kulhad Labs ke menu pe har chai ke neeche customer reviews dikhte the. Ek subah 300 se zyada users ne shikayat ki ki unke account se raat mein orders hue jo unhone kiye hi nahi. Password kisi ka leak nahi hua tha. Toh hua kya?",
+   "beats": {
+    "symptom": "Raat 2 se 4 baje ke beech 312 accounts se ajeeb orders aaye, sab ek hi address pe. Saare victims ne ek kaam common kiya tha: 'Masala chai' ka page khola tha. Kuch ko page pe ek toota image icon dikha.",
+    "measure": "Riya ne us chai ke reviews ka HTML dekha. Ek review ka text tha <img src=x onerror=...>, jo localStorage se auth token padh ke ek anjaan server ko bhejta. Code mein review element.innerHTML mein daala jaata tha. Logs ke hisaab se woh review 9 ghante live raha aur 2,800 baar dikha.",
+    "cause": "Review ka text bina encoding ke innerHTML mein jaata tha, toh browser ne use HTML maan ke parse kiya aur onerror handler chala diya. Script page ke origin mein chali, isliye localStorage mein rakha long-lived token padh saki. Na encoding thi, na koi policy jo anjaan script roke.",
+    "analogy": "Bablu bhaiya ke notice board pe koi bhi parchi chipka sakta hai. Ek din kisi ne likha, 'Raju, galle ki chaabi is aadmi ko de do,' aur Raju ne padh ke maan liya. Naina di boli: 'Yeh hai **Cross-Site Scripting (XSS)**: untrusted text page pe code ki tarah chal jaata hai. Board pe parchi padhni hai, uska hukm nahi maanna.'",
+    "fix": "Riya ne innerHTML hata ke review textContent se dikhaya, yaani **output encoding**: angle brackets ab sirf characters hain. Jahan bold aur links chahiye the, wahan ek **HTML sanitizer** jo sirf b, i aur a tags rakhta hai. Upar se **Content Security Policy** jo inline handlers aur anjaan scripts block karti hai. Token ko localStorage se HttpOnly cookie mein le gaye. Agle audit mein 40 injection payloads mein se 0 chale.",
+    "tradeoff": "Galti: ek mahine baad kisi ne marketing banner ke liye phir innerHTML use kiya, 'yeh toh hamara apna data hai.' Par banner text admin panel se aata tha, jahan koi bhi editor likh sakta tha. Fix: ek lint rule jo raw HTML wale har API pe review maangta hai. Cost: sanitizer ko update rakhna padta hai, aur CSP ke liye inline scripts refactor karne padte hain."
+   },
+   "pause": "Ek customer ka review browser mein program ban ke chal pada aur login le gaya. Reviews dikhane wala code kaise badlogi taaki aisa dobara na ho?",
+   "scoreboard": [
+    [
+     "Hijacked accounts",
+     "312",
+     "0"
+    ],
+    [
+     "Injection payloads that ran",
+     "Most",
+     "0 of 40"
+    ],
+    [
+     "Token readable by scripts",
+     "Yes",
+     "No"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "a",
+       "Attacker review",
+       "client"
+      ],
+      [
+       "db",
+       "Reviews DB",
+       "data"
+      ],
+      [
+       "p",
+       "innerHTML render",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "a",
+       "db"
+      ],
+      [
+       "db",
+       "p"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "db",
+       "Reviews DB",
+       "data"
+      ],
+      [
+       "e",
+       "textContent / sanitizer",
+       "security"
+      ],
+      [
+       "c",
+       "CSP",
+       "security"
+      ],
+      [
+       "p",
+       "Page",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "db",
+       "e"
+      ],
+      [
+       "e",
+       "c"
+      ],
+      [
+       "c",
+       "p"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Parchi ka hukm maan lena",
+     "XSS",
+     "Untrusted text ka script ban ke chalna"
+    ],
+    [
+     "Parchi sirf padhna",
+     "Output encoding",
+     "Text ko text ki tarah dikhana"
+    ],
+    [
+     "Sirf kuch shabd allowed",
+     "HTML sanitizer",
+     "Sirf safe tags rakhna"
+    ],
+    [
+     "Board pe tala",
+     "Content Security Policy",
+     "Anjaan scripts ko block"
+    ]
+   ],
+   "limits": "Raju parchi padh ke soch sakta hai; browser HTML ko bina soche chala deta hai, isliye galti ka faisla encoding pe chhodna padta hai, samajh pe nahi.",
+   "takeaway": "XSS se bachao: output encoding by default, raw HTML sirf sanitizer ke saath, tight CSP, aur innerHTML jaise APIs se door.",
+   "check": {
+    "q": "Product description mein bold aur links chahiye. Use page pe kaise dikhao?",
+    "options": [
+     "Sanitizer se sirf safe tags rakh ke render karo",
+     "Seedha innerHTML mein daal do, data apna hai",
+     "Text se sirf script ka shabd hata do, phir innerHTML"
+    ],
+    "answer": 0,
+    "why": "Sanitizer allowed tags ke alawa sab hata deta hai; onerror jaise attributes bhi.",
+    "whyNot": [
+     "",
+     "Apna data bhi admin ya editor se aata hai; raw innerHTML wahi hole hai.",
+     "Sirf 'script' hatana kaafi nahi; img onerror jaise raaste bache rehte hain."
+    ]
+   },
+   "teaser": {
+    "text": "Reviews surakshit hue. Par 58 users ke wallet se gift cards kisi anjaan number pe chale gaye, aur sab requests unke apne browser se aayi thi.",
+    "next": "fsd-06-04"
+   }
+  },
+  {
+   "id": "fsd-06-04",
+   "format": 3,
+   "title": "Wallet khud khaali kaise hua?",
+   "frame": {
+    "problem": "Login wala browser kisi aur site ke kehne pe kya-kya bhej sakta hai?"
+   },
+   "hook": "Kulhad Labs ke wallet se gift card bhejne ka feature naya tha. Ek hafte mein 58 users ne bola ki unke wallet se gift cards kisi anjaan number pe chale gaye. Sabne kasam khaayi ki unhone kuch nahi bheja. Toh bheja kisne?",
+   "beats": {
+    "symptom": "Har user ke ₹500 se ₹2,000 tak gaye, kul ₹61,000. Kisi ka password nahi badla tha, koi naya device login nahi tha. Sab requests unke apne browser aur apne IP se aayi thi.",
+    "measure": "Riya ne server logs mein un requests ka Referer dekha: sab ek 'free chai coupon' wali site se aayi thi. Us site pe ek chhupa form tha jo page khulte hi POST /wallet/gift bhej deta, 9 second ke andar. Endpoint ke paas request ke asli hone ka bas ek saboot tha: session cookie.",
+    "cause": "Auth sirf cookie se tha, aur browser cookie har us request ke saath bhejta hai jo uske domain pe jaaye, chahe request kisi bhi site ne shuru ki ho. Gift endpoint state badalta tha par sirf cookie dekhta tha. Doosri site response padh nahi sakti thi, par request bhejna hi kaafi tha.",
+    "analogy": "Naina di boli: 'Socho Raju ke paas Bablu bhaiya ki muhar hai. Koi bhi chitthi pe muhar lagwa ke supplier ko bhej de, toh supplier maal de dega, kyunki muhar asli hai. Muhar ke saath ek gupt code bhi chahiye jo sirf Bablu bhaiya ke paas ho.' Phir boli: 'Yeh hai **Cross-Site Request Forgery (CSRF)**: logged-in browser se anchahi request bhijwana.'",
+    "fix": "Riya ne session cookie pe **SameSite=Lax** lagaya, toh doosri site ke POST ke saath cookie jaana band. Har form aur state badalne wale API call mein ek **anti-forgery token** joda jo server session se match hota hai, aur server **Origin header** bhi check karta hai. Agle hafte unauthorized gifts 58 users se 0, aur pen test ke 12 forged requests mein se 0 chale.",
+    "tradeoff": "Galti: order cancel karne ka ek purana GET link tha, /order/cancel?id=. Lax cookies top-level GET navigation pe ab bhi jaati hain, toh ek link pe click se order cancel ho sakta tha. Fix: state badalne wala kaam kabhi GET pe nahi. Cost: token ko har form aur fetch tak pahunchana padta hai."
+   },
+   "pause": "Bahar ke page ka form bhi browser se tumhari login cookie chupchaap bhijwa raha hai. Asli user ka kaam aur nakli kaam alag kaise pehchanoge?",
+   "scoreboard": [
+    [
+     "Users with unauthorized gifts",
+     "58",
+     "0"
+    ],
+    [
+     "Forged requests that worked",
+     "Every one",
+     "0 of 12"
+    ],
+    [
+     "Money lost/week",
+     "₹61,000",
+     "₹0"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "e",
+       "Coupon site form",
+       "warn"
+      ],
+      [
+       "b",
+       "User browser + cookie",
+       "client"
+      ],
+      [
+       "w",
+       "POST /wallet/gift",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "e",
+       "b"
+      ],
+      [
+       "b",
+       "w"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "e",
+       "Coupon site form",
+       "warn"
+      ],
+      [
+       "b",
+       "Browser (Lax cookie)",
+       "client"
+      ],
+      [
+       "t",
+       "Token + Origin check",
+       "security"
+      ],
+      [
+       "w",
+       "Wallet API",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "e",
+       "b"
+      ],
+      [
+       "b",
+       "t"
+      ],
+      [
+       "t",
+       "w"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Asli muhar, nakli chitthi",
+     "CSRF",
+     "Logged-in browser se anchahi request"
+    ],
+    [
+     "Muhar sirf apni dukaan pe",
+     "SameSite=Lax",
+     "Cross-site POST pe cookie nahi"
+    ],
+    [
+     "Gupt code",
+     "Anti-forgery token",
+     "Sirf asli page ke paas"
+    ],
+    [
+     "Chitthi kahan se aayi",
+     "Origin header check",
+     "Request ka source dekhna"
+    ]
+   ],
+   "limits": "Supplier chitthi padh ke shak kar sakta hai; server ke liye forged aur asli request bilkul ek jaisi dikhti hai, isliye token aur cookie rules zaroori hain.",
+   "takeaway": "CSRF se bachao: SameSite cookies, state badalne wali har request pe anti-forgery token ya Origin check, aur GET ko hamesha safe rakho.",
+   "check": {
+    "q": "Cookies SameSite=Lax hain. Fir bhi kaunsa endpoint CSRF ke liye khula reh sakta hai?",
+    "options": [
+     "POST /wallet/gift jismein token check hota hai",
+     "GET /order/cancel?id=12 jo order cancel karta hai",
+     "GET /menu jo sirf menu ki list lautata hai"
+    ],
+    "answer": 1,
+    "why": "Lax cookies top-level GET navigation pe jaati hain; state badalne wala GET link se trigger ho sakta hai.",
+    "whyNot": [
+     "Cross-site POST pe Lax cookie nahi bhejta, aur token bhi check ho raha hai.",
+     "",
+     "Sirf padhne wala GET state nahi badalta; forged request se kuch nahi bigadta."
+    ]
+   },
+   "teaser": {
+    "text": "Forms surakshit hue. Par shaam ko menu page pe aate hi phone garam hone lage, aur kisi ne koi deploy nahi kiya tha.",
+    "next": "fsd-06-05"
+   }
+  },
+  {
+   "id": "fsd-06-05",
+   "format": 3,
+   "title": "Phone garam, page dheema",
+   "frame": {
+    "problem": "Hamare page pe kaunsi script chalegi, yeh aakhir tay kaun karta hai?"
+   },
+   "hook": "Shaam ko Kulhad Labs ke menu page pe aate hi customers ke phone garam hone lage. Battery tezi se gir rahi thi. Riya ne us din koi deploy nahi kiya tha. Code wahi, server wahi. Phir page mein yeh nayi cheez kahan se aayi?",
+   "beats": {
+    "symptom": "Reviews mein 'phone garam ho jaata hai' wali shikayat 40 baar aayi. Menu page pe users ka average time 2 minute se gir ke 35 second ho gaya. Saste phones pe scroll atak raha tha.",
+    "measure": "Riya ne DevTools mein performance profile liya: ek anjaan script CPU ka 85% kha rahi thi, crypto mining kar rahi thi. Woh marketing ke tag ke zariye aayi thi, jo bahar ke domain se 6 aur scripts laata tha. Page mein 14 inline script blocks bhi the, sab bina rok-tok chal rahe the.",
+    "cause": "Page pe koi rok nahi thi ki script kahan se load ho sakti hai. Marketing tag ka vendor compromise hua aur usne mining script inject ki; browser ne use page ke origin ke saare adhikaar ke saath chala diya. Inline scripts bhi allowed the, toh koi bhi injected snippet chal jaata.",
+    "analogy": "Bablu bhaiya ne tapri ke peeche ek list lagayi hai: sirf in teen suppliers ka doodh aur patti aayegi. Koi naya aadmi maal le ke aaye toh Raju wapas bhej deta hai, chahe maal achha dikhe. Naina di boli: 'Yeh hai **Content Security Policy (CSP)**: ek HTTP header jo batata hai scripts, styles aur baaki resources kahan se load ho sakte hain.'",
+    "fix": "Riya ne pehle policy **Report-Only** mode mein lagayi aur do din violation reports dekhi. Phir enforce kiya: script-src mein sirf apna domain aur har response ka naya **nonce**, unsafe-inline nahi. 14 inline blocks ko files mein shift kiya. Compromised tag hataya. Mining script ka CPU 85% se 0, aur average time wapas 2 minute.",
+    "tradeoff": "Galti: pehle Riya ne seedha enforce kiya tha. Payment button ka inline onclick aur analytics dono band, aur 20 minute checkout nahi chala. Isliye report-only pehle. Doosri aam galti: 'unsafe-inline' daal ke chain ki saans lena; tab injected inline script phir chal jaati hai. Cost: inline code aur third-party tags ko refactor karna padta hai."
+   },
+   "pause": "Page koi bhi script, kisi bhi domain se, bina rok-tok chala raha hai. Browser ko kaise batayogi ki kaun si script bharose ki hai?",
+   "scoreboard": [
+    [
+     "CPU used by injected script",
+     "85%",
+     "0"
+    ],
+    [
+     "Inline script blocks",
+     "14",
+     "0"
+    ],
+    [
+     "Average time on menu",
+     "35 s",
+     "2 min"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "p",
+       "Menu page",
+       "client"
+      ],
+      [
+       "t",
+       "Marketing tag",
+       "edge"
+      ],
+      [
+       "x",
+       "Mining script",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "p",
+       "t"
+      ],
+      [
+       "t",
+       "x"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "h",
+       "CSP header",
+       "security"
+      ],
+      [
+       "p",
+       "Menu page",
+       "client"
+      ],
+      [
+       "s",
+       "Own scripts + nonce",
+       "compute"
+      ],
+      [
+       "x",
+       "Unknown script blocked",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "h",
+       "p"
+      ],
+      [
+       "p",
+       "s"
+      ],
+      [
+       "p",
+       "x"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Suppliers ki list",
+     "script-src",
+     "Kahan se script load ho sakti hai"
+    ],
+    [
+     "Har din ka gupt nishaan",
+     "Nonce",
+     "Sirf us response ki apni inline script"
+    ],
+    [
+     "Pehle sirf note karna",
+     "Report-Only",
+     "Kya tootega, enforce se pehle dekho"
+    ],
+    [
+     "Raju maal wapas bhejta hai",
+     "Browser enforcement",
+     "Policy ke bahar ki script block"
+    ]
+   ],
+   "limits": "Raju kisi achhe naye supplier ko pehchan ke rakh sakta hai; browser sirf policy dekhta hai, toh har jaayaz naya source policy mein jodna padta hai.",
+   "takeaway": "CSP XSS ke khilaaf doosri deewar hai: script sources tight rakho, unsafe-inline nahi, nonce use karo, aur pehle Report-Only chalao.",
+   "check": {
+    "q": "Team ne CSP mein script-src ke saath 'unsafe-inline' rakh diya. Isse kya hota hai?",
+    "options": [
+     "Policy aur mazboot hoti hai, kyunki sab declare hai",
+     "Injected inline script phir se chal sakti hai",
+     "Sirf styles pe asar hota hai, scripts pe nahi"
+    ],
+    "answer": 1,
+    "why": "unsafe-inline har inline script ko allow karta hai, toh XSS se aaya inline code bhi chalta hai.",
+    "whyNot": [
+     "Declare karna surakshit karna nahi; yeh rok hata deta hai.",
+     "",
+     "Yeh script-src pe laga hai, toh inline scripts pe hi asar hai."
+    ]
+   },
+   "teaser": {
+    "text": "Scripts pe tala laga. Par 230 logon ne 'free chai jeeto' game khela aur unke account pe auto-pay chalu ho gaya.",
+    "next": "fsd-06-06"
+   }
+  },
+  {
+   "id": "fsd-06-06",
+   "format": 3,
+   "title": "Free chai jeeto wala button",
+   "frame": {
+    "problem": "User jo dekh raha hai aur jahan asal mein click pad raha hai, woh alag kaise ho sakte hain?"
+   },
+   "hook": "Kulhad Labs pe achanak auto-pay subscriptions badh gayi: ek din mein 230. Product team khush thi, phir support ke phone bajne lage. Log keh rahe the ki unhone kabhi subscribe nahi kiya, bas ek 'free chai jeeto' game khela tha. Game asal mein kya khel raha tha?",
+   "beats": {
+    "symptom": "Do din mein ₹1,40,000 ke subscription charges, aur har taraf refund ki maang. Sab users logged in the. Sabne apni marzi se ek button dabaya tha, par unhe lagta tha ki woh kisi game ka button hai, Kulhad Labs ka nahi.",
+    "measure": "Riya ne subscriptions ka Referer dekha: 92% ek game site se aaye. Woh site kholi toh source mein Kulhad Labs ka auto-pay page ek iframe mein tha, opacity zero, aur 'Spin karo' button theek 'Enable auto-pay' ke upar. Login wala user hota toh page 1.8 second mein frame ke andar poora khul jaata.",
+    "cause": "Browser default mein kisi bhi site ko tumhara page iframe mein load karne deta hai. Partner embeds ke liye session cookie SameSite=None thi, toh iframe ke andar user logged in tha. Attacker ne iframe transparent banaya aur apne button ke theek upar rakha; click asal mein 'Enable auto-pay' pe pada.",
+    "analogy": "Naina di boli: 'Socho kisi ne mele mein ek transparent sheet pe chai ka poster chipka diya, aur neeche tumhari dukaan ka asli \"order confirm\" button hai. Tum poster dabaate ho, order tumhari dukaan pe lagta hai.' Phir boli: 'Yeh hai **clickjacking**, ya UI redressing: tumhara UI kisi aur ke frame mein chhupa ke click chura lena.'",
+    "fix": "Riya ne har response pe header lagaya: Content-Security-Policy mein **frame-ancestors 'self'**, aur purane browsers ke liye **X-Frame-Options: DENY**. Ab koi aur site page ko frame kare toh browser use load hi nahi karta. Auto-pay jaise kaam pe ek confirm step aur OTP bhi joda. Fake subscriptions 230 per din se 0.",
+    "tradeoff": "Galti: partner cafes apni site pe Kulhad ka menu widget iframe mein dikhate the; woh bhi band ho gaya. Fix: sirf widget route pe frame-ancestors mein partner origins ki list, baaki pages pe 'self'. X-Frame-Options mein aisi list nahi ban sakti, isliye frame-ancestors hi primary hai. Cost: har naye partner ko list mein jodna padta hai."
+   },
+   "pause": "Tumhara asli page kisi aur site ke andar chhupa ke dikhaya ja raha hai, aur user anjaane mein uspe click kar raha hai. Isse kaise rokoge?",
+   "scoreboard": [
+    [
+     "Fake subscriptions/day",
+     "230",
+     "0"
+    ],
+    [
+     "Pages frameable by any site",
+     "All",
+     "None (widget: partners only)"
+    ],
+    [
+     "Sensitive action confirm",
+     "None",
+     "Confirm + OTP"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "g",
+       "Game site",
+       "warn"
+      ],
+      [
+       "f",
+       "Hidden iframe",
+       "warn"
+      ],
+      [
+       "k",
+       "Kulhad auto-pay page",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "g",
+       "f"
+      ],
+      [
+       "f",
+       "k"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "g",
+       "Game site",
+       "warn"
+      ],
+      [
+       "b",
+       "Browser checks header",
+       "security"
+      ],
+      [
+       "k",
+       "Kulhad page (not framed)",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "g",
+       "b"
+      ],
+      [
+       "b",
+       "k"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Transparent poster",
+     "Clickjacking",
+     "Chhupe frame pe click churana"
+    ],
+    [
+     "Dukaan ka 'yahan poster mana'",
+     "frame-ancestors",
+     "Kaun page ko frame kar sakta hai"
+    ],
+    [
+     "Purana board",
+     "X-Frame-Options",
+     "Purana header, kam options"
+    ],
+    [
+     "Order se pehle dobara poochna",
+     "Confirm step",
+     "Sensitive action pe extra rok"
+    ]
+   ],
+   "limits": "Poster hata ke dekh sakte ho neeche kya hai; iframe ko user dekh hi nahi sakta, isliye bachaav sirf server ke header se hota hai.",
+   "takeaway": "Clickjacking se bachao: CSP frame-ancestors (aur purane browsers ke liye X-Frame-Options), embedding sirf allow-listed origins ko, sensitive actions pe confirm.",
+   "check": {
+    "q": "Partner sites ko menu widget embed karna hai, baaki koi nahi. Kaunsa header?",
+    "options": [
+     "X-Frame-Options: DENY, poori site ke liye",
+     "frame-ancestors mein partner origins",
+     "Koi header nahi, warna widget tootega"
+    ],
+    "answer": 1,
+    "why": "frame-ancestors specific origins allow kar sakta hai; baaki sab ke liye framing band rehti hai.",
+    "whyNot": [
+     "DENY partners ko bhi rok dega aur widget toot jaayega.",
+     "",
+     "Bina header ke har site page ko frame karke clickjacking kar sakti hai."
+    ]
+   },
+   "teaser": {
+    "text": "Framing band hui. Par ek support agent ka laptop chori hua, password badla, logout kiya, phir bhi uske naam se refunds approve ho rahe hain.",
+    "next": "fsd-06-08"
+   }
+  },
+  {
+   "id": "fsd-06-08",
+   "format": 3,
+   "title": "Logout ke baad bhi andar",
+   "frame": {
+    "problem": "Ek baar diya gaya login saboot waqt se pehle wapas lena ho, toh kitna mushkil hai?"
+   },
+   "hook": "Kulhad Labs ke ek support agent ka laptop train mein chori ho gaya. Riya ne turant uska password badla aur saare sessions logout kiye. Agle din admin logs mein usi agent ke naam se refunds approve ho rahe the. Logout ke baad bhi koi andar kaise tha?",
+   "beats": {
+    "symptom": "Chori ke 30 ghante baad tak 17 refunds approve hue, kul ₹38,000. Admin panel mein agent ka account 'logged out' dikhata tha, par uske naam se actions chal rahe the.",
+    "measure": "Riya ne request headers dekhe: har request mein ek JWT tha, jo browser ke localStorage mein rakha tha. Decode kiya toh exp claim 14 din aage ka tha, aur role admin. Server sirf signature aur exp check karta tha, kisi database se nahi milata. Password badalne ka is JWT pe koi asar nahi.",
+    "cause": "JWT self-contained hota hai: server signature verify karke maan leta hai, koi session lookup nahi. Isliye logout ya password reset pehle se diye token ko revoke nahi karta; woh exp tak chalta hai. Yahan exp 14 din tha, aur token localStorage mein tha, jahan koi bhi script ya chura hua browser profile use padh sakta hai.",
+    "analogy": "Naina di boli: 'Mele ka wristband socho. Gate pe guard sirf band ki muhar aur tareekh dekhta hai, kisi list se nahi milata. Band do hafte ka ho aur kho jaaye, toh jiske haath lage woh do hafte ghoomega.' Phir boli: 'Yeh hai **JWT authentication**: signed token mein claims aur expiry, bina session lookup ke verification.'",
+    "fix": "Riya ne **access token** ki expiry 14 din se 10 minute ki, aur use sirf memory mein rakha. Lamba chalne wala **refresh token** ab HttpOnly cookie mein hai, har use pe rotate hota hai, aur server uski list rakhta hai. Logout ya chori pe refresh token revoke, toh agla naya access token milta hi nahi. Misuse ki window 14 din se 10 minute.",
+    "tradeoff": "Cost: har 10 minute pe ek silent refresh call, aur refresh flow ka extra code. Galti: Riya ne payload mein customer ka phone aur address bhi daal diya tha, yeh soch ke ki token encrypted hai. JWT sirf signed hota hai; base64 koi bhi padh sakta hai. Fix: payload mein sirf user id, role aur expiry."
+   },
+   "pause": "Chura hua saboot apne aap mein valid hai, server use kisi list se milata nahi, aur woh do hafte chalega. Chori ke baad use jaldi bekaar kaise karogi?",
+   "scoreboard": [
+    [
+     "Misuse window after theft",
+     "14 days",
+     "10 min"
+    ],
+    [
+     "Refunds after logout",
+     "17",
+     "0"
+    ],
+    [
+     "Token readable by page scripts",
+     "Yes",
+     "No (refresh in HttpOnly)"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "b",
+       "Stolen browser",
+       "client"
+      ],
+      [
+       "j",
+       "14-day JWT",
+       "warn"
+      ],
+      [
+       "api",
+       "Admin API",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "j"
+      ],
+      [
+       "j",
+       "api"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "b",
+       "Browser",
+       "client"
+      ],
+      [
+       "a",
+       "10-min access token",
+       "compute"
+      ],
+      [
+       "r",
+       "Refresh (HttpOnly)",
+       "security"
+      ],
+      [
+       "s",
+       "Revocation list",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "r"
+      ],
+      [
+       "r",
+       "s"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Mele ka wristband",
+     "JWT",
+     "Signed token, claims aur expiry ke saath"
+    ],
+    [
+     "Guard list nahi dekhta",
+     "Stateless verification",
+     "Sirf signature aur exp check"
+    ],
+    [
+     "Chhota band, roz naya",
+     "Short-lived access token",
+     "Chori ka nuksaan kam"
+    ],
+    [
+     "Counter pe naya band",
+     "Refresh token",
+     "Revoke ho sakta hai, rotate hota hai"
+    ]
+   ],
+   "limits": "Wristband pe likha sab dikhta hai aur koi chhupata nahi; JWT payload bhi base64 hai, isliye usmein secret ya personal data nahi rakhte.",
+   "takeaway": "JWT bina lookup ke verify hota hai par expiry se pehle revoke mushkil: access token chhota rakho, refresh token HttpOnly aur revocable.",
+   "check": {
+    "q": "JWT ke payload mein kaunsi cheez rakhna theek hai?",
+    "options": [
+     "Password hash, taaki baar-baar DB na jaana pade",
+     "Sirf user id, role aur expiry jaisi non-secret claims",
+     "Customer ka phone aur address, kyunki token encrypted hai"
+    ],
+    "answer": 1,
+    "why": "Payload sirf signed hai, encrypted nahi; minimal, non-secret claims hi rakhne chahiye.",
+    "whyNot": [
+     "Koi bhi payload decode kar sakta hai; password hash bahar aa jaayega.",
+     "",
+     "JWT by default encrypted nahi hota; personal data koi bhi padh lega."
+    ]
+   },
+   "teaser": {
+    "text": "Tokens chhote hue. Ab offices chahte hain ki app unka calendar dekh ke meeting se pehle chai bheje, aur pehla prototype calendar ka password maang raha tha.",
+    "next": "fsd-06-09"
+   }
+  },
+  {
+   "id": "fsd-06-09",
+   "format": 3,
+   "title": "Calendar ka password mat maango",
+   "frame": {
+    "problem": "Kisi doosri service ka data padhna ho, toh bina uski login details liye ijaazat kaise mile?"
+   },
+   "hook": "Kulhad Labs ne offices ke liye 'meeting chai' socha: company calendar dekho aur har meeting se 10 minute pehle chai bhejo. Riya ke pehle prototype ka form user ka calendar wala email password maangta tha. Security review mein woh ek minute mein reject hua. Galat kya tha?",
+   "beats": {
+    "symptom": "Beta mein 64 offices ke admins ne password daalne se mana kar diya; sign-up 12% pe atak gaya. Ek customer ne likha: 'Aap mera poora mailbox bhi padh sakte ho, yeh kaun dega?'",
+    "measure": "Riya ne prototype ka data dekha: passwords server pe encrypted store hote, par two-factor wale accounts pe sign-in 100% fail. Jo access mil raha tha woh poore account ka tha: mail, files, contacts. Feature ko asal mein sirf meetings ka time chahiye tha, sirf padhne ke liye.",
+    "cause": "Prototype user ka password le ke unki taraf se login karta tha. Isse Kulhad ke paas poore account ki full access aa jaati, two-factor accounts toot jaate, aur user access wapas lene ke liye password hi badal sakta tha. Kaam sirf calendar padhne ka tha, par koi limited, revoke hone wali permission nahi thi.",
+    "analogy": "Naina di boli: 'Valet ko gaadi ki poori chaabi nahi, valet key dete ho: sirf chalane aur park karne ki, dikki band. Aur use kabhi bhi wapas le sakte ho.' Phir boli: 'Yeh hai **OAuth 2.0**: delegated authorization. User provider pe khud login karta hai, aur app ko sirf maangi gayi ijaazat ka token milta hai.'",
+    "fix": "Riya ne password form hata ke **authorization code flow** with **PKCE** lagaya: user calendar provider ke page pe login karta hai, sirf calendar read **scope** approve karta hai, aur app ko ek code milta hai jo code_verifier ke saath token mein badalta hai. Browser bundle mein koi client secret nahi. Sign-up 12% se 71%, aur Kulhad ke paas ab koi password store nahi.",
+    "tradeoff": "Galti: pehle version mein Riya ne redirect pe state parameter check nahi kiya. Attacker apna code victim ke browser mein chipka ke victim ka account attacker ke calendar se jod sakta tha. Fix: har login pe random state, wapas aane pe match. Cost: redirects, token refresh aur errors ka zyada code; aur purana implicit flow kabhi mat chuno."
+   },
+   "pause": "Feature ko sirf meetings ka time chahiye, par prototype poore account ki chaabi maang raha hai. Calendar wale se ijaazat lene ka sahi raasta kya hoga?",
+   "scoreboard": [
+    [
+     "Sign-up completion",
+     "12%",
+     "71%"
+    ],
+    [
+     "Passwords stored by Kulhad",
+     "Yes",
+     "None"
+    ],
+    [
+     "Access granted",
+     "Full account",
+     "Calendar read only"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "u",
+       "User",
+       "client"
+      ],
+      [
+       "k",
+       "Kulhad stores password",
+       "warn"
+      ],
+      [
+       "c",
+       "Calendar account",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "u",
+       "k"
+      ],
+      [
+       "k",
+       "c"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "u",
+       "User",
+       "client"
+      ],
+      [
+       "p",
+       "Provider login + consent",
+       "security"
+      ],
+      [
+       "k",
+       "Kulhad (code + PKCE)",
+       "compute"
+      ],
+      [
+       "c",
+       "Calendar API (scoped)",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "u",
+       "p"
+      ],
+      [
+       "p",
+       "k"
+      ],
+      [
+       "k",
+       "c"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Valet key",
+     "Access token",
+     "Seemit, wapas li ja sakne wali ijaazat"
+    ],
+    [
+     "Sirf chalane ki chaabi",
+     "Scope",
+     "Kya-kya kar sakte ho"
+    ],
+    [
+     "Gaadi wala khud chaabi deta hai",
+     "Consent screen",
+     "User provider pe approve karta hai"
+    ],
+    [
+     "Rasid ka milan",
+     "PKCE + state",
+     "Code chori ya chipkane se bachaav"
+    ]
+   ],
+   "limits": "Valet key gaadi ke andar kaam karti hai; OAuth token internet pe kahin se bhi use ho sakta hai, isliye usse chhota, scoped aur surakshit rakhna padta hai.",
+   "takeaway": "OAuth 2.0 delegated authorization hai: SPA mein authorization code + PKCE, kam se kam scope, state check, aur kabhi password ya client secret nahi.",
+   "check": {
+    "q": "Ek single-page app ko OAuth se calendar access chahiye. Kaunsa flow?",
+    "options": [
+     "Implicit flow, token seedha URL mein",
+     "Authorization code flow, PKCE ke saath",
+     "Client secret bundle mein, code flow ke saath"
+    ],
+    "answer": 1,
+    "why": "Public client secret nahi rakh sakta; PKCE code ko chori hone pe bekaar banata hai.",
+    "whyNot": [
+     "Implicit flow token URL mein deta hai aur ab use na karne ki salaah hai.",
+     "",
+     "Bundle mein secret koi bhi padh sakta hai; woh secret nahi rehta."
+    ]
+   },
+   "teaser": {
+    "text": "Calendar jud gaya. Par 'Office account se login' ke baad ek customer ko kisi aur ke orders dikh rahe hain.",
+    "next": "fsd-06-10"
+   }
+  },
+  {
+   "id": "fsd-06-10",
+   "format": 3,
+   "title": "Kisi aur app ka token, hamara login",
+   "frame": {
+    "problem": "Bahar ke provider se sign-in ke baad, app pakka kaise jaane ki saamne asal mein kaun hai?"
+   },
+   "hook": "Kulhad Labs ne 'Office account se login' button lagaya. Do hafte baad ek customer ne bataya ki uske account mein kisi aur ke orders dikh rahe hain. Password kisi ka leak nahi hua tha, login provider bhi theek chal raha tha. Phir galat insaan andar kaise?",
+   "beats": {
+    "symptom": "Teen accounts mein doosre logon ke saved addresses aur wallet balance dikh rahe the. Ek user ke wallet se ₹1,200 ka order hua jo usne nahi kiya.",
+    "measure": "Riya ne login code padha: app provider se aaya access token le ke userinfo call karta aur email ko user id maan leta. Token kis app ke liye bana tha, yeh check nahi hota tha. Logs mein 6 logins aise mile jinke token kisi doosre app ke liye issue hue the, par hamare backend ne accept kar liye.",
+    "cause": "Access token authorization ke liye hota hai, pehchaan ke liye nahi. Backend use audience check kiye bina accept karta tha, toh kisi doosre app ke liye bana token bhi chal jaata. Upar se email ko stable id maana, jabki email badal sakta hai aur har provider pe verified bhi nahi hota.",
+    "analogy": "Naina di boli: 'Building ka visitor pass batata hai tum kahan ja sakte ho; tum kaun ho, yeh photo ID batata hai. Aur ID pe likha ho ki kisne di aur kiske liye.' Phir boli: 'Yeh hai **OpenID Connect**: OAuth 2.0 ke upar identity layer, jo app ko verified pehchaan ka token deta hai.'",
+    "fix": "Riya ne login mein openid scope maanga aur provider se aaya **ID token** verify kiya: signature, issuer, audience mein Kulhad ka client id, expiry, aur **nonce** jo login ke waqt bheja tha. User ki pehchaan ab **sub** claim se, email se nahi. Doosre app ke tokens se login 6 se 0, aur galat account mein ghusne ke cases teen se 0.",
+    "tradeoff": "Galti: Riya ne pehle sirf signature check kiya, nonce nahi; replay test mein purana ID token dobara chal gaya. Fix: nonce aur expiry dono. Cost: login ab provider pe tika hai; ek din provider 40 minute down raha aur naye login band rahe. Isliye chalti sessions apni cookie pe rehti hain, har request pe provider nahi."
+   },
+   "pause": "App jo token le raha hai, woh kis app ke liye bana aur kis insaan ka hai, yeh pakka nahi. Sahi pehchaan kaise loge?",
+   "scoreboard": [
+    [
+     "Logins with another app's token",
+     "6",
+     "0"
+    ],
+    [
+     "Wrong-account cases",
+     "3",
+     "0"
+    ],
+    [
+     "User key",
+     "Email",
+     "sub claim"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "u",
+       "User",
+       "client"
+      ],
+      [
+       "t",
+       "Any access token",
+       "warn"
+      ],
+      [
+       "b",
+       "Backend uses email",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "u",
+       "t"
+      ],
+      [
+       "t",
+       "b"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "u",
+       "User",
+       "client"
+      ],
+      [
+       "p",
+       "Provider (OIDC)",
+       "security"
+      ],
+      [
+       "v",
+       "Verify ID token",
+       "security"
+      ],
+      [
+       "b",
+       "Backend uses sub",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "u",
+       "p"
+      ],
+      [
+       "p",
+       "v"
+      ],
+      [
+       "v",
+       "b"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Visitor pass",
+     "Access token",
+     "Kya kar sakte ho (authorization)"
+    ],
+    [
+     "Photo ID",
+     "ID token",
+     "Kaun ho (authentication)"
+    ],
+    [
+     "ID kisne di, kiske liye",
+     "iss + aud",
+     "Issuer aur audience check"
+    ],
+    [
+     "ID number jo nahi badalta",
+     "sub claim",
+     "Stable user id"
+    ]
+   ],
+   "limits": "Photo ID aankh se dekh ke pehchaan lete ho; ID token ki har field code se verify karni padti hai, warna nakli ya kisi aur ka token chal jaata hai.",
+   "takeaway": "OpenID Connect OAuth pe identity jodta hai: ID token ka signature, issuer, audience, expiry aur nonce verify karo, aur user ko sub se pehchano.",
+   "check": {
+    "q": "OIDC login ke baad user ko database mein kis cheez se pehchanna chahiye?",
+    "options": [
+     "Email, kyunki woh har user ka unique hota hai",
+     "Issuer ke saath sub claim, jo stable rehta hai",
+     "Access token, kyunki woh har login pe milta hai"
+    ],
+    "answer": 1,
+    "why": "sub issuer ke andar stable aur unique hai; email badal sakta hai.",
+    "whyNot": [
+     "Email badal sakta hai aur har provider pe verified nahi hota.",
+     "",
+     "Access token har baar badalta hai aur pehchaan ke liye bana hi nahi."
+    ]
+   },
+   "teaser": {
+    "text": "Login pakka hua. Par marketing blog pe ek chhota bug mila, aur teen din baad main app ke 90 accounts se orders hue.",
+    "next": "fsd-06-11"
+   }
+  },
+  {
+   "id": "fsd-06-11",
+   "format": 3,
+   "title": "Blog ka bug, app ka session",
+   "frame": {
+    "problem": "Login ke baad browser jo pehchaan har request ke saath bhejta hai, use chori hone se kaise bachayein?"
+   },
+   "hook": "Kulhad Labs ka marketing blog blog.kulhadlabs.example pe ek purane CMS pe chalta tha. Ek din usmein ek chhota sa bug mila. Teen din baad main app ke 90 customers ke account se orders hue. Blog aur app alag hain, toh nuksaan app ka kaise?",
+   "beats": {
+    "symptom": "Teen din mein 90 accounts compromised, sab mein kisi naye address pe orders. Saare victims ne pichhle hafte blog ka 'chai recipe' wala post khola tha. Kuch users ne cafe ke free Wi-Fi pe app use kiya tha.",
+    "measure": "Riya ne login response ka cookie header dekha: session cookie poore parent domain ke liye set thi, JavaScript ke document.cookie se padhi ja sakti thi, aur plain http pe bhi chali jaati thi. Expiry 30 din. Blog post mein ek injected script document.cookie bahar bhejti thi; logs mein 412 baar.",
+    "cause": "Cookie ka Domain attribute parent domain pe tha, isliye blog subdomain ko bhi cookie milti thi. Cookie JavaScript se padhi ja sakti thi, toh blog pe chali XSS script use le gayi. Aur bina HTTPS-only flag ke, public Wi-Fi pe kisi http request ke saath cookie plain text mein bhi ja sakti thi.",
+    "analogy": "Naina di boli: 'Ghar ki chaabi gate ke paas khuli keel pe latka do, toh koi bhi mehmaan utha lega. Chaabi aisi tijori mein rakho jo sirf tumhare darwaze pe khule aur bahar haath mein na aaye.' Phir boli: 'Yeh hai **secure cookie management**: session cookie pe sahi flags aur tight scope.'",
+    "fix": "Riya ne cookie ka naam **__Host-** prefix wala kiya, jo browser sirf Secure, Path=/ aur bina Domain ke accept karta hai, matlab sirf app.kulhadlabs.example ke liye. Flags lagaye: **HttpOnly**, taaki JavaScript na padh sake; **Secure**, sirf HTTPS pe; **SameSite=Lax**. Expiry 30 din se 12 ghante. Agle pen test mein blog se churaane ki 9 koshishein, 0 kaamyaab.",
+    "tradeoff": "Galti: Riya ne pehle SameSite=Strict lagaya. Email ke 'order track karo' link se aane wale users har baar logged out dikhte, kyunki cross-site navigation pe cookie nahi gayi. Lax pe wapas aayi. Cost: cookie phir bhi apne aap jaati hai, toh CSRF token chahiye; aur API alag site pe ho toh SameSite ka setup ulajh jaata hai."
+   },
+   "pause": "Login cookie har subdomain ko milti hai, page ki script use padh sakti hai, aur woh bina encryption bhi jaati hai. Ise kaise set karogi?",
+   "scoreboard": [
+    [
+     "Accounts compromised",
+     "90",
+     "0"
+    ],
+    [
+     "Cookie scope",
+     "All subdomains",
+     "app host only"
+    ],
+    [
+     "Session lifetime",
+     "30 days",
+     "12 hours"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "bl",
+       "blog subdomain (XSS)",
+       "warn"
+      ],
+      [
+       "c",
+       "Parent-domain cookie",
+       "warn"
+      ],
+      [
+       "a",
+       "Main app",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "bl",
+       "c"
+      ],
+      [
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "b",
+       "Browser",
+       "client"
+      ],
+      [
+       "c",
+       "__Host- cookie",
+       "security"
+      ],
+      [
+       "a",
+       "app host only",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "c"
+      ],
+      [
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Khuli keel",
+     "JS-readable cookie",
+     "Koi bhi script padh le"
+    ],
+    [
+     "Sirf apne darwaze ki tijori",
+     "__Host- prefix",
+     "Sirf ek host, bina Domain"
+    ],
+    [
+     "Bahar haath mein na aaye",
+     "HttpOnly",
+     "JavaScript se chhupi"
+    ],
+    [
+     "Band gaadi mein le jaana",
+     "Secure",
+     "Sirf HTTPS pe"
+    ]
+   ],
+   "limits": "Tijori mein rakhi chaabi koi istemaal nahi kar sakta; HttpOnly cookie phir bhi har request ke saath apne aap jaati hai, isliye CSRF se alag bachaav chahiye.",
+   "takeaway": "Session cookie: HttpOnly, Secure, SameSite=Lax, __Host- prefix ya tight Domain/Path, aur chhoti expiry. CSRF bachaav phir bhi chahiye.",
+   "check": {
+    "q": "Session cookie ko XSS script se padhne se kaunsa flag rokta hai?",
+    "options": [
+     "Secure, kyunki woh cookie encrypt karta hai",
+     "HttpOnly, jo JavaScript se cookie chhupata hai",
+     "SameSite=Strict, kyunki woh scripts ko rokta hai"
+    ],
+    "answer": 1,
+    "why": "HttpOnly cookie ko document.cookie se chhupata hai, toh script use padh nahi sakti.",
+    "whyNot": [
+     "Secure sirf HTTPS pe bhejta hai; encrypt ya script se chhupata nahi.",
+     "",
+     "SameSite cross-site requests pe cookie bhejna rokta hai, padhna nahi."
+    ]
+   },
+   "teaser": {
+    "text": "Cookies pakki hui. Par SPA ka refresh token localStorage mein hai, aur ek analytics script hack ho gayi hai.",
+    "next": "fsd-06-12"
+   }
+  },
+  {
+   "id": "fsd-06-12",
+   "format": 3,
+   "title": "Analytics script aur chaabi ka guccha",
+   "frame": {
+    "problem": "Browser mein lamba chalne wala login saboot kahin rakhna ho, toh har jagah ka khatra kya hai?"
+   },
+   "hook": "Kulhad Labs ke ek bahar ke analytics script mein kisi ne code ghusa diya. Usi raat 140 users ke account se orders hue. Na password leak hua, na server hack. Script ko sirf page pe chalne ki ijaazat thi. Phir accounts tak kaise pahunchi?",
+   "beats": {
+    "symptom": "Ek raat mein 140 accounts se ₹2.3 lakh ke orders. Logout karne ke baad bhi attacker ke paas access tha. Saare victims web app wale the; mobile app ka koi user nahi.",
+    "measure": "Riya ne injected code padha: woh localStorage.getItem('refresh') padh ke ek bahar ke server ko bhejta tha. Wahan refresh token rakha tha, 60 din ki expiry ke saath. Page load ke 3 second ke andar token bahar chala jaata. Server pe logout se token revoke bhi nahi hota tha.",
+    "cause": "localStorage aur sessionStorage page ke origin ki har script ke liye khule hain. Ek bhi XSS ya compromised third-party script ho, toh token padh ke bahar bheja ja sakta hai, aur 60 din ka refresh token matlab 60 din ka access. Logout server pe kuch revoke nahi karta tha.",
+    "analogy": "Naina di boli: 'Paisa teen jagah rakh sakte ho: jeb mein, jo ghar pahunchte hi khaali; tijori mein, jo sirf bank wala khol sakta hai; ya table pe, jahan koi bhi utha le.' Phir boli: 'Yahi hai **token storage** ka trade-off: memory, HttpOnly cookie aur web storage, har ek ka alag khatra. Perfect jagah koi nahi.'",
+    "fix": "Riya ne **access token** 10 minute ka kiya aur sirf JavaScript memory mein rakha. Refresh token ek **HttpOnly cookie** mein gaya: Secure, SameSite=Strict, Path=/auth/refresh. Page load pe app ek **silent refresh** call karke naya access token leta hai. Logout pe server refresh token revoke karta hai. Agle red-team test mein storage mein kuch nahi mila; chori hue token ki umr 60 din se 10 minute.",
+    "tradeoff": "Galti: pehle Riya ne dono tokens sirf memory mein rakh diye. Har page refresh pe user logout, aur ek din mein 800 shikayatein. Cookie wala refresh token isi liye. Cost: cookie apne aap jaati hai, toh refresh endpoint pe CSRF check chahiye; aur XSS chalte waqt memory wala token bhi script ke haath lag sakta hai."
+   },
+   "pause": "Lamba chalne wala login saboot aisi jagah rakha hai jahan page pe chalne wala koi bhi code pahunch sakta hai. Ise kahan aur kaise rakhogi?",
+   "scoreboard": [
+    [
+     "Stolen token lifetime",
+     "60 days",
+     "10 min"
+    ],
+    [
+     "Readable from localStorage",
+     "Yes",
+     "Nothing stored"
+    ],
+    [
+     "Logout revokes refresh",
+     "No",
+     "Yes"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "s",
+       "Compromised script",
+       "warn"
+      ],
+      [
+       "ls",
+       "localStorage refresh",
+       "warn"
+      ],
+      [
+       "x",
+       "Attacker server",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "s",
+       "ls"
+      ],
+      [
+       "ls",
+       "x"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "b",
+       "SPA",
+       "client"
+      ],
+      [
+       "m",
+       "Access token (memory)",
+       "compute"
+      ],
+      [
+       "c",
+       "Refresh (HttpOnly)",
+       "security"
+      ],
+      [
+       "a",
+       "Auth server",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "m"
+      ],
+      [
+       "b",
+       "c"
+      ],
+      [
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Table pe paisa",
+     "localStorage",
+     "Har script padh sakti hai"
+    ],
+    [
+     "Jeb ka paisa",
+     "In-memory token",
+     "Reload pe gayab, kam der tak khula"
+    ],
+    [
+     "Bank ki tijori",
+     "HttpOnly cookie",
+     "Script se chhupi, apne aap jaati hai"
+    ],
+    [
+     "Jeb dobara bharna",
+     "Silent refresh",
+     "Reload ke baad naya access token"
+    ]
+   ],
+   "limits": "Jeb ka paisa koi chhoo nahi sakta jab tak tum saath ho; memory wala token XSS chalte waqt bhi padha ja sakta hai, bas der tak chori nahi rehta.",
+   "takeaway": "Lamba credential localStorage mein nahi: chhota access token memory mein, refresh token HttpOnly cookie mein, CSRF check aur server-side revoke ke saath.",
+   "check": {
+    "q": "SPA mein lamba chalne wala refresh token kahan rakhna sabse samajhdaari hai?",
+    "options": [
+     "localStorage mein, taaki reload ke baad bhi rahe",
+     "HttpOnly, Secure cookie mein, CSRF check ke saath",
+     "JavaScript variable mein, taaki koi storage na chhoo sake"
+    ],
+    "answer": 1,
+    "why": "HttpOnly cookie script se chhupi rehti hai aur reload ke baad bhi rehti hai; bas CSRF check chahiye.",
+    "whyNot": [
+     "localStorage har script padh sakti hai; XSS mein token seedha chori.",
+     "",
+     "Memory reload pe khaali ho jaati hai; har refresh pe user logout ho jaayega."
+    ]
+   },
+   "teaser": {
+    "text": "Tokens surakshit hue. Par ek user ka wallet raat bhar mein ₹0 se ₹18,000 ho gaya, aur form minus number type hi nahi karne deta.",
+    "next": "fsd-06-14"
+   }
+  },
+  {
+   "id": "fsd-06-14",
+   "format": 3,
+   "title": "Minus paanch kulhad",
+   "frame": {
+    "problem": "Browser ne galat value pehle hi rok di, toh kya server ab us data pe bharosa kar sakta hai?"
+   },
+   "hook": "Kulhad Labs ke wallet mein ek user ka balance raat bhar mein ₹0 se ₹18,000 ho gaya. Usne koi recharge nahi kiya tha. Riya ne quantity box mein minus number type karke dekha: form ne turant rok diya. Toh paisa aaya kahan se?",
+   "beats": {
+    "symptom": "Ek hafte mein 23 accounts ke wallet mein bina recharge paise aaye, kul ₹2.1 lakh. Finance team ka hisaab nahi mil raha tha. App mein sab orders normal dikh rahe the.",
+    "measure": "Riya ne API logs filter kiye: 412 order requests mein quantity negative thi, jaise -5. Yeh requests app se nahi, seedha ek script se aayi thi; User-Agent khaali tha. Server ne total -₹150 nikala aur use 'refund' maan ke wallet mein daal diya. Backend pe quantity ka koi check hi nahi tha.",
+    "cause": "Rok sirf client pe thi: input pe min=1 aur ek JavaScript check. Seedha API request bhejne wala in dono ko bypass kar deta hai. Server ne body ki quantity ko bina type, range ya sign dekhe calculation mein use kiya, toh negative total ban ke refund ho gaya.",
+    "analogy": "Bablu bhaiya ke menu card pe likha hai 'max 10 kulhad'. Par paisa lete waqt Raju khud ginta hai, kyunki card koi bhi nazarandaaz kar sakta hai. Naina di boli: 'Yeh hai **input validation**: client pe check user ki madad ke liye, asli rok server pe. Aur **output encoding** taaki input dikhane pe code na bane.'",
+    "fix": "Riya ne API pe **server-side validation** lagayi: quantity integer, 1 se 10; coupon code sirf A-Z aur 0-9, 12 characters tak; galat request 400 ke saath reject. Rules ek **shared schema** mein likhe jisse form aur API dono check karte hain. URL params aur postMessage data bhi isi raaste se. Negative orders 412 se 0, aur galat wallet credits band.",
+    "tradeoff": "Galti: ek mahine baad kisi ne form mein max 20 kar diya par server ka rule 10 hi raha; customers ko form pass karke server error milne laga. Isliye ek schema, do jagah use. Cost: validation ka extra code aur errors ke achhe messages; aur client check akela kabhi security nahi hai."
+   },
+   "pause": "Form wala check theek kaam karta hai, par order bina app ke bhi bheja ja sakta hai. Data pe asli rok kahan aur kaise lagaogi?",
+   "scoreboard": [
+    [
+     "Negative-quantity orders",
+     "412",
+     "0"
+    ],
+    [
+     "Bogus wallet credit",
+     "₹2.1 lakh",
+     "₹0"
+    ],
+    [
+     "Where rules live",
+     "Client only",
+     "Shared schema, enforced on server"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "s",
+       "Script (no browser)",
+       "warn"
+      ],
+      [
+       "api",
+       "Order API (no checks)",
+       "warn"
+      ],
+      [
+       "w",
+       "Wallet",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "s",
+       "api"
+      ],
+      [
+       "api",
+       "w"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "c",
+       "Form / script",
+       "client"
+      ],
+      [
+       "v",
+       "Server validation",
+       "security"
+      ],
+      [
+       "api",
+       "Order API",
+       "compute"
+      ],
+      [
+       "w",
+       "Wallet",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "c",
+       "v"
+      ],
+      [
+       "v",
+       "api"
+      ],
+      [
+       "api",
+       "w"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Menu card ka 'max 10'",
+     "Client-side validation",
+     "Turant feedback, security nahi"
+    ],
+    [
+     "Raju khud ginta hai",
+     "Server-side validation",
+     "Asli security boundary"
+    ],
+    [
+     "Ek hi rate list",
+     "Shared schema",
+     "Client aur server ke rules ek jagah"
+    ],
+    [
+     "Parchi ko parchi ki tarah padhna",
+     "Output encoding",
+     "Input dikhate waqt code na bane"
+    ]
+   ],
+   "limits": "Raju galat ginti pe sawaal pooch sakta hai; server ko har field ka type aur range khud check karna padta hai, use koi 'shak' nahi hota.",
+   "takeaway": "Har client input hostile maano: server pe validate karo, output pe encode karo; client checks sirf UX ke liye, rules ek schema se.",
+   "check": {
+    "q": "Form JavaScript se quantity 1 se 10 tak rokta hai. Server ko kya karna chahiye?",
+    "options": [
+     "Kuch nahi, form pehle hi rok chuka hai",
+     "Server pe dobara type aur range check karo",
+     "Sirf User-Agent dekho, khaali ho toh reject karo"
+    ],
+    "answer": 1,
+    "why": "Client check koi bhi bypass kar sakta hai; server hi asli boundary hai.",
+    "whyNot": [
+     "Seedha API call form ko chhoota hi nahi.",
+     "",
+     "User-Agent koi bhi set kar sakta hai; yeh validation nahi."
+    ]
+   },
+   "teaser": {
+    "text": "Inputs pakke hue. Par bank ne 19 cards ka fraud report kiya, aur checkout ka code kisi ne chhua tak nahi tha.",
+    "next": "fsd-06-15"
+   }
+  },
+  {
+   "id": "fsd-06-15",
+   "format": 3,
+   "title": "Date picker jo card number padhta tha",
+   "frame": {
+    "problem": "Bahar ka likha code hamare logon ke browser mein chale, toh uspe bharosa kaise tay ho?"
+   },
+   "hook": "Kulhad Labs ke checkout pe card payments chalte the. Ek hafte mein bank ne 19 cards ka fraud report kiya, sab Kulhad pe use hue the. Riya ne us hafte checkout ka code chhua tak nahi tha. Phir card details nikli kaise?",
+   "beats": {
+    "symptom": "Bank ke alert ke baad 7 din mein fraud cases badh ke 64 ho gaye. Checkout normal chal raha tha: koi error nahi, page speed bhi wahi. Customers ko kuch ajeeb nahi dikha.",
+    "measure": "Riya ne lockfile history dekhi: date picker ki ek nested dependency ka patch version badla tha, bina kisi PR ke, kyunki build lockfile ignore karke fresh install karta tha. Naye version mein 40 lines ka obfuscated code tha jo card input pe keydown sunta tha. Us package ka maintainer account do din pehle hijack hua tha.",
+    "cause": "Bahar ke packages app ke saare adhikaar ke saath user ke browser mein chalte hain. Build caret range aur fresh install se naya patch apne aap le aaya, aur kisi ne check nahi kiya. Transitive dependency kisi ki nazar mein hi nahi thi, toh compromised version seedha checkout tak pahuncha.",
+    "analogy": "Bablu bhaiya cheeni ek purane supplier se lete the. Supplier ne dukaan bech di aur naya maalik milawat karne laga. Ab Bablu bhaiya har bori ki seal aur batch number milate hain; seal alag toh bori wapas. Naina di boli: 'Yeh hai **dependency security**: bahar ke code ko apne code jitna hi khatarnaak maano. Pin karo, audit karo, update soch ke karo.'",
+    "fix": "Riya ne lockfile commit kiya aur CI mein sirf **npm ci** chalaya, toh version tabhi badalta hai jab PR mein dikhe. Har PR pe **dependency audit**, aur ek alert jo naye install scripts ya maintainer badlaav pe bajta hai. CDN wale scripts pe **Subresource Integrity** hash. Date picker hata ke native date input use kiya. Fraud 64 se 0, aur dependencies 1,140 se 610.",
+    "tradeoff": "Galti: audit ne pehle din 140 advisories dikhayi, aur team ne sab ignore karna shuru kar diya. Zyada tar dev tools ki thi jo browser tak jaati hi nahi. Fix: severity aur production reachability se triage, critical pe build fail. Cost: har update kuch tod sakta hai, isliye chhote updates tests ke saath."
+   },
+   "pause": "Kisi doosre ke doosre ka package bina review ke production mein aa gaya aur payment page pe chal raha hai. Aage se bahar ke code pe pehra kaise rakhogi?",
+   "scoreboard": [
+    [
+     "Fraud cases",
+     "64",
+     "0"
+    ],
+    [
+     "Dependencies",
+     "1,140",
+     "610"
+    ],
+    [
+     "Unreviewed version changes",
+     "Every install",
+     "Only via PR"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "n",
+       "Hijacked nested pkg",
+       "warn"
+      ],
+      [
+       "b",
+       "Fresh install build",
+       "compute"
+      ],
+      [
+       "c",
+       "Checkout page",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "n",
+       "b"
+      ],
+      [
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "l",
+       "Lockfile + npm ci",
+       "security"
+      ],
+      [
+       "a",
+       "Audit + triage",
+       "security"
+      ],
+      [
+       "b",
+       "Build",
+       "compute"
+      ],
+      [
+       "c",
+       "Checkout (SRI)",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "l",
+       "a"
+      ],
+      [
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Purana supplier, naya maalik",
+     "Compromised package",
+     "Maintainer hijack se bura version"
+    ],
+    [
+     "Bori ki seal",
+     "Lockfile + SRI",
+     "Exact version aur hash ka milan"
+    ],
+    [
+     "Har bori ki jaanch",
+     "Dependency audit",
+     "Known vulnerabilities pakadna"
+    ],
+    [
+     "Har shikayat pe dukaan band nahi",
+     "Triage",
+     "Severity aur reachability se priority"
+    ]
+   ],
+   "limits": "Milawati cheeni chakh ke pata chal sakti hai; malicious package normal chalta hai aur chupchaap data bhejta hai, isliye check process se hota hai, mehsoos karke nahi.",
+   "takeaway": "Dependencies tumhare app ke adhikaar ke saath chalti hain: lockfile aur npm ci, audit aur triage, CDN pe SRI, aur kam dependencies.",
+   "check": {
+    "q": "Audit 140 advisories dikhata hai, zyada tar dev-only tools mein. Sahi kadam?",
+    "options": [
+     "Sab ignore karo, zyada tar dev tools hain",
+     "Severity aur production reachability se triage karo",
+     "Sab packages aaj hi latest major pe upgrade karo"
+    ],
+    "answer": 1,
+    "why": "Triage asli khatre pe dhyan deta hai; critical aur production wale pehle theek hote hain.",
+    "whyNot": [
+     "Sab ignore karne mein asli critical advisory bhi chhoot jaati hai.",
+     "",
+     "Ek saath bade upgrades bahut kuch tod sakte hain; jaldbaazi mein naye bugs."
+    ]
+   },
+   "teaser": {
+    "text": "Dependencies pe pehra laga. Ab ek tab crash hua toh poora app gira; kya baaki zinda reh sakta tha?",
+    "next": "fsd-07-01"
+   }
   }
  ]
 }
