@@ -24238,6 +24238,4307 @@
     "text": "Dependencies pe pehra laga. Ab ek tab crash hua toh poora app gira; kya baaki zinda reh sakta tha?",
     "next": "fsd-07-01"
    }
+  },
+  {
+   "id": "fsd-09-01",
+   "format": 3,
+   "title": "Bill mein 18 ki jagah 180",
+   "frame": {
+    "problem": "Chhota sa logic badle aur galti production tak pahunche, toh use pehle kaise pakdein?"
+   },
+   "hook": "Shukravar shaam Riya ne discount code ka ek chhota formatter badla. Somvaar subah tak 312 customers ne shikayat ki ki unka bill galat aaya. Code review mein sab theek dikha tha, khud click karke bhi dekha tha. Phir yeh galti kisi ko dikhi kyun nahi?",
+   "beats": {
+    "symptom": "Kulhad Labs ke support inbox mein 312 tickets. Kisi ka ₹18 ka cutting order ₹180 dikha, kisi ka discount minus mein. Refund mein ₹41,000 gaye. Riya ne Friday ko sirf FLAT20 code try kiya tha, aur woh sahi chala tha.",
+    "measure": "Riya ne formatPrice function ko 9 alag inputs ke saath console mein chalaya: paise wale amounts, percent codes, zero. 4 input galat nikle; percent code pe paise ka conversion do baar ho raha tha. Repo mein is function ka ek bhi automated check nahi tha. Poore checkout ki jaanch haath se hoti thi, har release pe lagbhag 25 minute.",
+    "cause": "formatPrice mein percent discount wala branch amount ko dobara 100 se multiply kar raha tha. Yeh path sirf percent codes pe chalta tha, aur Riya ne flat code try kiya tha. Function ke inputs aur expected outputs kahin likhe hi nahi the, toh change ke baad kuch automatically fail nahi hua.",
+    "analogy": "Neeche Bablu bhaiya naya masala mix banate hain toh poori chai banane se pehle elaichi, adrak aur cheeni alag alag chakhte hain. Ek cheez kharab ho toh turant pata chalta hai kaunsi. Naina di boli: 'Yeh hai **unit testing**: ek function ko akele, fixed input dekar, expected output se milao. Network nahi, DOM nahi, bas logic.'",
+    "fix": "Riya ne formatPrice ke liye **unit tests** likhe: flat, percent, zero, negative aur bade amounts, kul 14 cases, **table-driven** style mein. Bug wala case pehle laal hua, fix ke baad green. Poora suite 0.4 second mein chalta hai, toh har commit aur CI pe chalta hai. Galat bills 312 se 0, aur pricing bug pakadne ka time 3 din se ek second se kam.",
+    "tradeoff": "Galti: josh mein Riya ne checkout component ke andar har helper mock kar diya aur 40 tests likhe jo internal function calls gin rahe the. Ek refactor pe sab toot gaye, jabki app bilkul theek tha. Fix: unit tests pure logic pe, sirf output check karo, implementation nahi. Cost: unit tests jodne ki galti nahi pakadte; uske liye integration tests chahiye."
+   },
+   "pause": "Ek chhota function, bahut saare input, aur haath se dekha gaya sirf ek case. Aage se aisi galti merge se pehle kaise pakdogi?",
+   "scoreboard": [
+    [
+     "Wrong bills",
+     "312",
+     "0"
+    ],
+    [
+     "Cases checked per change",
+     "1 (manual)",
+     "14 (automated)"
+    ],
+    [
+     "Time to catch a pricing bug",
+     "3 days",
+     "0.4 s"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "d",
+       "Code change",
+       "client"
+      ],
+      [
+       "m",
+       "Manual click check",
+       "warn"
+      ],
+      [
+       "p",
+       "Production",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "d",
+       "m"
+      ],
+      [
+       "m",
+       "p"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "d",
+       "Code change",
+       "client"
+      ],
+      [
+       "u",
+       "14 unit tests",
+       "security"
+      ],
+      [
+       "c",
+       "CI",
+       "compute"
+      ],
+      [
+       "p",
+       "Production",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "d",
+       "u"
+      ],
+      [
+       "u",
+       "c"
+      ],
+      [
+       "c",
+       "p"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Masala alag se chakhna",
+     "Unit test",
+     "Ek function ko akele check karna"
+    ],
+    [
+     "Fixed naap ka masala",
+     "Deterministic input",
+     "Same input pe hamesha same expected output"
+    ],
+    [
+     "Poori chai ka swaad",
+     "Integration test",
+     "Hisse saath mein kaam karte hain ya nahi"
+    ],
+    [
+     "Har mix pe turant chakhna",
+     "Fast feedback",
+     "Har commit pe milliseconds mein nateeja"
+    ]
+   ],
+   "limits": "Zubaan har kharabi mehsoos kar leti hai; unit test sirf wahi pakadta hai jo tumne expected output mein likha, baaki cases ke baare mein chup rehta hai.",
+   "takeaway": "Unit tests pure logic ko fixed inputs pe milliseconds mein check karte hain: sasta aur tez, par hisson ke jod ki galti nahi pakadte.",
+   "check": {
+    "q": "Checkout ke price formatter ka unit test kaisa hona chahiye?",
+    "options": [
+     "Fixed inputs do aur returned price assert karo",
+     "Asli payment API bula ke poora total check karo",
+     "Internal helper calls ki ginti assert karte raho"
+    ],
+    "answer": 0,
+    "why": "Unit test pure function ko deterministic input deke uska output check karta hai; tez, bharosemand aur refactor pe nahi toot-ta.",
+    "whyNot": [
+     "",
+     "Asli API se test slow aur flaky banta hai; yeh unit nahi, integration ka kaam hai.",
+     "Calls ginna implementation se bandhta hai; refactor pe test tootega jabki behaviour sahi hai."
+    ]
+   },
+   "teaser": {
+    "text": "Har function akele pass. Phir bhi cart button dabane pe kuch nahi hua. Hisson ka jod kaun check karega?",
+    "next": "fsd-09-02"
+   }
+  },
+  {
+   "id": "fsd-09-02",
+   "format": 3,
+   "title": "Add dabaya, cart khaali",
+   "frame": {
+    "problem": "Har tukda akele sahi chale, phir bhi jodne pe feature toote, toh kaise pakdein?"
+   },
+   "hook": "Kulhad Labs ke naye cart mein 212 tests the, sab green. Release ke do ghante baad Bablu bhaiya ka phone aaya: masala chai daalo, cart khaali hi rehta hai. Har function ki jaanch hui thi. Phir button kaam kyun nahi kar raha tha?",
+   "beats": {
+    "symptom": "Do ghante mein 1,900 users ne Add dabaya aur cart badge zero pe atka raha. Orders 38% gire. Console mein koi error nahi, button ka spinner bhi aata-jaata tha.",
+    "measure": "Riya ne network tab dekha: API ne 200 bheja, body mein item ki pehchaan itemId naam se thi. Cart store id padh raha tha. Store ke test mein haath se bana object tha jismein id tha, aur API client ke test mein alag fake response. Ek bhi test component, store aur API client ko saath nahi chalata tha.",
+    "cause": "Backend ne response field ka naam id se itemId kar diya tha. API client aur store ke tests alag alag fake data use karte the, jo apni apni samajh pe bane the. Dono ke beech ka contract kahin check nahi hota tha, toh mismatch sirf asli wiring mein dikha.",
+    "analogy": "Bablu bhaiya ka naya helper doodh alag se perfect garam karta, patti alag se perfect ubaalta. Par dono mile toh doodh phat gaya, kyunki patti ke mix mein nimbu tha. Ab Bablu bhaiya roz ek chhoti kadhai mein sab saath ubaal ke dekhte hain. Naina di boli: 'Yeh hai **integration testing**: kai units ko asli wiring ke saath chalao, bas poore browser aur asli backend ke bina.'",
+    "fix": "Riya ne **integration test** likha: asli CartButton, asli store, asli API client, aur sirf network boundary pe **mock server** jo backend ke recorded response se bana. Test Add click karta hai aur badge pe 1 dekhta hai. Purane code pe laal, fix ke baad green. Aise 9 tests poore cart flow ke liye, 6 second mein. Agle teen releases mein cart wiring bugs 0.",
+    "tradeoff": "Galti: mock server ka response haath se likha gaya, aur do mahine baad backend ne phir field badla; test green raha. Fix: mock responses backend ke API schema se generate karo aur CI mein schema check chalao. Cost: integration tests unit tests se slow hain, aur fail hone pe galat line dhoondhna mushkil."
+   },
+   "pause": "Har hissa apne test mein sahi hai, par jodne pe data kho jaata hai. Aisi galti release se pehle pakadne ke liye kya likhogi?",
+   "scoreboard": [
+    [
+     "Users with failed adds",
+     "1,900",
+     "0"
+    ],
+    [
+     "Tests covering the wiring",
+     "0",
+     "9"
+    ],
+    [
+     "Order drop",
+     "38%",
+     "0%"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "b",
+       "CartButton",
+       "client"
+      ],
+      [
+       "s",
+       "Store (fake data)",
+       "warn"
+      ],
+      [
+       "a",
+       "API client (fake)",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "s"
+      ],
+      [
+       "s",
+       "a"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "b",
+       "CartButton",
+       "client"
+      ],
+      [
+       "s",
+       "Real store",
+       "compute"
+      ],
+      [
+       "a",
+       "Real API client",
+       "compute"
+      ],
+      [
+       "m",
+       "Mock server",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "s"
+      ],
+      [
+       "s",
+       "a"
+      ],
+      [
+       "a",
+       "m"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Doodh aur patti alag perfect",
+     "Unit tests",
+     "Har hissa akele sahi"
+    ],
+    [
+     "Kadhai mein sab saath",
+     "Integration test",
+     "Asli parts saath mein chalana"
+    ],
+    [
+     "Nimbu wala mix",
+     "Contract mismatch",
+     "Do hisson ki data ki samajh alag"
+    ],
+    [
+     "Recorded swaad",
+     "Mock server",
+     "Sirf network boundary pe nakli backend"
+    ]
+   ],
+   "limits": "Kadhai mein asli doodh aur asli patti hoti hai; integration test mein network aksar nakli hota hai, isliye asli API badle toh test ko pata nahi chalta.",
+   "takeaway": "Integration test asli components, store aur API client ko saath chalata hai aur sirf network mock karta hai; wiring ke bugs yahin pakde jaate hain.",
+   "check": {
+    "q": "Cart button, store aur API client saath mein sahi kaam karte hain, yeh sabse sasta kaun dikhayega?",
+    "options": [
+     "Har function ka ek aur alag unit test",
+     "Asli parts jodo, sirf network ko mock karo",
+     "Har release pe poora app haath se click karo"
+    ],
+    "answer": 1,
+    "why": "Integration test asli wiring chalata hai aur sirf network boundary nakli rakhta hai; contract mismatch yahin dikhta hai.",
+    "whyNot": [
+     "Alag unit tests apne fake data pe pass hote rahenge; jod ki galti nahi dikhegi.",
+     "",
+     "Haath ki jaanch slow hai aur har baar ek do case hi dekhti hai."
+    ]
+   },
+   "teaser": {
+    "text": "Wiring theek hui. Par login se payment tak ka poora safar asli browser mein kabhi chala hi nahi. Use kaun chalayega?",
+    "next": "fsd-09-03"
+   }
+  },
+  {
+   "id": "fsd-09-03",
+   "format": 3,
+   "title": "Pay ke baad safed screen",
+   "frame": {
+    "problem": "Sab hisse theek hon phir bhi poora user safar kahin toote, toh woh kaise pakdein?"
+   },
+   "hook": "Kulhad Labs ne nayi payment gateway config deploy ki. Unit aur integration tests sab green the. Raat 11 baje tak ek bhi naya order nahi aaya, jabki aam taur pe ghante ke 300 aate hain. Kisi test ne kuch kyun nahi pakda?",
+   "beats": {
+    "symptom": "Users menu khol rahe the, cart bhar rahe the, Pay daba rahe the, aur phir safed screen. Teen ghante mein 870 adhoore checkouts. Support pe 46 call aaye.",
+    "measure": "Riya ne khud phone pe order kiya aur browser console dekha: payment ke baad redirect production domain ki jagah staging callback URL pe ja raha tha. Yeh value sirf production env file mein thi. Saare 240 tests mock network aur jsdom pe chalte the; asli browser mein login se order confirm tak kuch nahi chalta tha.",
+    "cause": "Bug kisi function mein nahi, config aur services ke jod mein tha: production env mein galat callback URL. Neeche ki layers ke tests mock network aur fake environment pe chalte the, toh unke liye yeh value kabhi exist hi nahi karti thi. Real stack ka poora flow kabhi exercise nahi hua.",
+    "analogy": "Bablu bhaiya mahine mein ek baar khud customer ban ke apni tapri pe aate hain: line, order, UPI, chai. Ek baar pata chala QR code purane account ka laga tha, jo kisi aur jaanch mein nahi dikha. Naina di boli: 'Yeh hai **end-to-end testing**: asli browser mein, asli stack pe, user ka poora safar.'",
+    "fix": "Riya ne teen **E2E tests** banaye: sign-up, login, aur menu se payment confirmation tak checkout, asli browser mein staging pe. Har deploy ke baad production pe ek **smoke run** bhi, test payment account se. Pehle bug teen ghante baad users ne pakda; ab 4 minute mein pipeline pakadti hai aur galat config wala deploy aage badhta hi nahi. Checkout outage 3 ghante se 0.",
+    "tradeoff": "Galti: josh mein Riya ne 60 E2E tests likh diye, har button ke liye. Suite 35 minute leta aur hafte mein 5 baar bina wajah fail hota, toh team failures ignore karne lagi. Fix: sirf critical journeys E2E mein, baaki neeche ki layers mein. Cost: E2E slow, mehenge aur flaky hote hain; suite chhota rakho."
+   },
+   "pause": "Har tukda jaancha gaya, par user ka poora raasta kabhi ek saath nahi chala. Aisi galti jaldi pakadne ke liye kya banaogi?",
+   "scoreboard": [
+    [
+     "Checkout outage",
+     "3 hours",
+     "0"
+    ],
+    [
+     "Time to detect a bad deploy",
+     "3 hours (users)",
+     "4 min (pipeline)"
+    ],
+    [
+     "Critical journeys tested in a real browser",
+     "0",
+     "3"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "t",
+       "Mocked tests",
+       "compute"
+      ],
+      [
+       "d",
+       "Deploy",
+       "compute"
+      ],
+      [
+       "u",
+       "Users find bug",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "d"
+      ],
+      [
+       "d",
+       "u"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "t",
+       "Lower-layer tests",
+       "compute"
+      ],
+      [
+       "e",
+       "3 E2E journeys",
+       "security"
+      ],
+      [
+       "d",
+       "Deploy",
+       "compute"
+      ],
+      [
+       "s",
+       "Prod smoke run",
+       "security"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "e"
+      ],
+      [
+       "e",
+       "d"
+      ],
+      [
+       "d",
+       "s"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Khud customer ban ke aana",
+     "E2E test",
+     "Asli browser mein poora user safar"
+    ],
+    [
+     "Purana QR code",
+     "Config bug",
+     "Sirf asli stack mein dikhne wali galti"
+    ],
+    [
+     "Mahine mein ek baar",
+     "Small suite",
+     "Sirf critical journeys, kam aur zaroori"
+    ],
+    [
+     "Har deploy ke baad jhaank",
+     "Smoke run",
+     "Production pe chhota sa check"
+    ]
+   ],
+   "limits": "Bablu bhaiya ki ek visit mein ek hi raasta dikhta hai; E2E bhi sirf wahi raaste jaanchta hai jo likhe gaye, isliye baaki coverage neeche ki layers se aati hai.",
+   "takeaway": "E2E tests asli browser aur stack pe critical journeys chalate hain; sabse zyada bharosa dete hain, par slow aur nazuk, isliye kam rakho.",
+   "check": {
+    "q": "E2E suite 35 minute leta hai aur baar baar flaky hai. Sabse sahi kadam?",
+    "options": [
+     "Har button ke liye ek aur E2E test jodo",
+     "Flaky tests ko 10 baar retry karke green karo",
+     "Sirf critical journeys rakho, baaki neeche bhejo"
+    ],
+    "answer": 2,
+    "why": "E2E mehenga aur nazuk hai; critical flows ke liye rakho aur baaki checks unit aur integration layers mein le jao.",
+    "whyNot": [
+     "Aur tests suite ko aur slow aur flaky banayenge.",
+     "Retry asli bugs bhi chhupa deta hai aur time badhata hai.",
+     ""
+    ]
+   },
+   "teaser": {
+    "text": "Poora safar check hua. Par ek dropdown ke bug ke liye poora browser safar chalana mehenga hai. Beech ka raasta kya hai?",
+    "next": "fsd-09-04"
+   }
+  },
+  {
+   "id": "fsd-09-04",
+   "format": 3,
+   "title": "Quantity jo minus mein gayi",
+   "frame": {
+    "problem": "Screen ka ek tukda user ki tarah use karke kaise jaanchein, bina poora app chalaye?"
+   },
+   "hook": "Kulhad Labs ke quantity picker mein minus dabate dabate kuch orders mein -2 kulhad aa gaye. Riya ne iske liye ek test likha tha jo picker ka internal state check karta tha, aur woh pass tha. Test pass, screen galat. Gadbad kahan thi?",
+   "beats": {
+    "symptom": "Ek hafte mein 63 orders negative quantity ke saath aaye, aur kitchen screen pe -3 masala chai dikha. Keyboard users ki alag shikayat: Enter dabane pe picker kuch nahi karta.",
+    "measure": "Riya ne test file kholi: woh count wala internal variable padhta tha aur decrement method seedha call karta tha. Screen pe kya dikhta hai, button disabled hai ya nahi, yeh kahin assert nahi tha. Picker ke 7 user actions mein se sirf 2 cover the. Poore checkout ka browser run ek baar mein 90 second leta.",
+    "cause": "Test implementation details dekhta tha: internal state aur method calls. Asli bug render mein tha: count zero pe minus button disabled nahi hota tha, aur handler sirf mouse click pe laga tha. Test DOM se interact hi nahi karta tha, toh jo user dekhta aur karta hai woh bina jaanch ke raha.",
+    "analogy": "Naye kulhad ka batch aata hai toh Bablu bhaiya ek kulhad uthate hain, garam chai daalte hain, haath mein pakad ke dekhte hain tapakta toh nahi. Poori tapri chalane ki zarurat nahi, mitti ki chemistry padhne ki bhi nahi. Naina di boli: 'Yeh hai **component testing**: component render karo, user ki tarah click aur type karo, aur screen pe jo dikhe use check karo.'",
+    "fix": "Riya ne picker ko DOM environment mein render karke **user events** se test kiya: minus teen baar dabao, screen pe 0 dikhe aur button disabled ho; Tab aur Enter se bhi chale. Elements **role queries** se dhoondhe, class se nahi. 7 mein se 7 actions cover, poori file 1.2 second mein. Negative orders 63 se 0, aur keyboard bug release se pehle pakda gaya.",
+    "tradeoff": "Galti: Riya ne picker ke test mein asli menu page aur router bhi daal diya; test 8 second ka ho gaya aur routing ki wajah se fail hone laga. Fix: realistic props do, page aur routing E2E pe chhodo. Cost: component test page-level layout aur routing nahi pakadta, aur use DOM environment ya asli browser chahiye."
+   },
+   "pause": "Picker ko waise hi jaanchna hai jaise ek insaan use karta hai, par har baar poora checkout nahi chalana. Test kaise likhogi?",
+   "scoreboard": [
+    [
+     "Negative-quantity orders",
+     "63",
+     "0"
+    ],
+    [
+     "User actions covered",
+     "2 of 7",
+     "7 of 7"
+    ],
+    [
+     "Test time",
+     "90 s (full checkout)",
+     "1.2 s"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "t",
+       "Test",
+       "compute"
+      ],
+      [
+       "i",
+       "Internal state",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "i"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "t",
+       "Test",
+       "compute"
+      ],
+      [
+       "r",
+       "Rendered picker",
+       "client"
+      ],
+      [
+       "e",
+       "Clicks + keys",
+       "client"
+      ],
+      [
+       "a",
+       "Assert screen",
+       "security"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "r"
+      ],
+      [
+       "r",
+       "e"
+      ],
+      [
+       "e",
+       "a"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Ek kulhad uthana",
+     "Component test",
+     "Ek UI piece akele, asli DOM mein"
+    ],
+    [
+     "Garam chai daal ke pakadna",
+     "User events",
+     "Click aur keyboard se interact"
+    ],
+    [
+     "Tapakta hai ya nahi",
+     "Assert on screen",
+     "Jo dikhe wahi check karo"
+    ],
+    [
+     "Mitti ki chemistry",
+     "Implementation details",
+     "Internal state, jise test nahi chhoota"
+    ]
+   ],
+   "limits": "Kulhad ka tapakna haath mein mehsoos hota hai; component test mein DOM environment asli browser ki layout aur CSS poori tarah nahi dikhata.",
+   "takeaway": "Component test UI piece render karke user ki tarah use karta hai aur screen pe assert karta hai; unit se asli, E2E se tez.",
+   "check": {
+    "q": "Quantity picker ka component test kya assert kare?",
+    "options": [
+     "Component ke andar ke count variable ki value",
+     "Screen ki value aur button ki disabled state",
+     "Decrement method kitni baar call hua"
+    ],
+    "answer": 1,
+    "why": "Component test user jaisa interact karke wahi check karta hai jo screen pe dikhta hai; internals badle toh bhi test sahi rehta hai.",
+    "whyNot": [
+     "Internal variable user ko nahi dikhta; refactor pe test tootega.",
+     "",
+     "Method calls implementation hain; behaviour ka sabut nahi."
+    ]
+   },
+   "teaser": {
+    "text": "Picker ka behaviour theek. Par ek CSS change ne menu ke buttons gayab kar diye aur koi test laal nahi hua. Dikhawat kaun dekhega?",
+    "next": "fsd-09-05"
+   }
+  },
+  {
+   "id": "fsd-09-05",
+   "format": 3,
+   "title": "Safed pe safed button",
+   "frame": {
+    "problem": "Code sahi chale par dikhne mein kuch bigad jaaye, toh woh badlaav kaun pakde?"
+   },
+   "hook": "Riya ne design system mein spacing ke liye ek chhota CSS refactor kiya. Saare 300 tests pass. Agle din marketing boli: offer page ka order button gayab hai! Button DOM mein tha, click bhi hota tha. Phir nazar kyun nahi aa raha tha?",
+   "beats": {
+    "symptom": "Offer page pe conversion 4.2% se gir ke 1.1% ho gaya. Users screenshot bhej rahe the: button ki jagah khaali safed patti. Do din mein yeh page 9,000 logon ne dekha.",
+    "measure": "Riya ne DevTools mein button inspect kiya: ek CSS variable ka naam refactor mein badla tha, toh background fallback pe safed ho gaya aur text bhi safed. Design system ke 48 components mein se 11 pe yeh variable laga tha. Tests sirf text aur role check karte the; pixels kisi ne nahi dekhe.",
+    "cause": "Refactor mein --btn-bg variable ka naam badla, par 11 components purana naam use kar rahe the. CSS mein undefined variable chupchaap fallback pe chala jaata hai, koi error nahi. Functional tests DOM aur behaviour assert karte the, rendered pixels nahi, toh visual badlaav ka koi signal tha hi nahi.",
+    "analogy": "Bablu bhaiya ki tapri ka board har saal paint hota hai. Unke paas pichhle saal ki photo hai; naya paint hone ke baad dono photo saath rakh ke dekhte hain, kahin naam ka akshar mit toh nahi gaya. Naina di boli: 'Yeh hai **visual regression testing**: har component ki tasveer lo, approved tasveer se pixel milao, farq dikhe toh insaan review kare.'",
+    "fix": "Riya ne CI mein har component ka **screenshot diff** lagaya: 48 components, light aur dark theme. Approved **baseline** ke baad har PR pe naye screenshot milte hain; threshold se zyada farq pe PR ruk jaata hai. Purane refactor pe 11 diff laal hue. Conversion wapas 4.0% pe, aur agle mahine 3 visual bugs merge se pehle ruke.",
+    "tradeoff": "Galti: pehle hafte har PR pe 30 jhoothe diff aaye, kyunki fonts CI machine pe alag render hote aur animation beech mein capture hoti. Team bina dekhe sab approve karne lagi. Fix: ek fixed container browser, fonts preload, animations band, chhota threshold. Cost: baselines ka review aur update lagatar kaam hai."
+   },
+   "pause": "Logic wale tests dikhawat ka badlaav nahi dekhte, aur 48 components haath se kholna roz mumkin nahi. Dikhne wali galti kaise pakdogi?",
+   "scoreboard": [
+    [
+     "Offer page conversion",
+     "1.1%",
+     "4.0%"
+    ],
+    [
+     "Components checked visually per PR",
+     "0",
+     "48"
+    ],
+    [
+     "Visual bugs stopped before merge (month)",
+     "0",
+     "3"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "p",
+       "PR",
+       "client"
+      ],
+      [
+       "t",
+       "DOM tests only",
+       "warn"
+      ],
+      [
+       "m",
+       "Merge",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "p",
+       "t"
+      ],
+      [
+       "t",
+       "m"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "p",
+       "PR",
+       "client"
+      ],
+      [
+       "s",
+       "Screenshots",
+       "compute"
+      ],
+      [
+       "b",
+       "Diff vs baseline",
+       "security"
+      ],
+      [
+       "m",
+       "Merge",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "p",
+       "s"
+      ],
+      [
+       "s",
+       "b"
+      ],
+      [
+       "b",
+       "m"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Pichhle saal ki photo",
+     "Baseline",
+     "Approved screenshot jisse milate hain"
+    ],
+    [
+     "Dono photo saath rakhna",
+     "Screenshot diff",
+     "Pixel farq dhoondhna"
+    ],
+    [
+     "Mita hua akshar",
+     "Visual regression",
+     "Anjaane mein badli dikhawat"
+    ],
+    [
+     "Dhoop mein alag rang",
+     "Rendering noise",
+     "Fonts aur animation ke jhoothe diff"
+    ]
+   ],
+   "limits": "Bablu bhaiya ki aankh samajh leti hai ki dhoop ki chamak galti nahi; tool har pixel farq ko barabar maanta hai, isliye noise kam karna aur insaani review zaroori hai.",
+   "takeaway": "Visual regression tests screenshots ko approved baseline se milate hain; CSS refactor ka safety net, par noise aur baseline review ka kharcha saath aata hai.",
+   "check": {
+    "q": "Har PR pe 30 jhoothe screenshot diff aate hain. Sabse sahi kadam?",
+    "options": [
+     "Threshold badha ke 50% kar do taaki diff kam se kam aayen",
+     "Same browser aur fonts, animations band karke chalao",
+     "Sab diff bina dekhe approve karte raho"
+    ],
+    "answer": 1,
+    "why": "Jhoothe diff rendering noise se aate hain; environment sthir karne se asli badlaav dikhte hain aur noise jaata hai.",
+    "whyNot": [
+     "Itna bada threshold asli galti bhi chhupa dega, jaise gayab button.",
+     "",
+     "Bina dekhe approve karna tool ko bekaar kar deta hai."
+    ]
+   },
+   "teaser": {
+    "text": "Pixels pe nazar lag gayi. Par ek receipt ka output chupchaap badla aur uska test laal hokar bhi approve ho gaya. Kaise?",
+    "next": "fsd-09-06"
+   }
+  },
+  {
+   "id": "fsd-09-06",
+   "format": 3,
+   "title": "Receipt se gayab tax line",
+   "frame": {
+    "problem": "Automatic jaanch chalti rahe par uska nateeja koi dhyaan se na padhe, toh fayda kya?"
+   },
+   "hook": "Kulhad Labs ki order receipt se GST ki line gayab ho gayi, aur CA ka gusse wala email aaya. Receipt ka test tha, aur usne laal bhi dikhaya tha. Phir bhi change merge ho gaya. Laal test ke baad bhi galti aage kaise nikli?",
+   "beats": {
+    "symptom": "Teen din mein 5,400 receipts bina tax line ke gayi. 27 business customers ne invoice wapas maange. Receipt ka baaki hissa bilkul theek dikh raha tha.",
+    "measure": "Riya ne PR history dekhi: test ki saved output file 2,300 lines ki thi, poora receipt component tree, har div aur class ke saath. Developer ne ek CSS badlaav ke baad update flag chala ke 412 changed lines ek saath accept kar di; tax line ka hatna unke beech chhupa tha. Reviewer ne file generated maan ke collapse kar di.",
+    "cause": "Test poora rendered tree save karta tha, toh har harmless CSS ya markup change pe saikdon lines badalti thi. Itna bada diff koi padhta nahi, bas update kar deta hai. Test ne kya maayne rakhta hai, jaise tax amount aur line items, aur kya nahi, jaise class names, mein farq hi nahi kiya.",
+    "analogy": "Bablu bhaiya pehle roz shaam poori dukaan ki photo khinch ke rakhte the; kal se farq dhoondhna namumkin. Ab bas chhoti si parchi: kitne cup, kitna galla, kitna udhaar. Farq ho toh turant dikhta hai. Naina di boli: 'Yeh hai **snapshot testing**: output save karo aur badlaav pe fail karo. Par snapshot chhota rakho, warna sab bina padhe approve karenge.'",
+    "fix": "Riya ne 2,300 line wala tree hataya. Uski jagah receipt **serializer** ka output, sirf data fields, ek **inline snapshot** mein: 18 lines, test ke andar hi, PR mein seedha dikhta hai. Tax amount aur total ke liye alag **explicit asserts**. Agle mahine bina padhe approve hue badlaav 9 se 0, aur ek tax bug PR mein hi laal hokar pakda gaya.",
+    "tradeoff": "Galti: Riya ne phir har component pe chhote snapshot laga diye, 140 files. Har design tweak pe darjanon toot-te, aur sab update karne ki aadat wapas. Fix: snapshot sirf sthir, data jaisi output pe; UI behaviour ke liye role-based asserts. Cost: snapshot likhna sasta hai, par harmless badlaav pe bhi toot-ta hai."
+   },
+   "pause": "Test laal hua, par 412 badli panktiyon ke shor mein asli galti chhup gayi. Is jaanch ko kaisa banaogi ki agli baar koi use dhyaan se dekhe?",
+   "scoreboard": [
+    [
+     "Saved output size",
+     "2,300 lines",
+     "18 lines"
+    ],
+    [
+     "Unread approvals per month",
+     "9",
+     "0"
+    ],
+    [
+     "Receipts missing tax",
+     "5,400",
+     "0"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "r",
+       "Receipt tree",
+       "client"
+      ],
+      [
+       "s",
+       "2,300-line snapshot",
+       "warn"
+      ],
+      [
+       "u",
+       "Update all",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "r",
+       "s"
+      ],
+      [
+       "s",
+       "u"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "r",
+       "Receipt serializer",
+       "compute"
+      ],
+      [
+       "i",
+       "18-line inline snap",
+       "data"
+      ],
+      [
+       "a",
+       "Tax/total asserts",
+       "security"
+      ]
+     ],
+     "edges": [
+      [
+       "r",
+       "i"
+      ],
+      [
+       "r",
+       "a"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Poori dukaan ki photo",
+     "Large tree snapshot",
+     "Har div aur class save, padhna namumkin"
+    ],
+    [
+     "Chhoti parchi",
+     "Small inline snapshot",
+     "Sirf maayne wala data"
+    ],
+    [
+     "Kal se farq",
+     "Snapshot diff",
+     "Output badla toh test fail"
+    ],
+    [
+     "Bina dekhe haan",
+     "Blind update",
+     "Diff padhe bina accept karna"
+    ]
+   ],
+   "limits": "Parchi Bablu bhaiya khud likhte hain aur jaante hain kya likha; snapshot tool output khud save karta hai, isliye galat output bhi pehli baar mein sahi maan liya ja sakta hai.",
+   "takeaway": "Snapshot tests sasta badlaav-detector hain, par sirf chhote, sthir output pe; bade snapshots bina padhe approve hote hain aur galti chhupate hain.",
+   "check": {
+    "q": "Snapshot test kis output ke liye sabse theek hai?",
+    "options": [
+     "Poore page ka rendered tree, har div ke saath",
+     "Chhota, sthir serializer output jo review ho sake",
+     "Har component ka markup, har design tweak ke saath"
+    ],
+    "answer": 1,
+    "why": "Chhota aur sthir output padha ja sakta hai; badlaav asli ho toh reviewer turant dekh leta hai.",
+    "whyNot": [
+     "Bada tree har harmless change pe badlega aur bina padhe approve hoga.",
+     "",
+     "Design tweaks pe yeh baar baar tootega, shor badhega."
+    ]
+   },
+   "teaser": {
+    "text": "Tests ki aadat sudhri. Par team ke paas chaar alag testing tools the, chaar config files. Kya ek hi runner sab kar sakta hai?",
+    "next": "fsd-09-07"
+   }
+  },
+  {
+   "id": "fsd-09-07",
+   "format": 3,
+   "title": "Chaar tools, chaar config files",
+   "frame": {
+    "problem": "Jaanch ka setup khud itna bhaari ho ki koi naya test na likhe, toh kya badlein?"
+   },
+   "hook": "Kulhad Labs ka purana React app. Naye intern ko pehla test chalane mein do din lage: ek tool test chalata, doosra assertion karta, teesra fake functions banata, chautha coverage nikalta. Har ek ka alag version aur config. Itne tukdon mein kaam itna mushkil kyun tha?",
+   "beats": {
+    "symptom": "Pichhle quarter mein naye features 22 aaye, naye tests sirf 6. Intern ne bataya ek DOM wala test chalane ke liye usne do din config theek kiya. CI mein random cannot find module errors hafte mein do baar.",
+    "measure": "Riya ne package.json gina: testing ke liye 4 libraries, 3 config files, aur ek launcher jo headless browser khol ke DOM tests chalata tha. Ek component test ka startup 14 second. Coverage report alag step mein thi, jo aadhe developers ne kabhi chalayi hi nahi.",
+    "cause": "Runner, assertion library, mocking library aur coverage tool alag alag the, har ek ka apna config aur version. DOM tests ke liye poora browser khulta tha, toh startup bhaari. In tukdon ko jodne ka koi standard tarika nahi tha, toh har naya developer wahi integration dobara sulajhata.",
+    "analogy": "Pehle Bablu bhaiya chulha ek dukaan se, bartan doosri se, chhanni teesri se laate; har cheez ka naap alag. Phir ek poora kit liya: chulha, patila, chhanni sab ek saath fit. Naina di boli: 'Yeh hai **Jest**: ek test runner jismein assertions, mocks, snapshots, coverage aur jsdom environment pehle se hain, aur React codebases mein aaj bhi aam.'",
+    "fix": "Riya ne chaar tools hata ke **Jest** lagaya: expect assertions, jest.fn mocks, **jsdom** environment aur coverage ek command mein, ek config file. Ek component test ab 14 ki jagah 2 second mein shuru hota hai, aur **watch mode** sirf badli files ke tests chalata hai. Agle quarter naye tests 6 se 41, aur module errors 0.",
+    "tradeoff": "Galti: naye modules ESM aur TypeScript mein the; pehle din hi Cannot use import statement aaya, aur Riya ne aadha din config mein lagaya. Fix: TypeScript transform aur transformIgnorePatterns theek kiye. Cost: bade suites pe naye runners se slow, aur modern ESM ke liye extra config chahiye."
+   },
+   "pause": "Test likhne se pehle hi do din setup mein jaate hain. React codebase ke liye aisa setup kaise chunogi ki naya banda pehle din test likhe?",
+   "scoreboard": [
+    [
+     "Testing libraries",
+     "4",
+     "1"
+    ],
+    [
+     "Component test startup",
+     "14 s",
+     "2 s"
+    ],
+    [
+     "New tests per quarter",
+     "6",
+     "41"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "r",
+       "Runner",
+       "compute"
+      ],
+      [
+       "a",
+       "Assert lib",
+       "compute"
+      ],
+      [
+       "m",
+       "Mock lib",
+       "compute"
+      ],
+      [
+       "c",
+       "Coverage tool",
+       "compute"
+      ],
+      [
+       "b",
+       "Headless browser",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "r",
+       "a"
+      ],
+      [
+       "a",
+       "m"
+      ],
+      [
+       "m",
+       "c"
+      ],
+      [
+       "r",
+       "b"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "d",
+       "Developer",
+       "client"
+      ],
+      [
+       "j",
+       "Jest (one config)",
+       "compute"
+      ],
+      [
+       "e",
+       "jsdom",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "d",
+       "j"
+      ],
+      [
+       "j",
+       "e"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Teen dukaanon ka saamaan",
+     "Fragmented toolchain",
+     "Alag runner, assert, mock, coverage"
+    ],
+    [
+     "Poora kit",
+     "Jest",
+     "Sab ek runner mein"
+    ],
+    [
+     "Haath ka naap",
+     "jsdom",
+     "Node mein nakli DOM, browser ke bina"
+    ],
+    [
+     "Naya bartan, naya naap",
+     "ESM config",
+     "Modern modules ke liye extra transform"
+    ]
+   ],
+   "limits": "Kit ka har hissa hamesha fit rehta hai; Jest ko naye ESM packages aur TypeScript ke saath kabhi kabhi alag se config karna padta hai.",
+   "takeaway": "Jest ek runner mein assertions, mocks, snapshots, coverage aur jsdom deta hai; mature hai, par bade suites pe dheema aur ESM pe config maangta hai.",
+   "check": {
+    "q": "Jest mein ESM package import karte hi Cannot use import statement aata hai. Kya karein?",
+    "options": [
+     "Saare tests purane browser launcher pe le jao",
+     "Us package ke imports test files se hata do",
+     "Transform aur transformIgnorePatterns theek karo"
+    ],
+    "answer": 2,
+    "why": "Jest ko batana padta hai ki ESM package ko transform kare; config theek karte hi import chal jaata hai.",
+    "whyNot": [
+     "Purana launcher slow aur bhaari tha; asli problem config ki hai.",
+     "Imports hatane se test hi us code ko nahi chhoota.",
+     ""
+    ]
+   },
+   "teaser": {
+    "text": "Ek runner se zindagi aasaan hui. Phir naya app Vite pe bana, aur tests ka config build se alag chal raha tha. Ek hi pipeline kyun nahi?",
+    "next": "fsd-09-08"
+   }
+  },
+  {
+   "id": "fsd-09-08",
+   "format": 3,
+   "title": "Save dabao, 40 second ruko",
+   "frame": {
+    "problem": "App aur uski jaanch do alag raaston se compile hon, toh dono mein mel kaise rahe?"
+   },
+   "hook": "Kulhad Labs ka naya admin panel Vite pe bana; dev server aadhe second mein khulta. Par tests ke liye alag Babel aur alag path aliases the. Riya file save karti, aur nateeje tak uski chai thandi ho jaati. Build itna tez, tests itne dheeme kyun?",
+   "beats": {
+    "symptom": "Watch mode mein ek file save ke baad result 40 second mein aata. Teen baar tests pass the par app mein import toot gaya, kyunki aliases dono jagah alag the. Team ne local pe tests chalana hi chhod diya.",
+    "measure": "Riya ne dono configs saath rakhe: vite.config.ts mein 6 aliases aur ek env plugin; test config mein unki haath se bani copy, jismein 2 purane. Runner har file ESM se CommonJS mein badalta, aur 380 test files ka cold start 75 second.",
+    "cause": "Test runner Vite ki pipeline use nahi karta tha: aliases, plugins aur transforms dobara configure karne padte, jo waqt ke saath alag ho gaye. Har test file pehle CommonJS mein badalti, toh native ESM wale app ke liye extra kaam aur extra time.",
+    "analogy": "Bablu bhaiya ki tapri pe chai ek chulhe pe banti thi, aur chakhne ke liye Raju alag chulhe pe alag doodh se chhoti chai banata. Swaad alag, time double. Ab chakhna usi patile se hota hai. Naina di boli: 'Yeh hai **Vitest**: Vite-native test runner, wahi config aur transforms, Jest jaisa API, ESM-first aur tez.'",
+    "fix": "Riya ne **Vitest** lagaya aur test settings ko vite.config.ts se hi extend kiya; aliases aur plugins ek jagah. describe, it, expect wahi rahe, toh 380 files mein bas imports badle. Watch mode mein result 40 second se 0.8 second, cold run 75 se 18 second, aur alias wale bugs 0.",
+    "tradeoff": "Galti: ek purana Jest plugin jo custom matchers deta tha, seedha nahi chala aur 30 tests laal hue. Riya ne pehle sab rewrite karna socha. Fix: compatible adapter aur globals setting; do din ka kaam ek ghante mein. Cost: ecosystem Jest se chhota hai, aur kuch plugins ko adapter chahiye."
+   },
+   "pause": "Build aur tests do alag pipelines se chalte hain aur ek doosre se mel nahi khate. Testing ka intezaam kaise badlogi?",
+   "scoreboard": [
+    [
+     "Watch-mode feedback",
+     "40 s",
+     "0.8 s"
+    ],
+    [
+     "Cold run (380 files)",
+     "75 s",
+     "18 s"
+    ],
+    [
+     "Config files to keep in sync",
+     "2",
+     "1"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "v",
+       "vite.config.ts",
+       "compute"
+      ],
+      [
+       "b",
+       "Babel test config",
+       "warn"
+      ],
+      [
+       "t",
+       "Test runner",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "v",
+       "b"
+      ],
+      [
+       "b",
+       "t"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "v",
+       "vite.config.ts",
+       "compute"
+      ],
+      [
+       "x",
+       "Vitest",
+       "compute"
+      ],
+      [
+       "e",
+       "ESM tests",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "v",
+       "x"
+      ],
+      [
+       "x",
+       "e"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Alag chulha, alag doodh",
+     "Separate test pipeline",
+     "Tests ka config build se alag"
+    ],
+    [
+     "Usi patile se chakhna",
+     "Vitest",
+     "Vite ki config aur transforms reuse"
+    ],
+    [
+     "Wahi kadchi",
+     "Jest-compatible API",
+     "describe, it, expect wahi"
+    ],
+    [
+     "Purana bartan",
+     "Plugin adapter",
+     "Kuch Jest plugins ko jod chahiye"
+    ]
+   ],
+   "limits": "Ek patile se chakhne mein kuch alag nahi karna padta; Vitest mein bhi kuch Jest plugins aur globals ke liye config ya adapter lagana padta hai.",
+   "takeaway": "Vitest Vite ki config aur transforms reuse karta hai, Jest jaisa API deta hai, aur ESM-first hokar tez chalta hai; ecosystem abhi chhota hai.",
+   "check": {
+    "q": "Vite app ke liye Vitest ka sabse bada fayda kya hai?",
+    "options": [
+     "Isme mocks aur assertions likhne hi nahi padte",
+     "Wahi Vite config aur transforms, toh tez aur ek jaisa",
+     "Yeh har test ko asli browser mein khol ke hi chalata hai"
+    ],
+    "answer": 1,
+    "why": "Vitest Vite ki pipeline reuse karta hai, toh aliases aur plugins ek jagah rehte hain aur tests tez chalte hain.",
+    "whyNot": [
+     "Mocks aur assertions ab bhi likhne padte hain; API Jest jaisa hi hai.",
+     "",
+     "Default mein tests Node mein chalte hain; browser mode alag option hai."
+    ]
+   },
+   "teaser": {
+    "text": "Unit tests ab second mein. Par checkout ka browser test har teesri baar bina wajah laal hota tha. Kaunsa tool intezaar khud karega?",
+    "next": "fsd-09-09"
+   }
+  },
+  {
+   "id": "fsd-09-09",
+   "format": 3,
+   "title": "Teesri baar laal, chauthi baar green",
+   "frame": {
+    "problem": "Browser mein chalne wali jaanch kabhi haan kabhi naa bole, toh uspe yakeen kaise karein?"
+   },
+   "hook": "Kulhad Labs ka checkout browser test har teesre run pe fail hota. Rerun karo toh green. Team kehne lagi, flaky hai, ignore karo. Phir ek din sach mein bug tha, aur woh bhi ignore ho gaya. Laal rang ka bharosa wapas kaise aaye?",
+   "beats": {
+    "symptom": "Pichhle mahine 48 CI runs mein se 17 is test pe laal hue, aur 16 rerun pe green. Ek baar WebKit browser users ke liye payment button sach mein toota tha; woh bug 2 din production mein raha kyunki sabne ise flaky samjha.",
+    "measure": "Riya ne test code padha: Pay click se pehle sleep(2000) tha, aur order status ke liye sleep(3000). CI machine dheemi thi; jab API 2.4 second leti, click pehle ho jaata. Suite sirf ek browser engine pe chalta tha, jabki 38% users WebKit wale browsers pe the.",
+    "cause": "Fixed sleeps machine ki speed ka andaza the: dheemi API pe test element ready hone se pehle click karta, tez API pe bekaar rukta. Assertion ek hi baar check karta, dobara nahi. Aur ek engine pe chalne se doosre engine ke rendering ya event bugs dikhte hi nahi the.",
+    "analogy": "Raju pehle ghadi dekh ke teen minute baad chai utaarta, doodh ubla ho ya nahi. Bablu bhaiya ne sikhaya: ghadi mat dekho, ubaal dekho; ubaal aaye tab utaaro. Aur har tarah ke kulhad mein daal ke dekho. Naina di boli: 'Yeh hai **Playwright**: auto-waiting, retry wale assertions, traces, aur ek hi API se teen browser engines.'",
+    "fix": "Riya ne test **Playwright** pe likha. Sleeps hataye; locators **auto-waiting** karte hain jab tak button visible aur enabled na ho, aur expect status ke liye retry karta hai. CI mein Chromium, WebKit aur ek teesra engine, aur failure pe **trace** save hota hai: har step ka DOM, network aur screenshot. Flaky runs mahine mein 17 se 1, aur purana WebKit bug dobara laga ke dekha toh test turant laal hua.",
+    "tradeoff": "Galti: Riya ne har PR pe saare 40 tests teeno engines pe chalaye; pipeline 9 se 27 minute ho gayi. Fix: PR pe ek engine aur sharding, teeno engines nightly. Cost: browser tests ab bhi unit tests se dheeme hain, aur CI ko browser binaries download karne padte hain."
+   },
+   "pause": "Test andaze se intezaar karta hai aur sirf ek browser dekhta hai. Isme kya badlogi taaki laal ka matlab sach mein bug ho?",
+   "scoreboard": [
+    [
+     "Flaky runs per month",
+     "17",
+     "1"
+    ],
+    [
+     "Browser engines tested",
+     "1",
+     "3"
+    ],
+    [
+     "Fixed sleeps in checkout test",
+     "2",
+     "0"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "t",
+       "Test with sleeps",
+       "warn"
+      ],
+      [
+       "c",
+       "One engine",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "c"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "t",
+       "Playwright test",
+       "compute"
+      ],
+      [
+       "w",
+       "Auto-wait locators",
+       "security"
+      ],
+      [
+       "e",
+       "3 engines",
+       "compute"
+      ],
+      [
+       "r",
+       "Trace on failure",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "w"
+      ],
+      [
+       "w",
+       "e"
+      ],
+      [
+       "e",
+       "r"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Ghadi dekh ke utaarna",
+     "Fixed sleep",
+     "Andaze ka intezaar, flaky"
+    ],
+    [
+     "Ubaal dekh ke utaarna",
+     "Auto-waiting",
+     "Element ready hone tak ruko"
+    ],
+    [
+     "Har kulhad mein daalna",
+     "Cross-browser",
+     "Kai engines pe same test"
+    ],
+    [
+     "Pichhli chai ki diary",
+     "Trace",
+     "Har step ka DOM aur network record"
+    ]
+   ],
+   "limits": "Ubaal aankh se dikhta hai; auto-wait sirf wahi conditions dekhta hai jo locator jaanta hai, isliye app ki apni loading state galat ho toh test phir bhi bhatak sakta hai.",
+   "takeaway": "Playwright auto-waiting, retry wale asserts, traces aur kai browser engines deta hai; flakiness ghatti hai, par browser tests phir bhi slow hain.",
+   "check": {
+    "q": "Browser test mein sleep(3000) ki jagah kya karna chahiye?",
+    "options": [
+     "Sleep badha ke 10 second kar do, safe rahega",
+     "Element ready hone ka auto-wait aur retry wala assert",
+     "Fail hone pe test ko teen baar rerun karo"
+    ],
+    "answer": 1,
+    "why": "Auto-wait utna hi rukta hai jitna zaroori, aur retry wala assert asli state aane tak check karta hai.",
+    "whyNot": [
+     "Lamba sleep suite ko slow karta hai aur dheemi API pe phir bhi fail ho sakta hai.",
+     "",
+     "Rerun flakiness chhupata hai, aur asli bug bhi green ho jaata hai."
+    ]
+   },
+   "teaser": {
+    "text": "Auto-wait se flakiness gayi. Par ek failing test samajhne mein phir bhi ghante lage. Kaash har step pe ruk ke DOM dekh paate?",
+    "next": "fsd-09-10"
+   }
+  },
+  {
+   "id": "fsd-09-10",
+   "format": 3,
+   "title": "Step 7 pe kya hua tha?",
+   "frame": {
+    "problem": "Browser jaanch toote aur sirf ek line ka message mile, toh wajah tak jaldi kaise pahunchein?"
+   },
+   "hook": "Riya ka coupon flow wala test step 7 pe fail ho raha tha. Log mein bas element not found. Ek ghanta console.log daal daal ke chalaya, har run 2 minute ka. Andhere mein teer chalaye bina kaise dekhe ki us pal screen pe kya tha?",
+   "beats": {
+    "symptom": "Pichhle sprint mein frontend team ne failing browser tests debug karne mein 19 ghante lagaye. Coupon test ka error har baar wahi: timed out finding apply button. Laptop pe kabhi chalta, kabhi nahi.",
+    "measure": "Riya ne headless log ke saath video recording dekhi: 40 second ki blurry video, aur apply button frame mein tha hi nahi. Network ka koi record nahi. Har koshish ka loop: edit, push, 6 minute ka CI wait. Ek din mein bas 8 koshishein ho paayi.",
+    "cause": "Headless CI run sirf aakhri error aur ek video deta tha; har command ke time ka DOM state, network response aur element ki position kahin save nahi thi. Har andaza ek poora CI cycle tha. Asli wajah: coupon API dheemi aane pe modal ek sticky banner ke peeche render hota tha.",
+    "analogy": "Cricket mein third umpire ek ek frame peeche jaake dekhta hai: ball kab bat ko chhui, pair kahan tha. Poora match dobara nahi khelna padta. Naina di boli: 'Yeh hai **Cypress**: interactive runner jismein time-travel debugging hai. Har command pe hover karo, us pal ka DOM snapshot dikhega, aur file save karte hi test dobara chalega.'",
+    "fix": "Riya ne test **Cypress** ke **interactive runner** mein khola. **Command log** mein step 7 pe hover kiya: modal sticky banner ke peeche tha, aur coupon request 3.2 second le rahi thi. cy.intercept se us request ka wait lagaya aur banner ka z-index theek kiya. Save karte hi rerun, 15 second mein. Sprint ka debug time 19 ghante se 4.",
+    "tradeoff": "Galti: payment test naye tab mein bank ke cross-origin page pe jaata tha, aur runner doosra tab follow nahi kar paaya; Riya ka poora din gaya. Fix: link ka href assert karo, tab mat kholo, aur bank page ke liye cy.origin ya stub. Cost: multi-tab support nahi, aur parallel runs ke liye extra setup chahiye."
+   },
+   "pause": "Har command ke waqt screen aur network kaisa tha, yeh dekhna hai, aur badlaav ke baad jaldi dobara chalana hai. Debugging kaise badlogi?",
+   "scoreboard": [
+    [
+     "Debug hours per sprint",
+     "19",
+     "4"
+    ],
+    [
+     "Time per retry",
+     "6 min (CI)",
+     "15 s (local)"
+    ],
+    [
+     "Coupon test failures",
+     "Daily",
+     "0"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "t",
+       "Headless run",
+       "compute"
+      ],
+      [
+       "l",
+       "One-line error",
+       "warn"
+      ],
+      [
+       "v",
+       "Blurry video",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "l"
+      ],
+      [
+       "t",
+       "v"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "t",
+       "Cypress runner",
+       "compute"
+      ],
+      [
+       "c",
+       "Command log",
+       "data"
+      ],
+      [
+       "s",
+       "DOM snapshot per step",
+       "data"
+      ],
+      [
+       "f",
+       "Fix + live rerun",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "c"
+      ],
+      [
+       "c",
+       "s"
+      ],
+      [
+       "s",
+       "f"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Third umpire ka replay",
+     "Time-travel debugging",
+     "Har command ke pal ka DOM dekhna"
+    ],
+    [
+     "Frame dar frame",
+     "Command log",
+     "Har step ki list, hover pe snapshot"
+    ],
+    [
+     "Turant dobara",
+     "Live reload",
+     "File save pe test rerun"
+    ],
+    [
+     "Doosra maidan",
+     "Multi-tab limit",
+     "Naya tab follow nahi hota"
+    ]
+   ],
+   "limits": "Third umpire asli video dekhta hai; Cypress ke snapshots DOM ke hote hain, toh canvas ya video jaisi cheezon ki halat poori tarah nahi dikhti.",
+   "takeaway": "Cypress ka interactive runner aur time-travel debugging failing step ka DOM turant dikhate hain; multi-tab aur parallel runs mein uski seemayein jaano.",
+   "check": {
+    "q": "Cypress mein payment link naye tab mein khulta hai. Test ka sahi tareeka?",
+    "options": [
+     "Do tab kholke dono pe ek saath commands chalao",
+     "Link ka href assert karo, naya tab mat kholo",
+     "Sleep laga ke naye tab ke load hone ka wait karo"
+    ],
+    "answer": 1,
+    "why": "Cypress ek tab mein chalta hai; href check karke link sahi hai yeh saabit hota hai bina doosra tab khole.",
+    "whyNot": [
+     "Cypress kai tabs ek saath control nahi karta.",
+     "",
+     "Sleep se naya tab test ke control mein nahi aata, bas time jaata hai."
+    ]
+   },
+   "teaser": {
+    "text": "Debugging aasaan hui. Par kuch tests asli payment API ko hit karte the aur raat ko woh down hote hi laal. Network ki jagah kaun khada ho?",
+    "next": "fsd-09-11"
+   }
+  },
+  {
+   "id": "fsd-09-11",
+   "format": 3,
+   "title": "Raat 2 baje laal hone wale tests",
+   "frame": {
+    "problem": "Jaanch ka nateeja hamare code ke bajaye bahar ki cheezon pe tike, toh usse kya seekhein?"
+   },
+   "hook": "Kulhad Labs ke frontend tests har raat 2 baje laal ho jaate, aur subah khud green. Riya ne ek line nahi badli thi. Ek test toh har Monday fail hota, sirf Monday. Code wahi, nateeja alag. Kaun sa haath tests ko hila raha tha?",
+   "beats": {
+    "symptom": "Nightly CI hafte mein 5 raat laal. Har run 11 minute ka, aur aadhe failures ECONNRESET ya timeout. Monday wala test weekend offer ka banner dhoondhta tha aur paata nahi tha.",
+    "measure": "Riya ne failing tests ke network calls gine: 64 tests asli staging payment aur menu API pe ja rahe the, jo raat ko maintenance mein band hoti. Offer wala test aaj ki asli date padhta tha: Saturday aur Sunday ko banner dikhta, baaki din nahi. Kisi test mein time ya network tay nahi tha.",
+    "cause": "Tests system ki boundaries, yaani network aur system clock, pe seedha nirbhar the. Staging API ka downtime aur aaj ka din test ke input ban gaye, jo code ke bahar the. Isliye same code pe alag nateeja, aur payment fail ya timeout jaise cases test karne ka koi tarika nahi.",
+    "analogy": "Shaadi ki rehearsal mein asli dulha nahi aata; uska dost khada hota hai taaki pandit ji vidhi practice kar saken. Par asli din asli dulhe ke saath. Naina di boli: 'Yeh hai **test doubles**: stub, fake, spy. Network aur time jaisi boundaries pe nakli khada karo, andar ke apne functions pe nahi.'",
+    "fix": "Riya ne network boundary pe **mock server** lagaya jo menu aur payment ke recorded responses deta hai, saath mein 402 aur timeout cases bhi. Time ke liye **fake timers** se date Saturday pe fix ki. Asli staging sirf ek chhote nightly **contract check** mein. Network wale failures 5 raat se 0, suite 11 se 3 minute, aur payment-fail ke 6 naye tests.",
+    "tradeoff": "Galti: Riya ne cart ke andar ke 12 helper functions bhi mock kar diye. Tests pass, par ek helper ka bug production gaya, kyunki test mocks ko test kar raha tha. Fix: sirf edge pe mock karo, andar asli code chalne do. Cost: mocks asli API se drift karte hain; contract checks se sync rakho."
+   },
+   "pause": "Test ka nateeja ghadi aur doosri team ke server pe tika hai. Unit aur integration tests ko har baar ek jaisa nateeja dene layak kaise banaogi?",
+   "scoreboard": [
+    [
+     "Red nights per week",
+     "5",
+     "0"
+    ],
+    [
+     "Suite time",
+     "11 min",
+     "3 min"
+    ],
+    [
+     "Payment-failure cases tested",
+     "0",
+     "6"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "t",
+       "Tests",
+       "compute"
+      ],
+      [
+       "s",
+       "Live staging API",
+       "warn"
+      ],
+      [
+       "c",
+       "System clock",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "s"
+      ],
+      [
+       "t",
+       "c"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "t",
+       "Tests",
+       "compute"
+      ],
+      [
+       "m",
+       "Mock server",
+       "data"
+      ],
+      [
+       "f",
+       "Fake timers",
+       "data"
+      ],
+      [
+       "k",
+       "Nightly contract check",
+       "security"
+      ]
+     ],
+     "edges": [
+      [
+       "t",
+       "m"
+      ],
+      [
+       "t",
+       "f"
+      ],
+      [
+       "m",
+       "k"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Dulhe ka dost",
+     "Test double",
+     "Asli dependency ki jagah nakli"
+    ],
+    [
+     "Rehearsal",
+     "Deterministic test",
+     "Har baar same nateeja"
+    ],
+    [
+     "Asli din",
+     "Contract check",
+     "Asli API se mel rakhna"
+    ],
+    [
+     "Pandit ji ka nakli",
+     "Over-mocking",
+     "Andar ke functions bhi nakli, test bekaar"
+    ]
+   ],
+   "limits": "Rehearsal ka dost jaanta hai ki woh nakli hai; mock chupchaap purana ho jaata hai jab asli API badalti hai, isliye contract check zaroori hai.",
+   "takeaway": "Test doubles network aur time jaisi boundaries pe lagao taaki tests tez aur sthir rahein; andar ka code mock kiya toh mocks hi jaanchoge.",
+   "check": {
+    "q": "Test doubles kahan lagane chahiye?",
+    "options": [
+     "System ki boundaries pe, jaise network aur time",
+     "Har internal helper pe, taaki test aur tez chale",
+     "Kahin nahi; har test asli staging API pe chale"
+    ],
+    "answer": 0,
+    "why": "Boundaries pe nakli lagane se test sthir rehta hai, aur andar ka asli code phir bhi jaancha jaata hai.",
+    "whyNot": [
+     "",
+     "Internal mocks se test mocks ko jaanchta hai, asli code ke bug chhoot jaate hain.",
+     "Asli staging se tests flaky aur slow hote hain, error cases bhi mushkil."
+    ]
+   },
+   "teaser": {
+    "text": "Tests ab sthir. Par production mein ek widget ki galti ne poora page safed kar diya. Ek tukde ki galti sabko kyun le doobe?",
+    "next": "fsd-09-12"
+   }
+  },
+  {
+   "id": "fsd-09-12",
+   "format": 3,
+   "title": "Ek review card, poora page safed",
+   "frame": {
+    "problem": "Screen ke ek kone mein kuch toote, toh baaki screen chalti rahe, yeh kaise ho?"
+   },
+   "hook": "Kulhad Labs ke menu page pe naya customer reviews card laga. Ek review mein rating khaali aayi, aur poora menu page safed ho gaya: na menu, na cart, na pay button. Ek chhote card ki galti ne poori dukaan kaise band kar di?",
+   "beats": {
+    "symptom": "45 minute tak menu page khaali raha. Us dauraan 2,600 visitors aaye aur orders lagbhag shunya. Users ne screenshot bheje: bas safed screen, koi message nahi.",
+    "measure": "Riya ne production console log dekha: TypeError, cannot read toFixed of undefined, ReviewCard ke render mein. Page ke 14 widgets mein se ek fail hua aur baaki 13 bhi saath gaye. Error ke baad React ne poora tree hata diya tha; root ke neeche kuch nahi bacha.",
+    "cause": "React mein render ke dauraan throw hua error agar kahin pakda na jaaye, toh React poora component tree unmount kar deta hai. ReviewCard ne rating.toFixed bina check ke call kiya, aur undefined rating pe throw hua. Root tak koi component nahi tha jo use rok ke kuch aur dikhaye.",
+    "analogy": "Bablu bhaiya ki tapri pe bijli ka ek main fuse tha. Pakode ki machine short hui toh poori tapri ki bijli gayi, kettle bhi band. Ab har machine ka alag MCB hai: pakode wala gire toh bas woh. Naina di boli: 'Yeh hai **error boundary**: ek subtree ki render error pakdo, wahan fallback dikhao, baaki app chalta rahe.'",
+    "fix": "Riya ne ReviewCard aur har bade widget ke around **error boundary** lagaya. Galti pe woh **fallback UI** dikhata hai, reviews abhi load nahi hue aur ek retry button, aur error tracking tool ko report karta hai. Rating ke liye safe default bhi. Agli baar kharab review aaya toh sirf card gaya: blank page ka time 45 minute se 0, aur us din orders normal.",
+    "tradeoff": "Galti: Riya ne pehle sirf root pe ek boundary lagayi; error aane pe poora page ek generic message se badal gaya, jo blank se thoda hi behtar. Fix: widget level pe boundaries. Aur yaad rakho: event handlers aur async code ke errors boundary nahi pakadti; unhe try/catch se pakdo ya state mein daal ke render tak lao."
+   },
+   "pause": "Ek widget mein galti hai aur saare 14 widgets gayab. App ki banawat mein kya badlogi taaki baaki page bacha rahe?",
+   "scoreboard": [
+    [
+     "Blank menu page",
+     "45 min",
+     "0"
+    ],
+    [
+     "Widgets lost when one fails",
+     "14",
+     "1"
+    ],
+    [
+     "Errors reported with component name",
+     "0%",
+     "100%"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "r",
+       "Root",
+       "compute"
+      ],
+      [
+       "w",
+       "ReviewCard throws",
+       "warn"
+      ],
+      [
+       "p",
+       "Whole page gone",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "r",
+       "w"
+      ],
+      [
+       "w",
+       "p"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "r",
+       "Root",
+       "compute"
+      ],
+      [
+       "b",
+       "Error boundary",
+       "security"
+      ],
+      [
+       "w",
+       "ReviewCard",
+       "compute"
+      ],
+      [
+       "f",
+       "Fallback + retry",
+       "client"
+      ],
+      [
+       "o",
+       "Other widgets OK",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "r",
+       "b"
+      ],
+      [
+       "b",
+       "w"
+      ],
+      [
+       "b",
+       "f"
+      ],
+      [
+       "r",
+       "o"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Main fuse",
+     "No boundary",
+     "Ek error poora tree gira deta hai"
+    ],
+    [
+     "Har machine ka MCB",
+     "Error boundary",
+     "Subtree ki render error wahin rukti hai"
+    ],
+    [
+     "Machine band, baaki chalu",
+     "Fallback UI",
+     "Toote hisse ki jagah message"
+    ],
+    [
+     "Switch dabane ka jhatka",
+     "Event handler error",
+     "Boundary nahi pakadti, try/catch chahiye"
+    ]
+   ],
+   "limits": "MCB har tarah ka short pakadta hai; error boundary sirf render ke errors pakadti hai, event handlers aur async code ke nahi.",
+   "takeaway": "Error boundary ek subtree ki render error pakad ke fallback dikhati hai; widget level pe lagao, aur handlers ke errors alag se sambhalo.",
+   "check": {
+    "q": "Pay button ke onClick handler mein error aaya. Error boundary kya karegi?",
+    "options": [
+     "Pay button ko fallback UI se badal degi",
+     "Kuch nahi; handler mein try/catch lagao",
+     "Error pakad ke poore page ko reload karegi"
+    ],
+    "answer": 1,
+    "why": "Error boundaries sirf render ke dauraan aaye errors pakadti hain; event handler ka error handler ke andar sambhalna padta hai.",
+    "whyNot": [
+     "Handler ka error boundary tak pahunchta hi nahi, toh fallback nahi aayega.",
+     "",
+     "Boundary page reload nahi karti, aur handler errors pakadti bhi nahi."
+    ]
+   },
+   "teaser": {
+    "text": "Page ab blank nahi hota. Par kis release mein, kis browser pe, kitni baar galti hui, yeh Riya ko kaise pata chale?",
+    "next": "fsd-09-13"
+   }
+  },
+  {
+   "id": "fsd-09-13",
+   "format": 3,
+   "title": "Shikayat aayi, stack trace nahi",
+   "frame": {
+    "problem": "Gadbad sirf asli logon ke paas ho aur developer ke paas kabhi nahi, toh use kaise samjhein?"
+   },
+   "hook": "Kulhad Labs ke support pe roz 30 log likhte: payment ke baad app atak jaata hai. Riya ke laptop pe bug kabhi nahi aaya. Kis phone pe, kis page pe, kis release ke baad? Kuch pata nahi. Andhere mein bug kaise dhoondhe?",
+   "beats": {
+    "symptom": "Do hafte mein 412 shikayatein, aur payment ke baad 9% users order status dekhe bina app band kar dete. Riya ne teen phones pe try kiya, sab theek chala.",
+    "measure": "Riya ne server logs dekhe: payment callback 200 aa raha tha, backend pe koi error nahi. Browser ki taraf ka koi record hi nahi tha; JavaScript exceptions user ke console mein hi khatam ho jaate. Hafte ki 6 releases mein se kaunsi se shuru hua, yeh bhi pata nahi.",
+    "cause": "Frontend exceptions browser ke andar hi rehte the: na stack trace server tak aata, na release version, na URL, na pehle ke steps. Asli bug ek purane browser version mein structuredClone ke na hone se tha, jo Riya ke naye phones pe kabhi hota hi nahi.",
+    "analogy": "Bablu bhaiya ki tapri pe ek register hai: har jali chai ya toote kulhad ka time, kaun sa batch, kis supplier ka doodh. Mahine ke end mein dikhta hai sab galti ek hi doodh wale se. Naina di boli: 'Yeh hai **error tracking**: har production exception ko stack trace, release, URL aur breadcrumbs ke saath ek jagah bhejna, bina PII ke.'",
+    "fix": "Riya ne app mein **error tracking** SDK lagaya: har uncaught exception aur unhandled promise rejection stack trace, **source maps**, **release tag**, browser version aur aakhri 20 **breadcrumbs** ke saath report hota hai. Pehle hi din ek error group mein 3,800 events dikhe, sab ek purane browser pe, release 4.12 se. Polyfill daala; do hafte ki shikayatein 412 se 11.",
+    "tradeoff": "Galti: pehle hafte events ke saath users ke phone number aur URL mein auth token bhi chale gaye, aur browser extensions ka shor 60% tha. Fix: bhejne se pehle PII aur tokens scrub karo, sirf apne domain ke scripts ke errors rakho, sampling lagao. Cost: tool ka kharcha aur noise ka lagatar triage."
+   },
+   "pause": "Galti user ke browser mein hoti hai aur wahin khatam ho jaati hai. Riya ko har aisi galti ki poori jaankari kaise milegi?",
+   "scoreboard": [
+    [
+     "Complaints per two weeks",
+     "412",
+     "11"
+    ],
+    [
+     "Frontend errors visible to the team",
+     "0",
+     "All, grouped"
+    ],
+    [
+     "Time to find the cause",
+     "Unknown",
+     "1 day"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "b",
+       "User browser",
+       "client"
+      ],
+      [
+       "e",
+       "Exception",
+       "warn"
+      ],
+      [
+       "x",
+       "Lost in console",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "e"
+      ],
+      [
+       "e",
+       "x"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "b",
+       "User browser",
+       "client"
+      ],
+      [
+       "s",
+       "SDK + scrub PII",
+       "security"
+      ],
+      [
+       "t",
+       "Error tracker",
+       "data"
+      ],
+      [
+       "r",
+       "Release + stack",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "s"
+      ],
+      [
+       "s",
+       "t"
+      ],
+      [
+       "t",
+       "r"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Galti ka register",
+     "Error tracking",
+     "Har exception ek jagah record"
+    ],
+    [
+     "Kaun sa batch",
+     "Release tag",
+     "Kis version se galti shuru hui"
+    ],
+    [
+     "Pehle kya hua",
+     "Breadcrumbs",
+     "Error se pehle ke user steps"
+    ],
+    [
+     "Customer ka naam nahi likhna",
+     "PII scrubbing",
+     "Bhejne se pehle niji data hatao"
+    ]
+   ],
+   "limits": "Register mein Bablu bhaiya sirf kaam ki baat likhte hain; SDK jo mile sab bhej deta hai, isliye scrubbing aur filters khud lagane padte hain.",
+   "takeaway": "Error tracking production exceptions ko stack trace, release, URL aur breadcrumbs ke saath ikattha karta hai; PII scrub karo aur noise filter karo.",
+   "check": {
+    "q": "Error tracking event mein kya nahi bhejna chahiye?",
+    "options": [
+     "Release version aur browser ka naam",
+     "User ka auth token aur phone number",
+     "Stack trace aur page ka URL path"
+    ],
+    "answer": 1,
+    "why": "Tokens aur phone number PII ya secret hain; inhe bhejne se pehle scrub karna zaroori hai.",
+    "whyNot": [
+     "Release aur browser se pata chalta hai galti kahan aur kab shuru hui.",
+     "",
+     "Stack trace aur path bug reproduce karne ke liye zaroori hain."
+    ]
+   },
+   "teaser": {
+    "text": "Ab errors release ke saath dikhte hain. Par galat release sab users tak pahunch chuka ho toh? Pehle thode logon pe kyun nahi aazmaya?",
+    "next": "fsd-09-15"
+   }
+  },
+  {
+   "id": "fsd-09-15",
+   "format": 3,
+   "title": "Naya checkout, sabke liye ek saath",
+   "frame": {
+    "problem": "Jaanch ke baad bhi koi galti bach jaaye, toh uska asar kitne logon tak pahunche, kaise tay ho?"
+   },
+   "hook": "Shukravar shaam Kulhad Labs ne naya checkout sabhi users ke liye launch kiya. Saare tests green the. Aadhe ghante mein payments gir gaye, aur purana version wapas laane mein 70 minute lage. Kya nuksaan ka daayra chhota rakha ja sakta tha?",
+   "beats": {
+    "symptom": "Payment success 96% se gir ke 61% pe aaya. 70 minute mein 2,300 adhoore orders. Support pe 180 tickets aaye.",
+    "measure": "Error tracking ne dikhaya: naye checkout ka ek script ek purane in-app WebView mein crash hota tha, jo 18% users chalate hain. Wapas jaane ke liye poora build dobara banana, review aur deploy karna pada: pipeline ke 52 minute, phir CDN cache saaf hone ka intezaar.",
+    "cause": "Deploy aur launch ek hi cheez the: deploy hote hi saara traffic naye code pe. Koi metric gate nahi tha jo bigadte numbers pe ruk jaaye. Aur purane version tak lautne ka ek hi raasta tha: naya build aur poori deploy pipeline.",
+    "analogy": "Bablu bhaiya nayi masala recipe pehle din poori tapri pe nahi bechte. Pehle subah ke 10 regular customers, phir aadhi bheed. Kisi ko pasand na aaye toh purana patila abhi bhi chulhe pe garam hai, ek second mein badal do. Naina di boli: 'Yeh hai **gradual rollout** aur tez **rollback**: thode logon se shuru, metrics dekho, aur wapas jaane ka chhota raasta rakho.'",
+    "fix": "Riya ne checkout ko **feature flag** ke peeche rakha aur **staged rollout** kiya: 1%, phir 10%, 50%, 100%. Har step pe gate: payment success 94% se neeche ya error rate double, toh rollout ruk jaata hai aur flag apne aap off. Agle launch ka bug 1% pe pakda: 230 users prabhavit, 2,300 nahi, aur wapas aane mein 70 minute ki jagah 30 second.",
+    "tradeoff": "Galti: launch ke baad flags kabhi hataye nahi; chhe mahine mein 40 purane flags, aur code mein do checkout saath saath. Ek bug sirf flag off wale raaste mein tha jise koi test nahi karta tha. Fix: har flag ki expiry date aur cleanup ticket. Cost: achhi monitoring chahiye, aur ek saath kai versions support karna mushkil."
+   },
+   "pause": "Galti tests se bach gayi, sab par ek saath giri, aur lautne mein ek ghanta laga. Agli release kaise nikalogi?",
+   "scoreboard": [
+    [
+     "Users hit by a bad release",
+     "2,300",
+     "230"
+    ],
+    [
+     "Time to roll back",
+     "70 min",
+     "30 s"
+    ],
+    [
+     "Share of traffic on new code at first",
+     "100%",
+     "1%"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "d",
+       "Deploy",
+       "compute"
+      ],
+      [
+       "a",
+       "100% users at once",
+       "warn"
+      ],
+      [
+       "r",
+       "Rebuild to roll back",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "r"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "d",
+       "Deploy (flag off)",
+       "compute"
+      ],
+      [
+       "f",
+       "Feature flag",
+       "security"
+      ],
+      [
+       "s",
+       "1% → 10% → 50% → 100%",
+       "client"
+      ],
+      [
+       "g",
+       "Metric gates",
+       "security"
+      ]
+     ],
+     "edges": [
+      [
+       "d",
+       "f"
+      ],
+      [
+       "f",
+       "s"
+      ],
+      [
+       "s",
+       "g"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Pehle 10 regular customers",
+     "Staged rollout",
+     "Thode users se shuru karna"
+    ],
+    [
+     "Garam purana patila",
+     "Fast rollback",
+     "Flag off karke turant purana version"
+    ],
+    [
+     "Swaad dekhna",
+     "Metric gate",
+     "Numbers bigde toh rollout ruke"
+    ],
+    [
+     "Purane patile jama karna",
+     "Flag debt",
+     "Na hataye flags, do raaste ka code"
+    ]
+   ],
+   "limits": "Purani recipe pe lautna sirf patila badalna hai; software mein data ya schema badal chuka ho toh rollback itna aasaan nahi, migration bhi peeche jaane layak chahiye.",
+   "takeaway": "Feature flag ke peeche thode users se rollout karo, metric gates pe ruko, aur rollback seconds ka rakho; tests jo chhodein, rollout use rokta hai.",
+   "check": {
+    "q": "1% rollout pe payment success gate se neeche gira. Sahi kadam?",
+    "options": [
+     "Rollout 100% karo taaki zyada data mile",
+     "Rollout roko, flag off karke wapas jao",
+     "Naya build banake poori pipeline se hotfix"
+    ],
+    "answer": 1,
+    "why": "Flag off karna seconds ka kaam hai aur nuksaan 1% tak simit rehta hai; jaanch baad mein.",
+    "whyNot": [
+     "100% pe sab users ko wahi galti milegi; daayra badhega.",
+     "",
+     "Pipeline ka hotfix ghanta le sakta hai; flag off pehle karo."
+    ]
+   },
+   "teaser": {
+    "text": "Testing aur rollout ka safar poora. Ab asli design: ek web messaging app jahan message bhejna, pahunchna aur padha jaana sab live ho. Kaise banaoge?",
+    "next": "fsd-10-01"
+   }
+  },
+  {
+   "id": "fsd-10-01",
+   "format": 3,
+   "title": "Supplier chat jo der se khule",
+   "frame": {
+    "problem": "Do logon ki baatcheet browser mein turant khule aur saalon lambi hokar bhi na atke, kaise?"
+   },
+   "hook": "Kulhad Labs ne apne 400 doodh aur patti suppliers ke liye web pe chat banaya. Bablu bhaiya roz supplier se baat karte. Shikayat: chat khulne mein itni der ki tab tak supplier phone kar deta. Purani baatein bhi atak atak ke scroll hoti. Kya galat bana?",
+   "beats": {
+    "symptom": "Chat tab kholne pe pehla message 6.2 second baad dikhta. Ek supplier ke saath 9,000 messages wali thread scroll karte hi page atakta, aur purane laptop pe tab crash. Naye message kabhi 20 second deri se aate.",
+    "measure": "Riya ne profiler aur network tab dekha: har open pe app saari 400 conversations aur har thread ke aakhri 500 messages REST se mangata, 3.8 MB JSON. Badi thread ke saare messages DOM mein the: 27,000 nodes, memory 610 MB. Naye messages ke liye har 15 second polling.",
+    "cause": "Client ke paas apna koi local store nahi tha, toh har open ek cold start tha. Thread poori ki poori memory aur DOM mein render hoti, jo lambi baatcheet pe scale nahi karta. Aur polling ki wajah se naya message agle poll tak ruka rehta.",
+    "analogy": "Bablu bhaiya ki diary mein har supplier ka aakhri hisaab likha rehta hai; subah kholte hi dikh jaata hai, wholesaler ko phone nahi karna padta. Purane panne almaari mein, zarurat pe nikalte hain. Naya maal aaye toh Raju turant aawaz deta hai. Naina di boli: 'Yeh hai **messaging web client** ka design: local cache se turant kholo, purani history pages mein lao, naya sab live socket se.'",
+    "fix": "Riya ne recent chats aur unke aakhri 50 messages **IndexedDB** mein rakhe; tab khulte hi local data dikhta hai aur peeche server sync hota hai. Thread ek **virtualized list** mein, purane messages scroll pe pages mein. Naye messages, delivery ticks aur typing **WebSocket** se. Pehla message 6.2 second se 0.4 second, thread memory 610 se 95 MB, aur message deri 20 second se 300 ms.",
+    "tradeoff": "Galti: Wi-Fi gaya aur wapas aaya toh client ne poori pichhli history dobara mangayi, aur kuch messages do baar dikhe. Fix: har message ki server sequence id; reconnect pe sirf us id ke baad ke messages lo, aur id se dedupe. Offline bheje messages pending dikhao aur retry karo. Cost: reconnect, backlog catch-up aur offline sends asli complexity laate hain."
+   },
+   "pause": "App har baar sab kuch server se laata hai, saari history ek saath dikhata hai, aur naye messages ke liye poochta rehta hai. Design kaise badlogi?",
+   "scoreboard": [
+    [
+     "Time to first message",
+     "6.2 s",
+     "0.4 s"
+    ],
+    [
+     "Long-thread memory",
+     "610 MB",
+     "95 MB"
+    ],
+    [
+     "New message delay",
+     "20 s",
+     "300 ms"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "c",
+       "Browser tab",
+       "client"
+      ],
+      [
+       "p",
+       "Poll every 15 s",
+       "warn"
+      ],
+      [
+       "a",
+       "REST: all chats",
+       "compute"
+      ],
+      [
+       "d",
+       "27k DOM nodes",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "c",
+       "p"
+      ],
+      [
+       "p",
+       "a"
+      ],
+      [
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "c",
+       "Browser tab",
+       "client"
+      ],
+      [
+       "i",
+       "IndexedDB cache",
+       "data"
+      ],
+      [
+       "v",
+       "Virtualized thread",
+       "client"
+      ],
+      [
+       "w",
+       "WebSocket",
+       "edge"
+      ],
+      [
+       "s",
+       "Chat server",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "c",
+       "i"
+      ],
+      [
+       "c",
+       "v"
+      ],
+      [
+       "c",
+       "w"
+      ],
+      [
+       "w",
+       "s"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Diary ka aakhri hisaab",
+     "IndexedDB cache",
+     "Recent chats turant local se"
+    ],
+    [
+     "Almaari ke purane panne",
+     "Pagination + virtualization",
+     "Purani history zarurat pe, DOM chhota"
+    ],
+    [
+     "Raju ki aawaz",
+     "WebSocket",
+     "Naya message server turant bhejta hai"
+    ],
+    [
+     "Hisaab ka number",
+     "Sequence id",
+     "Reconnect pe sirf chhoota hua lo"
+    ]
+   ],
+   "limits": "Diary sirf Bablu bhaiya ke paas hai; chat ka local cache har device pe alag hai, toh multi-device sync aur logout pe safai alag se sochni padti hai.",
+   "takeaway": "Messaging web client: recent chats local cache se, lambi thread paginate aur virtualize, naye messages WebSocket se, aur reconnect pe sequence id se catch-up.",
+   "check": {
+    "q": "Reconnect ke baad kuch messages do baar dikhte hain. Sahi fix?",
+    "options": [
+     "Reconnect pe poori history dobara mangao",
+     "Last sequence id ke baad wale lo, id se dedupe",
+     "Polling interval ghata ke 2 second kar do"
+    ],
+    "answer": 1,
+    "why": "Sequence id se client sirf chhoote messages leta hai aur id se duplicate hata deta hai.",
+    "whyNot": [
+     "Poori history dobara laana bhaari hai aur duplicates ka mool kaaran wahi rehta hai.",
+     "",
+     "Polling se deri aur load badhte hain; duplicates ki samasya nahi sulajhti."
+    ]
+   },
+   "teaser": {
+    "text": "Chat live ho gaya. Ab Kulhad Labs ka photo feed: bhaari images, anant scroll, aur like turant dikhe. Feed kaise banaoge?",
+    "next": "fsd-10-02"
+   }
+  },
+  {
+   "id": "fsd-10-02",
+   "format": 3,
+   "title": "Photo feed jo kachhue ki chaal chale",
+   "frame": {
+    "problem": "Tasveeron se bhari list phone pe jaldi khule, smooth chale aur pasand turant dikhe, kaise?"
+   },
+   "hook": "Kulhad Labs ne Chai Moments feed launch kiya: log apni kulhad chai ki photo daalte, baaki like karte. Pehle hafte hi ratings giri. Users kehte feed der se khulta hai, scroll pe khaali dabbe, aur dil dabao toh laal hone mein der. Itna bhaari kyun?",
+   "beats": {
+    "symptom": "Mobile pe pehli photo 5.8 second mein dikhti. Scroll karte hi neeche grey boxes, aur 2-3 second baad photo aati. Dil dabane pe woh 1.4 second baad laal hota. Average session 40 second ka.",
+    "measure": "Riya ne network waterfall dekha: LCP image 4,000 pixel chaudi original JPEG thi, 3.1 MB, jabki phone pe slot 400 pixel ka. Agli photos tabhi mangayi jaati jab woh screen pe aa chuki hoti. Like ka API jawab aane tak UI rukta, median 900 ms.",
+    "cause": "Feed original uploads seedha serve karta tha, bina resize ya modern format ke. Images lazy thi par itni late ki viewport mein aane ke baad hi request shuru hoti. Aur reaction UI server confirmation ke baad hi badalta, toh har tap pe network ki deri dikhti.",
+    "analogy": "Shaadi ke buffet mein thaal pe chhoti katoriyan sajti hain, poora degh nahi. Waiter agle mehmaan ke aane se pehle do katoriyan aur bhar ke rakhta hai. Aur aap haan bolo toh plate turant aage badhti hai, hisaab baad mein. Naina di boli: 'Yeh hai **image-heavy feed** ka design: sahi size ki images, agli kuch photos pehle se, aur reactions optimistic.'",
+    "fix": "Riya ne uploads ko **image CDN** se resize karaya: srcset mein 400, 800 aur 1,200 pixel ke WebP aur AVIF, pehli photo fetchpriority high ke saath. Agle 4 posts ki images scroll se pehle **prefetch**. Like ab **optimistic update**: dil turant laal, API fail ho toh wapas aur ek toast. LCP 5.8 se 1.6 second, photo 3.1 MB se 85 KB, session 40 se 95 second.",
+    "tradeoff": "Galti: Riya ne agle 30 posts prefetch kar diye; mobile data wale users ka ek session mein 25 MB gaya, jabki aadhe log 5 post se aage scroll hi nahi karte. Fix: sirf 4 aage, aur Save-Data ya dheeme network pe prefetch band. Cost: ranked feed ke liye freshness rules aur backend ka kaam bhi chahiye."
+   },
+   "pause": "Har photo bahut badi hai, agli photo der se aati hai, aur like server ke jawab ka intezaar karta hai. Feed ko kaise sudharogi?",
+   "scoreboard": [
+    [
+     "LCP",
+     "5.8 s",
+     "1.6 s"
+    ],
+    [
+     "First photo size",
+     "3.1 MB",
+     "85 KB"
+    ],
+    [
+     "Like feedback",
+     "1.4 s",
+     "Instant"
+    ],
+    [
+     "Average session",
+     "40 s",
+     "95 s"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "u",
+       "Phone",
+       "client"
+      ],
+      [
+       "o",
+       "Original 3 MB JPEG",
+       "warn"
+      ],
+      [
+       "a",
+       "Like waits for API",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "u",
+       "o"
+      ],
+      [
+       "u",
+       "a"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "u",
+       "Phone",
+       "client"
+      ],
+      [
+       "c",
+       "Image CDN (srcset)",
+       "edge"
+      ],
+      [
+       "p",
+       "Prefetch next 4",
+       "compute"
+      ],
+      [
+       "l",
+       "Optimistic like",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "u",
+       "c"
+      ],
+      [
+       "c",
+       "p"
+      ],
+      [
+       "u",
+       "l"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Chhoti katori",
+     "Responsive images",
+     "Screen ke size ki image, CDN se"
+    ],
+    [
+     "Pehle se bhari katoriyan",
+     "Prefetch",
+     "Agle posts ki images pehle mangana"
+    ],
+    [
+     "Plate turant aage",
+     "Optimistic update",
+     "UI pehle badlo, server baad mein"
+    ],
+    [
+     "Zyada katoriyan bekaar",
+     "Wasted bandwidth",
+     "Zyada prefetch data jalata hai"
+    ]
+   ],
+   "limits": "Buffet ki bachi katori dobara kaam aa jaati hai; prefetch ki hui image jo dekhi nahi gayi, uska data user ka kharch ho chuka hota hai.",
+   "takeaway": "Image-heavy feed: CDN se sahi size ki images, agle kuch posts ka prefetch, aur optimistic reactions; zyada prefetch data barbaad karta hai.",
+   "check": {
+    "q": "Feed mein images prefetch karne ka sahi tareeka kya hai?",
+    "options": [
+     "Poore feed ki saari images pehle hi le aao",
+     "Agle kuch posts ki images, dheeme network pe band",
+     "Prefetch kabhi nahi, sirf screen pe aane pe lo"
+    ],
+    "answer": 1,
+    "why": "Thoda aage prefetch scroll smooth rakhta hai aur data bachata hai; dheeme network pe band karna user ka kharch rokta hai.",
+    "whyNot": [
+     "Saari images lana data aur memory barbaad karta hai; aadhe log thoda hi scroll karte hain.",
+     "",
+     "Sirf screen pe aane pe lena hi khaali dabbe dikhata tha."
+    ]
+   },
+   "teaser": {
+    "text": "Photos tez ho gayi. Ab videos: kisi ka network dheema, kisi ka fibre tez. Play dabate hi video bina der ke kaise shuru ho?",
+    "next": "fsd-10-03"
+   }
+  },
+  {
+   "id": "fsd-10-03",
+   "format": 3,
+   "title": "Play dabaya, aur ghoomta chakkar",
+   "frame": {
+    "problem": "Video wala page alag alag network pe jaldi chalu ho aur dekhne layak bhi rahe, kaise?"
+   },
+   "hook": "Kulhad Labs ne chai recipe videos ka watch page banaya. Bablu bhaiya ne apni adrak chai ki video share ki. Log link kholte, play dabate, aur ghoomta chakkar dekhte rehte. Aadhe log pehla frame dekhe bina chale jaate. Shuruaat itni dheemi kyun?",
+   "beats": {
+    "symptom": "Video start hone mein median 7.5 second lagte, dheeme network pe 14. 52% log pehla frame aane se pehle page chhod dete. Comments aur suggestion rail bhi dheere aate.",
+    "measure": "Riya ne network waterfall dekha: player sabse pehle 1080p ka 6 MB ka pehla segment maangta, chahe connection 1.5 Mbps ka ho. Usse pehle page 380 KB ka recommendations aur comments JavaScript load karta, aur autoplay preview wali 12 thumbnails bhi. Player ka script sabse aakhri mein.",
+    "cause": "Player har network pe sabse unchi quality se shuru karta tha, toh pehla segment download hone mein kai second lagte. Page ka critical path bhi galat tha: recommendations, comments aur previews ka JavaScript player se pehle parse hota, toh first frame unke peeche ruka rehta.",
+    "analogy": "Shaadi mein mehmaan aate hi pehle paani aur chhota sharbat milta hai, poora khana baad mein. Pehle hi bhaari thali lao toh mehmaan intezaar mein thak jaata hai. Naina di boli: 'Yeh hai **video watch page** ka design: player sabse pehle, kam bitrate se jaldi first frame, phir quality badhao; baaki page baad mein.'",
+    "fix": "Riya ne player ko critical path pe sabse aage rakha aur rails, comments aur previews ko **deferred loading** mein dala. Player ab **low starting bitrate**, 360p se shuru karta hai aur bandwidth naap ke 2-3 segment mein upar jaata hai. Poster image turant dikhti hai. Start time median 7.5 se 1.3 second, aur bounce 52% se 18%.",
+    "tradeoff": "Galti: tez Wi-Fi pe bhi har video 360p se shuru hota aur pehle 10 second blurry dikhta; users ne shikayat ki. Fix: pichhle session ka bandwidth estimate yaad rakho aur usi hisaab se shuru karo. Cost: low start ke pehle second kam quality, aur bhaari rails aur autoplay initial load aur accessibility bigaadte hain."
+   },
+   "pause": "Pehla segment connection ke hisaab se bahut bhaari hai, aur player se pehle baaki page load hota hai. Watch page ko kaise badlogi?",
+   "scoreboard": [
+    [
+     "Median start time",
+     "7.5 s",
+     "1.3 s"
+    ],
+    [
+     "Leave before first frame",
+     "52%",
+     "18%"
+    ],
+    [
+     "First segment size",
+     "6 MB (1080p)",
+     "Small (360p)"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "p",
+       "Page JS (rails)",
+       "warn"
+      ],
+      [
+       "c",
+       "Comments",
+       "compute"
+      ],
+      [
+       "v",
+       "Player: 1080p first",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "p",
+       "c"
+      ],
+      [
+       "c",
+       "v"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "v",
+       "Player first",
+       "client"
+      ],
+      [
+       "l",
+       "360p start → ABR up",
+       "compute"
+      ],
+      [
+       "d",
+       "Deferred rails/comments",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "v",
+       "l"
+      ],
+      [
+       "v",
+       "d"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Pehle paani aur sharbat",
+     "Low starting bitrate",
+     "Jaldi first frame, phir quality badhao"
+    ],
+    [
+     "Thali baad mein",
+     "Deferred loading",
+     "Rails aur comments player ke baad"
+    ],
+    [
+     "Mehmaan ki bhookh ka andaza",
+     "Bandwidth estimate",
+     "Network dekh ke shuruaati quality"
+    ],
+    [
+     "Bhaari thali pehle",
+     "Heavy critical path",
+     "Player se pehle bhaari JavaScript"
+    ]
+   ],
+   "limits": "Sharbat ke baad khana usi mehmaan ko milta hai; video mein quality badalne ke liye player ko naye segment mangane padte hain, toh switch turant nahi hota.",
+   "takeaway": "Watch page pe player ko critical path pe sabse aage rakho, kam bitrate se shuru karke quality badhao, aur rails ya comments baad mein lao.",
+   "check": {
+    "q": "Watch page pe pehla frame jaldi laane ka sabse sahi tareeka kya hai?",
+    "options": [
+     "Sabse unchi quality ka pehla segment pehle lao",
+     "Comments aur rails pehle, player uske baad",
+     "Player pehle load ho, kam bitrate se shuru kare"
+    ],
+    "answer": 2,
+    "why": "Chhota pehla segment jaldi aata hai aur player ko critical path pe rakhne se first frame kisi ke peeche nahi rukta.",
+    "whyNot": [
+     "Bhaari segment dheeme network pe second leta hai; yahi deri ki wajah thi.",
+     "Rails aur comments player ko rok dete hain; first frame late hota hai.",
+     ""
+    ]
+   },
+   "teaser": {
+    "text": "Ek video tez chalu hui. Ab poora catalog: har profile ki alag rows, continue watching, aur pehla paint bhi tez. Personalization aur caching saath kaise?",
+    "next": "fsd-10-04"
+   }
+  },
+  {
+   "id": "fsd-10-04",
+   "format": 3,
+   "title": "Profile chuna, 5 second khaali",
+   "frame": {
+    "problem": "Har insaan ko alag cheezein dikhani hon aur pehli jhalak bhi jaldi aaye, kaise?"
+   },
+   "hook": "Kulhad Labs ne Kulhad TV launch kiya: cooking shows ka catalog, ghar ke har member ka alag profile. Profile chunte hi screen 5 second tak khaali skeleton dikhati. Marketing chahti thi log search se aayein, par search results mein page ka text hi nahi tha. Kahan atka?",
+   "beats": {
+    "symptom": "Profile select ke baad pehli row 5.1 second mein dikhti. Search engines ke paas show pages ka khaali HTML tha, toh wahan se traffic lagbhag shunya. Continue watching row aakhri mein aati, kabhi 8 second baad.",
+    "measure": "Riya ne trace dekha: server ek khaali HTML aur 1.9 MB JavaScript bhejta. Browser pehle JS download aur parse karta, phir profile API, phir har row ki alag API: 14 requests ek ke baad ek. Trending aur New rows har profile ke liye same thi, phir bhi har baar origin se aati.",
+    "cause": "Poora browse app client-rendered tha: pehla content tab tak nahi jab tak bundle aur saari API calls waterfall mein poori na hon. Common aur personal data ek hi raaste aata tha, toh common rows ka bhi shared cache nahi banta, aur personalization ne poore page ko roka.",
+    "analogy": "Shaadi ke buffet mein common khana pehle se laga hota hai, koi bhi le le. Par dadi ki bina mirch wali thali alag se, unke naam ki, unke baithte hi aati hai. Buffet dadi ki thali ke liye nahi rukta. Naina di boli: 'Yeh hai **personalized catalog** ka design: common shelves edge pe render aur cache, profile wali rows alag se, first paint roke bina.'",
+    "fix": "Riya ne browse page **edge SSR** se banaya: header aur common rows ka HTML **CDN** pe 60 second cache. Profile wali rows, jaise continue watching aur for you, ek alag **private API** se stream hoti hain aur skeleton ki jagah aati hain; resume point bhi wahin se. Pehli row 5.1 se 0.9 second, continue watching 8 se 1.7 second, aur show pages search mein index hone lage.",
+    "tradeoff": "Galti: Riya ne pehle poora page, personal rows samet, CDN pe cache kar diya; ek profile ki continue watching list doosre gharon ko dikhi. Fix: personal data kabhi shared cache mein nahi; Cache-Control private, aur cache key mein sirf public cheezein. Cost: personalization CDN caching ko mushkil banata hai."
+   },
+   "pause": "Kuch rows sabke liye same hain, kuch har profile ki apni, aur sab JavaScript ke baad hi shuru hoti hain. Browse page kaise banaogi?",
+   "scoreboard": [
+    [
+     "First row visible",
+     "5.1 s",
+     "0.9 s"
+    ],
+    [
+     "Continue watching row",
+     "8 s",
+     "1.7 s"
+    ],
+    [
+     "Show pages indexed by search",
+     "0",
+     "All"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "b",
+       "Browser",
+       "client"
+      ],
+      [
+       "j",
+       "1.9 MB JS",
+       "warn"
+      ],
+      [
+       "a",
+       "14 API calls in a row",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "j"
+      ],
+      [
+       "j",
+       "a"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "b",
+       "Browser",
+       "client"
+      ],
+      [
+       "e",
+       "Edge SSR + CDN",
+       "edge"
+      ],
+      [
+       "p",
+       "Private rows API",
+       "compute"
+      ],
+      [
+       "d",
+       "Profile data",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "e"
+      ],
+      [
+       "b",
+       "p"
+      ],
+      [
+       "p",
+       "d"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Laga hua buffet",
+     "Edge-rendered shelves",
+     "Common rows ka HTML CDN pe cache"
+    ],
+    [
+     "Dadi ki alag thali",
+     "Private personalized rows",
+     "Profile ka data alag request se"
+    ],
+    [
+     "Buffet nahi rukta",
+     "Non-blocking personalization",
+     "First paint personal data ka intezaar nahi karta"
+    ],
+    [
+     "Dadi ki thali sabko",
+     "Shared-cache leak",
+     "Personal data public cache mein"
+    ]
+   ],
+   "limits": "Dadi ki thali kisi aur ko galti se mile toh bas mirch ki baat hai; CDN pe personal data cache hua toh ek user ki history doosre ko dikh jaati hai, jo privacy ka masla hai.",
+   "takeaway": "Personalized catalog: common shelves edge pe render aur cache karo, profile rows private API se alag lao, aur personal data shared cache mein kabhi nahi.",
+   "check": {
+    "q": "Profile ki continue watching row ko kaise serve karein?",
+    "options": [
+     "Poore page ke saath CDN pe 60 second cache karo",
+     "Sab profiles ki rows ek hi cached HTML mein daalo",
+     "Private response, alag request, shared cache nahi"
+    ],
+    "answer": 2,
+    "why": "Personal row ek profile ki hai; private response leak rokta hai, aur alag request first paint ko nahi rokti.",
+    "whyNot": [
+     "Shared cache mein personal row doosre users ko dikh sakti hai.",
+     "Ek HTML mein sabki rows bhaari hai aur privacy bhi todti hai.",
+     ""
+    ]
+   },
+   "teaser": {
+    "text": "Catalog tez hua. Ab Kulhad Labs ki team ek hi menu document saath mein edit karna chahti hai. Do log ek hi line badlein toh kiska bache?",
+    "next": "fsd-10-05"
+   }
+  },
+  {
+   "id": "fsd-10-05",
+   "format": 3,
+   "title": "Menu doc se gayab Riya ka kaam",
+   "frame": {
+    "problem": "Kai log ek hi lekh ek saath badlein, toh sabke badlaav bina khoye kaise milein?"
+   },
+   "hook": "Kulhad Labs ki team naye menu ka document saath mein likh rahi thi. Riya ne masala chai wala section likha, Naina di ne prices. Save dabaya, aur Riya ka poora section gayab. Koi error nahi aaya. Do log saath likhein toh kiska kaam bache?",
+   "beats": {
+    "symptom": "Ek hafte mein 23 baar kisi ka likha hissa chupchaap gayab hua. Team ne chat pe bolna shuru kiya: abhi mat kholna, main likh rahi hoon. Ek doc pe aksar 4 log saath hote.",
+    "measure": "Riya ne save API dekha: client poora document, 18 KB HTML, ek PUT request se bhejta. Server aakhri aane wale ko jeetne deta. Logs mein ek minute ke andar do saves 9 baar mile, har baar pehla wala poora mit gaya.",
+    "cause": "Document ek single value ki tarah save hota tha: last write wins. Do clients ne ek hi purane version se shuru karke alag hisse badle, par server ne sirf aakhri poori copy rakhi. Badlaav ka chhota hissa nahi, poora document jaata tha, toh merge ka mauka hi nahi tha.",
+    "analogy": "Shaadi ki guest list do bhai likh rahe hain. Agar har koi apni poori list naye kaagaz pe likh ke purana faad de, toh doosre ke naam gaye. Sahi tarika: har koi register mein sirf apni line jode, aur dono ke register aakhir mein ek jaise hon. Naina di boli: 'Yeh hai **collaborative editing**: poora doc nahi, chhote operations bhejo, jo OT ya CRDT se merge hokar sab jagah same document banayein.'",
+    "fix": "Riya ne editor ko **CRDT** document pe shift kiya: har keystroke ek chhota operation, unique id ke saath, jo **WebSocket** se sabko jaata hai aur kisi bhi order mein aaye, sab clients pe same nateeja deta hai. Doosron ke cursors ke liye **presence**. Offline edits local mein jama hokar reconnect pe merge. Khoye edits hafte mein 23 se 0, aur doosre ka badlaav 150 ms mein dikhta hai.",
+    "tradeoff": "Galti: CRDT har delete ka tombstone aur saari history rakhta hai; teen mahine purana menu doc 40 MB ka ho gaya aur kholne mein 6 second lagne lage. Fix: periodic snapshot aur purani history compact karo. Cost: OT ho ya CRDT, dono banana aur test karna mushkil; lock-based editor simple hai par saath ka kaam rokta ya mitata hai."
+   },
+   "pause": "Har client poora document bhejta hai aur aakhri save baaki sab mita deta hai. Saath mein likhna kaise sambhalogi taaki kisi ka kaam na khoye?",
+   "scoreboard": [
+    [
+     "Lost edits per week",
+     "23",
+     "0"
+    ],
+    [
+     "What is sent per change",
+     "Whole doc (18 KB)",
+     "One small operation"
+    ],
+    [
+     "See a teammate edit",
+     "On reload",
+     "150 ms"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "a",
+       "Client A: whole doc",
+       "client"
+      ],
+      [
+       "b",
+       "Client B: whole doc",
+       "client"
+      ],
+      [
+       "s",
+       "Last write wins",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "a",
+       "s"
+      ],
+      [
+       "b",
+       "s"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "a",
+       "Client A ops",
+       "client"
+      ],
+      [
+       "b",
+       "Client B ops",
+       "client"
+      ],
+      [
+       "w",
+       "WebSocket relay",
+       "edge"
+      ],
+      [
+       "c",
+       "CRDT merge",
+       "compute"
+      ],
+      [
+       "p",
+       "Presence",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "a",
+       "w"
+      ],
+      [
+       "b",
+       "w"
+      ],
+      [
+       "w",
+       "c"
+      ],
+      [
+       "w",
+       "p"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Poori list naye kaagaz pe",
+     "Last write wins",
+     "Aakhri save baaki sab mita deta hai"
+    ],
+    [
+     "Sirf apni line jodna",
+     "Operation",
+     "Poora doc nahi, chhota badlaav"
+    ],
+    [
+     "Dono register ek jaise",
+     "CRDT convergence",
+     "Har order mein same nateeja"
+    ],
+    [
+     "Kaun kya likh raha",
+     "Presence",
+     "Live cursors aur selections"
+    ]
+   ],
+   "limits": "Guest list mein do log ek hi naam likhein toh dikh jaata hai; CRDT matlab ke conflict nahi samajhta, jaise do log ek hi price alag badlein toh dono merge ho jaate hain aur insaan ko dekhna padta hai.",
+   "takeaway": "Collaborative editor poora doc nahi, chhote operations bhejta hai; OT ya CRDT unhe merge karke sabko same document dete hain, presence se cursors dikhte hain.",
+   "check": {
+    "q": "Do log offline mein ek hi paragraph badalte hain. CRDT reconnect pe kya karega?",
+    "options": [
+     "Aakhri save rakhega aur pehla wala mita dega",
+     "Dono ke operations merge karke same doc dega",
+     "Document lock karke ek user ko edit se rokega"
+    ],
+    "answer": 1,
+    "why": "CRDT operations ko aise merge karta hai ki kisi bhi order mein aayein, sab clients same document pe pahunchte hain.",
+    "whyNot": [
+     "Yeh last write wins hai, jisse kaam khota tha.",
+     "",
+     "Locking saath ke kaam ko rokti hai; CRDT ka maqsad hi bina lock merge hai."
+    ]
+   },
+   "teaser": {
+    "text": "Saath likhna aasaan hua. Ab ek timeline jahan har second naye posts aate hain aur kuch accounts ke laakhon followers. Feed kaise sambhaloge?",
+    "next": "fsd-10-06"
+   }
+  },
+  {
+   "id": "fsd-10-06",
+   "format": 3,
+   "title": "Timeline jo har refresh pe hanfe",
+   "frame": {
+    "problem": "Bahut logon ki likhi baatein har padhne wale ke liye jaldi aur sthir kaise sajayein?"
+   },
+   "hook": "Kulhad Labs ki Chai Charcha timeline pe log chai aur shehar ki baatein post karte. 80,000 users ho gaye aur home timeline kholna saza ban gaya. Upar se, padhte padhte post neeche khisak jaati. Timeline padhne layak kaise bane?",
+   "beats": {
+    "symptom": "Home timeline load hone mein p95 4.6 second. Padhte waqt naye posts upar judte aur screen 3-4 baar jhatke se khisakti; users galat post pe like daba dete. Raat 9 baje database CPU 92%.",
+    "measure": "Riya ne query plan dekha: har timeline request pe server user ke follow kiye sabhi accounts, average 340, ke latest posts join aur sort karta. Ek din mein 1.2 crore timeline reads aur sirf 2 lakh naye posts. Client har naya post aate hi list ke sabse upar insert karta.",
+    "cause": "Timeline fan-out on read thi: har padhne pe sainkdon accounts ke posts merge aur sort. Read-heavy system mein yahi sabse mehenga raasta tha. Client pe naye posts seedha list mein judte the, toh scroll position aur padhne ki jagah toot jaati.",
+    "analogy": "Akhbaar wala har subah ghar ghar akhbaar pehle se daal deta hai; padhne wala agency jaake har khabar khud nahi jodta. Aur chai pe baithe ho toh naya edition beech mein nahi thopta, darwaze pe rakh ke ghanti bajata hai. Naina di boli: 'Yeh hai **home timeline** ka design: post likhte hi followers ki timelines mein pehle se daalo, aur naye posts ek button ke peeche.'",
+    "fix": "Riya ne **fan-out on write** lagaya: post hote hi uski id har follower ki precomputed timeline list mein, Redis mein. Timeline read ab ek list read. Client pe naye posts **N new posts button** ke peeche batch hote hain, aur feed **virtualized** hai. Timeline p95 4.6 se 0.35 second, DB CPU 92% se 38%, aur jhatke 0.",
+    "tradeoff": "Galti: Bablu bhaiya ke official tapri account ke 3 lakh followers the; unki ek post ka fan-out 11 minute leta aur queue jam ho jaati. Fix: hybrid; bade accounts ke posts read ke waqt merge, baaki fan-out on write. Cost: har post ki copies storage leti hain, aur delete har timeline se hatana padta hai."
+   },
+   "pause": "Reads posts se 60 guna zyada hain, aur har read poora hisaab dobara karta hai. Timeline ka kaam kab aur kahan karogi?",
+   "scoreboard": [
+    [
+     "Timeline p95",
+     "4.6 s",
+     "0.35 s"
+    ],
+    [
+     "DB CPU at peak",
+     "92%",
+     "38%"
+    ],
+    [
+     "Feed jumps while reading",
+     "3-4",
+     "0"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "u",
+       "Reader",
+       "client"
+      ],
+      [
+       "t",
+       "Timeline API",
+       "compute"
+      ],
+      [
+       "j",
+       "Join 340 accounts",
+       "warn"
+      ],
+      [
+       "d",
+       "Posts DB",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "u",
+       "t"
+      ],
+      [
+       "t",
+       "j"
+      ],
+      [
+       "j",
+       "d"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "w",
+       "New post",
+       "client"
+      ],
+      [
+       "f",
+       "Fan-out worker",
+       "queue"
+      ],
+      [
+       "r",
+       "Timeline lists (Redis)",
+       "data"
+      ],
+      [
+       "u",
+       "Reader + new-posts pill",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "w",
+       "f"
+      ],
+      [
+       "f",
+       "r"
+      ],
+      [
+       "r",
+       "u"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Ghar pe pehle se akhbaar",
+     "Fan-out on write",
+     "Likhte waqt followers ki timelines bharo"
+    ],
+    [
+     "Agency jaake khud jodna",
+     "Fan-out on read",
+     "Har read pe merge aur sort"
+    ],
+    [
+     "Darwaze pe ghanti",
+     "New posts button",
+     "Naye posts batch, scroll nahi hilta"
+    ],
+    [
+     "Bahut bada mohalla",
+     "Hybrid fan-out",
+     "Bade accounts read ke waqt merge"
+    ]
+   ],
+   "limits": "Akhbaar wala ek hi akhbaar sabko deta hai; timeline har follower ki alag list hai, toh ek post ki laakhon copies aur unka delete bhi laakhon jagah.",
+   "takeaway": "Home timeline: fan-out on write se reads saste, bade accounts ke liye hybrid, aur client pe naye posts button ke peeche taaki scroll na hile.",
+   "check": {
+    "q": "Ek account ke 3 lakh followers hain. Uski posts timelines mein kaise aayein?",
+    "options": [
+     "Har follower ki list mein turant likho, sabki tarah",
+     "Read ke waqt merge karo, baaki ke liye fan-out",
+     "Uski posts sirf uske profile page pe dikhao"
+    ],
+    "answer": 1,
+    "why": "Bade accounts ka write fan-out bahut mehenga hai; read ke waqt unke posts jodna sasta padta hai, baaki sab precomputed.",
+    "whyNot": [
+     "3 lakh lists mein likhna minutes leta hai aur queue jam karta hai.",
+     "",
+     "Followers ko timeline mein posts chahiye; profile tak simit karna product todta hai."
+    ]
+   },
+   "teaser": {
+    "text": "Timeline sthir hui. Ab search box: har keystroke pe suggestions, aur purana jawab naye ke upar na aaye. Kaise?",
+    "next": "fsd-10-07"
+   }
+  },
+  {
+   "id": "fsd-10-07",
+   "format": 3,
+   "title": "Likha masala, dikhi malai",
+   "frame": {
+    "problem": "Har akshar pe jawab mangayein, toh dikhne wala jawab hamesha taaza aur tez kaise rahe?"
+   },
+   "hook": "Kulhad Labs ke search box mein Riya ne masala chai type kiya. Suggestions mein pehle sahi list aayi, phir achanak mango lassi aur malai aa gaye. Users enter dabate aur galat cheez khulti. Jawab aaye toh sahi the, phir galat kaise ho gaye?",
+   "beats": {
+    "symptom": "Galat result khulne ki 1,700 complaints ek mahine mein. Suggestions kabhi 1.8 second baad aate. Peak pe search API pe 2,400 requests per second, aur 30% timeouts.",
+    "measure": "Riya ne network tab mein ek query gini: masala chai ke 11 characters pe 11 requests, sab chalti rahi. ma wali request 640 ms mein aayi, masala wali 210 ms mein; purani der se aake nayi ko overwrite kar gayi. Top 500 prefixes 70% traffic the, phir bhi har baar backend tak.",
+    "cause": "Client har keystroke pe request bhejta aur jo bhi response aakhri pahunche use render karta. Network pe responses order mein nahi aate, toh purane prefix ka dheema jawab naye ke upar likh jaata. Popular prefixes ka koi cache nahi tha, toh backend pe bekaar bojh.",
+    "analogy": "Raju ko ek customer ne order badal badal ke bola: cutting, nahi adrak, nahi masala. Raju purane order ki parchi faad deta hai aur sirf aakhri banata hai. Aur roz ke popular order pehle se tayyar rakhta hai. Naina di boli: 'Yeh hai **search typeahead** ka design: thoda ruko, purani request cancel karo, sirf latest dikhao, popular prefixes cache.'",
+    "fix": "Riya ne 150 ms ka **debounce** lagaya, aur har nayi query pe pichhli request **AbortController** se cancel; jawab tabhi dikhta hai jab woh latest query ka ho. Top prefixes edge aur browser memory mein **cached**. Ek query pe 11 se 3 requests, galat suggestions ki complaints 1,700 se 12, suggestion time 1.8 se 0.25 second, aur backend load 2,400 se 700 RPS.",
+    "tradeoff": "Galti: Riya ne pehle debounce 600 ms rakha; search sust lagne laga aur log type karke ruk ke intezaar karte. Fix: 150 ms, aur pehla akshar turant cached prefix se. Aggressive prefetch bhi backend load badhata hai, aur private queries cache ya logs mein leak ho sakti hain; unhe cache mat karo."
+   },
+   "pause": "Har akshar pe request jaati hai, sab zinda rehti hain, aur jo aakhri pahunche wahi dikh jaati hai. Suggestion box kaise banaogi?",
+   "scoreboard": [
+    [
+     "Requests per query",
+     "11",
+     "3"
+    ],
+    [
+     "Wrong-suggestion complaints",
+     "1,700",
+     "12"
+    ],
+    [
+     "Suggestion time",
+     "1.8 s",
+     "0.25 s"
+    ],
+    [
+     "Backend load",
+     "2,400 RPS",
+     "700 RPS"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "k",
+       "Every keystroke",
+       "client"
+      ],
+      [
+       "r",
+       "11 live requests",
+       "warn"
+      ],
+      [
+       "b",
+       "Search backend",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "k",
+       "r"
+      ],
+      [
+       "r",
+       "b"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "k",
+       "Keystrokes",
+       "client"
+      ],
+      [
+       "d",
+       "Debounce + abort",
+       "security"
+      ],
+      [
+       "c",
+       "Prefix cache",
+       "data"
+      ],
+      [
+       "b",
+       "Search backend",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "k",
+       "d"
+      ],
+      [
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Purani parchi faadna",
+     "Request cancellation",
+     "Pichhli request abort, sirf latest dikhe"
+    ],
+    [
+     "Customer ke ruk jaane tak",
+     "Debounce",
+     "Typing rukne pe hi request"
+    ],
+    [
+     "Popular order tayyar",
+     "Prefix cache",
+     "Aam prefixes ka jawab pehle se"
+    ],
+    [
+     "Bahut der rukna",
+     "Over-long debounce",
+     "Search sust lagta hai"
+    ]
+   ],
+   "limits": "Raju parchi faad de toh kaam ruk jaata hai; abort ki gayi request kabhi server pe chalti rehti hai, isliye client ko response ko query se milana padta hai.",
+   "takeaway": "Search typeahead: chhota debounce, purani request cancel, sirf latest query ka jawab dikhao, aur popular prefixes cache karo; private queries cache mat karo.",
+   "check": {
+    "q": "Purani query ka dheema jawab nayi query ke suggestions ko overwrite karta hai. Fix?",
+    "options": [
+     "Debounce 2 second kar do taaki requests kam jaayen",
+     "Pichhli request cancel karo, sirf latest dikhao",
+     "Server tez karo taaki sab jawab order mein aayen"
+    ],
+    "answer": 1,
+    "why": "Cancel karne aur latest query se milane se dheema purana jawab screen tak nahi pahunchta.",
+    "whyNot": [
+     "Lamba debounce search ko sust banata hai aur order ki samasya phir bhi reh sakti hai.",
+     "",
+     "Tez server bhi network pe order ki guarantee nahi deta."
+    ]
+   },
+   "teaser": {
+    "text": "Search taaza hua. Ab Kulhad Labs ka store: product page tez aur search mein dikhe, par stock aur daam bhi sahi. Dono ek saath?",
+    "next": "fsd-10-08"
+   }
+  },
+  {
+   "id": "fsd-10-08",
+   "format": 3,
+   "title": "Shared link jo filter bhool jaaye",
+   "frame": {
+    "problem": "Bechne wali site khoj mein dikhe, tez khule, aur chuni hui list doosron ko bheji ja sake, kaise?"
+   },
+   "hook": "Kulhad Labs ne chai patti aur kulhad bechne ka store khola. Bablu bhaiya ne doston ko Assam patti, 500 g se kam wali list ka link bheja. Doston ko khula poora store, bina filter. Upar se product page bhi der se khulta. Store kahan chook raha tha?",
+   "beats": {
+    "symptom": "Product page ka LCP mobile pe 4.9 second. Search engines se aane wala traffic sirf 3% tha. Shared links pe 38% log link galat hai bol ke chale jaate.",
+    "measure": "Riya ne page source dekha: product page ka HTML ek khaali div, naam aur daam JavaScript ke baad aate. Filters sirf React state mein the, aur address bar hamesha /shop hi dikhata. Product API ka jawab 620 ms, aur usse pehle 1.1 MB bundle.",
+    "cause": "Poora store client-rendered tha, toh crawler aur pehla paint dono JavaScript aur API ke intezaar mein. Filter aur sort state component memory mein thi, address mein nahi, toh link, back button aur refresh sab woh state kho dete.",
+    "analogy": "Bazaar ki dukaan ke bahar shoe-case mein saamaan pehle se saja hota hai; har raahgir ke liye andar se nikaalna nahi padta. Aur kisi ko teesri gali, neeli dukaan, upar wala shelf bata do toh wahi jagah mil jaati hai. Naina di boli: 'Yeh hai **e-commerce frontend** ka design: product pages static ya server-rendered, filters URL mein, aur cart-checkout dynamic.'",
+    "fix": "Riya ne product pages **static generation** se banaye, har 5 minute **revalidate**. Filters aur sort **URL query params** mein: /shop?type=assam&max=500. Cart aur checkout client-side dynamic rahe. LCP 4.9 se 1.4 second, search traffic 3% se 21%, aur shared link pe chhod ke jaane wale 38% se 4%.",
+    "tradeoff": "Galti: Bablu bhaiya ne patti ka daam ₹240 se ₹280 kiya, par cached page 5 minute tak purana daam dikhata raha, aur checkout ne bhi page wala daam charge kar diya. Fix: checkout pe server daam aur stock dobara check kare, badla ho toh user ko dikhaye. Cost: cached pages pe purana daam ya stock dikh sakta hai."
+   },
+   "pause": "Page ka content JavaScript ke baad aata hai aur chuni hui list ka koi pata link mein nahi. Store ke pages kaise banaogi?",
+   "scoreboard": [
+    [
+     "Product page LCP",
+     "4.9 s",
+     "1.4 s"
+    ],
+    [
+     "Traffic from search",
+     "3%",
+     "21%"
+    ],
+    [
+     "Drop-off on shared links",
+     "38%",
+     "4%"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "b",
+       "Browser",
+       "client"
+      ],
+      [
+       "j",
+       "1.1 MB bundle",
+       "warn"
+      ],
+      [
+       "s",
+       "Filters in memory",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "j"
+      ],
+      [
+       "j",
+       "s"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "b",
+       "Browser",
+       "client"
+      ],
+      [
+       "p",
+       "Static product pages",
+       "edge"
+      ],
+      [
+       "u",
+       "Filters in URL",
+       "client"
+      ],
+      [
+       "c",
+       "Checkout re-validates",
+       "security"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "p"
+      ],
+      [
+       "b",
+       "u"
+      ],
+      [
+       "u",
+       "c"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Saja hua shoe-case",
+     "Static generation",
+     "Product page ka HTML pehle se bana"
+    ],
+    [
+     "Gali aur shelf ka pata",
+     "URL state",
+     "Filters link mein, share aur back pe bache"
+    ],
+    [
+     "Galle pe daam dobara",
+     "Server re-validation",
+     "Checkout pe daam aur stock phir check"
+    ],
+    [
+     "Purana daam ka tag",
+     "Stale cache",
+     "Cached page pe purana daam"
+    ]
+   ],
+   "limits": "Shoe-case ka daam dukaandaar haath se badal deta hai; static page agle revalidate tak purana rehta hai, isliye checkout ko kabhi page ke daam pe bharosa nahi karna chahiye.",
+   "takeaway": "E-commerce frontend: product pages static ya server-rendered, filters URL mein, cart aur checkout dynamic, aur charge se pehle server pe daam aur stock dobara check.",
+   "check": {
+    "q": "Cached product page purana daam dikhata hai. Checkout pe kya hona chahiye?",
+    "options": [
+     "Page wala daam hi charge karo, user ne wahi dekha",
+     "Server daam aur stock phir check kare, tab charge",
+     "Product pages ki caching hamesha ke liye band karo"
+    ],
+    "answer": 1,
+    "why": "Cache purana ho sakta hai; charge se pehle server pe re-validation hi sahi daam aur stock pakka karta hai.",
+    "whyNot": [
+     "Page ka daam stale ho sakta hai; galat charge hoga.",
+     "",
+     "Caching band karne se LCP aur SEO dono bigdenge; checkout check kaafi hai."
+    ]
+   },
+   "teaser": {
+    "text": "Store chal pada. Ab customers aur Bablu bhaiya ke beech chat: message pahuncha ya nahi, do baar toh nahi gaya? Kaise pata chale?",
+    "next": "fsd-10-09"
+   }
+  },
+  {
+   "id": "fsd-10-09",
+   "format": 3,
+   "title": "Ek haan, teen orders",
+   "frame": {
+    "problem": "Kamzor network pe bheji baat na khoye, na dohraye, aur bhejne wale ko pata rahe, kaise?"
+   },
+   "hook": "Kulhad Labs ke order chat mein ek customer ne Bablu bhaiya ko likha: haan, 20 kulhad bhej do. Network atka, usne teen baar send dabaya. Teen messages gaye, teen orders bane. Aur kabhi message gayab, na bheja dikhe na mila. Chat pe bharosa kaise ho?",
+   "beats": {
+    "symptom": "Ek mahine mein 140 duplicate orders chat se bane. 60 shikayatein ki message bheja par doosre ko nahi mila. Bhejne wale ko koi status nahi dikhta, bas message list mein aa jaata.",
+    "measure": "Riya ne server logs aur socket events milaye: retry pe har baar server naya message id banata, isliye duplicates. Socket reconnect ke beech jo 2-8 second jaate, us dauraan bheje messages client ke paas hi kho jaate; koi queue nahi. Reconnect pe client sirf naye messages sunta, chhoote hue nahi mangata.",
+    "cause": "Message ki pehchaan server banata tha, toh client ka retry server ke liye naya message tha. Offline ya reconnect ke dauraan bheje messages kahin store nahi hote the. Aur reconnect pe aakhri mile message ki position se catch-up nahi hota, toh beech ke messages chhoot jaate.",
+    "analogy": "Courier wala har parcel pe tracking number lagata hai. Do baar same number aaye toh godown ek hi parcel maanta hai. Parcel ka status bhi dikhta hai: booked, raaste mein, delivered. Naina di boli: 'Yeh hai **reliable chat** ka design: client ka diya message id, optimistic send, delivery status, aur reconnect pe catch-up.'",
+    "fix": "Riya ne har message pe client mein **client-generated id** lagaya; server usi id pe **idempotent** insert karta hai, toh retry duplicate nahi banata. Message turant **optimistic** dikhta hai, pending ghadi ke saath, phir sent aur delivered ticks. Offline messages local **outbox** mein, reconnect pe bheje jaate hain, aur client last sequence se catch-up mangata hai. Duplicate orders 140 se 0, khoye messages 60 se 2.",
+    "tradeoff": "Galti: pending message pe koi timeout nahi tha; server ne reject kiya toh bhi ghadi ghoomti rahi, aur user samjha bheja gaya. Fix: failed, tap to retry state dikhao. Cost: pending, failed aur retried states UI mein saaf dikhne chahiye, aur ordering ke liye ids aur sequence sambhalna padta hai."
+   },
+   "pause": "Dobara bhejna naya order bana deta hai, beech mein bheja kuch kho jaata hai, aur bhejne wala andhere mein hai. Poora flow kaise banaogi?",
+   "scoreboard": [
+    [
+     "Duplicate orders per month",
+     "140",
+     "0"
+    ],
+    [
+     "Lost-message complaints",
+     "60",
+     "2"
+    ],
+    [
+     "Send status shown",
+     "None",
+     "Pending → sent → delivered"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "c",
+       "Client retry",
+       "client"
+      ],
+      [
+       "s",
+       "Server new id each time",
+       "warn"
+      ],
+      [
+       "d",
+       "Duplicates",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "c",
+       "s"
+      ],
+      [
+       "s",
+       "d"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "c",
+       "Client id + outbox",
+       "client"
+      ],
+      [
+       "w",
+       "WebSocket",
+       "edge"
+      ],
+      [
+       "s",
+       "Idempotent insert",
+       "compute"
+      ],
+      [
+       "q",
+       "Catch-up by sequence",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "c",
+       "w"
+      ],
+      [
+       "w",
+       "s"
+      ],
+      [
+       "s",
+       "q"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Tracking number",
+     "Client-generated id",
+     "Retry pe bhi same pehchaan"
+    ],
+    [
+     "Godown ek hi maanta",
+     "Idempotent insert",
+     "Same id do baar aaye toh ek hi save"
+    ],
+    [
+     "Booked, raaste mein, delivered",
+     "Delivery status",
+     "Pending, sent, delivered ticks"
+    ],
+    [
+     "Rakha hua parcel",
+     "Outbox",
+     "Offline messages baad mein bhejna"
+    ]
+   ],
+   "limits": "Courier ka parcel ek hi hota hai; chat mein ek message kai devices pe jaata hai, toh har device ka delivered aur read status alag sambhalna padta hai.",
+   "takeaway": "Reliable chat: client-generated id se idempotent send, optimistic message with pending, sent aur delivered status, offline outbox, aur reconnect pe sequence se catch-up.",
+   "check": {
+    "q": "Network atakne pe user ne send teen baar dabaya. Duplicate kaise rokein?",
+    "options": [
+     "Send button ko 10 second ke liye disable kar do",
+     "Client id bhejo, server us id pe ek hi baar save kare",
+     "Server har retry ko alag naya message maan le"
+    ],
+    "answer": 1,
+    "why": "Same client id pe idempotent insert retry ko pehchaan leta hai aur ek hi message rakhta hai.",
+    "whyNot": [
+     "Button disable karna network retry ya reconnect duplicates nahi rokta.",
+     "",
+     "Yahi purana tarika tha jisse teen orders bane."
+    ]
+   },
+   "teaser": {
+    "text": "Chat pakka hua. Par ab har order update, offer aur reply pe popup; users ne notifications band kar diye. Kitna batana sahi hai?",
+    "next": "fsd-10-10"
+   }
+  },
+  {
+   "id": "fsd-10-10",
+   "format": 3,
+   "title": "Ek ghante mein 47 popup",
+   "frame": {
+    "problem": "Logon ko zaroori baat batani ho bina unhe pareshaan kiye, toh kitna aur kaise batayein?"
+   },
+   "hook": "Kulhad Labs ne notifications launch kiye: order update, offer, chat reply, sabke liye popup. Ek hafte mein 31% users ne notifications band kar diye, kuch ne app hi hata diya. Zaroori order ready bhi ab koi nahi dekhta. Itna ulta kaise pada?",
+   "beats": {
+    "symptom": "Ek user ko ek ghante mein 47 toasts mile, zyada tar kisi ne aapki post like ki. Order ready ka open rate 64% se 22% gira. Toast band ho jaaye toh woh baat dobara kahin nahi milti.",
+    "measure": "Riya ne event stream gina: har like, reply aur offer ek alag toast tha, koi grouping nahi. Ek lokpriya post pe 5 minute mein 120 likes matlab 120 popups. Browser push permission page load pe hi maangi jaati thi, aur 71% ne block dabaya. Padha ya nahi, yeh kahin save nahi hota tha.",
+    "cause": "Har backend event seedha ek toast ban jaata tha: na priority, na grouping, na rate limit. Koi durable jagah nahi thi, toh toast chhoota toh baat gayi. Aur push permission bina context ke maangne se zyada log block karte, jo baad mein wapas lena mushkil.",
+    "analogy": "Society ka watchman har courier pe ghanti nahi bajata. Chhote parcel register mein likh deta hai, shaam ko ek baar batata hai: aapke 5 parcel aaye. Sirf doodh wala ya emergency ho toh turant interphone. Naina di boli: 'Yeh hai **notification system** ka design: durable inbox, sirf zaroori cheez ke liye toast, aur milte julte events ka aggregation.'",
+    "fix": "Riya ne ek **in-app inbox** banaya jismein har notification read state ke saath save hota hai. Sirf high priority cheezein, jaise order ready, **priority routing** se turant toast aur push. Likes aur replies **aggregated**: Bablu bhaiya aur 119 logon ne like kiya. Ek ghante mein max 3 toasts. Push permission pehle order ke baad, context ke saath. Toasts 47 se 3, order ready open rate 22% se 69%, block 71% se 18%.",
+    "tradeoff": "Galti: aggregation window 30 minute rakh di; chat reply bhi aadha ghanta der se aane laga. Fix: grouping sirf low priority events pe, chat aur order turant. Cost: inbox ke liye storage aur sync, aur push har platform pe alag tarah chalta hai."
+   },
+   "pause": "Har event ek popup hai, kuch bhi baad mein mil nahi sakta, aur permission bina wajah maangi jaati hai. Batane ka system kaise banaogi?",
+   "scoreboard": [
+    [
+     "Toasts per hour (heavy user)",
+     "47",
+     "3"
+    ],
+    [
+     "Order-ready open rate",
+     "22%",
+     "69%"
+    ],
+    [
+     "Push permission blocked",
+     "71%",
+     "18%"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "e",
+       "Every event",
+       "compute"
+      ],
+      [
+       "t",
+       "Toast each time",
+       "warn"
+      ],
+      [
+       "u",
+       "User mutes all",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "e",
+       "t"
+      ],
+      [
+       "t",
+       "u"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "e",
+       "Events",
+       "compute"
+      ],
+      [
+       "g",
+       "Priority + grouping",
+       "queue"
+      ],
+      [
+       "i",
+       "In-app inbox",
+       "data"
+      ],
+      [
+       "t",
+       "Toast (urgent only)",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "e",
+       "g"
+      ],
+      [
+       "g",
+       "i"
+      ],
+      [
+       "g",
+       "t"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Watchman ka register",
+     "In-app inbox",
+     "Har notification read state ke saath save"
+    ],
+    [
+     "Shaam ko 5 parcel",
+     "Aggregation",
+     "Milte julte events ek message mein"
+    ],
+    [
+     "Emergency pe interphone",
+     "Priority toast",
+     "Sirf zaroori cheez turant"
+    ],
+    [
+     "Pehle poochna, phir ghanti",
+     "Permission UX",
+     "Push permission context ke saath maango"
+    ]
+   ],
+   "limits": "Watchman jaanta hai kaun sa parcel zaroori hai; system ko priority khud tay karni padti hai, aur galat priority se zaroori baat bhi group mein chhup sakti hai.",
+   "takeaway": "Notification system: read state wala durable inbox, sirf urgent cheez pe toast, low priority events ka aggregation, rate limits, aur soch ke maangi push permission.",
+   "check": {
+    "q": "Ek post pe 5 minute mein 120 likes aaye. User ko kya dikhana sahi hai?",
+    "options": [
+     "120 alag toasts, taaki koi like na chhoote",
+     "Inbox mein ek grouped notification",
+     "Har like pe ek push notification bhejo"
+    ],
+    "answer": 1,
+    "why": "Aggregation ek baat ko ek message mein kehta hai; inbox mein woh baad mein bhi milta hai, shor nahi hota.",
+    "whyNot": [
+     "120 popups shor hain; isi se users ne notifications band kiye.",
+     "",
+     "Har like pe push aur bhi pareshaan karta hai aur block badhata hai."
+    ]
+   },
+   "teaser": {
+    "text": "Notifications shaant hue. Ab ek live dashboard jahan har second orders ka graph badalta hai. Browser hanfe bina kaise?",
+    "next": "fsd-10-11"
+   }
+  },
+  {
+   "id": "fsd-10-11",
+   "format": 3,
+   "title": "Graph jo browser jama de",
+   "frame": {
+    "problem": "Tez badalte numbers browser mein taaza aur smooth dikhane hon, toh data kaise laayein aur banayein?"
+   },
+   "hook": "Kulhad Labs ke ops room mein ek TV pe live orders dashboard chalta hai. Diwali ki shaam traffic badha aur dashboard atakne laga: numbers purane, graph jhatke kha raha. Naina di ne poocha, abhi kitne orders? Kisi ko pata nahi. Kyun?",
+   "beats": {
+    "symptom": "Dashboard ke numbers 30 second tak peeche. Graph har update pe 400 ms jam jaata, tab switch bhi atak ke hota. TV wale laptop ka fan full, aur do ghante baad tab crash.",
+    "measure": "Riya ne profiler chalaya: har 2 second polling, har response mein pichhle ek ghante ka poora data, 1.4 MB. Chart SVG mein har point ek DOM node: 54,000 nodes. Har update pe poora chart dobara bana, main thread pe long task 380 ms. Memory 1.9 GB tak gayi.",
+    "cause": "Tez polling har baar poora time range mangata tha, toh network aur parsing ka bojh har baar same. Chart har raw point ko SVG node banake poora tree dobara render karta; main thread long tasks mein phansa. Server se aate data aur render ki speed mein koi tal-mel nahi tha.",
+    "analogy": "Cricket ka scoreboard wala har ball pe poora scorecard dobara nahi likhta; sirf naya run jodta hai. Aur stadium screen pe har ball ka video nahi, over ka summary aata hai. Naina di boli: 'Yeh hai **real-time dashboard** ka design: sirf naye updates stream karo, data screen ke hisaab se aggregate karo, aur canvas pe draw.'",
+    "fix": "Riya ne polling hata ke **SSE** stream lagaya: server har second sirf naye aggregates bhejta hai, 2 KB. Client updates ko **requestAnimationFrame** ke saath batch karta hai, ek frame mein ek draw. Ek ghante ke liye 10-second **buckets**, 360 points, aur chart **canvas** pe. Long task 380 se 12 ms, data lag 30 se 1 second, memory 1.9 GB se 180 MB.",
+    "tradeoff": "Galti: tab background mein gaya toh bhi events jama hote rahe, aur wapas aane pe ek saath 3,000 updates draw hue. Fix: hidden tab mein sirf latest state rakho. Cost: streams ke liye persistent connections aur reconnect logic; kam badalne wale data ke liye simple polling hi theek aur cache-friendly hai."
+   },
+   "pause": "Har baar poora ghanta dobara aata hai aur har point alag element ban ke banta hai. Dashboard ka data flow aur drawing kaise badlogi?",
+   "scoreboard": [
+    [
+     "Data lag",
+     "30 s",
+     "1 s"
+    ],
+    [
+     "Main-thread long task",
+     "380 ms",
+     "12 ms"
+    ],
+    [
+     "Memory",
+     "1.9 GB",
+     "180 MB"
+    ],
+    [
+     "Points drawn per hour",
+     "54,000",
+     "360"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "p",
+       "Poll every 2 s",
+       "warn"
+      ],
+      [
+       "a",
+       "Full hour: 1.4 MB",
+       "compute"
+      ],
+      [
+       "s",
+       "54k SVG nodes",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "p",
+       "a"
+      ],
+      [
+       "a",
+       "s"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "e",
+       "SSE: new aggregates",
+       "edge"
+      ],
+      [
+       "b",
+       "rAF batching",
+       "compute"
+      ],
+      [
+       "g",
+       "10 s buckets",
+       "data"
+      ],
+      [
+       "c",
+       "Canvas chart",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "e",
+       "b"
+      ],
+      [
+       "b",
+       "g"
+      ],
+      [
+       "g",
+       "c"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Sirf naya run jodna",
+     "Streaming deltas",
+     "Poora data nahi, sirf naye updates"
+    ],
+    [
+     "Over ka summary",
+     "Aggregation / buckets",
+     "Screen jitne points hi"
+    ],
+    [
+     "Board pe chalk",
+     "Canvas",
+     "Hazaron DOM nodes ki jagah ek surface"
+    ],
+    [
+     "Ek over mein ek update",
+     "rAF batching",
+     "Ek frame mein ek draw"
+    ]
+   ],
+   "limits": "Scoreboard wala kabhi peeche nahi chhoot-ta; stream mein client dheema ho toh updates jama hote hain, isliye backpressure ya latest-only rakhna padta hai.",
+   "takeaway": "Real-time dashboard: polling, SSE ya WebSocket soch ke chuno, sirf naye updates bhejo, screen jitna aggregate karo, aur canvas pe batch mein draw.",
+   "check": {
+    "q": "Chart ke 54,000 SVG points main thread jama dete hain. Pehla kadam?",
+    "options": [
+     "Polling ko 2 se ghata ke 1 second karo",
+     "Har point ko alag React component bana do",
+     "Time buckets mein aggregate karke canvas pe draw"
+    ],
+    "answer": 2,
+    "why": "Aggregation points ko screen jitna karta hai aur canvas hazaron DOM nodes ka bojh hata deta hai.",
+    "whyNot": [
+     "Tez polling bojh aur badhata hai; drawing ki samasya wahi rehti hai.",
+     "Har point ka component aur zyada DOM aur render kaam hai.",
+     ""
+    ]
+   },
+   "teaser": {
+    "text": "Dashboard smooth hua. Ab Kulhad TV ke videos: kabhi tez network, kabhi tunnel mein train. Video atke bina kaise chale?",
+    "next": "fsd-10-12"
+   }
+  },
+  {
+   "id": "fsd-10-12",
+   "format": 3,
+   "title": "Tunnel ke baad ruki recipe",
+   "frame": {
+    "problem": "Badalti network speed pe video bina ruke kaise chale, aur kitna ruka yeh kaise naapein?"
+   },
+   "hook": "Kulhad Labs ke cooking videos log local train mein dekhte. Har tunnel ke baad video ruk jaata, ghoomta chakkar, aur adrak kab daalni hai wala hissa chhoot jaata. Wi-Fi pe sab theek. Network badle toh video kyun atke?",
+   "beats": {
+    "symptom": "Mobile users ke liye har 10 minute ki video mein average 6 baar buffering. 41% log video beech mein chhod dete. Comments mein video atakta hai sabse aam shikayat.",
+    "measure": "Riya ne player events aur server logs dekhe: har video ek hi 1080p MP4 file thi, 8 Mbps bitrate. Train mein connection 0.8 se 3 Mbps ke beech jhoolta. Player poori file progressive download karta, quality badalne ka koi raasta nahi. Rebuffering ka koi metric record hi nahi hota tha.",
+    "cause": "8 Mbps ki ek file ko 2 Mbps ke connection pe chalana matlab buffer baar baar khaali hona. Single file mein network girne pe kam quality pe aane ka raasta nahi tha. Aur startup time ya rebuffer metrics ke bina team ko pata hi nahi tha ki haalat kitni buri hai.",
+    "analogy": "Paani ki tanki se teen size ke paip nikalte hain. Pressure kam ho toh patla paip khol do; paani rukega nahi, bas dhaar patli. Pressure aaye toh mota paip. Naina di boli: 'Yeh hai **adaptive bitrate streaming**: video kai qualities mein chhote tukdon mein, aur player network dekh ke har tukde ki quality chunta hai.'",
+    "fix": "Riya ne packager se har video ki **HLS ladder** banayi: 240p, 480p, 720p, 1080p, 4 second ke **segments**, sab CDN pe cache. Player ka **ABR** har segment pe bandwidth aur buffer dekh ke quality chunta hai. Startup time, rebuffer ratio aur quality switches ka **playback analytics**. Buffering 6 se 0.4 baar per video, adhoori videos 41% se 17%.",
+    "tradeoff": "Galti: 240p wali rung ladder se hata di, socha itni kharab quality kaun dekhega, aur tunnel mein buffering laut aayi. Fix: sabse dheeme network ke liye low rung rakho. Cost: packager, zyada storage, zyada segments aur smart player; ek single high-quality file simple hai par kamzor devices aur network pe fail hoti hai."
+   },
+   "pause": "Ek hi bhaari file hai aur network uski aadhi speed bhi nahi deta. Video pahunchane ka tarika kaise badlogi taaki dekhna na ruke?",
+   "scoreboard": [
+    [
+     "Buffering events per video",
+     "6",
+     "0.4"
+    ],
+    [
+     "Videos abandoned midway",
+     "41%",
+     "17%"
+    ],
+    [
+     "Quality levels",
+     "1 (1080p)",
+     "4 (240p-1080p)"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "f",
+       "One 8 Mbps MP4",
+       "warn"
+      ],
+      [
+       "n",
+       "0.8-3 Mbps network",
+       "warn"
+      ],
+      [
+       "p",
+       "Player stalls",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "f",
+       "n"
+      ],
+      [
+       "n",
+       "p"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "k",
+       "Packager",
+       "compute"
+      ],
+      [
+       "c",
+       "CDN segments (4 rungs)",
+       "edge"
+      ],
+      [
+       "a",
+       "ABR player",
+       "client"
+      ],
+      [
+       "m",
+       "Playback analytics",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "k",
+       "c"
+      ],
+      [
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "m"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Teen size ke paip",
+     "Bitrate ladder",
+     "Ek video ki kai qualities"
+    ],
+    [
+     "Patla paip kholna",
+     "ABR switch",
+     "Network gire toh kam bitrate segment"
+    ],
+    [
+     "Paani ke tukde",
+     "Segments",
+     "Chhote hisse jo CDN pe cache hote hain"
+    ],
+    [
+     "Meter dekhna",
+     "Playback analytics",
+     "Startup, rebuffer aur switches naapna"
+    ]
+   ],
+   "limits": "Paip badalna turant hota hai; ABR agle segment pe hi quality badal paata hai, toh achanak girte network pe buffer ka thoda sahara chahiye.",
+   "takeaway": "Video platform: kai bitrates mein segments CDN pe, ABR player network dekh ke quality chune, aur startup aur rebuffering naapo; low rung kabhi mat hatao.",
+   "check": {
+    "q": "ABR player network girne pe kya karta hai?",
+    "options": [
+     "Agle segments kam bitrate wali quality se leta hai",
+     "Poori video file dobara low quality mein mangata hai",
+     "Network wapas aane tak playback rok ke rakhta hai"
+    ],
+    "answer": 0,
+    "why": "ABR har segment pe quality chunta hai, toh network girte hi agle segments halki quality ke aate hain aur playback chalta rehta hai.",
+    "whyNot": [
+     "",
+     "ABR poori file nahi, sirf agle segments badalta hai.",
+     "Rokna hi buffering hai; ABR ka kaam use bachana hai."
+    ]
+   },
+   "teaser": {
+    "text": "Video ab nahi atakta. Par Bablu bhaiya ne 2 GB ki recipe video upload ki aur 90% pe network gaya. Sab shuru se? Kaise bachein?",
+    "next": "fsd-10-13"
+   }
+  },
+  {
+   "id": "fsd-10-13",
+   "format": 3,
+   "title": "98% pe toota upload",
+   "frame": {
+    "problem": "Bhaari file kamzor network pe bhejni ho, toh beech mein rukne pe mehnat kaise bache?"
+   },
+   "hook": "Bablu bhaiya ne apni Diwali special kadak chai ki 1.8 GB video Kulhad TV pe daali. 40 minute baad 98% pe Wi-Fi gaya. Wapas aaya toh sab zero se shuru. Teen baar yahi hua. Badi file ko bina dobara shuru kiye kaise bhejein?",
+   "beats": {
+    "symptom": "Ek hafte mein 220 video uploads fail, zyada tar 500 MB se badi. Upload ke dauraan baaki page bhi atakta: form mein typing pe lag. Kuch users ne 3 GB ki galat format file bheji jo 30 minute baad server ne reject ki.",
+    "measure": "Riya ne upload code aur server logs dekhe: ek hi POST request mein poori file, app server ke through. App server ka request timeout 15 minute, aur bade uploads aksar usse lambe. Main thread pe file ka hash nikalne mein 9 second ka long task. Type aur size ka koi check browser mein nahi tha.",
+    "cause": "Single POST all-or-nothing hai: koi bhi network blip ya timeout poori transfer bekaar kar deta hai. File app server se guzarti thi, toh uska timeout aur bandwidth bhi rukawat bane. Hashing main thread pe thi, aur validation sirf server pe, toh galat file ka pata der se chalta.",
+    "analogy": "Ghar shift karte waqt saara saamaan ek gathri mein nahi, numbered boxes mein jaata hai. Ek box raaste mein gira toh sirf woh dobara, baaki pahunch chuke. List pe tick lagta hai kaunse pahunche. Naina di boli: 'Yeh hai **resumable upload** ka design: file ke chunks, har chunk alag, aur jo pahunch gaye unhe dobara mat bhejo.'",
+    "fix": "Riya ne file ko 8 MB ke **chunks** mein toda aur **presigned URLs** se seedha object storage pe **multipart upload** kiya. Har chunk ka status save; network jaane pe sirf baaki chunks, **exponential backoff** ke saath retry. Hashing **Web Worker** mein, file ka format aur size browser mein hi jaancha jaata hai. Progress bar chunks se. Fail uploads 220 se 9 per hafte, aur 98% pe toota upload ab sirf bacha 2% bhejta hai.",
+    "tradeoff": "Galti: Riya ne chunk size 256 KB rakha; 1.8 GB file ke 7,000 se zyada requests, aur overhead se upload 30% dheema. Fix: 8 MB chunks, 4 parallel. Cost: client aur server dono pe zyada protocol kaam, aur adhoore multipart uploads ki safai bhi; chhoti files ke liye single POST simple aur theek hai."
+   },
+   "pause": "Ek request mein poori file, beech mein tooti toh sab gaya, aur page bhi jam. Bhejne ka tarika kaise banaogi?",
+   "scoreboard": [
+    [
+     "Failed uploads per week",
+     "220",
+     "9"
+    ],
+    [
+     "Re-sent after a drop at 98%",
+     "100%",
+     "2%"
+    ],
+    [
+     "Main-thread hashing",
+     "9 s",
+     "0 (worker)"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "b",
+       "Browser",
+       "client"
+      ],
+      [
+       "a",
+       "App server: one POST",
+       "warn"
+      ],
+      [
+       "s",
+       "Storage",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "s"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "b",
+       "Browser",
+       "client"
+      ],
+      [
+       "w",
+       "Web Worker hash",
+       "compute"
+      ],
+      [
+       "p",
+       "Presigned URLs",
+       "security"
+      ],
+      [
+       "s",
+       "Multipart storage",
+       "data"
+      ]
+     ],
+     "edges": [
+      [
+       "b",
+       "w"
+      ],
+      [
+       "b",
+       "p"
+      ],
+      [
+       "p",
+       "s"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Numbered boxes",
+     "Chunks",
+     "File ke chhote, alag bheje hisse"
+    ],
+    [
+     "Sirf gira box dobara",
+     "Resume",
+     "Jo pahunch gaye unhe dobara mat bhejo"
+    ],
+    [
+     "Seedha naye ghar",
+     "Direct-to-storage",
+     "Presigned URL se app server bypass"
+    ],
+    [
+     "Box ka hisaab alag aadmi",
+     "Web Worker",
+     "Hashing main thread se bahar"
+    ]
+   ],
+   "limits": "Boxes ka hisaab list pe hota hai; chunked upload mein client aur storage dono ko chunk status yaad rakhna padta hai, aur adhoore uploads ko saaf bhi karna padta hai.",
+   "takeaway": "File upload: chunked aur resumable, presigned URL se seedha storage pe, backoff ke saath retry, browser mein validation, aur bhaari kaam Web Worker mein.",
+   "check": {
+    "q": "1.8 GB upload 98% pe network jaane se ruka. Resumable design kya karega?",
+    "options": [
+     "Sirf bache hue chunks dobara bhejega",
+     "Poori file shuru se dobara upload karega",
+     "Upload ko fail maan ke file hata dega"
+    ],
+    "answer": 0,
+    "why": "Har chunk ka status save hai, toh network lautne pe sirf baaki chunks jaate hain.",
+    "whyNot": [
+     "",
+     "Shuru se bhejna single POST ka tarika hai, jo isi ne toda tha.",
+     "Resumable design ka maqsad hi hai kaam bachana, hatana nahi."
+    ]
+   },
+   "teaser": {
+    "text": "Uploads pakke hue. Ab Kulhad TV ka feed hazaron videos tak scroll hota hai, aur page dheema padta jaata hai. Anant list halki kaise rahe?",
+    "next": "fsd-10-14"
+   }
+  },
+  {
+   "id": "fsd-10-14",
+   "format": 3,
+   "title": "Back dabaya, phir sabse upar",
+   "frame": {
+    "problem": "Anant feed hazaron items tak jaaye toh bhi halki, sahi aur yaad rakhne wali kaise rahe?"
+   },
+   "hook": "Kulhad TV ke feed mein log neeche scroll karte jaate. Kuch sau videos ke baad phone garam, scroll atakta. Kisi video pe jaake back dabao toh feed phir sabse upar se. Aur kabhi wahi video do baar dikhti. Lambi list itni bhaari aur bhulakkad kyun?",
+   "beats": {
+    "symptom": "800 items ke baad scroll 20 FPS pe aata. Back pe position kho jaati, aur 46% log wapas scroll karne ki jagah app chhod dete. Roz 2,100 reports: same video do baar. Network gaya toh bas ghoomta spinner, koi retry nahi.",
+    "measure": "Riya ne DevTools mein gina: 1,200 cards ke baad DOM mein 58,000 nodes aur memory 740 MB. API offset pagination use karta tha, page number aur size 25; beech mein naye videos judte hi har page ek item khisak jaata, isliye duplicates. Scroll position aur loaded pages kahin save nahi the.",
+    "cause": "Har load hua card DOM mein reh jaata tha, toh layout aur memory items ke saath badhte gaye. Offset pagination page ko position se maangta hai; naye items aate hi woh position badal jaati hai. Aur state component ke saath unmount ho jaati, toh back pe sab dobara.",
+    "analogy": "Railway platform ke board pe saari trains nahi, sirf agli kuch dikhti hain; baaki list control room mein. Aur ticket pe seat number likha hota hai, saatvi seat nahi, toh koi beech mein baith jaaye toh bhi tumhari seat wahi. Naina di boli: 'Yeh hai **infinite scroll feed** ka design: sirf dikhne wale items render, cursor se agla page, aur position yaad.'",
+    "fix": "Riya ne feed **virtualized** kiya: sirf viewport ke aas paas 15 cards DOM mein. API **cursor pagination** pe: after=v_9821 aur limit 25, toh naye items judne pe bhi duplicate nahi. Loaded items aur position cache mein, **scroll restoration** se back pe wahi jagah. Error pe dobara try karo button, aur end pe sab dekh liya. Scroll 20 se 58 FPS, memory 740 se 120 MB, duplicates 2,100 se 0.",
+    "tradeoff": "Galti: video cards ki height alag alag thi par Riya ne fixed height maan li; scroll bar uchhalta aur jump-to-item galat jagah jaata. Fix: measured heights cache karo aur estimate update karo. Cost: virtualization mein height estimation, find-in-page aur screen reader accessibility pe dhyaan dena padta hai."
+   },
+   "pause": "DOM har card ke saath badhta hai, pages khisakte hain, aur back pe sab bhool jaata hai. Feed kaise banaogi?",
+   "scoreboard": [
+    [
+     "Scroll after 800+ items",
+     "20 FPS",
+     "58 FPS"
+    ],
+    [
+     "Memory",
+     "740 MB",
+     "120 MB"
+    ],
+    [
+     "Duplicate-video reports per day",
+     "2,100",
+     "0"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "l",
+       "All cards in DOM",
+       "warn"
+      ],
+      [
+       "o",
+       "Offset pages",
+       "warn"
+      ],
+      [
+       "a",
+       "Feed API",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "l",
+       "o"
+      ],
+      [
+       "o",
+       "a"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "v",
+       "Virtual list (15 cards)",
+       "client"
+      ],
+      [
+       "c",
+       "Cursor pages",
+       "compute"
+      ],
+      [
+       "r",
+       "Scroll restore cache",
+       "data"
+      ],
+      [
+       "a",
+       "Feed API",
+       "compute"
+      ]
+     ],
+     "edges": [
+      [
+       "v",
+       "c"
+      ],
+      [
+       "c",
+       "a"
+      ],
+      [
+       "v",
+       "r"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Board pe agli kuch trains",
+     "Virtualization",
+     "Sirf dikhne wale items DOM mein"
+    ],
+    [
+     "Ticket ka seat number",
+     "Cursor pagination",
+     "Aakhri item ke baad maango, position se nahi"
+    ],
+    [
+     "Wapas apni seat",
+     "Scroll restoration",
+     "Back pe wahi jagah"
+    ],
+    [
+     "Saatvi seat",
+     "Offset pagination",
+     "Naye items se khisakti position"
+    ]
+   ],
+   "limits": "Platform board pe har train ki jagah barabar hoti hai; feed cards ki height alag hoti hai, isliye virtual list ko heights naapni aur andaze sudharne padte hain.",
+   "takeaway": "Infinite scroll: virtualization se DOM chhota, cursor pagination se duplicates nahi, scroll restoration se back pe wahi jagah, aur loading, error, end states saaf.",
+   "check": {
+    "q": "Feed mein naye items judte hi offset pagination duplicates dikhata hai. Fix?",
+    "options": [
+     "Page size 25 se badha ke 100 items kar do",
+     "Cursor pagination: aakhri id ke baad maango",
+     "Har page ke baad client pe poori list refresh karo"
+    ],
+    "answer": 1,
+    "why": "Cursor aakhri dekhe item se aage maangta hai, toh beech mein naye items judne se position nahi khisakti.",
+    "whyNot": [
+     "Bade page se khisakna kam hota hai, khatam nahi; offset wahi rehta hai.",
+     "",
+     "Poori list refresh bhaari hai aur scroll position bhi todta hai."
+    ]
+   },
+   "teaser": {
+    "text": "Feed halka hua. Aakhri kahani: ek board jahan poori team saath draw kare, cursors dikhein, aur der se aane wala bhi sab dekhe. Kaise?",
+    "next": "fsd-10-15"
+   }
+  },
+  {
+   "id": "fsd-10-15",
+   "format": 3,
+   "title": "Der se aao, 40 second ka replay",
+   "frame": {
+    "problem": "Saath mein banti tasveer mein naya aadmi jude, toh use poori tasveer turant kaise mile?"
+   },
+   "hook": "Kulhad Labs ki team naye outlet ka layout ek shared whiteboard pe banati thi. Subah se 6 log draw kar rahe the. Dopahar Naina di board kholti hain, aur screen pe shapes ek ek karke 40 second tak bante rehte. Der se aane wale ke liye itna intezaar kyun?",
+   "beats": {
+    "symptom": "Late join pe board 40 second mein poora hota, aur tab tak draw karna mushkil. 3,000 shapes pe pan aur zoom 15 FPS. Doosron ke cursors 2 second deri se hilte.",
+    "measure": "Riya ne server dekha: board ka koi stored state nahi, sirf operation log, 1,80,000 ops, kyunki har drag ek op tha. Naya client saare ops replay karta, 22 MB download. Cursor positions bhi har mousemove pe isi log mein likhe jaate, kul ops ka 70%. Har frame pe saari shapes dobara draw hoti.",
+    "cause": "State sirf append-only operation log se banti thi, toh late joiner ko shuru se poori history replay karni padti. Ephemeral cursor data durable log mein jaata, log ko teen guna phulaata. Aur rendering har frame pe saari shapes draw karta, chahe screen pe hon ya nahi.",
+    "analogy": "Cricket match der se dekhne aao toh poora replay nahi dekhte; scoreboard dekhte ho, 180 pe 4, phir agli balls live. Aur kaun fielder kahan khada hai, yeh record book mein nahi likhte. Naina di boli: 'Yeh hai **collaborative whiteboard** ka design: CRDT ya op log se sync, late joiners ke liye snapshot plus baad ke ops, aur cursors alag presence channel pe.'",
+    "fix": "Riya ne har 500 ops pe board ka **snapshot** save kiya; naya client snapshot plus uske baad ke ops leta hai. Shapes ek **CRDT** map mein, toh offline edits bhi merge hote hain. Cursors ek alag **presence channel** pe, jo store nahi hota. Canvas pe **viewport culling**: sirf dikhne wali shapes draw. Late join 40 se 1.5 second, download 22 MB se 600 KB, pan-zoom 15 se 60 FPS, cursor deri 2 second se 80 ms.",
+    "tradeoff": "Galti: Riya ne har change pe poora snapshot likhwana shuru kiya; bade board pe har drag 5 MB ka write, aur server ki disk bhar gayi. Fix: snapshot periodic, beech mein op log. Cost: CRDT mein zyada memory aur complexity; central op log simple hai par hamesha server chahiye."
+   },
+   "pause": "Board ki haalat sirf lambi history mein hai, aur cursor bhi usi history mein. Naye aane wale aur roz ke kaam ke liye kya badlogi?",
+   "scoreboard": [
+    [
+     "Late-join load",
+     "40 s",
+     "1.5 s"
+    ],
+    [
+     "Join download",
+     "22 MB",
+     "600 KB"
+    ],
+    [
+     "Pan/zoom",
+     "15 FPS",
+     "60 FPS"
+    ],
+    [
+     "Cursor delay",
+     "2 s",
+     "80 ms"
+    ]
+   ],
+   "diagram": {
+    "before": {
+     "nodes": [
+      [
+       "n",
+       "New client",
+       "client"
+      ],
+      [
+       "l",
+       "Replay 180k ops",
+       "warn"
+      ],
+      [
+       "c",
+       "Cursors in op log",
+       "warn"
+      ]
+     ],
+     "edges": [
+      [
+       "n",
+       "l"
+      ],
+      [
+       "c",
+       "l"
+      ]
+     ]
+    },
+    "after": {
+     "nodes": [
+      [
+       "n",
+       "New client",
+       "client"
+      ],
+      [
+       "s",
+       "Snapshot",
+       "data"
+      ],
+      [
+       "o",
+       "Ops since snapshot",
+       "data"
+      ],
+      [
+       "p",
+       "Presence channel",
+       "edge"
+      ],
+      [
+       "v",
+       "Culled canvas",
+       "client"
+      ]
+     ],
+     "edges": [
+      [
+       "s",
+       "n"
+      ],
+      [
+       "o",
+       "n"
+      ],
+      [
+       "p",
+       "n"
+      ],
+      [
+       "n",
+       "v"
+      ]
+     ]
+    }
+   },
+   "kyaSeekha": [
+    [
+     "Scoreboard dekhna",
+     "Snapshot",
+     "Board ki taaza haalat ek baar mein"
+    ],
+    [
+     "Agli balls live",
+     "Ops since snapshot",
+     "Snapshot ke baad ke badlaav"
+    ],
+    [
+     "Fielder ki jagah",
+     "Presence channel",
+     "Cursors live, store nahi"
+    ],
+    [
+     "Sirf apne stand ka view",
+     "Viewport culling",
+     "Sirf dikhne wali shapes draw"
+    ]
+   ],
+   "limits": "Scoreboard sab dekh lete hain ek jaisa; whiteboard pe offline edits aur alag order mein aaye ops ko merge karna padta hai, jo CRDT ya server ka op log karta hai.",
+   "takeaway": "Collaborative whiteboard: CRDT ya op log se sync, late joiners ko snapshot plus naye ops, cursors alag presence channel pe, aur viewport culling.",
+   "check": {
+    "q": "Late joiner ko board jaldi dikhane ka sahi tareeka kya hai?",
+    "options": [
+     "Shuru se saare operations replay karwao",
+     "Latest snapshot do, phir uske baad ke ops",
+     "Har change pe poore board ka naya snapshot"
+    ],
+    "answer": 1,
+    "why": "Snapshot board ki haalat ek baar mein deta hai aur sirf baad ke ops replay hote hain, toh join tez hota hai.",
+    "whyNot": [
+     "Poori history replay hi 40 second ki deri thi.",
+     "",
+     "Har change pe snapshot bahut bhaara write hai; periodic snapshot plus op log sahi hai."
+    ]
+   },
+   "teaser": {
+    "text": "Testing se asli designs tak ka safar poora. Ab wapas pehli seedhi pe: ek chhote function ki jaanch, par nayi nazar se.",
+    "next": "fsd-09-01"
+   }
   }
  ]
 }

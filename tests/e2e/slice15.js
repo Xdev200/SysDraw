@@ -27,10 +27,13 @@ const {launch,api,sleep}=require('./lib');
  // Mini-analogy for a topic without a story.
  const mini=await A.ev(()=>Object.keys(SYSDRAW_STORIES.mini||{}));
  const noStory=await A.ev(()=>Object.keys(Concepts.byId).filter(id=>!Stories.get(id)));
- t(noStory.length>0&&noStory.every(id=>mini.includes(id)),'every topic without a story has a mini-analogy ('+mini.length+')');
- await A.ev(id=>{STORE.set('readMode','story');openReader(id);Reader.setMode('story')},noStory[0]);await sleep(120);
+ t(noStory.every(id=>mini.includes(id)),'every topic without a story has a mini-analogy ('+noStory.length+' without a story, '+mini.length+' minis)');
+ // When every topic has a story, hide one (restored below) so the mini-analogy view is still exercised.
+ const miniId=noStory[0]||await A.ev(()=>(()=>{const d=SYSDRAW_STORIES;let id=Object.keys(Concepts.byId).find(x=>!Stories.get(x));if(!id){id='fsd-10-15';window.__heldStory=d.stories[id];delete d.stories[id];d.mini=d.mini||{};d.mini[id]=['Test scene line.','**Test** concept line.','Test catch line.'];window.__heldMini=id}return id})());
+ await A.ev(id=>{STORE.set('readMode','story');openReader(id);Reader.setMode('story')},miniId);await sleep(120);
  const m=await A.ev(()=>({lines:document.querySelectorAll('.rdmini p[class^=rdml]').length,soon:/Full story coming soon/.test((document.querySelector('.rdmini')||{}).innerText||''),old:!!document.querySelector('.rdsoon')}));
  t(m.lines===3&&m.soon&&!m.old,'mini-analogy: 3 lines plus "Full story coming soon" '+JSON.stringify(m));
+ await A.ev(()=>{if(window.__heldMini){const d=SYSDRAW_STORIES,id=window.__heldMini;d.stories[id]=window.__heldStory;delete d.mini[id];window.__heldMini=null}});
  // JS snippet in the Standard view.
  await A.ev(()=>{Reader.close();openReader('fsd-05-07','standard')});await sleep(120);
  t(await A.ev(()=>{const e=document.querySelector('.rdsnip pre code');return !!e&&/function debounce/.test(e.textContent)&&e.textContent===window.SYSDRAW_SNIPPETS.snippets['fsd-05-07'].code&&e.textContent.split('\n').every(l=>l.length<=60)}),'Standard view shows the runnable debounce snippet, same code as the ebook, within 60 columns');
