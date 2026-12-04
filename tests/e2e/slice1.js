@@ -1,6 +1,6 @@
 const {launch,api,sleep}=require('./lib');const fs=require('fs');
 (async()=>{const {b,p,errs,dl}=await launch();const A=api(p);const R=[];const t=(ok,m)=>{R.push((ok?'PASS ':'FAIL ')+m)};
- await p.keyboard.press('Escape');await A.ev(()=>document.querySelector('#clr').click());
+ await p.keyboard.press('Escape');await A.clear();
  t(await A.ev(()=>{const s=document.querySelector('#side').getBoundingClientRect(),w=document.querySelector('#wrap').getBoundingClientRect(),p=document.querySelector('#pal').getBoundingClientRect();return s.right<=w.left+1&&w.right<=p.left+1&&s.left<8&&p.right>innerWidth-8}),'reading panel is on the left, palette on the right');
  
  await A.dragPalette('client',450,250);await A.dragPalette('server',750,250);await A.dragPalette('sql',1000,420);

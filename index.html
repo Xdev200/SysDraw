@@ -13,7 +13,7 @@
  <button class="gold" id="goPro">⭐ Go Pro</button>
 </header>
 <main><div id="side"><div class="tabs"><button data-t="brief" class="on">📋 Scenario</button><button data-t="inspect">🔎 Inspect</button></div><div id="sideBody"></div></div>
-<div id="wrap"><div id="cvbar"><span id="asv" aria-live="off"></span></div><svg id="cv"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#111"/></marker></defs><g id="vp"><g id="eg"></g><g id="ng"></g><g id="dg"></g></g></svg>
+<div id="wrap"><div id="cvbar" role="toolbar" aria-label="Canvas history"><button id="undo" class="tb" disabled aria-label="Undo">↶ Undo</button><button id="redo" class="tb" disabled aria-label="Redo">↷ Redo</button><span id="asv" aria-live="off"></span></div><svg id="cv"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#111"/></marker></defs><g id="vp"><g id="eg"></g><g id="ng"></g><g id="dg"></g></g></svg>
 <div class="banner" id="banner"></div><div class="tip">Drag from palette • drag blue port → node to connect • click to inspect • Delete removes selection • drag background to pan</div></div>
 <div id="pal"></div></main>
 <input type="file" id="impFile" accept=".json,application/json" hidden>
