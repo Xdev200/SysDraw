@@ -87,7 +87,7 @@ function openScenario(id,opts){const s=findS(id);if(!s)return false;
  if(proLocked(s)){showPricing(`"${s.title}" is a Pro scenario`);return false}
  if(!(opts&&opts.fromLanding)&&!playable(s)){toast('🔒 Locked','Solve the previous scenario to unlock this one.');return false}
  cur=s;attemptHints=0;revealed=new Set();lastRes=null;closeModal();track('scenario_start',{id:s.id,tier:s.tier,type:s.type});
- const saved=STORE.get('design.'+s.id);setGraph(saved?JSON.parse(saved):s.start);
+ setGraph(storedGraph('design.'+s.id)||s.start);
  $('#banner').style.display=s.type=='incident'?'block':'none';$('#banner').textContent=s.type=='incident'?'🚨 Incident: fix the existing (broken) design':'';
  updateHeader();setTab('brief');return true}
 function freeBuild(){cur=null;lastRes=null;$('#banner').style.display='none';updateHeader();setTab('brief')}
@@ -116,8 +116,8 @@ function hop(n,d){if(d>12)return;const out=g.edges.filter(e=>e.a==n.id);if(!out.
  (function f(){t+=.04;if(t>=1||!simT){dot.remove();if(simT)hop(b,d+1);return}dot.setAttribute('cx',p.x+(q.x-p.x)*t);dot.setAttribute('cy',p.y+(q.y-p.y)*t);requestAnimationFrame(f)})()}
 // ---------- save / export ----------
 const slot=()=>'design.'+(cur?cur.id:'free');
-function saveDesign(){STORE.set(slot(),JSON.stringify(g));toast('💾 Saved','Design saved in this browser.')}
-function loadDesign(){const s=STORE.get(slot());if(s){setGraph(JSON.parse(s));toast('📂 Loaded','Restored your saved design.')}else toast('Nothing saved','No saved design for this scenario yet.')}
+function saveDesign(){if(STORE.set(slot(),JSON.stringify(g)))toast('💾 Saved','Design saved in this browser.');else toast('⚠ Not saved','This browser blocked or filled its storage. Use File → Export JSON to keep a copy.')}
+function loadDesign(){const s=storedGraph(slot());if(s){setGraph(s);toast('📂 Loaded','Restored your saved design.')}else toast('Nothing saved','No saved design for this scenario yet.')}
 function resetDesign(){STORE.del(slot());setGraph(cur&&cur.start);lastRes=null;renderSide()}
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 // ---------- import (counterpart of exportJSON) ----------

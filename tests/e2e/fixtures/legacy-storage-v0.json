@@ -1,0 +1,12 @@
+{
+ "_about": "Real localStorage dump from the Day 1 build (master 804895e + Day 1), before schema versioning/autosave existed. Loaded by slice19 as-is.",
+ "storage": {
+  "sysdraw.design.b2": "{\"nodes\":[{\"id\":1,\"t\":\"client\",\"x\":30,\"y\":190},{\"id\":2,\"t\":\"lb\",\"x\":240,\"y\":190},{\"id\":3,\"t\":\"server\",\"x\":460,\"y\":100},{\"id\":4,\"t\":\"server\",\"x\":460,\"y\":280},{\"id\":5,\"t\":\"sql\",\"x\":690,\"y\":190}],\"edges\":[{\"a\":1,\"b\":2},{\"a\":2,\"b\":3},{\"a\":2,\"b\":4},{\"a\":3,\"b\":5},{\"a\":4,\"b\":5}]}",
+  "sysdraw.design.b3": "{\"nodes\":[{\"id\":1,\"t\":\"client\",\"x\":30,\"y\":200},{\"id\":2,\"t\":\"lb\",\"x\":240,\"y\":200},{\"id\":3,\"t\":\"server\",\"x\":460,\"y\":110}],\"edges\":[{\"a\":1,\"b\":2},{\"a\":2,\"b\":3}]}",
+  "sysdraw.onboarded": "skipped",
+  "sysdraw.profile.v1": "{\"xp\":385,\"best\":{\"b1\":{\"stars\":3,\"xp\":155},\"b2\":{\"stars\":3,\"xp\":155}},\"ach\":{\"first\":\"2026-12-04\",\"three\":\"2026-12-04\",\"nohint\":\"2026-12-04\",\"daily\":\"2026-12-04\"},\"streak\":1,\"bestStreak\":1,\"lastDay\":\"2026-12-04\",\"hintDay\":\"\",\"hintsToday\":0,\"totalHints\":0,\"placed\":0,\"wires\":0,\"sims\":0,\"solves\":2,\"pro\":false,\"plan\":\"\",\"license\":\"\",\"dailyDone\":\"2026-12-04\",\"custom\":[{\"id\":\"c1700000000000\",\"custom\":true,\"track\":\"backend\",\"tier\":\"Custom\",\"type\":\"build\",\"title\":\"My legacy custom\",\"brief\":\"b\",\"reqs\":[\"r\"],\"required\":[\"client\"],\"forbidden\":[],\"rules\":[\"entry\",\"conn\"],\"stats\":{},\"model\":\"m\"}]}",
+  "sysdraw.seen": "1",
+  "sysdraw.track": "backend",
+  "sysdraw.viewed": "[\"client-server-model\",\"http-https\"]"
+ }
+}
