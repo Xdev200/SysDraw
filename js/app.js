@@ -17,8 +17,8 @@ renderPalette();
 const wrap=$('#wrap'),svg=$('#cv');
 function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
 const N=id=>g.nodes.find(n=>n.id==id);
-function addNode(t,x,y){const n={id:nid++,t,x,y};g.nodes.push(n);bump('placed');draw();return n}
-function connect(a,b){if(a==b||g.edges.some(z=>z.a==a&&z.b==b))return false;g.edges.push({a,b});bump('wires');draw();return true}
+function addNode(t,x,y){const n={id:nid++,t,x,y};g.nodes.push(n);bump('placed');draw();touch();return n}
+function connect(a,b){if(a==b||g.edges.some(z=>z.a==a&&z.b==b))return false;g.edges.push({a,b});bump('wires');draw();touch();return true}
 wrap.ondragover=e=>e.preventDefault();
 wrap.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files&&e.dataTransfer.files.length){importFile(e.dataTransfer.files[0]);return}const t=e.dataTransfer.getData('t');if(!C[t])return;const r=svg.getBoundingClientRect();addNode(t,e.clientX-r.left-pan.x-W/2,e.clientY-r.top-pan.y-H/2)};
 function draw(){$('#vp').setAttribute('transform',`translate(${pan.x},${pan.y})`);const eg=$('#eg'),ng=$('#ng');eg.innerHTML='';ng.innerHTML='';
@@ -34,7 +34,7 @@ function edgePt(n,to){const c=ctr(n),dx=to.x-c.x,dy=to.y-c.y,s=Math.min(Math.abs
 function ep(a,b){const p=edgePt(a,ctr(b)),q=edgePt(b,ctr(a));return`M${p.x},${p.y}L${q.x},${q.y}`}
 function drag(n,ev){const sx=ev.clientX-n.x,sy=ev.clientY-n.y,x0=ev.clientX,y0=ev.clientY;let moved=false;
  onmousemove=e=>{if(!e.buttons){onmouseup(e);return}if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>3)moved=true;if(moved){n.x=e.clientX-sx;n.y=e.clientY-sy;draw()}};
- onmouseup=()=>{onmousemove=onmouseup=null;if(!moved)inspect(n.t)}}
+ onmouseup=()=>{onmousemove=onmouseup=null;if(!moved)inspect(n.t);else touch()}}
 function startLink(n){const r=svg.getBoundingClientRect(),tmp=el('path',{class:'edge pending'});$('#eg').append(tmp);const c=ctr(n);linking=n;
  onmousemove=e=>{if(!e.buttons){onmouseup(e);return}tmp.setAttribute('d',`M${c.x},${c.y}L${e.clientX-r.left-pan.x},${e.clientY-r.top-pan.y}`)};
  onmouseup=e=>{onmousemove=onmouseup=null;if(!linking){draw();return}linking=null;const x=e.clientX-r.left-pan.x,y=e.clientY-r.top-pan.y,t=g.nodes.find(m=>x>=m.x&&x<=m.x+W&&y>=m.y&&y<=m.y+H);if(t&&t!=n)connect(n.id,t.id);draw()}}
@@ -42,7 +42,9 @@ svg.onmousedown=ev=>{if(ev.button)return;sel=null;const sx=ev.clientX-pan.x,sy=e
 onkeydown=e=>{if(typeof Reader!='undefined'&&Reader.open){Reader.key(e);return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){if(e.key=='Escape'&&$('#modal')&&$('#modal').classList.contains('on')){e.preventDefault();closeModal()}return}
  if(e.key=='Escape'){if(linking){linking=null;onmousemove=null;draw()}closeModal();sel=null;draw();return}
  if($('#modal').classList.contains('on'))return;
- if((e.key=='Delete'||e.key=='Backspace')&&sel){e.preventDefault();if(sel.n){g.edges=g.edges.filter(z=>z.a!=sel.n.id&&z.b!=sel.n.id);g.nodes=g.nodes.filter(n=>n!=sel.n)}else g.edges=g.edges.filter(z=>z!=sel.e);sel=null;draw();renderSide()}};
+ if((e.key=='Delete'||e.key=='Backspace')&&sel){e.preventDefault();if(sel.n){g.edges=g.edges.filter(z=>z.a!=sel.n.id&&z.b!=sel.n.id);g.nodes=g.nodes.filter(n=>n!=sel.n)}else g.edges=g.edges.filter(z=>z!=sel.e);sel=null;draw();renderSide();touch()}};
+// replaceGraph: the user replaced the canvas (Clear, Reset, Load, Import). setGraph: the app swapped it (open scenario, test hook).
+function replaceGraph(x){setGraph(x);touch()}
 function setGraph(x){g=JSON.parse(JSON.stringify(x||{nodes:[],edges:[]}));nid=Math.max(0,...g.nodes.map(n=>n.id))+1;sel=null;pan={x:0,y:0};draw()}
 // ---------- side panel ----------
 function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));renderSide()}
@@ -86,11 +88,11 @@ function openScenario(id,opts){const s=findS(id);if(!s)return false;
  if(!s.custom&&!isLive(s)){toast('🚧 Coming soon',`${s.tier} scenarios are on the way.`);return false}
  if(proLocked(s)){showPricing(`"${s.title}" is a Pro scenario`);return false}
  if(!(opts&&opts.fromLanding)&&!playable(s)){toast('🔒 Locked','Solve the previous scenario to unlock this one.');return false}
- cur=s;attemptHints=0;revealed=new Set();lastRes=null;closeModal();track('scenario_start',{id:s.id,tier:s.tier,type:s.type});
- setGraph(storedGraph('design.'+s.id)||s.start);
+ flushAutosave();cur=s;attemptHints=0;revealed=new Set();lastRes=null;closeModal();track('scenario_start',{id:s.id,tier:s.tier,type:s.type});
+ setGraph(storedGraph('draft.'+s.id)||storedGraph('design.'+s.id)||s.start);
  $('#banner').style.display=s.type=='incident'?'block':'none';$('#banner').textContent=s.type=='incident'?'🚨 Incident: fix the existing (broken) design':'';
  updateHeader();setTab('brief');return true}
-function freeBuild(){cur=null;lastRes=null;$('#banner').style.display='none';updateHeader();setTab('brief')}
+function freeBuild(){flushAutosave();cur=null;lastRes=null;const d=storedGraph('draft.free');if(d)setGraph(d);$('#banner').style.display='none';updateHeader();setTab('brief')}
 function startDaily(){const d=dailyScenario();if(d)openScenario(d.id)}
 function doCheck(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);r.noHints=attemptHints==0;
  if(cur){r.award=award(cur,r,r.noHints);if(r.stars>0){track('scenario_complete',{id:cur.id,tier:cur.tier,stars:r.stars,pct:r.pct,xp:r.award.total,noHints:r.noHints});confetti(r.stars==3?220:120);toast(r.stars==3?'🏆 Perfect design!':'✅ Scenario solved',`${starStr(r.stars)} ${r.award.total?`+${r.award.total} XP`:'(no new XP: beat your best for more)'}`)}}
@@ -114,11 +116,23 @@ let simT=null;function toggleSim(){if(simT){clearInterval(simT);simT=null;$('#dg
  simT=setInterval(()=>{const st=g.nodes.filter(n=>CLI.includes(n.t));(st.length?st:g.nodes.slice(0,1)).forEach(s=>hop(s,0))},700)}
 function hop(n,d){if(d>12)return;const out=g.edges.filter(e=>e.a==n.id);if(!out.length)return;const e=out[Math.random()*out.length|0],b=N(e.b);if(!b)return;const p=edgePt(n,ctr(b)),q=edgePt(b,ctr(n)),dot=el('circle',{class:'dot',r:5});$('#dg').append(dot);let t=0;
  (function f(){t+=.04;if(t>=1||!simT){dot.remove();if(simT)hop(b,d+1);return}dot.setAttribute('cx',p.x+(q.x-p.x)*t);dot.setAttribute('cy',p.y+(q.y-p.y)*t);requestAnimationFrame(f)})()}
+// ---------- autosave ----------
+// Every structural edit calls touch(); the canvas is written to draft.<scenario> 400 ms later (slot captured now, so a quick
+// scenario switch still saves to the right place). Explicit 💾 Save (design.<id>) is separate and untouched.
+const AUTOSAVE_MS=400;let asTimer=null,asKey=null;
+const draftKey=()=>'draft.'+(cur?cur.id:'free');
+const setAsv=t=>{const e=$('#asv');if(e)e.textContent=t};
+function touch(){asKey=draftKey();clearTimeout(asTimer);asTimer=setTimeout(flushAutosave,AUTOSAVE_MS);setAsv('Saving…')}
+function flushAutosave(){clearTimeout(asTimer);asTimer=null;if(!asKey)return;const k=asKey;asKey=null;
+ setAsv(STORE.set(k,JSON.stringify({v:1,at:new Date().toISOString(),graph:{nodes:g.nodes,edges:g.edges}}))?'✓ Draft saved':'⚠ Not saved')}
+function dropDraft(){clearTimeout(asTimer);asTimer=null;asKey=null;STORE.del(draftKey());setAsv('')}
+addEventListener('pagehide',flushAutosave);addEventListener('beforeunload',flushAutosave);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flushAutosave()});
 // ---------- save / export ----------
 const slot=()=>'design.'+(cur?cur.id:'free');
 function saveDesign(){if(STORE.set(slot(),JSON.stringify(g)))toast('💾 Saved','Design saved in this browser.');else toast('⚠ Not saved','This browser blocked or filled its storage. Use File → Export JSON to keep a copy.')}
-function loadDesign(){const s=storedGraph(slot());if(s){setGraph(s);toast('📂 Loaded','Restored your saved design.')}else toast('Nothing saved','No saved design for this scenario yet.')}
-function resetDesign(){STORE.del(slot());setGraph(cur&&cur.start);lastRes=null;renderSide()}
+function loadDesign(){const s=storedGraph(slot());if(s){replaceGraph(s);toast('📂 Loaded','Restored your saved design.')}else toast('Nothing saved','No saved design for this scenario yet.')}
+function resetDesign(){STORE.del(slot());dropDraft();setGraph(cur&&cur.start);lastRes=null;renderSide()}
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 // ---------- import (counterpart of exportJSON) ----------
 const IMPORT_LIMITS={bytes:1e6,nodes:300,edges:1000,coord:1e5};
@@ -147,7 +161,7 @@ function importText(text,name='file'){let o;if(text.length>IMPORT_LIMITS.bytes){
  try{o=JSON.parse(text)}catch(e){importError([`${name} is not valid JSON: ${e.message}`]);return false}
  const v=validateDesign(o);if(!v.ok){importError(v.errors);return false}
  if(g.nodes.length&&!confirm(`Replace the ${g.nodes.length} components on the canvas with ${v.graph.nodes.length} from ${name}?`))return false;
- setGraph(v.graph);fitView();lastRes=null;renderSide();const from=v.scenario&&findS(v.scenario);
+ replaceGraph(v.graph);fitView();lastRes=null;renderSide();const from=v.scenario&&findS(v.scenario);
  toast('⬆ Imported',`${v.graph.nodes.length} components, ${v.graph.edges.length} connections${from&&from!=cur?` (exported from “${esc(from.title)}”)`:''}.${v.warnings.length?'<br>'+v.warnings.map(esc).join('<br>'):''}`);return true}
 function importError(errs){modal(`<h1>⬆ Couldn't import that design</h1><p class=mut>Nothing on your canvas was changed.</p><ul class="req importErr">${errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p class=mut style="font-size:12px">Expected shape: <code>{"nodes":[{"id":1,"t":"server","x":100,"y":80}],"edges":[{"a":1,"b":2}]}</code>, as produced by Export JSON.</p>`)}
 function importFile(f){if(!f)return;if(f.size>IMPORT_LIMITS.bytes){importError(['File is larger than 1 MB.']);return}f.text().then(t=>importText(t,f.name))}
@@ -212,7 +226,7 @@ function saveCustom(){const v=n=>[...document.querySelectorAll(`input[name=${n}]
 // ---------- wiring ----------
 $('#chk').onclick=doCheck;$('#hint').onclick=hintBtn;$('#sim').onclick=toggleSim;$('#btnMap').onclick=showCampaign;$('#btnDaily').onclick=startDaily;$('#btnLearn').onclick=showLearn;$('#chip').onclick=showProfile;$('#goPro').onclick=()=>showPricing();
  document.querySelectorAll('#trackSw [data-track]').forEach(b=>b.onclick=()=>setTrack(b.dataset.track));
-$('#sv').onclick=saveDesign;$('#ld').onclick=loadDesign;$('#exj').onclick=exportJSON;$('#imj').onclick=()=>$('#impFile').click();$('#exp').onclick=exportPNG;$('#rst').onclick=resetDesign;$('#clr').onclick=()=>setGraph();$('#cust').onclick=showCustom;$('#tour').onclick=()=>{Onboarding.start(true)};
+$('#sv').onclick=saveDesign;$('#ld').onclick=loadDesign;$('#exj').onclick=exportJSON;$('#imj').onclick=()=>$('#impFile').click();$('#exp').onclick=exportPNG;$('#rst').onclick=resetDesign;$('#clr').onclick=()=>replaceGraph();$('#cust').onclick=showCustom;$('#tour').onclick=()=>{Onboarding.start(true)};
 document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{e.stopPropagation();b.parentNode.classList.toggle('open')});document.addEventListener('click',()=>document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open')));
 // checkout return: ?license=KEY
 const qp=CONFIG.PRO_ENABLED&&new URLSearchParams(location.search).get(CONFIG.PAYMENT.redirectParam);if(qp)activateLicense(qp).then(ok=>{toast(ok?'💎 Pro unlocked':'License problem',ok?'Thanks for your purchase!':'The license in the link was not valid.');updateHeader()});
