@@ -5,14 +5,58 @@ const LEVELS=[[0,'Intern'],[400,'Junior Engineer'],[1200,'Senior Engineer'],[280
 // Storage namespaces: real progress lives under 'sysdraw.'; test-only hash routes (#show=…, #selftest)
 // use 'sysdraw-test.' so seeding/wiping there can never touch a real profile.
 const TEST_MODE=/^#(show=|selftest)/.test(location.hash);
+// Every storage access goes through STORE: it never throws (blocked/private/full storage), and getJSON never lets a
+// corrupt or hand-edited payload crash boot. Anything unreadable, or anything validation had to drop, is copied to
+// corrupt.<key>.<n> first (max 5 per key, never deleted) so a later autosave cannot destroy the user's only copy.
 const STORE={ns:TEST_MODE?'sysdraw-test.':'sysdraw.',
-  get(k){return localStorage.getItem(this.ns+k)},set(k,v){localStorage.setItem(this.ns+k,v)},del(k){localStorage.removeItem(this.ns+k)},
-  clear(){Object.keys(localStorage).filter(k=>k.startsWith(this.ns)).forEach(k=>localStorage.removeItem(k))}};
+  get(k){try{return localStorage.getItem(this.ns+k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(this.ns+k,v);return true}catch(e){return false}},
+  del(k){try{localStorage.removeItem(this.ns+k)}catch(e){}},
+  keys(){try{return Object.keys(localStorage).filter(k=>k.startsWith(this.ns)).map(k=>k.slice(this.ns.length))}catch(e){return[]}},
+  clear(){try{Object.keys(localStorage).filter(k=>k.startsWith(this.ns)).forEach(k=>localStorage.removeItem(k))}catch(e){}},
+  quarantine(k,raw,why){for(let n=0;n<5;n++){const q='corrupt.'+k+'.'+n,old=this.get(q);if(old==null){this.set(q,JSON.stringify({at:new Date().toISOString(),why,raw}));return true}
+    try{if(JSON.parse(old).raw===raw)return true}catch(e){}}return false},
+  // validate(parsed) returns the cleaned value, or undefined when unusable. Unusable → fallback. Lossy → quarantine, still use the cleaned value.
+  getJSON(k,validate,fallback){const raw=this.get(k);if(raw==null)return fallback;let v;
+    try{v=JSON.parse(raw)}catch(e){this.quarantine(k,raw,'unparseable');return fallback}
+    try{const r=validate?validate(v):v;if(r===undefined||r===null){this.quarantine(k,raw,'bad shape');return fallback}
+      if(!covers(r,v))this.quarantine(k,raw,'repaired');return r}catch(e){this.quarantine(k,raw,'validator threw');return fallback}}};
+// does cleaned value r still contain everything in source v? (extra keys in r are fine)
+function covers(r,v){if(v===null||typeof v!='object')return r===v;if(r===null||typeof r!='object'||Array.isArray(r)!==Array.isArray(v))return false;
+  return Array.isArray(v)?v.length==r.length&&v.every((x,i)=>covers(r[i],x)):Object.keys(v).every(k=>k in r&&covers(r[k],v[k]))}
+const isObj=x=>!!x&&typeof x=='object'&&!Array.isArray(x),finite=x=>typeof x=='number'&&Number.isFinite(x);
+// Graph {nodes:[{id,t,x,y}],edges:[{a,b}]}. Lenient on purpose (unknown component types stay: a renamed type still draws);
+// drops only entries that cannot be drawn. Extra keys on the payload are preserved.
+function cleanGraph(o){if(!isObj(o)||!Array.isArray(o.nodes)||o.nodes.length>1000)return undefined;const ids=new Set(),nodes=[];
+  o.nodes.forEach(n=>{if(isObj(n)&&Number.isInteger(n.id)&&n.id>=0&&!ids.has(n.id)&&typeof n.t=='string'&&finite(n.x)&&finite(n.y)){ids.add(n.id);nodes.push(n)}});
+  const edges=(Array.isArray(o.edges)?o.edges:[]).filter(e=>isObj(e)&&ids.has(e.a)&&ids.has(e.b));return{...o,nodes,edges}}
+const pureGraph=o=>({nodes:o.nodes,edges:o.edges});
+// stored design: legacy raw {nodes,edges} (explicit Save) or autosave envelope {v:1,at,graph}
+function validateStoredDesign(o){if(isObj(o)&&!('nodes' in o)&&isObj(o.graph)){const gr=cleanGraph(o.graph);return gr&&{...o,graph:gr}}return cleanGraph(o)}
+const storedGraph=k=>{const d=STORE.getJSON(k,validateStoredDesign,null);return d?pureGraph(d.graph||d):null};
+function validateProfile(o){if(!isObj(o))return undefined;const d=defProfile(),out={};
+  for(const k of Object.keys(o)){if(!(k in d)){out[k]=o[k];continue}const dv=d[k],v=o[k];
+    if(Array.isArray(dv)?Array.isArray(v):isObj(dv)?isObj(v):typeof v==typeof dv&&(typeof v!='number'||finite(v)))out[k]=v}
+  if(out.best){const b={};for(const id of Object.keys(out.best)){const e=out.best[id];if(isObj(e)&&finite(e.stars)&&finite(e.xp)&&e.stars>=0&&e.stars<=3)b[id]=e}out.best=b}
+  if(out.custom)out.custom=out.custom.filter(c=>isObj(c)&&typeof c.id=='string'&&typeof c.title=='string');
+  return Object.assign(d,out)}
+// ---- schema version + migrations ----
+// v0 = unversioned data written before Day 2 (profile.v1, design.<id>). Its shape is already the v1 shape, so 0→1 rewrites nothing.
+// Add the next step as MIGRATIONS[1]=store=>{…}. Steps must be additive; a throwing step stops the chain and leaves data as it was.
+let SCHEMA_VERSION=1;   // let so tests can exercise a future step
+const MIGRATIONS={0:()=>{}};
+function migrateStorage(){const raw=STORE.get('schema');let v=raw==null?0:parseInt(raw,10);if(!Number.isInteger(v)||v<0)v=0;
+  if(v>SCHEMA_VERSION)return{from:v,to:v,newer:true};            // written by a newer build: leave everything alone
+  const from=v;if(v<SCHEMA_VERSION){
+    STORE.keys().filter(k=>!/^(backup|corrupt)\./.test(k)&&k!='schema').forEach(k=>{const b='backup.'+from+'.'+k;if(STORE.get(b)==null)STORE.set(b,STORE.get(k))});
+    try{while(v<SCHEMA_VERSION){const f=MIGRATIONS[v];if(f)f(STORE);v++;STORE.set('schema',String(v))}}catch(e){return{from,to:v,error:String(e&&e.message||e)}}}
+  return{from,to:v}}
 // switching between test and real routes without a reload would keep the wrong namespace
 addEventListener('hashchange',()=>{const t=/^#(show=|selftest)/.test(location.hash);if(t||t!=TEST_MODE)location.reload()});
 const PKEY='profile.v1';
 const defProfile=()=>({xp:0,best:{},ach:{},streak:0,bestStreak:0,lastDay:'',hintDay:'',hintsToday:0,totalHints:0,placed:0,wires:0,sims:0,solves:0,pro:false,plan:'',license:'',dailyDone:'',custom:[]});
-let P=Object.assign(defProfile(),JSON.parse(STORE.get(PKEY)||'{}'));
+const MIGRATION=migrateStorage();
+let P=STORE.getJSON(PKEY,validateProfile,null)||defProfile();
 const saveP=()=>STORE.set(PKEY,JSON.stringify(P));
 function levelOf(xp){let i=0;LEVELS.forEach((l,j)=>{if(xp>=l[0])i=j});const nx=LEVELS[i+1];return{i,title:LEVELS[i][1],cur:LEVELS[i][0],next:nx?nx[0]:null,pct:nx?(xp-LEVELS[i][0])/(nx[0]-LEVELS[i][0]):1}}
 const totalStars=()=>Object.values(P.best).reduce((a,b)=>a+(b.stars||0),0);

@@ -5,9 +5,9 @@ let guideMod=null; // id of the module/category open in the Learn modal (null = 
 
 // Viewed topics, for per-module progress. Stored under the active STORE namespace.
 const Viewed={_s:null,
-  set(){if(!this._s){let a=[];try{a=JSON.parse(STORE.get('viewed')||'[]')}catch(e){}this._s=new Set(Array.isArray(a)?a:[])}return this._s},
+  set(){if(!this._s)this._s=new Set(STORE.getJSON('viewed',a=>Array.isArray(a)?a.filter(x=>typeof x=='string'):undefined,[]));return this._s},
   has(id){return this.set().has(id)},
-  add(id){const s=this.set();if(s.has(id))return;s.add(id);try{STORE.set('viewed',JSON.stringify([...s]))}catch(e){}}};
+  add(id){const s=this.set();if(s.has(id))return;s.add(id);STORE.set('viewed',JSON.stringify([...s]))}};
 
 // Groups for a track: frontend = the 10 modules in roadmap order; backend = concepts grouped by category, in data order.
 function guideGroups(track){
