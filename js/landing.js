@@ -38,6 +38,15 @@ const Landing=(()=>{
     const stories=typeof Stories!=='undefined'?Stories.count():0;
     return {scenarios,components,stories};
   }
+  // Same grouping showLearn() uses: backend parts/concepts, frontend modules/topics.
+  function guideCounts(track){
+    const groups=typeof guideGroups==='function'?guideGroups(track):[];
+    return {groups:groups.length,topics:groups.reduce((n,g)=>n+g.ids.length,0)};
+  }
+  function learnHash(){
+    const m=/^#learn=(frontend|backend)$/.exec(location.hash||'');
+    return m?m[1]:null;
+  }
 
   function firstStoryId(){
     const d=window.SYSDRAW_STORIES;if(!d||!d.stories)return null;
@@ -230,8 +239,26 @@ const Landing=(()=>{
           </article>
         </div>
       </section>
+      <section class="lguides" aria-labelledby="lguidesTitle">
+        <h2 id="lguidesTitle">Study guides</h2>
+        <p class="lguides-lead">Read the concepts first, then try them on the canvas. Pick a track and jump straight into its guide.</p>
+        <div class="lguide-grid">${guideCard('backend')}${guideCard('frontend')}</div>
+      </section>
     </div>
     <footer class="lfoot">Built for learning, not for sitting through slides.</footer>`;
+  }
+
+  function guideCard(track){
+    const fe=track==='frontend',g=guideCounts(track),unitG=fe?'modules':'parts',unitT=fe?'topics':'concepts';
+    const art=typeof heroSVG==='function'?heroSVG(track):(typeof motifSVG==='function'?motifSVG(fe?2:5):'');
+    const label=fe?'Frontend':'Backend';
+    return`<button type="button" class="lguide ${fe?'fe':'be'}" data-act="learn" data-track="${track}" aria-label="Learn ${label} System Design, ${g.groups} ${unitG}, ${g.topics} ${unitT}">
+      <div class="lguide-art" aria-hidden="true">${art}</div>
+      <span class="lkicker">${label}</span>
+      <b>Learn ${label} System Design</b>
+      <span class="lguide-meta"><span data-guide-groups="${track}">${g.groups}</span> ${unitG} · <span data-guide-topics="${track}">${g.topics}</span> ${unitT}</span>
+      <span class="lguide-go">Open the guide →</span>
+    </button>`;
   }
 
   function setState(next,manual){
@@ -270,6 +297,7 @@ const Landing=(()=>{
       if(act==='enter')enter();
       else if(act==='stories')openStories();
       else if(act==='scenario')enter({scenario:btn.dataset.id});
+      else if(act==='learn')openLearn(btn.dataset.track);
     });
     const demo=document.getElementById('lDemo');
     if(demo){
@@ -287,6 +315,9 @@ const Landing=(()=>{
       const {scenarios,components,stories}=counts();
       const set=(k,v)=>{const n=el.querySelector(`[data-stat="${k}"]`);if(n)n.textContent=v};
       set('scenarios',scenarios);set('components',components);set('stories',stories);
+      ['backend','frontend'].forEach(tr=>{const g=guideCounts(tr);
+        const a=el.querySelector(`[data-guide-groups="${tr}"]`),b=el.querySelector(`[data-guide-topics="${tr}"]`);
+        if(a)a.textContent=g.groups;if(b)b.textContent=g.topics});
     }
     state=reduced()?'fix':'problem';
     el.dataset.demo=state;
@@ -330,6 +361,19 @@ const Landing=(()=>{
     }
   }
 
+  function openLearn(track){
+    if(track!=='frontend'&&track!=='backend')return false;
+    // Keep the landing under the study-guide modal so closing it (✕ or Esc) returns here.
+    if(typeof setTrack==='function')setTrack(track,{keepScenario:true});
+    if(typeof guideMod!=='undefined')guideMod=null;
+    if(typeof showLearn==='function')showLearn();
+    const want='#learn='+track;
+    if(location.hash!==want){
+      try{history.replaceState(null,'',location.pathname+location.search+want)}catch(e){location.hash=want}
+    }
+    return true;
+  }
+
   function home(){
     if(typeof Reader!=='undefined'&&Reader.open)Reader.close();
     if(typeof closeModal==='function')closeModal();
@@ -343,11 +387,18 @@ const Landing=(()=>{
       brand.addEventListener('click',()=>home());
       brand.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();home()}});
     }
+    addEventListener('hashchange',()=>{
+      const tr=learnHash();
+      if(!tr||skip())return;
+      if(root()&&root().classList.contains('on'))openLearn(tr);
+    });
     if(skip())return;
     show();
+    const tr=learnHash();
+    if(tr)openLearn(tr);
   }
 
   boot();
-  return{show,hide,enter,home,openStories,setState,skip,counts,get state(){return state},get visible(){const el=root();return!!(el&&el.classList.contains('on'))}};
+  return{show,hide,enter,home,openStories,openLearn,setState,skip,counts,guideCounts,get state(){return state},get visible(){const el=root();return!!(el&&el.classList.contains('on'))}};
 })();
 window.Landing=Landing;
