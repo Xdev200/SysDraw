@@ -12,7 +12,7 @@ No build step and no server. Open `index.html` in any modern browser and it work
 | Playable scenarios | **Two tracks**, switched from the top bar and remembered. **Backend** still has **20** live scenarios (Beginner 6 / Intermediate 8 / Advanced 6; Expert *Coming soon*). **Frontend** has **15** live scenarios (5 per live tier) from the Frontend System Design syllabus. Shared XP across tracks; Backend alone still reaches Principal Architect (max 5,978; plus 4,515 on Frontend) |
 | Paid tier | **Off** (`CONFIG.PRO_ENABLED=false`). No pricing, upgrade buttons, locks or license entry; hints, model answers, PNG export and custom scenarios are free |
 | Concept library | **215** concept cards: 65 backend (`data/concepts.json`) plus 150 frontend topics (`data/frontend-concepts.json`). 📚 Learn opens the frontend's 10-module roadmap (searchable). All 19 backend components are mapped; most frontend blocks are too |
-| Affiliates | Two **dummy placeholders** (`example.com`) so the block is visible. Replace them before launch |
+| Affiliates | Off: `AFFILIATES:[]`, so no affiliate block renders. Add real partners in `js/config.js` when they exist |
 | Analytics | `track()` hook wired, no-op by default (`CONFIG.ANALYTICS.handler=null`) |
 
 ## Features
@@ -69,7 +69,7 @@ No build step and no server. Open `index.html` in any modern browser and it work
 |---|---|---|
 | `PRO_ENABLED` | `false` | Master switch for the paid tier (see [MONETIZATION.md](MONETIZATION.md)). `pricing.png` shows the modal when it's on |
 | `LIVE_TIERS` | `['Beginner','Intermediate','Advanced']` | Which tiers are playable; the others show as *Coming soon* |
-| `AFFILIATES` | 2 placeholders | `[{name, url, blurb}]`, https only. Currently `Example Course/Book (placeholder)` → `example.com`; replace with real partners or set to `[]` to hide. Rendered with an **Affiliate link** disclosure on scenario results and in Learn first |
+| `AFFILIATES` | `[]` | `[{name, url, blurb}]`, https only. Empty renders nothing. Rendered with an **Affiliate link** disclosure on scenario results and in Learn first |
 | `ANALYTICS.handler` | `null` | `(event, props) => {}` receives `scenario_start`, `scenario_complete`, `affiliate_click`, `onboarding_done` |
 | `PRICING`, `FREE`, `PAYMENT`, `LICENSE` | — | Only used when `PRO_ENABLED` is true |
 

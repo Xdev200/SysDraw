@@ -5,8 +5,8 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');const {spawn}=r
  t(await A.ev(()=>Object.keys(C).filter(k=>!Concepts.forComponent(k)).join(','))=='','all 19 components mapped to a concept');
  t(await A.ev(()=>Concepts.forComponent('search').id+'|'+Concepts.forComponent('auth').id)=='search-indexing|authentication-authorization','Search → search-indexing, Auth → authentication-authorization');
  // Learn first on b1
- const learn=await A.ev(()=>({cards:[...document.querySelectorAll('details.learn .lcard b')].map(e=>e.textContent),aff:!!document.querySelector('.aff')}));
- t(learn.cards.length==3,'b1 Learn first lists 3 concepts: '+learn.cards.join(' | '));t(learn.aff,'placeholder affiliate block shows in Learn first');
+ const learn=await A.ev(()=>({cards:[...document.querySelectorAll('details.learn .lcard b')].map(e=>e.textContent),aff:document.querySelectorAll('.aff').length,ph:/placeholder/i.test(document.querySelector('#sideBody').innerText)}));
+ t(learn.cards.length==3,'b1 Learn first lists 3 concepts: '+learn.cards.join(' | '));t(!learn.aff&&!learn.ph,'default config: no affiliate block and no placeholder text in Learn first');
  await p.click('details.learn .lcard');await sleep(100);t(/Concept/i.test(await A.ev(()=>document.querySelector('#sideBody .ckicker')?.innerText||''))&&await A.ev(()=>tab)=='inspect','clicking a Learn-first card opens the concept card');t(await A.ev(()=>Reader.open&&document.querySelector('#reader').classList.contains('on')),'topic opens the full-screen reader');await p.keyboard.press('Escape');await sleep(80);
  // build b1 with mouse, inspect server node
  await A.ev(()=>document.querySelector('#clr').click());
@@ -20,9 +20,8 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');const {spawn}=r
  await A.connectNodes(c,s);await A.connectNodes(s,d);await A.click('#chk');
  const log=await A.ev(()=>SYSDRAW_TRACK_LOG.map(e=>e.event+':'+(e.props.id||e.props.name||'')));
  t(log.includes('scenario_start:b1')&&log.includes('scenario_complete:b1'),'track: scenario_start + scenario_complete fired '+log.join(','));
- const ph=await A.ev(()=>[...document.querySelectorAll('.aff')].map(a=>({ctx:a.dataset.ctx,disc:/Affiliate link/.test(a.innerText),ph:a.querySelectorAll('.affi').length==CONFIG.AFFILIATES.length&&/placeholder/i.test(a.innerText)})));
- t(ph.length==2&&ph.every(a=>a.disc&&a.ph),'placeholder affiliates render in Learn first + results with disclosure '+JSON.stringify(ph));
- await A.ev(()=>{window.__aff=CONFIG.AFFILIATES;CONFIG.AFFILIATES=[];renderSide()});t(await A.ev(()=>!document.querySelector('.aff')),'empty AFFILIATES renders no affiliate block');await A.ev(()=>{CONFIG.AFFILIATES=__aff;renderSide()});
+ const def=await A.ev(()=>({cfg:CONFIG.AFFILIATES.length,aff:document.querySelectorAll('.aff').length,ph:/placeholder/i.test(document.body.innerText)}));
+ t(def.cfg==0&&def.aff==0&&!def.ph,'default config: AFFILIATES empty, no .aff in Learn first or results, no placeholder text '+JSON.stringify(def));
  // affiliates configured
  await A.ev(()=>{CONFIG.AFFILIATES=[{name:'Test Book',url:'https://example.com/book',blurb:'A test resource'},{name:'Bad',url:'javascript:alert(1)',blurb:'x'}];renderSide()});
  const aff=await A.ev(()=>[...document.querySelectorAll('.aff')].map(a=>({ctx:a.dataset.ctx,items:a.querySelectorAll('.affi').length,disc:/Affiliate link/.test(a.innerText),rel:a.querySelector('.affi').rel})));
