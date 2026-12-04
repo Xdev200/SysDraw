@@ -39,7 +39,7 @@ function startLink(n){const r=svg.getBoundingClientRect(),tmp=el('path',{class:'
  onmousemove=e=>{if(!e.buttons){onmouseup(e);return}tmp.setAttribute('d',`M${c.x},${c.y}L${e.clientX-r.left-pan.x},${e.clientY-r.top-pan.y}`)};
  onmouseup=e=>{onmousemove=onmouseup=null;if(!linking){draw();return}linking=null;const x=e.clientX-r.left-pan.x,y=e.clientY-r.top-pan.y,t=g.nodes.find(m=>x>=m.x&&x<=m.x+W&&y>=m.y&&y<=m.y+H);if(t&&t!=n)connect(n.id,t.id);draw()}}
 svg.onmousedown=ev=>{if(ev.button)return;sel=null;const sx=ev.clientX-pan.x,sy=ev.clientY-pan.y;wrap.classList.add('panning');onmousemove=e=>{if(!e.buttons){onmouseup(e);return}pan.x=e.clientX-sx;pan.y=e.clientY-sy;draw()};onmouseup=()=>{onmousemove=onmouseup=null;wrap.classList.remove('panning')};draw()};
-onkeydown=e=>{if(typeof Reader!='undefined'&&Reader.open){Reader.key(e);return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+onkeydown=e=>{if(typeof Reader!='undefined'&&Reader.open){Reader.key(e);return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){if(e.key=='Escape'&&$('#modal')&&$('#modal').classList.contains('on')){e.preventDefault();closeModal()}return}
  if(e.key=='Escape'){if(linking){linking=null;onmousemove=null;draw()}closeModal();sel=null;draw();return}
  if($('#modal').classList.contains('on'))return;
  if((e.key=='Delete'||e.key=='Backspace')&&sel){e.preventDefault();if(sel.n){g.edges=g.edges.filter(z=>z.a!=sel.n.id&&z.b!=sel.n.id);g.nodes=g.nodes.filter(n=>n!=sel.n)}else g.edges=g.edges.filter(z=>z!=sel.e);sel=null;draw();renderSide()}};

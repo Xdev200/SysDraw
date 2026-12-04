@@ -49,6 +49,28 @@ const {start}=require('./serve');
  await p.keyboard.press('Escape');await sleep(250);
  t(await A.ev(()=>!document.querySelector('#reader.on')&&!!document.querySelector('#landing.on')),'closing the reader returns to the landing page');
 
+ // 6b. Study guide cards use live guideGroups counts and open the matching track
+ const gc=await A.ev(()=>{
+  const live=tr=>{const g=guideGroups(tr);return{groups:g.length,topics:g.reduce((n,x)=>n+x.ids.length,0)}};
+  const shown=tr=>({groups:+document.querySelector('[data-guide-groups="'+tr+'"]').textContent,topics:+document.querySelector('[data-guide-topics="'+tr+'"]').textContent});
+  return{be:shown('backend'),fe:shown('frontend'),liveBe:live('backend'),liveFe:live('frontend'),via:Landing.guideCounts};
+ });
+ t(gc.be.groups===gc.liveBe.groups&&gc.be.topics===gc.liveBe.topics&&gc.be.groups>0&&gc.be.topics>0,'backend guide card counts match guideGroups ('+gc.be.groups+' parts · '+gc.be.topics+' concepts)');
+ t(gc.fe.groups===gc.liveFe.groups&&gc.fe.topics===gc.liveFe.topics&&gc.fe.groups>0&&gc.fe.topics>0,'frontend guide card counts match guideGroups ('+gc.fe.groups+' modules · '+gc.fe.topics+' topics)');
+
+ await A.ev(()=>document.querySelector('.lguide[data-track="backend"]').scrollIntoView({block:'center'}));
+ await p.click('.lguide[data-track="backend"]');await sleep(400);
+ t(await A.ev(()=>document.querySelector('#modal').classList.contains('on')&&document.querySelector('.mbox.guide')&&/Learn Backend System Design/.test(document.querySelector('#mbox h1').textContent)&&curTrack==='backend'),'Learn Backend System Design opens the backend study guide');
+ t(await A.ev(()=>!!document.querySelector('#landing.on')&&document.body.classList.contains('landing-on')&&!document.body.classList.contains('nofx')&&STORE.ns==='sysdraw.'),'guide opens over the landing page (not the #show= test route)');
+ await p.keyboard.press('Escape');await sleep(250);
+ t(await A.ev(()=>!document.querySelector('#modal').classList.contains('on')&&!!document.querySelector('#landing.on')),'closing the backend guide returns to the landing page');
+
+ await A.ev(()=>document.querySelector('.lguide[data-track="frontend"]').scrollIntoView({block:'center'}));
+ await p.click('.lguide[data-track="frontend"]');await sleep(400);
+ t(await A.ev(()=>document.querySelector('#modal').classList.contains('on')&&/Learn Frontend System Design/.test(document.querySelector('#mbox h1').textContent)&&curTrack==='frontend'),'Learn Frontend System Design opens the frontend study guide');
+ await p.click('#mbox .x');await sleep(250);
+ t(await A.ev(()=>!document.querySelector('#modal').classList.contains('on')&&!!document.querySelector('#landing.on')),'closing the frontend guide with ✕ returns to the landing page');
+
  t(errs.length===0,'no console/page errors '+errs.join(' | '));
  await b.close();
 
@@ -64,6 +86,15 @@ const {start}=require('./serve');
  t(await L3.p.evaluate(()=>!document.querySelector('#landing.on')&&!!document.querySelector('#pal .pi')),'?app=1 skips the landing page and boots the workspace');
  t(L3.errs.length===0,'no console/page errors on ?app=1 '+L3.errs.join(' | '));
  await L3.b.close();
+
+ // 8. #learn=frontend opens the guide on the landing page, and does not trip #show= test mode
+ const L4=await launch(base+'#learn=frontend',{landing:true});
+ await sleep(400);
+ const deep=await L4.p.evaluate(()=>({land:!!document.querySelector('#landing.on'),modal:document.querySelector('#modal').classList.contains('on'),title:(document.querySelector('#mbox h1')||{}).textContent||'',track:typeof curTrack!=='undefined'?curTrack:'',nofx:document.body.classList.contains('nofx'),ns:STORE.ns,test:/^#(show=|selftest)/.test(location.hash)}));
+ t(deep.land&&deep.modal&&/Learn Frontend System Design/.test(deep.title)&&deep.track==='frontend','#learn=frontend opens the frontend guide on the landing page ('+deep.title+')');
+ t(!deep.nofx&&deep.ns==='sysdraw.'&&!deep.test,'#learn= does not trigger #show= nofx/test namespace');
+ t(L4.errs.length===0,'no console/page errors on #learn=frontend '+L4.errs.join(' | '));
+ await L4.b.close();
 
  srv.close();
 })().catch(e=>{console.log('FAIL crash: '+e.stack);process.exitCode=1});
