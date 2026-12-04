@@ -32,7 +32,11 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');const {spawn}=r
  t(await A.ev(()=>__h.includes('scenario_start')),'ANALYTICS.handler receives events; a throwing handler does not break the app');
  t(errs.length==0,'no errors '+errs.join('|'));await b.close();
  // http fallback: block data/concepts.js, loader should fetch data/concepts.json
- const srv=spawn('python3',['-m','http.server','8765','-d',require('path').join(__dirname,'../..')],{stdio:'ignore'});await sleep(800);
+ // own server on a free port (a fixed 8765 collided silently with a dev server and the step then tested the wrong thing)
+ const port=await new Promise(r=>{const s=require('net').createServer().listen(0,()=>{const p=s.address().port;s.close(()=>r(p))})});
+ const srv=spawn('python3',['-m','http.server',String(port),'-d',require('path').join(__dirname,'../..')],{stdio:'ignore'});
+ let up=false;for(let i=0;i<50&&!up;i++){await sleep(100);up=await new Promise(r=>require('http').get({port,path:'/index.html'},res=>{res.resume();r(res.statusCode==200)}).on('error',()=>r(false)))}
+ t(up,'fallback test server is up on its own port '+port);
  const L2=await launch('about:blank');await L2.p.setRequestInterception(true);L2.p.on('request',r=>r.url().endsWith('data/concepts.js')?r.respond({status:404,body:''}):r.continue());
- await L2.p.goto('http://localhost:8765/index.html');await sleep(800);t(await L2.p.evaluate(()=>Concepts.count()==215&&!!Concepts.get('client-server-model')&&!!Concepts.get('fsd-07-01')),'over http without concepts.js: loader fetches data/concepts.json (frontend js still provides 150)');
+ await L2.p.goto(`http://localhost:${port}/index.html`);await sleep(800);t(await L2.p.evaluate(()=>Concepts.count()==215&&!!Concepts.get('client-server-model')&&!!Concepts.get('fsd-07-01')),'over http without concepts.js: loader fetches data/concepts.json (frontend js still provides 150)');
  await L2.b.close();srv.kill()})();
