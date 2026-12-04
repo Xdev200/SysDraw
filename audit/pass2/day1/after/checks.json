@@ -1,0 +1,661 @@
+{
+ "selftest": {
+  "pass": 24,
+  "fail": [],
+  "title": "SELFTEST PASS"
+ },
+ "axe": {
+  "landing": {
+   "violations": 2,
+   "nodes": 20,
+   "rules": {
+    "color-contrast": 5,
+    "region": 15
+   }
+  },
+  "appFirst": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "checkResult": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "campaign": {
+   "violations": 4,
+   "nodes": 93,
+   "rules": {
+    "color-contrast": 13,
+    "heading-order": 1,
+    "region": 78,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "learn": {
+   "violations": 2,
+   "nodes": 3,
+   "rules": {
+    "region": 2,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "reader": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "landmark-unique": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "profile": {
+   "violations": 4,
+   "nodes": 45,
+   "rules": {
+    "color-contrast": 36,
+    "heading-order": 1,
+    "region": 7,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "inspect": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  }
+ },
+ "grading": {
+  "n": 39,
+  "ks": [
+   [
+    "b1",
+    55,
+    0,
+    [
+     "No Message Queue",
+     "No Microservice",
+     "Clients never touch data stores directly",
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "b2",
+    71,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "b3",
+    75,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "b4",
+    80,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "b5",
+    75,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "b6",
+    78,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "i1",
+    63,
+    1,
+    [
+     "No synchronous Server → Worker calls",
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "i2",
+    80,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "i3",
+    83,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "i4",
+    82,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "i5",
+    80,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "i6",
+    80,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "i7",
+    80,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "i8",
+    80,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "a1",
+    83,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "a2",
+    87,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "a3",
+    82,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "a4",
+    64,
+    1,
+    [
+     "No Web/App Server",
+     "Split into ≥3 microservices",
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "a5",
+    75,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "a6",
+    75,
+    1,
+    [
+     "Split into ≥3 microservices",
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "e1",
+    80,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "e2",
+    79,
+    1,
+    [
+     "Split into ≥3 microservices",
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "e3",
+    85,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "e4",
+    71,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fb1",
+    85,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fb2",
+    85,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fb3",
+    85,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fb4",
+    82,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fb5",
+    85,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fi1",
+    89,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fi2",
+    90,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fi3",
+    90,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fi4",
+    85,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fi5",
+    89,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fa1",
+    88,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fa2",
+    90,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fa3",
+    88,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fa4",
+    89,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ],
+   [
+    "fa5",
+    89,
+    1,
+    [
+     "Only components this brief needs",
+     "Arrows point downstream (caller → callee)"
+    ]
+   ]
+  ],
+  "ksMaxStars": 1,
+  "ks3": 0,
+  "ksLe1": 39,
+  "b1partial": {
+   "pct": 82,
+   "stars": 0,
+   "failed": [
+    "Uses SQL DB",
+    "Durable database behind the servers"
+   ]
+  },
+  "solutions": [
+   [
+    "b1",
+    3,
+    []
+   ],
+   [
+    "b2",
+    3,
+    []
+   ],
+   [
+    "b3",
+    3,
+    []
+   ],
+   [
+    "b4",
+    3,
+    []
+   ],
+   [
+    "b5",
+    3,
+    []
+   ],
+   [
+    "b6",
+    3,
+    []
+   ],
+   [
+    "i1",
+    3,
+    []
+   ],
+   [
+    "i2",
+    3,
+    []
+   ],
+   [
+    "i3",
+    3,
+    []
+   ],
+   [
+    "i4",
+    3,
+    []
+   ],
+   [
+    "i5",
+    3,
+    []
+   ],
+   [
+    "i6",
+    3,
+    []
+   ],
+   [
+    "i7",
+    3,
+    []
+   ],
+   [
+    "i8",
+    3,
+    []
+   ],
+   [
+    "a1",
+    3,
+    []
+   ],
+   [
+    "a2",
+    3,
+    []
+   ],
+   [
+    "a3",
+    3,
+    []
+   ],
+   [
+    "a4",
+    3,
+    []
+   ],
+   [
+    "a5",
+    3,
+    []
+   ],
+   [
+    "a6",
+    3,
+    []
+   ],
+   [
+    "e1",
+    3,
+    []
+   ],
+   [
+    "e2",
+    3,
+    []
+   ],
+   [
+    "e3",
+    3,
+    []
+   ],
+   [
+    "e4",
+    3,
+    []
+   ],
+   [
+    "fb1",
+    3,
+    []
+   ],
+   [
+    "fb2",
+    3,
+    []
+   ],
+   [
+    "fb3",
+    3,
+    []
+   ],
+   [
+    "fb4",
+    3,
+    []
+   ],
+   [
+    "fb5",
+    3,
+    []
+   ],
+   [
+    "fi1",
+    3,
+    []
+   ],
+   [
+    "fi2",
+    3,
+    []
+   ],
+   [
+    "fi3",
+    3,
+    []
+   ],
+   [
+    "fi4",
+    3,
+    []
+   ],
+   [
+    "fi5",
+    3,
+    []
+   ],
+   [
+    "fa1",
+    3,
+    []
+   ],
+   [
+    "fa2",
+    3,
+    []
+   ],
+   [
+    "fa3",
+    3,
+    []
+   ],
+   [
+    "fa4",
+    3,
+    []
+   ],
+   [
+    "fa5",
+    3,
+    []
+   ]
+  ],
+  "sol3": 39,
+  "solN": 39,
+  "affiliates": 0,
+  "affLearnHits": [],
+  "affResults": false
+ },
+ "dom": {
+  "learnAff": 0,
+  "learnPlaceholder": false,
+  "resultsAff": 0,
+  "resultsPlaceholder": false
+ },
+ "errors": []
+}
