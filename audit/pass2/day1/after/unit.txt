@@ -1,0 +1,2 @@
+all 15 snippets ran in node:vm and matched
+story-lint tests: PASS (22 cases)

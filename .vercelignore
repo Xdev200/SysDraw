@@ -14,3 +14,4 @@ data/enrich/
 data/topic-overlap.json
 data/mini-analogies.json
 data/snippets.json
+audit/
