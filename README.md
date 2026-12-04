@@ -46,7 +46,7 @@ No build step and no server. Open `index.html` in any modern browser and it work
   - targets: QPS, latency, read/write ratio, availability
   - requirements, plus required and forbidden components
   - a 📚 **Learn first** panel listing 2–3 concepts to read before you start
-- **Grading:** rule-based. 1★ at 60%, 2★ at 80%, 3★ at 100% of checks passed.
+- **Grading:** rule-based. 1★ at 60%, 2★ at 80%, 3★ at 100% of checks passed. Caps: a missing required component ("Uses X") caps the result at 0★; components outside the scenario's `allow` list (required + reference solution + starting design, plus DNS/Monitoring on backend and DNS/CDN/Error Tracking on frontend) or arrows pointing upstream (into a client, or out of a data store) cap it at 1★.
 - **Hints:** 💡 Hint reveals the next failing check. Revealed hints stay in the panel and survive a re-Check.
 - **Model answer:** shown after you solve the scenario.
 - 🚨 **Incident** scenarios start from a broken design that you fix.
