@@ -1,0 +1,91 @@
+{
+ "selftest": {
+  "pass": 29,
+  "fail": [],
+  "title": "SELFTEST PASS"
+ },
+ "axe": {
+  "landing": {
+   "violations": 2,
+   "nodes": 20,
+   "rules": {
+    "color-contrast": 5,
+    "region": 15
+   }
+  },
+  "appFirst": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "canvas": {
+   "violations": 3,
+   "nodes": 3,
+   "rules": {
+    "page-has-heading-one": 1,
+    "region": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "checkResult": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "campaign": {
+   "violations": 4,
+   "nodes": 93,
+   "rules": {
+    "color-contrast": 13,
+    "heading-order": 1,
+    "region": 78,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "learn": {
+   "violations": 2,
+   "nodes": 3,
+   "rules": {
+    "region": 2,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "reader": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "landmark-unique": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "profile": {
+   "violations": 4,
+   "nodes": 45,
+   "rules": {
+    "color-contrast": 36,
+    "heading-order": 1,
+    "region": 7,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "inspect": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  }
+ },
+ "afterClear": {
+  "nodes": 5,
+  "modalOn": true
+ },
+ "errors": []
+}
