@@ -9,7 +9,7 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');const {spawn}=r
  t(learn.cards.length==3,'b1 Learn first lists 3 concepts: '+learn.cards.join(' | '));t(!learn.aff&&!learn.ph,'default config: no affiliate block and no placeholder text in Learn first');
  await p.click('details.learn .lcard');await sleep(100);t(/Concept/i.test(await A.ev(()=>document.querySelector('#sideBody .ckicker')?.innerText||''))&&await A.ev(()=>tab)=='inspect','clicking a Learn-first card opens the concept card');t(await A.ev(()=>Reader.open&&document.querySelector('#reader').classList.contains('on')),'topic opens the full-screen reader');await p.keyboard.press('Escape');await sleep(80);
  // build b1 with mouse, inspect server node
- await A.ev(()=>document.querySelector('#clr').click());
+ await A.clear();
  await A.dragPalette('client',450,250);await A.dragPalette('server',750,250);await A.dragPalette('sql',1050,250);const [c,s,d]=(await A.graph()).nodes.map(n=>n.id);
  await A.clickNode(s);const card=await A.ev(()=>({title:document.querySelector('#sideBody .ctitle2')?.innerText,pros:document.querySelectorAll('#sideBody ul.pc.pro li').length,cons:document.querySelectorAll('#sideBody ul.pc.con li').length,rel:document.querySelectorAll('#sideBody button.rel').length}));
  t(card.title&&card.pros>0&&card.cons>0,'clicking Web/App Server shows concept card with split Pros/Cons '+JSON.stringify(card));

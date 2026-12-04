@@ -30,11 +30,13 @@ No build step and no server. Open `index.html` in any modern browser and it work
 - **Placing and connecting:** drag a palette item onto the canvas. Drag a node to move it. Drag from a node's blue port onto another node to connect them (Esc cancels).
 - **Selecting and deleting:** click a node or arrow, then press Delete or Backspace.
 - **Panning:** drag the empty background.
+- **Undo / redo:** ↶ Undo and ↷ Redo buttons on the canvas, Ctrl/⌘+Z, Shift+Ctrl/⌘+Z or Ctrl+Y. Covers add, connect, move, delete, Clear, Reset, Load and Import (100 steps per scenario).
+- **Autosave:** every edit is saved to this browser about 0.4 s later (`draft.<scenario>`) and restored on reload. File → Save is a separate checkpoint that 📂 Load restores.
 - **Inspect:** click a component (without dragging) to see its concept card: summary, when to use it, pros and cons, and related concepts you can click through. Components with no matching concept fall back to their built-in description.
 - **Simulate:** request dots flow along your arrows.
 - **File menu:**
   - Save / Load (per scenario, in localStorage)
-  - Reset scenario
+  - Reset scenario and Clear canvas (both ask first; the canvas change can be undone)
   - **Import JSON**, with validation; dropping a `.json` file onto the canvas also works
   - Export JSON / Export PNG
   - Custom scenario

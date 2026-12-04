@@ -42,10 +42,11 @@ svg.onmousedown=ev=>{if(ev.button)return;sel=null;const sx=ev.clientX-pan.x,sy=e
 onkeydown=e=>{if(typeof Reader!='undefined'&&Reader.open){Reader.key(e);return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){if(e.key=='Escape'&&$('#modal')&&$('#modal').classList.contains('on')){e.preventDefault();closeModal()}return}
  if(e.key=='Escape'){if(linking){linking=null;onmousemove=null;draw()}closeModal();sel=null;draw();return}
  if($('#modal').classList.contains('on'))return;
+ if((e.ctrlKey||e.metaKey)&&!e.altKey){const k=e.key.toLowerCase();if(k=='z'){e.preventDefault();e.shiftKey?Hist.redo():Hist.undo();return}if(k=='y'&&!e.metaKey){e.preventDefault();Hist.redo();return}}
  if((e.key=='Delete'||e.key=='Backspace')&&sel){e.preventDefault();if(sel.n){g.edges=g.edges.filter(z=>z.a!=sel.n.id&&z.b!=sel.n.id);g.nodes=g.nodes.filter(n=>n!=sel.n)}else g.edges=g.edges.filter(z=>z!=sel.e);sel=null;draw();renderSide();touch()}};
 // replaceGraph: the user replaced the canvas (Clear, Reset, Load, Import). setGraph: the app swapped it (open scenario, test hook).
-function replaceGraph(x){setGraph(x);touch()}
-function setGraph(x){g=JSON.parse(JSON.stringify(x||{nodes:[],edges:[]}));nid=Math.max(0,...g.nodes.map(n=>n.id))+1;sel=null;pan={x:0,y:0};draw()}
+function replaceGraph(x){setGraph(x,true);touch()}
+function setGraph(x,keepHist){g=JSON.parse(JSON.stringify(x||{nodes:[],edges:[]}));nid=Math.max(0,...g.nodes.map(n=>n.id))+1;sel=null;pan={x:0,y:0};if(!keepHist)Hist.reset();draw()}
 // ---------- side panel ----------
 function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));renderSide()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
@@ -116,13 +117,34 @@ let simT=null;function toggleSim(){if(simT){clearInterval(simT);simT=null;$('#dg
  simT=setInterval(()=>{const st=g.nodes.filter(n=>CLI.includes(n.t));(st.length?st:g.nodes.slice(0,1)).forEach(s=>hop(s,0))},700)}
 function hop(n,d){if(d>12)return;const out=g.edges.filter(e=>e.a==n.id);if(!out.length)return;const e=out[Math.random()*out.length|0],b=N(e.b);if(!b)return;const p=edgePt(n,ctr(b)),q=edgePt(b,ctr(n)),dot=el('circle',{class:'dot',r:5});$('#dg').append(dot);let t=0;
  (function f(){t+=.04;if(t>=1||!simT){dot.remove();if(simT)hop(b,d+1);return}dot.setAttribute('cx',p.x+(q.x-p.x)*t);dot.setAttribute('cy',p.y+(q.y-p.y)*t);requestAnimationFrame(f)})()}
+// ---------- undo / redo ----------
+// u = JSON snapshots of {nodes,edges}, last = current state; r = undone states. A new edit clears r. setGraph() starts a fresh history;
+// replaceGraph() (Clear, Reset, Load, Import) pushes, so those are undoable too. Pan and selection are not history.
+const MOD=/Mac|iPhone|iPad/.test(navigator.platform||'')?'⌘':'Ctrl+';
+const Hist={u:[],r:[],cap:100,
+ snap(){return JSON.stringify({nodes:g.nodes,edges:g.edges})},
+ reset(){this.u=[this.snap()];this.r=[];this.ui()},
+ push(){const s=this.snap();if(s===this.u[this.u.length-1])return;this.u.push(s);if(this.u.length>this.cap+1)this.u.shift();this.r=[];this.ui()},
+ undo(){if(this.u.length<2)return false;this.r.push(this.u.pop());this.apply(this.u[this.u.length-1]);return true},
+ redo(){if(!this.r.length)return false;const s=this.r.pop();this.u.push(s);this.apply(s);return true},
+ apply(s){const x=JSON.parse(s);g={nodes:x.nodes,edges:x.edges};nid=Math.max(nid,Math.max(0,...g.nodes.map(n=>n.id))+1);sel=null;draw();touch();this.ui()},
+ ui(){const u=$('#undo'),r=$('#redo');if(!u)return;u.disabled=this.u.length<2;r.disabled=!this.r.length;
+  u.setAttribute('aria-label',`Undo${u.disabled?' (nothing to undo)':''}, ${MOD}Z`);r.setAttribute('aria-label',`Redo${r.disabled?' (nothing to redo)':''}, ${MOD}Shift+Z`);u.title=`Undo (${MOD}Z)`;r.title=`Redo (${MOD}Shift+Z)`}};
+$('#undo').onclick=()=>Hist.undo();$('#redo').onclick=()=>Hist.redo();
+// ---------- confirm dialog (Clear, Reset) ----------
+function askConfirm(o,onOk){modal(`<h1 id=cfT>${esc(o.title)}</h1><p>${o.body}</p><div class=cfrow><button id=cfCancel>Cancel</button><button id=cfOk class=pri>${esc(o.ok)}</button></div>`,'confirm');
+ const m=$('#mbox');m.setAttribute('role','alertdialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','cfT');
+ $('#cfOk').onclick=()=>{closeModal();onOk()};$('#cfCancel').onclick=closeModal;$('#cfCancel').focus()}
+const plural=(n,w)=>`${n} ${w}${n==1?'':'s'}`;
+function clearCanvas(){if(!g.nodes.length&&!g.edges.length)return;
+ askConfirm({title:'Clear the canvas?',body:`This removes ${plural(g.nodes.length,'component')} and ${plural(g.edges.length,'connection')}. You can undo it with ${MOD}Z. A design you saved with File → Save is not touched.`,ok:'Clear canvas'},()=>replaceGraph())}
 // ---------- autosave ----------
 // Every structural edit calls touch(); the canvas is written to draft.<scenario> 400 ms later (slot captured now, so a quick
 // scenario switch still saves to the right place). Explicit 💾 Save (design.<id>) is separate and untouched.
 const AUTOSAVE_MS=400;let asTimer=null,asKey=null;
 const draftKey=()=>'draft.'+(cur?cur.id:'free');
 const setAsv=t=>{const e=$('#asv');if(e)e.textContent=t};
-function touch(){asKey=draftKey();clearTimeout(asTimer);asTimer=setTimeout(flushAutosave,AUTOSAVE_MS);setAsv('Saving…')}
+function touch(){Hist.push();asKey=draftKey();clearTimeout(asTimer);asTimer=setTimeout(flushAutosave,AUTOSAVE_MS);setAsv('Saving…')}
 function flushAutosave(){clearTimeout(asTimer);asTimer=null;if(!asKey)return;const k=asKey;asKey=null;
  setAsv(STORE.set(k,JSON.stringify({v:1,at:new Date().toISOString(),graph:{nodes:g.nodes,edges:g.edges}}))?'✓ Draft saved':'⚠ Not saved')}
 function dropDraft(){clearTimeout(asTimer);asTimer=null;asKey=null;STORE.del(draftKey());setAsv('')}
@@ -132,7 +154,10 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='
 const slot=()=>'design.'+(cur?cur.id:'free');
 function saveDesign(){if(STORE.set(slot(),JSON.stringify(g)))toast('💾 Saved','Design saved in this browser.');else toast('⚠ Not saved','This browser blocked or filled its storage. Use File → Export JSON to keep a copy.')}
 function loadDesign(){const s=storedGraph(slot());if(s){replaceGraph(s);toast('📂 Loaded','Restored your saved design.')}else toast('Nothing saved','No saved design for this scenario yet.')}
-function resetDesign(){STORE.del(slot());dropDraft();setGraph(cur&&cur.start);lastRes=null;renderSide()}
+function resetDesign(){const base=cur&&cur.start?{nodes:cur.start.nodes,edges:cur.start.edges}:{nodes:[],edges:[]},dirty=Hist.snap()!==JSON.stringify(base),saved=STORE.get(slot())!=null;
+ const go=()=>{const old=STORE.get(slot());if(old!=null)STORE.set('backup.reset.'+slot(),old);STORE.del(slot());setGraph(base,true);Hist.push();dropDraft();lastRes=null;renderSide()};
+ if(!dirty&&!saved){go();return}
+ askConfirm({title:'Reset this scenario?',body:`The canvas goes back to ${cur&&cur.start?'the starting design':'empty'}, discarding your ${plural(g.nodes.length,'component')}${saved?' and your 💾 saved copy of this scenario':''}. You can undo the canvas change with ${MOD}Z.`,ok:'Reset scenario'},go)}
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 // ---------- import (counterpart of exportJSON) ----------
 const IMPORT_LIMITS={bytes:1e6,nodes:300,edges:1000,coord:1e5};
@@ -176,7 +201,7 @@ function exportPNG(){if(!isPro()){showPricing('Export PNG');return}if(!g.nodes.l
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl))}
 // ---------- modals ----------
 function modal(html,cls){$('#mbox').className='mbox'+(cls?' '+cls:'');$('#mbox').innerHTML=`<button class=x onclick="closeModal()">✕</button>`+html;$('#modal').classList.add('on')}
-function closeModal(){$('#modal').classList.remove('on')}
+function closeModal(){$('#modal').classList.remove('on');const m=$('#mbox');m.removeAttribute('role');m.removeAttribute('aria-modal');m.removeAttribute('aria-labelledby')}
 $('#modal').onmousedown=e=>{if(e.target.id=='modal')closeModal()};
 
 
@@ -226,7 +251,7 @@ function saveCustom(){const v=n=>[...document.querySelectorAll(`input[name=${n}]
 // ---------- wiring ----------
 $('#chk').onclick=doCheck;$('#hint').onclick=hintBtn;$('#sim').onclick=toggleSim;$('#btnMap').onclick=showCampaign;$('#btnDaily').onclick=startDaily;$('#btnLearn').onclick=showLearn;$('#chip').onclick=showProfile;$('#goPro').onclick=()=>showPricing();
  document.querySelectorAll('#trackSw [data-track]').forEach(b=>b.onclick=()=>setTrack(b.dataset.track));
-$('#sv').onclick=saveDesign;$('#ld').onclick=loadDesign;$('#exj').onclick=exportJSON;$('#imj').onclick=()=>$('#impFile').click();$('#exp').onclick=exportPNG;$('#rst').onclick=resetDesign;$('#clr').onclick=()=>replaceGraph();$('#cust').onclick=showCustom;$('#tour').onclick=()=>{Onboarding.start(true)};
+$('#sv').onclick=saveDesign;$('#ld').onclick=loadDesign;$('#exj').onclick=exportJSON;$('#imj').onclick=()=>$('#impFile').click();$('#exp').onclick=exportPNG;$('#rst').onclick=resetDesign;$('#clr').onclick=clearCanvas;$('#cust').onclick=showCustom;$('#tour').onclick=()=>{Onboarding.start(true)};
 document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{e.stopPropagation();b.parentNode.classList.toggle('open')});document.addEventListener('click',()=>document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open')));
 // checkout return: ?license=KEY
 const qp=CONFIG.PRO_ENABLED&&new URLSearchParams(location.search).get(CONFIG.PAYMENT.redirectParam);if(qp)activateLicense(qp).then(ok=>{toast(ok?'💎 Pro unlocked':'License problem',ok?'Thanks for your purchase!':'The license in the link was not valid.');updateHeader()});
@@ -263,4 +288,7 @@ function runSelfTest(){const out=[],ok=(c,m)=>out.push((c?'PASS ':'FAIL ')+m);
  ok(!validLicenseFormat('SYSD-AAAA-BBBB-CCCC'),'bad license rejected');
  Promise.resolve().then(()=>{ok(!CONFIG.PRO_ENABLED,'PRO_ENABLED is false');ok(!document.querySelector('#goPro').offsetParent,'Go Pro button hidden');showPricing('x');ok(!$('#modal').classList.contains('on'),'pricing modal suppressed');ok(hintsLeft()==Infinity,'hints unlimited when Pro disabled');ok(SCENARIOS.length>=15,'scenario count '+SCENARIOS.length);
   SCENARIOS.forEach(s=>scenarioRules(s).forEach(x=>{if(!x||!x.test)ok(false,'bad rule in '+s.id)}));
+  ok(STORE.getJSON('st.none',x=>x,'fb')==='fb','storage: missing key → fallback');STORE.set('st.bad','{x');ok(STORE.getJSON('st.bad',x=>x,7)===7&&!!STORE.get('corrupt.st.bad.0'),'storage: corrupt JSON → fallback, raw text quarantined');
+  ok(migrateStorage().to==SCHEMA_VERSION&&STORE.get('schema')==String(SCHEMA_VERSION),'storage: legacy (unversioned) data migrates to schema '+SCHEMA_VERSION);
+  {const n=g.nodes.length;addNode('cache',5,5);ok(Hist.undo()&&g.nodes.length==n,'undo removes the node just added');ok(Hist.redo()&&g.nodes.length==n+1,'redo puts it back')}
   ok(errors.length==0,'no JS errors '+errors.join('|'));const pre=document.createElement('pre');pre.id='selftest';pre.textContent=out.join('\n');document.body.append(pre);document.title=out.some(l=>l.startsWith('FAIL'))?'SELFTEST FAIL':'SELFTEST PASS'})}

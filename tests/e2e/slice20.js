@@ -46,7 +46,7 @@ const {launch,api,sleep}=require('./lib');
  await A.ev(()=>{g.edges.pop();touch()});await sleep(700);await A.ev(()=>{P.best.i1=undefined;delete P.best.i1;saveP()});await reload();await A.ev(()=>openScenario('i1'));
  t((await gr()).edges.length==i1.edges.length-1&&i1.nodes.length==6,'incident i1: an edited starting design restores ('+i1.edges.length+' → '+(await gr()).edges.length+' edges)');
  // ---- 6. Reset discards both copies ----
- await A.ev(()=>resetDesign());t(await A.ev(()=>(await0=>localStorage.getItem('sysdraw.draft.i1')==null&&g.edges.length)())==i1.edges.length,'Reset restores the start and removes the draft');
+ await A.ev(()=>resetDesign());await sleep(80);await A.click('#cfOk');t(await A.ev(()=>localStorage.getItem('sysdraw.draft.i1')==null&&g.edges.length)==i1.edges.length,'Reset restores the start and removes the draft');
  await sleep(600);t(await A.ev(()=>localStorage.getItem('sysdraw.draft.i1'))==null,'…and nothing re-creates it');
  // ---- 7. free build ----
  await A.ev(()=>{freeBuild();setGraph({nodes:[],edges:[]});addNode('cdn',50,50);addNode('dns',300,50)});await sleep(700);await reload();await A.ev(()=>{freeBuild()});
