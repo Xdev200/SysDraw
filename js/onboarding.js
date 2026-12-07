@@ -28,6 +28,6 @@ const Onboarding={
   next(){if(this.i<this.steps.length-1)this.go(this.i+1);else this.finish(false)},
   finish(skipped){if(!this.active)return;this.active=false;STORE.set('onboarded',skipped?'skipped':'done');
     ['coach','coachRing'].forEach(id=>{const e=document.getElementById(id);e&&e.remove()});
-    if(typeof track=='function')track('onboarding_done',{skipped,step:this.i+1});if(!skipped)toast('🎓 You\'re ready','Finish the scenario to earn XP, then open the 🗺 Campaign for more.')}
+    if(typeof track=='function')track('onboarding_done',{skipped,step:this.i+1});if(!skipped&&!document.querySelector('#toasts .toast'))toast('🎓 You\'re ready','Finish the scenario to earn XP, then open the 🗺 Campaign for more.')}
 };
 addEventListener('resize',()=>Onboarding.place());
