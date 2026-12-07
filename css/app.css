@@ -233,3 +233,7 @@ body.reading #toasts{z-index:75}
 .checklist{margin:2px 0 6px}#chkNote{margin:6px 0 0;font-size:12.5px}.stale{margin:6px 0 0;font-size:12.5px;font-weight:600;color:var(--hint)}
 #sideBody .res+.checklist{margin-top:4px}
 details.notes{margin:12px 0 2px}details.notes summary{cursor:pointer;font-weight:800;font-size:13px}details.notes ul.req{margin-top:6px}
+
+/* W1-10: empty canvas card */
+.empty-state{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;max-width:min(340px,calc(100% - 40px));text-align:center;background:#fff;border:var(--bw) solid var(--ink);border-radius:16px;box-shadow:var(--sh);padding:16px 20px;pointer-events:none}
+.empty-state[hidden],.tip[hidden]{display:none}.empty-state p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--ink)}.empty-state button{pointer-events:auto}

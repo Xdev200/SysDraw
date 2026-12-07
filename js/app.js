@@ -32,7 +32,22 @@ function draw(){$('#vp').setAttribute('transform',`translate(${pan.x},${pan.y})`
   const ic=el('svg',{x:8,y:6,width:56,height:56,viewBox:'0 0 64 64'});ic.innerHTML=(ICON[n.t]||ICON.client)();const t2=el('text',{x:68,y:39});nodeText(t2,cname(n.t));gr.append(ic,t2);
   const pt=el('circle',{class:'port',cx:W,cy:H/2,r:6});pt.onmousedown=ev=>{if(ev.button)return;ev.stopPropagation();startLink(n,ev)};gr.append(pt);
   gr.onmousedown=ev=>{if(ev.button)return;ev.stopPropagation();sel={n};drag(n,ev);draw()};ng.append(gr)});
- if(typeof Onboarding!='undefined')Onboarding.tick()}
+ syncEmpty();if(typeof Onboarding!='undefined')Onboarding.tick()}
+// ---------- empty canvas + progressive tip (W1-10) ----------
+// card: no nodes yet (and the tour is not talking). pill: step 1 until the first arrow, then the pan / Delete tips for 8 s, then gone for good (ui.tipDone).
+const TIP_A='Drag a part onto the canvas, then drag from its blue dot to another part to connect them.',TIP_B='Click a part to learn about it. Delete removes the selection. Drag the background to pan.';
+let tipSeenA=false,tipTimer=0,tipPrevEdges=0;
+const firstPart=()=>curTrack==='frontend'?['browser-client','Browser']:['client','Client'];
+function syncEmpty(){const card=$('#emptyState'),tip=$('#tip');if(!card||!tip)return;
+ const show=!g.nodes.length&&!(typeof Onboarding!='undefined'&&Onboarding.active);card.hidden=!show;
+ if(show){const [t,n]=firstPart();$('#esText').textContent='Your canvas is empty. Drag a part from the palette, or start with one click.';$('#esAdd').textContent='Add '+n;$('#esAdd').dataset.t=t}
+ const done=STORE.get('ui.tipDone')=='1',e=g.edges.length;let txt='';
+ if(!done&&!show){
+  if(!e){txt=TIP_A;tipSeenA=true;clearTimeout(tipTimer);tipTimer=0}
+  else if(!tipSeenA)STORE.set('ui.tipDone','1');
+  else{txt=TIP_B;if(!tipTimer&&!tipPrevEdges)tipTimer=setTimeout(()=>{STORE.set('ui.tipDone','1');tipTimer=0;tip.hidden=true},8000)}}
+ tipPrevEdges=e;tip.textContent=txt;tip.hidden=!txt}
+function addFirstPart(){const wr=$('#wrap').getBoundingClientRect();return addNode($('#esAdd').dataset.t,Math.round(Math.max(40,wr.width*.2)-pan.x),Math.round(wr.height/2-H/2)-pan.y)}
 const ctr=n=>({x:n.x+W/2,y:n.y+H/2});
 function edgePt(n,to){const c=ctr(n),dx=to.x-c.x,dy=to.y-c.y,s=Math.min(Math.abs((W/2+4)/(dx||1e-9)),Math.abs((H/2+4)/(dy||1e-9)));return{x:c.x+dx*s,y:c.y+dy*s}}
 function ep(a,b){const p=edgePt(a,ctr(b)),q=edgePt(b,ctr(a));return`M${p.x},${p.y}L${q.x},${q.y}`}
@@ -271,7 +286,7 @@ function saveCustom(){const v=n=>[...document.querySelectorAll(`input[name=${n}]
  const s={id:'c'+Date.now(),custom:true,track:typeof curTrack!=='undefined'?curTrack:'backend',tier:'Custom',type:'build',title,brief:$('#cBrief').value,reqs:$('#cReqs').value.split('\n').filter(Boolean),required:v('req'),forbidden:v('forb').map(t=>[t,'']),rules:curTrack==='frontend'?['fEntry','conn']:['entry','conn'],stats:{},model:$('#cModel').value};
  P.custom.push(s);saveP();checkAch();openScenario(s.id)}
 // ---------- wiring ----------
-$('#chk').onclick=doCheck;$('#hint').onclick=hintBtn;$('#sim').onclick=toggleSim;$('#btnMap').onclick=showCampaign;$('#btnDaily').onclick=startDaily;$('#btnLearn').onclick=showLearn;$('#chip').onclick=showProfile;$('#goPro').onclick=()=>showPricing();
+$('#esAdd').onclick=addFirstPart;$('#chk').onclick=doCheck;$('#hint').onclick=hintBtn;$('#sim').onclick=toggleSim;$('#btnMap').onclick=showCampaign;$('#btnDaily').onclick=startDaily;$('#btnLearn').onclick=showLearn;$('#chip').onclick=showProfile;$('#goPro').onclick=()=>showPricing();
  document.querySelectorAll('#trackSw [data-track]').forEach(b=>b.onclick=()=>setTrack(b.dataset.track));
 $('#sv').onclick=saveDesign;$('#ld').onclick=loadDesign;$('#exj').onclick=exportJSON;$('#imj').onclick=()=>$('#impFile').click();$('#exp').onclick=exportPNG;$('#rst').onclick=resetDesign;$('#clr').onclick=clearCanvas;$('#cust').onclick=showCustom;$('#tour').onclick=()=>{Onboarding.start(true)};
 document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{e.stopPropagation();b.parentNode.classList.toggle('open')});document.addEventListener('click',()=>document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open')));
@@ -320,4 +335,5 @@ function runSelfTest(){const out=[],ok=(c,m)=>out.push((c?'PASS ':'FAIL ')+m);
    document.getElementById('toasts').innerHTML='';for(let i=0;i<5;i++)toast('t'+i,'x');ok(document.querySelectorAll('#toasts .toast').length==2,'toast cap: 2 on screen');document.getElementById('toasts').innerHTML='';
    ok(scenarioRules(findS('b1')).every(r=>grade(findS('b1'),g).rs.some(x=>x.label==r.label)),'checklist rows are the graded rules');
    ok(!RL.replica.test({nodes:[{id:1,t:'server'},{id:2,t:'replica'}],edges:[{a:1,b:2}]})&&RL.replica.test({nodes:[{id:1,t:'sql'},{id:2,t:'replica'}],edges:[{a:1,b:2}]}),'replica check needs DB → Replica')}
+  {setGraph();const wasActive=Onboarding.active;Onboarding.active=false;syncEmpty();ok(!$('#emptyState').hidden&&$('#esAdd').textContent.startsWith('Add '),'empty canvas shows the empty-state card');addFirstPart();ok($('#emptyState').hidden&&g.nodes.length==1,'adding the first part hides the card');Onboarding.active=wasActive}
   ok(errors.length==0,'no JS errors '+errors.join('|'));const pre=document.createElement('pre');pre.id='selftest';pre.textContent=out.join('\n');document.body.append(pre);document.title=out.some(l=>l.startsWith('FAIL'))?'SELFTEST FAIL':'SELFTEST PASS'})}
