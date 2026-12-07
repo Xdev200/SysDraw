@@ -1,0 +1,60 @@
+{
+ "selftest": {
+  "pass": 37,
+  "fail": 0
+ },
+ "axe": {
+  "landing": "2v/20n",
+  "appFirst": "2v/2n",
+  "emptyCanvas": "2v/2n",
+  "checkResult": "3v/3n",
+  "campaign": "4v/93n",
+  "learn": "2v/3n",
+  "reader": "2v/2n",
+  "profile": "4v/45n",
+  "inspect": "2v/2n"
+ },
+ "panel": {
+  "reqTop": 351,
+  "learnTop": 953,
+  "learnOpen": false,
+  "ruleRowsBeforeCheck": 11,
+  "gradedChecks": 11,
+  "reqBullets": 3,
+  "aff": 0,
+  "viewportH": 900
+ },
+ "empty": {
+  "emptyState": true,
+  "tip": "",
+  "afterFirstNode": false
+ },
+ "partial": {
+  "stars": 2,
+  "toasts": [
+   "🏅 3 achievements unlocked | 🚀 Hello World: Solve your first scenario | 🧠 No Training Wheels: Solve a scenario without hints | 📅 Daily Driver: Complete a daily challenge",
+   "2★ earned | 2 checks still failing. +172 XP"
+  ],
+  "score": "9 of 11 checks pass. Fix the rest for 3★.",
+  "rows": 11,
+  "maxToastsAtOnce": 2
+ },
+ "zero": {
+  "stars": 0,
+  "toasts": [],
+  "score": "9 of 11 checks pass. Capped at 0★ until “Uses SQL DB” passes."
+ },
+ "solved": {
+  "stars": 3,
+  "maxToastsAtOnce": 2
+ },
+ "accuracy": {
+  "serverReplicaPasses": false,
+  "dbReplicaPasses": true,
+  "replicaHint": "A single DB is a single point of failure. Connect the primary to a replica (DB → Replica) so you have a second copy. For failover, use a synchronous or semi-sync standby: an async replica can lose the most recent writes.",
+  "queueLabel": "Message Queue / Log",
+  "a1ModelHasShock": false,
+  "a1Model": "ers go to a Queue → Workers that commit to SQL in a transaction. The atomic stock decrement is what prevents overselling; the queue absorbs the spike so the DB commits at a steady "
+ },
+ "errors": 0
+}
