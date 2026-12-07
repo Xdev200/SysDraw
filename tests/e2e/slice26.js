@@ -43,8 +43,10 @@ const {launch,api,sleep}=require('./lib');
  await A.ev(()=>{openScenario('b1',{quiet:true});build([['client',16,100],['server',16,260],['sql',16,420]],[[1,2]])});await sleep(150);
  await tap('#chk');
  t(await drawer()=='side'&&await inView('#sideBody .res .score')||await A.ev(()=>{const e=document.querySelector('#sideBody .score').getBoundingClientRect();return e.top>=0&&e.bottom<=innerHeight}),'Check design opens the Panel drawer with the stars and score line in view');
+ t(await A.ev(()=>{const e=document.querySelector('#sideBody .res .stars').getBoundingClientRect(),sc=document.querySelector('#sideBody .score').getBoundingClientRect(),at=(x,y)=>{const n=document.elementFromPoint(x,y);return !!n&&!n.closest('#toasts')};return e.top>=0&&at(e.left+10,e.top+e.height/2)&&at(sc.left+10,sc.top+sc.height/2)}),'after Check the stars and score line are scrolled into view and not covered by a toast');
  const tr=await A.ev(()=>[...document.querySelectorAll('#toasts .toast')].map(e=>{const r=e.getBoundingClientRect();return[r.left>=0,r.right<=innerWidth]}));
  t(tr.length>0&&tr.every(x=>x[0]&&x[1]),'toasts fit the 375 px screen ('+tr.length+')');
+ {const n0=await A.ev(()=>document.querySelectorAll('#toasts .toast').length);const tr0=await rect('#toasts .toast');await p.touchscreen.tap(tr0.l+tr0.w/2,tr0.t+tr0.h/2);await sleep(200);t(n0>0&&await A.ev(()=>document.querySelectorAll('#toasts .toast').length)==n0-1,'tapping a toast dismisses it on a phone')}
  await tap('#side .dclose');
  await A.ev(()=>{openScenario('b2',{fromLanding:true})});await sleep(350);t(await drawer()=='side','opening a scenario (campaign / daily / Next) opens the brief drawer');
  await A.ev(()=>setDrawer(''));await A.ev(()=>{openScenario('b3',{fromLanding:true,quiet:true})});await sleep(350);t(!(await drawer()),'opening with {quiet:true} (page load, track switch) leaves the canvas clear');
