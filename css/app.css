@@ -5,7 +5,7 @@
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23D9BC8A' stroke-width='1.2' opacity='.55'%3E%3Cpath d='M0 14C60 6 90 26 150 16S220 8 240 14'/%3E%3Cpath d='M0 40C40 32 100 50 160 40S210 30 240 40'/%3E%3Cpath d='M0 66C70 58 110 78 170 66S220 60 240 66'/%3E%3Cpath d='M0 92C50 86 90 102 150 92S215 84 240 92'/%3E%3Cpath d='M0 112C60 106 120 118 180 110S228 108 240 112'/%3E%3Cellipse cx='186' cy='52' rx='14' ry='4'/%3E%3Cellipse cx='186' cy='52' rx='7' ry='2'/%3E%3C/g%3E%3C/svg%3E");
  --waves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M0 30C20 10 40 50 60 30S100 10 120 30' fill='none' stroke='%232343D8' stroke-width='2.5' opacity='.22'/%3E%3C/svg%3E");
  --grid:linear-gradient(#2343D8 1.5px,transparent 1.5px) 0 0/18px 18px,linear-gradient(90deg,#2343D8 1.5px,transparent 1.5px) 0 0/18px 18px}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;height:100vh;overflow:hidden}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 a{color:var(--cobalt)}
 header{display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(--brown);border-bottom:3px solid var(--ink);min-width:0;color:#fff}
 .logo{font-weight:900;font-size:18px;color:#fff;margin-right:6px;letter-spacing:.2px;white-space:nowrap;cursor:pointer}.logo .hex{color:var(--mint)}.logo #proTag{color:var(--ink);background:var(--mint);border:2px solid var(--ink);border-radius:6px;font-size:11px;padding:0 5px}
@@ -107,8 +107,26 @@ body.track-frontend{--pal-w:240px}
 @media (max-width:1024px){:root{--side-w:300px;--pal-w:200px}body.track-frontend{--pal-w:208px}
  header{flex-wrap:wrap;gap:5px;padding:6px 8px}.sp{display:none}#chk{margin-left:auto}
  header button{padding:4px 8px}#scTitle{max-width:120px}.xpbar{width:64px}#chip{padding:3px 8px 3px 4px}}
-@media (max-width:768px){:root{--side-w:240px;--pal-w:176px}body.track-frontend{--pal-w:184px}
- #scTitle{display:none}.xpbar{width:48px}#xpTxt{display:none}.tip{display:none}}
+@media (max-width:768px){
+ #scTitle{display:none}.xpbar{width:48px}#xpTxt{display:none}.tip{display:none}
+ /* W1-4: canvas-first. The side panel and the palette are drawers over a full-width canvas. */
+ main{position:relative;overflow:hidden}
+ #wrap{width:100%}
+ #side,#pal{position:absolute;top:0;bottom:0;z-index:20;width:min(340px,84vw);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+ #side{left:0;transform:translateX(-102%);box-shadow:6px 0 0 #1114}
+ #pal{right:0;transform:translateX(102%);box-shadow:-6px 0 0 #1114}
+ body[data-drawer=side] #side,body[data-drawer=pal] #pal{transform:none;visibility:visible;transition-delay:0s}
+ #scrim{position:absolute;inset:0;z-index:15;background:#3a2f2459;opacity:0;pointer-events:none;transition:opacity .2s}
+ body[data-drawer] #scrim{opacity:1;pointer-events:auto}
+ #cvbar .nar{display:inline-flex}
+ #side .dhead,#pal .dhead{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--brown);color:#fff;border-bottom:3px solid var(--ink);flex:none}.dhead b{font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+ .dhead button{padding:3px 10px;font-size:12.5px}
+ #pal .dhead{margin:-8px -10px 6px;position:sticky;top:-8px;z-index:2}
+ #cvbar{flex-wrap:wrap;right:10px}#cvbar .tb{padding:6px 12px}
+ #toasts{left:0;right:0}
+ .banner{top:56px;max-width:calc(100% - 20px);text-align:center}
+}
+.nar,.dhead{display:none}
 .mbox.guide{padding:0 0 26px;font-size:15px;line-height:1.6}
 /* ───── study guide (Learn modal + reading panel): light, flat-geometric, wood + tile ───── */
 .ghero{display:flex;align-items:flex-end;gap:18px;background:var(--brown);color:#fff;padding:26px 30px 0;border-bottom:3px solid var(--ink);border-radius:19px 19px 0 0;overflow:hidden}

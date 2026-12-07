@@ -4,7 +4,7 @@ const {launch,sleep}=require('./lib');
  for(const w of [1440,1280,1024,768]){await p.setViewport({width:w,height:900});await sleep(150);
   const lay=await p.evaluate(()=>{const s=document.querySelector('#side').getBoundingClientRect(),wr=document.querySelector('#wrap').getBoundingClientRect(),pl=document.querySelector('#pal').getBoundingClientRect();
    return{order:s.right<=wr.left+1&&wr.right<=pl.left+1,docOver:document.documentElement.scrollWidth>innerWidth+1,canvasW:wr.width,sideW:s.width,palW:pl.width}});
-  t(lay.order&&!lay.docOver&&lay.canvasW>120,`${w}px layout: side left (${Math.round(lay.sideW)}), palette right (${Math.round(lay.palW)}), canvas ${Math.round(lay.canvasW)}px, no page overflow`);
+  t((w<=768?lay.canvasW>=w-2:lay.order&&lay.canvasW>120)&&!lay.docOver,`${w}px layout: ${w<=768?'canvas full width (side panel and palette are drawers since W1-4)':`side left (${Math.round(lay.sideW)}), palette right (${Math.round(lay.palW)})`}, canvas ${Math.round(lay.canvasW)}px, no page overflow`);
   await p.evaluate(()=>{document.querySelector('.modal-bg,.mbg')&&0;showCampaign()});await sleep(300);
   const r=await p.evaluate(()=>{const tr=[...document.querySelectorAll('.trk')];const cards=[...document.querySelectorAll('.trk .mn')];
    const over=tr.filter(x=>x.scrollWidth>x.clientWidth+1).length;

@@ -41,9 +41,9 @@ const {launch,api,sleep}=require('./lib');
  await p.click('#esAdd');await sleep(150);t((await A.graph()).nodes[0].t=='browser-client','it places the track\'s first part (browser-client)');
  await A.ev(()=>setTrack('backend'));
  // small screens: card is inside the canvas, pill is hidden by the existing ≤768px rule
- // 768: fits. 375: the canvas itself is still pushed off-screen by the side panel + palette (W1-4 fixes that layout), so only the logic is asserted there.
+ // 768 and 375: the canvas is full width since W1-4, so the card and its button are on screen at both
  for(const [w,h] of [[768,900],[375,800]]){await p.setViewport({width:w,height:h});await boot();await A.ev(()=>{setGraph();});await sleep(150);
-  const c=await card();t(!!c&&c.btn=='Add Client',w+'px: the empty card is shown with its button');
-  if(w==768){t(c.inCanvas,'768px: the card fits inside the canvas');t(await A.ev(()=>{const e=document.querySelector('#esAdd').getBoundingClientRect();return e.width>0&&e.right<=innerWidth&&e.bottom<=innerHeight}),'768px: the Add button is on screen')}}
+  const c=await card();t(!!c&&c.btn=='Add Client'&&c.inCanvas,w+'px: the empty card is shown inside the canvas with its button');
+  t(await A.ev(()=>{const e=document.querySelector('#esAdd').getBoundingClientRect();return e.width>0&&e.left>=0&&e.right<=innerWidth&&e.bottom<=innerHeight}),w+'px: the Add button is on screen')}
  await p.setViewport({width:1440,height:900});
  t(errs.length==0,'no console/page errors '+errs.join(' | '));await b.close()})();

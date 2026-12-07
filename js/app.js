@@ -6,17 +6,31 @@ const allScenarios=()=>[...(typeof campaignScenarios==='function'?campaignScenar
 const findS=id=>(typeof allCampaignScenarios==='function'?allCampaignScenarios():SCENARIOS).concat(P.custom).find(s=>s.id==id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // ---------- palette ----------
-function renderPalette(){const pal=$('#pal');pal.innerHTML='';
+function renderPalette(){const pal=$('#pal');pal.innerHTML='<div class="dhead"><b>Parts</b><button type="button" class="dclose" aria-label="Close parts">✕ Close</button></div>';
  const cats=(typeof curTrack!=='undefined'&&curTrack==='frontend'&&typeof FRONTEND_CATS!=='undefined')?FRONTEND_CATS:null;
  if(cats){cats.forEach(g=>{const h=document.createElement('div');h.className='pgrp';h.textContent=g.label;pal.append(h);
   g.types.forEach(k=>{if(C[k])pal.append(paletteItem(k))})})}
  else{for(const k in C)pal.append(paletteItem(k))}}
-function paletteItem(k){const d=document.createElement('div');d.className='pi';d.dataset.t=k;d.draggable=true;d.innerHTML=`<span class=ic>${iconSVG(k,40)}</span><span>${C[k][1]}</span>`;d.ondragstart=e=>e.dataTransfer.setData('t',k);d.onclick=()=>inspect(k);return d}
+function paletteItem(k){const d=document.createElement('div');d.className='pi';d.dataset.t=k;d.draggable=true;d.innerHTML=`<span class=ic>${iconSVG(k,40)}</span><span>${C[k][1]}</span>`;d.ondragstart=e=>e.dataTransfer.setData('t',k);d.onclick=()=>{if(narrow()){addPart(k);setDrawer('');return}inspect(k)};return d}
 renderPalette();
+// ---------- drawers (≤768 px): the side panel and palette slide over a full-width canvas ----------
+const NARROW=matchMedia('(max-width:768px)'),narrow=()=>NARROW.matches;
+function setDrawer(d){const b=document.body,was=b.getAttribute('data-drawer');d?b.setAttribute('data-drawer',d):b.removeAttribute('data-drawer');
+ $('#btnPanel').setAttribute('aria-expanded',String(d=='side'));$('#btnParts').setAttribute('aria-expanded',String(d=='pal'));
+ if(d)setTimeout(()=>{const c=$(d=='side'?'#side .dclose':'#pal .dclose');c&&c.focus({preventScroll:true})},30);
+ else if(was){const a=document.activeElement,t=$(was=='side'?'#btnPanel':'#btnParts');if(a&&a!==document.body&&$('#'+was).contains(a)&&t)t.focus({preventScroll:true})}
+ if(typeof Onboarding!='undefined'){Onboarding.place();setTimeout(()=>Onboarding.place(),260)}}
+NARROW.addEventListener('change',e=>{if(!e.matches)setDrawer('')});
+$('#scrim').onclick=()=>setDrawer('');$('#btnPanel').onclick=()=>setDrawer(document.body.getAttribute('data-drawer')=='side'?'':'side');$('#btnParts').onclick=()=>setDrawer(document.body.getAttribute('data-drawer')=='pal'?'':'pal');
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.dclose'))setDrawer('')});
 // ---------- canvas ----------
 const wrap=$('#wrap'),svg=$('#cv');
 function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
 const N=id=>g.nodes.find(n=>n.id==id);
+// tap-to-add (touch has no palette drag): first free cell of a grid in the visible canvas, panned into view if the grid is full
+function addPart(t){const w=wrap.clientWidth,h=wrap.clientHeight,gx=W+24,gy=H+24,cols=Math.max(1,Math.floor((w-16)/gx));
+ for(let r=0;r<500;r++)for(let c=0;c<cols;c++){const x=16+c*gx-pan.x,y=56+r*gy-pan.y;
+  if(!g.nodes.some(n=>Math.abs(n.x-x)<W+8&&Math.abs(n.y-y)<H+8)){const bottom=y+pan.y+H+8;if(bottom>h)pan.y-=bottom-h;return addNode(t,x,y)}}}
 function addNode(t,x,y){const n={id:nid++,t,x,y};g.nodes.push(n);bump('placed');draw();touch();return n}
 function connect(a,b){if(a==b||g.edges.some(z=>z.a==a&&z.b==b))return false;g.edges.push({a,b});bump('wires');draw();touch();return true}
 wrap.ondragover=e=>e.preventDefault();
@@ -59,6 +73,7 @@ function startLink(n){const r=svg.getBoundingClientRect(),tmp=el('path',{class:'
  onmouseup=e=>{onmousemove=onmouseup=null;if(!linking){draw();return}linking=null;const x=e.clientX-r.left-pan.x,y=e.clientY-r.top-pan.y,t=g.nodes.find(m=>x>=m.x&&x<=m.x+W&&y>=m.y&&y<=m.y+H);if(t&&t!=n)connect(n.id,t.id);draw()}}
 svg.onmousedown=ev=>{if(ev.button)return;sel=null;const sx=ev.clientX-pan.x,sy=ev.clientY-pan.y;wrap.classList.add('panning');onmousemove=e=>{if(!e.buttons){onmouseup(e);return}pan.x=e.clientX-sx;pan.y=e.clientY-sy;draw()};onmouseup=()=>{onmousemove=onmouseup=null;wrap.classList.remove('panning')};draw()};
 onkeydown=e=>{if(typeof Reader!='undefined'&&Reader.open){Reader.key(e);return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){if(e.key=='Escape'&&$('#modal')&&$('#modal').classList.contains('on')){e.preventDefault();closeModal()}return}
+ if(e.key=='Escape'&&document.body.hasAttribute('data-drawer')&&!$('#modal').classList.contains('on')){setDrawer('');return}
  if(e.key=='Escape'){if(linking){linking=null;onmousemove=null;draw()}closeModal();sel=null;draw();return}
  if($('#modal').classList.contains('on'))return;
  if((e.ctrlKey||e.metaKey)&&!e.altKey){const k=e.key.toLowerCase();if(k=='z'){e.preventDefault();e.shiftKey?Hist.redo():Hist.undo();return}if(k=='y'&&!e.metaKey){e.preventDefault();Hist.redo();return}}
@@ -129,12 +144,12 @@ function openScenario(id,opts){const s=findS(id);if(!s)return false;
  flushAutosave();cur=s;attemptHints=0;revealed=new Set();lastRes=null;closeModal();track('scenario_start',{id:s.id,tier:s.tier,type:s.type});
  setGraph(storedGraph('draft.'+s.id)||storedGraph('design.'+s.id)||s.start);
  $('#banner').style.display=s.type=='incident'?'block':'none';$('#banner').textContent=s.type=='incident'?'🚨 Incident: fix the existing (broken) design':'';
- updateHeader();setTab('brief');return true}
+ updateHeader();setTab('brief');if(narrow()&&!(opts&&opts.quiet))setDrawer('side');return true}
 function freeBuild(){flushAutosave();cur=null;lastRes=null;const d=storedGraph('draft.free');if(d)setGraph(d);$('#banner').style.display='none';updateHeader();setTab('brief')}
 function startDaily(){const d=dailyScenario();if(d)openScenario(d.id)}
 function doCheck(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);r.noHints=attemptHints==0;
  if(cur){r.award=award(cur,r,r.noHints);if(r.stars>0){track('scenario_complete',{id:cur.id,tier:cur.tier,stars:r.stars,pct:r.pct,xp:r.award.total,noHints:r.noHints});if(r.stars==3)confetti(220);toast(...checkToast(r))}}
- lastRes=r;updateHeader();setTab('brief');Onboarding.onCheck();return r}
+ lastRes=r;updateHeader();setTab('brief');if(narrow())setDrawer('side');Onboarding.onCheck();return r}
 function revealHint(label){if(revealed.has(label))return;if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(label);updateHeader();renderSide()}
 function hintBtn(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);const fail=r.rs.filter(x=>!x.ok);
  if(!fail.length){toast('👍 Looks good','All checks pass. Hit Check to claim your stars!');return}
@@ -297,9 +312,9 @@ window.SysDraw={get graph(){return g},get pan(){return pan},get profile(){return
 applyTrack();updateHeader();
 const H0=location.hash;
 if(H0=='#selftest')runSelfTest();
-else if(H0.startsWith('#show=')){document.body.classList.add('nofx');const w=H0.slice(6);if(['demo','campaign','pricing','profile'].includes(w))seedDemo();if(w=='campaign')showCampaign();if(w=='pricing')showPricing('Advanced & Expert scenarios');if(w=='profile')showProfile();if(w=='frontend'||w=='learn'){setTrack('frontend',{keepScenario:true});if(w=='learn')showLearn();else{openScenario('fb1');if(FRONTEND_SOLUTIONS&&FRONTEND_SOLUTIONS.fb1){const sol=FRONTEND_SOLUTIONS.fb1;build(sol.nodes,sol.edges)}}}}
-else if(!P.solves&&!STORE.get('seen')){STORE.set('seen',1);openScenario('b1');const skipLand=new URLSearchParams(location.search).get('app')==='1'||/^(#show=|#selftest)/.test(location.hash||'');if(skipLand)Onboarding.start();else window._pendingTour=true}
-else{const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;const first=list[0]&&list[0].id||'b1';openScenario(Object.keys(P.best).length?(list.find(s=>playable(s)&&!(P.best[s.id]||{}).stars)||list[0]).id:first)}
+else if(H0.startsWith('#show=')){document.body.classList.add('nofx');const w=H0.slice(6);if(['demo','campaign','pricing','profile'].includes(w))seedDemo();if(w=='campaign')showCampaign();if(w=='pricing')showPricing('Advanced & Expert scenarios');if(w=='profile')showProfile();if(w=='frontend'||w=='learn'){setTrack('frontend',{keepScenario:true});if(w=='learn')showLearn();else{openScenario('fb1',{quiet:true});if(FRONTEND_SOLUTIONS&&FRONTEND_SOLUTIONS.fb1){const sol=FRONTEND_SOLUTIONS.fb1;build(sol.nodes,sol.edges)}}}}
+else if(!P.solves&&!STORE.get('seen')){STORE.set('seen',1);openScenario('b1',{quiet:true});const skipLand=new URLSearchParams(location.search).get('app')==='1'||/^(#show=|#selftest)/.test(location.hash||'');if(skipLand)Onboarding.start();else window._pendingTour=true}
+else{const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;const first=list[0]&&list[0].id||'b1';openScenario(Object.keys(P.best).length?(list.find(s=>playable(s)&&!(P.best[s.id]||{}).stars)||list[0]).id:first,{quiet:true})}
 // --- dev hooks (screenshots / smoke test) ---
 function build(spec,edges){setGraph({nodes:spec.map(([t,x,y],i)=>({id:i+1,t,x,y})),edges:edges.map(([a,b])=>({a,b}))})}
 function seedDemo(){STORE.clear();P=defProfile();
@@ -336,4 +351,6 @@ function runSelfTest(){const out=[],ok=(c,m)=>out.push((c?'PASS ':'FAIL ')+m);
    ok(scenarioRules(findS('b1')).every(r=>grade(findS('b1'),g).rs.some(x=>x.label==r.label)),'checklist rows are the graded rules');
    ok(!RL.replica.test({nodes:[{id:1,t:'server'},{id:2,t:'replica'}],edges:[{a:1,b:2}]})&&RL.replica.test({nodes:[{id:1,t:'sql'},{id:2,t:'replica'}],edges:[{a:1,b:2}]}),'replica check needs DB → Replica')}
   {setGraph();const wasActive=Onboarding.active;Onboarding.active=false;syncEmpty();ok(!$('#emptyState').hidden&&$('#esAdd').textContent.startsWith('Add '),'empty canvas shows the empty-state card');addFirstPart();ok($('#emptyState').hidden&&g.nodes.length==1,'adding the first part hides the card');Onboarding.active=wasActive}
+  {setDrawer('pal');ok(document.body.getAttribute('data-drawer')=='pal'&&$('#btnParts').getAttribute('aria-expanded')=='true','drawer: setDrawer opens the parts drawer');setDrawer('');ok(!document.body.hasAttribute('data-drawer'),'drawer: setDrawer("") closes it');
+   setGraph();const a=addPart('client'),c=addPart('server');ok(Math.abs(a.x-c.x)>=W||Math.abs(a.y-c.y)>=H,'addPart: two tap-added parts do not overlap')}
   ok(errors.length==0,'no JS errors '+errors.join('|'));const pre=document.createElement('pre');pre.id='selftest';pre.textContent=out.join('\n');document.body.append(pre);document.title=out.some(l=>l.startsWith('FAIL'))?'SELFTEST FAIL':'SELFTEST PASS'})}
