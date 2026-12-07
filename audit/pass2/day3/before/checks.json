@@ -1,0 +1,131 @@
+{
+ "selftest": {
+  "pass": 29,
+  "fail": [],
+  "title": "SELFTEST PASS"
+ },
+ "axe": {
+  "landing": {
+   "violations": 2,
+   "nodes": 20,
+   "rules": {
+    "color-contrast": 5,
+    "region": 15
+   }
+  },
+  "appFirst": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "emptyCanvas": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "checkResult": {
+   "violations": 3,
+   "nodes": 3,
+   "rules": {
+    "page-has-heading-one": 1,
+    "region": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "campaign": {
+   "violations": 4,
+   "nodes": 93,
+   "rules": {
+    "color-contrast": 13,
+    "heading-order": 1,
+    "region": 78,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "learn": {
+   "violations": 2,
+   "nodes": 3,
+   "rules": {
+    "region": 2,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "reader": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "landmark-unique": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "profile": {
+   "violations": 4,
+   "nodes": 45,
+   "rules": {
+    "color-contrast": 36,
+    "heading-order": 1,
+    "region": 7,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "inspect": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  }
+ },
+ "panel": {
+  "reqTop": 815,
+  "learnTop": 345,
+  "learnOpen": true,
+  "ruleRowsBeforeCheck": 0,
+  "gradedChecks": 11,
+  "reqBullets": 3,
+  "aff": 0,
+  "viewportH": 900
+ },
+ "empty": {
+  "emptyState": false,
+  "tip": "Drag from palette • drag blue port → node to connect • click to inspect • Delete removes selection • drag background to pan",
+  "afterFirstNode": false
+ },
+ "partial": {
+  "stars": 2,
+  "toasts": [
+   "🚀 Achievement unlocked | Hello World | Solve your first scenario",
+   "🧠 Achievement unlocked | No Training Wheels | Solve a scenario without hints",
+   "📅 Achievement unlocked | Daily Driver | Complete a daily challenge",
+   "✅ Scenario solved | ⭐⭐⭐ +172 XP"
+  ],
+  "score": "82% of checks passed · Solved!",
+  "rows": 11,
+  "maxToastsAtOnce": 4
+ },
+ "zero": {
+  "stars": 0,
+  "toasts": [],
+  "score": "82% of checks passed · Capped at 0★ until “Uses SQL DB” passes"
+ },
+ "solved": {
+  "stars": 3,
+  "maxToastsAtOnce": 4
+ },
+ "accuracy": {
+  "serverReplicaPasses": true,
+  "dbReplicaPasses": true,
+  "replicaHint": "A single DB is a single point of failure. Add a Read Replica connected from the primary (DB → Replica) so you can fail over and offload reads.",
+  "queueLabel": "Message Queue (Kafka)",
+  "a1ModelHasShock": true,
+  "a1Model": "ers go to a Queue → Workers that commit to SQL in a transaction. That queue is the shock absorber, and it's what prevents overselling. Monitor everything."
+ },
+ "errors": []
+}
