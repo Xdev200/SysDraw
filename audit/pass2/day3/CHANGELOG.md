@@ -28,7 +28,7 @@ Branch `audit-pass2/week1` (box checkout, no remotes, nothing pushed or deployed
 
 | Check | Before | After |
 |---|---|---|
-| `tests/e2e/run-all.js` | ALL PASS, 368 PASS lines, 21 slices | ALL PASS, **447** PASS lines, **25** slices (slice22 +13, slice23 +19, slice24 +22, slice25 +22, slice18 unchanged count) |
+| `tests/e2e/run-all.js` | ALL PASS, 368 PASS lines, 21 slices | ALL PASS, **447** PASS lines, **25** slices (slice22 +13, slice23 +20, slice24 +23, slice25 +23) |
 | `#selftest` | 29 PASS / 0 FAIL | **37** PASS / 0 FAIL |
 | story-lint | PASS (22 cases) | PASS (22 cases) |
 | snippets | 15/15 | 15/15 |
