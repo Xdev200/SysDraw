@@ -43,7 +43,7 @@ function setTrack(id,opts){
   if(!keep){
     const ss=campaignScenarios();
     const nxt=ss.find(s=>typeof playable==='function'&&playable(s)&&!(P.best[s.id]||{}).stars)||ss.find(s=>typeof playable==='function'&&playable(s))||ss[0];
-    if(nxt&&typeof openScenario==='function')openScenario(nxt.id);
+    if(nxt&&typeof openScenario==='function')openScenario(nxt.id,{quiet:true});
     else if(typeof freeBuild==='function')freeBuild();
   }
   if(typeof closeModal!=='function')return true;
