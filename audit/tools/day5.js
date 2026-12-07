@@ -29,7 +29,7 @@ let ok=await toPalette();note('Tab reaches a palette item',ok);
 if(ok){for(const t of ['client','server','sql']){if(!(await toPalette())){note('back to palette for '+t,false);break}
   if(!(await palTo(t))){note('arrow to '+t,false);break}await K.press('Enter');await sl(150);note('Enter adds '+t,(await p.evaluate(t=>SysDraw.graph.nodes.some(n=>n.t==t),t)))}
  const focusNode=async name=>{for(let i=0;i<40&&!(await act()).node;i++)await K.press('Shift+Tab');for(const key of ['ArrowRight','ArrowLeft','ArrowRight','ArrowRight','ArrowLeft','ArrowLeft']){if(((await act()).label||'').startsWith(name))return true;await K.press(key);await sl(40)}return ((await act()).label||'').startsWith(name)};
- for(const [from,to] of [['Client','Web/App Server'],['Web/App Server','SQL DB']]){if(!(await focusNode(from))){note('focus node '+from,false);break}await K.press('c');await sl(60);await K.press('ArrowRight');await sl(60);await K.press('Enter');await sl(120);note('C, arrow, Enter connects '+from+' → '+to,true)}
+ for(const [from,to] of [['Client','Web/App Server'],['Web/App Server','SQL DB']]){if(!(await focusNode(from))){note('focus node '+from,false);break}await K.press('c');await sl(60);let hit=false;for(const key of ['ArrowRight','ArrowDown','ArrowLeft','ArrowUp']){await K.press(key);await sl(60);if(((await act()).label||'').startsWith(to)){hit=true;break}}if(hit){await K.press('Enter');await sl(120)}note('C, arrows, Enter connects '+from+' → '+to,hit)}
  await K.press('Control+Enter');await sl(300);}
 R.kb.mouseEvents=await p.evaluate(()=>window.__mouse);R.kb.stars=await p.evaluate(()=>lastRes?lastRes.stars:null);R.kb.nodes=await p.evaluate(()=>SysDraw.graph.nodes.length);R.kb.edges=await p.evaluate(()=>SysDraw.graph.edges.length);
 // ---- semantics ----
