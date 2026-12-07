@@ -43,6 +43,7 @@ const {launch,api,sleep}=require('./lib');
  await A.ev(()=>{openScenario('b1',{quiet:true});build([['client',16,100],['server',16,260],['sql',16,420]],[[1,2]])});await sleep(150);
  await tap('#chk');
  t(await drawer()=='side'&&await inView('#sideBody .res .score')||await A.ev(()=>{const e=document.querySelector('#sideBody .score').getBoundingClientRect();return e.top>=0&&e.bottom<=innerHeight}),'Check design opens the Panel drawer with the stars and score line in view');
+ t(await A.ev(()=>document.querySelector('#side .dclose').getBoundingClientRect().top>=0&&document.querySelector('main').scrollTop==0&&document.querySelector('#side .tabs').getBoundingClientRect().top>=0),'the drawer header and tabs stay put while the result scrolls inside the panel');
  t(await A.ev(()=>{const e=document.querySelector('#sideBody .res .stars').getBoundingClientRect(),sc=document.querySelector('#sideBody .score').getBoundingClientRect(),at=(x,y)=>{const n=document.elementFromPoint(x,y);return !!n&&!n.closest('#toasts')};return e.top>=0&&at(e.left+10,e.top+e.height/2)&&at(sc.left+10,sc.top+sc.height/2)}),'after Check the stars and score line are scrolled into view and not covered by a toast');
  const tr=await A.ev(()=>[...document.querySelectorAll('#toasts .toast')].map(e=>{const r=e.getBoundingClientRect();return[r.left>=0,r.right<=innerWidth]}));
  t(tr.length>0&&tr.every(x=>x[0]&&x[1]),'toasts fit the 375 px screen ('+tr.length+')');

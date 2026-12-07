@@ -165,7 +165,7 @@ function freeBuild(){flushAutosave();cur=null;lastRes=null;const d=storedGraph('
 function startDaily(){const d=dailyScenario();if(d)openScenario(d.id)}
 function doCheck(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);r.noHints=attemptHints==0;
  if(cur){r.award=award(cur,r,r.noHints);if(r.stars>0){track('scenario_complete',{id:cur.id,tier:cur.tier,stars:r.stars,pct:r.pct,xp:r.award.total,noHints:r.noHints});if(r.stars==3)confetti(220);toast(...checkToast(r))}}
- lastRes=r;updateHeader();setTab('brief');if(narrow()){setDrawer('side');const rs=$('#sideBody .res');if(rs)rs.scrollIntoView({block:'start'})}Onboarding.onCheck();return r}
+ lastRes=r;updateHeader();setTab('brief');if(narrow()){setDrawer('side');const sb=$('#sideBody'),rs=$('#sideBody .res');if(rs)sb.scrollTop+=rs.getBoundingClientRect().top-sb.getBoundingClientRect().top-6}Onboarding.onCheck();return r}
 function revealHint(label){if(revealed.has(label))return;if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(label);updateHeader();renderSide()}
 function hintBtn(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);const fail=r.rs.filter(x=>!x.ok);
  if(!fail.length){toast('👍 Looks good','All checks pass. Hit Check to claim your stars!');return}
