@@ -1,0 +1,129 @@
+{
+ "selftest": {
+  "pass": 37,
+  "fail": [],
+  "title": "SELFTEST PASS"
+ },
+ "axe": {
+  "landing": {
+   "violations": 2,
+   "nodes": 20,
+   "rules": {
+    "color-contrast": 5,
+    "region": 15
+   }
+  },
+  "appFirst": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "emptyCanvas": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "checkResult": {
+   "violations": 3,
+   "nodes": 3,
+   "rules": {
+    "page-has-heading-one": 1,
+    "region": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "campaign": {
+   "violations": 4,
+   "nodes": 93,
+   "rules": {
+    "color-contrast": 13,
+    "heading-order": 1,
+    "region": 78,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "learn": {
+   "violations": 2,
+   "nodes": 3,
+   "rules": {
+    "region": 2,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "reader": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "landmark-unique": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "profile": {
+   "violations": 4,
+   "nodes": 45,
+   "rules": {
+    "color-contrast": 36,
+    "heading-order": 1,
+    "region": 7,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "inspect": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  }
+ },
+ "panel": {
+  "reqTop": 351,
+  "learnTop": 953,
+  "learnOpen": false,
+  "ruleRowsBeforeCheck": 11,
+  "gradedChecks": 11,
+  "reqBullets": 3,
+  "aff": 0,
+  "viewportH": 900
+ },
+ "empty": {
+  "emptyState": true,
+  "tip": "",
+  "afterFirstNode": false
+ },
+ "partial": {
+  "stars": 2,
+  "toasts": [
+   "🏅 3 achievements unlocked | 🚀 Hello World: Solve your first scenario | 🧠 No Training Wheels: Solve a scenario without hints | 📅 Daily Driver: Complete a daily challenge",
+   "2★ earned | 2 checks still failing. +172 XP"
+  ],
+  "score": "9 of 11 checks pass. Fix the rest for 3★.",
+  "rows": 11,
+  "maxToastsAtOnce": 2
+ },
+ "zero": {
+  "stars": 0,
+  "toasts": [],
+  "score": "9 of 11 checks pass. Capped at 0★ until “Uses SQL DB” passes."
+ },
+ "solved": {
+  "stars": 3,
+  "maxToastsAtOnce": 2
+ },
+ "accuracy": {
+  "serverReplicaPasses": false,
+  "dbReplicaPasses": true,
+  "replicaHint": "A single DB is a single point of failure. Connect the primary to a replica (DB → Replica) so you have a second copy. For failover, use a synchronous or semi-sync standby: an async replica can lose the most recent writes.",
+  "queueLabel": "Message Queue / Log",
+  "a1ModelHasShock": false,
+  "a1Model": "ers go to a Queue → Workers that commit to SQL in a transaction. The atomic stock decrement is what prevents overselling; the queue absorbs the spike so the DB commits at a steady "
+ },
+ "errors": []
+}
