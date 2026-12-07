@@ -9,7 +9,7 @@ const Onboarding={
     {id:'check',title:'Check your design',body:'Press <b>Check design</b> to grade it against the scenario. Stuck? <b>💡 Hint</b> reveals what\'s missing.',
      anchor:()=>document.querySelector('#chk'),place:'below',done:o=>o.checked}
   ],
-  start(force){if(this.active||(!force&&STORE.get('onboarded')))return false;this.active=true;this.go(0);return true},
+  start(force){if(this.active||(!force&&STORE.get('onboarded')))return false;this.active=true;this.go(0);if(typeof syncEmpty=='function')syncEmpty();return true},
   go(i){this.i=i;this.base={nodes:g.nodes.length,edges:g.edges.length};this.checked=false;this.render()},
   render(){let c=document.getElementById('coach'),r=document.getElementById('coachRing');
     if(!c){c=document.createElement('div');c.id='coach';document.body.append(c);r=document.createElement('div');r.id='coachRing';document.body.append(r)}
@@ -26,7 +26,7 @@ const Onboarding={
   tick(){if(!this.active)return;const s=this.steps[this.i];if(s.done(this))this.next();else this.place()},
   onCheck(){if(!this.active)return;this.checked=true;this.tick()},
   next(){if(this.i<this.steps.length-1)this.go(this.i+1);else this.finish(false)},
-  finish(skipped){if(!this.active)return;this.active=false;STORE.set('onboarded',skipped?'skipped':'done');
+  finish(skipped){if(!this.active)return;this.active=false;if(typeof syncEmpty=='function')syncEmpty();STORE.set('onboarded',skipped?'skipped':'done');
     ['coach','coachRing'].forEach(id=>{const e=document.getElementById(id);e&&e.remove()});
     if(typeof track=='function')track('onboarding_done',{skipped,step:this.i+1});if(!skipped&&!document.querySelector('#toasts .toast'))toast('🎓 You\'re ready','Finish the scenario to earn XP, then open the 🗺 Campaign for more.')}
 };
