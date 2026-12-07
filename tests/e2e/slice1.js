@@ -27,7 +27,7 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');
  // hints
  await A.click('#hint');t(/Hint/.test(await A.ev(()=>document.querySelector('#toasts').innerText)),'💡 Hint shows a toast');
  t(await A.ev(()=>{const t=document.querySelector('#toasts .toast').getBoundingClientRect(),s=document.querySelector('#side').getBoundingClientRect(),p=document.querySelector('#pal').getBoundingClientRect();return t.left>=s.right-2&&t.right<=p.left+2}),'toast sits in the canvas gutter, clear of both panels');
- await sleep(4600);let side=await A.ev(()=>document.querySelector('#sideBody').innerText);t(/Hints/i.test(side),'💡 Hint persists in the Scenario panel after the toast fades');
+ await sleep(4600);let side=await A.ev(()=>document.querySelector('#sideBody').innerText);t(/Hints/i.test(side)||await A.ev(()=>!!document.querySelector('#sideBody .rule .h')),'💡 Hint persists in the Scenario panel after the toast fades');
  const h1=await A.ev(()=>[...revealed]);await A.click('#hint');const h2=await A.ev(()=>[...revealed]);t(h2.length==h1.length+1,'second 💡 Hint reveals a different failing check ('+h2.length+')');
  await A.click('#chk');t(await A.ev(()=>document.querySelectorAll('#sideBody .rule .h').length)>=2,'revealed hints survive a re-Check');
  const rv=await p.$('#sideBody .rule button');if(rv){const n0=await A.ev(()=>revealed.size);await rv.click();await sleep(80);t(await A.ev(()=>revealed.size)==n0+1,'Reveal hint button on a failed check works')}

@@ -59,8 +59,10 @@ let inspectC=null;function showConcept(id){if(!Concepts.get(id))return;inspectC=
 function linksHTML(ls){ls=safeLinks(ls);return ls.length?`<h3>Further reading</h3><ul class=req>${ls.map(l=>`<li><a href="${esc(l.url)}" target=_blank rel="noopener noreferrer">${esc(l.label)}</a></li>`).join('')}</ul>`:''}
 function affiliateHTML(ctx){const A=(CONFIG.AFFILIATES||[]).map((a,i)=>({...a,i})).filter(a=>a&&a.name&&typeof a.url=='string'&&/^https:\/\//i.test(a.url));if(!A.length)return'';
  return`<div class=aff data-ctx="${ctx}"><div class=affh>Recommended resources <span class=affd>Affiliate link</span></div>${A.map(a=>`<a class=affi href="${esc(a.url)}" target=_blank rel="sponsored noopener noreferrer" onclick="track('affiliate_click',{name:CONFIG.AFFILIATES[${a.i}].name,context:'${ctx}'})"><b>${esc(a.name)}</b>${a.blurb?`<span>${esc(a.blurb)}</span>`:''}<em class=affd>Affiliate link</em></a>`).join('')}<div class=affnote>Affiliate links: SysDraw may earn a commission if you buy through them, at no extra cost to you.</div></div>`}
+// the Learn card starts collapsed and keeps the user's last choice
+function setLearnOpen(on){const v=on?'1':'0';if(STORE.get('ui.learnOpen')!==v)STORE.set('ui.learnOpen',v)}
 function learnHTML(s){const L=s.learn||{},cs=(L.concepts||[]).map(id=>Concepts.get(id)).filter(Boolean),links=linksHTML(L.links),aff=affiliateHTML('learn');if(!cs.length&&!links&&!aff)return'';
- return`<details class=learn open><summary>📚 Learn first <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard onclick="openTopic('${esc(c.id)}')"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
+ return`<details class=learn${STORE.get('ui.learnOpen')=='1'?' open':''} ontoggle="setLearnOpen(this.open)"><summary>📚 Learn first <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard onclick="openTopic('${esc(c.id)}')"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
 const chip=(t,no)=>`<span class="chipc${no?' no':''}">${iconSVG(t,22)}${cname(t)}</span>`;
 function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='inspect');
  if(tab=='inspect'){if(inspectC){b.innerHTML=(inspectT?`<p><button onclick="inspectC=null;renderSide()">← ${esc(C[inspectT][1])}</button></p>`:'')+conceptCard(Concepts.get(inspectC));return}
@@ -70,12 +72,13 @@ function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='in
  if(!cur){b.innerHTML=`<h2>Free build</h2><p>Sandbox mode: drag components, wire them up, then press <b>Check</b> for a quick sanity review (no XP).</p><button class=pri onclick="showCampaign()">🗺 Open the campaign</button> <button onclick="startDaily()">📅 Daily challenge</button>${hintsHTML()}${resultHTML()}`;return}
  const s=cur,isD=dailyScenario()&&dailyScenario().id==s.id;
  b.innerHTML=`<div><span class="badge t-${s.tier}">${s.tier}</span>${s.type=='incident'?'<span class="badge b-inc">🚨 Incident</span>':''}${isD?'<span class="badge b-pro">📅 Daily +75 XP</span>':''}</div>
- <h2>${esc(s.title)}</h2><div class=brief>${esc(s.brief)}</div>${learnHTML(s)}
+ <h2>${esc(s.title)}</h2><div class=brief>${esc(s.brief)}</div>
+ <h3>Requirements</h3>${checklistHTML(s)}${learnHTML(s)}
  ${s.stats&&Object.keys(s.stats).length?`<h3>Targets</h3><div class=stats>${Object.entries(s.stats).map(([k,v])=>`<div class=stat><small>${k.replace('ReadWrite','Read : Write')}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}
- <h3>Requirements</h3><ul class=req>${(s.reqs||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
  ${(s.required||[]).length?`<h3>Must use</h3><div class=chips>${s.required.map(t=>chip(t)).join('')}</div>`:''}
  ${(s.forbidden||[]).length?`<h3>Forbidden</h3><div class=chips>${s.forbidden.map(([t])=>chip(t,1)).join('')}</div>`:''}
- <p class=mut style="margin-top:12px">Reward: up to <b>${Math.round((s.custom?80:TIER_XP[s.tier])*1.25)+30} XP</b> · Best: ${starStr((P.best[s.id]||{}).stars||0)}</p>${hintsHTML()}${resultHTML()}`}
+ ${(s.reqs||[]).length?`<details class=notes><summary>What the client asked for <span class=mut>${s.reqs.length}</span></summary><ul class=req>${s.reqs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details>`:''}
+ <p class=mut style="margin-top:12px">Reward: up to <b>${Math.round((s.custom?80:TIER_XP[s.tier])*1.25)+30} XP</b> · Best: ${starStr((P.best[s.id]||{}).stars||0)}</p>${resultTail()}`}
 const starStr=n=>[1,2,3].map(i=>`<span class="${i<=n?'':'off'}">⭐</span>`).join('');
 // microcopy #2/#3: say what the number means and what to do next
 function scoreLine(r){const n=r.rs.length,ok=r.rs.filter(x=>x.ok).length,cap=r.capped?` Capped at ${r.stars}★ until “${esc(r.capped)}” passes.`:'';
@@ -86,15 +89,21 @@ function scoreLine(r){const n=r.rs.length,ok=r.rs.filter(x=>x.ok).length,cap=r.c
 // microcopy #4/#5: partial credit is named as partial
 function checkToast(r){const f=r.rs.filter(x=>!x.ok).length,xp=r.award.total?`+${r.award.total} XP`:r.stars==3?'No new XP. You already hold the top score here.':'No new XP. Beat your best score to earn more.';
  return r.stars==3?['🏆 Perfect design!',`${starStr(3)} ${xp}`]:[`${r.stars}★ earned`,`${plural(f,'check')} still failing. ${xp}`]}
-function resultHTML(){if(!lastRes)return'';const r=lastRes;
- let h=`<h3>Review</h3><div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>`;
- if(r.award&&r.award.total)h+=`<div class=xpgain>+${r.award.gained} XP${r.award.bonus?` · +${r.award.bonus} daily bonus`:''}${r.noHints&&r.stars?' · 🧠 no-hint bonus':''}</div>`;
- h+=r.rs.map((x,i)=>`<div class="rule${x.ok?'':' f'}"><span>${x.ok?'✅':'❌'}</span><div>${esc(x.label)}${!x.ok?(revealed.has(x.label)?`<div class=h>💡 ${esc(x.hint)}</div>`:`<div><button onclick="revealHint(lastRes.rs[${i}].label)">💡 Reveal hint</button></div>`):''}</div></div>`).join('');
+// One row per graded rule, in grading order. Before the first Check every row is ☐; after it ✅ / ❌.
+const ruleRow=(x,i,state)=>`<div class="rule${state=='fail'?' f':state=='todo'?' todo':''}"><span aria-hidden="true">${state=='ok'?'✅':state=='fail'?'❌':'☐'}</span><div><span class=sr>${state=='ok'?'Passing: ':state=='fail'?'Failing: ':'Not checked yet: '}</span>${esc(x.label)}${state=='fail'?(revealed.has(x.label)?`<div class=h>💡 ${esc(x.hint)}</div>`:`<div><button onclick="revealHint(lastRes.rs[${i}].label)">💡 Reveal hint</button></div>`):state=='todo'&&revealed.has(x.label)?`<div class=h>💡 ${esc(x.hint)}</div>`:''}</div></div>`;
+function checklistHTML(s){const r=lastRes;
+ if(!r){const live=grade(s,g).rs;return`<div class=checklist>${live.map((x,i)=>ruleRow(x,i,'todo')).join('')}</div><p class=mut id=chkNote>${plural(live.length,'check')} grade your design. Press <b>Check design</b> to see which pass.</p>`}
+ return`<div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>${xpLine(r)}<p class="mut stale" id=stale${r.stale?'':' hidden'}>Edited since your last Check. Press <b>Check design</b> to refresh.</p></div><div class=checklist>${r.rs.map((x,i)=>ruleRow(x,i,x.ok?'ok':'fail')).join('')}</div>`}
+const xpLine=r=>r.award&&r.award.total?`<div class=xpgain>+${r.award.gained} XP${r.award.bonus?` · +${r.award.bonus} daily bonus`:''}${r.noHints&&r.stars?' · 🧠 no-hint bonus':''}</div>`:'';
+// below the list: model answer, next scenario, affiliate slot
+function resultTail(){const r=lastRes;if(!r)return'';let h='';
  if(cur&&r.stars>0){const canModel=isPro()||cur.custom||CONFIG.FREE.modelAnswerTiers.includes(cur.tier);
   h+=`<h3>Model answer</h3>`+(canModel?`<div class=model>${esc(cur.model||'—')}</div>`:`<div class=locked>🔒 Model answers for ${cur.tier} scenarios are a Pro feature.<br><button class=gold style="margin-top:8px" onclick="showPricing('Model answers')">Unlock with Pro</button></div>`);
   const nx=nextScenario();if(nx)h+=`<p><button class=pri onclick="openScenario('${nx.id}')">Next: ${esc(nx.title)} →</button></p>`}
- if(cur)h+=affiliateHTML('results');
- return h+'</div>'}
+ if(cur)h+=affiliateHTML('results');return h}
+// free build has no checklist, so it keeps the Review block
+function resultHTML(){if(!lastRes)return'';const r=lastRes;
+ return`<h3>Review</h3><div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>${xpLine(r)}<p class="mut stale" id=stale${r.stale?'':' hidden'}>Edited since your last Check. Press <b>Check design</b> to refresh.</p>${r.rs.map((x,i)=>ruleRow(x,i,x.ok?'ok':'fail')).join('')}</div>`}
 function nextScenario(){const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;const i=list.indexOf(cur);return i>=0?list.slice(i+1).find(playable):null}
 // ---------- scenario flow ----------
 function openScenario(id,opts){const s=findS(id);if(!s)return false;
@@ -157,7 +166,7 @@ function clearCanvas(){if(!g.nodes.length&&!g.edges.length)return;
 const AUTOSAVE_MS=400;let asTimer=null,asKey=null;
 const draftKey=()=>'draft.'+(cur?cur.id:'free');
 const setAsv=t=>{const e=$('#asv');if(e)e.textContent=t};
-function touch(){Hist.push();asKey=draftKey();clearTimeout(asTimer);asTimer=setTimeout(flushAutosave,AUTOSAVE_MS);setAsv('Saving…')}
+function touch(){Hist.push();if(lastRes&&!lastRes.stale){lastRes.stale=true;const e=document.getElementById('stale');if(e)e.hidden=false}asKey=draftKey();clearTimeout(asTimer);asTimer=setTimeout(flushAutosave,AUTOSAVE_MS);setAsv('Saving…')}
 function flushAutosave(){clearTimeout(asTimer);asTimer=null;if(!asKey)return;const k=asKey;asKey=null;
  setAsv(STORE.set(k,JSON.stringify({v:1,at:new Date().toISOString(),graph:{nodes:g.nodes,edges:g.edges}}))?'✓ Draft saved':'⚠ Not saved')}
 function dropDraft(){clearTimeout(asTimer);asTimer=null;asKey=null;STORE.del(draftKey());setAsv('')}
@@ -304,4 +313,11 @@ function runSelfTest(){const out=[],ok=(c,m)=>out.push((c?'PASS ':'FAIL ')+m);
   ok(STORE.getJSON('st.none',x=>x,'fb')==='fb','storage: missing key → fallback');STORE.set('st.bad','{x');ok(STORE.getJSON('st.bad',x=>x,7)===7&&!!STORE.get('corrupt.st.bad.0'),'storage: corrupt JSON → fallback, raw text quarantined');
   ok(migrateStorage().to==SCHEMA_VERSION&&STORE.get('schema')==String(SCHEMA_VERSION),'storage: legacy (unversioned) data migrates to schema '+SCHEMA_VERSION);
   {const n=g.nodes.length;addNode('cache',5,5);ok(Hist.undo()&&g.nodes.length==n,'undo removes the node just added');ok(Hist.redo()&&g.nodes.length==n+1,'redo puts it back')}
+  {const mk=(oks,stars,capped)=>({rs:oks.map(o=>({ok:o,label:'x'})),stars,capped});
+   ok(scoreLine(mk([1,1,1],3,null))=='All 3 checks pass.','score line: 3★ says all checks pass');
+   ok(/^2 of 3 checks pass\. Fix the rest for 3★\.$/.test(scoreLine(mk([1,1,0],1,null))),'score line: partial credit is called partial');
+   ok(/^Pass 2 more checks to earn your first star\.$/.test(scoreLine(mk([1,0,0,0,0],0,null))),'score line: 0★ names the next target');
+   document.getElementById('toasts').innerHTML='';for(let i=0;i<5;i++)toast('t'+i,'x');ok(document.querySelectorAll('#toasts .toast').length==2,'toast cap: 2 on screen');document.getElementById('toasts').innerHTML='';
+   ok(scenarioRules(findS('b1')).every(r=>grade(findS('b1'),g).rs.some(x=>x.label==r.label)),'checklist rows are the graded rules');
+   ok(!RL.replica.test({nodes:[{id:1,t:'server'},{id:2,t:'replica'}],edges:[{a:1,b:2}]})&&RL.replica.test({nodes:[{id:1,t:'sql'},{id:2,t:'replica'}],edges:[{a:1,b:2}]}),'replica check needs DB → Replica')}
   ok(errors.length==0,'no JS errors '+errors.join('|'));const pre=document.createElement('pre');pre.id='selftest';pre.textContent=out.join('\n');document.body.append(pre);document.title=out.some(l=>l.startsWith('FAIL'))?'SELFTEST FAIL':'SELFTEST PASS'})}
