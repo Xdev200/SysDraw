@@ -31,7 +31,7 @@ const {launch,api,sleep}=require('./lib');const SOL=require('./solutions');
    feBack:G('fb1',fs.nodes.map(n=>n[0]),[...fs.edges,...fs.edges.filter(([a,c])=>fs.nodes[c-1][0]=='state-store').map(([a,c])=>[c,a])])}},SOL);
  t(v.mondns.stars==3,'b2 + Monitoring + DNS still 3★ (always-related components) '+JSON.stringify(v.mondns));
  t(v.mobile.stars==3,'b2 with a Mobile App instead of a Client still 3★ '+JSON.stringify(v.mobile));
- t(v.queue.stars==1&&v.queue.capped=='Only components this brief needs'&&v.queue.hints.some(h=>/Not needed here: Message Queue\. Remove it\./.test(h)),'b2 + unrelated Queue capped at 1★, hint names the queue '+JSON.stringify(v.queue));
+ t(v.queue.stars==1&&v.queue.capped=='Only components this brief needs'&&v.queue.hints.some(h=>/Not needed here: Message Queue \/ Log\. Remove it\./.test(h)),'b2 + unrelated Queue capped at 1★, hint names the queue '+JSON.stringify(v.queue));
  t(v.back.stars==1&&v.back.hints.some(h=>/Reverse: SQL DB → Web\/App Server/.test(h)),'b2 + SQL → Server arrow capped at 1★, hint names the arrow '+JSON.stringify(v.back));
  t(v.intoClient.stars==1,'b2 + Server → Client arrow capped at 1★ '+JSON.stringify(v.intoClient));
  t(v.feBack.stars==3,'fb1 with State Store → Browser arrows (in-browser) still 3★ '+JSON.stringify(v.feBack));

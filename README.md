@@ -24,7 +24,7 @@ No build step and no server. Open `index.html` in any modern browser and it work
 ![Frontend](frontend.png)
 
 ### Editor
-- **Backend palette:** 19 components with hand-drawn 3D SVG icons: Client, Mobile App, DNS, CDN, Load Balancer, API Gateway, Web/App Server, Microservice, Cache (Redis), SQL DB, NoSQL DB, Read Replica, Message Queue (Kafka), Object Storage (S3), Search (Elasticsearch), Worker, Rate Limiter, Auth Service, Monitoring.
+- **Backend palette:** 19 components with hand-drawn 3D SVG icons: Client, Mobile App, DNS, CDN, Load Balancer, API Gateway, Web/App Server, Microservice, Cache (Redis), SQL DB, NoSQL DB, Read Replica, Message Queue / Log, Object Storage (S3), Search (Elasticsearch), Worker, Rate Limiter, Auth Service, Monitoring.
 - **Frontend palette:** 30 building blocks in 9 categories (Client, State & data, Edge & delivery, API, Realtime, Media, Security, Platform, Observability), each with a matching isometric icon. Examples: Browser / Client, Service Worker, State Store, BFF, WebSocket Server, Image CDN, Upload Service, Video Streaming.
 - The **scenario / inspect panel is on the left** (the reading side) and the **component palette is on the right**, on both tracks.
 - **Placing and connecting:** drag a palette item onto the canvas. Drag a node to move it. Drag from a node's blue port onto another node to connect them (Esc cancels).

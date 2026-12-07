@@ -70,7 +70,7 @@ const Landing=(()=>{
     srvA:{x:404,y:100,t:'server',label:'API Server',cls:'n-fix'},
     srvB:{x:404,y:300,t:'server',label:'API Server',cls:'n-fix'},
     cache:{x:594,y:36,t:'cache',label:'Redis Cache',cls:'n-fix'},
-    queue:{x:594,y:168,t:'queue',label:'Message Queue',cls:'n-fix'},
+    queue:{x:594,y:168,t:'queue',label:'Message Queue / Log',cls:'n-fix'},
     sql:{x:594,y:300,t:'sql',label:'Database',cls:'n-fix'},
     replica:{x:594,y:414,t:'replica',label:'Replica',cls:'n-fix'}
   };

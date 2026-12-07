@@ -11,7 +11,7 @@ cache:['⚡','Cache (Redis)','In-memory key-value store, sub-ms reads.','Read-he
 sql:['🗄️','SQL DB','Relational DB (Postgres/MySQL) with ACID transactions & joins.','Structured data needing consistency.','Vertical scaling limits; sharding is painful.'],
 nosql:['🍃','NoSQL DB','Key-value / wide-column / document store (Cassandra, DynamoDB).','Massive write throughput, flexible schema, horizontal scale.','Weaker consistency, limited queries/joins.'],
 replica:['📑','Read Replica','Async copy of a primary DB serving reads.','Read-heavy workloads.','Replication lag → stale reads.'],
-queue:['📨','Message Queue (Kafka)','Durable log/queue decoupling producers and consumers.','Async work, fan-out, buffering spikes, event streaming.','Eventual consistency; ordering and exactly-once are tricky.'],
+queue:['📨','Message Queue / Log','Durable log/queue decoupling producers and consumers.','Async work, fan-out, buffering spikes, event streaming.','Eventual consistency; ordering and exactly-once are tricky.'],
 s3:['🪣','Object Storage (S3)','Cheap, durable blob storage.','Images, video, backups, large files.','Higher latency than disk; not for small transactional data.'],
 search:['🔍','Search (Elasticsearch)','Inverted-index full-text search engine.','Text search, autocomplete, log analytics.','Not a primary DB; indexing lag; cluster ops heavy.'],
 worker:['⚙️','Worker','Background process consuming jobs from a queue.','Transcoding, emails, fan-out, heavy compute.','Needs retries, idempotency, dead-letter queues.'],
