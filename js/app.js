@@ -21,11 +21,15 @@ function addNode(t,x,y){const n={id:nid++,t,x,y};g.nodes.push(n);bump('placed');
 function connect(a,b){if(a==b||g.edges.some(z=>z.a==a&&z.b==b))return false;g.edges.push({a,b});bump('wires');draw();touch();return true}
 wrap.ondragover=e=>e.preventDefault();
 wrap.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files&&e.dataTransfer.files.length){importFile(e.dataTransfer.files[0]);return}const t=e.dataTransfer.getData('t');if(!C[t])return;const r=svg.getBoundingClientRect();addNode(t,e.clientX-r.left-pan.x-W/2,e.clientY-r.top-pan.y-H/2)};
+// long names wrap onto two lines (the node text box is 112px wide); textContent stays the full name
+function nodeText(t,name){const sp=[...name.matchAll(/ /g)].map(m=>m.index);if(name.length<=14||!sp.length){t.textContent=name;return}
+ const k=sp.reduce((a,b)=>Math.abs(b-name.length/2)<Math.abs(a-name.length/2)?b:a);
+ [name.slice(0,k+1),name.slice(k+1)].forEach((part,i)=>{const ts=el('tspan',{x:68,y:i?47:30});ts.textContent=part;t.append(ts)})}
 function draw(){$('#vp').setAttribute('transform',`translate(${pan.x},${pan.y})`);const eg=$('#eg'),ng=$('#ng');eg.innerHTML='';ng.innerHTML='';
  g.edges.forEach(ed=>{const a=N(ed.a),b=N(ed.b);if(!a||!b)return;const d=ep(a,b),hit=el('path',{class:'ehit',d,'data-a':ed.a,'data-b':ed.b}),p=el('path',{class:'edge'+(sel&&sel.e==ed?' sel':''),d});
   hit.onmousedown=ev=>{if(ev.button)return;ev.stopPropagation();sel={e:ed};draw()};eg.append(hit,p)});
  g.nodes.forEach(n=>{const gr=el('g',{class:'node'+(sel&&sel.n==n?' sel':''),transform:`translate(${n.x},${n.y})`});gr.append(el('rect',{width:W,height:H,rx:12}));
-  const ic=el('svg',{x:8,y:6,width:56,height:56,viewBox:'0 0 64 64'});ic.innerHTML=(ICON[n.t]||ICON.client)();const t2=el('text',{x:68,y:39});t2.textContent=cname(n.t);gr.append(ic,t2);
+  const ic=el('svg',{x:8,y:6,width:56,height:56,viewBox:'0 0 64 64'});ic.innerHTML=(ICON[n.t]||ICON.client)();const t2=el('text',{x:68,y:39});nodeText(t2,cname(n.t));gr.append(ic,t2);
   const pt=el('circle',{class:'port',cx:W,cy:H/2,r:6});pt.onmousedown=ev=>{if(ev.button)return;ev.stopPropagation();startLink(n,ev)};gr.append(pt);
   gr.onmousedown=ev=>{if(ev.button)return;ev.stopPropagation();sel={n};drag(n,ev);draw()};ng.append(gr)});
  if(typeof Onboarding!='undefined')Onboarding.tick()}
