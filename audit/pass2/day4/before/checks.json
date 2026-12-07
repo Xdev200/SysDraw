@@ -1,0 +1,163 @@
+{
+ "selftest": {
+  "pass": 37,
+  "fail": []
+ },
+ "axe": {
+  "landing": {
+   "violations": 2,
+   "nodes": 20,
+   "rules": {
+    "color-contrast": 5,
+    "region": 15
+   }
+  },
+  "appFirst": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "emptyCanvas": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "checkResult": {
+   "violations": 3,
+   "nodes": 3,
+   "rules": {
+    "page-has-heading-one": 1,
+    "region": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "campaign": {
+   "violations": 4,
+   "nodes": 93,
+   "rules": {
+    "color-contrast": 13,
+    "heading-order": 1,
+    "region": 78,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "learn": {
+   "violations": 2,
+   "nodes": 3,
+   "rules": {
+    "region": 2,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "reader": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "landmark-unique": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "profile": {
+   "violations": 4,
+   "nodes": 45,
+   "rules": {
+    "color-contrast": 36,
+    "heading-order": 1,
+    "region": 7,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "inspect": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "app375": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  }
+ },
+ "layout": {
+  "375": {
+   "wrapW": 0,
+   "wrapH": 655,
+   "undoOnScreen": true,
+   "redoOnScreen": true,
+   "emptyCardOnScreen": true,
+   "addBtnOnScreen": true,
+   "palOnScreen": true,
+   "sideOnScreen": true,
+   "hdrH": 157,
+   "vw": 417,
+   "docScrollW": 417,
+   "hasDrawers": false
+  },
+  "768": {
+   "wrapW": 352,
+   "wrapH": 809,
+   "undoOnScreen": true,
+   "redoOnScreen": true,
+   "emptyCardOnScreen": true,
+   "addBtnOnScreen": true,
+   "palOnScreen": true,
+   "sideOnScreen": true,
+   "hdrH": 91,
+   "vw": 768,
+   "docScrollW": 768
+  },
+  "1440": {
+   "wrapW": 868,
+   "wrapH": 841,
+   "undoOnScreen": true,
+   "redoOnScreen": true,
+   "emptyCardOnScreen": true,
+   "addBtnOnScreen": true,
+   "palOnScreen": true,
+   "sideOnScreen": true,
+   "hdrH": 59,
+   "vw": 1440,
+   "docScrollW": 1440
+  }
+ },
+ "touch": {
+  "portOnScreen": false,
+  "nodeOnScreen": true,
+  "dragPortToNode_edges": 0,
+  "tapPortThenTapNode_edges": 0,
+  "nodeDrag": {
+   "before": [
+    16,
+    120
+   ],
+   "after": [
+    16,
+    120
+   ]
+  },
+  "swipe": {
+   "navigations": 0,
+   "url": "http://localhost:8765/?app=1",
+   "panDx": 0,
+   "scrollX": 0
+  },
+  "palette": {
+   "left": 240,
+   "width": 176,
+   "vw": 417
+  }
+ },
+ "errors": []
+}
