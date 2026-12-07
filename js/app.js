@@ -215,9 +215,12 @@ function openScenario(id,opts){const s=findS(id);if(!s)return false;
  updateHeader();setTab('brief');if(narrow()&&!(opts&&opts.quiet))setDrawer('side');return true}
 function freeBuild(){flushAutosave();cur=null;lastRes=null;const d=storedGraph('draft.free');if(d)setGraph(d);$('#banner').style.display='none';updateHeader();setTab('brief')}
 function startDaily(){const d=dailyScenario();if(d)openScenario(d.id)}
+// the Check result goes to screen readers as one sentence plus the first failing checks
+function announceCheck(r){const d=document.createElement('div');d.innerHTML=scoreLine(r);const fails=r.rs.filter(x=>!x.ok).map(x=>x.label);
+ announce(`Check result: ${r.stars} of 3 stars. ${d.textContent}`+(fails.length?` Not yet: ${fails.slice(0,3).join('; ')}${fails.length>3?`; and ${fails.length-3} more`:''}.`:''))}
 function doCheck(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);r.noHints=attemptHints==0;
  if(cur){r.award=award(cur,r,r.noHints);if(r.stars>0){track('scenario_complete',{id:cur.id,tier:cur.tier,stars:r.stars,pct:r.pct,xp:r.award.total,noHints:r.noHints});if(r.stars==3)confetti(220);toast(...checkToast(r))}}
- lastRes=r;updateHeader();setTab('brief');if(narrow()){setDrawer('side');const sb=$('#sideBody'),rs=$('#sideBody .res');if(rs)sb.scrollTop+=rs.getBoundingClientRect().top-sb.getBoundingClientRect().top-6}Onboarding.onCheck();return r}
+ lastRes=r;announceCheck(r);updateHeader();setTab('brief');if(narrow()){setDrawer('side');const sb=$('#sideBody'),rs=$('#sideBody .res');if(rs)sb.scrollTop+=rs.getBoundingClientRect().top-sb.getBoundingClientRect().top-6}Onboarding.onCheck();return r}
 function revealHint(label){if(revealed.has(label))return;if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(label);updateHeader();renderSide()}
 function hintBtn(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);const fail=r.rs.filter(x=>!x.ok);
  if(!fail.length){toast('👍 Looks good','All checks pass. Hit Check to claim your stars!');return}
@@ -325,8 +328,18 @@ function showKbHelp(){const r=(k,d)=>`<tr><th scope=row>${k}</th><td>${d}</td></
  <h2>Parts list</h2><table class=kbt>${r(K('↑')+' '+K('↓')+' '+K('Home')+' '+K('End'),'Move between parts')}${r(K('Enter'),'Add the part next to the focused part (or in the middle) and focus it')}</table>
  <h2>Canvas</h2><table class=kbt>${r(K('←')+' '+K('↑')+' '+K('↓')+' '+K('→'),'Focus the nearest part in that direction')}${r(K('Shift')+'+arrows','Move the focused part 10 px')}${r(K('Enter'),'Open the part in the Inspect tab')}${r(K('C'),'Connect mode: arrows or '+K('Tab')+' pick the target, '+K('Enter')+' connects, '+K('Esc')+' cancels')}${r(K('Delete'),'Remove the focused part and its arrows')}${r(K(MOD+'Enter'),'Check design')}${r(K(MOD+'Z')+' / '+K(MOD+'Shift+Z'),'Undo / redo')}</table>
  <h2>Arrows</h2><p>Open a part in Inspect. Its Connections list has <b>Add connection</b> and a ✕ on every arrow.</p>`,'kbhelp')}
-function modal(html,cls){$('#mbox').className='mbox'+(cls?' '+cls:'');$('#mbox').innerHTML=`<button class=x onclick="closeModal()">✕</button>`+html;$('#modal').classList.add('on')}
-function closeModal(){$('#modal').classList.remove('on');const m=$('#mbox');m.removeAttribute('role');m.removeAttribute('aria-modal');m.removeAttribute('aria-labelledby')}
+// ---------- dialogs (W5-2): role=dialog, a name, focus moves in, the app behind is inert (the focus trap), focus returns to the opener ----------
+let modalOpener=null;
+const setInert=on=>document.querySelectorAll('header,main').forEach(e=>{e.inert=on});
+function restoreFocus(o){if(!o)return;if(!document.contains(o)){const n=nodeEl(kbId);if(n)n.focus({preventScroll:true});return}
+ const t=o.closest&&o.closest('.ddm')?document.querySelector('.dd>button'):o;t.focus({preventScroll:true})}
+function modal(html,cls){const m=$('#mbox'),was=$('#modal').classList.contains('on');if(!was){const a=document.activeElement;modalOpener=a&&a!==document.body?a:null}
+ m.className='mbox'+(cls?' '+cls:'');m.innerHTML=`<button type=button class=x aria-label="Close dialog" onclick="closeModal()">✕</button>`+html;
+ const h=m.querySelector('h1,h2');m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+ if(h){h.id=h.id||'mT';h.tabIndex=-1;m.setAttribute('aria-labelledby',h.id);m.removeAttribute('aria-label')}else{m.removeAttribute('aria-labelledby');m.setAttribute('aria-label','Dialog')}
+ $('#modal').classList.add('on');setInert(true);m.scrollTop=0;(h||m.querySelector('.x')).focus({preventScroll:true})}
+function closeModal(){const was=$('#modal').classList.contains('on');$('#modal').classList.remove('on');const m=$('#mbox');['role','aria-modal','aria-labelledby','aria-label'].forEach(a=>m.removeAttribute(a));
+ if(typeof Reader!='undefined'&&Reader.open)return;setInert(false);if(was){const o=modalOpener;modalOpener=null;restoreFocus(o)}}
 $('#modal').onmousedown=e=>{if(e.target.id=='modal')closeModal()};
 
 
@@ -426,7 +439,7 @@ function runSelfTest(){const out=[],ok=(c,m)=>out.push((c?'PASS ':'FAIL ')+m);
   {setGraph();const a=addNode('server',30,30),b=addNode('server',300,30),c=addNode('sql',300,200);ok(nodeLabel(a)=='Web/App Server 1'&&nodeLabel(c)=='SQL DB','keyboard: repeated part types get numbered names');
    ok(neighbor(a.id,'R')==b.id&&neighbor(b.id,'D')==c.id&&neighbor(a.id,'L')==null,'keyboard: arrows pick the nearest part in that direction');
    const n=g.nodes.length;kbId=a.id;const d=addPartKb('cache');ok(g.nodes.length==n+1&&g.nodes.filter(m=>Math.abs(m.x-d.x)<W&&Math.abs(m.y-d.y)<H).length==1,'keyboard: Enter-add places a part without overlap');
-   inspectId=a.id;ok(/Connections of Web\/App Server 1/.test(connsHTML())&&/<select id=acSel>/.test(connsHTML()),'inspect: Connections list and Add connection are built for the inspected part');inspectId=null;kbId=null;setGraph()}
+   inspectId=a.id;ok(/Connections of Web\/App Server 1/.test(connsHTML())&&/<select id=acSel>/.test(connsHTML()),'inspect: Connections list and Add connection are built for the inspected part');inspectId=null;kbId=null;showKbHelp();ok($('#mbox').getAttribute('role')=='dialog'&&$('#mbox').getAttribute('aria-labelledby')=='kbT'&&document.querySelector('main').inert,'dialog: role, name and inert background');closeModal();ok(!document.querySelector('main').inert&&!$('#mbox').getAttribute('role'),'dialog: closing restores the app');setGraph()}
   {setGraph();const wasActive=Onboarding.active;Onboarding.active=false;syncEmpty();ok(!$('#emptyState').hidden&&$('#esAdd').textContent.startsWith('Add '),'empty canvas shows the empty-state card');addFirstPart();ok($('#emptyState').hidden&&g.nodes.length==1,'adding the first part hides the card');Onboarding.active=wasActive}
   {setDrawer('pal');ok(document.body.getAttribute('data-drawer')=='pal'&&$('#btnParts').getAttribute('aria-expanded')=='true','drawer: setDrawer opens the parts drawer');setDrawer('');ok(!document.body.hasAttribute('data-drawer'),'drawer: setDrawer("") closes it');
    setGraph();const a=addPart('client'),c=addPart('server');ok(Math.abs(a.x-c.x)>=W||Math.abs(a.y-c.y)>=H,'addPart: two tap-added parts do not overlap')}
