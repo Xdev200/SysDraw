@@ -23,7 +23,7 @@ for(const [k,f] of Object.entries(screens)){await f();await sl(300);await addAxe
 R.layout={};
 for(const [name,w,h] of [['1440',1440,900],['768',768,900],['375',375,812]]){
  const c=await mobile(b,w,h),q=await c.newPage();q.on('pageerror',e=>errs.push(e.message));await fresh(q);
- await q.evaluate(()=>{openScenario('b1');setGraph()});await sl(250);
+ await q.evaluate(()=>{openScenario('b1',{quiet:true});setGraph()});await sl(250);
  const m=await q.evaluate(()=>{const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1};const w=document.querySelector('#wrap').getBoundingClientRect();
   return{wrapW:Math.round(w.width),wrapH:Math.round(w.height),undoOnScreen:vis(document.querySelector('#undo')),redoOnScreen:vis(document.querySelector('#redo')),emptyCardOnScreen:vis(document.querySelector('.empty-state:not([hidden])')),addBtnOnScreen:vis(document.querySelector('#esAdd')),palOnScreen:vis(document.querySelector('#pal')),sideOnScreen:vis(document.querySelector('#side')),hdrH:Math.round(document.querySelector('header').getBoundingClientRect().height),vw:innerWidth,docScrollW:document.documentElement.scrollWidth}});
  R.layout[name]=m;
@@ -66,7 +66,7 @@ R.touch.palette=await tp.evaluate(()=>{const e=document.querySelector('#pal').ge
 R.errors=errs;
 // ---- screenshots at 3 viewports: first load + partial Check ----
 for(const [name,w,h] of [['1440',1440,900],['768',768,900],['375',375,812]]){
- const c=await mobile(b,w,h),q=await c.newPage();await fresh(q);await q.evaluate(()=>{openScenario('b1')});await sl(350);await q.screenshot({path:path.join(OUT,`first-load-${name}.png`)});
+ const c=await mobile(b,w,h),q=await c.newPage();await fresh(q);await q.evaluate(()=>{openScenario('b1',{quiet:true})});await sl(350);await q.screenshot({path:path.join(OUT,`first-load-${name}.png`)});
  await q.evaluate(part);await sl(500);await q.screenshot({path:path.join(OUT,`partial-check-${name}.png`)});await c.close()}
 fs.writeFileSync(path.join(OUT,'checks.json'),JSON.stringify(R,null,1));
 console.log(JSON.stringify({selftest:{pass:R.selftest.pass,fail:R.selftest.fail.length},axe:Object.fromEntries(Object.entries(R.axe).map(([k,v])=>[k,v.violations+'v/'+v.nodes+'n'])),layout:R.layout,touch:R.touch,errors:errs.length},null,1));
