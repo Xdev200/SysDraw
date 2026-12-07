@@ -1,0 +1,1541 @@
+{
+ "selftest": {
+  "pass": 40,
+  "fail": []
+ },
+ "axe": {
+  "landing": {
+   "violations": 2,
+   "nodes": 20,
+   "serious": 5,
+   "rules": {
+    "color-contrast:serious": 5,
+    "region:moderate": 15
+   }
+  },
+  "appFirst": {
+   "violations": 2,
+   "nodes": 2,
+   "serious": 1,
+   "rules": {
+    "page-has-heading-one:moderate": 1,
+    "scrollable-region-focusable:serious": 1
+   }
+  },
+  "emptyCanvas": {
+   "violations": 2,
+   "nodes": 2,
+   "serious": 1,
+   "rules": {
+    "page-has-heading-one:moderate": 1,
+    "scrollable-region-focusable:serious": 1
+   }
+  },
+  "checkResult": {
+   "violations": 3,
+   "nodes": 3,
+   "serious": 1,
+   "rules": {
+    "page-has-heading-one:moderate": 1,
+    "region:moderate": 1,
+    "scrollable-region-focusable:serious": 1
+   }
+  },
+  "campaign": {
+   "violations": 4,
+   "nodes": 93,
+   "serious": 14,
+   "rules": {
+    "color-contrast:serious": 13,
+    "heading-order:moderate": 1,
+    "region:moderate": 78,
+    "scrollable-region-focusable:serious": 1
+   }
+  },
+  "learn": {
+   "violations": 2,
+   "nodes": 3,
+   "serious": 1,
+   "rules": {
+    "region:moderate": 2,
+    "scrollable-region-focusable:serious": 1
+   }
+  },
+  "reader": {
+   "violations": 2,
+   "nodes": 2,
+   "serious": 1,
+   "rules": {
+    "landmark-unique:moderate": 1,
+    "scrollable-region-focusable:serious": 1
+   }
+  },
+  "profile": {
+   "violations": 4,
+   "nodes": 45,
+   "serious": 37,
+   "rules": {
+    "color-contrast:serious": 36,
+    "heading-order:moderate": 1,
+    "region:moderate": 7,
+    "scrollable-region-focusable:serious": 1
+   }
+  },
+  "inspect": {
+   "violations": 2,
+   "nodes": 2,
+   "serious": 1,
+   "rules": {
+    "page-has-heading-one:moderate": 1,
+    "scrollable-region-focusable:serious": 1
+   }
+  }
+ },
+ "kb": {
+  "steps": [
+   "FAIL Tab reaches a palette item"
+  ],
+  "mouseEvents": 0,
+  "stars": null,
+  "nodes": 0,
+  "edges": 0
+ },
+ "sem": {
+  "paletteFocusable": "0/19",
+  "paletteTag": "DIV",
+  "nodesFocusable": "0/2",
+  "nodeLabels": [
+   null,
+   null
+  ],
+  "liveRegions": [
+   "asv:/off",
+   "armNote:status/",
+   "tip:/off"
+  ],
+  "modal": {
+   "role": null,
+   "ariaModal": null,
+   "labelledby": null,
+   "label": null,
+   "focusInside": false,
+   "closeLabel": null,
+   "mainInert": false,
+   "headerInert": false,
+   "focusReturnedTo": "btnMap"
+  }
+ },
+ "sizes": {
+  "375": {
+   "under24": [
+    {
+     "state": "app",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "app",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "file-menu",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "file-menu",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    }
+   ],
+   "headerUnder32": [
+    {
+     "state": "app",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "app",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "app",
+     "lab": "#btnMap 🗺 Campaign",
+     "w": 103,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#btnDaily 📅 Daily",
+     "w": 71,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#btnLearn 📚 Learn",
+     "w": 75,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#chk ✓ Check design",
+     "w": 121,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#hint 💡 Hint ∞",
+     "w": 81,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#sim ▶ Simulate",
+     "w": 90,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "BUTTON ☰ File",
+     "w": 57,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "file-menu",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "file-menu",
+     "lab": "#btnMap 🗺 Campaign",
+     "w": 103,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#btnDaily 📅 Daily",
+     "w": 71,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#btnLearn 📚 Learn",
+     "w": 75,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#chk ✓ Check design",
+     "w": 121,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#hint 💡 Hint ∞",
+     "w": 81,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#sim ▶ Simulate",
+     "w": 90,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "BUTTON ☰ File",
+     "w": 57,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#sv 💾 Save",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#ld 📂 Load",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#tour 🎓 Show tutorial",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#rst ↺ Reset scenario",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#clr 🗑 Clear canvas",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#imj ⬆ Import JSON",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#exj ⬇ Export JSON",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#exp 🖼 Export PNG",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#cust ✏️ Custom scenar",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#btnMap 🗺 Campaign",
+     "w": 103,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#btnDaily 📅 Daily",
+     "w": 71,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#btnLearn 📚 Learn",
+     "w": 75,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#chk ✓ Check design",
+     "w": 121,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#hint 💡 Hint ∞",
+     "w": 81,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#sim ▶ Simulate",
+     "w": 90,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "BUTTON ☰ File",
+     "w": 57,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#btnMap 🗺 Campaign",
+     "w": 103,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#btnDaily 📅 Daily",
+     "w": 71,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#btnLearn 📚 Learn",
+     "w": 75,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#chk ✓ Check design",
+     "w": 121,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#hint 💡 Hint ∞",
+     "w": 81,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#sim ▶ Simulate",
+     "w": 90,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "BUTTON ☰ File",
+     "w": 57,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    }
+   ],
+   "trackSwitch": [
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ]
+   ],
+   "smallest": 21,
+   "controls": 74
+  },
+  "768": {
+   "under24": [
+    {
+     "state": "app",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "app",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "file-menu",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "file-menu",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    }
+   ],
+   "headerUnder32": [
+    {
+     "state": "app",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "app",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "app",
+     "lab": "#btnMap 🗺 Campaign",
+     "w": 103,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#btnDaily 📅 Daily",
+     "w": 71,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#btnLearn 📚 Learn",
+     "w": 75,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#chk ✓ Check design",
+     "w": 121,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#hint 💡 Hint ∞",
+     "w": 81,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#sim ▶ Simulate",
+     "w": 90,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "BUTTON ☰ File",
+     "w": 57,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "file-menu",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "file-menu",
+     "lab": "#btnMap 🗺 Campaign",
+     "w": 103,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#btnDaily 📅 Daily",
+     "w": 71,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#btnLearn 📚 Learn",
+     "w": 75,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#chk ✓ Check design",
+     "w": 121,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#hint 💡 Hint ∞",
+     "w": 81,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#sim ▶ Simulate",
+     "w": 90,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "BUTTON ☰ File",
+     "w": 57,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#sv 💾 Save",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#ld 📂 Load",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#tour 🎓 Show tutorial",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#rst ↺ Reset scenario",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#clr 🗑 Clear canvas",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#imj ⬆ Import JSON",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#exj ⬇ Export JSON",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#exp 🖼 Export PNG",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#cust ✏️ Custom scenar",
+     "w": 174,
+     "h": 24,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#btnMap 🗺 Campaign",
+     "w": 103,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#btnDaily 📅 Daily",
+     "w": 71,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#btnLearn 📚 Learn",
+     "w": 75,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#chk ✓ Check design",
+     "w": 121,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#hint 💡 Hint ∞",
+     "w": 81,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "#sim ▶ Simulate",
+     "w": 90,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "parts-drawer",
+     "lab": "BUTTON ☰ File",
+     "w": 57,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#btnMap 🗺 Campaign",
+     "w": 103,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#btnDaily 📅 Daily",
+     "w": 71,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#btnLearn 📚 Learn",
+     "w": 75,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#chk ✓ Check design",
+     "w": 121,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#hint 💡 Hint ∞",
+     "w": 81,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "#sim ▶ Simulate",
+     "w": 90,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "panel-drawer",
+     "lab": "BUTTON ☰ File",
+     "w": 57,
+     "h": 28,
+     "hdr": true,
+     "seg": false
+    }
+   ],
+   "trackSwitch": [
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ]
+   ],
+   "smallest": 21,
+   "controls": 74
+  },
+  "1440": {
+   "under24": [
+    {
+     "state": "app",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "app",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "file-menu",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "file-menu",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    }
+   ],
+   "headerUnder32": [
+    {
+     "state": "app",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "app",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "app",
+     "lab": "#btnMap 🗺 Campaign",
+     "w": 109,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#btnDaily 📅 Daily",
+     "w": 77,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#btnLearn 📚 Learn",
+     "w": 81,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#chk ✓ Check design",
+     "w": 127,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#hint 💡 Hint ∞",
+     "w": 87,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "#sim ▶ Simulate",
+     "w": 96,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "app",
+     "lab": "BUTTON ☰ File",
+     "w": 63,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#brand ⬡ SysDraw PRO",
+     "w": 102,
+     "h": 21,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": ".on Backend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "file-menu",
+     "lab": "BUTTON Frontend",
+     "w": 74,
+     "h": 23,
+     "hdr": true,
+     "seg": true
+    },
+    {
+     "state": "file-menu",
+     "lab": "#btnMap 🗺 Campaign",
+     "w": 109,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#btnDaily 📅 Daily",
+     "w": 77,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#btnLearn 📚 Learn",
+     "w": 81,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#chk ✓ Check design",
+     "w": 127,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#hint 💡 Hint ∞",
+     "w": 87,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#sim ▶ Simulate",
+     "w": 96,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "BUTTON ☰ File",
+     "w": 63,
+     "h": 30,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#sv 💾 Save",
+     "w": 174,
+     "h": 26,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#ld 📂 Load",
+     "w": 174,
+     "h": 26,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#tour 🎓 Show tutorial",
+     "w": 174,
+     "h": 26,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#rst ↺ Reset scenario",
+     "w": 174,
+     "h": 26,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#clr 🗑 Clear canvas",
+     "w": 174,
+     "h": 26,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#imj ⬆ Import JSON",
+     "w": 174,
+     "h": 26,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#exj ⬇ Export JSON",
+     "w": 174,
+     "h": 26,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#exp 🖼 Export PNG",
+     "w": 174,
+     "h": 26,
+     "hdr": true,
+     "seg": false
+    },
+    {
+     "state": "file-menu",
+     "lab": "#cust ✏️ Custom scenar",
+     "w": 174,
+     "h": 26,
+     "hdr": true,
+     "seg": false
+    }
+   ],
+   "trackSwitch": [
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ]
+   ],
+   "smallest": 21,
+   "controls": 40
+  }
+ },
+ "motion": {
+  "reduced": {
+   "tourActive": true,
+   "anim": 1,
+   "confettiShown": true,
+   "stars": 3,
+   "toastAnim": [
+    "tin/0.35s",
+    "tin/0.35s"
+   ],
+   "transition": "0.12s, 0.12s, 0.12s"
+  },
+  "normal": {
+   "tourActive": true,
+   "anim": 1,
+   "confettiShown": true,
+   "stars": 3,
+   "toastAnim": [
+    "tin/0.35s",
+    "tin/0.35s"
+   ],
+   "transition": "0.12s, 0.12s, 0.12s"
+  }
+ },
+ "errors": []
+}
