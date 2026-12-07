@@ -6,11 +6,11 @@ const Reader={open:false,id:null,mode:'standard',
   // Default: Story when one exists and the learner hasn't picked yet (see STORY-GUIDE.md, "Default tab decision").
   pref(){const p=STORE.get('readMode');return p==='story'||p==='standard'?p:null},
   modeFor(id){const p=this.pref();if(!Stories.get(id))return 'standard';return p||'story'},
-  show(id,mode){const c=Concepts.get(id);if(!c)return false;this.id=id;this.mode=mode||this.modeFor(id);this.open=true;Viewed.add(id);
+  show(id,mode){const c=Concepts.get(id);if(!c)return false;this.id=id;this.mode=mode||this.modeFor(id);if(!this.open){const x=document.activeElement;this.opener=x&&x!==document.body?x:null}this.open=true;if(typeof setInert=='function')setInert(true);Viewed.add(id);
     let r=$('#reader');if(!r){r=document.createElement('div');r.id='reader';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');r.tabIndex=-1;document.body.append(r)}
     r.innerHTML=this.html(c);r.classList.add('on');r.setAttribute('aria-label',c.title);document.body.classList.add('reading');
     const b=$('#readerBody');b.scrollTop=0;b.onscroll=()=>this.progress();this.progress();r.focus({preventScroll:true});return true},
-  close(){const r=$('#reader');if(r)r.classList.remove('on');this.open=false;document.body.classList.remove('reading')},
+  close(){const r=$('#reader'),was=this.open;if(r)r.classList.remove('on');this.open=false;document.body.classList.remove('reading');if(was&&typeof setInert=='function'){if(!$('#modal').classList.contains('on'))setInert(false);const o=this.opener;this.opener=null;if(typeof restoreFocus=='function')restoreFocus(o)}},
   setMode(m){if(m!=='story'&&m!=='standard')return;STORE.set('readMode',m);this.show(this.id,m)},
   go(id){if(Concepts.get(id)){if(typeof inspectC!=='undefined'){inspectC=id;if(typeof renderSide==='function'&&tab==='inspect')renderSide()}this.show(id)}},
   back(){const id=this.id;this.close();backToGuide(id)},
