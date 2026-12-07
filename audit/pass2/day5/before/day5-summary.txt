@@ -1,0 +1,202 @@
+{
+ "selftest": {
+  "pass": 40,
+  "fail": 0
+ },
+ "axe": {
+  "landing": "2v/20n/5serious",
+  "appFirst": "2v/2n/1serious",
+  "emptyCanvas": "2v/2n/1serious",
+  "checkResult": "3v/3n/1serious",
+  "campaign": "4v/93n/14serious",
+  "learn": "2v/3n/1serious",
+  "reader": "2v/2n/1serious",
+  "profile": "4v/45n/37serious",
+  "inspect": "2v/2n/1serious"
+ },
+ "kb": {
+  "steps": [
+   "FAIL Tab reaches a palette item"
+  ],
+  "mouseEvents": 0,
+  "stars": null,
+  "nodes": 0,
+  "edges": 0
+ },
+ "sem": {
+  "paletteFocusable": "0/19",
+  "paletteTag": "DIV",
+  "nodesFocusable": "0/2",
+  "nodeLabels": [
+   null,
+   null
+  ],
+  "liveRegions": [
+   "asv:/off",
+   "armNote:status/",
+   "tip:/off"
+  ],
+  "modal": {
+   "role": null,
+   "ariaModal": null,
+   "labelledby": null,
+   "label": null,
+   "focusInside": false,
+   "closeLabel": null,
+   "mainInert": false,
+   "headerInert": false,
+   "focusReturnedTo": "btnMap"
+  }
+ },
+ "sizes": {
+  "375": {
+   "under24": 12,
+   "headerUnder32": 49,
+   "track": [
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ]
+   ],
+   "smallest": 21,
+   "controls": 74
+  },
+  "768": {
+   "under24": 12,
+   "headerUnder32": 49,
+   "track": [
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ]
+   ],
+   "smallest": 21,
+   "controls": 74
+  },
+  "1440": {
+   "under24": 6,
+   "headerUnder32": 29,
+   "track": [
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ],
+    [
+     ".on Backend",
+     74,
+     23
+    ],
+    [
+     "BUTTON Frontend",
+     74,
+     23
+    ]
+   ],
+   "smallest": 21,
+   "controls": 40
+  }
+ },
+ "motion": {
+  "reduced": {
+   "tourActive": true,
+   "anim": 1,
+   "confettiShown": true,
+   "stars": 3,
+   "toastAnim": [
+    "tin/0.35s",
+    "tin/0.35s"
+   ],
+   "transition": "0.12s, 0.12s, 0.12s"
+  },
+  "normal": {
+   "tourActive": true,
+   "anim": 1,
+   "confettiShown": true,
+   "stars": 3,
+   "toastAnim": [
+    "tin/0.35s",
+    "tin/0.35s"
+   ],
+   "transition": "0.12s, 0.12s, 0.12s"
+  }
+ },
+ "errors": 0
+}
