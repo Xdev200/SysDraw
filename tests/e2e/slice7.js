@@ -7,7 +7,7 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');const {spawn}=r
  // Learn first on b1
  const learn=await A.ev(()=>({cards:[...document.querySelectorAll('details.learn .lcard b')].map(e=>e.textContent),aff:document.querySelectorAll('.aff').length,ph:/placeholder/i.test(document.querySelector('#sideBody').innerText)}));
  t(learn.cards.length==3,'b1 Learn first lists 3 concepts: '+learn.cards.join(' | '));t(!learn.aff&&!learn.ph,'default config: no affiliate block and no placeholder text in Learn first');
- await p.click('details.learn .lcard');await sleep(100);t(/Concept/i.test(await A.ev(()=>document.querySelector('#sideBody .ckicker')?.innerText||''))&&await A.ev(()=>tab)=='inspect','clicking a Learn-first card opens the concept card');t(await A.ev(()=>Reader.open&&document.querySelector('#reader').classList.contains('on')),'topic opens the full-screen reader');await p.keyboard.press('Escape');await sleep(80);
+ await p.click('details.learn summary');await sleep(80);await p.click('details.learn .lcard');await sleep(100);t(/Concept/i.test(await A.ev(()=>document.querySelector('#sideBody .ckicker')?.innerText||''))&&await A.ev(()=>tab)=='inspect','clicking a Learn-first card opens the concept card');t(await A.ev(()=>Reader.open&&document.querySelector('#reader').classList.contains('on')),'topic opens the full-screen reader');await p.keyboard.press('Escape');await sleep(80);
  // build b1 with mouse, inspect server node
  await A.clear();
  await A.dragPalette('client',450,250);await A.dragPalette('server',750,250);await A.dragPalette('sql',1050,250);const [c,s,d]=(await A.graph()).nodes.map(n=>n.id);
