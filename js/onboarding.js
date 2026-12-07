@@ -6,7 +6,8 @@ const Onboarding={
      anchor:()=>document.querySelector('#pal'),place:'left',done:o=>g.nodes.length>o.base.nodes,
      nar:{title:'Add a component',body:'Tap <b>🧩 Parts</b>, then tap any component to put it on the canvas.',anchor:()=>document.body.hasAttribute('data-drawer')?document.querySelector('#pal .pi'):document.querySelector('#btnParts'),place:'below'}},
     {id:'connect',title:'Connect two components',body:'Drag from the <b class=port-word>blue port</b> on the right edge of a node and drop it on another node to draw an arrow. (Add a second component first if you need one.)',
-     anchor:()=>{const ps=document.querySelectorAll('#ng .port');return ps.length?ps[0]:document.querySelector('#wrap')},place:'below',done:o=>g.edges.length>o.base.edges},
+     anchor:()=>{const ps=document.querySelectorAll('#ng .port');return ps.length?ps[0]:document.querySelector('#wrap')},place:'below',done:o=>g.edges.length>o.base.edges,
+     nar:{body:'Tap the <b class=port-word>blue port</b> on a node, then tap another node to draw an arrow. Dragging from the port works too. (Add a second component first if you need one.)'}},
     {id:'check',title:'Check your design',body:'Press <b>Check design</b> to grade it against the scenario. Stuck? <b>💡 Hint</b> reveals what\'s missing.',
      anchor:()=>document.querySelector('#chk'),place:'below',done:o=>o.checked}
   ],

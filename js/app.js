@@ -39,14 +39,16 @@ wrap.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files&&e.dataTransfer.files
 function nodeText(t,name){const sp=[...name.matchAll(/ /g)].map(m=>m.index);if(name.length<=14||!sp.length){t.textContent=name;return}
  const k=sp.reduce((a,b)=>Math.abs(b-name.length/2)<Math.abs(a-name.length/2)?b:a);
  [name.slice(0,k+1),name.slice(k+1)].forEach((part,i)=>{const ts=el('tspan',{x:68,y:i?47:30});ts.textContent=part;t.append(ts)})}
+let armed=null,ptr=null; // armed: node id waiting for a second tap (tap port, tap target). ptr: the one active pointer gesture
 function draw(){$('#vp').setAttribute('transform',`translate(${pan.x},${pan.y})`);const eg=$('#eg'),ng=$('#ng');eg.innerHTML='';ng.innerHTML='';
  g.edges.forEach(ed=>{const a=N(ed.a),b=N(ed.b);if(!a||!b)return;const d=ep(a,b),hit=el('path',{class:'ehit',d,'data-a':ed.a,'data-b':ed.b}),p=el('path',{class:'edge'+(sel&&sel.e==ed?' sel':''),d});
-  hit.onmousedown=ev=>{if(ev.button)return;ev.stopPropagation();sel={e:ed};draw()};eg.append(hit,p)});
- g.nodes.forEach(n=>{const gr=el('g',{class:'node'+(sel&&sel.n==n?' sel':''),transform:`translate(${n.x},${n.y})`});gr.append(el('rect',{width:W,height:H,rx:12}));
+  hit.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();armed=null;sel={e:ed};draw()};eg.append(hit,p)});
+ if(armed&&!N(armed))armed=null;
+ g.nodes.forEach(n=>{const gr=el('g',{class:'node'+(sel&&sel.n==n?' sel':'')+(armed==n.id?' armed':''),transform:`translate(${n.x},${n.y})`});gr.append(el('rect',{width:W,height:H,rx:12}));
   const ic=el('svg',{x:8,y:6,width:56,height:56,viewBox:'0 0 64 64'});ic.innerHTML=(ICON[n.t]||ICON.client)();const t2=el('text',{x:68,y:39});nodeText(t2,cname(n.t));gr.append(ic,t2);
-  const pt=el('circle',{class:'port',cx:W,cy:H/2,r:6});pt.onmousedown=ev=>{if(ev.button)return;ev.stopPropagation();startLink(n,ev)};gr.append(pt);
-  gr.onmousedown=ev=>{if(ev.button)return;ev.stopPropagation();sel={n};drag(n,ev);draw()};ng.append(gr)});
- syncEmpty();if(typeof Onboarding!='undefined')Onboarding.tick()}
+  const ph=el('circle',{class:'porthit',cx:W,cy:H/2,r:14}),pt=el('circle',{class:'port',cx:W,cy:H/2,r:6});ph.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();startLink(n,ev)};gr.append(ph,pt);
+  gr.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();sel={n};drag(n,ev);draw()};ng.append(gr)});
+ $('#armNote').hidden=!armed;syncEmpty();if(typeof Onboarding!='undefined')Onboarding.tick()}
 // ---------- empty canvas + progressive tip (W1-10) ----------
 // card: no nodes yet (and the tour is not talking). pill: step 1 until the first arrow, then the pan / Delete tips for 8 s, then gone for good (ui.tipDone).
 const TIP_A='Drag a part onto the canvas, then drag from its blue dot to another part to connect them.',TIP_B='Click a part to learn about it. Delete removes the selection. Drag the background to pan.';
@@ -65,22 +67,36 @@ function addFirstPart(){const wr=$('#wrap').getBoundingClientRect();return addNo
 const ctr=n=>({x:n.x+W/2,y:n.y+H/2});
 function edgePt(n,to){const c=ctr(n),dx=to.x-c.x,dy=to.y-c.y,s=Math.min(Math.abs((W/2+4)/(dx||1e-9)),Math.abs((H/2+4)/(dy||1e-9)));return{x:c.x+dx*s,y:c.y+dy*s}}
 function ep(a,b){const p=edgePt(a,ctr(b)),q=edgePt(b,ctr(a));return`M${p.x},${p.y}L${q.x},${q.y}`}
-function drag(n,ev){const sx=ev.clientX-n.x,sy=ev.clientY-n.y,x0=ev.clientX,y0=ev.clientY;let moved=false;
- onmousemove=e=>{if(!e.buttons){onmouseup(e);return}if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>3)moved=true;if(moved){n.x=e.clientX-sx;n.y=e.clientY-sy;draw()}};
- onmouseup=()=>{onmousemove=onmouseup=null;if(!moved)inspect(n.t);else touch()}}
-function startLink(n){const r=svg.getBoundingClientRect(),tmp=el('path',{class:'edge pending'});$('#eg').append(tmp);const c=ctr(n);linking=n;
- onmousemove=e=>{if(!e.buttons){onmouseup(e);return}tmp.setAttribute('d',`M${c.x},${c.y}L${e.clientX-r.left-pan.x},${e.clientY-r.top-pan.y}`)};
- onmouseup=e=>{onmousemove=onmouseup=null;if(!linking){draw();return}linking=null;const x=e.clientX-r.left-pan.x,y=e.clientY-r.top-pan.y,t=g.nodes.find(m=>x>=m.x&&x<=m.x+W&&y>=m.y&&y<=m.y+H);if(t&&t!=n)connect(n.id,t.id);draw()}}
-svg.onmousedown=ev=>{if(ev.button)return;sel=null;const sx=ev.clientX-pan.x,sy=ev.clientY-pan.y;wrap.classList.add('panning');onmousemove=e=>{if(!e.buttons){onmouseup(e);return}pan.x=e.clientX-sx;pan.y=e.clientY-sy;draw()};onmouseup=()=>{onmousemove=onmouseup=null;wrap.classList.remove('panning')};draw()};
+// One interaction model for mouse, touch and pen. Pointer capture sits on #cv (draw() rebuilds the nodes, so they cannot hold it).
+function endGesture(){if(ptr){ptr.stop();ptr=null}}
+function gesture(ev,move,end){endGesture();const id=ev.pointerId;try{svg.setPointerCapture(id)}catch(e){}
+ const done=(e,cancelled)=>{endGesture();try{svg.releasePointerCapture(id)}catch(_){}end(e,cancelled)};
+ const mv=e=>{if(e.pointerId!==id)return;if(e.pointerType=='mouse'&&!e.buttons){done(e,false);return}move(e)},up=e=>{if(e.pointerId===id)done(e,false)},cn=e=>{if(e.pointerId===id)done(e,true)};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',cn);
+ ptr={stop(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',cn)}}}
+const slopOf=ev=>ev.pointerType=='mouse'?3:10;
+function drag(n,ev){const sx=ev.clientX-n.x,sy=ev.clientY-n.y,x0=ev.clientX,y0=ev.clientY,slop=slopOf(ev);let moved=false;
+ gesture(ev,e=>{if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>slop)moved=true;if(moved){n.x=e.clientX-sx;n.y=e.clientY-sy;draw()}},
+  (e,cancelled)=>{if(moved){touch();return}if(cancelled)return;
+   if(armed&&armed!==n.id){connect(armed,n.id);armed=null;draw();return}
+   armed=null;inspect(n.t);draw()})}
+function startLink(n,ev){const r=svg.getBoundingClientRect(),tmp=el('path',{class:'edge pending'}),c=ctr(n),x0=ev.clientX,y0=ev.clientY,slop=ev.pointerType=='mouse'?6:12;let moved=false;linking=n;
+ gesture(ev,e=>{if(!moved&&Math.hypot(e.clientX-x0,e.clientY-y0)<=slop)return;if(!moved){moved=true;armed=null;$('#eg').append(tmp)}tmp.setAttribute('d',`M${c.x},${c.y}L${e.clientX-r.left-pan.x},${e.clientY-r.top-pan.y}`)},
+  (e,cancelled)=>{linking=null;tmp.remove();if(cancelled){draw();return}
+   if(!moved){if(armed&&armed!==n.id){connect(armed,n.id);armed=null}else armed=armed==n.id?null:n.id;draw();return}
+   const x=e.clientX-r.left-pan.x,y=e.clientY-r.top-pan.y,t=g.nodes.find(m=>x>=m.x&&x<=m.x+W&&y>=m.y&&y<=m.y+H);if(t&&t!=n)connect(n.id,t.id);draw()})}
+svg.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;sel=null;armed=null;const sx=ev.clientX-pan.x,sy=ev.clientY-pan.y;wrap.classList.add('panning');
+ gesture(ev,e=>{pan.x=e.clientX-sx;pan.y=e.clientY-sy;draw()},()=>wrap.classList.remove('panning'));draw()};
+function cancelLink(){endGesture();linking=null;armed=null;wrap.classList.remove('panning')}
 onkeydown=e=>{if(typeof Reader!='undefined'&&Reader.open){Reader.key(e);return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){if(e.key=='Escape'&&$('#modal')&&$('#modal').classList.contains('on')){e.preventDefault();closeModal()}return}
  if(e.key=='Escape'&&document.body.hasAttribute('data-drawer')&&!$('#modal').classList.contains('on')){setDrawer('');return}
- if(e.key=='Escape'){if(linking){linking=null;onmousemove=null;draw()}closeModal();sel=null;draw();return}
+ if(e.key=='Escape'){if(linking||armed)cancelLink();closeModal();sel=null;draw();return}
  if($('#modal').classList.contains('on'))return;
  if((e.ctrlKey||e.metaKey)&&!e.altKey){const k=e.key.toLowerCase();if(k=='z'){e.preventDefault();e.shiftKey?Hist.redo():Hist.undo();return}if(k=='y'&&!e.metaKey){e.preventDefault();Hist.redo();return}}
  if((e.key=='Delete'||e.key=='Backspace')&&sel){e.preventDefault();if(sel.n){g.edges=g.edges.filter(z=>z.a!=sel.n.id&&z.b!=sel.n.id);g.nodes=g.nodes.filter(n=>n!=sel.n)}else g.edges=g.edges.filter(z=>z!=sel.e);sel=null;draw();renderSide();touch()}};
 // replaceGraph: the user replaced the canvas (Clear, Reset, Load, Import). setGraph: the app swapped it (open scenario, test hook).
 function replaceGraph(x){setGraph(x,true);touch()}
-function setGraph(x,keepHist){g=JSON.parse(JSON.stringify(x||{nodes:[],edges:[]}));nid=Math.max(0,...g.nodes.map(n=>n.id))+1;sel=null;pan={x:0,y:0};if(!keepHist)Hist.reset();draw()}
+function setGraph(x,keepHist){armed=null;g=JSON.parse(JSON.stringify(x||{nodes:[],edges:[]}));nid=Math.max(0,...g.nodes.map(n=>n.id))+1;sel=null;pan={x:0,y:0};if(!keepHist)Hist.reset();draw()}
 // ---------- side panel ----------
 function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));renderSide()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
