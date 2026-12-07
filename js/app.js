@@ -77,8 +77,17 @@ function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='in
  ${(s.forbidden||[]).length?`<h3>Forbidden</h3><div class=chips>${s.forbidden.map(([t])=>chip(t,1)).join('')}</div>`:''}
  <p class=mut style="margin-top:12px">Reward: up to <b>${Math.round((s.custom?80:TIER_XP[s.tier])*1.25)+30} XP</b> · Best: ${starStr((P.best[s.id]||{}).stars||0)}</p>${hintsHTML()}${resultHTML()}`}
 const starStr=n=>[1,2,3].map(i=>`<span class="${i<=n?'':'off'}">⭐</span>`).join('');
+// microcopy #2/#3: say what the number means and what to do next
+function scoreLine(r){const n=r.rs.length,ok=r.rs.filter(x=>x.ok).length,cap=r.capped?` Capped at ${r.stars}★ until “${esc(r.capped)}” passes.`:'';
+ if(ok==n)return`All ${plural(n,'check')} pass.`;
+ if(r.stars>0)return`${ok} of ${n} checks pass. Fix the rest for 3★.${cap}`;
+ const need=Math.max(1,Math.ceil(.6*n)-ok);
+ return r.capped?`${ok} of ${n} checks pass.${cap}`:`Pass ${plural(need,'more check')} to earn your first star.`}
+// microcopy #4/#5: partial credit is named as partial
+function checkToast(r){const f=r.rs.filter(x=>!x.ok).length,xp=r.award.total?`+${r.award.total} XP`:r.stars==3?'No new XP. You already hold the top score here.':'No new XP. Beat your best score to earn more.';
+ return r.stars==3?['🏆 Perfect design!',`${starStr(3)} ${xp}`]:[`${r.stars}★ earned`,`${plural(f,'check')} still failing. ${xp}`]}
 function resultHTML(){if(!lastRes)return'';const r=lastRes;
- let h=`<h3>Review</h3><div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${r.pct}% of checks passed · ${r.capped?`Capped at ${r.stars}★ until “${esc(r.capped)}” passes`:r.stars?'Solved!':'Need 60% for 1 star'}</div>`;
+ let h=`<h3>Review</h3><div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>`;
  if(r.award&&r.award.total)h+=`<div class=xpgain>+${r.award.gained} XP${r.award.bonus?` · +${r.award.bonus} daily bonus`:''}${r.noHints&&r.stars?' · 🧠 no-hint bonus':''}</div>`;
  h+=r.rs.map((x,i)=>`<div class="rule${x.ok?'':' f'}"><span>${x.ok?'✅':'❌'}</span><div>${esc(x.label)}${!x.ok?(revealed.has(x.label)?`<div class=h>💡 ${esc(x.hint)}</div>`:`<div><button onclick="revealHint(lastRes.rs[${i}].label)">💡 Reveal hint</button></div>`):''}</div></div>`).join('');
  if(cur&&r.stars>0){const canModel=isPro()||cur.custom||CONFIG.FREE.modelAnswerTiers.includes(cur.tier);
@@ -100,7 +109,7 @@ function openScenario(id,opts){const s=findS(id);if(!s)return false;
 function freeBuild(){flushAutosave();cur=null;lastRes=null;const d=storedGraph('draft.free');if(d)setGraph(d);$('#banner').style.display='none';updateHeader();setTab('brief')}
 function startDaily(){const d=dailyScenario();if(d)openScenario(d.id)}
 function doCheck(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);r.noHints=attemptHints==0;
- if(cur){r.award=award(cur,r,r.noHints);if(r.stars>0){track('scenario_complete',{id:cur.id,tier:cur.tier,stars:r.stars,pct:r.pct,xp:r.award.total,noHints:r.noHints});confetti(r.stars==3?220:120);toast(r.stars==3?'🏆 Perfect design!':'✅ Scenario solved',`${starStr(r.stars)} ${r.award.total?`+${r.award.total} XP`:'(no new XP: beat your best for more)'}`)}}
+ if(cur){r.award=award(cur,r,r.noHints);if(r.stars>0){track('scenario_complete',{id:cur.id,tier:cur.tier,stars:r.stars,pct:r.pct,xp:r.award.total,noHints:r.noHints});if(r.stars==3)confetti(220);toast(...checkToast(r))}}
  lastRes=r;updateHeader();setTab('brief');Onboarding.onCheck();return r}
 function revealHint(label){if(revealed.has(label))return;if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(label);updateHeader();renderSide()}
 function hintBtn(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);const fail=r.rs.filter(x=>!x.ok);

@@ -95,7 +95,10 @@ const themeOf=th=>(typeof allCampaignScenarios==='function'?allCampaignScenarios
 const themeLive=th=>themeOf(th).length>0&&themeOf(th).every(s=>tierLive(s.tier));
 const themeSolved=th=>themeLive(th)&&themeOf(th).every(s=>(P.best[s.id]||{}).stars>0);
 const visibleAch=()=>ACH.filter(a=>!a[5]||a[5]());
-function checkAch(ctx){visibleAch().forEach(([id,ic,name,desc,f])=>{if(!P.ach[id]&&f(ctx)){P.ach[id]=today();saveP();toast(`${ic} Achievement unlocked`,`<b>${name}</b><br>${desc}`,'ach')}})}
+// everything unlocked by one action shares a single toast
+function checkAch(ctx){const won=[];visibleAch().forEach(([id,ic,name,desc,f])=>{if(!P.ach[id]&&f(ctx)){P.ach[id]=today();saveP();won.push([ic,name,desc])}});
+  if(won.length==1)toast(`${won[0][0]} Achievement unlocked`,`<b>${won[0][1]}</b><br>${won[0][2]}`,'ach');
+  else if(won.length>1)toast(`🏅 ${won.length} achievements unlocked`,won.map(([ic,name,desc])=>`${ic} <b>${name}</b>: ${desc}`).join('<br>'),'ach')}
 function bump(k,n=1){P[k]+=n;saveP();checkAch()}
 // --- access control ---
 const isFreeScenario=s=>s.custom||CONFIG.FREE.tiers.includes(s.tier)||CONFIG.FREE.extraScenarioIds.includes(s.id);
@@ -131,7 +134,7 @@ async function activateLicense(k){if(!CONFIG.PRO_ENABLED)return false;k=(k||'').
   P.pro=true;P.license=k;P.plan=P.plan||'pro';saveP();checkAch();return true}
 function deactivatePro(){P.pro=false;P.license='';P.plan='';saveP()}
 // --- toasts & confetti ---
-function toast(title,body,kind=''){const t=document.createElement('div');t.className='toast '+kind;t.innerHTML=`<div class=tt>${title}</div><div>${body}</div>`;const box=document.getElementById('toasts');box.append(t);while(box.children.length>4)box.firstChild.remove();setTimeout(()=>t.classList.add('out'),3800);setTimeout(()=>t.remove(),4400)}
+function toast(title,body,kind=''){const t=document.createElement('div');t.className='toast '+kind;t.innerHTML=`<div class=tt>${title}</div><div>${body}</div>`;const box=document.getElementById('toasts');box.append(t);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>t.classList.add('out'),3800);setTimeout(()=>t.remove(),4400)}
 function confetti(n=160){if(document.body.classList.contains('nofx'))return;const cv=document.getElementById('confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;cv.style.display='block';
   const cols=['#2343D8','#44D98A','#E9A08A','#D9663E','#F1DBB5','#111111'],ps=[...Array(n)].map(()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,r:Math.random()*6+3,c:cols[Math.random()*6|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));let f=0;
   (function step(){x.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});
