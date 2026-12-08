@@ -436,6 +436,8 @@ function runSelfTest(){const out=[],ok=(c,m)=>out.push((c?'PASS ':'FAIL ')+m);
    document.getElementById('toasts').innerHTML='';for(let i=0;i<5;i++)toast('t'+i,'x');ok(document.querySelectorAll('#toasts .toast').length==2,'toast cap: 2 on screen');document.getElementById('toasts').innerHTML='';
    ok(scenarioRules(findS('b1')).every(r=>grade(findS('b1'),g).rs.some(x=>x.label==r.label)),'checklist rows are the graded rules');
    ok(!RL.replica.test({nodes:[{id:1,t:'server'},{id:2,t:'replica'}],edges:[{a:1,b:2}]})&&RL.replica.test({nodes:[{id:1,t:'sql'},{id:2,t:'replica'}],edges:[{a:1,b:2}]}),'replica check needs DB → Replica')}
+  {const dd=new Date(),loc=`${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,'0')}-${String(dd.getDate()).padStart(2,'0')}`;ok(today()==loc,'daily/streak use the local date ('+loc+')');
+   const dsc=dailyScenario();ok(!dsc||playable(dsc),'daily is a playable scenario');ok(dailyScenario().id==dsc.id,'daily is stable within a day')}
   {setGraph();const a=addNode('server',30,30),b=addNode('server',300,30),c=addNode('sql',300,200);ok(nodeLabel(a)=='Web/App Server 1'&&nodeLabel(c)=='SQL DB','keyboard: repeated part types get numbered names');
    ok(neighbor(a.id,'R')==b.id&&neighbor(b.id,'D')==c.id&&neighbor(a.id,'L')==null,'keyboard: arrows pick the nearest part in that direction');
    const n=g.nodes.length;kbId=a.id;const d=addPartKb('cache');ok(g.nodes.length==n+1&&g.nodes.filter(m=>Math.abs(m.x-d.x)<W&&Math.abs(m.y-d.y)<H).length==1,'keyboard: Enter-add places a part without overlap');
