@@ -107,7 +107,7 @@ body.track-frontend{--pal-w:240px}
 @media (max-width:1024px){:root{--side-w:300px;--pal-w:200px}body.track-frontend{--pal-w:208px}
  header{flex-wrap:wrap;gap:5px;padding:6px 8px}.sp{display:none}#chk{margin-left:auto}
  header button{padding:4px 8px}#scTitle{max-width:120px}.xpbar{width:64px}#chip{padding:3px 8px 3px 4px}}
-@media (max-width:768px){
+@media (max-width:900px){
  #scTitle{display:none}.xpbar{width:48px}#xpTxt{display:none}.tip{display:none}
  /* W1-4: canvas-first. The side panel and the palette are drawers over a full-width canvas. */
  main{position:relative;overflow:hidden}
