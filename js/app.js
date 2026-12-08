@@ -221,6 +221,7 @@ function openScenario(id,opts){const s=findS(id);if(!s)return false;
  flushAutosave();cur=s;attemptHints=0;revealed=new Set();lastRes=null;closeModal();track('scenario_start',{id:s.id,tier:s.tier,type:s.type});
  setGraph(storedGraph('draft.'+s.id)||storedGraph('design.'+s.id)||s.start);
  $('#banner').style.display=s.type=='incident'?'block':'none';$('#banner').textContent=s.type=='incident'?'🚨 Incident: fix the existing (broken) design':'';
+ if(!s.custom)STORE.set('ui.lastScenario',s.id); // D8-5: re-entering the app reopens this one (additive key, no schema change)
  updateHeader();setTab('brief');if(narrow()&&!(opts&&opts.quiet))setDrawer('side');return true}
 function freeBuild(){flushAutosave();cur=null;lastRes=null;const d=storedGraph('draft.free');if(d)setGraph(d);$('#banner').style.display='none';updateHeader();setTab('brief')}
 function startDaily(){const d=dailyScenario();if(d)openScenario(d.id)}
@@ -415,7 +416,8 @@ const H0=location.hash;
 if(H0=='#selftest')runSelfTest();
 else if(H0.startsWith('#show=')){document.body.classList.add('nofx');const w=H0.slice(6);if(['demo','campaign','pricing','profile'].includes(w))seedDemo();if(w=='campaign')showCampaign();if(w=='pricing')showPricing('Advanced & Expert scenarios');if(w=='profile')showProfile();if(w=='frontend'||w=='learn'){setTrack('frontend',{keepScenario:true});if(w=='learn')showLearn();else{openScenario('fb1',{quiet:true});if(FRONTEND_SOLUTIONS&&FRONTEND_SOLUTIONS.fb1){const sol=FRONTEND_SOLUTIONS.fb1;build(sol.nodes,sol.edges)}}}}
 else if(!P.solves&&!STORE.get('seen')){STORE.set('seen',1);openScenario('b1',{quiet:true});const skipLand=new URLSearchParams(location.search).get('app')==='1'||/^(#show=|#selftest)/.test(location.hash||'');if(skipLand)Onboarding.start();else window._pendingTour=true}
-else{const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;const first=list[0]&&list[0].id||'b1';openScenario(Object.keys(P.best).length?(list.find(s=>playable(s)&&!(P.best[s.id]||{}).stars)||list[0]).id:first,{quiet:true})}
+else{const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;const first=list[0]&&list[0].id||'b1',last=STORE.get('ui.lastScenario');
+ if(!(last&&list.some(s=>s.id==last&&playable(s))&&openScenario(last,{quiet:true})))openScenario(Object.keys(P.best).length?(list.find(s=>playable(s)&&!(P.best[s.id]||{}).stars)||list[0]).id:first,{quiet:true})}
 // --- dev hooks (screenshots / smoke test) ---
 function build(spec,edges){setGraph({nodes:spec.map(([t,x,y],i)=>({id:i+1,t,x,y})),edges:edges.map(([a,b])=>({a,b}))})}
 function seedDemo(){STORE.clear();P=defProfile();
