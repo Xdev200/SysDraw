@@ -1,4 +1,4 @@
-# Pass 2 · Week 1 summary (Days 1–7)
+# Pass 2 · Week 1 summary (Days 1–8)
 
 Box branch `audit-pass2/week1`, Day 0 = `804895e` (the commit before the first Day 1 commit `a93c5db`; same as the Day 1 `before/` outputs). HEAD at the end of Day 7 verification = `987ea18` plus the Day 7 docs commit. Author xdev200. Nothing pushed, deployed or merged; the box has no remotes. Day 7 added no features and fixed no code: verification found no regression introduced this week.
 
@@ -27,7 +27,12 @@ Box branch `audit-pass2/week1`, Day 0 = `804895e` (the commit before the first D
 | SEO (W4-3 / W5-6 part) | 6 | Canonical, Open Graph and Twitter tags, `og.png`, `robots.txt`, `sitemap.xml` | `33a516b` |
 | W4-1 | 6 | Local date for daily and streak; daily pool = unlocked, unsolved, not the open scenario | `203668a` |
 | W4-2 | 6 | Funnel analytics, 6 events, optional same-origin beacon, CSP unchanged | `a4838b2` |
-| — | 7 | Verification and wrap-up, this summary, push plan | Day 7 docs commit |
+| — | 7 | Verification and wrap-up, this summary, push plan | Day 7 docs commits |
+| D8-1 | 8 | Touch-reachable Delete (toolbar + Inspect), one-row phone toolbar | `a1b63dd`, `f697c11` |
+| D8-2 | 8 | Drawer / canvas-first layout from ≤900 px (was 768) | `962150f` |
+| D8-3 | 8 | File menu opens fully on screen | `4b5315b` |
+| D8-4 | 8 | Reload returns to the app for a returning user (`ui.view`) | `4a58d5d` |
+| D8-5 | 8 | Re-entering reopens the last scenario (`ui.lastScenario`) | `56b585e` |
 
 ## What changed for the user, in plain words
 - **Grading is honest.** Dropping every component on the canvas no longer earns 3★: 34 of 39 scenarios did before, 0 do now. Missing a required part gives 0★.
@@ -101,16 +106,19 @@ Side-by-side screenshots (Day 0 left, HEAD right), same screens at 1440 / 768 / 
 - Day 7: Day 0 baseline = `804895e`. Both builds were served by one copy of the current `serve.js` (compression, ETag) so payload and Lighthouse compare like for like. Reference-solution count uses the HEAD `solutions.js` (24 entries; Day 0's file had 20, e1–e4 were added Day 1). The smoke pass uses the keyboard for the Clear step at ≤768 px because the File menu is off-screen there.
 
 ## Open issues and carry-overs
-1. **Touch Delete button** (Day 4 question, unanswered): no way to delete a part or wire by touch except Undo and File → Clear. Not implemented.
-2. **900 px drawer breakpoint** (Day 4 question, unanswered): 769–1024 px keeps three columns; canvas 269 px at 769. Not implemented.
+1. ~~Touch Delete button~~ **Done on Day 8 (D8-1).**
+2. ~~900 px drawer breakpoint~~ **Done on Day 8 (D8-2).** 901–1023 px keeps three columns with a ≈400 px canvas.
 3. **W2-2 contrast:** axe `color-contrast` serious on landing (5), campaign (13), profile (36). Week 2 item.
 4. **Mobile LCP 2.6 s (landing) / 2.7 s (app)**, compressed, local; target <2.5 s. The LCP element is the hero demo card drawn by JavaScript. Not measured on the live site.
 5. **Stale JS up to 1 h** after a deploy for returning visitors (un-hashed assets, `max-age=3600`).
 6. **Beacon receiver:** the optional same-origin analytics endpoint has no server route.
-7. File menu off-screen at ≤768 px; reload → landing; next-unsolved scenario on re-entry (above).
+7. ~~File menu off-screen; reload → landing; next-unsolved on re-entry~~ **Done on Day 8 (D8-3, D8-4, D8-5).** See `day8/FOLLOWUPS.md`.
 8. Day 2 carry-overs: no UI to recover `backup.reset.*` / `corrupt.*`; pan not in history. Day 5: Connections list low in Inspect; edges not focusable; some click-only divs outside the canvas.
 9. Sitemap lists only `/` until W5-6 pre-renders pages.
 10. `onboarding.png` stays modified and uncommitted (backups in `/workspace/sysdraw-untracked-backup/`). Untracked Pass 1 audit files and `ebook-preview-*.png` left alone.
 
+## Day 8 follow-ups
+The three Day 7 findings and the two Day 4 questions were approved and fixed in five small commits with acceptance tests: run-all 820 PASS (41 slices), selftest 49, unit 11, slice19 22, smoke 79 PASS at 1440/820/768/375, axe and Lighthouse unchanged. Details and before/after screenshots: `day8/FOLLOWUPS.md`.
+
 ## Push plan
-See `day7/PUSH-PLAN.md`. Prepared, not executed.
+See `day7/PUSH-PLAN.md` (extended on Day 8 with the Part A commits). Executed on Day 8 after the owner's approval: replayed onto the GitHub branch `audit-pass2/week1` with a normal push; the result is in the Day 8 report.
