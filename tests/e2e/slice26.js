@@ -1,4 +1,4 @@
-// W1-4: canvas-first layout at ≤768 px. Taps use the touchscreen at 375; widths at 1440 / 1024 / 769 / 768 / 375.
+// W1-4: canvas-first layout at ≤900 px (Day 8: was 768). Taps use the touchscreen at 375; widths at 1440 / 1024 / 901 / 900 / 768 / 375.
 const {launch,api,sleep}=require('./lib');
 (async()=>{const {b,p,errs}=await launch();const A=api(p);const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  await p.keyboard.press('Escape');
@@ -72,12 +72,12 @@ const {launch,api,sleep}=require('./lib');
  t(!(await vis('#side'))&&!(await vis('#pal'))&&await inView('#btnPanel')&&await inView('#btnParts'),'768: drawers closed, toggles on screen');
  await tap('#btnParts');t(await vis('#pal')&&(await rect('#pal')).w<=340.5,'768: Parts drawer opens (≤340 px wide)');await tap('#pal .dclose');
  // ---------- 769, 1024 and 1440 stay three-column ----------
- for(const w of [769,1024,1440]){await vp(w,900,false);await sleep(250);
+ for(const w of [901,1024,1440]){await vp(w,900,false);await sleep(250);
   const d=await A.ev(()=>({side:getComputedStyle(document.querySelector('#side')).position,pal:getComputedStyle(document.querySelector('#pal')).position,nar:getComputedStyle(document.querySelector('#btnParts')).display,head:getComputedStyle(document.querySelector('#pal .dhead')).display,w:document.querySelector('#wrap').getBoundingClientRect().width,sv:getComputedStyle(document.querySelector('#side')).visibility}));
-  t(d.side=='static'&&d.pal=='static'&&d.nar=='none'&&d.head=='none'&&d.sv=='visible'&&d.w>200,w+' px: unchanged three-column layout, no drawer buttons (canvas '+Math.round(d.w)+' px; 769 stays tight, see CHANGELOG)')}
+  t(d.side=='static'&&d.pal=='static'&&d.nar=='none'&&d.head=='none'&&d.sv=='visible'&&d.w>200,w+' px: unchanged three-column layout, no drawer buttons (canvas '+Math.round(d.w)+' px)')}
  // palette tap on desktop still inspects (does not add)
  await A.ev(()=>{openScenario('b1',{quiet:true});setGraph()});const n0=(await A.graph()).nodes.length;await A.click('#pal .pi[data-t="cdn"]');
  t((await A.graph()).nodes.length==n0&&await A.ev(()=>tab)=='inspect','desktop: tapping a palette item still opens Inspect and adds nothing');
  // resizing a phone-sized window up closes an open drawer
- await vp(375,812,true);await sleep(200);await A.ev(()=>setDrawer('pal'));await vp(1024,800,false);await sleep(300);t(!(await drawer()),'growing past 768 px closes an open drawer');
+ await vp(375,812,true);await sleep(200);await A.ev(()=>setDrawer('pal'));await vp(1024,800,false);await sleep(300);t(!(await drawer()),'growing past 900 px closes an open drawer');
  t(errs.length==0,'no console/page errors '+errs.join(' | '));await b.close()})();

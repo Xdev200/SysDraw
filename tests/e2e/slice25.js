@@ -40,7 +40,7 @@ const {launch,api,sleep}=require('./lib');
  const cf=await card();t(!!cf&&cf.btn=='Add Browser','frontend track: button says "Add Browser" '+JSON.stringify(cf));
  await p.click('#esAdd');await sleep(150);t((await A.graph()).nodes[0].t=='browser-client','it places the track\'s first part (browser-client)');
  await A.ev(()=>setTrack('backend'));
- // small screens: card is inside the canvas, pill is hidden by the existing ≤768px rule
+ // small screens: card is inside the canvas, pill is hidden by the existing ≤900px rule
  // 768 and 375: the canvas is full width since W1-4, so the card and its button are on screen at both
  for(const [w,h] of [[768,900],[375,800]]){await p.setViewport({width:w,height:h});await boot();await A.ev(()=>{setGraph();});await sleep(150);
   const c=await card();t(!!c&&c.btn=='Add Client'&&c.inCanvas,w+'px: the empty card is shown inside the canvas with its button');

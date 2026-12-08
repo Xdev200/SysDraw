@@ -14,8 +14,8 @@ function renderPalette(){const pal=$('#pal');pal.innerHTML='<div class="dhead"><
  pal.setAttribute('role','group');pal.setAttribute('aria-label','Parts');const f=pal.querySelector('.pi');if(f)f.tabIndex=0}
 function paletteItem(k){const d=document.createElement('button');d.type='button';d.className='pi';d.dataset.t=k;d.tabIndex=-1;d.draggable=true;d.innerHTML=`<span class=ic>${iconSVG(k,40)}</span><span>${C[k][1]}</span>`;d.ondragstart=e=>e.dataTransfer.setData('t',k);d.onclick=e=>{if(e.detail===0){addPartKb(k);return}if(narrow()){addPart(k);setDrawer('');return}inspect(k)};d.onfocus=()=>{document.querySelectorAll('#pal .pi').forEach(x=>x.tabIndex=x===d?0:-1)};return d}
 renderPalette();
-// ---------- drawers (≤768 px): the side panel and palette slide over a full-width canvas ----------
-const NARROW=matchMedia('(max-width:768px)'),narrow=()=>NARROW.matches;
+// ---------- drawers (≤900 px, tablet portrait included): the side panel and palette slide over a full-width canvas ----------
+const NARROW=matchMedia('(max-width:900px)'),narrow=()=>NARROW.matches;
 function setDrawer(d){const b=document.body,was=b.getAttribute('data-drawer');d?b.setAttribute('data-drawer',d):b.removeAttribute('data-drawer');
  $('#btnPanel').setAttribute('aria-expanded',String(d=='side'));$('#btnParts').setAttribute('aria-expanded',String(d=='pal'));
  if(d)setTimeout(()=>{const c=$(d=='side'?'#side .dclose':'#pal .dclose');c&&c.focus({preventScroll:true})},30);
