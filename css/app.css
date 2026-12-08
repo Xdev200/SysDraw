@@ -285,3 +285,4 @@ header button,header .logo,header .seg button,#chip,.ddm button,#cvbar .tb,.dclo
  html{scroll-behavior:auto}
  body *,body *::before,body *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+body.rdload,body.rdload *{cursor:progress}

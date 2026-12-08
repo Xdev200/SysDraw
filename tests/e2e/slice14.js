@@ -2,7 +2,7 @@
 // curated related), duplicate topics (angle box + link to the canonical card).
 const {launch,api,sleep}=require('./lib');
 (async()=>{const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
- const {b,p,errs}=await launch();const A=api(p);
+ const {b,p,errs}=await launch();const A=api(p);await p.evaluate(()=>Stories.load());
  const dist=await A.ev(()=>{const d={A:0,B:0,C:0};for(const s of Object.values(SYSDRAW_STORIES.stories))d['ABC'[s.check.answer]]++;return d});
  const n=dist.A+dist.B+dist.C,exp=n/3;
  t(Object.values(dist).every(k=>Math.abs(k-exp)<=Math.max(1,exp*0.15)),'quick-check answers are spread across A/B/C '+JSON.stringify(dist));

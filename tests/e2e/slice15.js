@@ -2,7 +2,7 @@
 // scoreboard, before/after SVG diagram, why-not lines, mini-analogies for topics without a story, JS snippets.
 const {launch,api,sleep}=require('./lib');
 (async()=>{const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
- const {b,p,errs}=await launch();const A=api(p);
+ const {b,p,errs}=await launch();const A=api(p);await p.evaluate(()=>Stories.load());
  const v3=await A.ev(()=>Object.values(SYSDRAW_STORIES.stories).filter(s=>s.format===3).map(s=>s.id));
  t(v3.length>=10,'v3 stories present: '+v3.length+' of '+await A.ev(()=>Stories.count()));
  const id=v3.includes('load-balancer')?'load-balancer':v3[0];
