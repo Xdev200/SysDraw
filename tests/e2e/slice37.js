@@ -15,6 +15,7 @@ const {launch,api,sleep}=require('./lib');
  let d=await rect('#delSel');const lab=await A.ev(()=>document.querySelector('#delSel').getAttribute('aria-label'));
  t(d.vis&&d.l>=0&&d.r<=375&&d.t>=0&&d.b<=812&&d.h>=31.5,'selecting a part on a phone shows the 🗑 Delete button on screen, ≥32 px tall');
  t(/^Delete .*Server/i.test(lab),'the button has an aria-label naming the part ("'+lab+'")');
+ const bh=await A.ev(()=>document.querySelector('#cvbar').getBoundingClientRect().height);t(bh<45,'the toolbar stays on one row with the Delete button showing ('+Math.round(bh)+' px tall), so it never covers the canvas');
  await tap('#delSel');let g=await A.graph();
  t(g.nodes.length==2&&!g.nodes.some(n=>n.id==2)&&g.edges.length==0,'tapping Delete removes the part and its arrows');
  t(!(await rect('#delSel')).vis,'the button hides again once nothing is selected');
