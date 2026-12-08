@@ -47,7 +47,7 @@ Day 1 is already on GitHub as rewritten commits (the Day 1 changelog names `268c
 35. `203668a` W4-1: daily and streak use the local date; daily pool is unlocked, unsolved, not the open scenario (stored per local day)
 36. `a4838b2` W4-2: funnel analytics (landing_view/app_open, first_node, first_connection, first_check, first_pass, day2_return); optional same-origin
 37. `987ea18` audit: Pass 2 Day 6 changelog, after outputs and screenshots
-38. `5a64561` audit: Pass 2 Day 7 verification, week summary, Day 0 vs HEAD comparisons, push plan
+38. Day 7 docs commit (see `git log`) audit: Pass 2 Day 7 verification, week summary, Day 0 vs HEAD comparisons, push plan
 
 ## Steps (on the Mac, when online, after the user approves)
 1. **Export a patch series from the box** (no remote needed):
