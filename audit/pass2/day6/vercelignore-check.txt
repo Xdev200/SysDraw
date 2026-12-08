@@ -1,0 +1,10 @@
+og.png                     deployed
+robots.txt                 deployed
+sitemap.xml                deployed
+index.html                 deployed
+icons.png                  EXCLUDED
+data/stories.js            deployed
+data/story-index.js        deployed
+data/stories.json          EXCLUDED
+tests/e2e/lib.js           EXCLUDED
+audit/00-summary.md        EXCLUDED
