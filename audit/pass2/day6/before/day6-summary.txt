@@ -1,0 +1,277 @@
+{
+ "landing": {
+  "requests": 24,
+  "encodedBytes": 375381,
+  "byKind": {
+   "doc": {
+    "n": 1,
+    "enc": 1682
+   },
+   "css": {
+    "n": 2,
+    "enc": 11790
+   },
+   "js": {
+    "n": 17,
+    "enc": 80864
+   },
+   "data": {
+    "n": 2,
+    "enc": 50869
+   },
+   "stories/snippets": {
+    "n": 2,
+    "enc": 230176
+   }
+  },
+  "storiesRequested": true,
+  "snippetsRequested": true,
+  "lcpMs": 1848,
+  "errors": [],
+  "csp": [],
+  "deferScripts": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "deferAll": false,
+  "storyCountShown": 200
+ },
+ "landing375": {
+  "requests": 24,
+  "encodedBytes": 375381,
+  "byKind": {
+   "doc": {
+    "n": 1,
+    "enc": 1682
+   },
+   "css": {
+    "n": 2,
+    "enc": 11790
+   },
+   "js": {
+    "n": 17,
+    "enc": 80864
+   },
+   "data": {
+    "n": 2,
+    "enc": 50869
+   },
+   "stories/snippets": {
+    "n": 2,
+    "enc": 230176
+   }
+  },
+  "storiesRequested": true,
+  "snippetsRequested": true,
+  "lcpMs": 1900,
+  "errors": [],
+  "csp": []
+ },
+ "app": {
+  "requests": 24,
+  "encodedBytes": 375381,
+  "byKind": {
+   "doc": {
+    "n": 1,
+    "enc": 1682
+   },
+   "css": {
+    "n": 2,
+    "enc": 11790
+   },
+   "js": {
+    "n": 17,
+    "enc": 80864
+   },
+   "data": {
+    "n": 2,
+    "enc": 50869
+   },
+   "stories/snippets": {
+    "n": 2,
+    "enc": 230176
+   }
+  },
+  "storiesRequested": true,
+  "snippetsRequested": true,
+  "lcpMs": 1796,
+  "errors": [],
+  "reader": {
+   "open": true,
+   "mode": "story",
+   "words": 607,
+   "storyLoaded": true,
+   "snippetsLoaded": true
+  },
+  "readerRequests": [],
+  "csp": []
+ },
+ "files": {
+  "/index.html": {
+   "status": 200,
+   "type": "text/html; charset=utf-8",
+   "cache": "public, max-age=0, must-revalidate",
+   "csp": true,
+   "bytes": 5521
+  },
+  "/js/app.js": {
+   "status": 200,
+   "type": "text/javascript; charset=utf-8",
+   "cache": "public, max-age=0, must-revalidate",
+   "csp": true,
+   "bytes": 64561
+  },
+  "/css/app.css": {
+   "status": 200,
+   "type": "text/css; charset=utf-8",
+   "cache": "public, max-age=0, must-revalidate",
+   "csp": true,
+   "bytes": 44526
+  },
+  "/data/stories.js": {
+   "status": 200,
+   "type": "text/javascript; charset=utf-8",
+   "cache": "public, max-age=0, must-revalidate",
+   "csp": true,
+   "bytes": 832832
+  },
+  "/data/concepts.js": {
+   "status": 200,
+   "type": "text/javascript; charset=utf-8",
+   "cache": "public, max-age=0, must-revalidate",
+   "csp": true,
+   "bytes": 68417
+  },
+  "/data/story-index.js": {
+   "status": 404,
+   "type": null,
+   "cache": null,
+   "csp": true,
+   "bytes": 9
+  },
+  "/robots.txt": {
+   "status": 404,
+   "type": null,
+   "cache": null,
+   "csp": true,
+   "bytes": 9
+  },
+  "/sitemap.xml": {
+   "status": 404,
+   "type": null,
+   "cache": null,
+   "csp": true,
+   "bytes": 9
+  },
+  "/og.png": {
+   "status": 404,
+   "type": null,
+   "cache": null,
+   "csp": true,
+   "bytes": 9
+  },
+  "/audit/00-summary.md": {
+   "status": 404,
+   "type": null,
+   "cache": null,
+   "csp": true,
+   "bytes": 9
+  },
+  "/tests/e2e/lib.js": {
+   "status": 404,
+   "type": null,
+   "cache": null,
+   "csp": true,
+   "bytes": 9
+  }
+ },
+ "meta": {
+  "tags": {},
+  "canonical": null
+ },
+ "robots": null,
+ "sitemap": null,
+ "repeat": {
+  "js": {
+   "requests": 17,
+   "revalidated304": 17,
+   "full200": 0
+  },
+  "css": {
+   "requests": 2,
+   "revalidated304": 2,
+   "full200": 0
+  },
+  "data": {
+   "requests": 4,
+   "revalidated304": 4,
+   "full200": 0
+  },
+  "doc": {
+   "requests": 1,
+   "revalidated304": 1,
+   "full200": 0
+  }
+ },
+ "clock": {
+  "ist2359": "2026-12-05",
+  "ist0001": "2026-12-05",
+  "ist0100": "2026-12-05",
+  "ist1200": "2026-12-06",
+  "dailyFreshUser": "b1",
+  "afterSolveAt2350": {
+   "streak": 1,
+   "lastDay": "2026-12-05"
+  },
+  "dailyAfterB1": "b1",
+  "b2Unlocked": true,
+  "afterSolveAt0010": {
+   "streak": 1,
+   "lastDay": "2026-12-05"
+  },
+  "dailyStableWhileOpen": true
+ },
+ "funnel": {
+  "run1": [
+   "scenario_start",
+   "onboarding_done",
+   "scenario_start",
+   "scenario_complete"
+  ],
+  "stars": 3,
+  "props": [],
+  "run2": [
+   "scenario_start",
+   "scenario_start",
+   "scenario_complete"
+  ],
+  "beacon": {
+   "noEndpoint": 0,
+   "same": 0,
+   "absolute": 0,
+   "protocolRelative": 0
+  },
+  "csp": [],
+  "errors": []
+ },
+ "hitsToCheckedFiles": null
+}
