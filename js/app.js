@@ -52,10 +52,10 @@ function draw(){const fa=document.activeElement,fn=fa&&fa.closest&&fa.closest('#
   gr.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();sel={n};drag(n,ev);draw()};ng.append(gr)});
  $('#armNote').hidden=!armed;if(armed)$('#armNote').textContent=armedBy=='key'?`Connecting from ${nodeLabel(N(armed))}: arrow keys choose a part, Enter connects, Escape cancels`:'Tap another part to connect';
  if(fid!=null){const e=nodeEl(fid);if(e)e.focus({preventScroll:true})}
- syncEmpty();if(typeof Onboarding!='undefined')Onboarding.tick()}
+ syncDel();syncEmpty();if(typeof Onboarding!='undefined')Onboarding.tick()}
 // ---------- empty canvas + progressive tip (W1-10) ----------
 // card: no nodes yet (and the tour is not talking). pill: step 1 until the first arrow, then the pan / Delete tips for 8 s, then gone for good (ui.tipDone).
-const TIP_A='Drag a part onto the canvas, then drag from its blue dot to another part to connect them.',TIP_B='Click a part to learn about it. Delete removes the selection. Drag the background to pan.';
+const TIP_A='Drag a part onto the canvas, then drag from its blue dot to another part to connect them.',TIP_B='Click a part to learn about it. Delete removes the selection (on touch, tap 🗑). Drag the background to pan.';
 let tipSeenA=false,tipTimer=0,tipPrevEdges=0;
 const firstPart=()=>curTrack==='frontend'?['browser-client','Browser']:['client','Client'];
 function syncEmpty(){const card=$('#emptyState'),tip=$('#tip');if(!card||!tip)return;
@@ -135,7 +135,7 @@ onkeydown=e=>{if(typeof Reader!='undefined'&&Reader.open){Reader.key(e);return}i
  if(e.key=='Escape'){if(armed&&armedBy=='key')announce('Connect mode cancelled.');if(linking||armed)cancelLink();closeModal();sel=null;draw();return}
  if($('#modal').classList.contains('on'))return;
  if((e.ctrlKey||e.metaKey)&&!e.altKey){const k=e.key.toLowerCase();if(e.key=='Enter'){e.preventDefault();doCheck();return}if(k=='z'){e.preventDefault();e.shiftKey?Hist.redo():Hist.undo();return}if(k=='y'&&!e.metaKey){e.preventDefault();Hist.redo();return}}
- if((e.key=='Delete'||e.key=='Backspace')&&sel&&!(e.target.closest&&e.target.closest('button,a,summary'))){e.preventDefault();if(sel.n){g.edges=g.edges.filter(z=>z.a!=sel.n.id&&z.b!=sel.n.id);g.nodes=g.nodes.filter(n=>n!=sel.n)}else g.edges=g.edges.filter(z=>z!=sel.e);sel=null;draw();renderSide();touch()}};
+ if((e.key=='Delete'||e.key=='Backspace')&&sel&&!(e.target.closest&&e.target.closest('button,a,summary'))){e.preventDefault();deleteSelection()}};
 // replaceGraph: the user replaced the canvas (Clear, Reset, Load, Import). setGraph: the app swapped it (open scenario, test hook).
 function replaceGraph(x){setGraph(x,true);touch()}
 function setGraph(x,keepHist){armed=null;kbId=null;const hadI=inspectId!=null;inspectId=null;g=JSON.parse(JSON.stringify(x||{nodes:[],edges:[]}));nid=Math.max(0,...g.nodes.map(n=>n.id))+1;sel=null;pan={x:0,y:0};if(!keepHist)Hist.reset();draw();if(hadI&&tab=='inspect'&&!inspectC)renderSide()}
@@ -162,11 +162,20 @@ $('#sideBody').addEventListener('click',e=>{const t=e.target.closest&&e.target.c
  if(t.id=='acBtn'){const n=N(inspectId),m=N(+$('#acSel').value);if(!n||!m)return;const ok=connect(n.id,m.id);announce(ok?`Connected ${nodeLabel(n)} to ${nodeLabel(m)}.`:`${nodeLabel(n)} is already connected to ${nodeLabel(m)}.`);const s=$('#acSel');(s||$('#cnH')).focus();return}
  const a=+t.dataset.a,b=+t.dataset.b,A=N(a),B=N(b);g.edges=g.edges.filter(z=>!(z.a==a&&z.b==b));if(sel&&sel.e&&sel.e.a==a&&sel.e.b==b)sel=null;draw();touch();renderSide();
  if(A&&B)announce(`Connection removed: ${nodeLabel(A)} to ${nodeLabel(B)}.`);($('#sideBody .cx')||$('#acSel')||$('#cnH')).focus()});
+// Remove the selected part (and its arrows) or the selected arrow. Shared by the Delete key and the touch-reachable 🗑 button (#delSel, Inspect #insDel).
+function deleteSelection(){if(!sel||!(sel.n||sel.e))return false;let msg;
+ if(sel.n){const n=sel.n,lab=nodeLabel(n);g.edges=g.edges.filter(z=>z.a!=n.id&&z.b!=n.id);g.nodes=g.nodes.filter(m=>m!=n);msg=`${lab} removed.`}
+ else{const A=N(sel.e.a),B=N(sel.e.b);g.edges=g.edges.filter(z=>z!=sel.e);msg=A&&B?`Connection removed: ${nodeLabel(A)} to ${nodeLabel(B)}.`:'Connection removed.'}
+ sel=null;draw();renderSide();touch();announce(msg);return true}
+function syncDel(){const d=$('#delSel');if(!d)return;const has=!!(sel&&(sel.n||sel.e));d.hidden=!has;if(!has)return;
+ d.textContent=sel.n?'🗑 Delete part':'🗑 Delete arrow';d.setAttribute('aria-label',sel.n?`Delete ${nodeLabel(sel.n)}`:'Delete the selected arrow')}
+$('#delSel').addEventListener('click',deleteSelection);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#insDel'))deleteSelection()});
 function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='inspect');
  if(tab=='inspect'){if(inspectC){b.innerHTML=(inspectT?`<p><button onclick="inspectC=null;renderSide()">← ${esc(C[inspectT][1])}</button></p>`:'')+conceptCard(Concepts.get(inspectC));return}
   if(!inspectT){b.innerHTML='<p class=mut>Click any component (on the canvas or in the palette) to learn about it.</p>';return}const c=C[inspectT];
-  const cc=Concepts.forComponent(inspectT),del=sel&&sel.n?'<p class=mut>Press Delete to remove the selected node.</p>':'';
-  b.innerHTML=`<div style="text-align:center">${iconSVG(inspectT,96)}</div><h2>${c[1]}</h2><p>${c[2]}</p>`+(cc?conceptCard(cc):`<h3>When to use</h3><p>${c[3]}</p><h3>Trade-offs</h3><p>${c[4]}</p>`)+del+connsHTML();return}
+  const cc=Concepts.forComponent(inspectT),del=sel&&sel.n&&sel.n.t==inspectT?'<p><button type=button id=insDel class="dng" aria-label="Delete '+esc(nodeLabel(sel.n))+'">🗑 Delete this part</button></p><p class=mut>On a keyboard you can also press Delete. Undo brings it back.</p>':'';
+  b.innerHTML=`<div style="text-align:center">${iconSVG(inspectT,96)}</div><h2>${c[1]}</h2><p>${c[2]}</p>`+del+(cc?conceptCard(cc):`<h3>When to use</h3><p>${c[3]}</p><h3>Trade-offs</h3><p>${c[4]}</p>`)+connsHTML();return}
  if(!cur){b.innerHTML=`<h2>Free build</h2><p>Sandbox mode: drag components, wire them up, then press <b>Check</b> for a quick sanity review (no XP).</p><button class=pri onclick="showCampaign()">🗺 Open the campaign</button> <button onclick="startDaily()">📅 Daily challenge</button>${hintsHTML()}${resultHTML()}`;return}
  const s=cur,isD=dailyScenario()&&dailyScenario().id==s.id;
  b.innerHTML=`<div><span class="badge t-${s.tier}">${s.tier}</span>${s.type=='incident'?'<span class="badge b-inc">🚨 Incident</span>':''}${isD?'<span class="badge b-pro">📅 Daily +75 XP</span>':''}</div>
