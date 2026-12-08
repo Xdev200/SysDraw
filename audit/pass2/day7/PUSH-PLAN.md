@@ -8,7 +8,7 @@ Rules from the brief: GitHub branch `audit-pass2/week1` has `579e9f3`, `37b2707`
 - So the box cannot see `Xdev200/SysDraw` today (private repo the box accounts cannot read, renamed, or deleted). The GitHub commit ids above are not in the box repo either. Nothing was changed.
 
 ## What has to be replayed
-Day 1 is already on GitHub as rewritten commits (the Day 1 changelog names `268c112`, `14f7103`, `62d207e`; the brief lists five GitHub commits). Everything after the Day 1 docs commit `b0cc898` is Day 2–7 and is not on GitHub. That is **37 commits** up to `987ea18`, plus the two Day 7 docs commits (**39 patches** in total):
+Day 1 is already on GitHub as rewritten commits (the Day 1 changelog names `268c112`, `14f7103`, `62d207e`; the brief lists five GitHub commits). Everything after the Day 1 docs commit `b0cc898` is Day 2–7 and is not on GitHub. That is **37 commits** up to `987ea18`, plus the Day 7 docs commits (39 or more patches in total; the exact list is `git format-patch b0cc898..HEAD`):
 
 1. `3b407b3` audit: Pass 2 Day 2 design sketch (storage keys, types, history, autosave)
 2. `7f13e61` storage: safe JSON reads, quarantine, schema version + migration hook (W5-8)
@@ -47,8 +47,8 @@ Day 1 is already on GitHub as rewritten commits (the Day 1 changelog names `268c
 35. `203668a` W4-1: daily and streak use the local date; daily pool is unlocked, unsolved, not the open scenario (stored per local day)
 36. `a4838b2` W4-2: funnel analytics (landing_view/app_open, first_node, first_connection, first_check, first_pass, day2_return); optional same-origin
 37. `987ea18` audit: Pass 2 Day 6 changelog, after outputs and screenshots
-38. `ca9e542` audit: Pass 2 Day 7 verification, week summary, Day 0 vs HEAD comparisons, push plan
-39. `4f9f265` audit: push plan wording (Day 7 commit reference)
+38. Day 7 docs commit: verification, week summary, Day 0 vs HEAD comparisons, push plan
+39. Day 7 docs commit: push plan wording
 
 ## Steps (on the Mac, when online, after the user approves)
 1. **Export a patch series from the box** (no remote needed):
