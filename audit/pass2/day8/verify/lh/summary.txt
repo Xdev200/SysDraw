@@ -1,0 +1,4 @@
+lh-landing-mobile {"perf":96,"a11y":96,"bp":100,"seo":100,"LCP":"2.7 s","FCP":"1.1 s","TBT":"30 ms","CLS":"0"}
+lh-landing-desktop {"perf":99,"a11y":96,"bp":100,"seo":100,"LCP":"0.9 s","FCP":"0.4 s","TBT":"0 ms","CLS":"0"}
+lh-app-mobile {"perf":96,"a11y":100,"bp":100,"seo":100,"LCP":"2.7 s","FCP":"1.0 s","TBT":"80 ms","CLS":"0"}
+lh-app-desktop {"perf":99,"a11y":100,"bp":100,"seo":100,"LCP":"0.9 s","FCP":"0.4 s","TBT":"0 ms","CLS":"0"}

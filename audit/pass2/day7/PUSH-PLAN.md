@@ -71,3 +71,10 @@ Alternative if `git am` conflicts because of Day 1 differences: put the final tr
 
 ## Not done
 No push, no deploy, no merge, no remote added, Mac not touched.
+
+## Day 8 update (executed with the owner's approval)
+- The owner confirmed `Xdev200/SysDraw` exists (private; the box `gh` account `DrOpenSource` cannot see it, which explains the 404 above).
+- The replay now also contains the Day 8 commits (D8-1 … D8-5, D8-1b, and the Day 8 docs commit), so the series is `git format-patch --binary b0cc898..HEAD`.
+- Checked from the Mac before replaying: `origin/audit-pass2/week1` was at `4fe1c68`, and its tree is byte-identical to the box `b0cc898` tree (all 125 files, `audit/` included; hashes compared with `git ls-tree -r`). So `git am -3` applies cleanly.
+- Expected counts on the replayed tree: run-all 820 PASS (41 slices), selftest 49, unit 11/11, slice19 22.
+- Normal fast-forward push only. The GitHub commit ids differ from the box ids because `git am` re-creates the commits.
