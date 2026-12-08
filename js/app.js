@@ -219,6 +219,7 @@ function startDaily(){const d=dailyScenario();if(d)openScenario(d.id)}
 function announceCheck(r){const d=document.createElement('div');d.innerHTML=scoreLine(r);const fails=r.rs.filter(x=>!x.ok).map(x=>x.label);
  announce(`Check result: ${r.stars} of 3 stars. ${d.textContent}`+(fails.length?` Not yet: ${fails.slice(0,3).join('; ')}${fails.length>3?`; and ${fails.length-3} more`:''}.`:''))}
 function doCheck(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);r.noHints=attemptHints==0;
+ trackOnce('firstCheck','first_check',{id:cur?cur.id:null,stars:r.stars});
  if(cur){r.award=award(cur,r,r.noHints);if(r.stars>0){track('scenario_complete',{id:cur.id,tier:cur.tier,stars:r.stars,pct:r.pct,xp:r.award.total,noHints:r.noHints});if(r.stars==3)confetti(220);toast(...checkToast(r))}}
  lastRes=r;announceCheck(r);updateHeader();setTab('brief');if(narrow()){setDrawer('side');const sb=$('#sideBody'),rs=$('#sideBody .res');if(rs)sb.scrollTop+=rs.getBoundingClientRect().top-sb.getBoundingClientRect().top-6}Onboarding.onCheck();return r}
 function revealHint(label){if(revealed.has(label))return;if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(label);updateHeader();renderSide()}
@@ -396,6 +397,7 @@ const qp=CONFIG.PRO_ENABLED&&new URLSearchParams(location.search).get(CONFIG.PAY
 // ---------- boot ----------
 window.SysDraw={get graph(){return g},get pan(){return pan},get profile(){return P},get track(){return curTrack},setTrack,openScenario,addNode,connect,check:doCheck,validateDesign,importText,activateLicense,errors,showLearn,showCampaign};
 applyTrack();updateHeader();
+if(P.lastDay&&dayDiff(P.lastDay,today())==1&&STORE.get('ui.d2')!=today()){STORE.set('ui.d2',today());track('day2_return',{streak:P.streak})}
 const H0=location.hash;
 if(H0=='#selftest')runSelfTest();
 else if(H0.startsWith('#show=')){document.body.classList.add('nofx');const w=H0.slice(6);if(['demo','campaign','pricing','profile'].includes(w))seedDemo();if(w=='campaign')showCampaign();if(w=='pricing')showPricing('Advanced & Expert scenarios');if(w=='profile')showProfile();if(w=='frontend'||w=='learn'){setTrack('frontend',{keepScenario:true});if(w=='learn')showLearn();else{openScenario('fb1',{quiet:true});if(FRONTEND_SOLUTIONS&&FRONTEND_SOLUTIONS.fb1){const sol=FRONTEND_SOLUTIONS.fb1;build(sol.nodes,sol.edges)}}}}

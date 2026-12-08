@@ -339,8 +339,10 @@ const Landing=(()=>{
     clearTimeout(timer);timer=null;
   }
 
+  let opened=false;
+  function appOpen(from){if(opened||typeof track!='function')return;opened=true;track('app_open',{from})}
   function enter(opts){
-    hide();
+    hide();appOpen('landing');
     fromStories=false;
     if(opts&&opts.scenario&&typeof openScenario==='function'){
       const ok=openScenario(opts.scenario,{fromLanding:true});
@@ -392,8 +394,9 @@ const Landing=(()=>{
       if(!tr||skip())return;
       if(root()&&root().classList.contains('on'))openLearn(tr);
     });
-    if(skip())return;
+    if(skip()){appOpen('direct');return}
     show();
+    track('landing_view');
     const tr=learnHash();
     if(tr)openLearn(tr);
   }
