@@ -22,11 +22,16 @@ const Landing=(()=>{
   };
   let state='fix',timer=null,paused=false,built=false,fromStories=false;
 
+  // D8-4: the last view is remembered (ui.view = 'app' | 'home'). A returning user who was last in the app goes straight back to it on reload.
+  // First-time visitors, anyone who went Home from the brand, and #learn= deep links still get the landing.
+  const lastView=()=>{try{return STORE.get('ui.view')}catch(e){return null}};
+  const setView=v=>{try{STORE.set('ui.view',v)}catch(e){}};
+  function remembered(){return lastView()==='app'&&!/^#learn=/.test(location.hash||'')}
   function skip(){
     const q=new URLSearchParams(location.search);
     if(q.get('app')==='1')return true;
     if(/^(#show=|#selftest)/.test(location.hash||''))return true;
-    return false;
+    return remembered();
   }
   function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
@@ -38,11 +43,20 @@ const Landing=(()=>{
     const stories=typeof Stories!=='undefined'?Stories.count():0;
     return {scenarios,components,stories};
   }
+  // Same grouping showLearn() uses: backend parts/concepts, frontend modules/topics.
+  function guideCounts(track){
+    const groups=typeof guideGroups==='function'?guideGroups(track):[];
+    return {groups:groups.length,topics:groups.reduce((n,g)=>n+g.ids.length,0)};
+  }
+  function learnHash(){
+    const m=/^#learn=(frontend|backend)$/.exec(location.hash||'');
+    return m?m[1]:null;
+  }
 
   function firstStoryId(){
-    const d=window.SYSDRAW_STORIES;if(!d||!d.stories)return null;
-    const ok=id=>d.stories[id]&&typeof Concepts!=='undefined'&&Concepts.get(id);
-    return ok('load-balancer')?'load-balancer':Object.keys(d.stories).find(ok)||null;
+    const d=window.SYSDRAW_STORY_INDEX;if(!d||!d.ids)return null;
+    const ok=id=>typeof Concepts!=='undefined'&&Concepts.get(id);
+    return d.ids.includes('load-balancer')&&ok('load-balancer')?'load-balancer':d.ids.find(ok)||null;
   }
 
   function findChip(id){
@@ -61,7 +75,7 @@ const Landing=(()=>{
     srvA:{x:404,y:100,t:'server',label:'API Server',cls:'n-fix'},
     srvB:{x:404,y:300,t:'server',label:'API Server',cls:'n-fix'},
     cache:{x:594,y:36,t:'cache',label:'Redis Cache',cls:'n-fix'},
-    queue:{x:594,y:168,t:'queue',label:'Message Queue',cls:'n-fix'},
+    queue:{x:594,y:168,t:'queue',label:'Message Queue / Log',cls:'n-fix'},
     sql:{x:594,y:300,t:'sql',label:'Database',cls:'n-fix'},
     replica:{x:594,y:414,t:'replica',label:'Replica',cls:'n-fix'}
   };
@@ -230,8 +244,26 @@ const Landing=(()=>{
           </article>
         </div>
       </section>
+      <section class="lguides" aria-labelledby="lguidesTitle">
+        <h2 id="lguidesTitle">Study guides</h2>
+        <p class="lguides-lead">Read the concepts first, then try them on the canvas. Pick a track and jump straight into its guide.</p>
+        <div class="lguide-grid">${guideCard('backend')}${guideCard('frontend')}</div>
+      </section>
     </div>
     <footer class="lfoot">Built for learning, not for sitting through slides.</footer>`;
+  }
+
+  function guideCard(track){
+    const fe=track==='frontend',g=guideCounts(track),unitG=fe?'modules':'parts',unitT=fe?'topics':'concepts';
+    const art=typeof heroSVG==='function'?heroSVG(track):(typeof motifSVG==='function'?motifSVG(fe?2:5):'');
+    const label=fe?'Frontend':'Backend';
+    return`<button type="button" class="lguide ${fe?'fe':'be'}" data-act="learn" data-track="${track}" aria-label="Learn ${label} System Design, ${g.groups} ${unitG}, ${g.topics} ${unitT}">
+      <div class="lguide-art" aria-hidden="true">${art}</div>
+      <span class="lkicker">${label}</span>
+      <b>Learn ${label} System Design</b>
+      <span class="lguide-meta"><span data-guide-groups="${track}">${g.groups}</span> ${unitG} · <span data-guide-topics="${track}">${g.topics}</span> ${unitT}</span>
+      <span class="lguide-go">Open the guide →</span>
+    </button>`;
   }
 
   function setState(next,manual){
@@ -270,6 +302,7 @@ const Landing=(()=>{
       if(act==='enter')enter();
       else if(act==='stories')openStories();
       else if(act==='scenario')enter({scenario:btn.dataset.id});
+      else if(act==='learn')openLearn(btn.dataset.track);
     });
     const demo=document.getElementById('lDemo');
     if(demo){
@@ -287,6 +320,9 @@ const Landing=(()=>{
       const {scenarios,components,stories}=counts();
       const set=(k,v)=>{const n=el.querySelector(`[data-stat="${k}"]`);if(n)n.textContent=v};
       set('scenarios',scenarios);set('components',components);set('stories',stories);
+      ['backend','frontend'].forEach(tr=>{const g=guideCounts(tr);
+        const a=el.querySelector(`[data-guide-groups="${tr}"]`),b=el.querySelector(`[data-guide-topics="${tr}"]`);
+        if(a)a.textContent=g.groups;if(b)b.textContent=g.topics});
     }
     state=reduced()?'fix':'problem';
     el.dataset.demo=state;
@@ -308,8 +344,10 @@ const Landing=(()=>{
     clearTimeout(timer);timer=null;
   }
 
+  let opened=false;
+  function appOpen(from){if(opened||typeof track!='function')return;opened=true;track('app_open',{from})}
   function enter(opts){
-    hide();
+    hide();appOpen('landing');setView('app');
     fromStories=false;
     if(opts&&opts.scenario&&typeof openScenario==='function'){
       const ok=openScenario(opts.scenario,{fromLanding:true});
@@ -330,11 +368,24 @@ const Landing=(()=>{
     }
   }
 
+  function openLearn(track){
+    if(track!=='frontend'&&track!=='backend')return false;
+    // Keep the landing under the study-guide modal so closing it (✕ or Esc) returns here.
+    if(typeof setTrack==='function')setTrack(track,{keepScenario:true});
+    if(typeof guideMod!=='undefined')guideMod=null;
+    if(typeof showLearn==='function')showLearn();
+    const want='#learn='+track;
+    if(location.hash!==want){
+      try{history.replaceState(null,'',location.pathname+location.search+want)}catch(e){location.hash=want}
+    }
+    return true;
+  }
+
   function home(){
     if(typeof Reader!=='undefined'&&Reader.open)Reader.close();
     if(typeof closeModal==='function')closeModal();
     if(typeof Onboarding!=='undefined'&&Onboarding.active)Onboarding.finish(true);
-    show();
+    setView('home');show();
   }
 
   function boot(){
@@ -343,11 +394,22 @@ const Landing=(()=>{
       brand.addEventListener('click',()=>home());
       brand.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();home()}});
     }
-    if(skip())return;
+    addEventListener('hashchange',()=>{
+      const tr=learnHash();
+      if(!tr||skip())return;
+      if(root()&&root().classList.contains('on'))openLearn(tr);
+    });
+    if(skip()){
+      const rem=remembered()&&new URLSearchParams(location.search).get('app')!=='1'&&!/^(#show=|#selftest)/.test(location.hash||'');
+      if(new URLSearchParams(location.search).get('app')==='1')setView('app');
+      appOpen(rem?'return':'direct');return}
     show();
+    track('landing_view');
+    const tr=learnHash();
+    if(tr)openLearn(tr);
   }
 
   boot();
-  return{show,hide,enter,home,openStories,setState,skip,counts,get state(){return state},get visible(){const el=root();return!!(el&&el.classList.contains('on'))}};
+  return{show,hide,enter,home,openStories,openLearn,setState,skip,counts,guideCounts,get state(){return state},get visible(){const el=root();return!!(el&&el.classList.contains('on'))}};
 })();
 window.Landing=Landing;

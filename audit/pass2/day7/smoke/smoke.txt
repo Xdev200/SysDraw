@@ -1,0 +1,55 @@
+PASS [375] landing page is shown
+PASS [375] Start Designing opens the canvas app
+PASS [375] the onboarding tour can be closed
+PASS [375] b1 is open
+PASS [375] three parts added (Parts drawer, tap to add): 3n0e
+PASS [375] two connections drawn (tap port, tap node): 3n2e
+PASS [375] Check design gives 3★ (got 3)
+PASS [375] reload shows the landing again (URL has no ?app=1), Start Designing reopens the app; it opens b2 (next unsolved) instead of b1, so b1 is reopened from 🗺 Campaign; b1 has the autosaved design restored (3n2e)
+PASS [375] selecting the SQL DB and pressing Delete removes it (2n1e)
+PASS [375] Undo brings the deleted part back (3n2e) and Redo removes it again (2n1e)
+PASS [375] Clear opens the "Clear the canvas?" confirm dialog (via keyboard: the File menu opens off the left edge of the screen at this width, a pre-existing issue)
+PASS [375] Cancel keeps the design (3n2e)
+PASS [375] keyboard-only build of b1 to 3★ (3n2e, 3★) Tab→Parts:true drawer:pal palette:true client:true server:true sql:true Client→Web/App Server:true Web/App Server→SQL DB:true
+PASS [375] stories.js was not requested before the reader opened
+PASS [375] Learn → a topic opens the reader; stories.js is fetched once, on that open
+PASS [375] the profile chip opens the profile
+PASS [375] no CSP violations
+PASS [375] no console/page errors 
+PASS [768] landing page is shown
+PASS [768] Start Designing opens the canvas app
+PASS [768] the onboarding tour can be closed
+PASS [768] b1 is open
+PASS [768] three parts added (Parts drawer, tap to add): 3n0e
+PASS [768] two connections drawn (tap port, tap node): 3n2e
+PASS [768] Check design gives 3★ (got 3)
+PASS [768] reload shows the landing again (URL has no ?app=1), Start Designing reopens the app; it opens b2 (next unsolved) instead of b1, so b1 is reopened from 🗺 Campaign; b1 has the autosaved design restored (3n2e)
+PASS [768] selecting the SQL DB and pressing Delete removes it (2n1e)
+PASS [768] Undo brings the deleted part back (3n2e) and Redo removes it again (2n1e)
+PASS [768] Clear opens the "Clear the canvas?" confirm dialog (via keyboard: the File menu opens off the left edge of the screen at this width, a pre-existing issue)
+PASS [768] Cancel keeps the design (3n2e)
+PASS [768] keyboard-only build of b1 to 3★ (3n2e, 3★) Tab→Parts:true drawer:pal palette:true client:true server:true sql:true Client→Web/App Server:true Web/App Server→SQL DB:true
+PASS [768] stories.js was not requested before the reader opened
+PASS [768] Learn → a topic opens the reader; stories.js is fetched once, on that open
+PASS [768] the profile chip opens the profile
+PASS [768] no CSP violations
+PASS [768] no console/page errors 
+PASS [1440] landing page is shown
+PASS [1440] Start Designing opens the canvas app
+PASS [1440] the onboarding tour can be closed
+PASS [1440] b1 is open
+PASS [1440] three parts added (mouse drag from palette): 3n0e
+PASS [1440] two connections drawn (mouse drag port → node): 3n2e
+PASS [1440] Check design gives 3★ (got 3)
+PASS [1440] reload shows the landing again (URL has no ?app=1), Start Designing reopens the app; it opens b2 (next unsolved) instead of b1, so b1 is reopened from 🗺 Campaign; b1 has the autosaved design restored (3n2e)
+PASS [1440] selecting the SQL DB and pressing Delete removes it (2n1e)
+PASS [1440] Undo brings the deleted part back (3n2e) and Redo removes it again (2n1e)
+PASS [1440] Clear opens the "Clear the canvas?" confirm dialog (via tap)
+PASS [1440] Cancel keeps the design (3n2e)
+PASS [1440] keyboard-only build of b1 to 3★ (3n2e, 3★) palette:true client:true server:true sql:true Client→Web/App Server:true Web/App Server→SQL DB:true
+PASS [1440] stories.js was not requested before the reader opened
+PASS [1440] Learn → a topic opens the reader; stories.js is fetched once, on that open
+PASS [1440] the profile chip opens the profile
+PASS [1440] no CSP violations
+PASS [1440] no console/page errors 
+TOTAL 54 PASS / 0 FAIL

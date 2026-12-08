@@ -21,7 +21,7 @@ const {launch,api,sleep}=require('./lib');
  // mouse-build helper: drop each block at its reference coordinate, then wire ports
  async function mouseSolve(id){
   await A.ev(id=>{setTrack('frontend',{keepScenario:true});openScenario(id)},id);
-  await A.ev(()=>document.querySelector('#clr')&&document.querySelector('#clr').click()).catch(()=>{});
+  await A.clear().catch(()=>{});
   // reopen to ensure a clean start after clear (clear doesn't change scenario)
   await A.ev(id=>{if(!cur||cur.id!==id)openScenario(id);setGraph({nodes:[],edges:[]})},id);
   const sol=await A.ev(id=>FRONTEND_SOLUTIONS[id],id);

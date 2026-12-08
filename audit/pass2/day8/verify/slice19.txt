@@ -1,0 +1,22 @@
+PASS legacy profile loads unchanged: xp, best, custom {"xp":385,"best":{"b1":{"stars":3,"xp":155},"b2":{"stars":3,"xp":155}}}
+PASS legacy saved designs b2 and b3 open exactly as stored
+PASS legacy viewed topics and track preserved
+PASS legacy data migrated 0 → 1: schema stamped {"from":0,"to":1}
+PASS migration did not rewrite the stored profile (byte-identical)
+PASS pre-migration backups written: sysdraw.backup.0.design.b2,sysdraw.backup.0.design.b3,sysdraw.backup.0.onboarded,sysdraw.backup.0.profile.v1,sysdraw.backup.0.seen,sysdraw.backup.0.track,sysdraw.backup.0.viewed
+PASS valid legacy data was not quarantined
+PASS every legacy key still holds its original text
+PASS solving b3 on a legacy profile adds XP and keeps b1/b2
+PASS second boot: no migration, backup untouched
+PASS corrupt profile/designs/viewed/track: app boots with defaults {"xp":0,"best":0,"viewed":0,"b2":0,"b1":0,"track":"backend","errors":0}
+PASS no page errors on corrupt storage 
+PASS corrupt originals quarantined verbatim (nothing deleted) {"p":{"at":"2026-12-08T06:41:32.110Z","why":"unparseable","raw":"{not json"},"d":{"at":"2026-12-08T06:41:32.436Z","why":"unparseable","raw":"[[["},"d1":{"at":"2
+PASS original corrupt design key is left in place
+PASS after recovery the app saves normally and the corrupt copy survives the overwrite
+PASS wrong-typed profile fields fall back, valid ones and unknown keys are kept {"xp":0,"streak":7,"best":["b2"],"custom":["x"]}
+PASS design keeps drawable nodes (unknown type kept), drops dangling edges {"nodes":[{"id":1,"t":"client","x":10,"y":10},{"id":3,"t":"oldType","x":5,"y":5}],"edges":[{"a":1,"b":3}]}
+PASS lossy repairs quarantine the raw payload: sysdraw.corrupt.profile.v1.0,sysdraw.corrupt.design.b1.0
+PASS blocked/full storage: app boots, Check works in memory, Save says "Not saved", no errors {"stars":3,"xp":230,"toast":"🏆 Perfect design!\n⭐⭐⭐ +230 XP\n⚠ Not saved\nThis browser blocked or filled its storage. Use File → Export JSON to keep a copy."}
+PASS migration hook: steps run in order, a failing step stops the chain at its last good version, data and backup intact {"res":{"from":1,"to":2,"error":"boom"},"log":["1→2","2→3"],"schema":"2","demo":"yes","bk":true,"same":true}
+PASS data from a newer schema is left alone {"res":{"from":7,"to":7,"newer":true},"schema":"7","keys":0}
+PASS no errors 

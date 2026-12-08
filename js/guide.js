@@ -5,9 +5,9 @@ let guideMod=null; // id of the module/category open in the Learn modal (null = 
 
 // Viewed topics, for per-module progress. Stored under the active STORE namespace.
 const Viewed={_s:null,
-  set(){if(!this._s){let a=[];try{a=JSON.parse(STORE.get('viewed')||'[]')}catch(e){}this._s=new Set(Array.isArray(a)?a:[])}return this._s},
+  set(){if(!this._s)this._s=new Set(STORE.getJSON('viewed',a=>Array.isArray(a)?a.filter(x=>typeof x=='string'):undefined,[]));return this._s},
   has(id){return this.set().has(id)},
-  add(id){const s=this.set();if(s.has(id))return;s.add(id);try{STORE.set('viewed',JSON.stringify([...s]))}catch(e){}}};
+  add(id){const s=this.set();if(s.has(id))return;s.add(id);STORE.set('viewed',JSON.stringify([...s]))}};
 
 // Groups for a track: frontend = the 10 modules in roadmap order; backend = concepts grouped by category, in data order.
 function guideGroups(track){
@@ -95,7 +95,7 @@ function conceptCard(c,full=true){if(!c)return'';const li=a=>a.map(x=>`<li>${esc
  const g=groupOf(c.id),i=g?g.ids.indexOf(c.id):-1,prev=i>0?Concepts.get(g.ids[i-1]):null,next=g&&i<g.ids.length-1?Concepts.get(g.ids[i+1]):null;
  const rel=c.related.filter(r=>Concepts.get(r)&&r!==c.id);
  const pager=g?`<nav class=cpager aria-label="Topic navigation">${prev?`<button class=cprev onclick="showConcept('${esc(prev.id)}')"><small>← Previous</small><b>${esc(prev.title)}</b></button>`:'<span></span>'}${next?`<button class=cnext onclick="showConcept('${esc(next.id)}')"><small>Next →</small><b>${esc(next.title)}</b></button>`:''}</nav>`:'';
- return`<article class=concept>${g?`<div class=cnav><button class=gback onclick="backToGuide('${esc(c.id)}')">← Back to guide</button><button class=gfull onclick="openReader('${esc(c.id)}')" title="Open full screen">⛶ Full screen${Stories.get(c.id)?' · ☕':''}</button><span class=cpos>${i+1} / ${g.ids.length}</span></div>`:''}
+ return`<article class=concept>${g?`<div class=cnav><button class=gback onclick="backToGuide('${esc(c.id)}')">← Back to guide</button><button class=gfull onclick="openReader('${esc(c.id)}')" title="Open full screen">⛶ Full screen${Stories.has(c.id)?' · ☕':''}</button><span class=cpos>${i+1} / ${g.ids.length}</span></div>`:''}
  <div class=chead><div class=ckicker>📖 Concept${g?` · <span class=cchip>${esc(g.badge)} · ${esc(g.title)}</span>`:c.category?` · <span class=cchip>${esc(c.category.replace(/-/g,' '))}</span>`:''}</div><div class=ctitle2>${esc(c.title)}</div></div><p class=clead>${esc(c.summary)}</p>
  ${full?`${c.whenToUse?`<h3>When to use</h3><p>${esc(c.whenToUse)}</p>`:''}${c.pros.length?`<h3>Pros</h3><ul class="pc pro">${li(c.pros)}</ul>`:''}${c.cons.length?`<h3>Cons</h3><ul class="pc con">${li(c.cons)}</ul>`:''}${c.other.length?`<h3>Trade-offs</h3><ul class=pc>${li(c.other)}</ul>`:''}
  ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel onclick="showConcept('${esc(r)}')">${esc(Concepts.get(r).title)}</button>`).join('')}</div>`:''}

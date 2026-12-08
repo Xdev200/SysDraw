@@ -37,7 +37,7 @@ const {launch,api,sleep}=require('./lib');const SOL=require('./solutions');
  await solveByMouse('i7',[['rl',420,420],['cache',420,600],['mon',700,520]],[['1',0],[0,'2'],[0,1],[2,'5']],[[1,2]]);
  // a6 SSO (Auth, Advanced): build from scratch
  await unlock(['i8','a1','a2','a3','a4','a5']);
- await A.ev(()=>document.querySelector('#clr').click());
+ await A.clear();
  await solveByMouse('a6',[['client',420,120],['rl',420,300],['gw',620,300],['micro',880,120],['micro',880,300],['micro',880,480],['auth',620,520],['cache',420,520],['sql',620,700],['mon',880,680]],
   [[0,1],[1,2],[2,3],[2,4],[2,5],[2,6],[2,7],[6,8],[9,5]]);
  // campaign map: Advanced live, Expert coming soon

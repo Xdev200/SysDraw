@@ -1,0 +1,307 @@
+
+## slice1.js
+PASS reading panel is on the left, palette on the right
+PASS palette drag → canvas x3
+PASS drag moves node
+PASS dragging a node does NOT switch side panel to Inspect
+PASS plain click on node opens Inspect
+PASS port → node connect x2
+PASS Esc cancels an in-progress connection
+PASS edge selectable 5px off the line
+PASS Delete removes selected edge
+PASS select node + Backspace removes node and its edges
+PASS Inspect panel drops stale "Press Delete" text after delete
+PASS Delete ignored while a modal is open
+PASS drag background pans
+PASS drop lands under cursor after pan
+PASS connect after pan
+PASS right-drag does not move node
+PASS 💡 Hint shows a toast
+PASS toast sits in the canvas gutter, clear of both panels
+PASS 💡 Hint persists in the Scenario panel after the toast fades
+PASS second 💡 Hint reveals a different failing check (2)
+PASS revealed hints survive a re-Check
+PASS Export PNG downloads a file sysdraw-design.png
+PASS no console/page errors 
+
+## slice10.js
+PASS 1440px layout: side left (340), palette right (232), canvas 868px, no page overflow
+PASS 1440px: 25 cards, no row overflow, all inside their row and the modal inside the viewport
+PASS 1440px: the last Intermediate card (8th) is visible and hit-testable without scrolling sideways
+PASS 1280px layout: side left (340), palette right (232), canvas 708px, no page overflow
+PASS 1280px: 25 cards, no row overflow, all inside their row and the modal inside the viewport
+PASS 1280px: the last Intermediate card (8th) is visible and hit-testable without scrolling sideways
+PASS 1280px: long rows wrap onto a second line
+PASS 1024px layout: side left (300), palette right (200), canvas 524px, no page overflow
+PASS 1024px: 25 cards, no row overflow, all inside their row and the modal inside the viewport
+PASS 1024px: the last Intermediate card (8th) is visible and hit-testable without scrolling sideways
+PASS 1024px: long rows wrap onto a second line
+PASS 768px layout: side left (240), palette right (176), canvas 352px, no page overflow
+PASS 768px: 25 cards, no row overflow, all inside their row and the modal inside the viewport
+PASS 768px: the last Intermediate card (8th) is visible and hit-testable without scrolling sideways
+PASS 768px: long rows wrap onto a second line
+PASS no console errors 
+
+## slice11.js
+PASS default track is Backend with 19 palette items
+PASS 65 backend + 150 frontend concepts loaded
+PASS switching to Frontend shows 30 grouped blocks (9 categories)
+PASS frontend campaign has 15 live scenarios
+PASS track selection persists after reload
+PASS Learn lists modules in roadmap order with no third-party credit
+PASS Learn search for "debounc" finds Debouncing: Debouncing
+PASS clicking a Learn result opens the concept card
+PASS topic opens the full-screen reader
+PASS fb1 placed 5/5 blocks by mouse
+PASS fb1 mouse-solved at 3★ (got 3)
+PASS fb4 placed 4/4 blocks by mouse
+PASS fb4 mouse-solved at 3★ (got 3)
+PASS fb5 placed 5/5 blocks by mouse
+PASS fb5 mouse-solved at 3★ (got 3)
+PASS XP and stars are shared across tracks (frontend + backend)
+PASS frontend badges (Graduate, Live Wire, Showtime) are visible
+PASS no console/page errors 
+
+## slice12.js
+PASS frontend Learn shows 10 module tiles, hero art and a sticky search {"tiles":10,"hero":true,"sticky":"sticky","first":"Week 1"}
+PASS clicking a tile expands it to its 15-topic list
+PASS topic opens the full-screen reader
+PASS topic row opens the reading-panel card with module chip and position {"tab":"inspect","t":"DOM & CSSOM","pos":"2 / 15","paper":true,"chip":"Week 1 · Browser & UI Architecture","open":false}
+PASS Next goes to topic 3 of the module: JavaScript Runtime 3 / 15
+PASS Previous returns to topic 2
+PASS first topic has Next but no Previous
+PASS Back to guide reopens the same module with viewed topics ticked 3
+PASS viewed topics persist in localStorage under the app namespace
+PASS tile shows module progress (3 read)
+PASS backend Learn groups all 65 concepts into 6 category tiles foundations,networking,data-storage,scaling-reliability,distributed-systems,architecture-patterns
+PASS backend concept card shows its category chip and Next
+PASS backend search finds sharding and keeps focus in the search box
+PASS Learn modal fits without horizontal scroll at 1024px
+PASS Learn modal fits without horizontal scroll at 768px
+PASS no console/page errors 
+
+## slice13.js
+PASS pilot stories load on file:// and map to real concepts
+PASS every story maps to a real concept with 250-400 words, a mapping, a valid check and a real teaser target
+PASS every pilot has 250-400 words, a mapping, a valid quick check and a real teaser target
+PASS clicking a topic opens the full-screen reader on the Story tab (no choice saved yet), side panel in sync {"on":true,"modal":false,"mode":"story","tab":"story","hook":true,"map":6,"side":"Load Balancer"}
+PASS story shows read time, progress bar, takeaway and teaser
+PASS progress bar fills as you scroll to the end
+PASS quick check reveals the right answer and the why
+PASS switching to Standard shows the definition and saves the choice
+PASS Esc closes the reader
+PASS saved Standard preference survives a reload
+PASS Story preference persists and opens the next pilot as a story
+PASS teaser button opens the next story (CDN to Sharding)
+PASS topic without a story opens Standard and marks the Story tab "soon"
+PASS Story tab shows the mini-analogy with a "Full story coming soon" note
+PASS "Standard padho" goes back to the definition
+PASS Arrow keys move to next/previous topic in the module 7 / 15 then 8 / 15
+PASS Next button moves within the module
+PASS Back to guide closes the reader and opens the topic module
+PASS reading panel "Full screen" button opens the reader
+PASS keys inside the reader never edit the canvas
+PASS no horizontal scroll in the reader at 768px (fsd-04-07)
+PASS no horizontal scroll in the reader at 768px (load-balancer)
+PASS no console/page errors 
+
+## slice14.js
+PASS quick-check answers are spread across A/B/C {"A":67,"B":67,"C":66}
+PASS reader options are labelled A. B. C. ["A.","B.","C."]
+PASS wrong pick names the right letter, matching the option label: ❌ Nahi, sahi jawab A hai. Health check se load balancer jaan
+PASS all 150 frontend cards have When to use plus labelled Pro and Con
+PASS frontend related lists are curated (2-5, never self)
+PASS every related id resolves and lists are at most 5
+PASS duplicate topic shows its angle box and a link to the canonical card
+PASS canonical card opens and links back to the angle card
+PASS no console/page errors 
+
+## slice15.js
+PASS v3 stories present: 200 of 200
+PASS frame line shows only the Problem (no Idea)
+PASS beats labelled Symptom, Measure, Cause, Analogy / Idea, Fix, Trade-off in order ["symptom","measure","cause","analogy / idea","fix","trade-off"]
+PASS Pause box asks a question and hides Cause onward
+PASS "Fix dikhao" reveals Cause, Analogy, Fix and Trade-off
+PASS scoreboard table shows 2 before/after rows
+PASS before/after diagram renders as SVG (16 boxes)
+PASS answering shows a why-not line for both wrong options ["B kyun nahi: H","C kyun nahi: B"]
+PASS every v3 story keeps whyNot aligned with the shuffled options
+PASS every topic without a story has a mini-analogy (0 without a story, 0 minis)
+PASS mini-analogy: 3 lines plus "Full story coming soon" {"lines":3,"soon":true,"old":false}
+PASS Standard view shows the runnable debounce snippet, same code as the ebook, within 60 columns
+PASS app ships all 15 snippets, including JWT verify, optimistic rollback, cache-first and virtual list
+PASS JWT snippet (60 columns) shows in the reader without horizontal scroll
+PASS JWT snippet fits a 390px phone without horizontal scroll
+PASS no horizontal scroll for a v3 story at 768px
+PASS no console/page errors 
+
+## slice16.js
+PASS all 200 stories are format v3
+PASS DOM order is Problem, hook, Symptom, Measure, Pause, Cause, Analogy, Fix, Trade-off, scoreboard in every story 
+PASS Cause onward (incl. Kya seekha, takeaway, quick check) is hidden until "Fix dikhao" in every story 
+PASS top frame shows only the Problem in every story 
+PASS topic name never visible above the Pause 
+PASS "Fix dikhao" reveals Cause → Analogy / Idea → Fix → Trade-off in every story 
+PASS beat labels use six distinct colours rgb(17, 17, 17) rgb(35, 67, 216) rgb(107, 63, 160) rgb(122, 75, 30) rgb(24, 94, 56) rgb(168, 67, 31)
+PASS no console/page errors 
+
+## slice17.js
+PASS GET / shows the landing page
+PASS workspace header is hidden under the landing overlay
+PASS animated canvas has architecture nodes
+PASS request packets are present on the canvas
+PASS edges are drawn on the canvas
+PASS scenario stat matches live globals (39)
+PASS component stat matches live globals (49)
+PASS story stat matches live globals (200)
+PASS Problem: Bottleneck toggle sets the demo state
+PASS problem state shows failed checks (SPOF / latency)
+PASS Wired Fix: Scaled turns the checks green
+PASS problem chip dismisses the landing page
+PASS chip opens Classic: URL Shortener on the canvas (BACKEND Classic: URL Shortener)
+PASS workspace header and palette are visible
+PASS clicking the SysDraw logo returns to the landing page
+PASS Start Designing opens the canvas
+PASS Read Hinglish Stories opens the reader
+PASS closing the reader returns to the landing page
+PASS backend guide card counts match guideGroups (6 parts · 65 concepts)
+PASS frontend guide card counts match guideGroups (10 modules · 150 topics)
+PASS Learn Backend System Design opens the backend study guide
+PASS guide opens over the landing page (not the #show= test route)
+PASS closing the backend guide returns to the landing page
+PASS Learn Frontend System Design opens the frontend study guide
+PASS closing the frontend guide with ✕ returns to the landing page
+PASS no console/page errors 
+PASS file:// index.html shows the landing page
+PASS no JS errors on file:// landing
+PASS ?app=1 skips the landing page and boots the workspace
+PASS no console/page errors on ?app=1 
+PASS #learn=frontend opens the frontend guide on the landing page (📚 Learn Frontend System Design)
+PASS #learn= does not trigger #show= nofx/test namespace
+PASS no console/page errors on #learn=frontend 
+
+## slice2.js
+PASS Go Pro button hidden
+PASS File menu has no locks: 💾 Save / 📂 Load / 🎓 Show tutorial / ↺ Reset scenario / 🗑 Clear canvas / ⬆ Import JSON / ⬇ Export JSON / 🖼 Export PNG / ✏️ Custom scenario
+PASS campaign map has no Pro/💎 markers
+PASS no .pro cards
+PASS pricing modal never opens
+PASS license activation disabled
+PASS no money-back / demo key in DOM
+PASS deleted 2 sync Server→Worker edges by mouse
+PASS i1 incident solved with mouse, stars=3 [{"a":1,"b":2},{"a":2,"b":3},{"a":2,"b":4},{"a":3,"b":6},{"a":4,"b":6},{"a":3,"b":7},{"a":4,"b":7},{"a":7,"b":5}]
+PASS model answer shown free on Intermediate
+PASS no errors 
+
+## slice3.js
+PASS some tiers not live: {"live":["Beginner","Intermediate","Advanced"],"nLive":20,"nSoon":4,"soonIds":["e1","e2","e3","e4"]}
+PASS 4 non-live cards marked Coming soon (4)
+PASS star total counts only the 20 live scenarios
+PASS clicking a Coming-soon card only toasts
+PASS non-live scenarios not openable via API either
+PASS profile shows 23 badges; hidden: Grand Architect, Supporter
+PASS badge/level thresholds reachable with live content {"xp":5978,"stars":60,"inc":5,"tiers":true,"themes":true}
+PASS no errors 
+
+## slice4.js
+PASS real progress saved under sysdraw.* {"xp":230,"stars":3,"key":true}
+PASS selftest passes in test namespace (SELFTEST PASS)
+PASS real profile + saved design intact after test routes {"xp":230,"b1":{"stars":3,"xp":155},"ns":"sysdraw.","design":true,"keys":["sysdraw.track","sysdraw.profile.v1","sysdraw-test.profile.v1","sysdraw.design.b1","sysdraw.onboarded","sysdraw.seen"]}
+PASS test data lived in sysdraw-test.*
+PASS no errors 
+
+## slice5.js
+PASS Export JSON downloaded sysdraw-design.json
+PASS canvas cleared
+PASS round-trip import via File → Import JSON restores design
+PASS import fits design into view
+PASS rejects notjson.json with message, canvas untouched: notjson.json is not valid JSON: Expected property name or '}' in JSON at position 1 (line 
+PASS rejects wrongtype.json with message, canvas untouched: The file must contain a JSON object like {"nodes":[…],"edges":[…]}.
+PASS rejects badcomp.json with message, canvas untouched: nodes[0].t "mainframe" is not a known component (client, mobile, dns, cdn, lb, gw, server,
+PASS rejects dangling.json with message, canvas untouched: edges[0] references a missing node (1 → 9).
+PASS rejects dupid.json with message, canvas untouched: Duplicate node id 1.
+PASS rejects nocoords.json with message, canvas untouched: nodes[0] needs numeric x and y within ±100000.
+PASS duplicates/self-loops dropped with warnings
+PASS no errors 
+
+## slice6.js
+PASS first run: coach mark 1 (drag) shown, no modal covering it
+PASS card placed beside the palette (left of it, over the canvas)
+PASS dropping a component advances to step 2 (connect)
+PASS step 2 ring highlights the first node port
+PASS drawing a connection advances to step 3 (check)
+PASS clicking Check finishes the tour and remembers it
+PASS onboarding_done tracked (skipped:false)
+PASS not shown again after reload
+PASS File → Show tutorial replays it
+PASS ✕ dismisses the tour
+PASS fresh profile shows tour again
+PASS Skip tour dismisses and remembers
+PASS skipped tour stays dismissed after reload
+PASS no errors 
+
+## slice7.js
+PASS 215 concepts (65 backend + 150 frontend) loaded on file://
+PASS all 19 components mapped to a concept
+PASS Search → search-indexing, Auth → authentication-authorization
+PASS b1 Learn first lists 3 concepts: Client-Server Model | HTTP / HTTPS | SQL vs NoSQL
+PASS placeholder affiliate block shows in Learn first
+PASS clicking a Learn-first card opens the concept card
+PASS topic opens the full-screen reader
+PASS clicking Web/App Server shows concept card with split Pros/Cons {"title":"Stateless vs Stateful","pros":2,"cons":2,"rel":5}
+PASS related chip navigates to Authentication & Authorization
+PASS back button returns to component concept
+PASS unmapped component falls back to component description
+PASS track: scenario_start + scenario_complete fired scenario_start:b1,onboarding_done:,scenario_complete:b1
+PASS placeholder affiliates render in Learn first + results with disclosure [{"ctx":"learn","disc":true,"ph":true},{"ctx":"results","disc":true,"ph":true}]
+PASS empty AFFILIATES renders no affiliate block
+PASS with AFFILIATES: block in Learn first + results, disclosure visible, non-https dropped [{"ctx":"learn","items":1,"disc":true,"rel":"sponsored noopener noreferrer"},{"ctx":"results","items":1,"disc":true,"rel":"sponsored noopener noreferrer"}]
+PASS affiliate click tracked (opens new tab)
+PASS ANALYTICS.handler receives events; a throwing handler does not break the app
+PASS no errors 
+PASS over http without concepts.js: loader fetches data/concepts.json (frontend js still provides 150)
+
+## slice8.js
+PASS 20 live scenarios: b1,b2,b3,b4,b5,b6,i1,i2,i3,i4,i5,i6,i7,i8,a1,a2,a3,a4,a5,a6
+PASS every live scenario has a reference solution
+PASS all reference solutions grade 3★ []
+PASS no live scenario passes from its starting state []
+PASS every live scenario has brief, targets, requirements, rules with hints, model answer, 2+ valid learn concepts []
+PASS max reachable XP 5978 (Principal at 5000) [["Beginner",6,930],["Intermediate",8,2240],["Advanced",6,2808],["Expert",0,0]]
+PASS perfect run via award(): 6053 XP → Principal Architect; replays add 0
+PASS visible badges now include Builder of Systems, Gatekeeper, Search Party; Grand Architect still hidden (23)
+PASS every scenario/XP/star badge unlocked by the perfect run (remaining are activity badges: fbeg,fint,fadv,flive,fmedia,streak3,streak7,placer,wirer,sim,creator)
+PASS open b6
+PASS b6 solved by mouse: 3★ 
+PASS b6 shows model answer after solving
+PASS open i8
+PASS i8 solved by mouse: 3★ 
+PASS open i7
+PASS i7 solved by mouse: 3★ 
+PASS open a6
+PASS a6 solved by mouse: 3★ 
+PASS campaign: 4 Expert cards Coming soon, star total 60
+PASS no errors 
+
+## slice9.js
+PASS GET / → index.html with CSP header
+PASS excluded by .vercelignore: tests/e2e/lib.js
+PASS excluded by .vercelignore: scripts/build-concepts.js
+PASS excluded by .vercelignore: NOTES-MVP.md
+PASS excluded by .vercelignore: screenshot.png
+PASS served: js/app.js
+PASS served: css/app.css
+PASS served: data/concepts.js
+PASS served: data/concepts.json
+PASS served: data/frontend-concepts.js
+PASS served: js/frontend-scenarios.js
+PASS served: js/tracks.js
+PASS app boots over http with 215 concepts
+PASS drag, connect and Check work over http (b1 3★)
+PASS inline onclick handlers + concept card work under CSP
+PASS Export PNG works under CSP (data: image → canvas → blob download)
+PASS progress persists across reload on http origin
+PASS no CSP violations 
+PASS no console/page errors 
+
+ALL PASS

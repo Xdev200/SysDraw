@@ -1,0 +1,90 @@
+{
+ "selftest": {
+  "pass": 40,
+  "fail": 0
+ },
+ "axe": {
+  "landing": "2v/20n",
+  "appFirst": "2v/2n",
+  "emptyCanvas": "2v/2n",
+  "checkResult": "3v/3n",
+  "campaign": "4v/93n",
+  "learn": "2v/3n",
+  "reader": "2v/2n",
+  "profile": "4v/45n",
+  "inspect": "2v/2n",
+  "app375": "1v/1n",
+  "drawerPanel375": "1v/1n",
+  "drawerParts375": "1v/1n"
+ },
+ "layout": {
+  "375": {
+   "wrapW": 375,
+   "wrapH": 655,
+   "undoOnScreen": true,
+   "redoOnScreen": true,
+   "emptyCardOnScreen": true,
+   "addBtnOnScreen": true,
+   "palOnScreen": false,
+   "sideOnScreen": false,
+   "hdrH": 157,
+   "vw": 375,
+   "docScrollW": 375,
+   "hasDrawers": true
+  },
+  "768": {
+   "wrapW": 768,
+   "wrapH": 809,
+   "undoOnScreen": true,
+   "redoOnScreen": true,
+   "emptyCardOnScreen": true,
+   "addBtnOnScreen": true,
+   "palOnScreen": false,
+   "sideOnScreen": false,
+   "hdrH": 91,
+   "vw": 768,
+   "docScrollW": 768
+  },
+  "1440": {
+   "wrapW": 868,
+   "wrapH": 841,
+   "undoOnScreen": true,
+   "redoOnScreen": true,
+   "emptyCardOnScreen": true,
+   "addBtnOnScreen": true,
+   "palOnScreen": true,
+   "sideOnScreen": true,
+   "hdrH": 59,
+   "vw": 1440,
+   "docScrollW": 1440
+  }
+ },
+ "touch": {
+  "portOnScreen": true,
+  "nodeOnScreen": true,
+  "dragPortToNode_edges": 1,
+  "tapPortThenTapNode_edges": 1,
+  "nodeDrag": {
+   "before": [
+    16,
+    120
+   ],
+   "after": [
+    40,
+    168
+   ]
+  },
+  "swipe": {
+   "navigations": 0,
+   "url": "http://localhost:8765/?app=1",
+   "panDx": -250,
+   "scrollX": 0
+  },
+  "palette": {
+   "left": 381,
+   "width": 315,
+   "vw": 375
+  }
+ },
+ "errors": 0
+}

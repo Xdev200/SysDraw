@@ -1,16 +1,28 @@
 // Full-screen reader: one topic at a time, with a Standard | Hinglish Story switch.
 // Uses globals from guide.js/app.js at call time ($, esc, Concepts, STORE, groupOf, linksHTML, Viewed, backToGuide, closeModal, showConcept).
 // A duplicate topic (concept.canonical set, see data/topic-overlap.json) shows its canonical topic's story.
-const Stories={get(id){const d=window.SYSDRAW_STORIES;if(!d||!d.stories)return null;if(d.stories[id])return d.stories[id];const c=typeof Concepts!=='undefined'&&Concepts.get(id);return c&&c.canonical&&d.stories[c.canonical]||null},count(){const d=window.SYSDRAW_STORIES;return d?Object.keys(d.stories||{}).length:0}};
+const Stories={
+ get(id){const d=window.SYSDRAW_STORIES;if(!d||!d.stories)return null;if(d.stories[id])return d.stories[id];const c=typeof Concepts!=='undefined'&&Concepts.get(id);return c&&c.canonical&&d.stories[c.canonical]||null},
+ // has/count read the small eager index, so the landing count and the ☕ marks do not need the 800 KB story file
+ has(id){const x=window.SYSDRAW_STORY_INDEX;if(!x)return!!this.get(id);const S=this._s||(this._s=new Set(x.ids));if(S.has(id))return true;const c=typeof Concepts!=='undefined'&&Concepts.get(id);return!!(c&&c.canonical&&S.has(c.canonical))},
+ count(){const x=window.SYSDRAW_STORY_INDEX;if(x)return x.count;const d=window.SYSDRAW_STORIES;return d?Object.keys(d.stories||{}).length:0},
+ // The story text and the code snippets load on the first reader open. A failed load resolves anyway (the Reader falls back to Standard) and the next open retries.
+ loaded:false,_p:null,
+ load(){if(window.SYSDRAW_STORIES&&window.SYSDRAW_SNIPPETS){this.loaded=true;return Promise.resolve()}if(this._p)return this._p;
+  const ix=document.querySelector('script[src$="story-index.js"]'),base=ix?ix.getAttribute('src').replace(/story-index\.js$/,''):'data/';
+  const add=f=>new Promise(res=>{const s=document.createElement('script');s.src=base+f;s.onload=s.onerror=()=>res();document.head.append(s)});
+  this._p=Promise.all([add('stories.js'),add('snippets.js')]).then(()=>{this.loaded=true;if(!window.SYSDRAW_STORIES)this._p=null});return this._p}};
 const Reader={open:false,id:null,mode:'standard',
   // Default: Story when one exists and the learner hasn't picked yet (see STORY-GUIDE.md, "Default tab decision").
   pref(){const p=STORE.get('readMode');return p==='story'||p==='standard'?p:null},
   modeFor(id){const p=this.pref();if(!Stories.get(id))return 'standard';return p||'story'},
-  show(id,mode){const c=Concepts.get(id);if(!c)return false;this.id=id;this.mode=mode||this.modeFor(id);this.open=true;Viewed.add(id);
+  show(id,mode){const c=Concepts.get(id);if(!c)return false;
+    if(!Stories.loaded&&!(window.SYSDRAW_STORIES&&window.SYSDRAW_SNIPPETS)){if(!this.open&&!this._po)this._po=document.activeElement;document.body.classList.add('rdload');Stories.load().then(()=>{document.body.classList.remove('rdload');this.show(id,mode)});return true}
+    this.id=id;this.mode=mode||this.modeFor(id);if(!this.open){const x=this._po||document.activeElement;this._po=null;this.opener=x&&x!==document.body?x:null}this.open=true;if(typeof setInert=='function')setInert(true);Viewed.add(id);
     let r=$('#reader');if(!r){r=document.createElement('div');r.id='reader';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');r.tabIndex=-1;document.body.append(r)}
     r.innerHTML=this.html(c);r.classList.add('on');r.setAttribute('aria-label',c.title);document.body.classList.add('reading');
     const b=$('#readerBody');b.scrollTop=0;b.onscroll=()=>this.progress();this.progress();r.focus({preventScroll:true});return true},
-  close(){const r=$('#reader');if(r)r.classList.remove('on');this.open=false;document.body.classList.remove('reading')},
+  close(){const r=$('#reader'),was=this.open;if(r)r.classList.remove('on');this.open=false;document.body.classList.remove('reading');if(was&&typeof setInert=='function'){if(!$('#modal').classList.contains('on'))setInert(false);const o=this.opener;this.opener=null;if(typeof restoreFocus=='function')restoreFocus(o)}},
   setMode(m){if(m!=='story'&&m!=='standard')return;STORE.set('readMode',m);this.show(this.id,m)},
   go(id){if(Concepts.get(id)){if(typeof inspectC!=='undefined'){inspectC=id;if(typeof renderSide==='function'&&tab==='inspect')renderSide()}this.show(id)}},
   back(){const id=this.id;this.close();backToGuide(id)},
@@ -19,7 +31,7 @@ const Reader={open:false,id:null,mode:'standard',
     box.querySelectorAll('.rdopt').forEach((b,j)=>{b.disabled=true;b.classList.toggle('right',j===s.check.answer);b.classList.toggle('wrong',j===i&&i!==s.check.answer)});
     const wn=s.check.whyNot||[],L=k=>String.fromCharCode(65+k);
     const w=$('#rdWhy');w.hidden=false;w.innerHTML=`<b>${i===s.check.answer?'✅ Sahi jawab!':'❌ Nahi, sahi jawab '+L(s.check.answer)+' hai.'}</b> ${esc(s.check.why)}${wn.some(Boolean)?`<span class=rdwhynot>${wn.map((t,k)=>t?`<span><b>${L(k)} kyun nahi:</b> ${esc(t)}</span>`:'').join('')}</span>`:''}`},
-  reveal(){const f=$('#rdFix'),b=$('#rdReveal');if(!f||!f.hidden)return;f.hidden=false;if(b){b.disabled=true;b.textContent='Fix neeche hai ↓'}f.scrollIntoView({block:'nearest',behavior:'smooth'})},
+  reveal(){const f=$('#rdFix'),b=$('#rdReveal');if(!f||!f.hidden)return;f.hidden=false;if(b){b.disabled=true;b.textContent='Fix neeche hai ↓'}f.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},
   key(e){if(e.key==='Escape'){e.preventDefault();this.close();return}
     if(e.target&&['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const g=groupOf(this.id);if(!g)return;const i=g.ids.indexOf(this.id),j=i+(e.key==='ArrowRight'?1:-1);if(j>=0&&j<g.ids.length){e.preventDefault();this.go(g.ids[j])}}},
@@ -38,7 +50,7 @@ const Reader={open:false,id:null,mode:'standard',
     const also=dups.length?`<p class=rdalso>Also: ${dups.map(d=>`<button class=rel onclick="Reader.go('${esc(d.id)}')">${esc(d.title)} (${esc(d.angleLabel.toLowerCase())})</button>`).join(' ')}</p>`:'';
     return`<div class=chead><div class=ckicker>📖 Standard definition</div><h1 class=rdh>${esc(c.title)}</h1></div><p class=clead>${esc(c.summary)}</p>${angle}
      ${c.whenToUse?`<h3>When to use</h3><p>${esc(c.whenToUse)}</p>`:''}${c.pros.length?`<h3>Pros</h3><ul class="pc pro">${li(c.pros)}</ul>`:''}${c.cons.length?`<h3>Cons</h3><ul class="pc con">${li(c.cons)}</ul>`:''}${c.other.length?`<h3>Trade-offs</h3><ul class=pc>${li(c.other)}</ul>`:''}
-     ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel onclick="Reader.go('${esc(r)}')">${esc(Concepts.get(r).title)}${Stories.get(r)?' ☕':''}</button>`).join('')}</div>`:''}${also}${this.snippetHTML(c.id)}${linksHTML(c.links)}
+     ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel onclick="Reader.go('${esc(r)}')">${esc(Concepts.get(r).title)}${Stories.has(r)?' ☕':''}</button>`).join('')}</div>`:''}${also}${this.snippetHTML(c.id)}${linksHTML(c.links)}
      ${s?`<div class=rdnudge>☕ Is topic ki ek ${s.readMinutes}-minute Hinglish kahani bhi hai. <button onclick="Reader.setMode('story')">Kahani padho →</button></div>`:''}`},
   snippetHTML(id){const d=window.SYSDRAW_SNIPPETS,sn=d&&d.snippets&&d.snippets[id];if(!sn)return'';
     return`<div class=rdsnip><h3>Code mein dekho: ${esc(sn.title)}</h3><pre><code>${esc(sn.code)}</code></pre>${sn.note?`<p>${esc(sn.note)}</p>`:''}</div>`},

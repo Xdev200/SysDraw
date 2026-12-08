@@ -12,7 +12,7 @@ No build step and no server. Open `index.html` in any modern browser and it work
 | Playable scenarios | **Two tracks**, switched from the top bar and remembered. **Backend** still has **20** live scenarios (Beginner 6 / Intermediate 8 / Advanced 6; Expert *Coming soon*). **Frontend** has **15** live scenarios (5 per live tier) from the Frontend System Design syllabus. Shared XP across tracks; Backend alone still reaches Principal Architect (max 5,978; plus 4,515 on Frontend) |
 | Paid tier | **Off** (`CONFIG.PRO_ENABLED=false`). No pricing, upgrade buttons, locks or license entry; hints, model answers, PNG export and custom scenarios are free |
 | Concept library | **215** concept cards: 65 backend (`data/concepts.json`) plus 150 frontend topics (`data/frontend-concepts.json`). 📚 Learn opens the frontend's 10-module roadmap (searchable). All 19 backend components are mapped; most frontend blocks are too |
-| Affiliates | Two **dummy placeholders** (`example.com`) so the block is visible. Replace them before launch |
+| Affiliates | Off: `AFFILIATES:[]`, so no affiliate block renders. Add real partners in `js/config.js` when they exist |
 | Analytics | `track()` hook wired, no-op by default (`CONFIG.ANALYTICS.handler=null`) |
 
 ## Features
@@ -24,17 +24,19 @@ No build step and no server. Open `index.html` in any modern browser and it work
 ![Frontend](frontend.png)
 
 ### Editor
-- **Backend palette:** 19 components with hand-drawn 3D SVG icons: Client, Mobile App, DNS, CDN, Load Balancer, API Gateway, Web/App Server, Microservice, Cache (Redis), SQL DB, NoSQL DB, Read Replica, Message Queue (Kafka), Object Storage (S3), Search (Elasticsearch), Worker, Rate Limiter, Auth Service, Monitoring.
+- **Backend palette:** 19 components with hand-drawn 3D SVG icons: Client, Mobile App, DNS, CDN, Load Balancer, API Gateway, Web/App Server, Microservice, Cache (Redis), SQL DB, NoSQL DB, Read Replica, Message Queue / Log, Object Storage (S3), Search (Elasticsearch), Worker, Rate Limiter, Auth Service, Monitoring.
 - **Frontend palette:** 30 building blocks in 9 categories (Client, State & data, Edge & delivery, API, Realtime, Media, Security, Platform, Observability), each with a matching isometric icon. Examples: Browser / Client, Service Worker, State Store, BFF, WebSocket Server, Image CDN, Upload Service, Video Streaming.
 - The **scenario / inspect panel is on the left** (the reading side) and the **component palette is on the right**, on both tracks.
 - **Placing and connecting:** drag a palette item onto the canvas. Drag a node to move it. Drag from a node's blue port onto another node to connect them (Esc cancels).
 - **Selecting and deleting:** click a node or arrow, then press Delete or Backspace.
 - **Panning:** drag the empty background.
+- **Undo / redo:** ↶ Undo and ↷ Redo buttons on the canvas, Ctrl/⌘+Z, Shift+Ctrl/⌘+Z or Ctrl+Y. Covers add, connect, move, delete, Clear, Reset, Load and Import (100 steps per scenario).
+- **Autosave:** every edit is saved to this browser about 0.4 s later (`draft.<scenario>`) and restored on reload. File → Save is a separate checkpoint that 📂 Load restores.
 - **Inspect:** click a component (without dragging) to see its concept card: summary, when to use it, pros and cons, and related concepts you can click through. Components with no matching concept fall back to their built-in description.
 - **Simulate:** request dots flow along your arrows.
 - **File menu:**
   - Save / Load (per scenario, in localStorage)
-  - Reset scenario
+  - Reset scenario and Clear canvas (both ask first; the canvas change can be undone)
   - **Import JSON**, with validation; dropping a `.json` file onto the canvas also works
   - Export JSON / Export PNG
   - Custom scenario
@@ -46,7 +48,7 @@ No build step and no server. Open `index.html` in any modern browser and it work
   - targets: QPS, latency, read/write ratio, availability
   - requirements, plus required and forbidden components
   - a 📚 **Learn first** panel listing 2–3 concepts to read before you start
-- **Grading:** rule-based. 1★ at 60%, 2★ at 80%, 3★ at 100% of checks passed.
+- **Grading:** rule-based. 1★ at 60%, 2★ at 80%, 3★ at 100% of checks passed. Caps: a missing required component ("Uses X") caps the result at 0★; components outside the scenario's `allow` list (required + reference solution + starting design, plus DNS/Monitoring on backend and DNS/CDN/Error Tracking on frontend) or arrows pointing upstream (into a client, or out of a data store) cap it at 1★.
 - **Hints:** 💡 Hint reveals the next failing check. Revealed hints stay in the panel and survive a re-Check.
 - **Model answer:** shown after you solve the scenario.
 - 🚨 **Incident** scenarios start from a broken design that you fix.
@@ -69,7 +71,7 @@ No build step and no server. Open `index.html` in any modern browser and it work
 |---|---|---|
 | `PRO_ENABLED` | `false` | Master switch for the paid tier (see [MONETIZATION.md](MONETIZATION.md)). `pricing.png` shows the modal when it's on |
 | `LIVE_TIERS` | `['Beginner','Intermediate','Advanced']` | Which tiers are playable; the others show as *Coming soon* |
-| `AFFILIATES` | 2 placeholders | `[{name, url, blurb}]`, https only. Currently `Example Course/Book (placeholder)` → `example.com`; replace with real partners or set to `[]` to hide. Rendered with an **Affiliate link** disclosure on scenario results and in Learn first |
+| `AFFILIATES` | `[]` | `[{name, url, blurb}]`, https only. Empty renders nothing. Rendered with an **Affiliate link** disclosure on scenario results and in Learn first |
 | `ANALYTICS.handler` | `null` | `(event, props) => {}` receives `scenario_start`, `scenario_complete`, `affiliate_click`, `onboarding_done` |
 | `PRICING`, `FREE`, `PAYMENT`, `LICENSE` | — | Only used when `PRO_ENABLED` is true |
 

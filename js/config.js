@@ -10,14 +10,11 @@ const CONFIG={
   LIVE_TIERS:['Beginner','Intermediate','Advanced'],
   // Affiliate resources shown on scenario results and in 'Learn first', always with an 'Affiliate link'
   // disclosure. Shape: {name, url (https only), blurb}. Empty = nothing renders.
-  // ⚠️ PLACEHOLDERS ONLY: these are dummy entries so the UI is visible during the MVP. They are not real
-  // partners and earn nothing. Replace them with real affiliate programs (or set AFFILIATES:[]) before launch.
-  AFFILIATES:[
-    {name:'Example Course (placeholder)',url:'https://example.com/affiliate-placeholder',blurb:'Placeholder for a system design course partner. Not a real offer.'},
-    {name:'Example Book (placeholder)',url:'https://example.com/affiliate-placeholder-book',blurb:'Placeholder for a system design book partner. Not a real offer.'}
-  ],
-  // Analytics: set handler to (event, props) => {...} to forward events (see js/analytics.js). null = no-op.
-  ANALYTICS:{handler:null},
+  // Ships empty: add real, signed affiliate programs here only when they exist.
+  AFFILIATES:[],
+  // Analytics: handler = (event, props) => {...} forwards events to your own code; endpoint = a same-origin path (e.g. '/_a') that receives
+  // each event as a sendBeacon POST. Both null = events stay in SYSDRAW_TRACK_LOG in this tab only (see js/analytics.js).
+  ANALYTICS:{handler:null,endpoint:null},
   CURRENCY:'$',
   PRICING:[
     {id:'monthly', name:'Pro Monthly', price:7.99, per:'/month', note:'Cancel anytime'},

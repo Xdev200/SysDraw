@@ -7,7 +7,7 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');
  await A.dragPalette('client',480,300);t(await step()=='connect','dropping a component advances to step 2 (connect)');
  await A.dragPalette('server',800,300);await sleep(400);
  t(await A.ev(()=>{const r=document.querySelector('#coachRing').getBoundingClientRect(),ps=document.querySelectorAll('#ng .port'),pt=ps[0].getBoundingClientRect();return Math.abs((r.left+r.width/2)-(pt.left+pt.width/2))<2}),'step 2 ring highlights the first node port');
- await p.screenshot({path:require('path').join(__dirname,'../../onboarding.png')});
+ await p.screenshot({path:require('path').join(require('os').tmpdir(),'sysdraw-onboarding.png')}); // outside the repo so test runs never dirty the tree
  const ids=(await A.graph()).nodes.map(n=>n.id);await A.connectNodes(ids[0],ids[1]);t(await step()=='check','drawing a connection advances to step 3 (check)');
  await A.click('#chk');t(await step()=='none'&&await A.ev(()=>STORE.get('onboarded'))=='done','clicking Check finishes the tour and remembers it');
  t(await A.ev(()=>typeof SYSDRAW_TRACK_LOG=='undefined'?'skip':SYSDRAW_TRACK_LOG.some(e=>e.event=='onboarding_done'&&e.props.skipped===false)),'onboarding_done tracked (skipped:false)');

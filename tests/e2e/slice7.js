@@ -5,11 +5,11 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');const {spawn}=r
  t(await A.ev(()=>Object.keys(C).filter(k=>!Concepts.forComponent(k)).join(','))=='','all 19 components mapped to a concept');
  t(await A.ev(()=>Concepts.forComponent('search').id+'|'+Concepts.forComponent('auth').id)=='search-indexing|authentication-authorization','Search → search-indexing, Auth → authentication-authorization');
  // Learn first on b1
- const learn=await A.ev(()=>({cards:[...document.querySelectorAll('details.learn .lcard b')].map(e=>e.textContent),aff:!!document.querySelector('.aff')}));
- t(learn.cards.length==3,'b1 Learn first lists 3 concepts: '+learn.cards.join(' | '));t(learn.aff,'placeholder affiliate block shows in Learn first');
- await p.click('details.learn .lcard');await sleep(100);t(/Concept/i.test(await A.ev(()=>document.querySelector('#sideBody .ckicker')?.innerText||''))&&await A.ev(()=>tab)=='inspect','clicking a Learn-first card opens the concept card');t(await A.ev(()=>Reader.open&&document.querySelector('#reader').classList.contains('on')),'topic opens the full-screen reader');await p.keyboard.press('Escape');await sleep(80);
+ const learn=await A.ev(()=>({cards:[...document.querySelectorAll('details.learn .lcard b')].map(e=>e.textContent),aff:document.querySelectorAll('.aff').length,ph:/placeholder/i.test(document.querySelector('#sideBody').innerText)}));
+ t(learn.cards.length==3,'b1 Learn first lists 3 concepts: '+learn.cards.join(' | '));t(!learn.aff&&!learn.ph,'default config: no affiliate block and no placeholder text in Learn first');
+ await p.click('details.learn summary');await sleep(80);await p.click('details.learn .lcard');await sleep(100);t(/Concept/i.test(await A.ev(()=>document.querySelector('#sideBody .ckicker')?.innerText||''))&&await A.ev(()=>tab)=='inspect','clicking a Learn-first card opens the concept card');t(await A.ev(()=>Reader.open&&document.querySelector('#reader').classList.contains('on')),'topic opens the full-screen reader');await p.keyboard.press('Escape');await sleep(80);
  // build b1 with mouse, inspect server node
- await A.ev(()=>document.querySelector('#clr').click());
+ await A.clear();
  await A.dragPalette('client',450,250);await A.dragPalette('server',750,250);await A.dragPalette('sql',1050,250);const [c,s,d]=(await A.graph()).nodes.map(n=>n.id);
  await A.clickNode(s);const card=await A.ev(()=>({title:document.querySelector('#sideBody .ctitle2')?.innerText,pros:document.querySelectorAll('#sideBody ul.pc.pro li').length,cons:document.querySelectorAll('#sideBody ul.pc.con li').length,rel:document.querySelectorAll('#sideBody button.rel').length}));
  t(card.title&&card.pros>0&&card.cons>0,'clicking Web/App Server shows concept card with split Pros/Cons '+JSON.stringify(card));
@@ -20,9 +20,8 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');const {spawn}=r
  await A.connectNodes(c,s);await A.connectNodes(s,d);await A.click('#chk');
  const log=await A.ev(()=>SYSDRAW_TRACK_LOG.map(e=>e.event+':'+(e.props.id||e.props.name||'')));
  t(log.includes('scenario_start:b1')&&log.includes('scenario_complete:b1'),'track: scenario_start + scenario_complete fired '+log.join(','));
- const ph=await A.ev(()=>[...document.querySelectorAll('.aff')].map(a=>({ctx:a.dataset.ctx,disc:/Affiliate link/.test(a.innerText),ph:a.querySelectorAll('.affi').length==CONFIG.AFFILIATES.length&&/placeholder/i.test(a.innerText)})));
- t(ph.length==2&&ph.every(a=>a.disc&&a.ph),'placeholder affiliates render in Learn first + results with disclosure '+JSON.stringify(ph));
- await A.ev(()=>{window.__aff=CONFIG.AFFILIATES;CONFIG.AFFILIATES=[];renderSide()});t(await A.ev(()=>!document.querySelector('.aff')),'empty AFFILIATES renders no affiliate block');await A.ev(()=>{CONFIG.AFFILIATES=__aff;renderSide()});
+ const def=await A.ev(()=>({cfg:CONFIG.AFFILIATES.length,aff:document.querySelectorAll('.aff').length,ph:/placeholder/i.test(document.body.innerText)}));
+ t(def.cfg==0&&def.aff==0&&!def.ph,'default config: AFFILIATES empty, no .aff in Learn first or results, no placeholder text '+JSON.stringify(def));
  // affiliates configured
  await A.ev(()=>{CONFIG.AFFILIATES=[{name:'Test Book',url:'https://example.com/book',blurb:'A test resource'},{name:'Bad',url:'javascript:alert(1)',blurb:'x'}];renderSide()});
  const aff=await A.ev(()=>[...document.querySelectorAll('.aff')].map(a=>({ctx:a.dataset.ctx,items:a.querySelectorAll('.affi').length,disc:/Affiliate link/.test(a.innerText),rel:a.querySelector('.affi').rel})));
@@ -33,7 +32,11 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');const {spawn}=r
  t(await A.ev(()=>__h.includes('scenario_start')),'ANALYTICS.handler receives events; a throwing handler does not break the app');
  t(errs.length==0,'no errors '+errs.join('|'));await b.close();
  // http fallback: block data/concepts.js, loader should fetch data/concepts.json
- const srv=spawn('python3',['-m','http.server','8765','-d',require('path').join(__dirname,'../..')],{stdio:'ignore'});await sleep(800);
+ // own server on a free port (a fixed 8765 collided silently with a dev server and the step then tested the wrong thing)
+ const port=await new Promise(r=>{const s=require('net').createServer().listen(0,()=>{const p=s.address().port;s.close(()=>r(p))})});
+ const srv=spawn('python3',['-m','http.server',String(port),'-d',require('path').join(__dirname,'../..')],{stdio:'ignore'});
+ let up=false;for(let i=0;i<50&&!up;i++){await sleep(100);up=await new Promise(r=>require('http').get({port,path:'/index.html'},res=>{res.resume();r(res.statusCode==200)}).on('error',()=>r(false)))}
+ t(up,'fallback test server is up on its own port '+port);
  const L2=await launch('about:blank');await L2.p.setRequestInterception(true);L2.p.on('request',r=>r.url().endsWith('data/concepts.js')?r.respond({status:404,body:''}):r.continue());
- await L2.p.goto('http://localhost:8765/index.html');await sleep(800);t(await L2.p.evaluate(()=>Concepts.count()==215&&!!Concepts.get('client-server-model')&&!!Concepts.get('fsd-07-01')),'over http without concepts.js: loader fetches data/concepts.json (frontend js still provides 150)');
+ await L2.p.goto(`http://localhost:${port}/index.html`);await sleep(800);t(await L2.p.evaluate(()=>Concepts.count()==215&&!!Concepts.get('client-server-model')&&!!Concepts.get('fsd-07-01')),'over http without concepts.js: loader fetches data/concepts.json (frontend js still provides 150)');
  await L2.b.close();srv.kill()})();

@@ -3,7 +3,7 @@ const {launch,api,sleep,APP}=require('./lib');
  const {b,p,errs}=await launch(undefined,{udd});const A=api(p);const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  await p.keyboard.press('Escape');
  // real user progress: solve b1 with the mouse
- await A.ev(()=>{document.querySelector('#clr').click()});
+ await A.clear();
  await A.dragPalette('client',450,250);await A.dragPalette('server',750,250);await A.dragPalette('sql',1050,250);
  const [c,s,d]=(await A.graph()).nodes.map(n=>n.id);await A.connectNodes(c,s);await A.connectNodes(s,d);await A.click('#chk');
  const real=await A.ev(()=>({xp:P.xp,stars:lastRes.stars,key:!!localStorage.getItem('sysdraw.profile.v1')}));t(real.stars==3&&real.xp>0&&real.key,'real progress saved under sysdraw.* '+JSON.stringify(real));

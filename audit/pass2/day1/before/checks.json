@@ -1,0 +1,570 @@
+{
+ "selftest": {
+  "pass": 24,
+  "fail": [],
+  "title": "SELFTEST PASS"
+ },
+ "axe": {
+  "landing": {
+   "violations": 2,
+   "nodes": 20,
+   "rules": {
+    "color-contrast": 5,
+    "region": 15
+   }
+  },
+  "appFirst": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "checkResult": {
+   "violations": 3,
+   "nodes": 3,
+   "rules": {
+    "page-has-heading-one": 1,
+    "region": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "campaign": {
+   "violations": 4,
+   "nodes": 93,
+   "rules": {
+    "color-contrast": 13,
+    "heading-order": 1,
+    "region": 78,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "learn": {
+   "violations": 2,
+   "nodes": 3,
+   "rules": {
+    "region": 2,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "reader": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "landmark-unique": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "profile": {
+   "violations": 4,
+   "nodes": 45,
+   "rules": {
+    "color-contrast": 36,
+    "heading-order": 1,
+    "region": 7,
+    "scrollable-region-focusable": 1
+   }
+  },
+  "inspect": {
+   "violations": 2,
+   "nodes": 2,
+   "rules": {
+    "page-has-heading-one": 1,
+    "scrollable-region-focusable": 1
+   }
+  }
+ },
+ "grading": {
+  "n": 39,
+  "ks": [
+   [
+    "b1",
+    67,
+    1,
+    [
+     "No Message Queue",
+     "No Microservice",
+     "Clients never touch data stores directly"
+    ]
+   ],
+   [
+    "b2",
+    100,
+    3,
+    []
+   ],
+   [
+    "b3",
+    100,
+    3,
+    []
+   ],
+   [
+    "b4",
+    100,
+    3,
+    []
+   ],
+   [
+    "b5",
+    100,
+    3,
+    []
+   ],
+   [
+    "b6",
+    100,
+    3,
+    []
+   ],
+   [
+    "i1",
+    83,
+    2,
+    [
+     "No synchronous Server → Worker calls"
+    ]
+   ],
+   [
+    "i2",
+    100,
+    3,
+    []
+   ],
+   [
+    "i3",
+    100,
+    3,
+    []
+   ],
+   [
+    "i4",
+    100,
+    3,
+    []
+   ],
+   [
+    "i5",
+    100,
+    3,
+    []
+   ],
+   [
+    "i6",
+    100,
+    3,
+    []
+   ],
+   [
+    "i7",
+    100,
+    3,
+    []
+   ],
+   [
+    "i8",
+    100,
+    3,
+    []
+   ],
+   [
+    "a1",
+    100,
+    3,
+    []
+   ],
+   [
+    "a2",
+    100,
+    3,
+    []
+   ],
+   [
+    "a3",
+    100,
+    3,
+    []
+   ],
+   [
+    "a4",
+    78,
+    1,
+    [
+     "No Web/App Server",
+     "Split into ≥3 microservices"
+    ]
+   ],
+   [
+    "a5",
+    100,
+    3,
+    []
+   ],
+   [
+    "a6",
+    90,
+    2,
+    [
+     "Split into ≥3 microservices"
+    ]
+   ],
+   [
+    "e1",
+    100,
+    3,
+    []
+   ],
+   [
+    "e2",
+    92,
+    2,
+    [
+     "Split into ≥3 microservices"
+    ]
+   ],
+   [
+    "e3",
+    100,
+    3,
+    []
+   ],
+   [
+    "e4",
+    100,
+    3,
+    []
+   ],
+   [
+    "fb1",
+    100,
+    3,
+    []
+   ],
+   [
+    "fb2",
+    100,
+    3,
+    []
+   ],
+   [
+    "fb3",
+    100,
+    3,
+    []
+   ],
+   [
+    "fb4",
+    100,
+    3,
+    []
+   ],
+   [
+    "fb5",
+    100,
+    3,
+    []
+   ],
+   [
+    "fi1",
+    100,
+    3,
+    []
+   ],
+   [
+    "fi2",
+    100,
+    3,
+    []
+   ],
+   [
+    "fi3",
+    100,
+    3,
+    []
+   ],
+   [
+    "fi4",
+    100,
+    3,
+    []
+   ],
+   [
+    "fi5",
+    100,
+    3,
+    []
+   ],
+   [
+    "fa1",
+    100,
+    3,
+    []
+   ],
+   [
+    "fa2",
+    100,
+    3,
+    []
+   ],
+   [
+    "fa3",
+    100,
+    3,
+    []
+   ],
+   [
+    "fa4",
+    100,
+    3,
+    []
+   ],
+   [
+    "fa5",
+    100,
+    3,
+    []
+   ]
+  ],
+  "ksMaxStars": 3,
+  "ks3": 34,
+  "ksLe1": 2,
+  "b1partial": {
+   "pct": 78,
+   "stars": 1,
+   "failed": [
+    "Uses SQL DB",
+    "Durable database behind the servers"
+   ]
+  },
+  "solutions": [
+   [
+    "b1",
+    3,
+    []
+   ],
+   [
+    "b2",
+    3,
+    []
+   ],
+   [
+    "b3",
+    3,
+    []
+   ],
+   [
+    "b4",
+    3,
+    []
+   ],
+   [
+    "b5",
+    3,
+    []
+   ],
+   [
+    "b6",
+    3,
+    []
+   ],
+   [
+    "i1",
+    3,
+    []
+   ],
+   [
+    "i2",
+    3,
+    []
+   ],
+   [
+    "i3",
+    3,
+    []
+   ],
+   [
+    "i4",
+    3,
+    []
+   ],
+   [
+    "i5",
+    3,
+    []
+   ],
+   [
+    "i6",
+    3,
+    []
+   ],
+   [
+    "i7",
+    3,
+    []
+   ],
+   [
+    "i8",
+    3,
+    []
+   ],
+   [
+    "a1",
+    3,
+    []
+   ],
+   [
+    "a2",
+    3,
+    []
+   ],
+   [
+    "a3",
+    3,
+    []
+   ],
+   [
+    "a4",
+    3,
+    []
+   ],
+   [
+    "a5",
+    3,
+    []
+   ],
+   [
+    "a6",
+    3,
+    []
+   ],
+   [
+    "fb1",
+    3,
+    []
+   ],
+   [
+    "fb2",
+    3,
+    []
+   ],
+   [
+    "fb3",
+    3,
+    []
+   ],
+   [
+    "fb4",
+    3,
+    []
+   ],
+   [
+    "fb5",
+    3,
+    []
+   ],
+   [
+    "fi1",
+    3,
+    []
+   ],
+   [
+    "fi2",
+    3,
+    []
+   ],
+   [
+    "fi3",
+    3,
+    []
+   ],
+   [
+    "fi4",
+    3,
+    []
+   ],
+   [
+    "fi5",
+    3,
+    []
+   ],
+   [
+    "fa1",
+    3,
+    []
+   ],
+   [
+    "fa2",
+    3,
+    []
+   ],
+   [
+    "fa3",
+    3,
+    []
+   ],
+   [
+    "fa4",
+    3,
+    []
+   ],
+   [
+    "fa5",
+    3,
+    []
+   ]
+  ],
+  "sol3": 35,
+  "solN": 35,
+  "affiliates": 2,
+  "affLearnHits": [
+   "b1",
+   "b2",
+   "b3",
+   "b4",
+   "b5",
+   "b6",
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "i5",
+   "i6",
+   "i7",
+   "i8",
+   "a1",
+   "a2",
+   "a3",
+   "a4",
+   "a5",
+   "a6",
+   "e1",
+   "e2",
+   "e3",
+   "e4",
+   "fb1",
+   "fb2",
+   "fb3",
+   "fb4",
+   "fb5",
+   "fi1",
+   "fi2",
+   "fi3",
+   "fi4",
+   "fi5",
+   "fa1",
+   "fa2",
+   "fa3",
+   "fa4",
+   "fa5"
+  ],
+  "affResults": true
+ },
+ "dom": {
+  "learnAff": 1,
+  "learnPlaceholder": true,
+  "resultsAff": 2,
+  "resultsPlaceholder": true
+ },
+ "errors": []
+}

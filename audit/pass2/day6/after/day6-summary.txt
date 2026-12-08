@@ -1,0 +1,311 @@
+{
+ "landing": {
+  "requests": 23,
+  "encodedBytes": 148161,
+  "byKind": {
+   "doc": {
+    "n": 1,
+    "enc": 1867
+   },
+   "css": {
+    "n": 2,
+    "enc": 11802
+   },
+   "js": {
+    "n": 17,
+    "enc": 82794
+   },
+   "data": {
+    "n": 2,
+    "enc": 50869
+   },
+   "story-index": {
+    "n": 1,
+    "enc": 829
+   }
+  },
+  "storiesRequested": false,
+  "snippetsRequested": false,
+  "lcpMs": 732,
+  "errors": [],
+  "csp": [],
+  "deferScripts": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "deferAll": true,
+  "storyCountShown": 200
+ },
+ "landing375": {
+  "requests": 23,
+  "encodedBytes": 148161,
+  "byKind": {
+   "doc": {
+    "n": 1,
+    "enc": 1867
+   },
+   "css": {
+    "n": 2,
+    "enc": 11802
+   },
+   "js": {
+    "n": 17,
+    "enc": 82794
+   },
+   "data": {
+    "n": 2,
+    "enc": 50869
+   },
+   "story-index": {
+    "n": 1,
+    "enc": 829
+   }
+  },
+  "storiesRequested": false,
+  "snippetsRequested": false,
+  "lcpMs": 692,
+  "errors": [],
+  "csp": []
+ },
+ "app": {
+  "requests": 23,
+  "encodedBytes": 148161,
+  "byKind": {
+   "doc": {
+    "n": 1,
+    "enc": 1867
+   },
+   "css": {
+    "n": 2,
+    "enc": 11802
+   },
+   "js": {
+    "n": 17,
+    "enc": 82794
+   },
+   "data": {
+    "n": 2,
+    "enc": 50869
+   },
+   "story-index": {
+    "n": 1,
+    "enc": 829
+   }
+  },
+  "storiesRequested": false,
+  "snippetsRequested": false,
+  "lcpMs": 708,
+  "errors": [],
+  "reader": {
+   "open": true,
+   "mode": "story",
+   "words": 607,
+   "storyLoaded": true,
+   "snippetsLoaded": true
+  },
+  "readerRequests": [
+   "/data/stories.js",
+   "/data/snippets.js"
+  ],
+  "csp": []
+ },
+ "files": {
+  "/index.html": {
+   "status": 200,
+   "type": "text/html; charset=utf-8",
+   "cache": "public, max-age=0, must-revalidate",
+   "csp": true,
+   "bytes": 6861
+  },
+  "/js/app.js": {
+   "status": 200,
+   "type": "text/javascript; charset=utf-8",
+   "cache": "public, max-age=3600, stale-while-revalidate=86400",
+   "csp": true,
+   "bytes": 65118
+  },
+  "/css/app.css": {
+   "status": 200,
+   "type": "text/css; charset=utf-8",
+   "cache": "public, max-age=3600, stale-while-revalidate=86400",
+   "csp": true,
+   "bytes": 44569
+  },
+  "/data/stories.js": {
+   "status": 200,
+   "type": "text/javascript; charset=utf-8",
+   "cache": "public, max-age=3600, stale-while-revalidate=86400",
+   "csp": true,
+   "bytes": 832832
+  },
+  "/data/concepts.js": {
+   "status": 200,
+   "type": "text/javascript; charset=utf-8",
+   "cache": "public, max-age=3600, stale-while-revalidate=86400",
+   "csp": true,
+   "bytes": 68417
+  },
+  "/data/story-index.js": {
+   "status": 200,
+   "type": "text/javascript; charset=utf-8",
+   "cache": "public, max-age=3600, stale-while-revalidate=86400",
+   "csp": true,
+   "bytes": 2951
+  },
+  "/robots.txt": {
+   "status": 200,
+   "type": "text/plain; charset=utf-8",
+   "cache": "public, max-age=0, must-revalidate",
+   "csp": true,
+   "bytes": 77
+  },
+  "/sitemap.xml": {
+   "status": 200,
+   "type": "application/xml",
+   "cache": "public, max-age=0, must-revalidate",
+   "csp": true,
+   "bytes": 167
+  },
+  "/og.png": {
+   "status": 200,
+   "type": "image/png",
+   "cache": "public, max-age=0, must-revalidate",
+   "csp": true,
+   "bytes": 72905
+  },
+  "/audit/00-summary.md": {
+   "status": 404,
+   "type": null,
+   "cache": null,
+   "csp": true,
+   "bytes": 9
+  },
+  "/tests/e2e/lib.js": {
+   "status": 404,
+   "type": null,
+   "cache": null,
+   "csp": true,
+   "bytes": 9
+  }
+ },
+ "meta": {
+  "tags": {
+   "og:type": "website",
+   "og:site_name": "SysDraw",
+   "og:title": "SysDraw: Learn System Design by Building",
+   "og:description": "Learn system design by building it: drag real components, wire them up, and get graded on story-driven scenarios.",
+   "og:url": "https://sysdraw-pink.vercel.app/",
+   "og:image": "https://sysdraw-pink.vercel.app/og.png",
+   "og:image:width": "1200",
+   "og:image:height": "630",
+   "og:image:alt": "A client, a server and a SQL database wired together on the SysDraw canvas, with three stars",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "SysDraw: Learn System Design by Building",
+   "twitter:description": "Learn system design by building it: drag real components, wire them up, and get graded on story-driven scenarios.",
+   "twitter:image": "https://sysdraw-pink.vercel.app/og.png",
+   "twitter:image:alt": "A client, a server and a SQL database wired together on the SysDraw canvas, with three stars"
+  },
+  "canonical": "https://sysdraw-pink.vercel.app/"
+ },
+ "robots": "User-agent: *\nAllow: /\n\nSitemap: https://sysdraw-pink.vercel.app/sitemap.xml\n",
+ "sitemap": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://sysdraw-pink.vercel.app/</loc></url>\n</urlset>\n",
+ "ogSize": {
+  "w": 1200,
+  "h": 630,
+  "bytes": 72905
+ },
+ "repeat": {
+  "js": {
+   "requests": 0,
+   "revalidated304": 0,
+   "full200": 0
+  },
+  "css": {
+   "requests": 0,
+   "revalidated304": 0,
+   "full200": 0
+  },
+  "data": {
+   "requests": 0,
+   "revalidated304": 0,
+   "full200": 0
+  },
+  "doc": {
+   "requests": 1,
+   "revalidated304": 1,
+   "full200": 0
+  }
+ },
+ "clock": {
+  "ist2359": "2026-12-05",
+  "ist0001": "2026-12-06",
+  "ist0100": "2026-12-06",
+  "ist1200": "2026-12-06",
+  "dailyFreshUser": "b1",
+  "afterSolveAt2350": {
+   "streak": 1,
+   "lastDay": "2026-12-05"
+  },
+  "dailyAfterB1": "b2",
+  "b2Unlocked": true,
+  "afterSolveAt0010": {
+   "streak": 2,
+   "lastDay": "2026-12-06"
+  },
+  "dailyStableWhileOpen": true
+ },
+ "funnel": {
+  "run1": [
+   "scenario_start",
+   "app_open",
+   "onboarding_done",
+   "scenario_start",
+   "first_node",
+   "first_connection",
+   "first_check",
+   "first_pass",
+   "scenario_complete"
+  ],
+  "stars": 3,
+  "props": [
+   "app_open:{\"from\":\"direct\"}",
+   "first_node:{}",
+   "first_connection:{}",
+   "first_check:{\"id\":\"b1\",\"stars\":3}",
+   "first_pass:{\"id\":\"b1\",\"stars\":3}"
+  ],
+  "run2": [
+   "scenario_start",
+   "app_open",
+   "scenario_start",
+   "scenario_complete"
+  ],
+  "beacon": {
+   "noEndpoint": 0,
+   "same": 1,
+   "absolute": 1,
+   "protocolRelative": 1
+  },
+  "csp": [],
+  "errors": []
+ },
+ "hitsToCheckedFiles": null
+}

@@ -5,12 +5,15 @@ NOTES-MVP.md
 MONETIZATION.md
 README.md
 *.png
+!og.png
 .git/
 STORY-GUIDE.md
 data/stories.json
 ebook/
 ebook-preview-*.png
+!og.png
 data/enrich/
 data/topic-overlap.json
 data/mini-analogies.json
 data/snippets.json
+audit/

@@ -1,12 +1,12 @@
 const {launch,api,sleep}=require('./lib');const fs=require('fs');
 (async()=>{const {b,p,errs,dl}=await launch();const A=api(p);const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
- p.on('dialog',d=>d.accept());await p.keyboard.press('Escape');await A.ev(()=>document.querySelector('#clr').click());
+ p.on('dialog',d=>d.accept());await p.keyboard.press('Escape');await A.clear();
  // build with mouse, export, clear, import back via the File menu + file chooser
  await A.dragPalette('client',450,250);await A.dragPalette('lb',700,250);await A.dragPalette('server',950,250);
  const ids=(await A.graph()).nodes.map(n=>n.id);await A.connectNodes(ids[0],ids[1]);await A.connectNodes(ids[1],ids[2]);
  const orig=await A.graph();await A.click('.dd>button');await A.click('#exj');await sleep(800);
  const exp=fs.readdirSync(dl).find(f=>f.endsWith('.json'));t(!!exp,'Export JSON downloaded '+exp);
- await A.ev(()=>document.querySelector('#clr').click());t((await A.graph()).nodes.length==0,'canvas cleared');
+ await A.clear();t((await A.graph()).nodes.length==0,'canvas cleared');
  const imp=async file=>{await A.click('.dd>button');const [fc]=await Promise.all([p.waitForFileChooser(),p.click('#imj')]);await fc.accept([file]);await sleep(400)};
  await imp(dl+'/'+exp);const back=await A.graph();
  t(back.nodes.length==3&&back.edges.length==2&&back.nodes.every((n,i)=>n.t==orig.nodes[i].t&&n.x==orig.nodes[i].x),'round-trip import via File → Import JSON restores design');

@@ -1,84 +1,216 @@
 // ---- SysDraw app: canvas editor + scenario UI ----
 const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',W=180,H=68;
-let g={nodes:[],edges:[]},sel=null,pan={x:0,y:0},nid=1,cur=null,attemptHints=0,revealed=new Set(),lastRes=null,tab='brief',inspectT=null,linking=null;
+let g={nodes:[],edges:[]},sel=null,pan={x:0,y:0},nid=1,cur=null,attemptHints=0,revealed=new Set(),lastRes=null,tab='brief',inspectT=null,linking=null,kbId=null,inspectId=null,armedBy='ptr';
 const errors=[];window.addEventListener('error',e=>errors.push(e.message));
 const allScenarios=()=>[...(typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS),...P.custom.filter(x=>!x.track||x.track===(typeof curTrack!=='undefined'?curTrack:'backend'))];
 const findS=id=>(typeof allCampaignScenarios==='function'?allCampaignScenarios():SCENARIOS).concat(P.custom).find(s=>s.id==id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // ---------- palette ----------
-function renderPalette(){const pal=$('#pal');pal.innerHTML='';
+function renderPalette(){const pal=$('#pal');pal.innerHTML='<div class="dhead"><b>Parts</b><button type="button" class="dclose" aria-label="Close parts">✕ Close</button></div>';
  const cats=(typeof curTrack!=='undefined'&&curTrack==='frontend'&&typeof FRONTEND_CATS!=='undefined')?FRONTEND_CATS:null;
  if(cats){cats.forEach(g=>{const h=document.createElement('div');h.className='pgrp';h.textContent=g.label;pal.append(h);
   g.types.forEach(k=>{if(C[k])pal.append(paletteItem(k))})})}
- else{for(const k in C)pal.append(paletteItem(k))}}
-function paletteItem(k){const d=document.createElement('div');d.className='pi';d.dataset.t=k;d.draggable=true;d.innerHTML=`<span class=ic>${iconSVG(k,40)}</span><span>${C[k][1]}</span>`;d.ondragstart=e=>e.dataTransfer.setData('t',k);d.onclick=()=>inspect(k);return d}
+ else{for(const k in C)pal.append(paletteItem(k))}
+ pal.setAttribute('role','group');pal.setAttribute('aria-label','Parts');const f=pal.querySelector('.pi');if(f)f.tabIndex=0}
+function paletteItem(k){const d=document.createElement('button');d.type='button';d.className='pi';d.dataset.t=k;d.tabIndex=-1;d.draggable=true;d.innerHTML=`<span class=ic>${iconSVG(k,40)}</span><span>${C[k][1]}</span>`;d.ondragstart=e=>e.dataTransfer.setData('t',k);d.onclick=e=>{if(e.detail===0){addPartKb(k);return}if(narrow()){addPart(k);setDrawer('');return}inspect(k)};d.onfocus=()=>{document.querySelectorAll('#pal .pi').forEach(x=>x.tabIndex=x===d?0:-1)};return d}
 renderPalette();
+// ---------- drawers (≤900 px, tablet portrait included): the side panel and palette slide over a full-width canvas ----------
+const NARROW=matchMedia('(max-width:900px)'),narrow=()=>NARROW.matches;
+function setDrawer(d){const b=document.body,was=b.getAttribute('data-drawer');d?b.setAttribute('data-drawer',d):b.removeAttribute('data-drawer');
+ $('#btnPanel').setAttribute('aria-expanded',String(d=='side'));$('#btnParts').setAttribute('aria-expanded',String(d=='pal'));
+ if(d)setTimeout(()=>{const c=$(d=='side'?'#side .dclose':'#pal .dclose');c&&c.focus({preventScroll:true})},30);
+ else if(was){const a=document.activeElement,t=$(was=='side'?'#btnPanel':'#btnParts');if(a&&a!==document.body&&$('#'+was).contains(a)&&t)t.focus({preventScroll:true})}
+ if(typeof Onboarding!='undefined'){Onboarding.place();setTimeout(()=>Onboarding.place(),260)}}
+NARROW.addEventListener('change',e=>{if(!e.matches)setDrawer('')});
+$('#scrim').onclick=()=>setDrawer('');$('#btnPanel').onclick=()=>setDrawer(document.body.getAttribute('data-drawer')=='side'?'':'side');$('#btnParts').onclick=()=>setDrawer(document.body.getAttribute('data-drawer')=='pal'?'':'pal');
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.dclose'))setDrawer('')});
 // ---------- canvas ----------
 const wrap=$('#wrap'),svg=$('#cv');
 function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
 const N=id=>g.nodes.find(n=>n.id==id);
-function addNode(t,x,y){const n={id:nid++,t,x,y};g.nodes.push(n);bump('placed');draw();return n}
-function connect(a,b){if(a==b||g.edges.some(z=>z.a==a&&z.b==b))return false;g.edges.push({a,b});bump('wires');draw();return true}
+// tap-to-add (touch has no palette drag): first free cell of a grid in the visible canvas, panned into view if the grid is full
+function addPart(t){const w=wrap.clientWidth,h=wrap.clientHeight,gx=W+24,gy=H+24,cols=Math.max(1,Math.floor((w-16)/gx));
+ for(let r=0;r<500;r++)for(let c=0;c<cols;c++){const x=16+c*gx-pan.x,y=56+r*gy-pan.y;
+  if(!g.nodes.some(n=>Math.abs(n.x-x)<W+8&&Math.abs(n.y-y)<H+8)){const bottom=y+pan.y+H+8;if(bottom>h)pan.y-=bottom-h;return addNode(t,x,y)}}}
+function addNode(t,x,y){const n={id:nid++,t,x,y};g.nodes.push(n);bump('placed');draw();touch();return n}
+function connect(a,b){if(a==b||g.edges.some(z=>z.a==a&&z.b==b))return false;g.edges.push({a,b});bump('wires');draw();touch();return true}
 wrap.ondragover=e=>e.preventDefault();
 wrap.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files&&e.dataTransfer.files.length){importFile(e.dataTransfer.files[0]);return}const t=e.dataTransfer.getData('t');if(!C[t])return;const r=svg.getBoundingClientRect();addNode(t,e.clientX-r.left-pan.x-W/2,e.clientY-r.top-pan.y-H/2)};
-function draw(){$('#vp').setAttribute('transform',`translate(${pan.x},${pan.y})`);const eg=$('#eg'),ng=$('#ng');eg.innerHTML='';ng.innerHTML='';
+// long names wrap onto two lines (the node text box is 112px wide); textContent stays the full name
+function nodeText(t,name){const sp=[...name.matchAll(/ /g)].map(m=>m.index);if(name.length<=14||!sp.length){t.textContent=name;return}
+ const k=sp.reduce((a,b)=>Math.abs(b-name.length/2)<Math.abs(a-name.length/2)?b:a);
+ [name.slice(0,k+1),name.slice(k+1)].forEach((part,i)=>{const ts=el('tspan',{x:68,y:i?47:30});ts.textContent=part;t.append(ts)})}
+let armed=null,ptr=null; // armed: node id waiting for a second tap (tap port, tap target). ptr: the one active pointer gesture
+function draw(){const fa=document.activeElement,fn=fa&&fa.closest&&fa.closest('#ng g.node'),fid=fn?+fn.dataset.id:null;$('#vp').setAttribute('transform',`translate(${pan.x},${pan.y})`);const eg=$('#eg'),ng=$('#ng');eg.innerHTML='';ng.innerHTML='';
  g.edges.forEach(ed=>{const a=N(ed.a),b=N(ed.b);if(!a||!b)return;const d=ep(a,b),hit=el('path',{class:'ehit',d,'data-a':ed.a,'data-b':ed.b}),p=el('path',{class:'edge'+(sel&&sel.e==ed?' sel':''),d});
-  hit.onmousedown=ev=>{if(ev.button)return;ev.stopPropagation();sel={e:ed};draw()};eg.append(hit,p)});
- g.nodes.forEach(n=>{const gr=el('g',{class:'node'+(sel&&sel.n==n?' sel':''),transform:`translate(${n.x},${n.y})`});gr.append(el('rect',{width:W,height:H,rx:12}));
-  const ic=el('svg',{x:8,y:6,width:56,height:56,viewBox:'0 0 64 64'});ic.innerHTML=(ICON[n.t]||ICON.client)();const t2=el('text',{x:68,y:39});t2.textContent=cname(n.t);gr.append(ic,t2);
-  const pt=el('circle',{class:'port',cx:W,cy:H/2,r:6});pt.onmousedown=ev=>{if(ev.button)return;ev.stopPropagation();startLink(n,ev)};gr.append(pt);
-  gr.onmousedown=ev=>{if(ev.button)return;ev.stopPropagation();sel={n};drag(n,ev);draw()};ng.append(gr)});
- if(typeof Onboarding!='undefined')Onboarding.tick()}
+  hit.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();armed=null;sel={e:ed};draw()};eg.append(hit,p)});
+ if(armed&&!N(armed))armed=null;
+ if(!armed)armedBy='ptr';const rid=N(kbId)?kbId:(g.nodes[0]&&g.nodes[0].id);
+ g.nodes.forEach(n=>{const gr=el('g',{class:'node'+(sel&&sel.n==n?' sel':'')+(armed==n.id?' armed':''),transform:`translate(${n.x},${n.y})`,'data-id':n.id,tabindex:n.id==rid?0:-1,role:'button','aria-label':nodeAria(n)});gr.onfocus=()=>{kbId=n.id;ng.querySelectorAll('g.node').forEach(x=>x.setAttribute('tabindex',x===gr?'0':'-1'))};gr.onkeydown=e=>nodeKey(e,n);gr.append(el('rect',{width:W,height:H,rx:12}));
+  const ic=el('svg',{x:8,y:6,width:56,height:56,viewBox:'0 0 64 64'});ic.innerHTML=(ICON[n.t]||ICON.client)();const t2=el('text',{x:68,y:39});nodeText(t2,cname(n.t));gr.append(ic,t2);
+  const ph=el('circle',{class:'porthit',cx:W,cy:H/2,r:14}),pt=el('circle',{class:'port',cx:W,cy:H/2,r:6});ph.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();startLink(n,ev)};gr.append(ph,pt);
+  gr.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();sel={n};drag(n,ev);draw()};ng.append(gr)});
+ $('#armNote').hidden=!armed;if(armed)$('#armNote').textContent=armedBy=='key'?`Connecting from ${nodeLabel(N(armed))}: arrow keys choose a part, Enter connects, Escape cancels`:'Tap another part to connect';
+ if(fid!=null){const e=nodeEl(fid);if(e)e.focus({preventScroll:true})}
+ syncDel();syncEmpty();if(typeof Onboarding!='undefined')Onboarding.tick()}
+// ---------- empty canvas + progressive tip (W1-10) ----------
+// card: no nodes yet (and the tour is not talking). pill: step 1 until the first arrow, then the pan / Delete tips for 8 s, then gone for good (ui.tipDone).
+const TIP_A='Drag a part onto the canvas, then drag from its blue dot to another part to connect them.',TIP_B='Click a part to learn about it. Delete removes the selection (on touch, tap 🗑). Drag the background to pan.';
+let tipSeenA=false,tipTimer=0,tipPrevEdges=0;
+const firstPart=()=>curTrack==='frontend'?['browser-client','Browser']:['client','Client'];
+function syncEmpty(){const card=$('#emptyState'),tip=$('#tip');if(!card||!tip)return;
+ const show=!g.nodes.length&&!(typeof Onboarding!='undefined'&&Onboarding.active);card.hidden=!show;
+ if(show){const [t,n]=firstPart();$('#esText').textContent='Your canvas is empty. Drag a part from the palette, or start with one click.';$('#esAdd').textContent='Add '+n;$('#esAdd').dataset.t=t}
+ const done=STORE.get('ui.tipDone')=='1',e=g.edges.length;let txt='';
+ if(!done&&!show){
+  if(!e){txt=TIP_A;tipSeenA=true;clearTimeout(tipTimer);tipTimer=0}
+  else if(!tipSeenA)STORE.set('ui.tipDone','1');
+  else{txt=TIP_B;if(!tipTimer&&!tipPrevEdges)tipTimer=setTimeout(()=>{STORE.set('ui.tipDone','1');tipTimer=0;tip.hidden=true},8000)}}
+ tipPrevEdges=e;tip.textContent=txt;tip.hidden=!txt}
+function addFirstPart(){const wr=$('#wrap').getBoundingClientRect();return addNode($('#esAdd').dataset.t,Math.round(Math.max(40,wr.width*.2)-pan.x),Math.round(wr.height/2-H/2)-pan.y)}
 const ctr=n=>({x:n.x+W/2,y:n.y+H/2});
+// ---------- keyboard canvas (W5-1): focusable parts, arrow-key moves, connect mode, announcements ----------
+// announce(): one visually hidden role=status region (#sr) for everything the pointer shows visually
+function announce(m){const e=$('#sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=m},30)}
+const nodeEl=id=>document.querySelector('#ng g.node[data-id="'+id+'"]');
+function dropKbFocus(){const a=document.activeElement;if(a&&a.closest&&a.closest('#ng'))a.blur()}
+function nodeLabel(n){const same=g.nodes.filter(m=>m.t==n.t);return cname(n.t)+(same.length>1?' '+(same.indexOf(n)+1):'')}
+function nodeAria(n){const o=g.edges.filter(e=>e.a==n.id).length,i=g.edges.filter(e=>e.b==n.id).length;return`${nodeLabel(n)}, ${o} outgoing, ${i} incoming connections`+(armed==n.id?', connecting from here':'')}
+// nearest part in an arrow direction: distance along the arrow plus twice the sideways offset
+function neighbor(id,dir){const a=N(id);if(!a)return null;let best=null,bs=1e9;
+ for(const m of g.nodes){if(m===a)continue;const dx=m.x-a.x,dy=m.y-a.y,h=dir=='L'||dir=='R',along=dir=='R'?dx:dir=='L'?-dx:dir=='D'?dy:-dy,across=Math.abs(h?dy:dx);if(along<=0)continue;const sc=along+2*across;if(sc<bs){bs=sc;best=m}}
+ return best?best.id:null}
+function reveal(n){const w=wrap.clientWidth,h=wrap.clientHeight,sx=n.x+pan.x,sy=n.y+pan.y;let ch=false;
+ if(sx<16){pan.x+=16-sx;ch=true}else if(sx+W>w-16){pan.x-=sx+W-(w-16);ch=true}
+ if(sy<56){pan.y+=56-sy;ch=true}else if(sy+H>h-16){pan.y-=sy+H-(h-16);ch=true}
+ if(ch)draw()}
+function focusNode(id){const n=N(id);if(!n)return;kbId=id;reveal(n);const e=nodeEl(id);if(e)e.focus({preventScroll:true})}
+const freeAt=(x,y)=>!g.nodes.some(n=>Math.abs(n.x-x)<W+8&&Math.abs(n.y-y)<H+8);
+const inView=(x,y)=>x+pan.x>=16&&x+W+pan.x<=wrap.clientWidth-16&&y+pan.y>=56&&y+H+pan.y<=wrap.clientHeight-16;
+// Enter on a palette part: beside the focused part (right, below, left, above), else the canvas centre; the grid is the fallback
+function addPartKb(t){const a=N(kbId),cand=a?[[a.x+W+48,a.y],[a.x,a.y+H+40],[a.x-W-48,a.y],[a.x,a.y-H-40]]:[[wrap.clientWidth/2-W/2-pan.x,wrap.clientHeight/2-H/2-pan.y]];let at=null;
+ for(const [x,y] of cand){const p={x:Math.round(x),y:Math.round(y)};if(freeAt(p.x,p.y)&&inView(p.x,p.y)){at=p;break}}
+ const n=at?addNode(t,at.x,at.y):addPart(t);if(narrow())setDrawer('');focusNode(n.id);announce(`${nodeLabel(n)} added. ${plural(g.nodes.length,'part')} on the canvas.`);return n}
+function nodeKey(e,n){if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,dir={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[k],stop=()=>{e.preventDefault();e.stopPropagation()};
+ if(dir){stop();if(e.shiftKey){n.x+=dir=='R'?10:dir=='L'?-10:0;n.y+=dir=='D'?10:dir=='U'?-10:0;reveal(n);draw();touch();return}const t=neighbor(n.id,dir);if(t!=null)focusNode(t);return}
+ if(k=='Tab'&&armed&&armedBy=='key'){stop();const o=[...g.nodes].sort((a,b)=>a.x-b.x||a.y-b.y),i=o.indexOf(n);focusNode(o[(i+(e.shiftKey?-1:1)+o.length)%o.length].id);return}
+ if(k=='Enter'||k==' '){stop();const a=armed&&N(armed);
+  if(a&&a!==n){const ok=connect(a.id,n.id);armed=null;draw();focusNode(n.id);announce(ok?`Connected ${nodeLabel(a)} to ${nodeLabel(n)}.`:`${nodeLabel(a)} is already connected to ${nodeLabel(n)}.`);return}
+  if(a){cancelLink();draw();announce('Connect mode cancelled.');return}
+  sel={n};inspect(n.t,n.id);draw();announce(`${nodeAria(n)}. Details are in the Inspect tab.`);return}
+ if(k=='c'||k=='C'){stop();if(armed==n.id){cancelLink();draw();announce('Connect mode cancelled.');return}armed=n.id;armedBy='key';draw();announce(`Connecting from ${nodeLabel(n)}. Arrow keys choose a part, Enter connects, Escape cancels.`);return}
+ if(k=='Delete'||k=='Backspace'){stop();let near=null,bd=1e18;for(const m of g.nodes){if(m===n)continue;const d=(m.x-n.x)**2+(m.y-n.y)**2;if(d<bd){bd=d;near=m}}
+  const lab=nodeLabel(n);g.edges=g.edges.filter(z=>z.a!=n.id&&z.b!=n.id);g.nodes=g.nodes.filter(m=>m!==n);sel=null;if(armed==n.id)armed=null;if(inspectId==n.id)inspectId=null;kbId=near?near.id:null;
+  draw();renderSide();touch();
+  if(near){focusNode(near.id);announce(`${lab} removed. Focus is on ${nodeLabel(near)}.`)}else{const b=$('#esAdd');(b&&!b.closest('[hidden]')?b:$('#pal .pi[tabindex="0"]')).focus();announce(`${lab} removed. The canvas is empty.`)}return}
+ if(k=='Escape'&&armed){stop();cancelLink();draw();announce('Connect mode cancelled.')}}
+$('#pal').addEventListener('keydown',e=>{const t=e.target;if(!t.classList||!t.classList.contains('pi'))return;const it=[...document.querySelectorAll('#pal .pi')];let i=it.indexOf(t);const k=e.key;
+ if(k=='ArrowDown'||k=='ArrowRight')i++;else if(k=='ArrowUp'||k=='ArrowLeft')i--;else if(k=='Home')i=0;else if(k=='End')i=it.length-1;else return;
+ e.preventDefault();it[Math.max(0,Math.min(it.length-1,i))].focus()});
 function edgePt(n,to){const c=ctr(n),dx=to.x-c.x,dy=to.y-c.y,s=Math.min(Math.abs((W/2+4)/(dx||1e-9)),Math.abs((H/2+4)/(dy||1e-9)));return{x:c.x+dx*s,y:c.y+dy*s}}
 function ep(a,b){const p=edgePt(a,ctr(b)),q=edgePt(b,ctr(a));return`M${p.x},${p.y}L${q.x},${q.y}`}
-function drag(n,ev){const sx=ev.clientX-n.x,sy=ev.clientY-n.y,x0=ev.clientX,y0=ev.clientY;let moved=false;
- onmousemove=e=>{if(!e.buttons){onmouseup(e);return}if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>3)moved=true;if(moved){n.x=e.clientX-sx;n.y=e.clientY-sy;draw()}};
- onmouseup=()=>{onmousemove=onmouseup=null;if(!moved)inspect(n.t)}}
-function startLink(n){const r=svg.getBoundingClientRect(),tmp=el('path',{class:'edge pending'});$('#eg').append(tmp);const c=ctr(n);linking=n;
- onmousemove=e=>{if(!e.buttons){onmouseup(e);return}tmp.setAttribute('d',`M${c.x},${c.y}L${e.clientX-r.left-pan.x},${e.clientY-r.top-pan.y}`)};
- onmouseup=e=>{onmousemove=onmouseup=null;if(!linking){draw();return}linking=null;const x=e.clientX-r.left-pan.x,y=e.clientY-r.top-pan.y,t=g.nodes.find(m=>x>=m.x&&x<=m.x+W&&y>=m.y&&y<=m.y+H);if(t&&t!=n)connect(n.id,t.id);draw()}}
-svg.onmousedown=ev=>{if(ev.button)return;sel=null;const sx=ev.clientX-pan.x,sy=ev.clientY-pan.y;wrap.classList.add('panning');onmousemove=e=>{if(!e.buttons){onmouseup(e);return}pan.x=e.clientX-sx;pan.y=e.clientY-sy;draw()};onmouseup=()=>{onmousemove=onmouseup=null;wrap.classList.remove('panning')};draw()};
-onkeydown=e=>{if(typeof Reader!='undefined'&&Reader.open){Reader.key(e);return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
- if(e.key=='Escape'){if(linking){linking=null;onmousemove=null;draw()}closeModal();sel=null;draw();return}
+// One interaction model for mouse, touch and pen. Pointer capture sits on #cv (draw() rebuilds the nodes, so they cannot hold it).
+function endGesture(){if(ptr){ptr.stop();ptr=null}}
+function gesture(ev,move,end){endGesture();const id=ev.pointerId;try{svg.setPointerCapture(id)}catch(e){}
+ const done=(e,cancelled)=>{endGesture();try{svg.releasePointerCapture(id)}catch(_){}end(e,cancelled)};
+ const mv=e=>{if(e.pointerId!==id)return;if(e.pointerType=='mouse'&&!e.buttons){done(e,false);return}move(e)},up=e=>{if(e.pointerId===id)done(e,false)},cn=e=>{if(e.pointerId===id)done(e,true)};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',cn);
+ ptr={stop(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',cn)}}}
+const slopOf=ev=>ev.pointerType=='mouse'?3:10;
+function drag(n,ev){const sx=ev.clientX-n.x,sy=ev.clientY-n.y,x0=ev.clientX,y0=ev.clientY,slop=slopOf(ev);let moved=false;
+ gesture(ev,e=>{if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>slop)moved=true;if(moved){n.x=e.clientX-sx;n.y=e.clientY-sy;draw()}},
+  (e,cancelled)=>{if(moved){touch();return}if(cancelled)return;
+   if(armed&&armed!==n.id){connect(armed,n.id);armed=null;draw();return}
+   armed=null;inspect(n.t,n.id);draw()})}
+function startLink(n,ev){const r=svg.getBoundingClientRect(),tmp=el('path',{class:'edge pending'}),c=ctr(n),x0=ev.clientX,y0=ev.clientY,slop=ev.pointerType=='mouse'?6:12;let moved=false;linking=n;
+ gesture(ev,e=>{if(!moved&&Math.hypot(e.clientX-x0,e.clientY-y0)<=slop)return;if(!moved){moved=true;armed=null;$('#eg').append(tmp)}tmp.setAttribute('d',`M${c.x},${c.y}L${e.clientX-r.left-pan.x},${e.clientY-r.top-pan.y}`)},
+  (e,cancelled)=>{linking=null;tmp.remove();if(cancelled){draw();return}
+   if(!moved){if(armed&&armed!==n.id){connect(armed,n.id);armed=null}else{armed=armed==n.id?null:n.id;armedBy='ptr';if(armed)announce('Tap another part to connect')}draw();return}
+   const x=e.clientX-r.left-pan.x,y=e.clientY-r.top-pan.y,t=g.nodes.find(m=>x>=m.x&&x<=m.x+W&&y>=m.y&&y<=m.y+H);if(t&&t!=n)connect(n.id,t.id);draw()})}
+svg.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;dropKbFocus();sel=null;armed=null;const sx=ev.clientX-pan.x,sy=ev.clientY-pan.y;wrap.classList.add('panning');
+ gesture(ev,e=>{pan.x=e.clientX-sx;pan.y=e.clientY-sy;draw()},()=>wrap.classList.remove('panning'));draw()};
+function cancelLink(){endGesture();linking=null;armed=null;wrap.classList.remove('panning')}
+onkeydown=e=>{if(typeof Reader!='undefined'&&Reader.open){Reader.key(e);return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){if(e.key=='Escape'&&$('#modal')&&$('#modal').classList.contains('on')){e.preventDefault();closeModal()}return}
+ if(e.key=='Escape'&&document.body.hasAttribute('data-drawer')&&!$('#modal').classList.contains('on')){setDrawer('');return}
+ if(e.key=='Escape'){if(armed&&armedBy=='key')announce('Connect mode cancelled.');if(linking||armed)cancelLink();closeModal();sel=null;draw();return}
  if($('#modal').classList.contains('on'))return;
- if((e.key=='Delete'||e.key=='Backspace')&&sel){e.preventDefault();if(sel.n){g.edges=g.edges.filter(z=>z.a!=sel.n.id&&z.b!=sel.n.id);g.nodes=g.nodes.filter(n=>n!=sel.n)}else g.edges=g.edges.filter(z=>z!=sel.e);sel=null;draw();renderSide()}};
-function setGraph(x){g=JSON.parse(JSON.stringify(x||{nodes:[],edges:[]}));nid=Math.max(0,...g.nodes.map(n=>n.id))+1;sel=null;pan={x:0,y:0};draw()}
+ if((e.ctrlKey||e.metaKey)&&!e.altKey){const k=e.key.toLowerCase();if(e.key=='Enter'){e.preventDefault();doCheck();return}if(k=='z'){e.preventDefault();e.shiftKey?Hist.redo():Hist.undo();return}if(k=='y'&&!e.metaKey){e.preventDefault();Hist.redo();return}}
+ if((e.key=='Delete'||e.key=='Backspace')&&sel&&!(e.target.closest&&e.target.closest('button,a,summary'))){e.preventDefault();deleteSelection()}};
+// replaceGraph: the user replaced the canvas (Clear, Reset, Load, Import). setGraph: the app swapped it (open scenario, test hook).
+function replaceGraph(x){setGraph(x,true);touch()}
+function setGraph(x,keepHist){armed=null;kbId=null;const hadI=inspectId!=null;inspectId=null;g=JSON.parse(JSON.stringify(x||{nodes:[],edges:[]}));nid=Math.max(0,...g.nodes.map(n=>n.id))+1;sel=null;pan={x:0,y:0};if(!keepHist)Hist.reset();draw();if(hadI&&tab=='inspect'&&!inspectC)renderSide()}
 // ---------- side panel ----------
 function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));renderSide()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
-function inspect(t){inspectT=t;inspectC=null;setTab('inspect')}
+function inspect(t,id){inspectT=t;inspectId=id==null?null:id;inspectC=null;setTab('inspect')}
 let inspectC=null;function showConcept(id){if(!Concepts.get(id))return;inspectC=id;if(typeof Viewed!=='undefined')Viewed.add(id);setTab('inspect');const sb=$('#sideBody');if(sb)sb.scrollTop=0}
 function linksHTML(ls){ls=safeLinks(ls);return ls.length?`<h3>Further reading</h3><ul class=req>${ls.map(l=>`<li><a href="${esc(l.url)}" target=_blank rel="noopener noreferrer">${esc(l.label)}</a></li>`).join('')}</ul>`:''}
 function affiliateHTML(ctx){const A=(CONFIG.AFFILIATES||[]).map((a,i)=>({...a,i})).filter(a=>a&&a.name&&typeof a.url=='string'&&/^https:\/\//i.test(a.url));if(!A.length)return'';
  return`<div class=aff data-ctx="${ctx}"><div class=affh>Recommended resources <span class=affd>Affiliate link</span></div>${A.map(a=>`<a class=affi href="${esc(a.url)}" target=_blank rel="sponsored noopener noreferrer" onclick="track('affiliate_click',{name:CONFIG.AFFILIATES[${a.i}].name,context:'${ctx}'})"><b>${esc(a.name)}</b>${a.blurb?`<span>${esc(a.blurb)}</span>`:''}<em class=affd>Affiliate link</em></a>`).join('')}<div class=affnote>Affiliate links: SysDraw may earn a commission if you buy through them, at no extra cost to you.</div></div>`}
+// the Learn card starts collapsed and keeps the user's last choice
+function setLearnOpen(on){const v=on?'1':'0';if(STORE.get('ui.learnOpen')!==v)STORE.set('ui.learnOpen',v)}
 function learnHTML(s){const L=s.learn||{},cs=(L.concepts||[]).map(id=>Concepts.get(id)).filter(Boolean),links=linksHTML(L.links),aff=affiliateHTML('learn');if(!cs.length&&!links&&!aff)return'';
- return`<details class=learn open><summary>📚 Learn first <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard onclick="openTopic('${esc(c.id)}')"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
+ return`<details class=learn${STORE.get('ui.learnOpen')=='1'?' open':''} ontoggle="setLearnOpen(this.open)"><summary>📚 Learn first <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard onclick="openTopic('${esc(c.id)}')"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
 const chip=(t,no)=>`<span class="chipc${no?' no':''}">${iconSVG(t,22)}${cname(t)}</span>`;
+// Inspect → Connections: the same list serves keyboard, screen-reader and touch users (no drag needed to add or remove an arrow)
+function connsHTML(){const n=N(inspectId);if(!n)return'';const outs=g.edges.filter(e=>e.a==n.id),ins=g.edges.filter(e=>e.b==n.id);
+ const row=(e,o)=>{const m=N(o?e.b:e.a);if(!m)return'';const lab=nodeLabel(m),txt=o?`${nodeLabel(n)} to ${lab}`:`${lab} to ${nodeLabel(n)}`;return`<li><span>${o?'Sends to':'Receives from'} <b>${esc(lab)}</b></span><button type=button class=cx data-a="${e.a}" data-b="${e.b}" aria-label="Remove connection ${esc(txt)}">✕</button></li>`};
+ const opts=g.nodes.filter(m=>m!==n&&!outs.some(e=>e.b==m.id));
+ return`<h3 id=cnH tabindex=-1>Connections of ${esc(nodeLabel(n))}</h3>`+(outs.length||ins.length?`<ul class=conns aria-labelledby=cnH>${outs.map(e=>row(e,1)).join('')}${ins.map(e=>row(e,0)).join('')}</ul>`:'<p class=mut>No connections yet.</p>')
+  +(opts.length?`<div class=addconn><label for=acSel>Add connection to</label><select id=acSel>${opts.map(m=>`<option value="${m.id}">${esc(nodeLabel(m))}</option>`).join('')}</select><button type=button id=acBtn>Add connection</button></div>`:'')}
+$('#sideBody').addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.cx,#acBtn');if(!t)return;
+ if(t.id=='acBtn'){const n=N(inspectId),m=N(+$('#acSel').value);if(!n||!m)return;const ok=connect(n.id,m.id);announce(ok?`Connected ${nodeLabel(n)} to ${nodeLabel(m)}.`:`${nodeLabel(n)} is already connected to ${nodeLabel(m)}.`);const s=$('#acSel');(s||$('#cnH')).focus();return}
+ const a=+t.dataset.a,b=+t.dataset.b,A=N(a),B=N(b);g.edges=g.edges.filter(z=>!(z.a==a&&z.b==b));if(sel&&sel.e&&sel.e.a==a&&sel.e.b==b)sel=null;draw();touch();renderSide();
+ if(A&&B)announce(`Connection removed: ${nodeLabel(A)} to ${nodeLabel(B)}.`);($('#sideBody .cx')||$('#acSel')||$('#cnH')).focus()});
+// Remove the selected part (and its arrows) or the selected arrow. Shared by the Delete key and the touch-reachable 🗑 button (#delSel, Inspect #insDel).
+function deleteSelection(){if(!sel||!(sel.n||sel.e))return false;let msg;
+ if(sel.n){const n=sel.n,lab=nodeLabel(n);g.edges=g.edges.filter(z=>z.a!=n.id&&z.b!=n.id);g.nodes=g.nodes.filter(m=>m!=n);msg=`${lab} removed.`}
+ else{const A=N(sel.e.a),B=N(sel.e.b);g.edges=g.edges.filter(z=>z!=sel.e);msg=A&&B?`Connection removed: ${nodeLabel(A)} to ${nodeLabel(B)}.`:'Connection removed.'}
+ sel=null;draw();renderSide();touch();announce(msg);return true}
+function syncDel(){const d=$('#delSel');if(!d)return;const has=!!(sel&&(sel.n||sel.e));d.hidden=!has;if(!has)return;
+ d.textContent='🗑 Delete';d.setAttribute('aria-label',sel.n?`Delete ${nodeLabel(sel.n)}`:'Delete the selected arrow')}
+$('#delSel').addEventListener('click',deleteSelection);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#insDel'))deleteSelection()});
 function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='inspect');
  if(tab=='inspect'){if(inspectC){b.innerHTML=(inspectT?`<p><button onclick="inspectC=null;renderSide()">← ${esc(C[inspectT][1])}</button></p>`:'')+conceptCard(Concepts.get(inspectC));return}
   if(!inspectT){b.innerHTML='<p class=mut>Click any component (on the canvas or in the palette) to learn about it.</p>';return}const c=C[inspectT];
-  const cc=Concepts.forComponent(inspectT),del=sel&&sel.n?'<p class=mut>Press Delete to remove the selected node.</p>':'';
-  b.innerHTML=`<div style="text-align:center">${iconSVG(inspectT,96)}</div><h2>${c[1]}</h2><p>${c[2]}</p>`+(cc?conceptCard(cc):`<h3>When to use</h3><p>${c[3]}</p><h3>Trade-offs</h3><p>${c[4]}</p>`)+del;return}
+  const cc=Concepts.forComponent(inspectT),del=sel&&sel.n&&sel.n.t==inspectT?'<p><button type=button id=insDel class="dng" aria-label="Delete '+esc(nodeLabel(sel.n))+'">🗑 Delete this part</button></p><p class=mut>On a keyboard you can also press Delete. Undo brings it back.</p>':'';
+  b.innerHTML=`<div style="text-align:center">${iconSVG(inspectT,96)}</div><h2>${c[1]}</h2><p>${c[2]}</p>`+del+(cc?conceptCard(cc):`<h3>When to use</h3><p>${c[3]}</p><h3>Trade-offs</h3><p>${c[4]}</p>`)+connsHTML();return}
  if(!cur){b.innerHTML=`<h2>Free build</h2><p>Sandbox mode: drag components, wire them up, then press <b>Check</b> for a quick sanity review (no XP).</p><button class=pri onclick="showCampaign()">🗺 Open the campaign</button> <button onclick="startDaily()">📅 Daily challenge</button>${hintsHTML()}${resultHTML()}`;return}
  const s=cur,isD=dailyScenario()&&dailyScenario().id==s.id;
  b.innerHTML=`<div><span class="badge t-${s.tier}">${s.tier}</span>${s.type=='incident'?'<span class="badge b-inc">🚨 Incident</span>':''}${isD?'<span class="badge b-pro">📅 Daily +75 XP</span>':''}</div>
- <h2>${esc(s.title)}</h2><div class=brief>${esc(s.brief)}</div>${learnHTML(s)}
+ <h2>${esc(s.title)}</h2><div class=brief>${esc(s.brief)}</div>
+ <h3>Requirements</h3>${checklistHTML(s)}${learnHTML(s)}
  ${s.stats&&Object.keys(s.stats).length?`<h3>Targets</h3><div class=stats>${Object.entries(s.stats).map(([k,v])=>`<div class=stat><small>${k.replace('ReadWrite','Read : Write')}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}
- <h3>Requirements</h3><ul class=req>${(s.reqs||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
  ${(s.required||[]).length?`<h3>Must use</h3><div class=chips>${s.required.map(t=>chip(t)).join('')}</div>`:''}
  ${(s.forbidden||[]).length?`<h3>Forbidden</h3><div class=chips>${s.forbidden.map(([t])=>chip(t,1)).join('')}</div>`:''}
- <p class=mut style="margin-top:12px">Reward: up to <b>${Math.round((s.custom?80:TIER_XP[s.tier])*1.25)+30} XP</b> · Best: ${starStr((P.best[s.id]||{}).stars||0)}</p>${hintsHTML()}${resultHTML()}`}
+ ${(s.reqs||[]).length?`<details class=notes><summary>What the client asked for <span class=mut>${s.reqs.length}</span></summary><ul class=req>${s.reqs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details>`:''}
+ <p class=mut style="margin-top:12px">Reward: up to <b>${Math.round((s.custom?80:TIER_XP[s.tier])*1.25)+30} XP</b> · Best: ${starStr((P.best[s.id]||{}).stars||0)}</p>${resultTail()}`}
 const starStr=n=>[1,2,3].map(i=>`<span class="${i<=n?'':'off'}">⭐</span>`).join('');
-function resultHTML(){if(!lastRes)return'';const r=lastRes;
- let h=`<h3>Review</h3><div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${r.pct}% of checks passed · ${r.stars?'Solved!':'Need 60% for 1 star'}</div>`;
- if(r.award&&r.award.total)h+=`<div class=xpgain>+${r.award.gained} XP${r.award.bonus?` · +${r.award.bonus} daily bonus`:''}${r.noHints&&r.stars?' · 🧠 no-hint bonus':''}</div>`;
- h+=r.rs.map((x,i)=>`<div class="rule${x.ok?'':' f'}"><span>${x.ok?'✅':'❌'}</span><div>${esc(x.label)}${!x.ok?(revealed.has(x.label)?`<div class=h>💡 ${esc(x.hint)}</div>`:`<div><button onclick="revealHint(lastRes.rs[${i}].label)">💡 Reveal hint</button></div>`):''}</div></div>`).join('');
+// microcopy #2/#3: say what the number means and what to do next
+function scoreLine(r){const n=r.rs.length,ok=r.rs.filter(x=>x.ok).length,cap=r.capped?` Capped at ${r.stars}★ until “${esc(r.capped)}” passes.`:'';
+ if(ok==n)return`All ${plural(n,'check')} pass.`;
+ if(r.stars>0)return`${ok} of ${n} checks pass. Fix the rest for 3★.${cap}`;
+ const need=Math.max(1,Math.ceil(.6*n)-ok);
+ return r.capped?`${ok} of ${n} checks pass.${cap}`:`Pass ${plural(need,'more check')} to earn your first star.`}
+// microcopy #4/#5: partial credit is named as partial
+function checkToast(r){const f=r.rs.filter(x=>!x.ok).length,xp=r.award.total?`+${r.award.total} XP`:r.stars==3?'No new XP. You already hold the top score here.':'No new XP. Beat your best score to earn more.';
+ return r.stars==3?['🏆 Perfect design!',`${starStr(3)} ${xp}`]:[`${r.stars}★ earned`,`${plural(f,'check')} still failing. ${xp}`]}
+// One row per graded rule, in grading order. Before the first Check every row is ☐; after it ✅ / ❌.
+const ruleRow=(x,i,state)=>`<div class="rule${state=='fail'?' f':state=='todo'?' todo':''}"><span aria-hidden="true">${state=='ok'?'✅':state=='fail'?'❌':'☐'}</span><div><span class=sr>${state=='ok'?'Passing: ':state=='fail'?'Failing: ':'Not checked yet: '}</span>${esc(x.label)}${state=='fail'?(revealed.has(x.label)?`<div class=h>💡 ${esc(x.hint)}</div>`:`<div><button onclick="revealHint(lastRes.rs[${i}].label)">💡 Reveal hint</button></div>`):state=='todo'&&revealed.has(x.label)?`<div class=h>💡 ${esc(x.hint)}</div>`:''}</div></div>`;
+function checklistHTML(s){const r=lastRes;
+ if(!r){const live=grade(s,g).rs;return`<div class=checklist>${live.map((x,i)=>ruleRow(x,i,'todo')).join('')}</div><p class=mut id=chkNote>${plural(live.length,'check')} grade your design. Press <b>Check design</b> to see which pass.</p>`}
+ return`<div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>${xpLine(r)}<p class="mut stale" id=stale${r.stale?'':' hidden'}>Edited since your last Check. Press <b>Check design</b> to refresh.</p></div><div class=checklist>${r.rs.map((x,i)=>ruleRow(x,i,x.ok?'ok':'fail')).join('')}</div>`}
+const xpLine=r=>r.award&&r.award.total?`<div class=xpgain>+${r.award.gained} XP${r.award.bonus?` · +${r.award.bonus} daily bonus`:''}${r.noHints&&r.stars?' · 🧠 no-hint bonus':''}</div>`:'';
+// below the list: model answer, next scenario, affiliate slot
+function resultTail(){const r=lastRes;if(!r)return'';let h='';
  if(cur&&r.stars>0){const canModel=isPro()||cur.custom||CONFIG.FREE.modelAnswerTiers.includes(cur.tier);
   h+=`<h3>Model answer</h3>`+(canModel?`<div class=model>${esc(cur.model||'—')}</div>`:`<div class=locked>🔒 Model answers for ${cur.tier} scenarios are a Pro feature.<br><button class=gold style="margin-top:8px" onclick="showPricing('Model answers')">Unlock with Pro</button></div>`);
   const nx=nextScenario();if(nx)h+=`<p><button class=pri onclick="openScenario('${nx.id}')">Next: ${esc(nx.title)} →</button></p>`}
- if(cur)h+=affiliateHTML('results');
- return h+'</div>'}
+ if(cur)h+=affiliateHTML('results');return h}
+// free build has no checklist, so it keeps the Review block
+function resultHTML(){if(!lastRes)return'';const r=lastRes;
+ return`<h3>Review</h3><div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>${xpLine(r)}<p class="mut stale" id=stale${r.stale?'':' hidden'}>Edited since your last Check. Press <b>Check design</b> to refresh.</p>${r.rs.map((x,i)=>ruleRow(x,i,x.ok?'ok':'fail')).join('')}</div>`}
 function nextScenario(){const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;const i=list.indexOf(cur);return i>=0?list.slice(i+1).find(playable):null}
 // ---------- scenario flow ----------
 function openScenario(id,opts){const s=findS(id);if(!s)return false;
@@ -86,15 +218,20 @@ function openScenario(id,opts){const s=findS(id);if(!s)return false;
  if(!s.custom&&!isLive(s)){toast('🚧 Coming soon',`${s.tier} scenarios are on the way.`);return false}
  if(proLocked(s)){showPricing(`"${s.title}" is a Pro scenario`);return false}
  if(!(opts&&opts.fromLanding)&&!playable(s)){toast('🔒 Locked','Solve the previous scenario to unlock this one.');return false}
- cur=s;attemptHints=0;revealed=new Set();lastRes=null;closeModal();track('scenario_start',{id:s.id,tier:s.tier,type:s.type});
- const saved=STORE.get('design.'+s.id);setGraph(saved?JSON.parse(saved):s.start);
+ flushAutosave();cur=s;attemptHints=0;revealed=new Set();lastRes=null;closeModal();track('scenario_start',{id:s.id,tier:s.tier,type:s.type});
+ setGraph(storedGraph('draft.'+s.id)||storedGraph('design.'+s.id)||s.start);
  $('#banner').style.display=s.type=='incident'?'block':'none';$('#banner').textContent=s.type=='incident'?'🚨 Incident: fix the existing (broken) design':'';
- updateHeader();setTab('brief');return true}
-function freeBuild(){cur=null;lastRes=null;$('#banner').style.display='none';updateHeader();setTab('brief')}
+ if(!s.custom)STORE.set('ui.lastScenario',s.id); // D8-5: re-entering the app reopens this one (additive key, no schema change)
+ updateHeader();setTab('brief');if(narrow()&&!(opts&&opts.quiet))setDrawer('side');return true}
+function freeBuild(){flushAutosave();cur=null;lastRes=null;const d=storedGraph('draft.free');if(d)setGraph(d);$('#banner').style.display='none';updateHeader();setTab('brief')}
 function startDaily(){const d=dailyScenario();if(d)openScenario(d.id)}
+// the Check result goes to screen readers as one sentence plus the first failing checks
+function announceCheck(r){const d=document.createElement('div');d.innerHTML=scoreLine(r);const fails=r.rs.filter(x=>!x.ok).map(x=>x.label);
+ announce(`Check result: ${r.stars} of 3 stars. ${d.textContent}`+(fails.length?` Not yet: ${fails.slice(0,3).join('; ')}${fails.length>3?`; and ${fails.length-3} more`:''}.`:''))}
 function doCheck(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);r.noHints=attemptHints==0;
- if(cur){r.award=award(cur,r,r.noHints);if(r.stars>0){track('scenario_complete',{id:cur.id,tier:cur.tier,stars:r.stars,pct:r.pct,xp:r.award.total,noHints:r.noHints});confetti(r.stars==3?220:120);toast(r.stars==3?'🏆 Perfect design!':'✅ Scenario solved',`${starStr(r.stars)} ${r.award.total?`+${r.award.total} XP`:'(no new XP: beat your best for more)'}`)}}
- lastRes=r;updateHeader();setTab('brief');Onboarding.onCheck();return r}
+ trackOnce('firstCheck','first_check',{id:cur?cur.id:null,stars:r.stars});
+ if(cur){r.award=award(cur,r,r.noHints);if(r.stars>0){track('scenario_complete',{id:cur.id,tier:cur.tier,stars:r.stars,pct:r.pct,xp:r.award.total,noHints:r.noHints});if(r.stars==3)confetti(220);toast(...checkToast(r))}}
+ lastRes=r;announceCheck(r);updateHeader();setTab('brief');if(narrow()){setDrawer('side');const sb=$('#sideBody'),rs=$('#sideBody .res');if(rs)sb.scrollTop+=rs.getBoundingClientRect().top-sb.getBoundingClientRect().top-6}Onboarding.onCheck();return r}
 function revealHint(label){if(revealed.has(label))return;if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(label);updateHeader();renderSide()}
 function hintBtn(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);const fail=r.rs.filter(x=>!x.ok);
  if(!fail.length){toast('👍 Looks good','All checks pass. Hit Check to claim your stars!');return}
@@ -114,11 +251,47 @@ let simT=null;function toggleSim(){if(simT){clearInterval(simT);simT=null;$('#dg
  simT=setInterval(()=>{const st=g.nodes.filter(n=>CLI.includes(n.t));(st.length?st:g.nodes.slice(0,1)).forEach(s=>hop(s,0))},700)}
 function hop(n,d){if(d>12)return;const out=g.edges.filter(e=>e.a==n.id);if(!out.length)return;const e=out[Math.random()*out.length|0],b=N(e.b);if(!b)return;const p=edgePt(n,ctr(b)),q=edgePt(b,ctr(n)),dot=el('circle',{class:'dot',r:5});$('#dg').append(dot);let t=0;
  (function f(){t+=.04;if(t>=1||!simT){dot.remove();if(simT)hop(b,d+1);return}dot.setAttribute('cx',p.x+(q.x-p.x)*t);dot.setAttribute('cy',p.y+(q.y-p.y)*t);requestAnimationFrame(f)})()}
+// ---------- undo / redo ----------
+// u = JSON snapshots of {nodes,edges}, last = current state; r = undone states. A new edit clears r. setGraph() starts a fresh history;
+// replaceGraph() (Clear, Reset, Load, Import) pushes, so those are undoable too. Pan and selection are not history.
+const MOD=/Mac|iPhone|iPad/.test(navigator.platform||'')?'⌘':'Ctrl+';
+const Hist={u:[],r:[],cap:100,
+ snap(){return JSON.stringify({nodes:g.nodes,edges:g.edges})},
+ reset(){this.u=[this.snap()];this.r=[];this.ui()},
+ push(){const s=this.snap();if(s===this.u[this.u.length-1])return;this.u.push(s);if(this.u.length>this.cap+1)this.u.shift();this.r=[];this.ui()},
+ undo(){if(this.u.length<2)return false;this.r.push(this.u.pop());this.apply(this.u[this.u.length-1]);return true},
+ redo(){if(!this.r.length)return false;const s=this.r.pop();this.u.push(s);this.apply(s);return true},
+ apply(s){const x=JSON.parse(s);g={nodes:x.nodes,edges:x.edges};nid=Math.max(nid,Math.max(0,...g.nodes.map(n=>n.id))+1);sel=null;draw();touch();this.ui()},
+ ui(){const u=$('#undo'),r=$('#redo');if(!u)return;u.disabled=this.u.length<2;r.disabled=!this.r.length;
+  u.setAttribute('aria-label',`Undo${u.disabled?' (nothing to undo)':''}, ${MOD}Z`);r.setAttribute('aria-label',`Redo${r.disabled?' (nothing to redo)':''}, ${MOD}Shift+Z`);u.title=`Undo (${MOD}Z)`;r.title=`Redo (${MOD}Shift+Z)`}};
+$('#undo').onclick=()=>Hist.undo();$('#redo').onclick=()=>Hist.redo();
+// ---------- confirm dialog (Clear, Reset) ----------
+function askConfirm(o,onOk){modal(`<h1 id=cfT>${esc(o.title)}</h1><p>${o.body}</p><div class=cfrow><button id=cfCancel>Cancel</button><button id=cfOk class=pri>${esc(o.ok)}</button></div>`,'confirm');
+ const m=$('#mbox');m.setAttribute('role','alertdialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','cfT');
+ $('#cfOk').onclick=()=>{closeModal();onOk()};$('#cfCancel').onclick=closeModal;$('#cfCancel').focus()}
+const plural=(n,w)=>`${n} ${w}${n==1?'':'s'}`;
+function clearCanvas(){if(!g.nodes.length&&!g.edges.length)return;
+ askConfirm({title:'Clear the canvas?',body:`This removes ${plural(g.nodes.length,'component')} and ${plural(g.edges.length,'connection')}. You can undo it with ${MOD}Z. A design you saved with File → Save is not touched.`,ok:'Clear canvas'},()=>replaceGraph())}
+// ---------- autosave ----------
+// Every structural edit calls touch(); the canvas is written to draft.<scenario> 400 ms later (slot captured now, so a quick
+// scenario switch still saves to the right place). Explicit 💾 Save (design.<id>) is separate and untouched.
+const AUTOSAVE_MS=400;let asTimer=null,asKey=null;
+const draftKey=()=>'draft.'+(cur?cur.id:'free');
+const setAsv=t=>{const e=$('#asv');if(e)e.textContent=t};
+function touch(){Hist.push();if(lastRes&&!lastRes.stale){lastRes.stale=true;const e=document.getElementById('stale');if(e)e.hidden=false}asKey=draftKey();clearTimeout(asTimer);asTimer=setTimeout(flushAutosave,AUTOSAVE_MS);setAsv('Saving…');if(tab=='inspect'&&inspectId!=null&&!inspectC)renderSide()}
+function flushAutosave(){clearTimeout(asTimer);asTimer=null;if(!asKey)return;const k=asKey;asKey=null;
+ setAsv(STORE.set(k,JSON.stringify({v:1,at:new Date().toISOString(),graph:{nodes:g.nodes,edges:g.edges}}))?'✓ Draft saved':'⚠ Not saved')}
+function dropDraft(){clearTimeout(asTimer);asTimer=null;asKey=null;STORE.del(draftKey());setAsv('')}
+addEventListener('pagehide',flushAutosave);addEventListener('beforeunload',flushAutosave);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flushAutosave()});
 // ---------- save / export ----------
 const slot=()=>'design.'+(cur?cur.id:'free');
-function saveDesign(){STORE.set(slot(),JSON.stringify(g));toast('💾 Saved','Design saved in this browser.')}
-function loadDesign(){const s=STORE.get(slot());if(s){setGraph(JSON.parse(s));toast('📂 Loaded','Restored your saved design.')}else toast('Nothing saved','No saved design for this scenario yet.')}
-function resetDesign(){STORE.del(slot());setGraph(cur&&cur.start);lastRes=null;renderSide()}
+function saveDesign(){if(STORE.set(slot(),JSON.stringify(g)))toast('💾 Saved','Design saved in this browser.');else toast('⚠ Not saved','This browser blocked or filled its storage. Use File → Export JSON to keep a copy.')}
+function loadDesign(){const s=storedGraph(slot());if(s){replaceGraph(s);toast('📂 Loaded','Restored your saved design.')}else toast('Nothing saved','No saved design for this scenario yet.')}
+function resetDesign(){const base=cur&&cur.start?{nodes:cur.start.nodes,edges:cur.start.edges}:{nodes:[],edges:[]},dirty=Hist.snap()!==JSON.stringify(base),saved=STORE.get(slot())!=null;
+ const go=()=>{const old=STORE.get(slot());if(old!=null)STORE.set('backup.reset.'+slot(),old);STORE.del(slot());setGraph(base,true);Hist.push();dropDraft();lastRes=null;renderSide()};
+ if(!dirty&&!saved){go();return}
+ askConfirm({title:'Reset this scenario?',body:`The canvas goes back to ${cur&&cur.start?'the starting design':'empty'}, discarding your ${plural(g.nodes.length,'component')}${saved?' and your 💾 saved copy of this scenario':''}. You can undo the canvas change with ${MOD}Z.`,ok:'Reset scenario'},go)}
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 // ---------- import (counterpart of exportJSON) ----------
 const IMPORT_LIMITS={bytes:1e6,nodes:300,edges:1000,coord:1e5};
@@ -147,7 +320,7 @@ function importText(text,name='file'){let o;if(text.length>IMPORT_LIMITS.bytes){
  try{o=JSON.parse(text)}catch(e){importError([`${name} is not valid JSON: ${e.message}`]);return false}
  const v=validateDesign(o);if(!v.ok){importError(v.errors);return false}
  if(g.nodes.length&&!confirm(`Replace the ${g.nodes.length} components on the canvas with ${v.graph.nodes.length} from ${name}?`))return false;
- setGraph(v.graph);fitView();lastRes=null;renderSide();const from=v.scenario&&findS(v.scenario);
+ replaceGraph(v.graph);fitView();lastRes=null;renderSide();const from=v.scenario&&findS(v.scenario);
  toast('⬆ Imported',`${v.graph.nodes.length} components, ${v.graph.edges.length} connections${from&&from!=cur?` (exported from “${esc(from.title)}”)`:''}.${v.warnings.length?'<br>'+v.warnings.map(esc).join('<br>'):''}`);return true}
 function importError(errs){modal(`<h1>⬆ Couldn't import that design</h1><p class=mut>Nothing on your canvas was changed.</p><ul class="req importErr">${errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p class=mut style="font-size:12px">Expected shape: <code>{"nodes":[{"id":1,"t":"server","x":100,"y":80}],"edges":[{"a":1,"b":2}]}</code>, as produced by Export JSON.</p>`)}
 function importFile(f){if(!f)return;if(f.size>IMPORT_LIMITS.bytes){importError(['File is larger than 1 MB.']);return}f.text().then(t=>importText(t,f.name))}
@@ -161,8 +334,23 @@ function exportPNG(){if(!isPro()){showPricing('Export PNG');return}if(!g.nodes.l
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>download('sysdraw-design.png',b))};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl))}
 // ---------- modals ----------
-function modal(html,cls){$('#mbox').className='mbox'+(cls?' '+cls:'');$('#mbox').innerHTML=`<button class=x onclick="closeModal()">✕</button>`+html;$('#modal').classList.add('on')}
-function closeModal(){$('#modal').classList.remove('on')}
+function showKbHelp(){const r=(k,d)=>`<tr><th scope=row>${k}</th><td>${d}</td></tr>`,K=t=>`<kbd>${t}</kbd>`;
+ modal(`<h1 id=kbT>Keyboard help</h1><p>Everything on the canvas works without a mouse. Press ${K('Tab')} to move between the Parts list, the canvas and the panels.</p>
+ <h2>Parts list</h2><table class=kbt>${r(K('↑')+' '+K('↓')+' '+K('Home')+' '+K('End'),'Move between parts')}${r(K('Enter'),'Add the part next to the focused part (or in the middle) and focus it')}</table>
+ <h2>Canvas</h2><table class=kbt>${r(K('←')+' '+K('↑')+' '+K('↓')+' '+K('→'),'Focus the nearest part in that direction')}${r(K('Shift')+'+arrows','Move the focused part 10 px')}${r(K('Enter'),'Open the part in the Inspect tab')}${r(K('C'),'Connect mode: arrows or '+K('Tab')+' pick the target, '+K('Enter')+' connects, '+K('Esc')+' cancels')}${r(K('Delete'),'Remove the focused part and its arrows')}${r(K(MOD+'Enter'),'Check design')}${r(K(MOD+'Z')+' / '+K(MOD+'Shift+Z'),'Undo / redo')}</table>
+ <h2>Arrows</h2><p>Open a part in Inspect. Its Connections list has <b>Add connection</b> and a ✕ on every arrow.</p>`,'kbhelp')}
+// ---------- dialogs (W5-2): role=dialog, a name, focus moves in, the app behind is inert (the focus trap), focus returns to the opener ----------
+let modalOpener=null;
+const setInert=on=>document.querySelectorAll('header,main').forEach(e=>{e.inert=on});
+function restoreFocus(o){if(!o)return;if(!document.contains(o)){const n=nodeEl(kbId);if(n)n.focus({preventScroll:true});return}
+ const t=o.closest&&o.closest('.ddm')?document.querySelector('.dd>button'):o;t.focus({preventScroll:true})}
+function modal(html,cls){const m=$('#mbox'),was=$('#modal').classList.contains('on');if(!was){const a=document.activeElement;modalOpener=a&&a!==document.body?a:null}
+ m.className='mbox'+(cls?' '+cls:'');m.innerHTML=`<button type=button class=x aria-label="Close dialog" onclick="closeModal()">✕</button>`+html;
+ const h=m.querySelector('h1,h2');m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+ if(h){h.id=h.id||'mT';h.tabIndex=-1;m.setAttribute('aria-labelledby',h.id);m.removeAttribute('aria-label')}else{m.removeAttribute('aria-labelledby');m.setAttribute('aria-label','Dialog')}
+ $('#modal').classList.add('on');setInert(true);m.scrollTop=0;(h||m.querySelector('.x')).focus({preventScroll:true})}
+function closeModal(){const was=$('#modal').classList.contains('on');$('#modal').classList.remove('on');const m=$('#mbox');['role','aria-modal','aria-labelledby','aria-label'].forEach(a=>m.removeAttribute(a));
+ if(typeof Reader!='undefined'&&Reader.open)return;setInert(false);if(was){const o=modalOpener;modalOpener=null;restoreFocus(o)}}
 $('#modal').onmousedown=e=>{if(e.target.id=='modal')closeModal()};
 
 
@@ -210,20 +398,26 @@ function saveCustom(){const v=n=>[...document.querySelectorAll(`input[name=${n}]
  const s={id:'c'+Date.now(),custom:true,track:typeof curTrack!=='undefined'?curTrack:'backend',tier:'Custom',type:'build',title,brief:$('#cBrief').value,reqs:$('#cReqs').value.split('\n').filter(Boolean),required:v('req'),forbidden:v('forb').map(t=>[t,'']),rules:curTrack==='frontend'?['fEntry','conn']:['entry','conn'],stats:{},model:$('#cModel').value};
  P.custom.push(s);saveP();checkAch();openScenario(s.id)}
 // ---------- wiring ----------
-$('#chk').onclick=doCheck;$('#hint').onclick=hintBtn;$('#sim').onclick=toggleSim;$('#btnMap').onclick=showCampaign;$('#btnDaily').onclick=startDaily;$('#btnLearn').onclick=showLearn;$('#chip').onclick=showProfile;$('#goPro').onclick=()=>showPricing();
+$('#esAdd').onclick=e=>{const n=addFirstPart();if(e.detail===0&&n)focusNode(n.id)};$('#chk').onclick=doCheck;$('#hint').onclick=hintBtn;$('#sim').onclick=toggleSim;$('#btnMap').onclick=showCampaign;$('#btnDaily').onclick=startDaily;$('#btnLearn').onclick=showLearn;$('#chip').onclick=showProfile;$('#chip').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();showProfile()}};$('#goPro').onclick=()=>showPricing();
  document.querySelectorAll('#trackSw [data-track]').forEach(b=>b.onclick=()=>setTrack(b.dataset.track));
-$('#sv').onclick=saveDesign;$('#ld').onclick=loadDesign;$('#exj').onclick=exportJSON;$('#imj').onclick=()=>$('#impFile').click();$('#exp').onclick=exportPNG;$('#rst').onclick=resetDesign;$('#clr').onclick=()=>setGraph();$('#cust').onclick=showCustom;$('#tour').onclick=()=>{Onboarding.start(true)};
-document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{e.stopPropagation();b.parentNode.classList.toggle('open')});document.addEventListener('click',()=>document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open')));
+$('#kbh').onclick=showKbHelp;$('#sv').onclick=saveDesign;$('#ld').onclick=loadDesign;$('#exj').onclick=exportJSON;$('#imj').onclick=()=>$('#impFile').click();$('#exp').onclick=exportPNG;$('#rst').onclick=resetDesign;$('#clr').onclick=clearCanvas;$('#cust').onclick=showCustom;$('#tour').onclick=()=>{Onboarding.start(true)};
+document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentNode,was=d.classList.contains('open');document.querySelectorAll('.dd').forEach(x=>x.classList.remove('open'));if(!was)d.classList.add('open');placeMenu(d)});document.addEventListener('click',()=>document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open')));
+addEventListener('resize',()=>document.querySelectorAll('.dd.open').forEach(placeMenu));
+// W: the header wraps on phones and tablets, so a right-aligned menu can fall off the left edge. Nudge it fully on screen and cap its height.
+function placeMenu(d){const m=d.querySelector('.ddm');if(!m)return;m.style.cssText='';if(!d.classList.contains('open'))return;const pad=8,vw=document.documentElement.clientWidth,r=m.getBoundingClientRect();let dx=0;if(r.left<pad)dx=pad-r.left;else if(r.right>vw-pad)dx=vw-pad-r.right;
+ if(dx){m.style.right='auto';m.style.left=(m.offsetLeft+dx)+'px'}const r2=m.getBoundingClientRect(),room=innerHeight-r2.top-pad;if(r2.height>room){m.style.maxHeight=Math.max(120,room)+'px';m.style.overflowY='auto'}}
 // checkout return: ?license=KEY
 const qp=CONFIG.PRO_ENABLED&&new URLSearchParams(location.search).get(CONFIG.PAYMENT.redirectParam);if(qp)activateLicense(qp).then(ok=>{toast(ok?'💎 Pro unlocked':'License problem',ok?'Thanks for your purchase!':'The license in the link was not valid.');updateHeader()});
 // ---------- boot ----------
 window.SysDraw={get graph(){return g},get pan(){return pan},get profile(){return P},get track(){return curTrack},setTrack,openScenario,addNode,connect,check:doCheck,validateDesign,importText,activateLicense,errors,showLearn,showCampaign};
 applyTrack();updateHeader();
+if(P.lastDay&&dayDiff(P.lastDay,today())==1&&STORE.get('ui.d2')!=today()){STORE.set('ui.d2',today());track('day2_return',{streak:P.streak})}
 const H0=location.hash;
 if(H0=='#selftest')runSelfTest();
-else if(H0.startsWith('#show=')){document.body.classList.add('nofx');const w=H0.slice(6);if(['demo','campaign','pricing','profile'].includes(w))seedDemo();if(w=='campaign')showCampaign();if(w=='pricing')showPricing('Advanced & Expert scenarios');if(w=='profile')showProfile();if(w=='frontend'||w=='learn'){setTrack('frontend',{keepScenario:true});if(w=='learn')showLearn();else{openScenario('fb1');if(FRONTEND_SOLUTIONS&&FRONTEND_SOLUTIONS.fb1){const sol=FRONTEND_SOLUTIONS.fb1;build(sol.nodes,sol.edges)}}}}
-else if(!P.solves&&!STORE.get('seen')){STORE.set('seen',1);openScenario('b1');const skipLand=new URLSearchParams(location.search).get('app')==='1'||/^(#show=|#selftest)/.test(location.hash||'');if(skipLand)Onboarding.start();else window._pendingTour=true}
-else{const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;const first=list[0]&&list[0].id||'b1';openScenario(Object.keys(P.best).length?(list.find(s=>playable(s)&&!(P.best[s.id]||{}).stars)||list[0]).id:first)}
+else if(H0.startsWith('#show=')){document.body.classList.add('nofx');const w=H0.slice(6);if(['demo','campaign','pricing','profile'].includes(w))seedDemo();if(w=='campaign')showCampaign();if(w=='pricing')showPricing('Advanced & Expert scenarios');if(w=='profile')showProfile();if(w=='frontend'||w=='learn'){setTrack('frontend',{keepScenario:true});if(w=='learn')showLearn();else{openScenario('fb1',{quiet:true});if(FRONTEND_SOLUTIONS&&FRONTEND_SOLUTIONS.fb1){const sol=FRONTEND_SOLUTIONS.fb1;build(sol.nodes,sol.edges)}}}}
+else if(!P.solves&&!STORE.get('seen')){STORE.set('seen',1);openScenario('b1',{quiet:true});const skipLand=new URLSearchParams(location.search).get('app')==='1'||/^(#show=|#selftest)/.test(location.hash||'');if(skipLand)Onboarding.start();else window._pendingTour=true}
+else{const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;const first=list[0]&&list[0].id||'b1',last=STORE.get('ui.lastScenario');
+ if(!(last&&list.some(s=>s.id==last&&playable(s))&&openScenario(last,{quiet:true})))openScenario(Object.keys(P.best).length?(list.find(s=>playable(s)&&!(P.best[s.id]||{}).stars)||list[0]).id:first,{quiet:true})}
 // --- dev hooks (screenshots / smoke test) ---
 function build(spec,edges){setGraph({nodes:spec.map(([t,x,y],i)=>({id:i+1,t,x,y})),edges:edges.map(([a,b])=>({a,b}))})}
 function seedDemo(){STORE.clear();P=defProfile();
@@ -249,4 +443,23 @@ function runSelfTest(){const out=[],ok=(c,m)=>out.push((c?'PASS ':'FAIL ')+m);
  ok(!validLicenseFormat('SYSD-AAAA-BBBB-CCCC'),'bad license rejected');
  Promise.resolve().then(()=>{ok(!CONFIG.PRO_ENABLED,'PRO_ENABLED is false');ok(!document.querySelector('#goPro').offsetParent,'Go Pro button hidden');showPricing('x');ok(!$('#modal').classList.contains('on'),'pricing modal suppressed');ok(hintsLeft()==Infinity,'hints unlimited when Pro disabled');ok(SCENARIOS.length>=15,'scenario count '+SCENARIOS.length);
   SCENARIOS.forEach(s=>scenarioRules(s).forEach(x=>{if(!x||!x.test)ok(false,'bad rule in '+s.id)}));
+  ok(STORE.getJSON('st.none',x=>x,'fb')==='fb','storage: missing key → fallback');STORE.set('st.bad','{x');ok(STORE.getJSON('st.bad',x=>x,7)===7&&!!STORE.get('corrupt.st.bad.0'),'storage: corrupt JSON → fallback, raw text quarantined');
+  ok(migrateStorage().to==SCHEMA_VERSION&&STORE.get('schema')==String(SCHEMA_VERSION),'storage: legacy (unversioned) data migrates to schema '+SCHEMA_VERSION);
+  {const n=g.nodes.length;addNode('cache',5,5);ok(Hist.undo()&&g.nodes.length==n,'undo removes the node just added');ok(Hist.redo()&&g.nodes.length==n+1,'redo puts it back')}
+  {const mk=(oks,stars,capped)=>({rs:oks.map(o=>({ok:o,label:'x'})),stars,capped});
+   ok(scoreLine(mk([1,1,1],3,null))=='All 3 checks pass.','score line: 3★ says all checks pass');
+   ok(/^2 of 3 checks pass\. Fix the rest for 3★\.$/.test(scoreLine(mk([1,1,0],1,null))),'score line: partial credit is called partial');
+   ok(/^Pass 2 more checks to earn your first star\.$/.test(scoreLine(mk([1,0,0,0,0],0,null))),'score line: 0★ names the next target');
+   document.getElementById('toasts').innerHTML='';for(let i=0;i<5;i++)toast('t'+i,'x');ok(document.querySelectorAll('#toasts .toast').length==2,'toast cap: 2 on screen');document.getElementById('toasts').innerHTML='';
+   ok(scenarioRules(findS('b1')).every(r=>grade(findS('b1'),g).rs.some(x=>x.label==r.label)),'checklist rows are the graded rules');
+   ok(!RL.replica.test({nodes:[{id:1,t:'server'},{id:2,t:'replica'}],edges:[{a:1,b:2}]})&&RL.replica.test({nodes:[{id:1,t:'sql'},{id:2,t:'replica'}],edges:[{a:1,b:2}]}),'replica check needs DB → Replica')}
+  {const dd=new Date(),loc=`${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,'0')}-${String(dd.getDate()).padStart(2,'0')}`;ok(today()==loc,'daily/streak use the local date ('+loc+')');
+   const dsc=dailyScenario();ok(!dsc||playable(dsc),'daily is a playable scenario');ok(dailyScenario().id==dsc.id,'daily is stable within a day')}
+  {setGraph();const a=addNode('server',30,30),b=addNode('server',300,30),c=addNode('sql',300,200);ok(nodeLabel(a)=='Web/App Server 1'&&nodeLabel(c)=='SQL DB','keyboard: repeated part types get numbered names');
+   ok(neighbor(a.id,'R')==b.id&&neighbor(b.id,'D')==c.id&&neighbor(a.id,'L')==null,'keyboard: arrows pick the nearest part in that direction');
+   const n=g.nodes.length;kbId=a.id;const d=addPartKb('cache');ok(g.nodes.length==n+1&&g.nodes.filter(m=>Math.abs(m.x-d.x)<W&&Math.abs(m.y-d.y)<H).length==1,'keyboard: Enter-add places a part without overlap');
+   inspectId=a.id;ok(/Connections of Web\/App Server 1/.test(connsHTML())&&/<select id=acSel>/.test(connsHTML()),'inspect: Connections list and Add connection are built for the inspected part');inspectId=null;kbId=null;showKbHelp();ok($('#mbox').getAttribute('role')=='dialog'&&$('#mbox').getAttribute('aria-labelledby')=='kbT'&&document.querySelector('main').inert,'dialog: role, name and inert background');closeModal();ok(!document.querySelector('main').inert&&!$('#mbox').getAttribute('role'),'dialog: closing restores the app');setGraph()}
+  {setGraph();const wasActive=Onboarding.active;Onboarding.active=false;syncEmpty();ok(!$('#emptyState').hidden&&$('#esAdd').textContent.startsWith('Add '),'empty canvas shows the empty-state card');addFirstPart();ok($('#emptyState').hidden&&g.nodes.length==1,'adding the first part hides the card');Onboarding.active=wasActive}
+  {setDrawer('pal');ok(document.body.getAttribute('data-drawer')=='pal'&&$('#btnParts').getAttribute('aria-expanded')=='true','drawer: setDrawer opens the parts drawer');setDrawer('');ok(!document.body.hasAttribute('data-drawer'),'drawer: setDrawer("") closes it');
+   setGraph();const a=addPart('client'),c=addPart('server');ok(Math.abs(a.x-c.x)>=W||Math.abs(a.y-c.y)>=H,'addPart: two tap-added parts do not overlap')}
   ok(errors.length==0,'no JS errors '+errors.join('|'));const pre=document.createElement('pre');pre.id='selftest';pre.textContent=out.join('\n');document.body.append(pre);document.title=out.some(l=>l.startsWith('FAIL'))?'SELFTEST FAIL':'SELFTEST PASS'})}

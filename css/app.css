@@ -5,7 +5,7 @@
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23D9BC8A' stroke-width='1.2' opacity='.55'%3E%3Cpath d='M0 14C60 6 90 26 150 16S220 8 240 14'/%3E%3Cpath d='M0 40C40 32 100 50 160 40S210 30 240 40'/%3E%3Cpath d='M0 66C70 58 110 78 170 66S220 60 240 66'/%3E%3Cpath d='M0 92C50 86 90 102 150 92S215 84 240 92'/%3E%3Cpath d='M0 112C60 106 120 118 180 110S228 108 240 112'/%3E%3Cellipse cx='186' cy='52' rx='14' ry='4'/%3E%3Cellipse cx='186' cy='52' rx='7' ry='2'/%3E%3C/g%3E%3C/svg%3E");
  --waves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M0 30C20 10 40 50 60 30S100 10 120 30' fill='none' stroke='%232343D8' stroke-width='2.5' opacity='.22'/%3E%3C/svg%3E");
  --grid:linear-gradient(#2343D8 1.5px,transparent 1.5px) 0 0/18px 18px,linear-gradient(90deg,#2343D8 1.5px,transparent 1.5px) 0 0/18px 18px}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;height:100vh;overflow:hidden}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 a{color:var(--cobalt)}
 header{display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(--brown);border-bottom:3px solid var(--ink);min-width:0;color:#fff}
 .logo{font-weight:900;font-size:18px;color:#fff;margin-right:6px;letter-spacing:.2px;white-space:nowrap;cursor:pointer}.logo .hex{color:var(--mint)}.logo #proTag{color:var(--ink);background:var(--mint);border:2px solid var(--ink);border-radius:6px;font-size:11px;padding:0 5px}
@@ -35,6 +35,8 @@ svg#cv{width:100%;height:100%;display:block}
 .edge{stroke:var(--ink);stroke-width:2.5;fill:none;marker-end:url(#ar);pointer-events:none}.edge.sel{stroke:var(--terra);stroke-width:4}.edge.pending{stroke:var(--cobalt);stroke-dasharray:7 5;pointer-events:none}
 .ehit{stroke:transparent;stroke-width:16;fill:none;cursor:pointer}.ehit:hover+.edge,.edge:hover{stroke:var(--cobalt)}#ar path{fill:var(--ink)}#wrap.panning{cursor:grabbing}
 .dot{fill:var(--mint);stroke:var(--ink);stroke-width:2}
+#cvbar{position:absolute;top:10px;left:10px;z-index:3;display:flex;align-items:center;gap:6px}#cvbar .tb{padding:3px 10px;font-size:12.5px}#cvbar [hidden]{display:none!important}@media (max-width:480px){#cvbar .tx{display:none}#cvbar .tb{padding:6px 9px!important}}#delSel{background:#ffe3e0}#insDel{background:#ffe3e0}#cvbar .tb:disabled{opacity:.55;cursor:default;box-shadow:none}.mbox.confirm{max-width:440px}.cfrow{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+#asv{font-size:12px;color:var(--ink);background:var(--wood);border:var(--bw) solid var(--ink);border-radius:14px;padding:2px 10px;pointer-events:none}#asv:empty{display:none}
 .tip{position:absolute;bottom:8px;left:10px;right:10px;width:max-content;max-width:calc(100% - 20px);font-size:12px;color:var(--ink);background:var(--wood);border:var(--bw) solid var(--ink);border-radius:14px;padding:3px 12px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .banner{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--salmon);border:var(--bw) solid var(--ink);color:var(--ink);font-weight:700;padding:6px 14px;border-radius:20px;font-size:12.5px;display:none;box-shadow:var(--sh)}
 #side{width:var(--side-w);background:var(--panel);border-right:3px solid var(--ink);display:flex;flex-direction:column;font-size:14px;line-height:1.55;flex:none}
@@ -105,8 +107,26 @@ body.track-frontend{--pal-w:240px}
 @media (max-width:1024px){:root{--side-w:300px;--pal-w:200px}body.track-frontend{--pal-w:208px}
  header{flex-wrap:wrap;gap:5px;padding:6px 8px}.sp{display:none}#chk{margin-left:auto}
  header button{padding:4px 8px}#scTitle{max-width:120px}.xpbar{width:64px}#chip{padding:3px 8px 3px 4px}}
-@media (max-width:768px){:root{--side-w:240px;--pal-w:176px}body.track-frontend{--pal-w:184px}
- #scTitle{display:none}.xpbar{width:48px}#xpTxt{display:none}.tip{display:none}}
+@media (max-width:900px){
+ #scTitle{display:none}.xpbar{width:48px}#xpTxt{display:none}.tip{display:none}
+ /* W1-4: canvas-first. The side panel and the palette are drawers over a full-width canvas. */
+ main{position:relative;overflow:hidden}
+ #wrap{width:100%}
+ #side,#pal{position:absolute;top:0;bottom:0;z-index:20;width:min(340px,84vw);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+ #side{left:0;transform:translateX(-102%);box-shadow:6px 0 0 #1114}
+ #pal{right:0;transform:translateX(102%);box-shadow:-6px 0 0 #1114}
+ body[data-drawer=side] #side,body[data-drawer=pal] #pal{transform:none;visibility:visible;transition-delay:0s}
+ #scrim{position:absolute;inset:0;z-index:15;background:#3a2f2459;opacity:0;pointer-events:none;transition:opacity .2s}
+ body[data-drawer] #scrim{opacity:1;pointer-events:auto}
+ #cvbar .nar{display:inline-flex}
+ #side .dhead,#pal .dhead{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--brown);color:#fff;border-bottom:3px solid var(--ink);flex:none}.dhead b{font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+ .dhead button{padding:3px 10px;font-size:12.5px}
+ #pal .dhead{margin:-8px -10px 6px;position:sticky;top:-8px;z-index:2}
+ #cvbar{flex-wrap:wrap;right:10px}#cvbar .tb{padding:6px 12px}
+ #toasts{left:0;right:0;bottom:14px}.toast{pointer-events:auto}
+ .banner{top:56px;max-width:calc(100% - 20px);text-align:center}
+}
+.nar,.dhead{display:none}
 .mbox.guide{padding:0 0 26px;font-size:15px;line-height:1.6}
 /* ───── study guide (Learn modal + reading panel): light, flat-geometric, wood + tile ───── */
 .ghero{display:flex;align-items:flex-end;gap:18px;background:var(--brown);color:#fff;padding:26px 30px 0;border-bottom:3px solid var(--ink);border-radius:19px 19px 0 0;overflow:hidden}
@@ -224,3 +244,45 @@ body.reading #toasts{z-index:75}
 .rdmini{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:22px 22px 16px;box-shadow:6px 6px 0 var(--ink)}.rdmini p{font-size:18px;line-height:1.55}.rdml0{font-weight:700}
 .rdminisoon{font-size:15px!important;color:var(--mut);border-top:1.5px dashed #ccc;padding-top:10px}
 .rdsnip{container-type:inline-size}.rdsnip pre{background:#111;color:#f4f1ea;border-radius:12px;padding:14px;overflow:auto;font-size:13.5px;font-size:min(13.5px,calc((100cqw - 30px) / 36.6));line-height:1.5}.rdsnip p{font-size:15px;color:var(--mut)}
+
+/* W1-6: requirements checklist */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.rule.todo{border-left-color:var(--mut)}.rule.todo>span{opacity:.75}
+.checklist{margin:2px 0 6px}#chkNote{margin:6px 0 0;font-size:12.5px}.stale{margin:6px 0 0;font-size:12.5px;font-weight:600;color:var(--hint)}
+#sideBody .res+.checklist{margin-top:4px}
+details.notes{margin:12px 0 2px}details.notes summary{cursor:pointer;font-weight:800;font-size:13px}details.notes ul.req{margin-top:6px}
+
+/* W1-10: empty canvas card */
+.empty-state{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;max-width:min(340px,calc(100% - 40px));text-align:center;background:#fff;border:var(--bw) solid var(--ink);border-radius:16px;box-shadow:var(--sh);padding:16px 20px;pointer-events:none}
+.empty-state[hidden],.tip[hidden]{display:none}.empty-state p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--ink)}.empty-state button{pointer-events:auto}
+
+/* W1-5: one pointer model for mouse, touch and pen */
+#wrap,#cv{touch-action:none}.pi{touch-action:manipulation}
+.porthit{fill:#0000;cursor:crosshair}.port{pointer-events:none}.porthit:hover+.port{fill:var(--mint)}
+@media (pointer:coarse){.porthit{r:22px}.ehit{stroke-width:28px}}
+.node.armed rect{stroke:var(--cobalt);stroke-width:3.5}.node.armed .port{fill:var(--mint);stroke-width:3;r:9px}
+#armNote{font-size:12.5px;font-weight:700;color:#fff;background:var(--cobalt);border:var(--bw) solid var(--ink);border-radius:14px;padding:2px 10px;pointer-events:none}#armNote[hidden]{display:none}
+
+/* W5-1 keyboard canvas */
+.pi{width:100%;text-align:left;font-family:inherit;color:var(--ink)}
+.node:focus{outline:none}.node:focus-visible rect{stroke:var(--cobalt);stroke-width:5;filter:drop-shadow(3px 3px 0 #2343D8) drop-shadow(0 0 7px #2343D8)}
+.conns{list-style:none;padding:0;margin:6px 0}.conns li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 0;border-bottom:1px dashed #0002}.cx{min-width:32px;padding:2px 8px}
+.addconn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.addconn label{width:100%;font-weight:700;font-size:13px}.addconn select{flex:1;min-width:0;padding:4px 6px;font:inherit;font-size:13px;border:var(--bw) solid var(--ink);border-radius:8px;background:#fff}
+#cnH:focus{outline:none}
+.mbox.kbhelp{max-width:560px}.kbt{border-collapse:collapse;width:100%;margin:4px 0 10px}.kbt th{text-align:left;white-space:nowrap;padding:4px 14px 4px 0;vertical-align:top;font-weight:600}.kbt td{padding:4px 0}.kbt tr+tr{border-top:1px dashed #0002}
+kbd{font-weight:600;font-size:12px;font-family:inherit;border:1.5px solid var(--ink);border-bottom-width:3px;border-radius:6px;padding:2px 6px;background:#fff}
+
+/* W5-2 dialogs */
+.mbox [tabindex="-1"]:focus{outline:none}
+
+/* W5-4 targets: nothing under 24 px; header, track switch, toolbar and menu rows are 32 px */
+header button,header .logo,header .seg button,#chip,.ddm button,#cvbar .tb,.dclose,.cx,.addconn select,.addconn button,#coach button{min-height:32px}
+.logo{display:inline-flex;align-items:center;gap:5px}.seg{padding:1px}
+#chip:focus-visible,.logo:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+
+/* W5-3 reduced motion: no animation or transition anywhere (coach ring, toasts, XP pop, drawers, hovers); confetti() also checks the preference */
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ body *,body *::before,body *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+body.rdload,body.rdload *{cursor:progress}

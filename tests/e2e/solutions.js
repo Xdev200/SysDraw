@@ -19,5 +19,10 @@ module.exports={
  a3:[['client','lb','server','server','sql','queue','worker','search','cache'],[[1,2],[2,3],[2,4],[3,5],[4,5],[3,6],[6,7],[7,8],[3,9],[4,9]]],
  a4:[['client','gw','micro','micro','micro','auth','queue','worker','sql','mon'],[[1,2],[2,3],[2,4],[2,5],[2,6],[3,7],[7,8],[3,9],[4,9],[5,9],[10,3]]],
  a5:[['mobile','lb','server','server','queue','worker','nosql','cache','mon'],[[1,2],[2,3],[2,4],[3,5],[4,5],[5,6],[6,7],[3,8],[4,8],[9,3]]],
- a6:[['client','rl','gw','micro','micro','micro','auth','cache','sql','mon'],[[1,2],[2,3],[3,4],[3,5],[3,6],[3,7],[3,8],[7,9],[10,3]]]
+ a6:[['client','rl','gw','micro','micro','micro','auth','cache','sql','mon'],[[1,2],[2,3],[3,4],[3,5],[3,6],[3,7],[3,8],[7,9],[10,3]]],
+ // Expert tier (not live yet): written so the allow-lists and rules are proven solvable before launch.
+ e1:[['client','dns','lb','lb','server','server','cache','cache','sql','replica','cdn','mon'],[[1,2],[2,3],[2,4],[3,5],[4,6],[5,7],[6,8],[5,9],[6,10],[9,10],[1,11],[12,5]]],
+ e2:[['mobile','rl','gw','micro','micro','micro','auth','queue','worker','nosql','cache','mon'],[[1,2],[2,3],[3,4],[3,5],[3,6],[3,7],[4,8],[8,9],[9,10],[5,11],[12,3]]],
+ e3:[['client','lb','rl','server','server','auth','sql','replica','queue','worker','mon'],[[1,2],[2,3],[3,4],[3,5],[4,6],[5,6],[4,7],[5,7],[7,8],[4,9],[9,10],[10,7],[11,4]]],
+ e4:[['client','dns','lb','server','server','cache','sql','lb','server','replica','cdn','mon'],[[1,2],[2,3],[1,3],[3,4],[3,5],[4,6],[5,6],[4,7],[5,7],[2,8],[8,9],[9,10],[7,10],[1,11],[12,3]]],
 };

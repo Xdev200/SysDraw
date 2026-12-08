@@ -7,7 +7,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');const
  for(const u of ['js/app.js','css/app.css','data/concepts.js','data/concepts.json','data/frontend-concepts.js','js/frontend-scenarios.js','js/tracks.js'])t((await get(u)).status==200,'served: '+u);
  const {b,p,errs,dl}=await launch(base);const A=api(p);const cspErr=[];p.on('console',m=>{if(/Content Security Policy/i.test(m.text()))cspErr.push(m.text())});
  await sleep(400);t(await A.ev(()=>Concepts.count()==215&&!!document.querySelector('#pal .pi')),'app boots over http with 215 concepts');
- await A.ev(()=>document.querySelector('#clr').click());await A.dragPalette('client',450,250);await A.dragPalette('server',750,250);await A.dragPalette('sql',1000,250);
+ await A.clear();await A.dragPalette('client',450,250);await A.dragPalette('server',750,250);await A.dragPalette('sql',1000,250);
  const [c,s,d]=(await A.graph()).nodes.map(n=>n.id);await A.connectNodes(c,s);await A.connectNodes(s,d);await A.click('#chk');
  t(await A.ev(()=>lastRes.stars)==3,'drag, connect and Check work over http (b1 3★)');
  await A.click('#hint');await A.clickNode(s);t(await A.ev(()=>!!document.querySelector('#sideBody .concept')),'inline onclick handlers + concept card work under CSP');
