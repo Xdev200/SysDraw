@@ -101,7 +101,7 @@ const visibleAch=()=>ACH.filter(a=>!a[5]||a[5]());
 function checkAch(ctx){const won=[];visibleAch().forEach(([id,ic,name,desc,f])=>{if(!P.ach[id]&&f(ctx)){P.ach[id]=today();saveP();won.push([ic,name,desc])}});
   if(won.length==1)toast(`${won[0][0]} Achievement unlocked`,`<b>${won[0][1]}</b><br>${won[0][2]}`,'ach');
   else if(won.length>1)toast(`🏅 ${won.length} achievements unlocked`,won.map(([ic,name,desc])=>`${ic} <b>${name}</b>: ${desc}`).join('<br>'),'ach')}
-function bump(k,n=1){P[k]+=n;saveP();checkAch()}
+function bump(k,n=1){P[k]+=n;saveP();checkAch();if(P[k]===n&&typeof track=='function'){if(k=='placed')track('first_node');else if(k=='wires')track('first_connection')}}
 // --- access control ---
 const isFreeScenario=s=>s.custom||CONFIG.FREE.tiers.includes(s.tier)||CONFIG.FREE.extraScenarioIds.includes(s.id);
 const isPro=()=>!CONFIG.PRO_ENABLED||P.pro;
@@ -131,7 +131,7 @@ function spendHint(){if(isPro()){P.totalHints++;saveP();return true}if(hintsLeft
 function award(s,res,noHints){const prev=P.best[s.id]||{stars:0,xp:0},base=s.custom?80:TIER_XP[s.tier];
   let xp=Math.round(base*res.stars/3)+(res.stars==3?Math.round(base*.25):0)+(noHints&&res.stars>0?30:0);
   const gained=Math.max(0,xp-prev.xp);let bonus=0,isDaily=false;
-  if(res.stars>0){if(!prev.stars)P.solves++;
+  if(res.stars>0){if(!prev.stars){P.solves++;if(P.solves==1&&typeof track=='function')track('first_pass',{id:s.id,stars:res.stars})}
     const d=today();if(P.lastDay!=d){const gap=P.lastDay?dayDiff(P.lastDay,d):null;P.streak=gap===1?P.streak+1:(gap!==null&&gap<0?Math.max(1,P.streak):1);// gap<0: a UTC date written by an older build, or the clock moved back: keep the streak
     P.lastDay=d;P.bestStreak=Math.max(P.bestStreak,P.streak)}
     const ds=dailyScenario();if(ds&&ds.id==s.id&&P.dailyDone!=d){bonus=75;P.dailyDone=d;isDaily=true}}

@@ -12,8 +12,9 @@ const CONFIG={
   // disclosure. Shape: {name, url (https only), blurb}. Empty = nothing renders.
   // Ships empty: add real, signed affiliate programs here only when they exist.
   AFFILIATES:[],
-  // Analytics: set handler to (event, props) => {...} to forward events (see js/analytics.js). null = no-op.
-  ANALYTICS:{handler:null},
+  // Analytics: handler = (event, props) => {...} forwards events to your own code; endpoint = a same-origin path (e.g. '/_a') that receives
+  // each event as a sendBeacon POST. Both null = events stay in SYSDRAW_TRACK_LOG in this tab only (see js/analytics.js).
+  ANALYTICS:{handler:null,endpoint:null},
   CURRENCY:'$',
   PRICING:[
     {id:'monthly', name:'Pro Monthly', price:7.99, per:'/month', note:'Cancel anytime'},
