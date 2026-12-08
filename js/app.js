@@ -230,7 +230,7 @@ function hintBtn(){const s=cur||{rules:['entry','db','mon','conn'],required:[],f
 function hintsHTML(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const rs=scenarioRules(s).filter(x=>revealed.has(x.label));if(!rs.length||lastRes)return'';
  return`<h3>Hints</h3>`+rs.map(x=>`<div class="rule f"><span>💡</span><div>${esc(x.label)}<div class=h>${esc(x.hint)}</div></div></div>`).join('')}
 // ---------- header ----------
-function updateHeader(){const L=levelOf(P.xp);$('#lvlRing').style.setProperty('--p',(L.pct*100)+'%');$('#lvlNum').textContent=L.i+1;$('#chip').setAttribute('aria-label',`Your profile: level ${L.i+1}, ${L.title}, ${P.xp} XP`);$('#lvlTitle').textContent=L.title;
+function updateHeader(){const L=levelOf(P.xp);$('#lvlRing').style.setProperty('--p',(L.pct*100)+'%');$('#lvlNum').textContent=L.i+1;$('#lvlTitle').textContent=L.title;
  $('#xpTxt').textContent=`${P.xp} XP`+(L.next?` / ${L.next}`:'');$('#xpFill').style.width=(L.pct*100)+'%';$('#streak').textContent=`🔥 ${P.streak}`;
  $('#scTitle').innerHTML=cur?`<b>${esc(cur.title)}</b> · ${cur.tier}`:'Free build';
  const hl=hintsLeft();$('#hintLeft').textContent=hl==Infinity?'∞':hl;$('#goPro').style.display=isPro()?'none':'';$('#proTag').style.display=CONFIG.PRO_ENABLED&&P.pro?'':'none';
