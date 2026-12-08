@@ -30,6 +30,8 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
   t(await A.ev(()=>window.__csp.length)==0&&cs.length==0,'no CSP violations or page errors (script injection is same-origin)');
   await p.close()}
  // ---- the landing page ----
+ // a first-time visitor: the ?app=1 visit above marked this browser as having entered the app (Day 8), so start from empty storage
+ {const q=await b.newPage();await q.goto(BASE);await q.evaluate(()=>localStorage.clear());await q.close()}
  {const {p,reqs}=await open(BASE);const A=api(p);
   t(has(reqs,/stories\.js/)==0&&has(reqs,/snippets\.js/)==0,'the landing page does not request stories.js or snippets.js');
   t(await A.ev(()=>Stories.count())==200&&await A.ev(()=>/200/.test(document.querySelector('#landing').textContent)),'the landing page still shows the story count (200) from the index');
