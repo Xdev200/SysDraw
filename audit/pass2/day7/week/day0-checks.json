@@ -1,0 +1,282 @@
+{
+ "label": "day0",
+ "selftest": {
+  "pass": 24,
+  "fail": 0
+ },
+ "axe": {
+  "landing": {
+   "violations": 2,
+   "nodes": 20,
+   "seriousNodes": 5,
+   "rules": [
+    "color-contrast:serious:5",
+    "region:moderate:15"
+   ]
+  },
+  "appFirst": {
+   "violations": 2,
+   "nodes": 2,
+   "seriousNodes": 1,
+   "rules": [
+    "page-has-heading-one:moderate:1",
+    "scrollable-region-focusable:serious:1"
+   ]
+  },
+  "emptyCanvas": {
+   "violations": 2,
+   "nodes": 2,
+   "seriousNodes": 1,
+   "rules": [
+    "page-has-heading-one:moderate:1",
+    "scrollable-region-focusable:serious:1"
+   ]
+  },
+  "checkResult": {
+   "violations": 3,
+   "nodes": 3,
+   "seriousNodes": 1,
+   "rules": [
+    "page-has-heading-one:moderate:1",
+    "region:moderate:1",
+    "scrollable-region-focusable:serious:1"
+   ]
+  },
+  "campaign": {
+   "violations": 4,
+   "nodes": 93,
+   "seriousNodes": 14,
+   "rules": [
+    "color-contrast:serious:13",
+    "heading-order:moderate:1",
+    "region:moderate:78",
+    "scrollable-region-focusable:serious:1"
+   ]
+  },
+  "learn": {
+   "violations": 2,
+   "nodes": 3,
+   "seriousNodes": 1,
+   "rules": [
+    "region:moderate:2",
+    "scrollable-region-focusable:serious:1"
+   ]
+  },
+  "reader": {
+   "violations": 2,
+   "nodes": 2,
+   "seriousNodes": 1,
+   "rules": [
+    "landmark-unique:moderate:1",
+    "scrollable-region-focusable:serious:1"
+   ]
+  },
+  "profile": {
+   "violations": 4,
+   "nodes": 45,
+   "seriousNodes": 37,
+   "rules": [
+    "color-contrast:serious:36",
+    "heading-order:moderate:1",
+    "region:moderate:7",
+    "scrollable-region-focusable:serious:1"
+   ]
+  },
+  "inspect": {
+   "violations": 2,
+   "nodes": 2,
+   "seriousNodes": 1,
+   "rules": [
+    "page-has-heading-one:moderate:1",
+    "scrollable-region-focusable:serious:1"
+   ]
+  }
+ },
+ "grading": {
+  "scenarios": 39,
+  "ks3": 34,
+  "ksLe1": 2,
+  "ksMaxStars": 3,
+  "b1": [
+   67,
+   1
+  ],
+  "refN": 24,
+  "ref3": 24,
+  "affiliates": 2,
+  "placeholderAffiliate": 1
+ },
+ "layout": {
+  "375": {
+   "emptyCanvas": {
+    "wrapW": 0,
+    "wrapH": 655,
+    "vw": 417,
+    "docScrollW": 417,
+    "headerH": 157
+   },
+   "b1Checked": {
+    "wrapW": 0,
+    "stars": 3,
+    "docScrollW": 417
+   }
+  },
+  "768": {
+   "emptyCanvas": {
+    "wrapW": 352,
+    "wrapH": 933,
+    "vw": 768,
+    "docScrollW": 768,
+    "headerH": 91
+   },
+   "b1Checked": {
+    "wrapW": 352,
+    "stars": 3,
+    "docScrollW": 768
+   }
+  },
+  "1440": {
+   "emptyCanvas": {
+    "wrapW": 868,
+    "wrapH": 841,
+    "vw": 1440,
+    "docScrollW": 1440,
+    "headerH": 59
+   },
+   "b1Checked": {
+    "wrapW": 868,
+    "stars": 3,
+    "docScrollW": 1440
+   }
+  }
+ },
+ "kb": {
+  "steps": [
+   "FAIL Tab reaches a palette item"
+  ],
+  "mouseEvents": 0,
+  "stars": null,
+  "nodes": 0,
+  "edges": 0,
+  "stepsOk": 0
+ },
+ "payload": {
+  "compressed": {
+   "landing": {
+    "requests": 24,
+    "encodedKB": 353.6,
+    "byKind": {
+     "doc": {
+      "n": 1,
+      "enc": 1369
+     },
+     "css": {
+      "n": 2,
+      "enc": 10527
+     },
+     "js": {
+      "n": 17,
+      "enc": 69191
+     },
+     "data": {
+      "n": 2,
+      "enc": 50869
+     },
+     "stories/snippets": {
+      "n": 2,
+      "enc": 230176
+     }
+    },
+    "storiesRequested": true,
+    "lcpMs": 1872
+   },
+   "app": {
+    "requests": 24,
+    "encodedKB": 353.6,
+    "byKind": {
+     "doc": {
+      "n": 1,
+      "enc": 1369
+     },
+     "css": {
+      "n": 2,
+      "enc": 10527
+     },
+     "js": {
+      "n": 17,
+      "enc": 69191
+     },
+     "data": {
+      "n": 2,
+      "enc": 50869
+     },
+     "stories/snippets": {
+      "n": 2,
+      "enc": 230176
+     }
+    },
+    "storiesRequested": true,
+    "lcpMs": 1820
+   }
+  },
+  "plain": {
+   "landing": {
+    "requests": 24,
+    "encodedKB": 1287.5,
+    "byKind": {
+     "doc": {
+      "n": 1,
+      "enc": 4322
+     },
+     "css": {
+      "n": 2,
+      "enc": 49700
+     },
+     "js": {
+      "n": 17,
+      "enc": 217499
+     },
+     "data": {
+      "n": 2,
+      "enc": 200561
+     },
+     "stories/snippets": {
+      "n": 2,
+      "enc": 846344
+     }
+    },
+    "storiesRequested": true,
+    "lcpMs": 120
+   },
+   "app": {
+    "requests": 24,
+    "encodedKB": 1287.5,
+    "byKind": {
+     "doc": {
+      "n": 1,
+      "enc": 4322
+     },
+     "css": {
+      "n": 2,
+      "enc": 49700
+     },
+     "js": {
+      "n": 17,
+      "enc": 217499
+     },
+     "data": {
+      "n": 2,
+      "enc": 200561
+     },
+     "stories/snippets": {
+      "n": 2,
+      "enc": 846344
+     }
+    },
+    "storiesRequested": true,
+    "lcpMs": 124
+   }
+  }
+ },
+ "errors": []
+}
