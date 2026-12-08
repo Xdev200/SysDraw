@@ -274,3 +274,8 @@ kbd{font-weight:600;font-size:12px;font-family:inherit;border:1.5px solid var(--
 
 /* W5-2 dialogs */
 .mbox [tabindex="-1"]:focus{outline:none}
+
+/* W5-4 targets: nothing under 24 px; header, track switch, toolbar and menu rows are 32 px */
+header button,header .logo,header .seg button,#chip,.ddm button,#cvbar .tb,.dclose,.cx,.addconn select,.addconn button,#coach button{min-height:32px}
+.logo{display:inline-flex;align-items:center;gap:5px}.seg{padding:1px}
+#chip:focus-visible,.logo:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
