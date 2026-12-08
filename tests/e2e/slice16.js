@@ -3,7 +3,7 @@
 // and the topic's own name does not appear in the visible text above the Pause.
 const {launch,api,sleep}=require('./lib');
 (async()=>{const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
- const {b,p,errs}=await launch();const A=api(p);
+ const {b,p,errs}=await launch();const A=api(p);await p.evaluate(()=>Stories.load());
  const ids=await A.ev(()=>Object.keys(SYSDRAW_STORIES.stories));
  t(ids.length===await A.ev(()=>Object.values(SYSDRAW_STORIES.stories).filter(s=>s.format===3).length),'all '+ids.length+' stories are format v3');
  const bad={order:[],hidden:[],frame:[],leak:[],reveal:[]};

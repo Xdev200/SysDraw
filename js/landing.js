@@ -49,9 +49,9 @@ const Landing=(()=>{
   }
 
   function firstStoryId(){
-    const d=window.SYSDRAW_STORIES;if(!d||!d.stories)return null;
-    const ok=id=>d.stories[id]&&typeof Concepts!=='undefined'&&Concepts.get(id);
-    return ok('load-balancer')?'load-balancer':Object.keys(d.stories).find(ok)||null;
+    const d=window.SYSDRAW_STORY_INDEX;if(!d||!d.ids)return null;
+    const ok=id=>typeof Concepts!=='undefined'&&Concepts.get(id);
+    return d.ids.includes('load-balancer')&&ok('load-balancer')?'load-balancer':d.ids.find(ok)||null;
   }
 
   function findChip(id){

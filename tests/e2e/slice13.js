@@ -2,7 +2,7 @@
 const {launch,api,sleep}=require('./lib');
 const PILOTS=['load-balancer','caching','cdn','sharding','message-queue','fsd-01-01','fsd-02-01','fsd-05-07','fsd-04-07','fsd-07-14'];
 (async()=>{const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
- const {b,p,errs}=await launch();const A=api(p);
+ const {b,p,errs}=await launch();const A=api(p);await p.evaluate(()=>Stories.load());
  t(await A.ev(P=>Stories.count()>=10&&P.every(id=>Stories.get(id)&&Concepts.get(id)),PILOTS),'pilot stories load on file:// and map to real concepts');
  t(await A.ev(()=>Object.keys(SYSDRAW_STORIES.stories).every(id=>{const s=Stories.get(id);return Concepts.get(id)&&s.words>=250&&s.words<=400&&s.kyaSeekha.length>=3&&s.check.options[s.check.answer]&&Concepts.get(s.teaser.next)})),'every story maps to a real concept with 250-400 words, a mapping, a valid check and a real teaser target');
  t(await A.ev(P=>P.every(id=>{const s=Stories.get(id);return s.words>=250&&s.words<=400&&s.kyaSeekha.length>=3&&s.check.options[s.check.answer]&&Concepts.get(s.teaser.next)}),PILOTS),'every pilot has 250-400 words, a mapping, a valid quick check and a real teaser target');
