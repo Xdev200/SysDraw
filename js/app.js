@@ -168,7 +168,7 @@ function deleteSelection(){if(!sel||!(sel.n||sel.e))return false;let msg;
  else{const A=N(sel.e.a),B=N(sel.e.b);g.edges=g.edges.filter(z=>z!=sel.e);msg=A&&B?`Connection removed: ${nodeLabel(A)} to ${nodeLabel(B)}.`:'Connection removed.'}
  sel=null;draw();renderSide();touch();announce(msg);return true}
 function syncDel(){const d=$('#delSel');if(!d)return;const has=!!(sel&&(sel.n||sel.e));d.hidden=!has;if(!has)return;
- d.textContent=sel.n?'🗑 Delete part':'🗑 Delete arrow';d.setAttribute('aria-label',sel.n?`Delete ${nodeLabel(sel.n)}`:'Delete the selected arrow')}
+ d.textContent='🗑 Delete';d.setAttribute('aria-label',sel.n?`Delete ${nodeLabel(sel.n)}`:'Delete the selected arrow')}
 $('#delSel').addEventListener('click',deleteSelection);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#insDel'))deleteSelection()});
 function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='inspect');
