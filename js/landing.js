@@ -22,11 +22,16 @@ const Landing=(()=>{
   };
   let state='fix',timer=null,paused=false,built=false,fromStories=false;
 
+  // D8-4: the last view is remembered (ui.view = 'app' | 'home'). A returning user who was last in the app goes straight back to it on reload.
+  // First-time visitors, anyone who went Home from the brand, and #learn= deep links still get the landing.
+  const lastView=()=>{try{return STORE.get('ui.view')}catch(e){return null}};
+  const setView=v=>{try{STORE.set('ui.view',v)}catch(e){}};
+  function remembered(){return lastView()==='app'&&!/^#learn=/.test(location.hash||'')}
   function skip(){
     const q=new URLSearchParams(location.search);
     if(q.get('app')==='1')return true;
     if(/^(#show=|#selftest)/.test(location.hash||''))return true;
-    return false;
+    return remembered();
   }
   function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
@@ -342,7 +347,7 @@ const Landing=(()=>{
   let opened=false;
   function appOpen(from){if(opened||typeof track!='function')return;opened=true;track('app_open',{from})}
   function enter(opts){
-    hide();appOpen('landing');
+    hide();appOpen('landing');setView('app');
     fromStories=false;
     if(opts&&opts.scenario&&typeof openScenario==='function'){
       const ok=openScenario(opts.scenario,{fromLanding:true});
@@ -380,7 +385,7 @@ const Landing=(()=>{
     if(typeof Reader!=='undefined'&&Reader.open)Reader.close();
     if(typeof closeModal==='function')closeModal();
     if(typeof Onboarding!=='undefined'&&Onboarding.active)Onboarding.finish(true);
-    show();
+    setView('home');show();
   }
 
   function boot(){
@@ -394,7 +399,10 @@ const Landing=(()=>{
       if(!tr||skip())return;
       if(root()&&root().classList.contains('on'))openLearn(tr);
     });
-    if(skip()){appOpen('direct');return}
+    if(skip()){
+      const rem=remembered()&&new URLSearchParams(location.search).get('app')!=='1'&&!/^(#show=|#selftest)/.test(location.hash||'');
+      if(new URLSearchParams(location.search).get('app')==='1')setView('app');
+      appOpen(rem?'return':'direct');return}
     show();
     track('landing_view');
     const tr=learnHash();
