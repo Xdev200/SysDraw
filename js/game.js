@@ -1,5 +1,7 @@
 // ---- Gamification, profile, achievements, monetization runtime ----
-const today=()=>new Date().toISOString().slice(0,10);
+// The local calendar date (not UTC): the daily challenge and the streak roll over at the user's own midnight.
+// Dates already stored by older builds were UTC dates; award() tolerates the one-day skew (see the streak line).
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
 const dayDiff=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
 const LEVELS=[[0,'Intern'],[400,'Junior Engineer'],[1200,'Senior Engineer'],[2800,'Staff Engineer'],[5000,'Principal Architect']];
 // Storage namespaces: real progress lives under 'sysdraw.'; test-only hash routes (#show=…, #selftest)
@@ -111,7 +113,18 @@ function progressUnlocked(s){const list=s.custom?[]:scenarioList(s.track||'backe
 const isLive=s=>!!s.custom||tierLive(s.tier);
 const liveScenarios=()=>(typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS).filter(isLive);
 const playable=s=>s.custom||(isLive(s)&&progressUnlocked(s)&&!proLocked(s));
-function dailyScenario(){const pool=(typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS).filter(playable);const d=today();let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;return pool[h%pool.length]}
+// Daily pool = unlocked, unsolved and not the scenario that is open. The pick is stored per local day (STORE 'daily') so opening it,
+// or solving something else, does not change it mid-day; a pick that is no longer playable is re-picked. When the strict pool is empty
+// (a new user who only has b1) the daily falls back to a looser pool and is not stored, so it is re-evaluated once b2 unlocks.
+let _dailyMem=null;
+function dailyScenario(){const all=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS,pool=all.filter(playable),d=today();
+ let st=null;try{const raw=STORE.get('daily');st=raw?JSON.parse(raw):_dailyMem}catch(e){st=_dailyMem}
+ if(st&&st.d===d){const k=pool.find(x=>x.id===st.id);if(k)return k}
+ let c=null;try{c=typeof cur!=='undefined'?cur:null}catch(e){}
+ const solved=x=>((P.best[x.id]||{}).stars||0)>0,strict=pool.filter(x=>!solved(x)&&!(c&&x.id===c.id));
+ let h=0;for(const ch of d)h=(h*31+ch.charCodeAt(0))>>>0;
+ if(strict.length){const k=strict[h%strict.length];_dailyMem={d,id:k.id};STORE.set('daily',JSON.stringify(_dailyMem));return k}
+ const loose=[pool.filter(x=>!solved(x)),pool.filter(x=>!(c&&x.id===c.id)),pool].find(a=>a.length)||pool;return loose[h%loose.length]}
 function hintsLeft(){if(isPro())return Infinity;if(P.hintDay!=today()){P.hintDay=today();P.hintsToday=0;saveP()}return Math.max(0,CONFIG.FREE.hintsPerDay-P.hintsToday)}
 function spendHint(){if(isPro()){P.totalHints++;saveP();return true}if(hintsLeft()<=0)return false;P.hintsToday++;P.totalHints++;saveP();return true}
 // --- awarding ---
@@ -119,7 +132,8 @@ function award(s,res,noHints){const prev=P.best[s.id]||{stars:0,xp:0},base=s.cus
   let xp=Math.round(base*res.stars/3)+(res.stars==3?Math.round(base*.25):0)+(noHints&&res.stars>0?30:0);
   const gained=Math.max(0,xp-prev.xp);let bonus=0,isDaily=false;
   if(res.stars>0){if(!prev.stars)P.solves++;
-    const d=today();if(P.lastDay!=d){P.streak=P.lastDay&&dayDiff(P.lastDay,d)==1?P.streak+1:1;P.lastDay=d;P.bestStreak=Math.max(P.bestStreak,P.streak)}
+    const d=today();if(P.lastDay!=d){const gap=P.lastDay?dayDiff(P.lastDay,d):null;P.streak=gap===1?P.streak+1:(gap!==null&&gap<0?Math.max(1,P.streak):1);// gap<0: a UTC date written by an older build, or the clock moved back: keep the streak
+    P.lastDay=d;P.bestStreak=Math.max(P.bestStreak,P.streak)}
     const ds=dailyScenario();if(ds&&ds.id==s.id&&P.dailyDone!=d){bonus=75;P.dailyDone=d;isDaily=true}}
   const lvBefore=levelOf(P.xp).i;
   P.best[s.id]={stars:Math.max(prev.stars,res.stars),xp:Math.max(prev.xp,xp)};P.xp+=gained+bonus;saveP();
