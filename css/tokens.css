@@ -1,41 +1,41 @@
 /* ───── SysDraw design tokens (Pass 2 · W2-1) ─────
    Loaded before app.css and landing.css. This is the ONLY place colours, shape, type and spacing values are declared.
-   Step 1 (this file): the names and structure of audit/09, holding TODAY's values, so nothing on screen changes.
-   Step 2 (W2-2): change the values in the raw palette block (and re-point --accent*) to the Blueprint palette.
+   Step 1 (W2-1): the names and structure of audit/09.
+   Step 2 (W2-2a, this file now): raw palette values are the Blueprint palette; --accent is the ink variant (see audit/pass2/w2day2/DESIGN.md).
    Layout variables (--side-w, --pal-w) stay in app.css. Do not add component rules here. */
 
-/* 1. Raw palette: today's values. 09 names where 09 has one; "legacy" raws cover colours 09 drops. */
+/* 1. Raw palette: the Blueprint values of audit/09 (W2-2a). "legacy" raws cover colours 09 drops. Ink variants are for text. */
 :root{
-  --c-paper:#EEEBE3;      /* today's --cream (page and panel surface) */
-  --c-paper-2:#F7F4EE;    /* today's --paper (raised surface) */
-  --c-ink:#111;
-  --c-chai:#7A6650;       /* today's --brown (header) */
-  --c-terra:#D9663E;
-  --c-terra-ink:#A8431F;  /* today's --terra-d */
-  --c-turmeric:#E9A08A;   /* today's --salmon (highlight fills) */
-  --c-pass:#44D98A;       /* today's --mint (pass fills) */
-  --c-pass-ink:#1b8a4f;   /* today's --ok (pass text) */
-  --c-fail:#C2410C;       /* today's --bad */
-  --c-mut:#5a5146;
-  --c-rule:#d9d3c4;
-  /* legacy raws (not in 09; W2-2 / W2-4 retire them) */
-  --c-cobalt:#2343D8;
-  --c-text:#1d1a16;
-  --c-wood:#F1DBB5;
-  --c-wood-2:#E8CC9C;
-  --c-hint:#7a4a00;
+  --c-paper:#F4ECD8;      /* page and panel surface */
+  --c-paper-2:#FFFDF7;    /* raised surface */
+  --c-ink:#1F1A17;
+  --c-chai:#6B4226;       /* header */
+  --c-terra:#C4562F;      /* decorative fills and strokes only: white on it is 4.45 */
+  --c-terra-ink:#A8431F;  /* text, links, primary button fill: 5.11 on paper, 6.02 under white */
+  --c-turmeric:#E9A820;   /* highlight fills, with INK text only */
+  --c-pass:#2F7D4F;       /* pass strokes; 5.04 under white */
+  --c-pass-ink:#24613D;   /* pass text: 6.25 on paper */
+  --c-pass-fill:#94CDA5;  /* light pass fill that carries ink text (09 has none: see DESIGN.md D2) */
+  --c-fail:#B3261E;       /* 5.55 on paper */
+  --c-mut:#5A5146;
+  --c-rule:#D9CDB0;
+  /* legacy raws (not in 09; W2-4 retires them) */
+  --c-text:#1F1A17;
+  --c-wood:#EADFC4;
+  --c-wood-2:#E2D4AE;
+  --c-hint:#6B4226;
 }
 
 /* 2. Semantic layer: components should use ONLY these (or the aliases below until W2-4). */
 :root{
   --surface:var(--c-paper); --surface-raised:var(--c-paper-2); --surface-sunk:var(--c-wood); --surface-sunk-2:var(--c-wood-2); --surface-card:#fff;
   --text:var(--c-text); --text-mut:var(--c-mut); --text-on-accent:#fff; --text-hint:var(--c-hint);
-  --accent:var(--c-cobalt); --accent-fill:var(--c-cobalt); --accent-tint:#DDE3FB;
+  --accent:var(--c-terra-ink); --accent-fill:var(--c-terra); --accent-tint:#F6E0D5;
   --accent-warm:var(--c-terra); --accent-warm-ink:var(--c-terra-ink);
-  --highlight:var(--c-turmeric); --highlight-tint:#FBE3DA;
+  --highlight:var(--c-turmeric); --highlight-tint:#FBEFD0;
   --header-bg:var(--c-chai);
-  --ok:var(--c-pass-ink); --ok-fill:var(--c-pass); --ok-tint:#D9F6E6;
-  --bad:var(--c-fail);
+  --ok:var(--c-pass-ink); --ok-fill:var(--c-pass-fill); --ok-tint:#DCEBDD;
+  --bad:var(--c-fail); --bad-tint:#F6DAD6;
   --line:var(--c-ink); --rule:var(--c-rule);
 
   /* canvas (additive: no rule reads these yet) */
@@ -61,9 +61,9 @@
   --dur-fast:.12s; --dur-med:.25s;
 
   /* textures, moved verbatim from app.css. W2-3 limits --grain to the palette. */
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23D9BC8A' stroke-width='1.2' opacity='.55'%3E%3Cpath d='M0 14C60 6 90 26 150 16S220 8 240 14'/%3E%3Cpath d='M0 40C40 32 100 50 160 40S210 30 240 40'/%3E%3Cpath d='M0 66C70 58 110 78 170 66S220 60 240 66'/%3E%3Cpath d='M0 92C50 86 90 102 150 92S215 84 240 92'/%3E%3Cpath d='M0 112C60 106 120 118 180 110S228 108 240 112'/%3E%3Cellipse cx='186' cy='52' rx='14' ry='4'/%3E%3Cellipse cx='186' cy='52' rx='7' ry='2'/%3E%3C/g%3E%3C/svg%3E");
-  --waves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M0 30C20 10 40 50 60 30S100 10 120 30' fill='none' stroke='%232343D8' stroke-width='2.5' opacity='.22'/%3E%3C/svg%3E");
-  --grid:linear-gradient(#2343D8 1.5px,transparent 1.5px) 0 0/18px 18px,linear-gradient(90deg,#2343D8 1.5px,transparent 1.5px) 0 0/18px 18px;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23D9CDB0' stroke-width='1.2' opacity='.55'%3E%3Cpath d='M0 14C60 6 90 26 150 16S220 8 240 14'/%3E%3Cpath d='M0 40C40 32 100 50 160 40S210 30 240 40'/%3E%3Cpath d='M0 66C70 58 110 78 170 66S220 60 240 66'/%3E%3Cpath d='M0 92C50 86 90 102 150 92S215 84 240 92'/%3E%3Cpath d='M0 112C60 106 120 118 180 110S228 108 240 112'/%3E%3Cellipse cx='186' cy='52' rx='14' ry='4'/%3E%3Cellipse cx='186' cy='52' rx='7' ry='2'/%3E%3C/g%3E%3C/svg%3E");
+  --waves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M0 30C20 10 40 50 60 30S100 10 120 30' fill='none' stroke='%231F1A17' stroke-width='2.5' opacity='.22'/%3E%3C/svg%3E");
+  --grid:linear-gradient(#1F1A17 1.5px,transparent 1.5px) 0 0/18px 18px,linear-gradient(90deg,#1F1A17 1.5px,transparent 1.5px) 0 0/18px 18px;
 }
 @media (prefers-reduced-motion:reduce){:root{--dur-fast:0s;--dur-med:0s}}
 
@@ -72,7 +72,7 @@
 :root{
   --ink:var(--c-ink); --txt:var(--text); --mut:var(--text-mut); --cream:var(--surface); --paper:var(--surface-raised);
   --wood:var(--surface-sunk); --wood2:var(--surface-sunk-2); --brown:var(--header-bg);
-  --cobalt:var(--accent-fill); --cobalt-t:var(--accent-tint);
+  --cobalt:var(--accent); --cobalt-t:var(--accent-tint);
   --terra:var(--accent-warm); --terra-d:var(--accent-warm-ink);
   --salmon:var(--highlight); --salmon-t:var(--highlight-tint);
   --mint:var(--ok-fill); --mint-t:var(--ok-tint);
