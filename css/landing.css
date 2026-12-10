@@ -28,7 +28,7 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
 .lchip small{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin-bottom:1px}
 
 .ldemo-card{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:7px 7px 0 var(--ink);overflow:hidden;min-width:0}
-.ldemo-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--grain),var(--wood);border-bottom:3px solid var(--ink)}
+.ldemo-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--wood);border-bottom:3px solid var(--ink)}
 .ldemo-live{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;background:var(--mint);color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:2px 9px}
 .ldemo-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--terra-d);border:1.5px solid var(--ink);margin-right:6px;vertical-align:1px;animation:lpulse 1.4s ease-in-out infinite}
 .ldemo-toggle{display:flex;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:3px;gap:3px;box-shadow:2px 2px 0 var(--ink)}
@@ -109,7 +109,7 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
 .lguide{display:flex;flex-direction:column;align-items:flex-start;text-align:left;white-space:normal;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:0 0 18px;box-shadow:4px 4px 0 var(--ink);overflow:hidden;min-width:0}
 .lguide:hover{background:#fff;transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
 .lguide:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
-.lguide-art{width:100%;height:128px;background:var(--grain),var(--wood);border-bottom:3px solid var(--ink);display:grid;place-items:end center;overflow:hidden;padding:8px 8px 0}
+.lguide-art{width:100%;height:128px;background:var(--wood);border-bottom:3px solid var(--ink);display:grid;place-items:end center;overflow:hidden;padding:8px 8px 0}
 .lguide.fe .lguide-art{background:var(--cobalt-t)}
 .lguide-art svg{width:min(260px,100%);height:118px;display:block}
 .lguide .lkicker{margin:14px 16px 8px}
