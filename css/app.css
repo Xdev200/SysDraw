@@ -1,10 +1,10 @@
 /* ───── SysDraw styles. Colours, shape, type and spacing are tokens: see css/tokens.css (loaded first). Layout variables live here. ───── */
 :root{--side-w:340px;--pal-w:232px}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+*{box-sizing:border-box}body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--txt);display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 a{color:var(--cobalt)}
 header{display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(--brown);border-bottom:3px solid var(--ink);min-width:0;color:#fff}
 .logo{font-weight:900;font-size:18px;color:#fff;margin-right:6px;letter-spacing:.2px;white-space:nowrap;cursor:pointer}.logo .hex{color:var(--mint)}.logo #proTag{color:var(--ink);background:var(--mint);border:2px solid var(--ink);border-radius:6px;font-size:11px;padding:0 5px}
-button,select,input,textarea{font:inherit}
+button,select,input,textarea{font:inherit}h1,h2,.logo,.pstat b{font-family:var(--font-display)}.rddiag text{font-family:var(--font-body)}
 button{background:#fff;color:var(--ink);border:var(--bw) solid var(--ink);border-radius:10px;padding:5px 11px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap;transition:transform .12s,box-shadow .12s,background .12s;box-shadow:2px 2px 0 var(--ink)}
 button:hover{background:var(--wood)}button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
 button.pri{background:var(--cobalt);color:#fff}button.pri:hover{background:#8F3818}
@@ -71,7 +71,7 @@ ul.req{margin:0;padding-left:20px}ul.req li{margin:3px 0}ul.req li::marker{color
 .price{font-size:34px;font-weight:900;margin:6px 0 0;color:var(--ink)}.price small{font-size:13px;color:var(--mut);font-weight:500}.plan button{margin-top:auto}
 .cmp{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:var(--bw) solid var(--ink)}.cmp td,.cmp th{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:left}.cmp th{color:var(--ink);font-weight:800;background:var(--wood)}.cmp td:nth-child(n+2),.cmp th:nth-child(n+2){text-align:center}
 .lic{display:flex;gap:8px;margin-top:8px}
-.lic input,.form input,.form textarea{flex:1;width:100%;background:#fff;border:var(--bw) solid var(--ink);color:var(--txt);border-radius:10px;padding:8px 10px}.lic input{font-family:monospace;letter-spacing:1px}
+.lic input,.form input,.form textarea{flex:1;width:100%;background:#fff;border:var(--bw) solid var(--ink);color:var(--txt);border-radius:10px;padding:8px 10px}.lic input{font-family:var(--font-mono);letter-spacing:1px}
 /* profile */
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.pstat{background:var(--grain),var(--wood);border:var(--bw) solid var(--ink);border-radius:30px 30px 10px 10px;padding:12px 10px;text-align:center;box-shadow:var(--sh)}.pstat b{font-size:22px;display:block;color:var(--ink)}
 .achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.achs .ach{background:#fff;border:var(--bw) solid var(--ink);border-radius:14px;padding:10px;text-align:center;font-size:12px}.achs .ai{font-size:28px}.achs .ach.off .ai{opacity:.45}.achs .ach.off{opacity:1;background:var(--wood);filter:grayscale(1);border-style:dashed}

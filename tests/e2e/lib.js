@@ -13,7 +13,7 @@ function workspaceUrl(url){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function launch(url=APP,opts={}){
  if(!opts.landing)url=workspaceUrl(url);
- const b=await puppeteer.launch({executablePath:CHROME,headless:'new',args:['--no-sandbox'],defaultViewport:{width:1440,height:900},userDataDir:opts.udd});
+ const b=await puppeteer.launch({executablePath:CHROME,headless:'new',args:['--no-sandbox','--allow-file-access-from-files'],defaultViewport:{width:1440,height:900},userDataDir:opts.udd});
  const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push('pageerror: '+e.message));p.on('console',m=>{if(m.type()=='error')errs.push('console: '+m.text())});
  const dl=opts.dl||'/tmp/sd-dl';fs.rmSync(dl,{recursive:true,force:true});fs.mkdirSync(dl,{recursive:true});
  const cdp=await p.createCDPSession();await cdp.send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:dl}).catch(()=>cdp.send('Page.setDownloadBehavior',{behavior:'allow',downloadPath:dl}));
