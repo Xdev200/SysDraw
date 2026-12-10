@@ -13,7 +13,7 @@ async function ctx(b,w=1440,h=900,o={}){return b.newContext({viewport:{width:w,h
 async function app(p,url=BASE){await p.goto(url+'?app=1');await ready(p);await p.evaluate(()=>localStorage.clear());await p.goto(url+'?app=1');await ready(p);await sl(500);await p.evaluate(()=>{if(typeof Onboarding!='undefined'&&Onboarding.active)Onboarding.finish(true);document.body.classList.add('nofx')});await sl(200)}
 async function axe(p){await p.addScriptTag({content:axeSrc});return p.evaluate(async()=>(await axe.run(document,{resultTypes:['violations']})).violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})))}
 const shot=async(p,name)=>p.screenshot({path:path.join(OUT,`${LABEL}-${name}.png`)});
-(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const errs=[];
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});const errs=[];
 // ---- selftest + axe on all screens (1440) ----
 {const c=await ctx(b);const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
  await p.goto(BASE+'?app=1#selftest');await p.waitForSelector('#selftest',{timeout:30000});

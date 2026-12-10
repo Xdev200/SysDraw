@@ -41,7 +41,7 @@ const ESTIMATE=function(sel){
   const r=ratio(fg,bg);return{ratio:+r.toFixed(2),need:large?3:4.5,img,opacity:+op.toFixed(2),text:(el.textContent||'').trim().slice(0,30)}
 };
 const WIDTHS=[[1440,900],[768,1024],[375,812]];
-(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const rows={};let total=0,inc=0,lowTotal=0;const lines=[];
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});const rows={};let total=0,inc=0,lowTotal=0;const lines=[];
 const ALL={...SCREENS,...EXTRA};
 for(const [name,fn] of Object.entries(ALL))for(const [w,h] of WIDTHS){const key=`${name}-${w}`;
  const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce'});const p=await ctx.newPage();
