@@ -55,7 +55,7 @@ function draw(){const fa=document.activeElement,fn=fa&&fa.closest&&fa.closest('#
  syncDel();syncEmpty();if(typeof Onboarding!='undefined')Onboarding.tick()}
 // ---------- empty canvas + progressive tip (W1-10) ----------
 // card: no nodes yet (and the tour is not talking). pill: step 1 until the first arrow, then the pan / Delete tips for 8 s, then gone for good (ui.tipDone).
-const TIP_A='Drag a part onto the canvas, then drag from its blue dot to another part to connect them.',TIP_B='Click a part to learn about it. Delete removes the selection (on touch, tap 🗑). Drag the background to pan.';
+const TIP_A='Drag a part onto the canvas, then drag from its orange dot to another part to connect them.',TIP_B='Click a part to learn about it. Delete removes the selection (on touch, tap 🗑). Drag the background to pan.';
 let tipSeenA=false,tipTimer=0,tipPrevEdges=0;
 const firstPart=()=>curTrack==='frontend'?['browser-client','Browser']:['client','Client'];
 function syncEmpty(){const card=$('#emptyState'),tip=$('#tip');if(!card||!tip)return;
