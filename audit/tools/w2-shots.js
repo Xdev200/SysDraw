@@ -28,7 +28,8 @@ const SCREENS={
  '17-file-menu':async p=>{await app(p);await p.evaluate(()=>document.querySelector('.dd').classList.add('open'))},
  '18-check-pass-results-scrolled':async p=>{await app(p);await B1(p);await p.evaluate(()=>{document.body.classList.add('nofx');doCheck();const r=document.querySelector('.res');r&&r.scrollIntoView()});await sl(500)},
 };
-(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const log=[];
+if(require.main===module)(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const log=[];
 for(const [name,fn] of Object.entries(SCREENS))for(const [w,h] of VPS){const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:STABLE?'reduce':'no-preference'});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  try{await fn(p);await p.screenshot({path:`${OUT}${name}-${w}.png`});log.push(`${name}-${w} ok ${errs.join('|')}`)}catch(e){log.push(`${name}-${w} FAIL ${e.message.split('\n')[0]}`)}await ctx.close()}
 fs.writeFileSync(OUT+'shots.log',log.join('\n'));console.log(log.join('\n'));await b.close()})();
+module.exports={SCREENS,VPS};
