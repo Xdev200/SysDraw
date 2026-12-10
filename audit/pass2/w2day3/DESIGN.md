@@ -105,3 +105,9 @@ Before (saved in `before/`) and after (saved in `after/`), same machine, same se
 
 ## 6. Commits (planned)
 1. this DESIGN.md; 2. before-outputs; 3. fonts + `@font-face` + preloads + stacks + serve.js MIME + cache rule; 4. SVG/reader text uses the body stack; 5. texture removal + upright brief; 6. slice44; 7. after-outputs, comparisons, CHANGELOG.md.
+
+## 7. Addendum after measuring (written after the build; sections 1–6 are the plan as written before code)
+The first cut followed sections 1–2 exactly and cost +432/+440 ms of simulated mobile LCP on this Mac. Changes made, with the data, in `CHANGELOG.md`:
+- Subsets narrowed to ASCII plus the punctuation the content uses (`unicode-range` matches).
+- Plex Sans ships as **one variable file, wght 400–700** (preloaded), instead of static 400 (preloaded) + static 700 (lazy). Plex 700 is pulled in by the static header text at ~90 ms anyway, so it was never really lazy, and the extra request cost more than the bytes saved. This departs from the plan's "Plex Sans 400 preloaded, other weights lazy"; Plex Mono is still lazy. Side effect: 500/600 now render at their true weights.
+- The Plex `@font-face` is a single rule, `font-weight:400 900`; the 600–900 bold fallback face is unchanged.

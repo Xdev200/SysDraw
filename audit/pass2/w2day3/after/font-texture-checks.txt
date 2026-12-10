@@ -1,0 +1,21 @@
+# rg var(--grain)
+css/app.css:21:var(--grain)
+# @font-face / preload
+6
+<link rel="preload" href="fonts/bricolage-grotesque-700.v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-400-700.v1.woff2" as="font" type="font/woff2" crossorigin>
+-- bricolage-grotesque-700.v1.woff2
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+Cache-Control: public, max-age=31536000, immutable
+Content-Type: font/woff2
+-- ibm-plex-sans-400-700.v1.woff2
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+Cache-Control: public, max-age=31536000, immutable
+Content-Type: font/woff2
+-- ibm-plex-mono-400.v1.woff2
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+Cache-Control: public, max-age=31536000, immutable
+Content-Type: font/woff2

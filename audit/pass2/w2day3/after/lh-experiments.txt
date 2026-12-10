@@ -1,0 +1,26 @@
+# Mobile Lighthouse, 3 runs each, compressed server 8796, same machine. Before (Day 2 tip on this Mac): see before/lh/summary.txt
+
+## first cut (commit f137824: Latin-1 subsets, Plex 400 + 700 static, 2 preloads), mobile + desktop
+app desktop      LCP runs 946/955/947  median 947 ms | FCP median 376 | CLS median 0.0001 | perf 99/99/99
+app mobile       LCP runs 3022/2990/2985  median 2990 ms | FCP median 1038 | CLS median 0.0004 | perf 94/95/95
+landing desktop  LCP runs 941/943/941  median 941 ms | FCP median 377 | CLS median 0.0001 | perf 99/99/99
+landing mobile   LCP runs 2957/2959/2958  median 2958 ms | FCP median 1036 | CLS median 0.0004 | perf 95/95/95
+
+## A-tight-static
+app mobile       LCP runs 2849/2848/2851  median 2849 ms | FCP median 1037 | CLS median 0.0004 | perf 96/96/96
+landing mobile   LCP runs 2825/2823/2772  median 2823 ms | FCP median 1037 | CLS median 0.0004 | perf 96/96/96
+
+## B-plex-var
+app mobile       LCP runs 2767/2780/2761  median 2767 ms | FCP median 1012 | CLS median 0.0003 | perf 96/96/96
+landing mobile   LCP runs 2814/2728/2734  median 2734 ms | FCP median 1011 | CLS median 0.0003 | perf 96/96/96
+
+## C-var-nopreload
+app mobile       LCP runs 2850/2853/2851  median 2851 ms | FCP median 1041 | CLS median 0.0003 | perf 96/96/96
+landing mobile   LCP runs 2829/2780/2822  median 2822 ms | FCP median 1041 | CLS median 0.0003 | perf 96/96/96
+
+## D-var-plexonly-preload
+app mobile       LCP runs 2766/2768/2810  median 2768 ms | FCP median 1013 | CLS median 0.0003 | perf 96/96/96
+landing mobile   LCP runs 2781/2742/2777  median 2777 ms | FCP median 1026 | CLS median 0.0003 | perf 96/96/96
+
+## final config, supplementary app mobile runs (6 more, after the official 3; not part of the gate)
+app mobile       LCP runs 2765/2763/2845/2845/2848/2763  median 2845 ms | FCP median 1038 | CLS median 0.0003 | perf 96/96/96/96/96/96
