@@ -4,8 +4,8 @@
 // and the wood grain (--grain) is used by #pal only, with the scenario brief upright.
 const {launch,api,sleep}=require('./lib');const {start}=require('./serve');const fs=require('fs');const path=require('path');
 const ROOT=path.resolve(__dirname,'../..');
-const FONTS=['bricolage-grotesque-700.v1.woff2','ibm-plex-sans-400.v1.woff2','ibm-plex-sans-700.v1.woff2','ibm-plex-mono-400.v1.woff2'];
-const PRELOAD=['fonts/bricolage-grotesque-700.v1.woff2','fonts/ibm-plex-sans-400.v1.woff2'];
+const FONTS=['bricolage-grotesque-700.v1.woff2','ibm-plex-sans-400-700.v1.woff2','ibm-plex-mono-400.v1.woff2'];
+const PRELOAD=['fonts/bricolage-grotesque-700.v1.woff2','fonts/ibm-plex-sans-400-700.v1.woff2'];
 const OFL=['OFL-BricolageGrotesque.txt','OFL-IBMPlexSans.txt','OFL-IBMPlexMono.txt'];
 (async()=>{const srv=await start(0);const BASE='http://localhost:'+srv.address().port+'/';const {b,errs}=await launch();const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  const head=async u=>{const r=await fetch(BASE+u);const buf=Buffer.from(await r.arrayBuffer());return{status:r.status,h:Object.fromEntries(r.headers),buf}};
@@ -33,15 +33,15 @@ const OFL=['OFL-BricolageGrotesque.txt','OFL-IBMPlexSans.txt','OFL-IBMPlexMono.t
  t(pl.every(x=>x.type=='font/woff2'&&x.co=='anonymous'&&x.idx<firstCss),'both preloads have type=font/woff2 and crossorigin, and come before the stylesheets in <head>');
  const faces=await A.ev(()=>{const o=[];for(const s of document.styleSheets)for(const r of s.cssRules)if(r instanceof CSSFontFaceRule)o.push({fam:r.style.getPropertyValue('font-family'),src:r.style.getPropertyValue('src'),disp:r.style.getPropertyValue('font-display'),ur:r.style.getPropertyValue('unicode-range')});return o});
  const web=faces.filter(f=>/url\(/.test(f.src));
- t(web.length==4&&web.every(f=>f.disp=='swap'&&f.ur),'4 web @font-face rules, all font-display:swap with a unicode-range');
+ t(web.length==3&&web.every(f=>f.disp=='swap'&&f.ur),'3 web @font-face rules, all font-display:swap with a unicode-range');
  t(PRELOAD.every(u=>web.some(f=>f.src.includes(u.split('/')[1]))),'each preloaded file is the src of an @font-face rule');
  t(web.every(f=>!/data:|https?:/.test(f.src)),'no data: or off-site font URL in any @font-face');
  t(faces.filter(f=>/Fallback/.test(f.fam)).length>=3&&faces.filter(f=>/Fallback/.test(f.fam)).every(f=>/local\(/.test(f.src)&&!/url\(/.test(f.src)),'metric-adjusted fallback faces use local() only');
  t(PRELOAD.every(u=>reqs[u]==1),'each preloaded font is fetched once (preload reused by @font-face): '+JSON.stringify(reqs));
  t(failed.length==0&&bad.length==0,'no failed or 4xx/5xx font request '+failed.concat(bad).join(' '));
- const st=await A.ev(()=>({b:document.fonts.check('700 20px "Bricolage Grotesque"'),s:document.fonts.check('400 16px "IBM Plex Sans"'),
+ const st=await A.ev(()=>({b:document.fonts.check('700 20px "Bricolage Grotesque"'),s:document.fonts.check('400 16px "IBM Plex Sans"')&&document.fonts.check('700 16px "IBM Plex Sans"'),
   body:getComputedStyle(document.body).fontFamily,h1:getComputedStyle(document.querySelector('#landing h1')).fontFamily,csp:window.__csp}));
- t(st.b&&st.s,'Bricolage Grotesque 700 and IBM Plex Sans 400 are loaded on the landing page');
+ t(st.b&&st.s,'Bricolage Grotesque 700 and IBM Plex Sans 400 and 700 (one variable file) are loaded on the landing page');
  t(/^"IBM Plex Sans"/.test(st.body)&&/^"Bricolage Grotesque"/.test(st.h1),'body uses the Plex Sans stack, the landing h1 the Bricolage stack ('+st.body+' | '+st.h1+')');
  t(st.csp.length==0,'no CSP violation on the landing page '+st.csp.join(' '));
  // 3. the app: no CSP violation, grain only on #pal, brief upright, mono on the licence input
