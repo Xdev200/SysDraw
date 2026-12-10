@@ -330,7 +330,7 @@ function exportPNG(){if(!isPro()){showPricing('Export PNG');return}if(!g.nodes.l
  const xs=g.nodes.map(n=>n.x),ys=g.nodes.map(n=>n.y),x0=Math.min(...xs)-30,y0=Math.min(...ys)-30,w=Math.max(...xs)+W+30-x0,h=Math.max(...ys)+H+30-y0;
  const cl=svg.cloneNode(true);cl.querySelector('#dg').innerHTML='';cl.querySelector('#vp').removeAttribute('transform');cl.setAttribute('viewBox',`${x0} ${y0} ${w} ${h}`);cl.setAttribute('width',w*2);cl.setAttribute('height',h*2);cl.setAttribute('xmlns',NS);
  const st=document.createElementNS(NS,'style');st.textContent='.node rect{fill:#fff;stroke:#111;stroke-width:2.5}.node text{fill:#111;font:700 13px system-ui,sans-serif}.port,.ehit{display:none}.edge{stroke:#111;stroke-width:2.5;fill:none;marker-end:url(#ar)}#ar path{fill:#111}';
- cl.prepend(st);cl.querySelector('defs').insertAdjacentHTML('beforeend',$('#gdefs').innerHTML);cl.insertAdjacentHTML('afterbegin',`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#F7F4EE"/>`);
+ cl.prepend(st);cl.querySelector('defs').insertAdjacentHTML('beforeend',$('#gdefs').innerHTML);cl.insertAdjacentHTML('afterbegin',`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#FFFDF7"/>`);
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>download('sysdraw-design.png',b))};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl))}
 // ---------- modals ----------

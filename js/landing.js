@@ -149,7 +149,7 @@ const Landing=(()=>{
     return`<svg viewBox="0 0 260 92" aria-hidden="true">
       <rect x="16" y="28" width="68" height="36" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
       <text x="50" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">URL</text>
-      <rect x="96" y="28" width="68" height="36" rx="10" fill="#F1DBB5" stroke="#111" stroke-width="2"/>
+      <rect x="96" y="28" width="68" height="36" rx="10" fill="#EADFC4" stroke="#111" stroke-width="2"/>
       <text x="130" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">Chat</text>
       <rect x="176" y="28" width="68" height="36" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
       <text x="210" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">Feed</text>
@@ -163,16 +163,16 @@ const Landing=(()=>{
       <path d="M88,46 L122,46" stroke="#111" stroke-width="2.2" fill="none" marker-end="url(#m2)"/>
       <rect x="128" y="27" width="70" height="38" rx="10" fill="#fff" stroke="#111" stroke-width="2.2"/>
       <text x="163" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">Cache</text>
-      <circle cx="104" cy="46" r="4.5" fill="#44D98A" stroke="#111" stroke-width="1.4"/>
+      <circle cx="104" cy="46" r="4.5" fill="#94CDA5" stroke="#111" stroke-width="1.4"/>
     </svg>`;
   }
   function miniFeedback(){
     return`<svg viewBox="0 0 260 92" aria-hidden="true">
-      <rect x="20" y="18" width="220" height="24" rx="8" fill="#D9F6E6" stroke="#111" stroke-width="2"/>
-      <circle cx="36" cy="30" r="6" fill="#44D98A" stroke="#111" stroke-width="1.6"/>
+      <rect x="20" y="18" width="220" height="24" rx="8" fill="#DCEBDD" stroke="#111" stroke-width="2"/>
+      <circle cx="36" cy="30" r="6" fill="#94CDA5" stroke="#111" stroke-width="1.6"/>
       <text x="50" y="34" font-size="11" font-weight="800" font-family="Inter,sans-serif" fill="#111">No SPOF</text>
-      <rect x="20" y="50" width="220" height="24" rx="8" fill="#D9F6E6" stroke="#111" stroke-width="2"/>
-      <circle cx="36" cy="62" r="6" fill="#44D98A" stroke="#111" stroke-width="1.6"/>
+      <rect x="20" y="50" width="220" height="24" rx="8" fill="#DCEBDD" stroke="#111" stroke-width="2"/>
+      <circle cx="36" cy="62" r="6" fill="#94CDA5" stroke="#111" stroke-width="1.6"/>
       <text x="50" y="66" font-size="11" font-weight="800" font-family="Inter,sans-serif" fill="#111">p99 &lt; 25ms</text>
     </svg>`;
   }

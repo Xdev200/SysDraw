@@ -24,33 +24,33 @@ const INK='#111';
 function motifSVG(i){const k=i%6,s='stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"';
   const M=[
    // arch door + stairs
-   `<rect x="22" y="18" width="56" height="52" rx="4" fill="#E9A08A" ${s}/><path d="M38 70V44a12 12 0 0 1 24 0v26z" fill="#2343D8" ${s}/><circle cx="50" cy="46" r="4" fill="#fff" ${s}/><path d="M6 70h16v-6h-8v-6H6z" fill="#2343D8" ${s}/>`,
+   `<rect x="22" y="18" width="56" height="52" rx="4" fill="#E9A820" ${s}/><path d="M38 70V44a12 12 0 0 1 24 0v26z" fill="#A8431F" ${s}/><circle cx="50" cy="46" r="4" fill="#fff" ${s}/><path d="M6 70h16v-6h-8v-6H6z" fill="#A8431F" ${s}/>`,
    // grid tile facade
-   `<rect x="16" y="16" width="68" height="54" rx="6" fill="#E9A08A" ${s}/><path d="M16 34h68M16 52h68M33 16v54M50 16v54M67 16v54" stroke="#2343D8" stroke-width="2"/><rect x="16" y="16" width="68" height="54" rx="6" fill="none" ${s}/>`,
+   `<rect x="16" y="16" width="68" height="54" rx="6" fill="#E9A820" ${s}/><path d="M16 34h68M16 52h68M33 16v54M50 16v54M67 16v54" stroke="#A8431F" stroke-width="2"/><rect x="16" y="16" width="68" height="54" rx="6" fill="none" ${s}/>`,
    // wavy window
-   `<rect x="18" y="16" width="64" height="54" rx="14" fill="#2343D8" ${s}/><path d="M28 62c8-10 0-22 10-34M44 64c8-12 0-24 12-38M62 62c6-10 0-18 8-30" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`,
+   `<rect x="18" y="16" width="64" height="54" rx="14" fill="#A8431F" ${s}/><path d="M28 62c8-10 0-22 10-34M44 64c8-12 0-24 12-38M62 62c6-10 0-18 8-30" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`,
    // striped tower + arches
-   `<rect x="26" y="14" width="48" height="56" fill="#fff" ${s}/><path d="M34 14v56M42 14v56M50 14v56M58 14v56M66 14v56" stroke="#2343D8" stroke-width="4"/><path d="M34 40v-6a6 6 0 0 1 12 0v6zM54 40v-6a6 6 0 0 1 12 0v6z" fill="#D9663E" ${s}/><rect x="26" y="14" width="48" height="56" fill="none" ${s}/>`,
+   `<rect x="26" y="14" width="48" height="56" fill="#fff" ${s}/><path d="M34 14v56M42 14v56M50 14v56M58 14v56M66 14v56" stroke="#A8431F" stroke-width="4"/><path d="M34 40v-6a6 6 0 0 1 12 0v6zM54 40v-6a6 6 0 0 1 12 0v6z" fill="#C4562F" ${s}/><rect x="26" y="14" width="48" height="56" fill="none" ${s}/>`,
    // mint arch + porthole
-   `<path d="M22 70V36a28 28 0 0 1 56 0v34z" fill="#44D98A" ${s}/><circle cx="50" cy="40" r="9" fill="#2343D8" ${s}/><path d="M36 70V58h28v12" fill="#D9663E" ${s}/>`,
+   `<path d="M22 70V36a28 28 0 0 1 56 0v34z" fill="#94CDA5" ${s}/><circle cx="50" cy="40" r="9" fill="#A8431F" ${s}/><path d="M36 70V58h28v12" fill="#C4562F" ${s}/>`,
    // server stack (backend flavour)
-   `<rect x="20" y="16" width="60" height="16" rx="4" fill="#fff" ${s}/><rect x="20" y="36" width="60" height="16" rx="4" fill="#E9A08A" ${s}/><rect x="20" y="56" width="60" height="14" rx="4" fill="#2343D8" ${s}/><circle cx="32" cy="24" r="3" fill="#44D98A"/><circle cx="32" cy="44" r="3" fill="#44D98A"/>`];
+   `<rect x="20" y="16" width="60" height="16" rx="4" fill="#fff" ${s}/><rect x="20" y="36" width="60" height="16" rx="4" fill="#E9A820" ${s}/><rect x="20" y="56" width="60" height="14" rx="4" fill="#A8431F" ${s}/><circle cx="32" cy="24" r="3" fill="#94CDA5"/><circle cx="32" cy="44" r="3" fill="#94CDA5"/>`];
   return`<svg viewBox="0 0 100 76" aria-hidden="true">${M[k]}</svg>`}
 function sparkSVG(x,y,c,r=9){const a=+(r*.28).toFixed(2),P=[[0,-r],[a,-a],[r,0],[a,a],[0,r],[-a,a],[-r,0],[-a,-a]];return`<g transform="translate(${x},${y})"><path d="M${P.map(p=>p.join(' ')).join(' L')}z" fill="${c}" stroke="${INK}" stroke-width="1.5"/></g>`}
 function heroSVG(track){const s='stroke="'+INK+'" stroke-width="3.5" stroke-linejoin="round"';
   const fe=track==='frontend';
   return`<svg class="gart" viewBox="0 0 260 150" aria-hidden="true">
-   <path d="M20 150V46a30 30 0 0 1 30-30h160a30 30 0 0 1 30 30v104z" fill="#F1DBB5"/>
+   <path d="M20 150V46a30 30 0 0 1 30-30h160a30 30 0 0 1 30 30v104z" fill="#EADFC4"/>
    <circle cx="214" cy="38" r="12" fill="none" stroke="${INK}" stroke-width="2.5"/><path d="M168 30q4-4 8 0q4-4 8 0" fill="none" stroke="${INK}" stroke-width="2"/>
-   <path d="M150 22l2 26M138 24l14 24M164 26l-12 22" stroke="${INK}" stroke-width="1.5"/>${sparkSVG(150,20,'#44D98A',10)}${sparkSVG(132,26,'#2343D8',6)}${sparkSVG(168,26,'#2343D8',6)}
-   <rect x="78" y="62" width="104" height="72" fill="${fe?'#fff':'#E9A08A'}" ${s}/>
-   ${fe?'<path d="M78 80h104M96 80v54M114 80v54M132 80v54M150 80v54M168 80v54M78 98h104M78 116h104" stroke="#B9C6F5" stroke-width="2"/><rect x="78" y="62" width="104" height="18" fill="#2343D8" '+s+'/><circle cx="90" cy="71" r="3" fill="#fff"/><circle cx="100" cy="71" r="3" fill="#fff"/><circle cx="110" cy="71" r="3" fill="#fff"/>'
-       :'<path d="M78 80h104M78 98h104M78 116h104M96 62v72M114 62v72M132 62v72M150 62v72M168 62v72" stroke="#D9663E" stroke-width="2"/><path d="M70 62l18-14h84l18 14z" fill="#2343D8" '+s+'/>'}
+   <path d="M150 22l2 26M138 24l14 24M164 26l-12 22" stroke="${INK}" stroke-width="1.5"/>${sparkSVG(150,20,'#94CDA5',10)}${sparkSVG(132,26,'#A8431F',6)}${sparkSVG(168,26,'#A8431F',6)}
+   <rect x="78" y="62" width="104" height="72" fill="${fe?'#fff':'#E9A820'}" ${s}/>
+   ${fe?'<path d="M78 80h104M96 80v54M114 80v54M132 80v54M150 80v54M168 80v54M78 98h104M78 116h104" stroke="#B9C6F5" stroke-width="2"/><rect x="78" y="62" width="104" height="18" fill="#A8431F" '+s+'/><circle cx="90" cy="71" r="3" fill="#fff"/><circle cx="100" cy="71" r="3" fill="#fff"/><circle cx="110" cy="71" r="3" fill="#fff"/>'
+       :'<path d="M78 80h104M78 98h104M78 116h104M96 62v72M114 62v72M132 62v72M150 62v72M168 62v72" stroke="#C4562F" stroke-width="2"/><path d="M70 62l18-14h84l18 14z" fill="#A8431F" '+s+'/>'}
    <rect x="78" y="62" width="104" height="72" fill="none" ${s}/>
-   <rect x="108" y="96" width="44" height="38" rx="12" fill="#2343D8" ${s}/><path d="M116 128c6-8 0-16 8-24M132 130c6-8 0-18 10-26" fill="none" stroke="#fff" stroke-width="2"/>
-   <path d="M44 134V100a14 14 0 0 1 28 0v34z" fill="#44D98A" ${s}/><path d="M52 134v-22a6 6 0 0 1 12 0v22z" fill="#D9663E" ${s}/>
-   <path d="M20 134h36v-8h-12v-8H20z" fill="#2343D8" ${s}/>
-   <rect x="182" y="88" width="34" height="46" fill="#fff" ${s}/><path d="M190 88v46M198 88v46M206 88v46" stroke="#2343D8" stroke-width="3"/><path d="M190 108v-6a6 6 0 0 1 12 0v6z" fill="#D9663E" ${s}/><rect x="182" y="88" width="34" height="46" fill="none" ${s}/>
+   <rect x="108" y="96" width="44" height="38" rx="12" fill="#A8431F" ${s}/><path d="M116 128c6-8 0-16 8-24M132 130c6-8 0-18 10-26" fill="none" stroke="#fff" stroke-width="2"/>
+   <path d="M44 134V100a14 14 0 0 1 28 0v34z" fill="#94CDA5" ${s}/><path d="M52 134v-22a6 6 0 0 1 12 0v22z" fill="#C4562F" ${s}/>
+   <path d="M20 134h36v-8h-12v-8H20z" fill="#A8431F" ${s}/>
+   <rect x="182" y="88" width="34" height="46" fill="#fff" ${s}/><path d="M190 88v46M198 88v46M206 88v46" stroke="#A8431F" stroke-width="3"/><path d="M190 108v-6a6 6 0 0 1 12 0v6z" fill="#C4562F" ${s}/><rect x="182" y="88" width="34" height="46" fill="none" ${s}/>
    <path d="M12 136h236" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><circle cx="232" cy="134" r="8" fill="${INK}"/><circle cx="244" cy="136" r="6" fill="${INK}"/>
   </svg>`}
 

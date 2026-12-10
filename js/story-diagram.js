@@ -3,8 +3,8 @@
 // and by scripts/build-ebook.js (require). Input: {before:{nodes:[[id,label,kind]],edges:[[from,to]]}, after:{…}}
 // kinds: client | edge | compute | data | security | queue | warn
 (function(root){
-  const FILL={client:['#E9A08A','#111'],edge:['#2343D8','#fff'],compute:['#F1DBB5','#111'],data:['#44D98A','#111'],
-    security:['#D9663E','#fff'],queue:['#EEEBE3','#111'],warn:['#FBE3DA','#111']};
+  const FILL={client:['#E9A820','#111'],edge:['#A8431F','#fff'],compute:['#EADFC4','#111'],data:['#94CDA5','#111'],
+    security:['#C4562F','#fff'],queue:['#F4ECD8','#111'],warn:['#FBEFD0','#111']};
   const KINDS=Object.keys(FILL);
   const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const NW=74,NH=26,GX=22,GY=10;
@@ -25,7 +25,7 @@
     const s=Math.min(dx?NW/2/Math.abs(dx):1e9,dy?NH/2/Math.abs(dy):1e9);return{x:cx+dx*s,y:cy+dy*s}}
   function panel(g,ox,oy,title,uid){
     const {pos,W,H}=layout(g),kind=new Map(g.nodes.map(n=>[n[0],n]));let s='';
-    s+=`<text x="${ox}" y="${oy-8}" font-family="Source Sans Pro, sans-serif" font-size="8" font-weight="700" letter-spacing="1.2" fill="${title==='BEFORE'?'#A8431F':'#185e38'}">${title}</text>`;
+    s+=`<text x="${ox}" y="${oy-8}" font-family="Source Sans Pro, sans-serif" font-size="8" font-weight="700" letter-spacing="1.2" fill="${title==='BEFORE'?'#A8431F':'#24613D'}">${title}</text>`;
     s+=`<g stroke="#111" stroke-width="1.3" fill="none" marker-end="url(#sdarr${uid})">`;
     for(const [a,b] of g.edges){const pa=pos.get(a),pb=pos.get(b);if(!pa||!pb)continue;const p1=edgePt(pa,pb),p2=edgePt(pb,pa);
       s+=`<line x1="${(ox+p1.x).toFixed(1)}" y1="${(oy+p1.y).toFixed(1)}" x2="${(ox+p2.x).toFixed(1)}" y2="${(oy+p2.y).toFixed(1)}"/>`}
@@ -42,8 +42,8 @@
     const H=stacked?a.H+b.H+top*2+pad+14:Math.max(a.H,b.H)+top+pad*2;
     const pA=panel(d.before,pad,top+(stacked?0:(Math.max(a.H,b.H)-a.H)/2),'BEFORE',uid);
     const pB=stacked?panel(d.after,pad,top*2+a.H+14,'AFTER',uid):panel(d.after,pad+a.W+gap,top+(Math.max(a.H,b.H)-b.H)/2,'AFTER',uid);
-    const div=stacked?`<line x1="${pad}" y1="${top+a.H+12}" x2="${W-pad}" y2="${top+a.H+12}" stroke="#d9d3c4" stroke-width="1"/>`
-      :`<line x1="${pad+a.W+gap/2}" y1="${top-10}" x2="${pad+a.W+gap/2}" y2="${H-pad}" stroke="#d9d3c4" stroke-width="1"/>`;
+    const div=stacked?`<line x1="${pad}" y1="${top+a.H+12}" x2="${W-pad}" y2="${top+a.H+12}" stroke="#D9CDB0" stroke-width="1"/>`
+      :`<line x1="${pad+a.W+gap/2}" y1="${top-10}" x2="${pad+a.W+gap/2}" y2="${H-pad}" stroke="#D9CDB0" stroke-width="1"/>`;
     return`<svg class="sdiag" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" width="100%" style="max-width:${Math.round(W*1.45)}px" role="img" aria-label="${esc((opts&&opts.label)||'Before and after architecture')}"><defs><marker id="sdarr${uid}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#111"/></marker></defs>${div}${pA.svg}${pB.svg}</svg>`}
   function validateDiagram(d){const e=[];if(!d||!d.before||!d.after)return['diagram needs before and after'];
     for(const k of ['before','after']){const g=d[k];if(!Array.isArray(g.nodes)||g.nodes.length<2||g.nodes.length>7){e.push(`diagram.${k} needs 2-7 nodes`);continue}
