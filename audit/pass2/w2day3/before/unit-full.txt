@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: index.html carries canonical, Open Graph and Twitter tags that agree with the title and description
+ok 1 - index.html carries canonical, Open Graph and Twitter tags that agree with the title and description
+  ---
+  duration_ms: 0.610333
+  type: 'test'
+  ...
+# Subtest: no third-party or real-person names in the social copy
+ok 2 - no third-party or real-person names in the social copy
+  ---
+  duration_ms: 0.206292
+  type: 'test'
+  ...
+# Subtest: robots.txt allows crawling and points at the sitemap
+ok 3 - robots.txt allows crawling and points at the sitemap
+  ---
+  duration_ms: 0.863334
+  type: 'test'
+  ...
+# Subtest: sitemap.xml lists only real, canonical URLs
+ok 4 - sitemap.xml lists only real, canonical URLs
+  ---
+  duration_ms: 0.320416
+  type: 'test'
+  ...
+# Subtest: og.png is 1200x630 and small
+ok 5 - og.png is 1200x630 and small
+  ---
+  duration_ms: 0.524333
+  type: 'test'
+  ...
+# Subtest: .vercelignore keeps og.png, robots.txt and sitemap.xml deployable and everything else as before
+ok 6 - .vercelignore keeps og.png, robots.txt and sitemap.xml deployable and everything else as before
+  ---
+  duration_ms: 2.490333
+  type: 'test'
+  ...
+# PASS checker catches: wide line
+# PASS checker catches: trailing comment
+# PASS checker catches: line-count claim
+# PASS checker awaits timers and catches changed output
+# PASS fsd-05-07 (16 lines, max 54 cols)
+# PASS fsd-05-08 (18 lines, max 46 cols)
+# PASS rate-limiting (19 lines, max 56 cols)
+# PASS retries-exponential-backoff (31 lines, max 60 cols)
+# PASS circuit-breaker (22 lines, max 60 cols)
+# PASS caching (30 lines, max 52 cols)
+# PASS consistent-hashing (31 lines, max 57 cols)
+# PASS fsd-07-04 (17 lines, max 58 cols)
+# PASS idempotency (16 lines, max 56 cols)
+# PASS bloom-filter (22 lines, max 58 cols)
+# PASS fsd-05-09 (21 lines, max 60 cols)
+# PASS fsd-06-08 (44 lines, max 60 cols)
+# PASS fsd-04-10 (26 lines, max 54 cols)
+# PASS fsd-07-14 (24 lines, max 57 cols)
+# PASS fsd-05-06 (20 lines, max 58 cols)
+# all 15 snippets ran in node:vm and matched
+# Subtest: tests/snippets.test.js
+ok 2 - tests/snippets.test.js
+  ---
+  duration_ms: 2172.738083
+  type: 'test'
+  ...
+# story-lint tests: PASS (22 cases)
+# Subtest: tests/story-lint.test.js
+ok 3 - tests/story-lint.test.js
+  ---
+  duration_ms: 37.822
+  type: 'test'
+  ...
+# Subtest: security headers are unchanged
+ok 9 - security headers are unchanged
+  ---
+  duration_ms: 0.370292
+  type: 'test'
+  ...
+# Subtest: /js, /css and /data are cached for an hour with a day of stale-while-revalidate
+ok 10 - /js, /css and /data are cached for an hour with a day of stale-while-revalidate
+  ---
+  duration_ms: 0.091917
+  type: 'test'
+  ...
+# Subtest: nothing else gets a long cache (index.html, robots.txt, sitemap.xml, og.png revalidate)
+ok 11 - nothing else gets a long cache (index.html, robots.txt, sitemap.xml, og.png revalidate)
+  ---
+  duration_ms: 0.879167
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2181.123583
