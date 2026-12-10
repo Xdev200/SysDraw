@@ -44,7 +44,7 @@ function heroSVG(track){const s='stroke="'+INK+'" stroke-width="3.5" stroke-line
    <circle cx="214" cy="38" r="12" fill="none" stroke="${INK}" stroke-width="2.5"/><path d="M168 30q4-4 8 0q4-4 8 0" fill="none" stroke="${INK}" stroke-width="2"/>
    <path d="M150 22l2 26M138 24l14 24M164 26l-12 22" stroke="${INK}" stroke-width="1.5"/>${sparkSVG(150,20,'#94CDA5',10)}${sparkSVG(132,26,'#A8431F',6)}${sparkSVG(168,26,'#A8431F',6)}
    <rect x="78" y="62" width="104" height="72" fill="${fe?'#fff':'#E9A820'}" ${s}/>
-   ${fe?'<path d="M78 80h104M96 80v54M114 80v54M132 80v54M150 80v54M168 80v54M78 98h104M78 116h104" stroke="#B9C6F5" stroke-width="2"/><rect x="78" y="62" width="104" height="18" fill="#A8431F" '+s+'/><circle cx="90" cy="71" r="3" fill="#fff"/><circle cx="100" cy="71" r="3" fill="#fff"/><circle cx="110" cy="71" r="3" fill="#fff"/>'
+   ${fe?'<path d="M78 80h104M96 80v54M114 80v54M132 80v54M150 80v54M168 80v54M78 98h104M78 116h104" stroke="#F4ECD8" stroke-width="2"/><rect x="78" y="62" width="104" height="18" fill="#A8431F" '+s+'/><circle cx="90" cy="71" r="3" fill="#fff"/><circle cx="100" cy="71" r="3" fill="#fff"/><circle cx="110" cy="71" r="3" fill="#fff"/>'
        :'<path d="M78 80h104M78 98h104M78 116h104M96 62v72M114 62v72M132 62v72M150 62v72M168 62v72" stroke="#C4562F" stroke-width="2"/><path d="M70 62l18-14h84l18 14z" fill="#A8431F" '+s+'/>'}
    <rect x="78" y="62" width="104" height="72" fill="none" ${s}/>
    <rect x="108" y="96" width="44" height="38" rx="12" fill="#A8431F" ${s}/><path d="M116 128c6-8 0-16 8-24M132 130c6-8 0-18 10-26" fill="none" stroke="#fff" stroke-width="2"/>
