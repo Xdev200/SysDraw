@@ -1,0 +1,8 @@
+landing  d2    LCP runs 2659/2627/2638/2627/2721/2572  median 2632.5  range 2572-2721  | FCP median 1036 | CLS max 0.0
+landing  base  LCP runs 2926/2819/2844/2811/2874/3025  median 2859.0  range 2811-3025  | FCP median 1038 | CLS max 0.0
+landing  f     LCP runs 2869/2825/2826/2853/2856/2921  median 2854.5  range 2825-2921  | FCP median 1036 | CLS max 0.0
+landing  e     LCP runs 2899/2898/2898/2853/2908/2913  median 2898.5  range 2853-2913  | FCP median 1052 | CLS max 0.0
+app      d2    LCP runs 2710/2696/2702/2726/2705/2706  median 2705.5  range 2696-2726  | FCP median 1034 | CLS max 0.0
+app      base  LCP runs 2862/2934/2877/2879/2854/2906  median 2878.0  range 2854-2934  | FCP median 1024 | CLS max 0.0
+app      f     LCP runs 2875/2880/2887/2910/3001/2905  median 2896.0  range 2875-3001  | FCP median 1028 | CLS max 0.0
+app      e     LCP runs 2963/2888/2910/2956/2963/2965  median 2959.5  range 2888-2965  | FCP median 1052 | CLS max 0.0

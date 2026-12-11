@@ -86,3 +86,38 @@ Request count mattered more than bytes. Plex 700 is never really "lazy": the sta
 
 ## Outputs
 `before/` and `after/`: `unit-full.txt`, `run-all.txt`, `slice43.txt`, `axe/` (day7 selftest + 9-screen axe), `axe-all.txt` + `axe-all/` (96 states), `lh/` (12 JSON + `summary.txt`), `shots.txt`. `after/` also has `lh-experiments.txt`, `pixdiff-72.json`, `fonts-ls.txt`, `font-texture-checks.txt` and 7 comparisons in `compare/` (landing 1440 + 375, empty canvas 375, mid-build 1440, story reader 375, profile 1024, campaign 375). Full screenshot sets stay out of git in `/tmp/w2d3-shots/{before,after,compare}`.
+
+## Fix-ups after the box verification (plan in DESIGN.md section 8)
+Three fixes the user approved. Commits: `30a57b0` design addendum, `c4c561b` font names, `db40ec2` tier-chip glyphs, `a789068` tokens.css comment length.
+
+### 8.1 Plex licence fix
+- `fonts/ibm-plex-sans-400-700.v1.woff2` (15212 B) became `fonts/ibm-plex-sans-400-700.v2.woff2` (15104 B); `fonts/ibm-plex-mono-400.v1.woff2` (5628 B) became `fonts/ibm-plex-mono-400.v2.woff2` (5656 B). Internal names are now "SysDraw Sans" / "SysDraw Mono" (nameID 1, 3, 4, 6, 25 and the fvar postscript names 264–272).
+- Only the name table changed: every other table is byte-identical, except `head` (font checksum). Copyright (0), trademark notice (7, a legal notice naming IBM's trademark, left as shipped), licence (13) and licence URL (14) are intact. The three OFL files are unchanged.
+- Bricolage was not touched (stays `.v1`; its OFL declares no Reserved Font Name).
+- `@font-face src`, the Plex Sans preload `href` and `slice44` follow the new file names. The CSS family names ("IBM Plex Sans", "IBM Plex Mono") are page-level names and did not change.
+- New unit test `tests/font-names.test.js` (plain Node: parses the WOFF2 container and its Brotli stream): no shipped woff2 name record that names the font contains "Plex" (records 0, 7, 13, 14 excepted); the Plex files are named SysDraw; copyright and licence records exist; every font file name is versioned; the OFL texts are present. Checked against the old `.v1` file, where it fails as it should.
+- Apply patches with `git am --keep-cr`: the OFL texts have CRLF line endings.
+
+### 8.2 Glyphs
+- The profile tier chips (`js/app.js`, `showProfile`) typed ○ (U+25CB) and ✔ (U+2714); neither is in any of the three fonts or their source files, so both came from a system font and looked smaller. Both are now small inline SVGs (14 px, `aria-hidden`): an ink ring for a tier not reached, an ink disc with a mint check for a reached tier. The state is also text: a visually hidden `.sr` "Reached:" / "Not reached yet:" before each tier name. No glyph was added to any subset.
+- ✔ is used nowhere else in the UI; the other check mark is ✓ (U+2713), which the fonts do have.
+- New e2e `slice45.js` (14 checks, 375 and 1440): 5 chips, no ○ / ✔ left, one 14 px aria-hidden SVG per chip, the `.sr` state text, and the chips stay inside the dialog.
+- Noticed while testing: at 375 the profile stat grid below the chips makes `#mbox` wider than its box (`scrollWidth` 470 vs 347), the same on `331c8a3`, so it is not from this change. Not fixed here.
+
+### 8.3 Lighter preload experiment: reverted
+Lighthouse mobile, 6 interleaved runs per variant and page (data in `after/lh-experiments.txt`):
+
+| Variant | Landing median (range) | App median (range) |
+|---|---|---|
+| Day 2 rerun `90463f2` | 2632.5 (2572–2721) | 2705.5 (2696–2726) |
+| Day 3 `331c8a3` | 2859 (2811–3025) | 2878 (2854–2934) |
+| Fix-ups, both preloads | 2854.5 (2825–2921) | 2896 (2875–3001) |
+| E: Plex Sans preload only | 2898.5 (2853–2913) | 2959.5 (2888–2965) |
+
+Removing the Bricolage preload made LCP worse (+44 ms landing, +63.5 ms app against the fix-ups), so it was not kept. It was tried only in a temporary copy and never committed. CLS was 0 in all 48 runs.
+The fix-ups are +222 ms landing / +190.5 ms app against the Day 2 rerun. Against the recorded Day 2 box figures (2638 / 2831) the limits are 2838 / 3031: landing is over by about 17 ms, app is under. So the landing LCP stays outside the budget; it is a known cost of the fonts unless fewer or smaller preloads or other levers are tried.
+
+### Gates after the fix-ups (box)
+- run-all 932 PASS / 0 FAIL (918 before the fix-ups; +14 from slice45; slice43 and slice44 unchanged at 51 and 31), unit 16/0 (12 before, +4 font-name tests), selftest 49/0, axe color-contrast 0 on 96 states, no CSP violations, `--grain` outside `#pal`: 0.
+- `w2-pixdiff`, 72 screens against `331c8a3`: 64 identical. Only the 4 profile screens differ (the chips, up to 2.3% of pixels) plus a few simulate pixels (≤0.03%, animation noise). No size mismatch, no overflow.
+- Before/after compare PNGs: `after/compare/fixup-tier-chips-before-after.png`, `fixup-headings-landing-1440-before-after.png`, `fixup-headings-landing-375-before-after.png`, `fixup-headings-story-reader-375-before-after.png` (headings: pixel-identical).
