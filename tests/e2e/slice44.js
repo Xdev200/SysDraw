@@ -4,8 +4,8 @@
 // and the wood grain (--grain) is used by #pal only, with the scenario brief upright.
 const {launch,api,sleep}=require('./lib');const {start}=require('./serve');const fs=require('fs');const path=require('path');
 const ROOT=path.resolve(__dirname,'../..');
-const FONTS=['bricolage-grotesque-700.v1.woff2','ibm-plex-sans-400-700.v1.woff2','ibm-plex-mono-400.v1.woff2'];
-const PRELOAD=['fonts/bricolage-grotesque-700.v1.woff2','fonts/ibm-plex-sans-400-700.v1.woff2'];
+const FONTS=['bricolage-grotesque-700.v1.woff2','ibm-plex-sans-400-700.v2.woff2','ibm-plex-mono-400.v2.woff2'];
+const PRELOAD=['fonts/bricolage-grotesque-700.v1.woff2','fonts/ibm-plex-sans-400-700.v2.woff2'];
 const OFL=['OFL-BricolageGrotesque.txt','OFL-IBMPlexSans.txt','OFL-IBMPlexMono.txt'];
 (async()=>{const srv=await start(0);const BASE='http://localhost:'+srv.address().port+'/';const {b,errs}=await launch();const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  const head=async u=>{const r=await fetch(BASE+u);const buf=Buffer.from(await r.arrayBuffer());return{status:r.status,h:Object.fromEntries(r.headers),buf}};
