@@ -380,10 +380,12 @@ function showPricing(reason){if(!CONFIG.PRO_ENABLED)return;const C$=CONFIG.CURRE
 function checkout(plan){const url=CONFIG.PAYMENT.links[plan];if(CONFIG.PAYMENT.provider!='none'&&url){window.open(url,'_blank');return}
  $('#licMsg').innerHTML='⚙️ Checkout is not configured yet. Set <code>CONFIG.PAYMENT</code> in <code>js/config.js</code> (see MONETIZATION.md).'}
 async function applyLicense(){const ok=await activateLicense($('#licIn').value);$('#licMsg').innerHTML=ok?'✅ Pro unlocked! Thank you for supporting SysDraw.':'❌ That key is not valid.';if(ok){confetti();updateHeader();setTimeout(closeModal,1200)}}
+// Tier chip markers (W2 Day 3 fix-up 8.2): ○ and ✔ are in none of the self-hosted subsets, so they are drawn, not typed. The state is also text (.sr in the chip).
+const TIER_OFF='<svg class=tk viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="5.6"/></svg>',TIER_ON='<svg class="tk y" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6.4"/><path d="M4.2 7.3l2 2 3.7-4"/></svg>';
 function showProfile(){const L=levelOf(P.xp);
  modal(`<h1>👤 Your profile</h1><p class=mut>${CONFIG.PRO_ENABLED?(P.pro?'💎 Pro member · ':'Free plan · '):''}Level ${L.i+1}: <b style="color:var(--txt)">${L.title}</b></p>
  <div class=bigxp><i style="width:${L.pct*100}%"></i></div><div class=mut style="font-size:12px">${P.xp} XP${L.next?` · ${L.next-P.xp} XP to ${LEVELS[L.i+1][1]}`:' · max level!'}</div>
- <div class=chips style="margin-top:10px">${LEVELS.map((l,i)=>`<span class="chipc lv${i<=L.i?' on':''}">${i<=L.i?'✔':'○'} ${l[1]} <span class=mut>${l[0]}</span></span>`).join('')}</div>
+ <div class=chips style="margin-top:10px">${LEVELS.map((l,i)=>`<span class="chipc lv${i<=L.i?' on':''}">${i<=L.i?TIER_ON:TIER_OFF}<span class=sr>${i<=L.i?'Reached:':'Not reached yet:'} </span>${l[1]} <span class=mut>${l[0]}</span></span>`).join('')}</div>
  <div class=pgrid><div class=pstat><b>${P.solves}</b>Scenarios solved</div><div class=pstat><b>⭐ ${totalStars()}</b>Stars</div><div class=pstat><b>🔥 ${P.streak}</b>Day streak (best ${P.bestStreak})</div><div class=pstat><b>${visibleAch().filter(a=>P.ach[a[0]]).length}/${visibleAch().length}</b>Badges</div>
  <div class=pstat><b>${P.placed}</b>Components placed</div><div class=pstat><b>${P.wires}</b>Connections</div><div class=pstat><b>${P.totalHints}</b>Hints used</div><div class=pstat><b>${P.sims}</b>Simulations</div></div>
  <h3>Achievements</h3><div class=achs>${visibleAch().map(([id,ic,n,d])=>`<div class="ach${P.ach[id]?'':' off'}"><div class=ai>${ic}</div><b>${n}</b><div class=mut>${d}</div></div>`).join('')}</div>
