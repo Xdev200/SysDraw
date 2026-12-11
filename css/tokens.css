@@ -7,8 +7,7 @@
 
 /* 0. Self-hosted fonts (W2-2b, audit/pass2/w2day3/DESIGN.md + CHANGELOG.md). OFL 1.1, licences in /fonts. Subsets hold ASCII plus
    the punctuation the content uses; anything else falls through to the fallback face. File names carry a version (.vN) because
-   /fonts is cached immutable: change a file, bump the name. The Plex files' internal names are "SysDraw Sans"/"SysDraw Mono"
-   (OFL reserves "Plex" for unmodified fonts; these are subsets); the CSS family names below are page-level and unchanged. Preloaded in index.html: Bricolage 700 (static) and Plex Sans 400-700
+   /fonts is cached immutable: change a file, bump the name. Plex subsets carry neutral internal names (OFL reserved name). Preloaded in index.html: Bricolage 700 (static) and Plex Sans 400-700
    (one variable file: measured faster than static 400 + 700, see the changelog). Plex Mono loads only when the licence input shows.
    Declared weight ranges map every weight the app asks for onto a real file (no synthetic bold; Plex stops at 700).
    The "Fallback" faces are Arial with metric overrides computed from the subsets, so the swap does not shift layout. */
