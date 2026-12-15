@@ -21,6 +21,8 @@ Branch `audit-pass2/week2`. Base `87486ca` (Day 5 tip). Design: `audit/pass2/w2d
 | `8372e01` | tooling: `w2-iconshots.js` |
 | `9e56e59` | before-gate outputs |
 | `00b39e0` | e2e selector migration: slice27 and slice46 pick the node box with `.node>rect` |
+| `e34423e` | after-gate outputs, compare images, this changelog |
+| `32f4e1b` | restores `onboarding.png` to its Day 5 version: `8a324ed` used `commit -a` and swept in the pre-existing working-tree change. The net diff from 87486ca for that file is now zero, and the working-tree modification is back as it was |
 
 Every intermediate commit renders: until a category was redrawn, its legacy 64-unit drawing was scaled by .375 onto the 24 grid, so the before/after of each commit is that category only.
 
