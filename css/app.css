@@ -276,5 +276,7 @@ header button,header .logo,header .seg button,#chip,.ddm button,#cvbar .tb,.dclo
  body *,body *::before,body *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 body.rdload,body.rdload *{cursor:progress}
+/* W2-7 UI icons (js/ui-icons.js): follow the text colour, 1.15em square, a gap before the label, none when the icon stands alone */
+.ui{width:1.15em;height:1.15em;flex:none;vertical-align:-.22em;margin-right:.4em}.ui:only-child,.logo .hex .ui{margin:0}
 /* W2-6 component icons: stroke and tint are currentColor; the category sets the colour. .node>rect (not .node rect) keeps node box rules off icon rects. */
 .ico.k-client{color:var(--ic-client)}.ico.k-edge{color:var(--ic-edge)}.ico.k-compute{color:var(--ic-compute)}.ico.k-data{color:var(--ic-data)}.ico.k-realtime{color:var(--ic-realtime)}.ico.k-security{color:var(--ic-security)}.ico.k-observe{color:var(--ic-observe)}

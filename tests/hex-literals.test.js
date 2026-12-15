@@ -9,7 +9,7 @@ const hexes=(f)=>(strip(read(f),f.endsWith('.js')?'js':'css').match(HEX)||[]).ma
 const ALLOW={'css/app.css':{},'css/landing.css':{}};
 const APP_CSS_LIMIT=10;
 // In-scope JS (page DOM only): none left. Out of scope, not allowed to grow (DESIGN.md section 1).
-const JS_CLEAN=['js/guide.js','js/landing.js','js/reader.js','js/game.js','js/icons.js','js/frontend-icons.js'];
+const JS_CLEAN=['js/guide.js','js/landing.js','js/reader.js','js/game.js','js/icons.js','js/frontend-icons.js','js/ui-icons.js'];
 const LITERAL_CEILING={'js/app.js':6,'index.html':1,'js/story-diagram.js':22};
 
 test('app.css has at most 10 hex literals and every one is on the allowlist',()=>{
