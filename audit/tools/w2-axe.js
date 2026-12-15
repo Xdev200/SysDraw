@@ -1,5 +1,6 @@
 // W2-2a: axe color-contrast on every Pass 1 screen (18 × 3 widths) plus extra states.
 // usage: NODE_PATH=/workspace/audit-tools/node_modules node audit/tools/w2-axe.js <outdir> <port>
+// SHOTS=<dir> also saves one PNG per state (the 96 states), for w2-pixdiff.py.
 // Output: <outdir>/axe-contrast.json (per screen: violations with selector, fg, bg, ratio; incomplete count) and a console summary.
 const {chromium}=require('playwright-core');const fs=require('fs'),path=require('path');
 const {SCREENS}=require('./w2-shots.js');
@@ -45,7 +46,7 @@ const WIDTHS=[[1440,900],[768,1024],[375,812]];
 const ALL={...SCREENS,...EXTRA};
 for(const [name,fn] of Object.entries(ALL))for(const [w,h] of WIDTHS){const key=`${name}-${w}`;
  const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce'});const p=await ctx.newPage();
- try{await fn(p);await sl(1000);await p.addScriptTag({content:axeSrc});
+ try{await fn(p);await sl(1000);if(process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await p.screenshot({path:path.join(process.env.SHOTS,key+'.png')})}await p.addScriptTag({content:axeSrc});
   const r=await p.evaluate(async()=>{const res=await axe.run(document,{runOnly:{type:'rule',values:['color-contrast']},resultTypes:['violations','incomplete']});
    const f=n=>{const d=(n.any[0]||{}).data||{};return{target:n.target.join(' '),fg:d.fgColor,bg:d.bgColor,ratio:d.contrastRatio,size:d.fontSize,weight:d.fontWeight,html:n.html.slice(0,110)}};
    return{v:(res.violations[0]?res.violations[0].nodes:[]).map(f),inc:(res.incomplete[0]?res.incomplete[0].nodes:[]).map(f)}});
