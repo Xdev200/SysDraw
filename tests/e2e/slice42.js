@@ -14,7 +14,7 @@ const TEX={grain:'3ec158aa30e5',waves:'d2a1dd0d336b',grid:'18edf2e104c2'};
  const tk=await get('css/tokens.css'),ap=await get('css/app.css'),ld=await get('css/landing.css');
  t(tk.status==200&&/text\/css/.test(tk.h['content-type']),'css/tokens.css is served (200, text/css)');
  t(tk.h['cache-control']==ap.h['cache-control']&&/max-age=3600/.test(tk.h['cache-control']),'tokens.css carries the same /css cache rule as app.css ('+tk.h['cache-control']+')');
- t(!/@import/.test(tk.text)&&tk.text.length<8000,'tokens.css is a plain file (no @import) of '+tk.text.length+' bytes');
+ t(!/@import/.test(tk.text)&&tk.text.length<12000,'tokens.css is a plain file (no @import) of '+tk.text.length+' bytes (limit 12000: W2-4 added 12 tokens; was 8000)');
  const p=await b.newPage();await p.setViewport({width:1440,height:900});const A=api(p);
  await p.evaluateOnNewDocument(()=>{window.__csp=[];addEventListener('securitypolicyviolation',e=>__csp.push(e.violatedDirective+' '+e.blockedURI))});
  await p.goto(BASE+'?app=1');await p.waitForFunction(()=>typeof SysDraw=='object');await sleep(500);await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true)});

@@ -52,6 +52,13 @@
   --bad:var(--c-fail); --bad-tint:#F6DAD6;
   --line:var(--c-ink); --rule:var(--c-rule);
 
+  /* W2-4: hover shades, overlays and reader label colours that were hex in app.css and landing.css. Alpha shades are black/ink with alpha. */
+  --text-on-header:var(--c-paper);
+  --accent-hover:#8F3818; --highlight-hover:#F2C14F;
+  --scrim:#3A2F2459; --scrim-strong:#3A2F24B3;
+  --shade-1:#0002; --shade-2:#0004; --shade-3:#0006; --dot:#11111F2E;
+  --cat-measure:#3E5C63; --cat-cause:#7A3B52; --cat-analogy:#8A6A12;
+
   /* canvas (additive: no rule reads these yet) */
   --node-bg:var(--surface-raised); --node-stroke:var(--c-ink); --node-sel:var(--c-terra);
   --port:var(--c-terra); --edge:var(--c-ink); --edge-sel:var(--c-terra);
