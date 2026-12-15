@@ -67,5 +67,9 @@ iconDef('realtime',{
  'presence-service':'<circle cx="10" cy="8" r="3.75"{T}/><path d="M3.5 20.5a6.5 6.5 0 0 1 13 0"/><circle cx="18.5" cy="6.5" r="2.25"{F}/>',
  'notification-service':'<path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 1.5h-15z"{T}/><path d="M10 21h4M12 5V3.5"/>'
 });
+iconAlias('auth-service','auth');
+iconDef('security',{
+ 'identity-provider':'<rect x="2.5" y="5" width="19" height="14" rx="2"{T}/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.5 16a3 3 0 0 1 6 0M14 10h4.5M14 14h3"/>'
+});
 // W2-6 transitional: legacy 64-unit drawings are scaled onto the 24-unit grid until their category is redrawn.
 for(const k in ICON){const f=ICON[k];ICON[k]=()=>{const s=f();return s.indexOf('class="ico')>=0||s.indexOf('class="legacy64"')>=0?s:'<g class="legacy64" transform="scale(.375)">'+s+'</g>'}}
