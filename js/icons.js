@@ -40,7 +40,7 @@ auth:()=>SH(32,58,16)+`<path d="M34,5 L54,12 V28 C54,42 44,51 34,56Z" fill="${hg
 mon:()=>SH(32,57,24)+box(250,32,6,22,30,15)+`<polygon points="13,18 30,26.5 30,48 13,39.5" fill="#0b1020"/><polyline points="15,32 19,28 23,34 28,30" fill="none" stroke="#4ade80" stroke-width="2"/><polygon points="34,26.5 51,18 51,39.5 34,48" fill="#0b1020"/>`+[[37,3],[41,6],[45,10],[49,14]].map(([x,hh])=>`<polygon points="${x},${44-(x-34)/2} ${x+2},${43-(x-34)/2} ${x+2},${43-(x-34)/2-hh} ${x},${44-(x-34)/2-hh}" fill="hsl(${190+x},80%,60%)"/>`).join('')};
 
 // W2-6 flat outlined icons (audit/pass2/w2day6/DESIGN.md): 24-unit grid, one stroke width (1.75), round caps and joins, currentColor.
-// Colour comes from CSS: .ico.k-<category>{color:var(--ic-<category>)}. In bodies, {T} is the tinted key shape (second tone),
+// Colour comes from CSS: class k-<category> takes the token --ic-<category> (css/app.css). In bodies, {T} is the tinted key shape (second tone),
 // {S} a solid mark without stroke, {F} a solid shape that keeps its stroke. Fills are none or currentColor only (tests/icons.test.js).
 const ICON_VB='0 0 24 24';
 const ICON_CAT={};
