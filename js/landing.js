@@ -84,10 +84,26 @@ const Landing=(()=>{
 
   function pr(n){return {x:n.x+NW,y:n.y+NH/2}}
   function pl(n){return {x:n.x,y:n.y+NH/2}}
+  // Channel for the API Server -> right-column fan-out. The gap between the servers (right edge 562)
+  // and the services (left edge 594) is 32px, too narrow for straight diagonals: srvB->cache and
+  // srvA->sql ran almost vertically and crossed srvA->queue and each other.
+  const FAN_X=578;
+  const f=v=>+v.toFixed(2);
+  // Elbow from the source's right side into the vertical channel at FAN_X, along it, then into the
+  // target's left side, with square corners. Every fan-out edge shares the channel, so they overlap
+  // instead of crossing, and branches meet the channel as clean T-junctions.
+  function fan(a,b){
+    const p=pr(a),q=pl(b),X=FAN_X;
+    if(Math.abs(p.y-q.y)<1)return`M${f(p.x)},${f(p.y)}L${f(q.x)},${f(q.y)}`;
+    return`M${f(p.x)},${f(p.y)}L${X},${f(p.y)}L${X},${f(q.y)}L${f(q.x)},${f(q.y)}`;
+  }
+  const FAN=new Set(['srvA-cache','srvB-cache','srvA-queue','srvA-sql','srvB-sql']);
+  const idOf=n=>Object.keys(nodes).find(k=>nodes[k]===n);
   function dstr(a,b){
     // Same-column stacks connect bottom → top so the arrow does not hook sideways.
     if(Math.abs(a.x-b.x)<24&&b.y>a.y)return`M${a.x+NW/2},${a.y+NH}L${b.x+NW/2},${b.y}`;
     if(Math.abs(a.x-b.x)<24&&a.y>b.y)return`M${a.x+NW/2},${a.y}L${b.x+NW/2},${b.y+NH}`;
+    if(FAN.has(idOf(a)+'-'+idOf(b)))return fan(a,b);
     const p=pr(a),q=pl(b);return`M${p.x},${p.y}L${q.x},${q.y}`}
 
   function nodeSVG(id,n,delay){
@@ -129,7 +145,7 @@ const Landing=(()=>{
 
   function edgeSVG(a,b,kind,i){
     const d=dstr(nodes[a],nodes[b]);
-    return`<path class="ledge e-draw e-${kind}" data-edge="${a}-${b}" d="${d}" style="animation-delay:${.18+i*.06}s"/>`;
+    return`<path class="ledge e-draw e-${kind}" data-edge="${a}-${b}" pathLength="1" d="${d}" style="animation-delay:${.18+i*.06}s"/>`;
   }
 
   function pktSVG(a,b,kind,cls,pathId){
