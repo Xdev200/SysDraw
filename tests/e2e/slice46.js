@@ -44,7 +44,7 @@ const strip=s=>s.replace(/\/\*[\s\S]*?\*\//g,'');
  await A.ev(()=>document.querySelector('#__probe').remove());
  // canvas node: white fill, ink shadow (snap from #111)
  await A.ev(()=>{SysDraw.openScenario('b1');build([['client',40,180],['server',300,180]],[[1,2]])});await sleep(300);
- const node=await A.ev(()=>{const r=document.querySelector('.node rect'),cs=getComputedStyle(r);return{fill:cs.fill,filter:cs.filter}});
+ const node=await A.ev(()=>{const r=document.querySelector('.node>rect'),cs=getComputedStyle(r);return{fill:cs.fill,filter:cs.filter}});
  t(node.fill=='rgb(255, 255, 255)'&&/rgb\(31, 26, 23\)/.test(node.filter),'node rect: white fill, ink drop shadow '+JSON.stringify(node));
  const dots=await A.ev(()=>getComputedStyle(document.querySelector('#wrap')).backgroundImage);
  t(/rgba\(17, 17, 31, 0\.18\)/.test(dots),'canvas dot grid comes from --dot: '+dots.slice(0,70));

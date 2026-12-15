@@ -9,7 +9,7 @@ const {launch,api,sleep}=require('./lib');
  const T=(type,pt)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pt?[{x:pt.x,y:pt.y}]:[]});
  const tapAt=async pt=>{await T('touchStart',pt);await sleep(30);await T('touchEnd');await sleep(120)};
  const dragTo=async(a,c,steps=12)=>{await T('touchStart',a);for(let i=1;i<=steps;i++)await T('touchMove',{x:a.x+(c.x-a.x)*i/steps,y:a.y+(c.y-a.y)*i/steps});await T('touchEnd');await sleep(200)};
- const nodeC=i=>A.ev(i=>{const r=document.querySelectorAll('#ng .node rect')[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}},i);
+ const nodeC=i=>A.ev(i=>{const r=document.querySelectorAll('#ng .node>rect')[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}},i);
  const portC=i=>A.ev(i=>{const r=document.querySelectorAll('#ng .port')[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}},i);
  const edges=()=>A.ev(()=>SysDraw.graph.edges.length),pan=()=>A.ev(()=>({...SysDraw.pan}));
  const rect=sel=>A.ev(s=>{const r=document.querySelector(s).getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,h:r.height}},sel);
