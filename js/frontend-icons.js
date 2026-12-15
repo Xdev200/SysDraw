@@ -61,5 +61,11 @@ iconDef('data',{
  'origin-cache':'<rect x="3" y="3.5" width="12" height="7.5" rx="1.5"{T}/><rect x="3" y="13" width="12" height="7.5" rx="1.5"{T}/><circle cx="6.5" cy="7.25" r=".9"{S}/><circle cx="6.5" cy="16.75" r=".9"{S}/><path d="M21 3.5L17.5 12h4L18 20.5"/>',
  'state-store':'<rect x="4.5" y="2.5" width="15" height="19" rx="2"{T}/><path d="M4.5 8.75h15M4.5 15.25h15M10.5 5.6h3M10.5 12h3M10.5 18.4h3"/>'
 });
+iconDef('realtime',{
+ 'websocket-server':'<path d="M4 8.5h15'+iconHead(19,8.5,0,3.5)+'M20 15.5H5'+iconHead(5,15.5,180,3.5)+'"/>',
+ 'sse-endpoint':'<circle cx="5.5" cy="18.5" r="1.75"{S}/><path d="M4.5 12a7.5 7.5 0 0 1 7.5 7.5M4.5 6.5a13 13 0 0 1 13 13"/>',
+ 'presence-service':'<circle cx="10" cy="8" r="3.75"{T}/><path d="M3.5 20.5a6.5 6.5 0 0 1 13 0"/><circle cx="18.5" cy="6.5" r="2.25"{F}/>',
+ 'notification-service':'<path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 1.5h-15z"{T}/><path d="M10 21h4M12 5V3.5"/>'
+});
 // W2-6 transitional: legacy 64-unit drawings are scaled onto the 24-unit grid until their category is redrawn.
 for(const k in ICON){const f=ICON[k];ICON[k]=()=>{const s=f();return s.indexOf('class="ico')>=0||s.indexOf('class="legacy64"')>=0?s:'<g class="legacy64" transform="scale(.375)">'+s+'</g>'}}

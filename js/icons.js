@@ -76,5 +76,8 @@ iconDef('data',{
  s3:'<path d="M4 6.5l1.75 13a1.5 1.5 0 0 0 1.5 1.25h9.5a1.5 1.5 0 0 0 1.5-1.25L20 6.5"{T}/><ellipse cx="12" cy="6.5" rx="8" ry="2.5"/>',
  search:'<circle cx="10.5" cy="10.5" r="6.5"{T}/><path d="M15.25 15.25l5.25 5.25"/>'
 });
+iconDef('realtime',{
+ queue:'<rect x="2.5" y="7" width="19" height="10" rx="5"{T}/><path d="M7.5 10v4M12 10v4M16.5 10v4"/>'
+});
 // Decorative by default (every icon sits next to its visible name). Pass label for a standalone icon: role=img plus <title>.
 const iconSVG=(t,sz,label)=>'<svg viewBox="'+ICON_VB+'" width="'+sz+'" height="'+sz+'"'+(label?' role="img"><title>'+String(label).replace(/[<&]/g,c=>c=='<'?'&lt;':'&amp;')+'</title>':' aria-hidden="true" focusable="false">')+(ICON[t]||ICON.client)()+'</svg>';
