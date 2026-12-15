@@ -13,7 +13,7 @@ const {launch,api,sleep}=require('./lib');
  const ids=(await A.graph()).nodes.map(n=>n.id);await A.connectNodes(ids[0],ids[1]);await A.connectNodes(ids[1],ids[2]);
  t((await A.ev(()=>document.querySelector('#asv').innerText))=='Saving…','status says "Saving…" while the write is pending');
  await sleep(700);
- t((await A.ev(()=>document.querySelector('#asv').innerText))=='✓ Draft saved','status says "✓ Draft saved" after the debounce');
+ t((await A.ev(()=>document.querySelector('#asv').innerText)).trim()=='Draft saved'&&await A.ev(()=>document.querySelector('#asv use').getAttribute('href'))=='#ui-check','status says "Draft saved" with a check icon after the debounce');
  const before=await gr();const d1=await draft('b2');
  t(d1&&d1.v==1&&typeof d1.at=='string'&&JSON.stringify(d1.graph)==JSON.stringify(before),'draft.b2 holds the canvas in a versioned envelope');
  await reload();
@@ -54,5 +54,5 @@ const {launch,api,sleep}=require('./lib');
  // ---- 8. a failing write leaves the canvas working ----
  await A.ev(()=>{Storage.prototype.setItem=function(){throw new DOMException('full','QuotaExceededError')}});
  await A.ev(()=>{addNode('sql',400,400)});await sleep(700);
- t((await A.ev(()=>document.querySelector('#asv').innerText))=='⚠ Not saved'&&await A.ev(()=>g.nodes.length)==3,'write failure shows "⚠ Not saved" and the canvas keeps working');
+ t((await A.ev(()=>document.querySelector('#asv').innerText)).trim()=='Not saved'&&await A.ev(()=>document.querySelector('#asv use').getAttribute('href'))=='#ui-warning'&&await A.ev(()=>g.nodes.length)==3,'write failure shows "Not saved" with a warning icon and the canvas keeps working');
  t(errs.length==0,'no errors '+errs.join('|'));await b.close()})();

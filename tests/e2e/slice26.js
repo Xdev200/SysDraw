@@ -58,7 +58,7 @@ const {launch,api,sleep}=require('./lib');
  t(tour.on&&tour.step==0&&/Add a component/.test(tour.title),'mobile tour starts with "Add a component"');
  const co=await rect('#coach'),ring=await rect('#coachRing'),pb=await rect('#btnParts');
  t(co.l>=0&&co.r<=375&&co.t>=0&&co.b<=812&&ring.l<=pb.l+1&&ring.r>=pb.r-1&&ring.t<=pb.t+1&&ring.b>=pb.b-1,'coach card is on screen and the ring surrounds the 🧩 Parts button');
- t(/Tap <b>🧩 Parts<\/b>|Tap 🧩 Parts/.test(await A.ev(()=>document.querySelector('#coach .cbody').innerHTML))||/Tap\s+🧩 Parts/.test(await A.ev(()=>document.querySelector('#coach .cbody').innerText)),'tour wording is for touch (tap Parts, tap a component)');
+ t(/Tap\s+Parts/.test(await A.ev(()=>document.querySelector('#coach .cbody').innerText))&&await A.ev(()=>document.querySelector('#coach .cbody svg.ui use').getAttribute('href'))=='#ui-puzzle','tour wording is for touch (tap Parts, tap a component)');
  await tap('#btnParts');await sleep(450);
  const ring2=await rect('#coachRing'),first=await rect('#pal .pi');
  t(ring2.l<=first.l+1&&ring2.r>=first.r-1&&Math.abs(ring2.t-first.t)<12,'with Parts open the ring moves to the first part '+JSON.stringify([ring2,first]));

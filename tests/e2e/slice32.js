@@ -17,7 +17,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
   t(await A.ev(()=>typeof SysDraw=='object'&&document.querySelector('#chk')!=null)&&cs.length==0,'the app boots normally with deferred scripts');
   // the Learn card marks stories without loading them
   await A.ev(()=>showLearn());await sleep(300);await A.ev(()=>showConcept('load-balancer'));await sleep(200);
-  t(await A.ev(()=>/☕/.test(document.querySelector('.gfull,[onclick*=openReader]')?.textContent||'')),'the "Full screen · ☕" mark still shows (from the index)');
+  t(await A.ev(()=>document.querySelector('.gfull,[onclick*=openReader]')?.querySelector('svg.ui use[href="#ui-cup"]')!=null),'the "Full screen" cup mark (Hinglish story available) still shows (from the index)');
   t(has(reqs,/stories\.js/)==0,'browsing Learn still requests no story text');
   await A.ev(()=>closeModal());
   // open the reader from a real button

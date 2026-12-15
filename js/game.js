@@ -99,8 +99,8 @@ const themeSolved=th=>themeLive(th)&&themeOf(th).every(s=>(P.best[s.id]||{}).sta
 const visibleAch=()=>ACH.filter(a=>!a[5]||a[5]());
 // everything unlocked by one action shares a single toast
 function checkAch(ctx){const won=[];visibleAch().forEach(([id,ic,name,desc,f])=>{if(!P.ach[id]&&f(ctx)){P.ach[id]=today();saveP();won.push([ic,name,desc])}});
-  if(won.length==1)toast(`${ui(won[0][0])} Achievement unlocked`,`<b>${won[0][1]}</b><br>${won[0][2]}`,'ach');
-  else if(won.length>1)toast(`${ui('medal')} ${won.length} achievements unlocked`,won.map(([ic,name,desc])=>`${ui(ic)}<b>${name}</b>: ${desc}`).join('<br>'),'ach')}
+  if(won.length==1)toast(`${ui(won[0][0])}Achievement unlocked`,`<b>${won[0][1]}</b><br>${won[0][2]}`,'ach');
+  else if(won.length>1)toast(`${ui('medal')}${won.length} achievements unlocked`,won.map(([ic,name,desc])=>`${ui(ic)}<b>${name}</b>: ${desc}`).join('<br>'),'ach')}
 function bump(k,n=1){P[k]+=n;saveP();checkAch();if(P[k]===n&&typeof track=='function'){if(k=='placed')track('first_node');else if(k=='wires')track('first_connection')}}
 // --- access control ---
 const isFreeScenario=s=>s.custom||CONFIG.FREE.tiers.includes(s.tier)||CONFIG.FREE.extraScenarioIds.includes(s.id);

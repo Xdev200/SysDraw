@@ -29,7 +29,7 @@ const {launch,api,sleep}=require('./lib');
  await A.ev(()=>{document.body.classList.remove('nofx');window.__cf=0;const cv=document.getElementById('confetti');new MutationObserver(()=>{if(cv.style.display=='block')__cf++}).observe(cv,{attributes:true,attributeFilter:['style']})});
  await A.click('#chk');await sleep(250);sc=await score();tt=await toasts();
  t(await A.ev(()=>lastRes.stars)==3&&/^All 11 checks pass\.$/.test(sc),'3★ score line: '+sc);
- t(tt.some(x=>/^🏆 Perfect design!/.test(x))&&!tt.some(x=>/still failing/.test(x)),'3★ toast is "Perfect design!": '+JSON.stringify(tt));
+ t(tt.some(x=>/^\s*Perfect design!/.test(x))&&!tt.some(x=>/still failing/.test(x)),'3★ toast is "Perfect design!": '+JSON.stringify(tt));
  t(await A.ev(()=>__cf)>0,'confetti fires at 3★');
  // confetti is not fired at partial credit
  await A.ev(()=>{__cf=0;g.edges=g.edges.filter(e=>e.b!=g.nodes.find(n=>n.t=='sql').id);draw()});await A.click('#chk');await sleep(200);
