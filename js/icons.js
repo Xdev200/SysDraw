@@ -82,5 +82,8 @@ iconDef('realtime',{
 iconDef('security',{
  auth:'<rect x="5" y="10.5" width="14" height="10.5" rx="2"{T}/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3M12 14.75v2.5"/>'
 });
+iconDef('observe',{
+ mon:'<path d="M7.5 15l3.5-4 3 2.5 5-6V20H7.5z"{T} stroke="none"/><path d="M4 3.5V20h16.5M7.5 15l3.5-4 3 2.5 5-6"/>'
+});
 // Decorative by default (every icon sits next to its visible name). Pass label for a standalone icon: role=img plus <title>.
 const iconSVG=(t,sz,label)=>'<svg viewBox="'+ICON_VB+'" width="'+sz+'" height="'+sz+'"'+(label?' role="img"><title>'+String(label).replace(/[<&]/g,c=>c=='<'?'&lt;':'&amp;')+'</title>':' aria-hidden="true" focusable="false">')+(ICON[t]||ICON.client)()+'</svg>';

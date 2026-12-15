@@ -71,5 +71,10 @@ iconAlias('auth-service','auth');
 iconDef('security',{
  'identity-provider':'<rect x="2.5" y="5" width="19" height="14" rx="2"{T}/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.5 16a3 3 0 0 1 6 0M14 10h4.5M14 14h3"/>'
 });
+iconAlias('analytics','mon');
+iconDef('observe',{
+ 'error-tracking':'<path d="M12 3.5l9 16H3z"{T}/><path d="M12 9.5V14"/><circle cx="12" cy="17" r="1"{S}/>',
+ 'feature-flags':'<path d="M6 21V3.5"/><path d="M6 4.5h12l-2.5 4 2.5 4H6"{T}/>'
+});
 // W2-6 transitional: legacy 64-unit drawings are scaled onto the 24-unit grid until their category is redrawn.
 for(const k in ICON){const f=ICON[k];ICON[k]=()=>{const s=f();return s.indexOf('class="ico')>=0||s.indexOf('class="legacy64"')>=0?s:'<g class="legacy64" transform="scale(.375)">'+s+'</g>'}}
