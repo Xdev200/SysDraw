@@ -11,7 +11,7 @@ const compiled=rules.map(r=>{const neg=r.startsWith('!');return{neg,test:ruleTes
 const ignored=rel=>{let x=false;for(const c of compiled)if(c.test(rel))x=!c.neg;return x};
 // Vercel `source` patterns: path-to-regexp style; we support the forms used here: `/(.*)`, `/js/(.*)`, `/x.html`
 const srcRe=s=>new RegExp('^'+s.split('(.*)').map(x=>x.replace(/[.+?^${}|[\]\\]/g,'\\$&')).join('(.*)')+'$');
-const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.xml':'application/xml'};
+const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.xml':'application/xml','.woff2':'font/woff2','.woff':'font/woff'};
 function start(port=0,opts={}){return new Promise(res=>{const s=http.createServer((req,rsp)=>{const url=decodeURIComponent(req.url.split('?')[0]);let rel=url.replace(/^\/+/,'');if(rel==''||rel.endsWith('/'))rel+='index.html';
   const f=path.join(ROOT,rel);const hs={};for(const h of cfg.headers)if(srcRe(h.source).test(url))for(const k of h.headers)hs[k.key]=k.value;Object.entries(hs).forEach(([k,v])=>rsp.setHeader(k,v));
   if(!f.startsWith(ROOT)||ignored(rel)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){rsp.statusCode=404;rsp.end('not found');return}

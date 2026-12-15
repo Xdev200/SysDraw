@@ -20,7 +20,7 @@ const {launch,api,sleep}=require('./lib');
   const title=await A.ev(id=>Concepts.get(id).title.replace(/\s*\(.*?\)\s*/g,' ').trim().toLowerCase(),id);
   if(r.visibleAbove.toLowerCase().includes(title))bad.leak.push(id+' ('+title+')');
   await A.ev(()=>document.querySelector('#rdReveal').click());
-  const after=await A.ev(()=>[...document.querySelectorAll('#rdFix .rdbeat')].filter(e=>e.offsetParent).map(e=>e.querySelector('.rdbl').innerText.trim().toLowerCase()));
+  const after=await A.ev(()=>[...document.querySelectorAll('#rdFix .rdbeat')].filter(e=>e.offsetParent).map(e=>e.querySelector('.chip').innerText.trim().toLowerCase()));
   if(after.join()!=='cause,analogy / idea,fix,trade-off')bad.reveal.push(id+':'+after.join('>'))}
  t(!bad.order.length,'DOM order is Problem, hook, Symptom, Measure, Pause, Cause, Analogy, Fix, Trade-off, scoreboard in every story '+bad.order.slice(0,3).join(' | '));
  t(!bad.hidden.length,'Cause onward (incl. Kya seekha, takeaway, quick check) is hidden until "Fix dikhao" in every story '+bad.hidden.slice(0,5).join(','));
@@ -35,7 +35,7 @@ const {launch,api,sleep}=require('./lib');
    await A.ev(()=>document.querySelector('#rdPause').scrollIntoView({block:'start'}));await sleep(150);await p.screenshot({path:process.env.SHOT+'-after.png'})}
  // Beat labels: six distinct colours (Cause and Measure used to share blue).
  await A.ev(()=>{STORE.set('readMode','story');openReader('scalability')});await sleep(150);await A.ev(()=>document.querySelector('#rdReveal').click());
- const cols=await A.ev(()=>[...document.querySelectorAll('.rdbeat .rdbl')].map(e=>getComputedStyle(e).backgroundColor));
+ const cols=await A.ev(()=>[...document.querySelectorAll('.rdbeat .chip')].map(e=>getComputedStyle(e).backgroundColor));
  t(cols.length===6&&new Set(cols).size===6,'beat labels use six distinct colours '+cols.join(' '));
  t(!errs.length,'no console/page errors '+errs.join('|'));
  await b.close()})().catch(e=>{console.log('FAIL crashed '+e.message);process.exit(1)});

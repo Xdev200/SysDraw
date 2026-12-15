@@ -7,7 +7,7 @@ const {launch,api,sleep}=require('./lib');
  t(v3.length>=10,'v3 stories present: '+v3.length+' of '+await A.ev(()=>Stories.count()));
  const id=v3.includes('load-balancer')?'load-balancer':v3[0];
  await A.ev(id=>{STORE.set('readMode','story');openReader(id)},id);await sleep(150);
- const r=await A.ev(()=>({frame:(document.querySelector('.rdframe')||{}).innerText||'',labels:[...document.querySelectorAll('.rdbl')].map(e=>e.innerText.trim().toLowerCase()),
+ const r=await A.ev(()=>({frame:(document.querySelector('.rdframe')||{}).innerText||'',labels:[...document.querySelectorAll('.rdbeat .chip')].map(e=>e.innerText.trim().toLowerCase()),
    fixHidden:document.querySelector('#rdFix').hidden,fixVisible:!!document.querySelector('#rdFix').offsetParent,pause:(document.querySelector('.rdpause')||{}).innerText||'',
    score:document.querySelectorAll('.rdscore tbody tr').length,svg:document.querySelectorAll('.rddiag svg').length,nodes:document.querySelectorAll('.rddiag svg rect').length,
    label:(document.querySelector('.rddiag svg')||{getAttribute:()=>''}).getAttribute('aria-label')||''}));

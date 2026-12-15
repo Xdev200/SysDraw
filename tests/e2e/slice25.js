@@ -18,8 +18,8 @@ const {launch,api,sleep}=require('./lib');
  const nb=await A.nodeBox(g.nodes[0].id);const wr=await A.ev(()=>{const r=document.querySelector('#wrap').getBoundingClientRect();return{l:r.left,t:r.top,w:r.width,h:r.height}});
  t(nb.x>=wr.l&&nb.x+nb.w<=wr.l+wr.w&&nb.y>=wr.t&&nb.y+nb.h<=wr.t+wr.h,'the placed node is fully inside the visible canvas');
  // tip pill: step 1 until the first connection
- t((await tip())==await A.ev(()=>TIP_A)&&/blue dot/.test(await tip()),'tip pill A (connect instruction) shows once a node exists: "'+await tip()+'"');
- await A.dragPalette('server',900,300);g=await A.graph();t(/blue dot/.test(await tip()),'still tip A with two unconnected nodes');
+ t((await tip())==await A.ev(()=>TIP_A)&&/orange dot/.test(await tip()),'tip pill A (connect instruction) shows once a node exists: "'+await tip()+'"');
+ await A.dragPalette('server',900,300);g=await A.graph();t(/orange dot/.test(await tip()),'still tip A with two unconnected nodes');
  await A.connectNodes(g.nodes[0].id,g.nodes[1].id);await sleep(100);
  t(/Delete removes the selection/.test(await tip())&&/pan/.test(await tip()),'after the first connection the pill switches to the Delete / pan tips');
  await sleep(8400);t((await tip())==''&&await A.ev(()=>STORE.get('ui.tipDone'))=='1','the tips hide by themselves after 8 s (ui.tipDone=1)');

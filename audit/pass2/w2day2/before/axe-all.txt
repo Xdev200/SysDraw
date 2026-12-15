@@ -1,0 +1,18 @@
+01-first-load-landing-1440: 1
+01-first-load-landing-768: 1
+01-first-load-landing-375: 1
+10-campaign-1440: 13
+10-campaign-768: 13
+10-campaign-375: 3
+13-profile-1440: 36
+13-profile-768: 24
+13-profile-375: 1
+x-landing-problem-1440: 5
+x-landing-problem-768: 1
+x-landing-problem-375: 1
+x-campaign-seeded-1440: 8
+x-campaign-seeded-768: 8
+x-profile-seeded-1440: 29
+x-profile-seeded-768: 19
+x-profile-seeded-375: 1
+TOTAL color-contrast violations 165, incomplete 1097, screens 96

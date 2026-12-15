@@ -100,7 +100,7 @@ const Landing=(()=>{
     return`<g class="ln ${n.cls}" data-node="${id}" transform="translate(${n.x},${n.y})">
       <g class="n-enter" style="animation-delay:${delay}s">
       <rect class="ln-bg" width="${NW}" height="${NH}" rx="12"/>
-      <svg x="5" y="5" width="48" height="48" viewBox="0 0 64 64">${ic}</svg>
+      <svg x="11" y="11" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>
       <text class="ln-label" x="58" y="35">${esc(n.label)}</text>${badge}</g></g>`;
   }
 
@@ -133,7 +133,7 @@ const Landing=(()=>{
     ].join('');
     return`<svg id="lCanvas" viewBox="0 0 770 520" role="img" aria-label="Animated system design: a single overloaded server, then a scaled architecture with a load balancer, cache, and replica.">
       <defs>
-        <marker id="lar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#111"/></marker>
+        <marker id="lar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="var(--line)"/></marker>
       </defs>
       <g id="lEdges">${eH}</g>
       <g id="lPackets">${packets}</g>
@@ -142,38 +142,38 @@ const Landing=(()=>{
   }
 
   function checksHTML(){
-    return CHECKS[state].map(c=>`<li class="lcheck ${c.on?'on':'off'}"><i>${c.on?'✓':'!'}</i><span>${esc(c.label)}</span></li>`).join('');
+    return CHECKS[state].map(c=>`<li class="lcheck ${c.on?'on':'off'}"><i>${c.on?ui('check'):'!'}</i><span>${esc(c.label)}</span></li>`).join('');
   }
 
   function miniPick(){
     return`<svg viewBox="0 0 260 92" aria-hidden="true">
-      <rect x="16" y="28" width="68" height="36" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-      <text x="50" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">URL</text>
-      <rect x="96" y="28" width="68" height="36" rx="10" fill="#F1DBB5" stroke="#111" stroke-width="2"/>
-      <text x="130" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">Chat</text>
-      <rect x="176" y="28" width="68" height="36" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-      <text x="210" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">Feed</text>
+      <rect x="16" y="28" width="68" height="36" rx="10" fill="var(--surface-card)" stroke="var(--line)" stroke-width="2"/>
+      <text x="50" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="IBM Plex Sans,Plex Sans Fallback,sans-serif" fill="var(--text)">URL</text>
+      <rect x="96" y="28" width="68" height="36" rx="10" fill="var(--surface-sunk)" stroke="var(--line)" stroke-width="2"/>
+      <text x="130" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="IBM Plex Sans,Plex Sans Fallback,sans-serif" fill="var(--text)">Chat</text>
+      <rect x="176" y="28" width="68" height="36" rx="10" fill="var(--surface-card)" stroke="var(--line)" stroke-width="2"/>
+      <text x="210" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="IBM Plex Sans,Plex Sans Fallback,sans-serif" fill="var(--text)">Feed</text>
     </svg>`;
   }
   function miniWire(){
     return`<svg viewBox="0 0 260 92" aria-hidden="true">
-      <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#111"/></marker></defs>
-      <rect x="18" y="27" width="70" height="38" rx="10" fill="#fff" stroke="#111" stroke-width="2.2"/>
-      <text x="53" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">Client</text>
-      <path d="M88,46 L122,46" stroke="#111" stroke-width="2.2" fill="none" marker-end="url(#m2)"/>
-      <rect x="128" y="27" width="70" height="38" rx="10" fill="#fff" stroke="#111" stroke-width="2.2"/>
-      <text x="163" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="Inter,sans-serif" fill="#111">Cache</text>
-      <circle cx="104" cy="46" r="4.5" fill="#44D98A" stroke="#111" stroke-width="1.4"/>
+      <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--line)"/></marker></defs>
+      <rect x="18" y="27" width="70" height="38" rx="10" fill="var(--surface-card)" stroke="var(--line)" stroke-width="2.2"/>
+      <text x="53" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="IBM Plex Sans,Plex Sans Fallback,sans-serif" fill="var(--text)">Client</text>
+      <path d="M88,46 L122,46" stroke="var(--line)" stroke-width="2.2" fill="none" marker-end="url(#m2)"/>
+      <rect x="128" y="27" width="70" height="38" rx="10" fill="var(--surface-card)" stroke="var(--line)" stroke-width="2.2"/>
+      <text x="163" y="51" text-anchor="middle" font-size="10" font-weight="800" font-family="IBM Plex Sans,Plex Sans Fallback,sans-serif" fill="var(--text)">Cache</text>
+      <circle cx="104" cy="46" r="4.5" fill="var(--ok-fill)" stroke="var(--line)" stroke-width="1.4"/>
     </svg>`;
   }
   function miniFeedback(){
     return`<svg viewBox="0 0 260 92" aria-hidden="true">
-      <rect x="20" y="18" width="220" height="24" rx="8" fill="#D9F6E6" stroke="#111" stroke-width="2"/>
-      <circle cx="36" cy="30" r="6" fill="#44D98A" stroke="#111" stroke-width="1.6"/>
-      <text x="50" y="34" font-size="11" font-weight="800" font-family="Inter,sans-serif" fill="#111">No SPOF</text>
-      <rect x="20" y="50" width="220" height="24" rx="8" fill="#D9F6E6" stroke="#111" stroke-width="2"/>
-      <circle cx="36" cy="62" r="6" fill="#44D98A" stroke="#111" stroke-width="1.6"/>
-      <text x="50" y="66" font-size="11" font-weight="800" font-family="Inter,sans-serif" fill="#111">p99 &lt; 25ms</text>
+      <rect x="20" y="18" width="220" height="24" rx="8" fill="var(--ok-tint)" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="36" cy="30" r="6" fill="var(--ok-fill)" stroke="var(--line)" stroke-width="1.6"/>
+      <text x="50" y="34" font-size="11" font-weight="800" font-family="IBM Plex Sans,Plex Sans Fallback,sans-serif" fill="var(--text)">No SPOF</text>
+      <rect x="20" y="50" width="220" height="24" rx="8" fill="var(--ok-tint)" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="36" cy="62" r="6" fill="var(--ok-fill)" stroke="var(--line)" stroke-width="1.6"/>
+      <text x="50" y="66" font-size="11" font-weight="800" font-family="IBM Plex Sans,Plex Sans Fallback,sans-serif" fill="var(--text)">p99 &lt; 25ms</text>
     </svg>`;
   }
 
@@ -185,7 +185,7 @@ const Landing=(()=>{
       return`<button class="lchip" type="button" data-act="scenario" data-id="${esc(s.id)}"><small>${esc(track)}</small>${esc(s.title)}</button>`;
     }).join('');
     return`<header class="lhead">
-      <div class="logo"><span class="hex">⬡</span> SysDraw</div>
+      <div class="logo"><span class="hex">${ui('logo')}</span> SysDraw</div>
       <div class="lhead-sp"></div>
       <button class="lskip" type="button" data-act="enter">Open canvas</button>
     </header>
@@ -197,7 +197,7 @@ const Landing=(()=>{
           <p class="llead">Drag real components onto a canvas, wire them up, and see what breaks. Then fix the design and watch the checks go green.</p>
           <div class="lcta">
             <button class="pri lcta-pri" type="button" data-act="enter">Start Designing</button>
-            <button class="lcta-sec" type="button" data-act="stories">Read Hinglish Stories</button>
+            <button type="button" data-act="stories">Read Hinglish Stories</button>
           </div>
           <p class="lchips-label">Or jump into a problem</p>
           <div class="lchips" id="lChips">${chips}</div>
@@ -207,8 +207,8 @@ const Landing=(()=>{
             <div class="ldemo-top">
               <span class="ldemo-live"><i></i>Live demo</span>
               <div class="ldemo-toggle" role="tablist" aria-label="Demo state">
-                <button type="button" role="tab" data-state="problem" aria-selected="false">Problem: Bottleneck</button>
-                <button type="button" role="tab" data-state="fix" aria-selected="true">Wired Fix: Scaled</button>
+                <button type="button" class="ghost" role="tab" data-state="problem" aria-selected="false">Problem: Bottleneck</button>
+                <button type="button" class="ghost" role="tab" data-state="fix" aria-selected="true">Wired Fix: Scaled</button>
               </div>
             </div>
             <div class="ldemo-stage">${canvasHTML()}</div>

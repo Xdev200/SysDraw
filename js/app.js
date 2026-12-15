@@ -1,4 +1,5 @@
 // ---- SysDraw app: canvas editor + scenario UI ----
+const TIER_CHIP={Beginner:'chip-ok',Intermediate:'chip-acc',Advanced:'chip-hi',Expert:'chip-acc',Custom:'chip-sunk'};
 const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',W=180,H=68;
 let g={nodes:[],edges:[]},sel=null,pan={x:0,y:0},nid=1,cur=null,attemptHints=0,revealed=new Set(),lastRes=null,tab='brief',inspectT=null,linking=null,kbId=null,inspectId=null,armedBy='ptr';
 const errors=[];window.addEventListener('error',e=>errors.push(e.message));
@@ -6,7 +7,7 @@ const allScenarios=()=>[...(typeof campaignScenarios==='function'?campaignScenar
 const findS=id=>(typeof allCampaignScenarios==='function'?allCampaignScenarios():SCENARIOS).concat(P.custom).find(s=>s.id==id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // ---------- palette ----------
-function renderPalette(){const pal=$('#pal');pal.innerHTML='<div class="dhead"><b>Parts</b><button type="button" class="dclose" aria-label="Close parts">✕ Close</button></div>';
+function renderPalette(){const pal=$('#pal');pal.innerHTML='<div class="dhead"><b>Parts</b><button type="button" class="dclose" aria-label="Close parts">'+ui('close')+'Close</button></div>';
  const cats=(typeof curTrack!=='undefined'&&curTrack==='frontend'&&typeof FRONTEND_CATS!=='undefined')?FRONTEND_CATS:null;
  if(cats){cats.forEach(g=>{const h=document.createElement('div');h.className='pgrp';h.textContent=g.label;pal.append(h);
   g.types.forEach(k=>{if(C[k])pal.append(paletteItem(k))})})}
@@ -47,7 +48,7 @@ function draw(){const fa=document.activeElement,fn=fa&&fa.closest&&fa.closest('#
  if(armed&&!N(armed))armed=null;
  if(!armed)armedBy='ptr';const rid=N(kbId)?kbId:(g.nodes[0]&&g.nodes[0].id);
  g.nodes.forEach(n=>{const gr=el('g',{class:'node'+(sel&&sel.n==n?' sel':'')+(armed==n.id?' armed':''),transform:`translate(${n.x},${n.y})`,'data-id':n.id,tabindex:n.id==rid?0:-1,role:'button','aria-label':nodeAria(n)});gr.onfocus=()=>{kbId=n.id;ng.querySelectorAll('g.node').forEach(x=>x.setAttribute('tabindex',x===gr?'0':'-1'))};gr.onkeydown=e=>nodeKey(e,n);gr.append(el('rect',{width:W,height:H,rx:12}));
-  const ic=el('svg',{x:8,y:6,width:56,height:56,viewBox:'0 0 64 64'});ic.innerHTML=(ICON[n.t]||ICON.client)();const t2=el('text',{x:68,y:39});nodeText(t2,cname(n.t));gr.append(ic,t2);
+  const ic=el('svg',{x:14,y:14,width:40,height:40,viewBox:ICON_VB,'aria-hidden':'true'});ic.innerHTML=(ICON[n.t]||ICON.client)();const t2=el('text',{x:68,y:39});nodeText(t2,cname(n.t));gr.append(ic,t2);
   const ph=el('circle',{class:'porthit',cx:W,cy:H/2,r:14}),pt=el('circle',{class:'port',cx:W,cy:H/2,r:6});ph.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();startLink(n,ev)};gr.append(ph,pt);
   gr.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();sel={n};drag(n,ev);draw()};ng.append(gr)});
  $('#armNote').hidden=!armed;if(armed)$('#armNote').textContent=armedBy=='key'?`Connecting from ${nodeLabel(N(armed))}: arrow keys choose a part, Enter connects, Escape cancels`:'Tap another part to connect';
@@ -55,7 +56,7 @@ function draw(){const fa=document.activeElement,fn=fa&&fa.closest&&fa.closest('#
  syncDel();syncEmpty();if(typeof Onboarding!='undefined')Onboarding.tick()}
 // ---------- empty canvas + progressive tip (W1-10) ----------
 // card: no nodes yet (and the tour is not talking). pill: step 1 until the first arrow, then the pan / Delete tips for 8 s, then gone for good (ui.tipDone).
-const TIP_A='Drag a part onto the canvas, then drag from its blue dot to another part to connect them.',TIP_B='Click a part to learn about it. Delete removes the selection (on touch, tap 🗑). Drag the background to pan.';
+const TIP_A='Drag a part onto the canvas, then drag from its orange dot to another part to connect them.',TIP_B='Click a part to learn about it. Delete removes the selection (on touch, tap the Delete button). Drag the background to pan.';
 let tipSeenA=false,tipTimer=0,tipPrevEdges=0;
 const firstPart=()=>curTrack==='frontend'?['browser-client','Browser']:['client','Client'];
 function syncEmpty(){const card=$('#emptyState'),tip=$('#tip');if(!card||!tip)return;
@@ -146,15 +147,15 @@ function inspect(t,id){inspectT=t;inspectId=id==null?null:id;inspectC=null;setTa
 let inspectC=null;function showConcept(id){if(!Concepts.get(id))return;inspectC=id;if(typeof Viewed!=='undefined')Viewed.add(id);setTab('inspect');const sb=$('#sideBody');if(sb)sb.scrollTop=0}
 function linksHTML(ls){ls=safeLinks(ls);return ls.length?`<h3>Further reading</h3><ul class=req>${ls.map(l=>`<li><a href="${esc(l.url)}" target=_blank rel="noopener noreferrer">${esc(l.label)}</a></li>`).join('')}</ul>`:''}
 function affiliateHTML(ctx){const A=(CONFIG.AFFILIATES||[]).map((a,i)=>({...a,i})).filter(a=>a&&a.name&&typeof a.url=='string'&&/^https:\/\//i.test(a.url));if(!A.length)return'';
- return`<div class=aff data-ctx="${ctx}"><div class=affh>Recommended resources <span class=affd>Affiliate link</span></div>${A.map(a=>`<a class=affi href="${esc(a.url)}" target=_blank rel="sponsored noopener noreferrer" onclick="track('affiliate_click',{name:CONFIG.AFFILIATES[${a.i}].name,context:'${ctx}'})"><b>${esc(a.name)}</b>${a.blurb?`<span>${esc(a.blurb)}</span>`:''}<em class=affd>Affiliate link</em></a>`).join('')}<div class=affnote>Affiliate links: SysDraw may earn a commission if you buy through them, at no extra cost to you.</div></div>`}
+ return`<div class=aff data-ctx="${ctx}"><div class=affh>Recommended resources <span class="chip chip-ink">Affiliate link</span></div>${A.map(a=>`<a class=affi href="${esc(a.url)}" target=_blank rel="sponsored noopener noreferrer" onclick="track('affiliate_click',{name:CONFIG.AFFILIATES[${a.i}].name,context:'${ctx}'})"><b>${esc(a.name)}</b>${a.blurb?`<span>${esc(a.blurb)}</span>`:''}<em class="chip chip-ink">Affiliate link</em></a>`).join('')}<div class=affnote>Affiliate links: SysDraw may earn a commission if you buy through them, at no extra cost to you.</div></div>`}
 // the Learn card starts collapsed and keeps the user's last choice
 function setLearnOpen(on){const v=on?'1':'0';if(STORE.get('ui.learnOpen')!==v)STORE.set('ui.learnOpen',v)}
 function learnHTML(s){const L=s.learn||{},cs=(L.concepts||[]).map(id=>Concepts.get(id)).filter(Boolean),links=linksHTML(L.links),aff=affiliateHTML('learn');if(!cs.length&&!links&&!aff)return'';
- return`<details class=learn${STORE.get('ui.learnOpen')=='1'?' open':''} ontoggle="setLearnOpen(this.open)"><summary>📚 Learn first <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard onclick="openTopic('${esc(c.id)}')"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
-const chip=(t,no)=>`<span class="chipc${no?' no':''}">${iconSVG(t,22)}${cname(t)}</span>`;
+ return`<details class=learn${STORE.get('ui.learnOpen')=='1'?' open':''} ontoggle="setLearnOpen(this.open)"><summary>${ui('books')}Learn first <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard onclick="openTopic('${esc(c.id)}')"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
+const chip=(t,no)=>`<span class="chip${no?' chip-no':''}">${iconSVG(t,22)}${cname(t)}</span>`;
 // Inspect → Connections: the same list serves keyboard, screen-reader and touch users (no drag needed to add or remove an arrow)
 function connsHTML(){const n=N(inspectId);if(!n)return'';const outs=g.edges.filter(e=>e.a==n.id),ins=g.edges.filter(e=>e.b==n.id);
- const row=(e,o)=>{const m=N(o?e.b:e.a);if(!m)return'';const lab=nodeLabel(m),txt=o?`${nodeLabel(n)} to ${lab}`:`${lab} to ${nodeLabel(n)}`;return`<li><span>${o?'Sends to':'Receives from'} <b>${esc(lab)}</b></span><button type=button class=cx data-a="${e.a}" data-b="${e.b}" aria-label="Remove connection ${esc(txt)}">✕</button></li>`};
+ const row=(e,o)=>{const m=N(o?e.b:e.a);if(!m)return'';const lab=nodeLabel(m),txt=o?`${nodeLabel(n)} to ${lab}`:`${lab} to ${nodeLabel(n)}`;return`<li><span>${o?'Sends to':'Receives from'} <b>${esc(lab)}</b></span><button type=button class=cx data-a="${e.a}" data-b="${e.b}" aria-label="Remove connection ${esc(txt)}">${ui('close')}</button></li>`};
  const opts=g.nodes.filter(m=>m!==n&&!outs.some(e=>e.b==m.id));
  return`<h3 id=cnH tabindex=-1>Connections of ${esc(nodeLabel(n))}</h3>`+(outs.length||ins.length?`<ul class=conns aria-labelledby=cnH>${outs.map(e=>row(e,1)).join('')}${ins.map(e=>row(e,0)).join('')}</ul>`:'<p class=mut>No connections yet.</p>')
   +(opts.length?`<div class=addconn><label for=acSel>Add connection to</label><select id=acSel>${opts.map(m=>`<option value="${m.id}">${esc(nodeLabel(m))}</option>`).join('')}</select><button type=button id=acBtn>Add connection</button></div>`:'')}
@@ -162,23 +163,23 @@ $('#sideBody').addEventListener('click',e=>{const t=e.target.closest&&e.target.c
  if(t.id=='acBtn'){const n=N(inspectId),m=N(+$('#acSel').value);if(!n||!m)return;const ok=connect(n.id,m.id);announce(ok?`Connected ${nodeLabel(n)} to ${nodeLabel(m)}.`:`${nodeLabel(n)} is already connected to ${nodeLabel(m)}.`);const s=$('#acSel');(s||$('#cnH')).focus();return}
  const a=+t.dataset.a,b=+t.dataset.b,A=N(a),B=N(b);g.edges=g.edges.filter(z=>!(z.a==a&&z.b==b));if(sel&&sel.e&&sel.e.a==a&&sel.e.b==b)sel=null;draw();touch();renderSide();
  if(A&&B)announce(`Connection removed: ${nodeLabel(A)} to ${nodeLabel(B)}.`);($('#sideBody .cx')||$('#acSel')||$('#cnH')).focus()});
-// Remove the selected part (and its arrows) or the selected arrow. Shared by the Delete key and the touch-reachable 🗑 button (#delSel, Inspect #insDel).
+// Remove the selected part (and its arrows) or the selected arrow. Shared by the Delete key and the touch-reachable Delete button (#delSel, Inspect #insDel).
 function deleteSelection(){if(!sel||!(sel.n||sel.e))return false;let msg;
  if(sel.n){const n=sel.n,lab=nodeLabel(n);g.edges=g.edges.filter(z=>z.a!=n.id&&z.b!=n.id);g.nodes=g.nodes.filter(m=>m!=n);msg=`${lab} removed.`}
  else{const A=N(sel.e.a),B=N(sel.e.b);g.edges=g.edges.filter(z=>z!=sel.e);msg=A&&B?`Connection removed: ${nodeLabel(A)} to ${nodeLabel(B)}.`:'Connection removed.'}
  sel=null;draw();renderSide();touch();announce(msg);return true}
 function syncDel(){const d=$('#delSel');if(!d)return;const has=!!(sel&&(sel.n||sel.e));d.hidden=!has;if(!has)return;
- d.textContent='🗑 Delete';d.setAttribute('aria-label',sel.n?`Delete ${nodeLabel(sel.n)}`:'Delete the selected arrow')}
+ d.innerHTML=ui('trash')+'Delete';d.setAttribute('aria-label',sel.n?`Delete ${nodeLabel(sel.n)}`:'Delete the selected arrow')}
 $('#delSel').addEventListener('click',deleteSelection);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#insDel'))deleteSelection()});
 function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='inspect');
  if(tab=='inspect'){if(inspectC){b.innerHTML=(inspectT?`<p><button onclick="inspectC=null;renderSide()">← ${esc(C[inspectT][1])}</button></p>`:'')+conceptCard(Concepts.get(inspectC));return}
   if(!inspectT){b.innerHTML='<p class=mut>Click any component (on the canvas or in the palette) to learn about it.</p>';return}const c=C[inspectT];
-  const cc=Concepts.forComponent(inspectT),del=sel&&sel.n&&sel.n.t==inspectT?'<p><button type=button id=insDel class="dng" aria-label="Delete '+esc(nodeLabel(sel.n))+'">🗑 Delete this part</button></p><p class=mut>On a keyboard you can also press Delete. Undo brings it back.</p>':'';
-  b.innerHTML=`<div style="text-align:center">${iconSVG(inspectT,96)}</div><h2>${c[1]}</h2><p>${c[2]}</p>`+del+(cc?conceptCard(cc):`<h3>When to use</h3><p>${c[3]}</p><h3>Trade-offs</h3><p>${c[4]}</p>`)+connsHTML();return}
- if(!cur){b.innerHTML=`<h2>Free build</h2><p>Sandbox mode: drag components, wire them up, then press <b>Check</b> for a quick sanity review (no XP).</p><button class=pri onclick="showCampaign()">🗺 Open the campaign</button> <button onclick="startDaily()">📅 Daily challenge</button>${hintsHTML()}${resultHTML()}`;return}
+  const cc=Concepts.forComponent(inspectT),del=sel&&sel.n&&sel.n.t==inspectT?'<p><button type=button id=insDel class="dng" aria-label="Delete '+esc(nodeLabel(sel.n))+'">'+ui('trash')+'Delete this part</button></p><p class=mut>On a keyboard you can also press Delete. Undo brings it back.</p>':'';
+  b.innerHTML=`<div style="text-align:center">${iconSVG(inspectT,64)}</div><h2>${c[1]}</h2><p>${c[2]}</p>`+del+(cc?conceptCard(cc):`<h3>When to use</h3><p>${c[3]}</p><h3>Trade-offs</h3><p>${c[4]}</p>`)+connsHTML();return}
+ if(!cur){b.innerHTML=`<h2>Free build</h2><p>Sandbox mode: drag components, wire them up, then press <b>Check</b> for a quick sanity review (no XP).</p><button class=pri onclick="showCampaign()">${ui('map')}Open the campaign</button> <button onclick="startDaily()">${ui('calendar')}Daily challenge</button>${hintsHTML()}${resultHTML()}`;return}
  const s=cur,isD=dailyScenario()&&dailyScenario().id==s.id;
- b.innerHTML=`<div><span class="badge t-${s.tier}">${s.tier}</span>${s.type=='incident'?'<span class="badge b-inc">🚨 Incident</span>':''}${isD?'<span class="badge b-pro">📅 Daily +75 XP</span>':''}</div>
+ b.innerHTML=`<div><span class="chip ${TIER_CHIP[s.tier]}">${s.tier}</span>${s.type=='incident'?'<span class="chip chip-ink">'+ui('siren')+'Incident</span>':''}${isD?'<span class="chip chip-sunk">'+ui('calendar')+'Daily +75 XP</span>':''}</div>
  <h2>${esc(s.title)}</h2><div class=brief>${esc(s.brief)}</div>
  <h3>Requirements</h3>${checklistHTML(s)}${learnHTML(s)}
  ${s.stats&&Object.keys(s.stats).length?`<h3>Targets</h3><div class=stats>${Object.entries(s.stats).map(([k,v])=>`<div class=stat><small>${k.replace('ReadWrite','Read : Write')}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}
@@ -186,7 +187,8 @@ function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='in
  ${(s.forbidden||[]).length?`<h3>Forbidden</h3><div class=chips>${s.forbidden.map(([t])=>chip(t,1)).join('')}</div>`:''}
  ${(s.reqs||[]).length?`<details class=notes><summary>What the client asked for <span class=mut>${s.reqs.length}</span></summary><ul class=req>${s.reqs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details>`:''}
  <p class=mut style="margin-top:12px">Reward: up to <b>${Math.round((s.custom?80:TIER_XP[s.tier])*1.25)+30} XP</b> · Best: ${starStr((P.best[s.id]||{}).stars||0)}</p>${resultTail()}`}
-const starStr=n=>[1,2,3].map(i=>`<span class="${i<=n?'':'off'}">⭐</span>`).join('');
+function soonToast(t){toast(ui('barrier')+'Coming soon',t+' scenarios are on the way.')}
+const starStr=n=>[1,2,3].map(i=>`<span class="${i<=n?'':'off'}">${ui(i<=n?'starfill':'star')}</span>`).join('');
 // microcopy #2/#3: say what the number means and what to do next
 function scoreLine(r){const n=r.rs.length,ok=r.rs.filter(x=>x.ok).length,cap=r.capped?` Capped at ${r.stars}★ until “${esc(r.capped)}” passes.`:'';
  if(ok==n)return`All ${plural(n,'check')} pass.`;
@@ -195,17 +197,17 @@ function scoreLine(r){const n=r.rs.length,ok=r.rs.filter(x=>x.ok).length,cap=r.c
  return r.capped?`${ok} of ${n} checks pass.${cap}`:`Pass ${plural(need,'more check')} to earn your first star.`}
 // microcopy #4/#5: partial credit is named as partial
 function checkToast(r){const f=r.rs.filter(x=>!x.ok).length,xp=r.award.total?`+${r.award.total} XP`:r.stars==3?'No new XP. You already hold the top score here.':'No new XP. Beat your best score to earn more.';
- return r.stars==3?['🏆 Perfect design!',`${starStr(3)} ${xp}`]:[`${r.stars}★ earned`,`${plural(f,'check')} still failing. ${xp}`]}
+ return r.stars==3?[ui('trophy')+'Perfect design!',`${starStr(3)} ${xp}`]:[`${r.stars}★ earned`,`${plural(f,'check')} still failing. ${xp}`]}
 // One row per graded rule, in grading order. Before the first Check every row is ☐; after it ✅ / ❌.
-const ruleRow=(x,i,state)=>`<div class="rule${state=='fail'?' f':state=='todo'?' todo':''}"><span aria-hidden="true">${state=='ok'?'✅':state=='fail'?'❌':'☐'}</span><div><span class=sr>${state=='ok'?'Passing: ':state=='fail'?'Failing: ':'Not checked yet: '}</span>${esc(x.label)}${state=='fail'?(revealed.has(x.label)?`<div class=h>💡 ${esc(x.hint)}</div>`:`<div><button onclick="revealHint(lastRes.rs[${i}].label)">💡 Reveal hint</button></div>`):state=='todo'&&revealed.has(x.label)?`<div class=h>💡 ${esc(x.hint)}</div>`:''}</div></div>`;
+const ruleRow=(x,i,state)=>`<div class="rule${state=='fail'?' f':state=='todo'?' todo':''}"><span aria-hidden="true">${ui(state=='ok'?'checkcircle':state=='fail'?'xcircle':'box')}</span><div><span class=sr>${state=='ok'?'Passing: ':state=='fail'?'Failing: ':'Not checked yet: '}</span>${esc(x.label)}${state=='fail'?(revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:`<div><button onclick="revealHint(lastRes.rs[${i}].label)">${ui('bulb')}Reveal hint</button></div>`):state=='todo'&&revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:''}</div></div>`;
 function checklistHTML(s){const r=lastRes;
  if(!r){const live=grade(s,g).rs;return`<div class=checklist>${live.map((x,i)=>ruleRow(x,i,'todo')).join('')}</div><p class=mut id=chkNote>${plural(live.length,'check')} grade your design. Press <b>Check design</b> to see which pass.</p>`}
  return`<div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>${xpLine(r)}<p class="mut stale" id=stale${r.stale?'':' hidden'}>Edited since your last Check. Press <b>Check design</b> to refresh.</p></div><div class=checklist>${r.rs.map((x,i)=>ruleRow(x,i,x.ok?'ok':'fail')).join('')}</div>`}
-const xpLine=r=>r.award&&r.award.total?`<div class=xpgain>+${r.award.gained} XP${r.award.bonus?` · +${r.award.bonus} daily bonus`:''}${r.noHints&&r.stars?' · 🧠 no-hint bonus':''}</div>`:'';
+const xpLine=r=>r.award&&r.award.total?`<div class=xpgain>+${r.award.gained} XP${r.award.bonus?` · +${r.award.bonus} daily bonus`:''}${r.noHints&&r.stars?' · '+ui('brain')+'no-hint bonus':''}</div>`:'';
 // below the list: model answer, next scenario, affiliate slot
 function resultTail(){const r=lastRes;if(!r)return'';let h='';
  if(cur&&r.stars>0){const canModel=isPro()||cur.custom||CONFIG.FREE.modelAnswerTiers.includes(cur.tier);
-  h+=`<h3>Model answer</h3>`+(canModel?`<div class=model>${esc(cur.model||'—')}</div>`:`<div class=locked>🔒 Model answers for ${cur.tier} scenarios are a Pro feature.<br><button class=gold style="margin-top:8px" onclick="showPricing('Model answers')">Unlock with Pro</button></div>`);
+  h+=`<h3>Model answer</h3>`+(canModel?`<div class=model>${esc(cur.model||'—')}</div>`:`<div class=locked>${ui('lock')}Model answers for ${cur.tier} scenarios are a Pro feature.<br><button class=pri style="margin-top:8px" onclick="showPricing('Model answers')">Unlock with Pro</button></div>`);
   const nx=nextScenario();if(nx)h+=`<p><button class=pri onclick="openScenario('${nx.id}')">Next: ${esc(nx.title)} →</button></p>`}
  if(cur)h+=affiliateHTML('results');return h}
 // free build has no checklist, so it keeps the Review block
@@ -215,12 +217,12 @@ function nextScenario(){const list=typeof campaignScenarios==='function'?campaig
 // ---------- scenario flow ----------
 function openScenario(id,opts){const s=findS(id);if(!s)return false;
  if(s.track&&typeof setTrack==='function'&&s.track!==curTrack)setTrack(s.track,{keepScenario:true});
- if(!s.custom&&!isLive(s)){toast('🚧 Coming soon',`${s.tier} scenarios are on the way.`);return false}
+ if(!s.custom&&!isLive(s)){soonToast(s.tier);return false}
  if(proLocked(s)){showPricing(`"${s.title}" is a Pro scenario`);return false}
- if(!(opts&&opts.fromLanding)&&!playable(s)){toast('🔒 Locked','Solve the previous scenario to unlock this one.');return false}
+ if(!(opts&&opts.fromLanding)&&!playable(s)){toast(ui('lock')+'Locked','Solve the previous scenario to unlock this one.');return false}
  flushAutosave();cur=s;attemptHints=0;revealed=new Set();lastRes=null;closeModal();track('scenario_start',{id:s.id,tier:s.tier,type:s.type});
  setGraph(storedGraph('draft.'+s.id)||storedGraph('design.'+s.id)||s.start);
- $('#banner').style.display=s.type=='incident'?'block':'none';$('#banner').textContent=s.type=='incident'?'🚨 Incident: fix the existing (broken) design':'';
+ $('#banner').style.display=s.type=='incident'?'block':'none';$('#banner').innerHTML=s.type=='incident'?ui('siren')+'Incident: fix the existing (broken) design':'';
  if(!s.custom)STORE.set('ui.lastScenario',s.id); // D8-5: re-entering the app reopens this one (additive key, no schema change)
  updateHeader();setTab('brief');if(narrow()&&!(opts&&opts.quiet))setDrawer('side');return true}
 function freeBuild(){flushAutosave();cur=null;lastRes=null;const d=storedGraph('draft.free');if(d)setGraph(d);$('#banner').style.display='none';updateHeader();setTab('brief')}
@@ -234,20 +236,20 @@ function doCheck(){const s=cur||{rules:['entry','db','mon','conn'],required:[],f
  lastRes=r;announceCheck(r);updateHeader();setTab('brief');if(narrow()){setDrawer('side');const sb=$('#sideBody'),rs=$('#sideBody .res');if(rs)sb.scrollTop+=rs.getBoundingClientRect().top-sb.getBoundingClientRect().top-6}Onboarding.onCheck();return r}
 function revealHint(label){if(revealed.has(label))return;if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(label);updateHeader();renderSide()}
 function hintBtn(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);const fail=r.rs.filter(x=>!x.ok);
- if(!fail.length){toast('👍 Looks good','All checks pass. Hit Check to claim your stars!');return}
- const x=fail.find(x=>!revealed.has(x.label));if(!x){toast('💡 All hints revealed','Every failing check already has its hint shown in the Scenario panel.');setTab('brief');return}
+ if(!fail.length){toast(ui('check')+'Looks good','All checks pass. Hit Check to claim your stars!');return}
+ const x=fail.find(x=>!revealed.has(x.label));if(!x){toast(ui('bulb')+'All hints revealed','Every failing check already has its hint shown in the Scenario panel.');setTab('brief');return}
  if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(x.label);
- toast('💡 Hint',esc(x.hint));updateHeader();setTab('brief')}
+ toast(ui('bulb')+'Hint',esc(x.hint));updateHeader();setTab('brief')}
 function hintsHTML(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const rs=scenarioRules(s).filter(x=>revealed.has(x.label));if(!rs.length||lastRes)return'';
- return`<h3>Hints</h3>`+rs.map(x=>`<div class="rule f"><span>💡</span><div>${esc(x.label)}<div class=h>${esc(x.hint)}</div></div></div>`).join('')}
+ return`<h3>Hints</h3>`+rs.map(x=>`<div class="rule f"><span>${ui('bulb')}</span><div>${esc(x.label)}<div class=h>${esc(x.hint)}</div></div></div>`).join('')}
 // ---------- header ----------
 function updateHeader(){const L=levelOf(P.xp);$('#lvlRing').style.setProperty('--p',(L.pct*100)+'%');$('#lvlNum').textContent=L.i+1;$('#lvlTitle').textContent=L.title;
- $('#xpTxt').textContent=`${P.xp} XP`+(L.next?` / ${L.next}`:'');$('#xpFill').style.width=(L.pct*100)+'%';$('#streak').textContent=`🔥 ${P.streak}`;
+ $('#xpTxt').textContent=`${P.xp} XP`+(L.next?` / ${L.next}`:'');$('#xpFill').style.width=(L.pct*100)+'%';$('#streak').innerHTML=ui('flame')+P.streak;
  $('#scTitle').innerHTML=cur?`<b>${esc(cur.title)}</b> · ${cur.tier}`:'Free build';
- const hl=hintsLeft();$('#hintLeft').textContent=hl==Infinity?'∞':hl;$('#goPro').style.display=isPro()?'none':'';$('#proTag').style.display=CONFIG.PRO_ENABLED&&P.pro?'':'none';
- document.querySelectorAll('[data-pro]').forEach(b=>b.querySelector('.lk')&&(b.querySelector('.lk').textContent=isPro()?'':'🔒'))}
+ const hl=hintsLeft();$('#hintLeft').textContent=hl==Infinity?'∞':hl;$('#hint').setAttribute('aria-label',hl==Infinity?'Hint, unlimited':'Hint, '+hl+' left');$('#goPro').style.display=isPro()?'none':'';$('#proTag').style.display=CONFIG.PRO_ENABLED&&P.pro?'':'none';
+ document.querySelectorAll('[data-pro]').forEach(b=>b.querySelector('.lk')&&(b.querySelector('.lk').innerHTML=isPro()?'':ui('lock',null,'Pro feature')))}
 // ---------- simulate ----------
-let simT=null;function toggleSim(){if(simT){clearInterval(simT);simT=null;$('#dg').innerHTML='';$('#sim').textContent='▶ Simulate';return}$('#sim').textContent='■ Stop';bump('sims');
+let simT=null;function toggleSim(){if(simT){clearInterval(simT);simT=null;$('#dg').innerHTML='';$('#sim').innerHTML=ui('play')+'Simulate';return}$('#sim').innerHTML=ui('stop')+'Stop';bump('sims');
  simT=setInterval(()=>{const st=g.nodes.filter(n=>CLI.includes(n.t));(st.length?st:g.nodes.slice(0,1)).forEach(s=>hop(s,0))},700)}
 function hop(n,d){if(d>12)return;const out=g.edges.filter(e=>e.a==n.id);if(!out.length)return;const e=out[Math.random()*out.length|0],b=N(e.b);if(!b)return;const p=edgePt(n,ctr(b)),q=edgePt(b,ctr(n)),dot=el('circle',{class:'dot',r:5});$('#dg').append(dot);let t=0;
  (function f(){t+=.04;if(t>=1||!simT){dot.remove();if(simT)hop(b,d+1);return}dot.setAttribute('cx',p.x+(q.x-p.x)*t);dot.setAttribute('cy',p.y+(q.y-p.y)*t);requestAnimationFrame(f)})()}
@@ -277,21 +279,21 @@ function clearCanvas(){if(!g.nodes.length&&!g.edges.length)return;
 // scenario switch still saves to the right place). Explicit 💾 Save (design.<id>) is separate and untouched.
 const AUTOSAVE_MS=400;let asTimer=null,asKey=null;
 const draftKey=()=>'draft.'+(cur?cur.id:'free');
-const setAsv=t=>{const e=$('#asv');if(e)e.textContent=t};
+const setAsv=(t,ic)=>{const e=$('#asv');if(e)e.innerHTML=(ic?ui(ic):'')+t};
 function touch(){Hist.push();if(lastRes&&!lastRes.stale){lastRes.stale=true;const e=document.getElementById('stale');if(e)e.hidden=false}asKey=draftKey();clearTimeout(asTimer);asTimer=setTimeout(flushAutosave,AUTOSAVE_MS);setAsv('Saving…');if(tab=='inspect'&&inspectId!=null&&!inspectC)renderSide()}
 function flushAutosave(){clearTimeout(asTimer);asTimer=null;if(!asKey)return;const k=asKey;asKey=null;
- setAsv(STORE.set(k,JSON.stringify({v:1,at:new Date().toISOString(),graph:{nodes:g.nodes,edges:g.edges}}))?'✓ Draft saved':'⚠ Not saved')}
+ {const ok=STORE.set(k,JSON.stringify({v:1,at:new Date().toISOString(),graph:{nodes:g.nodes,edges:g.edges}}));setAsv(ok?'Draft saved':'Not saved',ok?'check':'warning')}}
 function dropDraft(){clearTimeout(asTimer);asTimer=null;asKey=null;STORE.del(draftKey());setAsv('')}
 addEventListener('pagehide',flushAutosave);addEventListener('beforeunload',flushAutosave);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flushAutosave()});
 // ---------- save / export ----------
 const slot=()=>'design.'+(cur?cur.id:'free');
-function saveDesign(){if(STORE.set(slot(),JSON.stringify(g)))toast('💾 Saved','Design saved in this browser.');else toast('⚠ Not saved','This browser blocked or filled its storage. Use File → Export JSON to keep a copy.')}
-function loadDesign(){const s=storedGraph(slot());if(s){replaceGraph(s);toast('📂 Loaded','Restored your saved design.')}else toast('Nothing saved','No saved design for this scenario yet.')}
+function saveDesign(){if(STORE.set(slot(),JSON.stringify(g)))toast(ui('save')+'Saved','Design saved in this browser.');else toast(ui('warning')+'Not saved','This browser blocked or filled its storage. Use File → Export JSON to keep a copy.')}
+function loadDesign(){const s=storedGraph(slot());if(s){replaceGraph(s);toast(ui('folder')+'Loaded','Restored your saved design.')}else toast('Nothing saved','No saved design for this scenario yet.')}
 function resetDesign(){const base=cur&&cur.start?{nodes:cur.start.nodes,edges:cur.start.edges}:{nodes:[],edges:[]},dirty=Hist.snap()!==JSON.stringify(base),saved=STORE.get(slot())!=null;
  const go=()=>{const old=STORE.get(slot());if(old!=null)STORE.set('backup.reset.'+slot(),old);STORE.del(slot());setGraph(base,true);Hist.push();dropDraft();lastRes=null;renderSide()};
  if(!dirty&&!saved){go();return}
- askConfirm({title:'Reset this scenario?',body:`The canvas goes back to ${cur&&cur.start?'the starting design':'empty'}, discarding your ${plural(g.nodes.length,'component')}${saved?' and your 💾 saved copy of this scenario':''}. You can undo the canvas change with ${MOD}Z.`,ok:'Reset scenario'},go)}
+ askConfirm({title:'Reset this scenario?',body:`The canvas goes back to ${cur&&cur.start?'the starting design':'empty'}, discarding your ${plural(g.nodes.length,'component')}${saved?' and your saved copy of this scenario':''}. You can undo the canvas change with ${MOD}Z.`,ok:'Reset scenario'},go)}
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 // ---------- import (counterpart of exportJSON) ----------
 const IMPORT_LIMITS={bytes:1e6,nodes:300,edges:1000,coord:1e5};
@@ -321,16 +323,19 @@ function importText(text,name='file'){let o;if(text.length>IMPORT_LIMITS.bytes){
  const v=validateDesign(o);if(!v.ok){importError(v.errors);return false}
  if(g.nodes.length&&!confirm(`Replace the ${g.nodes.length} components on the canvas with ${v.graph.nodes.length} from ${name}?`))return false;
  replaceGraph(v.graph);fitView();lastRes=null;renderSide();const from=v.scenario&&findS(v.scenario);
- toast('⬆ Imported',`${v.graph.nodes.length} components, ${v.graph.edges.length} connections${from&&from!=cur?` (exported from “${esc(from.title)}”)`:''}.${v.warnings.length?'<br>'+v.warnings.map(esc).join('<br>'):''}`);return true}
-function importError(errs){modal(`<h1>⬆ Couldn't import that design</h1><p class=mut>Nothing on your canvas was changed.</p><ul class="req importErr">${errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p class=mut style="font-size:12px">Expected shape: <code>{"nodes":[{"id":1,"t":"server","x":100,"y":80}],"edges":[{"a":1,"b":2}]}</code>, as produced by Export JSON.</p>`)}
+ toast(ui('upload')+'Imported',`${v.graph.nodes.length} components, ${v.graph.edges.length} connections${from&&from!=cur?` (exported from “${esc(from.title)}”)`:''}.${v.warnings.length?'<br>'+v.warnings.map(esc).join('<br>'):''}`);return true}
+function importError(errs){modal(`<h1>${ui('upload')}Couldn't import that design</h1><p class=mut>Nothing on your canvas was changed.</p><ul class="req importErr">${errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p class=mut style="font-size:12px">Expected shape: <code>{"nodes":[{"id":1,"t":"server","x":100,"y":80}],"edges":[{"a":1,"b":2}]}</code>, as produced by Export JSON.</p>`)}
 function importFile(f){if(!f)return;if(f.size>IMPORT_LIMITS.bytes){importError(['File is larger than 1 MB.']);return}f.text().then(t=>importText(t,f.name))}
 $('#impFile').onchange=e=>{importFile(e.target.files[0]);e.target.value=''};
 function exportJSON(){download('sysdraw-design.json',new Blob([JSON.stringify({scenario:cur&&cur.id,...g},null,2)],{type:'application/json'}))}
 function exportPNG(){if(!isPro()){showPricing('Export PNG');return}if(!g.nodes.length)return;
  const xs=g.nodes.map(n=>n.x),ys=g.nodes.map(n=>n.y),x0=Math.min(...xs)-30,y0=Math.min(...ys)-30,w=Math.max(...xs)+W+30-x0,h=Math.max(...ys)+H+30-y0;
  const cl=svg.cloneNode(true);cl.querySelector('#dg').innerHTML='';cl.querySelector('#vp').removeAttribute('transform');cl.setAttribute('viewBox',`${x0} ${y0} ${w} ${h}`);cl.setAttribute('width',w*2);cl.setAttribute('height',h*2);cl.setAttribute('xmlns',NS);
- const st=document.createElementNS(NS,'style');st.textContent='.node rect{fill:#fff;stroke:#111;stroke-width:2.5}.node text{fill:#111;font:700 13px system-ui,sans-serif}.port,.ehit{display:none}.edge{stroke:#111;stroke-width:2.5;fill:none;marker-end:url(#ar)}#ar path{fill:#111}';
- cl.prepend(st);cl.querySelector('defs').insertAdjacentHTML('beforeend',$('#gdefs').innerHTML);cl.insertAdjacentHTML('afterbegin',`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#F7F4EE"/>`);
+ const st=document.createElementNS(NS,'style');st.textContent='.node>rect{fill:#fff;stroke:#111;stroke-width:2.5}.node text{fill:#111;font:700 13px system-ui,sans-serif}.port,.ehit{display:none}.edge{stroke:#111;stroke-width:2.5;fill:none;marker-end:url(#ar)}#ar path{fill:#111}';
+ cl.prepend(st);
+ // icons are currentColor with the colour set by CSS, which a standalone SVG does not have: inline the resolved category colour (W2-6)
+ const probe=document.createElementNS(NS,'g');svg.append(probe);cl.querySelectorAll('.ico').forEach(e=>{probe.setAttribute('class',e.getAttribute('class'));e.setAttribute('color',getComputedStyle(probe).color)});probe.remove();
+ cl.querySelector('defs').insertAdjacentHTML('beforeend',$('#gdefs').innerHTML);cl.insertAdjacentHTML('afterbegin',`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#FFFDF7"/>`);
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>download('sysdraw-design.png',b))};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl))}
 // ---------- modals ----------
@@ -338,14 +343,14 @@ function showKbHelp(){const r=(k,d)=>`<tr><th scope=row>${k}</th><td>${d}</td></
  modal(`<h1 id=kbT>Keyboard help</h1><p>Everything on the canvas works without a mouse. Press ${K('Tab')} to move between the Parts list, the canvas and the panels.</p>
  <h2>Parts list</h2><table class=kbt>${r(K('↑')+' '+K('↓')+' '+K('Home')+' '+K('End'),'Move between parts')}${r(K('Enter'),'Add the part next to the focused part (or in the middle) and focus it')}</table>
  <h2>Canvas</h2><table class=kbt>${r(K('←')+' '+K('↑')+' '+K('↓')+' '+K('→'),'Focus the nearest part in that direction')}${r(K('Shift')+'+arrows','Move the focused part 10 px')}${r(K('Enter'),'Open the part in the Inspect tab')}${r(K('C'),'Connect mode: arrows or '+K('Tab')+' pick the target, '+K('Enter')+' connects, '+K('Esc')+' cancels')}${r(K('Delete'),'Remove the focused part and its arrows')}${r(K(MOD+'Enter'),'Check design')}${r(K(MOD+'Z')+' / '+K(MOD+'Shift+Z'),'Undo / redo')}</table>
- <h2>Arrows</h2><p>Open a part in Inspect. Its Connections list has <b>Add connection</b> and a ✕ on every arrow.</p>`,'kbhelp')}
+ <h2>Arrows</h2><p>Open a part in Inspect. Its Connections list has <b>Add connection</b> and a Remove button on every arrow.</p>`,'kbhelp')}
 // ---------- dialogs (W5-2): role=dialog, a name, focus moves in, the app behind is inert (the focus trap), focus returns to the opener ----------
 let modalOpener=null;
 const setInert=on=>document.querySelectorAll('header,main').forEach(e=>{e.inert=on});
 function restoreFocus(o){if(!o)return;if(!document.contains(o)){const n=nodeEl(kbId);if(n)n.focus({preventScroll:true});return}
  const t=o.closest&&o.closest('.ddm')?document.querySelector('.dd>button'):o;t.focus({preventScroll:true})}
 function modal(html,cls){const m=$('#mbox'),was=$('#modal').classList.contains('on');if(!was){const a=document.activeElement;modalOpener=a&&a!==document.body?a:null}
- m.className='mbox'+(cls?' '+cls:'');m.innerHTML=`<button type=button class=x aria-label="Close dialog" onclick="closeModal()">✕</button>`+html;
+ m.className='mbox'+(cls?' '+cls:'');m.innerHTML=`<button type=button class=x aria-label="Close dialog" onclick="closeModal()">${ui('close')}</button>`+html;
  const h=m.querySelector('h1,h2');m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
  if(h){h.id=h.id||'mT';h.tabIndex=-1;m.setAttribute('aria-labelledby',h.id);m.removeAttribute('aria-label')}else{m.removeAttribute('aria-labelledby');m.setAttribute('aria-label','Dialog')}
  $('#modal').classList.add('on');setInert(true);m.scrollTop=0;(h||m.querySelector('.x')).focus({preventScroll:true})}
@@ -356,41 +361,43 @@ $('#modal').onmousedown=e=>{if(e.target.id=='modal')closeModal()};
 
 function trackStars(){return liveScenarios().reduce((a,s)=>a+((P.best[s.id]||{}).stars||0),0)}
 function campaignIcon(s){const t=(s.required&&s.required[0])||(typeof curTrack!=='undefined'&&curTrack==='frontend'?'browser-client':'server');return iconSVG(s.type=='incident'?(ICON['error-tracking']?'error-tracking':'mon'):t,34)}
-function showCampaign(){const d=dailyScenario();const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;let h=`<h1>🗺 Campaign</h1><p class=mut>${trackStars()} / ${liveScenarios().length*3} stars · Solve scenarios to unlock the next. Orange outline = today's daily challenge.</p>`;
+function showCampaign(){const d=dailyScenario();const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;let h=`<h1>${ui('map')}Campaign</h1><p class=mut>${trackStars()} / ${liveScenarios().length*3} stars · Solve scenarios to unlock the next. Orange outline = today's daily challenge.</p>`;
  TIERS.forEach(t=>{const ss=list.filter(s=>s.tier==t),done=ss.filter(s=>(P.best[s.id]||{}).stars>0).length;
-  if(!tierLive(t)){h+=`<div class="tierRow soonRow"><h3><span class="badge t-${t}">${t}</span> <span class="badge soon">🚧 Coming soon</span> <span class=mut>${ss.length} scenarios in the works</span></h3><div class=trk>`+ss.map((s,i)=>(i?'<div class=conn></div>':'')+`<div class="mn soon" onclick="toast('🚧 Coming soon','${t} scenarios are on the way.')"><span class=lk>🚧</span><div>${campaignIcon(s)}</div><div class=ti>${s.type=='incident'?'🚨 ':''}${esc(s.title)}</div><div class="mut" style="font-size:11.5px">Coming soon</div></div>`).join('')+`</div></div>`;return}
-  h+=`<div class=tierRow><h3><span class="badge t-${t}">${t}</span> <span class=mut>${done}/${ss.length} solved · ${TIER_XP[t]} XP each</span></h3><div class=trk>`+ss.map((s,i)=>{const b=P.best[s.id]||{},pl=proLocked(s),pu=progressUnlocked(s);
-   return(i?`<div class="conn${(P.best[ss[i-1].id]||{}).stars?' on':''}"></div>`:'')+`<div class="mn${pl?' pro':''}${!pu||pl?' lock':''}${b.stars?' done':''}${d&&d.id==s.id?' daily':''}" onclick="openScenario('${s.id}')"><span class=lk>${pl?'💎':!pu?'🔒':b.stars?'✅':''}</span>
-   <div>${campaignIcon(s)}</div><div class=ti>${s.type=='incident'?'🚨 ':''}${esc(s.title)}</div><div class=st>${starStr(b.stars||0)}</div></div>`}).join('')+`</div></div>`});
+  if(!tierLive(t)){h+=`<div class="tierRow soonRow"><h3><span class="chip ${TIER_CHIP[t]}">${t}</span> <span class="chip chip-sunk">${ui('barrier')}Coming soon</span> <span class=mut>${ss.length} scenarios in the works</span></h3><div class=trk>`+ss.map((s,i)=>(i?'<div class=conn></div>':'')+`<div class="mn soon" onclick="soonToast('${t}')"><span class=lk>${ui('barrier',null,'Coming soon')}</span><div>${campaignIcon(s)}</div><div class=ti>${s.type=='incident'?ui('siren'):''}${esc(s.title)}</div><div class="mut" style="font-size:11.5px">Coming soon</div></div>`).join('')+`</div></div>`;return}
+  h+=`<div class=tierRow><h3><span class="chip ${TIER_CHIP[t]}">${t}</span> <span class=mut>${done}/${ss.length} solved · ${TIER_XP[t]} XP each</span></h3><div class=trk>`+ss.map((s,i)=>{const b=P.best[s.id]||{},pl=proLocked(s),pu=progressUnlocked(s);
+   return(i?`<div class="conn${(P.best[ss[i-1].id]||{}).stars?' on':''}"></div>`:'')+`<div class="mn${pl?' pro':''}${!pu||pl?' lock':''}${b.stars?' done':''}${d&&d.id==s.id?' daily':''}" onclick="openScenario('${s.id}')"><span class=lk>${pl?ui('gem',null,'Pro scenario'):!pu?ui('lock',null,'Locked'):b.stars?ui('checkcircle',null,'Solved'):''}</span>
+   <div>${campaignIcon(s)}</div><div class=ti>${s.type=='incident'?ui('siren'):''}${esc(s.title)}</div><div class=st>${starStr(b.stars||0)}</div></div>`}).join('')+`</div></div>`});
  const customs=P.custom.filter(x=>!x.track||x.track===(typeof curTrack!=='undefined'?curTrack:'backend'));
- h+=`<div class=tierRow><h3><span class="badge t-Custom">Custom</span> <span class=mut>Your own scenarios ${isPro()?'':'(Pro)'}</span></h3><div class=trk>`+customs.map(s=>`<div class="mn${(P.best[s.id]||{}).stars?' done':''}" onclick="openScenario('${s.id}')"><div>${iconSVG('micro',34)}</div><div class=ti>${esc(s.title)}</div><div class=st>${starStr((P.best[s.id]||{}).stars||0)}</div></div><div class=conn></div>`).join('')+`<div class=mn onclick="showCustom()"><div style="font-size:30px">➕</div><div class=ti>Create scenario ${isPro()?'':'💎'}</div></div></div></div>`;
- h+=`<p><button onclick="freeBuild();closeModal()">🧪 Free build sandbox</button></p>`;
+ h+=`<div class=tierRow><h3><span class="chip chip-sunk">Custom</span> <span class=mut>Your own scenarios ${isPro()?'':'(Pro)'}</span></h3><div class=trk>`+customs.map(s=>`<div class="mn${(P.best[s.id]||{}).stars?' done':''}" onclick="openScenario('${s.id}')"><div>${iconSVG('micro',34)}</div><div class=ti>${esc(s.title)}</div><div class=st>${starStr((P.best[s.id]||{}).stars||0)}</div></div><div class=conn></div>`).join('')+`<div class=mn onclick="showCustom()"><div style="font-size:30px">${ui('plus',30)}</div><div class=ti>Create scenario ${isPro()?'':ui('gem',null,'Pro feature')}</div></div></div></div>`;
+ h+=`<p><button onclick="freeBuild();closeModal()">${ui('flask')}Free build sandbox</button></p>`;
  modal(h)}
 function showPricing(reason){if(!CONFIG.PRO_ENABLED)return;const C$=CONFIG.CURRENCY;
- let h=`<div style="text-align:center"><h1>💎 Upgrade to SysDraw Pro</h1><p class=mut>${reason?`<b class=why>${esc(reason)}</b> · `:''}Master system design interviews with every scenario, unlimited hints and model answers.</p></div>
- <div class=plans>${CONFIG.PRICING.map(p=>`<div class="plan${p.featured?' feat':''}">${p.featured?'<div class=tag>BEST VALUE</div>':''}<b>${p.name}</b><div class=price>${C$}${p.price}<small> ${p.per}</small></div><p class=mut style="font-size:12.5px">${p.note}</p>
-  <ul class=req style="font-size:12.5px;margin-bottom:14px">${CONFIG.PRO_FEATURES.slice(0,4).map(f=>`<li>${f}</li>`).join('')}</ul><button class="${p.featured?'gold':'pri'}" onclick="checkout('${p.id}')">Choose ${p.name}</button></div>`).join('')}</div>
+ let h=`<div style="text-align:center"><h1>${ui('gem')}Upgrade to SysDraw Pro</h1><p class=mut>${reason?`<b class=why>${esc(reason)}</b> · `:''}Master system design interviews with every scenario, unlimited hints and model answers.</p></div>
+ <div class=plans>${CONFIG.PRICING.map(p=>`<div class="plan${p.featured?' feat':''}">${p.featured?'<div class="chip chip-hi">BEST VALUE</div>':''}<b>${p.name}</b><div class=price>${C$}${p.price}<small> ${p.per}</small></div><p class=mut style="font-size:12.5px">${p.note}</p>
+  <ul class=req style="font-size:12.5px;margin-bottom:14px">${CONFIG.PRO_FEATURES.slice(0,4).map(f=>`<li>${f}</li>`).join('')}</ul><button class="${p.featured?'pri':''}" onclick="checkout('${p.id}')">Choose ${p.name}</button></div>`).join('')}</div>
  <table class=cmp><tr><th>Feature</th><th>Free</th><th>Pro</th></tr>
- <tr><td>Beginner scenarios + 2 Intermediate</td><td>✅</td><td>✅</td></tr><tr><td>All ${SCENARIOS.length} scenarios incl. Advanced & Expert</td><td>—</td><td>✅</td></tr>
+ <tr><td>Beginner scenarios + 2 Intermediate</td><td>${ui('checkcircle',null,'Included')}</td><td>${ui('checkcircle',null,'Included')}</td></tr><tr><td>All ${SCENARIOS.length} scenarios incl. Advanced & Expert</td><td>—</td><td>${ui('checkcircle',null,'Included')}</td></tr>
  <tr><td>Hints</td><td>${CONFIG.FREE.hintsPerDay}/day</td><td>Unlimited</td></tr><tr><td>Model answers</td><td>Beginner only</td><td>All</td></tr>
- <tr><td>Export PNG</td><td>—</td><td>✅</td></tr><tr><td>Custom scenarios</td><td>—</td><td>✅</td></tr><tr><td>XP, levels, streaks, badges</td><td>✅</td><td>✅</td></tr></table>
+ <tr><td>Export PNG</td><td>—</td><td>${ui('checkcircle',null,'Included')}</td></tr><tr><td>Custom scenarios</td><td>—</td><td>${ui('checkcircle',null,'Included')}</td></tr><tr><td>XP, levels, streaks, badges</td><td>${ui('checkcircle',null,'Included')}</td><td>${ui('checkcircle',null,'Included')}</td></tr></table>
  <h3 style="margin-top:18px">Already purchased? Enter your license key</h3><div class=lic><input id=licIn placeholder="${CONFIG.LICENSE.prefix}-XXXX-XXXX-XXXX" value="${esc(P.license)}"><button class=pri onclick="applyLicense()">Activate</button></div><div id=licMsg class=mut style="margin-top:6px;font-size:12px"></div>
- ${P.pro?`<p>✅ Pro is active (${esc(P.plan)}). <button onclick="deactivatePro();updateHeader();showPricing()">Deactivate on this device</button></p>`:''}
+ ${P.pro?`<p>${ui('checkcircle')}Pro is active (${esc(P.plan)}). <button onclick="deactivatePro();updateHeader();showPricing()">Deactivate on this device</button></p>`:''}
  <p class=mut style="font-size:11.5px;margin-top:14px">Secure checkout via ${CONFIG.PAYMENT.provider=='none'?'(payment provider not configured yet)':CONFIG.PAYMENT.provider}. Prices in USD.</p>`;modal(h)}
 function checkout(plan){const url=CONFIG.PAYMENT.links[plan];if(CONFIG.PAYMENT.provider!='none'&&url){window.open(url,'_blank');return}
- $('#licMsg').innerHTML='⚙️ Checkout is not configured yet. Set <code>CONFIG.PAYMENT</code> in <code>js/config.js</code> (see MONETIZATION.md).'}
-async function applyLicense(){const ok=await activateLicense($('#licIn').value);$('#licMsg').innerHTML=ok?'✅ Pro unlocked! Thank you for supporting SysDraw.':'❌ That key is not valid.';if(ok){confetti();updateHeader();setTimeout(closeModal,1200)}}
+ $('#licMsg').innerHTML=ui('gear')+'Checkout is not configured yet. Set <code>CONFIG.PAYMENT</code> in <code>js/config.js</code> (see MONETIZATION.md).'}
+async function applyLicense(){const ok=await activateLicense($('#licIn').value);$('#licMsg').innerHTML=ok?ui('checkcircle')+'Pro unlocked! Thank you for supporting SysDraw.':ui('xcircle')+'That key is not valid.';if(ok){confetti();updateHeader();setTimeout(closeModal,1200)}}
+// Tier chip markers (W2 Day 3 fix-up 8.2): ○ and ✔ are in none of the self-hosted subsets, so they are drawn, not typed. The state is also text (.sr in the chip).
+const TIER_OFF='<svg class=tk viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="5.6"/></svg>',TIER_ON='<svg class="tk y" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6.4"/><path d="M4.2 7.3l2 2 3.7-4"/></svg>';
 function showProfile(){const L=levelOf(P.xp);
- modal(`<h1>👤 Your profile</h1><p class=mut>${CONFIG.PRO_ENABLED?(P.pro?'💎 Pro member · ':'Free plan · '):''}Level ${L.i+1}: <b style="color:var(--txt)">${L.title}</b></p>
+ modal(`<h1>${ui('user')}Your profile</h1><p class=mut>${CONFIG.PRO_ENABLED?(P.pro?ui('gem')+'Pro member · ':'Free plan · '):''}Level ${L.i+1}: <b style="color:var(--txt)">${L.title}</b></p>
  <div class=bigxp><i style="width:${L.pct*100}%"></i></div><div class=mut style="font-size:12px">${P.xp} XP${L.next?` · ${L.next-P.xp} XP to ${LEVELS[L.i+1][1]}`:' · max level!'}</div>
- <div class=chips style="margin-top:10px">${LEVELS.map((l,i)=>`<span class="chipc lv${i<=L.i?' on':''}">${i<=L.i?'✔':'○'} ${l[1]} <span class=mut>${l[0]}</span></span>`).join('')}</div>
- <div class=pgrid><div class=pstat><b>${P.solves}</b>Scenarios solved</div><div class=pstat><b>⭐ ${totalStars()}</b>Stars</div><div class=pstat><b>🔥 ${P.streak}</b>Day streak (best ${P.bestStreak})</div><div class=pstat><b>${visibleAch().filter(a=>P.ach[a[0]]).length}/${visibleAch().length}</b>Badges</div>
+ <div class=chips style="margin-top:10px">${LEVELS.map((l,i)=>`<span class="chip${i<=L.i?' chip-ok':''}">${i<=L.i?TIER_ON:TIER_OFF}<span class=sr>${i<=L.i?'Reached:':'Not reached yet:'} </span>${l[1]} <span class=mut>${l[0]}</span></span>`).join('')}</div>
+ <div class=pgrid><div class=pstat><b>${P.solves}</b>Scenarios solved</div><div class=pstat><b>${ui('star')}${totalStars()}</b>Stars</div><div class=pstat><b>${ui('flame')}${P.streak}</b>Day streak (best ${P.bestStreak})</div><div class=pstat><b>${visibleAch().filter(a=>P.ach[a[0]]).length}/${visibleAch().length}</b>Badges</div>
  <div class=pstat><b>${P.placed}</b>Components placed</div><div class=pstat><b>${P.wires}</b>Connections</div><div class=pstat><b>${P.totalHints}</b>Hints used</div><div class=pstat><b>${P.sims}</b>Simulations</div></div>
- <h3>Achievements</h3><div class=achs>${visibleAch().map(([id,ic,n,d])=>`<div class="ach${P.ach[id]?'':' off'}"><div class=ai>${ic}</div><b>${n}</b><div class=mut>${d}</div></div>`).join('')}</div>
+ <h3>Achievements</h3><div class=achs>${visibleAch().map(([id,ic,n,d])=>`<div class="ach${P.ach[id]?'':' off'}"><div class=ai>${ui(ic,28)}</div><b>${n}</b><div class=mut>${d}</div></div>`).join('')}</div>
  <p style="margin-top:14px"><button onclick="if(confirm('Reset all progress?')){STORE.del(PKEY);location.reload()}">Reset progress</button></p>`)}
 function showCustom(){if(!isPro()){showPricing('Custom scenarios');return}
  const ck=n=>`<div class=ckgrid>${Object.keys(C).map(k=>`<label style="margin:0;color:var(--txt)"><input type=checkbox name=${n} value=${k}> ${cname(k)}</label>`).join('')}</div>`;
- modal(`<h1>✏️ Create a custom scenario</h1><p class=mut>Great for bootcamps, interview prep or teaching your team.</p><div class=form>
+ modal(`<h1>${ui('pencil')}Create a custom scenario</h1><p class=mut>Great for bootcamps, interview prep or teaching your team.</p><div class=form>
  <label>Title</label><input id=cTitle placeholder="e.g. Design a food-delivery app"><label>Narrative brief</label><textarea id=cBrief rows=3></textarea>
  <label>Requirements (one per line)</label><textarea id=cReqs rows=3></textarea><label>Must use</label>${ck('req')}<label>Forbidden</label>${ck('forb')}
  <label>Model answer (shown after solving)</label><textarea id=cModel rows=2></textarea></div><p><button class=pri onclick="saveCustom()">Save scenario</button></p>`)}
@@ -407,7 +414,7 @@ addEventListener('resize',()=>document.querySelectorAll('.dd.open').forEach(plac
 function placeMenu(d){const m=d.querySelector('.ddm');if(!m)return;m.style.cssText='';if(!d.classList.contains('open'))return;const pad=8,vw=document.documentElement.clientWidth,r=m.getBoundingClientRect();let dx=0;if(r.left<pad)dx=pad-r.left;else if(r.right>vw-pad)dx=vw-pad-r.right;
  if(dx){m.style.right='auto';m.style.left=(m.offsetLeft+dx)+'px'}const r2=m.getBoundingClientRect(),room=innerHeight-r2.top-pad;if(r2.height>room){m.style.maxHeight=Math.max(120,room)+'px';m.style.overflowY='auto'}}
 // checkout return: ?license=KEY
-const qp=CONFIG.PRO_ENABLED&&new URLSearchParams(location.search).get(CONFIG.PAYMENT.redirectParam);if(qp)activateLicense(qp).then(ok=>{toast(ok?'💎 Pro unlocked':'License problem',ok?'Thanks for your purchase!':'The license in the link was not valid.');updateHeader()});
+const qp=CONFIG.PRO_ENABLED&&new URLSearchParams(location.search).get(CONFIG.PAYMENT.redirectParam);if(qp)activateLicense(qp).then(ok=>{toast(ok?ui('gem')+'Pro unlocked':'License problem',ok?'Thanks for your purchase!':'The license in the link was not valid.');updateHeader()});
 // ---------- boot ----------
 window.SysDraw={get graph(){return g},get pan(){return pan},get profile(){return P},get track(){return curTrack},setTrack,openScenario,addNode,connect,check:doCheck,validateDesign,importText,activateLicense,errors,showLearn,showCampaign};
 applyTrack();updateHeader();
@@ -462,4 +469,6 @@ function runSelfTest(){const out=[],ok=(c,m)=>out.push((c?'PASS ':'FAIL ')+m);
   {setGraph();const wasActive=Onboarding.active;Onboarding.active=false;syncEmpty();ok(!$('#emptyState').hidden&&$('#esAdd').textContent.startsWith('Add '),'empty canvas shows the empty-state card');addFirstPart();ok($('#emptyState').hidden&&g.nodes.length==1,'adding the first part hides the card');Onboarding.active=wasActive}
   {setDrawer('pal');ok(document.body.getAttribute('data-drawer')=='pal'&&$('#btnParts').getAttribute('aria-expanded')=='true','drawer: setDrawer opens the parts drawer');setDrawer('');ok(!document.body.hasAttribute('data-drawer'),'drawer: setDrawer("") closes it');
    setGraph();const a=addPart('client'),c=addPart('server');ok(Math.abs(a.x-c.x)>=W||Math.abs(a.y-c.y)>=H,'addPart: two tap-added parts do not overlap')}
+  ok(Object.values(BACKEND_C).concat(Object.values(FRONTEND_C)).every(v=>v[0]==='')&&ACH.every(a=>UI[a[1]]),'no component tuple carries an emoji and every achievement icon resolves');
+  {const ks=[...Object.keys(BACKEND_C),...Object.keys(FRONTEND_C)];ok(ks.length==49&&ks.every(k=>ICON[k]&&/^<g class="ico k-/.test(ICON[k]())&&!/Gradient|url\(#blur\)/.test(iconSVG(k,24))),'every component type renders a flat icon ('+ks.length+')')}
   ok(errors.length==0,'no JS errors '+errors.join('|'));const pre=document.createElement('pre');pre.id='selftest';pre.textContent=out.join('\n');document.body.append(pre);document.title=out.some(l=>l.startsWith('FAIL'))?'SELFTEST FAIL':'SELFTEST PASS'})}

@@ -8,7 +8,7 @@ const {launch,api,sleep}=require('./lib');
  const inView=async sel=>{const r=await rect(sel);return !!r&&r.w>0&&r.h>0&&r.l>=-0.5&&r.t>=-0.5&&r.r<=(await A.ev(()=>innerWidth))+0.5&&r.b<=(await A.ev(()=>innerHeight))+0.5};
  const vis=sel=>A.ev(s=>{const e=document.querySelector(s);return !!e&&getComputedStyle(e).visibility!='hidden'&&e.getBoundingClientRect().right>0&&e.getBoundingClientRect().left<innerWidth},sel);
  const drawer=()=>A.ev(()=>document.body.getAttribute('data-drawer'));
- const tap=async sel=>{const r=await rect(sel);await p.touchscreen.tap(r.l+r.w/2,r.t+r.h/2);await sleep(350)};
+ const tap=async sel=>{await A.ev(s=>document.querySelector(s).scrollIntoView({block:'nearest'}),sel);const r=await rect(sel);await p.touchscreen.tap(r.l+r.w/2,r.t+r.h/2);await sleep(350)};
  // ---------- 375 ----------
  await vp(375,812,true);await boot();await A.ev(()=>openScenario('b1',{quiet:true}));await sleep(200);
  const L=await A.ev(()=>({vw:innerWidth,sw:document.documentElement.scrollWidth,w:document.querySelector('#wrap').getBoundingClientRect().width,h:document.querySelector('#wrap').getBoundingClientRect().height}));
@@ -58,7 +58,7 @@ const {launch,api,sleep}=require('./lib');
  t(tour.on&&tour.step==0&&/Add a component/.test(tour.title),'mobile tour starts with "Add a component"');
  const co=await rect('#coach'),ring=await rect('#coachRing'),pb=await rect('#btnParts');
  t(co.l>=0&&co.r<=375&&co.t>=0&&co.b<=812&&ring.l<=pb.l+1&&ring.r>=pb.r-1&&ring.t<=pb.t+1&&ring.b>=pb.b-1,'coach card is on screen and the ring surrounds the 🧩 Parts button');
- t(/Tap <b>🧩 Parts<\/b>|Tap 🧩 Parts/.test(await A.ev(()=>document.querySelector('#coach .cbody').innerHTML))||/Tap\s+🧩 Parts/.test(await A.ev(()=>document.querySelector('#coach .cbody').innerText)),'tour wording is for touch (tap Parts, tap a component)');
+ t(/Tap\s+Parts/.test(await A.ev(()=>document.querySelector('#coach .cbody').innerText))&&await A.ev(()=>document.querySelector('#coach .cbody svg.ui use').getAttribute('href'))=='#ui-puzzle','tour wording is for touch (tap Parts, tap a component)');
  await tap('#btnParts');await sleep(450);
  const ring2=await rect('#coachRing'),first=await rect('#pal .pi');
  t(ring2.l<=first.l+1&&ring2.r>=first.r-1&&Math.abs(ring2.t-first.t)<12,'with Parts open the ring moves to the first part '+JSON.stringify([ring2,first]));

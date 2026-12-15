@@ -1,0 +1,6 @@
+4403 OFL-BricolageGrotesque.txt
+4456 OFL-IBMPlexMono.txt
+4456 OFL-IBMPlexSans.txt
+12788 bricolage-grotesque-700.v1.woff2
+5628 ibm-plex-mono-400.v1.woff2
+15212 ibm-plex-sans-400-700.v1.woff2

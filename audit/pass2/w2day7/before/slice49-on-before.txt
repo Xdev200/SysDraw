@@ -1,0 +1,20 @@
+FAIL landing: 0 ui icons render (want >= 2)
+PASS landing: every icon points at a sprite symbol []
+PASS landing: icons are aria-hidden or titled, controls have names []
+PASS landing: accessible names have no emoji []
+FAIL landing: visible text has no emoji ["⬡"]
+PASS landing: no page errors 
+FAIL workspace header: 0 ui icons render (want >= 16)
+PASS workspace header: every icon points at a sprite symbol []
+PASS workspace header: icons are aria-hidden or titled, controls have names []
+PASS workspace header: accessible names have no emoji []
+FAIL workspace header: visible text has no emoji ["⬡","🗺","📅","📚","✓"]
+FAIL hint button name says what the count means: "null" (visible "💡 Hint ∞")
+FAIL slice49 crashed TypeError: Cannot read properties of null (reading 'getAttribute')
+    at evaluate (evaluate at Object.ev (/tmp/w2d7-before/tests/e2e/lib.js:23:23), <anonymous>:0:98)
+    at #evaluate (file:///workspace/sysdraw/tests/e2e/node_modules/puppeteer-core/lib/puppeteer/cdp/ExecutionContext.js:416:19)
+    at async ExecutionContext.evaluate (file:///workspace/sysdraw/tests/e2e/node_modules/puppeteer-core/lib/puppeteer/cdp/ExecutionContext.js:302:16)
+    at async IsolatedWorld.evaluate (file:///workspace/sysdraw/tests/e2e/node_modules/puppeteer-core/lib/puppeteer/cdp/IsolatedWorld.js:104:16)
+    at async CdpFrame.evaluate (file:///workspace/sysdraw/tests/e2e/node_modules/puppeteer-core/lib/puppeteer/api/Frame.js:364:20)
+    at async CdpPage.evaluate (file:///workspace/sysdraw/tests/e2e/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:837:20)
+    at async /tmp/w2d7-before/tests/e2e/slice49.js:31:15

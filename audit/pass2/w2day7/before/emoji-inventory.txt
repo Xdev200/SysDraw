@@ -1,0 +1,231 @@
+UI      index.html: 27
+  4	⬡	U+2B21	title="Back to home"><span class="hex">⬡</span> SysDraw <span id="pro
+  6	🗺	U+1F5FA	<button id="btnMap">🗺 Campaign</button><button id
+  6	📅	U+1F4C5	Campaign</button><button id="btnDaily">📅 Daily</button><button id="b
+  6	📚	U+1F4DA	>📅 Daily</button><button id="btnLearn">📚 Learn</button>
+  8	✓	U+2713	<button class="pri" id="chk">✓ Check design</button><button
+  8	💡	U+1F4A1	Check design</button><button id="hint">💡 Hint <span id="hintLeft"></
+  8	▶	U+25B6	tLeft"></span></button><button id="sim">▶ Simulate</button>
+  9	☰	U+2630	<div class="dd"><button>☰ File</button><div class="ddm
+  10	⌨	U+2328	<button class="ghost" id="kbh">⌨ Keyboard help</button><butto
+  10	💾	U+1F4BE	p</button><button class="ghost" id="sv">💾 Save</button><button class=
+  10	📂	U+1F4C2	e</button><button class="ghost" id="ld">📂 Load</button><button class=
+  10	🎓	U+1F393	/button><button class="ghost" id="tour">🎓 Show tutorial</button><butt
+  10	↺	U+21BA	</button><button class="ghost" id="rst">↺ Reset scenario</button><butt
+  10	🗑	U+1F5D1	</button><button class="ghost" id="clr">🗑 Clear canvas</button>
+  11	⬆	U+2B06	<button class="ghost" id="imj">⬆ Import JSON</button><button
+  11	⬇	U+2B07	</button><button class="ghost" id="exj">⬇ Export JSON</button><button
+  11	🖼	U+1F5BC	<button class="ghost" id="exp" data-pro>🖼 Export PNG <span class="lk"
+  11	✏️	U+270F	button class="ghost" id="cust" data-pro>✏️ Custom scenario <span class
+  13	⭐	U+2B50	<button class="pri" id="goPro">⭐ Go Pro</button>
+  15	✕	U+2715	class="dclose" aria-label="Close panel">✕ Close</button></div><div cla
+  15	📋	U+1F4CB	<button data-t="brief" class="ghost on">📋 Scenario</button><button da
+  15	🔎	U+1F50E	><button data-t="inspect" class="ghost">🔎 Inspect</button></div><div
+  16	↶	U+21B6	" class="tb" disabled aria-label="Undo">↶<span class="tx"> Undo</span>
+  16	↷	U+21B7	" class="tb" disabled aria-label="Redo">↷<span class="tx"> Redo</span>
+  16	🗑	U+1F5D1	delSel" class="tb" type="button" hidden>🗑 Delete</button><button id="
+  16	📋	U+1F4CB	a-controls="side" aria-expanded="false">📋 Panel</button><button id="b
+  16	🧩	U+1F9E9	ia-controls="pal" aria-expanded="false">🧩 Parts</button><span id="asv
+UI      js/app.js: 78
+  10	✕	U+2715	class="dclose" aria-label="Close parts">✕ Close</button></div>';
+  59	🗑	U+1F5D1	te removes the selection (on touch, tap 🗑). Drag the background to pa
+  154	📚	U+1F4DA	ggle="setLearnOpen(this.open)"><summary>📚 Learn first <span class=mut
+  158	✕	U+2715	a-label="Remove connection ${esc(txt)}">✕</button></li>`};
+  166	🗑	U+1F5D1	the Delete key and the touch-reachable 🗑 button (#delSel, Inspect #i
+  172	🗑	U+1F5D1	d.textContent='🗑 Delete';d.setAttribute('ari
+  178	🗑	U+1F5D1	abel="Delete '+esc(nodeLabel(sel.n))+'">🗑 Delete this part</button></
+  180	🗺	U+1F5FA	tton class=pri onclick="showCampaign()">🗺 Open the campaign</button>
+  180	📅	U+1F4C5	/button> <button onclick="startDaily()">📅 Daily challenge</button>${h
+  182	🚨	U+1F6A8	'incident'?'<span class="chip chip-ink">🚨 Incident</span>':''}${isD?'
+  182	📅	U+1F4C5	:''}${isD?'<span class="chip chip-sunk">📅 Daily +75 XP</span>':''}</d
+  190	⭐	U+2B50	.map(i=>`<span class="${i<=n?'':'off'}">⭐</span>`).join('');
+  199	🏆	U+1F3C6	return r.stars==3?['🏆 Perfect design!',`${starStr
+  200	☐	U+2610	er. Before the first Check every row is ☐; after it ✅ / ❌.
+  200	✅	U+2705	he first Check every row is ☐; after it ✅ / ❌.
+  200	❌	U+274C	irst Check every row is ☐; after it ✅ / ❌.
+  201	✅	U+2705	<span aria-hidden="true">${state=='ok'?'✅':state=='fail'?'❌':'☐'}</spa
+  201	❌	U+274C	"true">${state=='ok'?'✅':state=='fail'?'❌':'☐'}</span><div><span class
+  201	☐	U+2610	e">${state=='ok'?'✅':state=='fail'?'❌':'☐'}</span><div><span class=sr>
+  201	💡	U+1F4A1	l'?(revealed.has(x.label)?`<div class=h>💡 ${esc(x.hint)}</div>`:`<div
+  201	💡	U+1F4A1	ck="revealHint(lastRes.rs[${i}].label)">💡 Reveal hint</button></div>`
+  201	💡	U+1F4A1	o'&&revealed.has(x.label)?`<div class=h>💡 ${esc(x.hint)}</div>`:''}</
+  205	🧠	U+1F9E0	aily bonus`:''}${r.noHints&&r.stars?' · 🧠 no-hint bonus':''}</div>`:'
+  209	🔒	U+1F512	.model||'—')}</div>`:`<div class=locked>🔒 Model answers for ${cur.tie
+  219	🚧	U+1F6A7	if(!s.custom&&!isLive(s)){toast('🚧 Coming soon',`${s.tier} sce
+  221	🔒	U+1F512	opts.fromLanding)&&!playable(s)){toast('🔒 Locked','Solve the previous
+  224	🚨	U+1F6A8	anner').textContent=s.type=='incident'?'🚨 Incident: fix the existing
+  238	👍	U+1F44D	if(!fail.length){toast('👍 Looks good','All checks pas
+  239	💡	U+1F4A1	=>!revealed.has(x.label));if(!x){toast('💡 All hints revealed','Every
+  241	💡	U+1F4A1	toast('💡 Hint',esc(x.hint));updateHe
+  243	💡	U+1F4A1	>`+rs.map(x=>`<div class="rule f"><span>💡</span><div>${esc(x.label)}<
+  246	🔥	U+1F525	.pct*100)+'%';$('#streak').textContent=`🔥 ${P.streak}`;
+  249	🔒	U+1F512	Selector('.lk').textContent=isPro()?'':'🔒'))}
+  251	▶	U+25B6	g').innerHTML='';$('#sim').textContent='▶ Simulate';return}$('#sim').t
+  251	■	U+25A0	Simulate';return}$('#sim').textContent='■ Stop';bump('sims');
+  278	💾	U+1F4BE	ill saves to the right place). Explicit 💾 Save (design.<id>) is separ
+  284	✓	U+2713	graph:{nodes:g.nodes,edges:g.edges}}))?'✓ Draft saved':'⚠ Not saved')}
+  284	⚠	U+26A0	odes,edges:g.edges}}))?'✓ Draft saved':'⚠ Not saved')}
+  290	💾	U+1F4BE	RE.set(slot(),JSON.stringify(g)))toast('💾 Saved','Design saved in thi
+  290	⚠	U+26A0	gn saved in this browser.');else toast('⚠ Not saved','This browser blo
+  291	📂	U+1F4C2	ph(slot());if(s){replaceGraph(s);toast('📂 Loaded','Restored your save
+  295	💾	U+1F4BE	.length,'component')}${saved?' and your 💾 saved copy of this scenario
+  325	⬆	U+2B06	toast('⬆ Imported',`${v.graph.nodes.l
+  326	⬆	U+2B06	function importError(errs){modal(`<h1>⬆ Couldn't import that design<
+  345	✕	U+2715	ns list has <b>Add connection</b> and a ✕ on every arrow.</p>`,'kbhelp
+  352	✕	U+2715	l="Close dialog" onclick="closeModal()">✕</button>`+html;
+  363	🗺	U+1F5FA	ampaignScenarios():SCENARIOS;let h=`<h1>🗺 Campaign</h1><p class=mut>$
+  365	🚧	U+1F6A7	{t}</span> <span class="chip chip-sunk">🚧 Coming soon</span> <span cl
+  365	🚧	U+1F6A7	)+`<div class="mn soon" onclick="toast('🚧 Coming soon','${t} scenario
+  365	🚧	U+1F6A7	arios are on the way.')"><span class=lk>🚧</span><div>${campaignIcon(s
+  365	🚨	U+1F6A8	div><div class=ti>${s.type=='incident'?'🚨 ':''}${esc(s.title)}</div><
+  367	💎	U+1F48E	enario('${s.id}')"><span class=lk>${pl?'💎':!pu?'🔒':b.stars?'✅':''}</
+  367	🔒	U+1F512	{s.id}')"><span class=lk>${pl?'💎':!pu?'🔒':b.stars?'✅':''}</span>
+  367	✅	U+2705	an class=lk>${pl?'💎':!pu?'🔒':b.stars?'✅':''}</span>
+  368	🚨	U+1F6A8	div><div class=ti>${s.type=='incident'?'🚨 ':''}${esc(s.title)}</div><
+  370	➕	U+2795	owCustom()"><div style="font-size:30px">➕</div><div class=ti>Create sc
+  370	💎	U+1F48E	class=ti>Create scenario ${isPro()?'':'💎'}</div></div></div></div>`;
+  371	🧪	U+1F9EA	tton onclick="freeBuild();closeModal()">🧪 Free build sandbox</button>
+  374	💎	U+1F48E	t h=`<div style="text-align:center"><h1>💎 Upgrade to SysDraw Pro</h1>
+  378	✅	U+2705	nner scenarios + 2 Intermediate</td><td>✅</td><td>✅</td></tr><tr><td>A
+  378	✅	U+2705	rios + 2 Intermediate</td><td>✅</td><td>✅</td></tr><tr><td>All ${SCENA
+  378	✅	U+2705	cl. Advanced & Expert</td><td>—</td><td>✅</td></tr>
+  380	✅	U+2705	<tr><td>Export PNG</td><td>—</td><td>✅</td></tr><tr><td>Custom scen
+  380	✅	U+2705	><td>Custom scenarios</td><td>—</td><td>✅</td></tr><tr><td>XP, levels,
+  380	✅	U+2705	<td>XP, levels, streaks, badges</td><td>✅</td><td>✅</td></tr></table>
+  380	✅	U+2705	vels, streaks, badges</td><td>✅</td><td>✅</td></tr></table>
+  382	✅	U+2705	${P.pro?`<p>✅ Pro is active (${esc(P.plan)
+  385	⚙️	U+2699	$('#licMsg').innerHTML='⚙️ Checkout is not configured
+  386	✅	U+2705	cIn').value);$('#licMsg').innerHTML=ok?'✅ Pro unlocked! Thank you for
+  386	❌	U+274C	ed! Thank you for supporting SysDraw.':'❌ That key is not valid.';if(o
+  387	○	U+25CB	ier chip markers (W2 Day 3 fix-up 8.2): ○ and ✔ are in none of the sel
+  387	✔	U+2714	ip markers (W2 Day 3 fix-up 8.2): ○ and ✔ are in none of the self-host
+  390	👤	U+1F464	modal(`<h1>👤 Your profile</h1><p class=m
+  390	💎	U+1F48E	class=mut>${CONFIG.PRO_ENABLED?(P.pro?'💎 Pro member · ':'Free plan ·
+  393	⭐	U+2B50	enarios solved</div><div class=pstat><b>⭐ ${totalStars()}</b>Stars</di
+  393	🔥	U+1F525	rs()}</b>Stars</div><div class=pstat><b>🔥 ${P.streak}</b>Day streak (
+  399	✏️	U+270F	modal(`<h1>✏️ Create a custom scenario</h
+  416	💎	U+1F48E	activateLicense(qp).then(ok=>{toast(ok?'💎 Pro unlocked':'License prob
+UI      js/config.js: 1
+  30	❤	U+2764	scenarios','Support an indie developer ❤'],
+UI      js/game.js: 27
+  68	🚀	U+1F680	['first','🚀','Hello World','Solve your
+  69	⭐	U+2B50	['three','⭐','Perfectionist','Earn 3 sta
+  70	🧠	U+1F9E0	['nohint','🧠','No Training Wheels','Solv
+  71	🧯	U+1F9EF	['fire','🧯','Firefighter','Resolve an
+  72	🎓	U+1F393	['beg','🎓','Graduate','Solve every Be
+  73	🛠️	U+1F6E0	['int','🛠️','Practitioner','Solve eve
+  74	🏗️	U+1F3D7	['adv','🏗️','Builder of Systems','Sol
+  75	👑	U+1F451	['exp','👑','Grand Architect','Solve e
+  76	🔐	U+1F510	['auth','🔐','Gatekeeper','Solve every
+  77	🔎	U+1F50E	['search','🔎','Search Party','Solve ever
+  78	🎓	U+1F393	['fbeg','🎓','Frontend Graduate','Solve
+  79	🖼️	U+1F5BC	['fint','🖼️','Interface Practitioner',
+  80	🎭	U+1F3AD	['fadv','🎭','Interface Architect','Sol
+  81	📡	U+1F4E1	['flive','📡','Live Wire','Solve every F
+  82	🎬	U+1F3AC	['fmedia','🎬','Showtime','Solve every Fr
+  83	🔥	U+1F525	['streak3','🔥','On Fire','3-day streak',(
+  84	🌋	U+1F30B	['streak7','🌋','Unstoppable','7-day strea
+  85	📅	U+1F4C5	['daily','📅','Daily Driver','Complete a
+  86	🧱	U+1F9F1	['placer','🧱','Lego Master','Place 50 co
+  87	🔌	U+1F50C	['wirer','🔌','Wire Wizard','Draw 50 con
+  88	🌊	U+1F30A	['sim','🌊','Traffic Controller','Run
+  89	🎖️	U+1F396	['senior','🎖️','Promotion!','Reach Senio
+  90	🌟	U+1F31F	['stars30','🌟','Star Collector','Collect
+  91	💎	U+1F48E	['pro','💎','Supporter','Unlock SysDra
+  92	✏️	U+270F	['creator','✏️','Scenario Author','Create
+  103	🏅	U+1F3C5	else if(won.length>1)toast(`🏅 ${won.length} achievements
+  140	🎉	U+1F389	After.i>lvBefore)setTimeout(()=>{toast('🎉 Level up!',`You are now a <
+UI      js/guide.js: 7
+  1	📚	U+1F4DA	// Study guide: the 📚 Learn modal (module/categor
+  58	✓	U+2713	title="${v?'Read':'Not read yet'}">${v?'✓':''}</em></div>`}
+  65	📚	U+1F4DA	'Backend'} track · Study guide</div><h1>📚 Learn ${fe?'Frontend':'Back
+  86	✓	U+2713	{r?r+' read':'not started'}${pct==100?' ✓':''}<span class=gbar><i styl
+  98	⛶	U+26F6	{esc(c.id)}')" title="Open full screen">⛶ Full screen${Stories.has(c.i
+  98	☕	U+2615	n">⛶ Full screen${Stories.has(c.id)?' · ☕':''}</button><span class=cpo
+  99	📖	U+1F4D6	<div class=chead><div class=ckicker>📖 Concept${g?` · <span class=
+UI      js/landing.js: 3
+  145	✓	U+2713	="lcheck ${c.on?'on':'off'}"><i>${c.on?'✓':'!'}</i><span>${esc(c.label
+  188	⬡	U+2B21	<div class="logo"><span class="hex">⬡</span> SysDraw</div>
+  373	✕	U+2715	er the study-guide modal so closing it (✕ or Esc) returns here.
+UI      js/onboarding.js: 5
+  7	🧩	U+1F9E9	r:{title:'Add a component',body:'Tap <b>🧩 Parts</b>, then tap any com
+  11	💡	U+1F4A1	rade it against the scenario. Stuck? <b>💡 Hint</b> reveals what\'s mi
+  20	✕	U+2715	tour" onclick="Onboarding.finish(true)">✕</button><div class=cstep>Ste
+  34	🎓	U+1F393	.querySelector('#toasts .toast'))toast('🎓 You\'re ready','Finish the
+  34	🗺	U+1F5FA	the scenario to earn XP, then open the 🗺 Campaign for more.')}
+UI      js/reader.js: 15
+  6	☕	U+2615	ger index, so the landing count and the ☕ marks do not need the 800 KB
+  33	✅	U+2705	e;w.innerHTML=`<b>${i===s.check.answer?'✅ Sahi jawab!':'❌ Nahi, sahi j
+  33	❌	U+274C	b>${i===s.check.answer?'✅ Sahi jawab!':'❌ Nahi, sahi jawab '+L(s.check
+  43	📘	U+1F4D8	ou want to learn?">${tabBtn('standard','📘 Standard')}${tabBtn('story'
+  43	☕	U+2615	ndard','📘 Standard')}${tabBtn('story','☕ Hinglish Story'+(s?'':' <em
+  44	✕	U+2715	lose()" aria-label="Close reader (Esc)">✕</button></div>
+  51	📖	U+1F4D6	urn`<div class=chead><div class=ckicker>📖 Standard definition</div><h
+  53	☕	U+2615	ncepts.get(r).title)}${Stories.has(r)?' ☕':''}</button>`).join('')}</d
+  54	☕	U+2615	${s?`<div class=rdnudge>☕ Is topic ki ek ${s.readMinut
+  59	☕	U+2615	urn`<div class=rdmini><span class=gkick>☕ Chhoti si kahani</span><h1 c
+  59	📘	U+1F4D8	el onclick="Reader.setMode('standard')">📘 Standard padho</button></p>
+  61	☕	U+2615	<h2>Story coming soon ☕</h2><p>Is topic ki Hinglish
+  61	📘	U+1F4D8	ri onclick="Reader.setMode('standard')">📘 Standard padho</button></di
+  79	☕	U+2615	urn`<div class=rdmeta><span class=gkick>☕ Hinglish Story</span><span>⏱
+  79	⏱	U+23F1	lass=gkick>☕ Hinglish Story</span><span>⏱ ${s.readMinutes} min read</s
+UI      js/components.js: 19
+  2	🖥️	U+1F5A5	client:['🖥️','Client/Browser','The end
+  3	📱	U+1F4F1	mobile:['📱','Mobile App','Native app c
+  4	🌐	U+1F310	dns:['🌐','DNS','Resolves domain nam
+  5	🛰️	U+1F6F0	cdn:['🛰️','CDN','Edge caches close
+  6	⚖️	U+2696	lb:['⚖️','Load Balancer','Distribut
+  7	🚪	U+1F6AA	gw:['🚪','API Gateway','Single entr
+  8	🧩	U+1F9E9	server:['🧩','Web/App Server','Runs you
+  9	🔷	U+1F537	micro:['🔷','Microservice','Independen
+  10	⚡	U+26A1	cache:['⚡','Cache (Redis)','In-memory
+  11	🗄️	U+1F5C4	sql:['🗄️','SQL DB','Relational DB (
+  12	🍃	U+1F343	nosql:['🍃','NoSQL DB','Key-value / wi
+  13	📑	U+1F4D1	replica:['📑','Read Replica','Async copy
+  14	📨	U+1F4E8	queue:['📨','Message Queue / Log','Dur
+  15	🪣	U+1FAA3	s3:['🪣','Object Storage (S3)','Che
+  16	🔍	U+1F50D	search:['🔍','Search (Elasticsearch)','
+  17	⚙️	U+2699	worker:['⚙️','Worker','Background proce
+  18	🚦	U+1F6A6	rl:['🚦','Rate Limiter','Caps reque
+  19	🔐	U+1F510	auth:['🔐','Auth Service','Issues/val
+  20	📈	U+1F4C8	mon:['📈','Monitoring','Metrics, log
+UI      js/frontend-components.js: 29
+  4	🖥️	U+1F5A5	'browser-client':['🖥️','Browser / Client','The u
+  5	⚙️	U+2699	'service-worker':['⚙️','Service Worker','A backgr
+  6	🗃️	U+1F5C3	'state-store':['🗃️','State Store','Client-sid
+  7	💾	U+1F4BE	'client-cache':['💾','Client Cache','In-memory
+  8	🧩	U+1F9E9	'web-worker':['🧩','Web Worker','Off-main-thr
+  9	🎨	U+1F3A8	'design-system':['🎨','Design System','Versioned
+  10	🌐	U+1F310	'dns':['🌐','DNS','Resolves hostnames
+  11	🛰️	U+1F6F0	'cdn':['🛰️','CDN','Points of presence
+  12	🖼️	U+1F5BC	'image-cdn':['🖼️','Image CDN','A media-awar
+  13	⚡	U+26A1	'edge-functions':['⚡','Edge Functions','Lightweig
+  14	🪞	U+1FA9E	'reverse-proxy':['🪞','Reverse Proxy','A hop in
+  15	⚖️	U+2696	'load-balancer':['⚖️','Load Balancer','Spreads t
+  16	🚪	U+1F6AA	'api-gateway':['🚪','API Gateway','A single en
+  17	🧭	U+1F9ED	'bff':['🧭','BFF','An API layer shaped
+  18	📬	U+1F4EC	'rest-api':['📬','REST API','Resource-orien
+  20	🔌	U+1F50C	'websocket-server':['🔌','WebSocket Server','A pers
+  21	📡	U+1F4E1	'sse-endpoint':['📡','SSE Endpoint','A one-way
+  22	👀	U+1F440	'presence-service':['👀','Presence Service','Tracks
+  23	📦	U+1F4E6	'origin-cache':['📦','Origin Cache','A cache in
+  24	🔐	U+1F510	'auth-service':['🔐','Auth Service','Login, ses
+  25	🪪	U+1FAAA	'identity-provider':['🪪','Identity Provider','An OA
+  26	🚩	U+1F6A9	'feature-flags':['🚩','Feature Flags','Runtime f
+  27	📈	U+1F4C8	'analytics':['📈','Analytics','Product and p
+  28	🐞	U+1F41E	'error-tracking':['🐞','Error Tracking','Captures
+  29	🔎	U+1F50E	'search-service':['🔎','Search Service','Typeahea
+  30	🔔	U+1F514	'notification-service':['🔔','Notification Service','Pr
+  31	🪣	U+1FAA3	'object-storage':['🪣','Object Storage','Durable
+  32	⬆️	U+2B06	'upload-service':['⬆️','Upload Service','Issues s
+  33	🎬	U+1F3AC	'video-streaming':['🎬','Video Streaming','Packagi
+CONTENT js/scenarios.js: 6
+  115	🚨	U+1F6A8	brief:'🚨 PagerDuty: signup p99 is 8
+  140	🚨	U+1F6A8	brief:'🚨 It\'s 3:07 AM. The only dat
+  153	🚨	U+1F6A8	brief:'🚨 Security alert: 40,000 logi
+  160	🚨	U+1F6A8	brief:'🚨 Your support-ticket tool se
+  192	🚨	U+1F6A8	brief:'🚨 A pop star with 80M followe
+  224	🚨	U+1F6A8	brief:'🚨 us-east-1 is down. Your who
+CONTENT data/story-index.js: 1
+  1	☕	U+2615	few KB that stay eager (landing count, ☕ marks); the story text itsel
+total (comments included): 218

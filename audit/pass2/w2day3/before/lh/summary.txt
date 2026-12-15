@@ -1,0 +1,4 @@
+app desktop      LCP runs 790/789/793  median 790 ms | FCP median 351 | CLS median 0.0001 | perf 100/100/100
+app mobile       LCP runs 2567/2550/2549  median 2550 ms | FCP median 1009 | CLS median 0.0005 | perf 97/97/97
+landing desktop  LCP runs 778/851/788  median 788 ms | FCP median 354 | CLS median 0.0001 | perf 100/99/100
+landing mobile   LCP runs 2584/2523/2526  median 2526 ms | FCP median 1011 | CLS median 0.0005 | perf 97/97/97

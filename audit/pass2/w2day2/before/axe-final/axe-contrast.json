@@ -1,0 +1,2689 @@
+{
+ "total": 165,
+ "incomplete": 1097,
+ "lowEstimate": 78,
+ "screens": 96,
+ "rows": {
+  "01-first-load-landing-1440": {
+   "violations": [
+    {
+     "target": "button[data-state=\"fix\"]",
+     "fg": "#ffffff",
+     "bg": "#1b8a4f",
+     "ratio": 4.37,
+     "size": "9.4pt (12.5px)",
+     "weight": "bold",
+     "html": "<button type=\"button\" role=\"tab\" data-state=\"fix\" aria-selected=\"true\">Wired Fix: Scaled</button>"
+    }
+   ],
+   "incomplete": 14,
+   "lowEstimate": [
+    {
+     "target": ".lhead > .logo > .hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "01-first-load-landing-768": {
+   "violations": [
+    {
+     "target": "button[data-state=\"fix\"]",
+     "fg": "#ffffff",
+     "bg": "#1b8a4f",
+     "ratio": 4.37,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<button type=\"button\" role=\"tab\" data-state=\"fix\" aria-selected=\"true\">Wired Fix: Scaled</button>"
+    }
+   ],
+   "incomplete": 10,
+   "lowEstimate": [
+    {
+     "target": ".lhead > .logo > .hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "01-first-load-landing-375": {
+   "violations": [
+    {
+     "target": "button[data-state=\"fix\"]",
+     "fg": "#ffffff",
+     "bg": "#1b8a4f",
+     "ratio": 4.37,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<button type=\"button\" role=\"tab\" data-state=\"fix\" aria-selected=\"true\">Wired Fix: Scaled</button>"
+    }
+   ],
+   "incomplete": 9,
+   "lowEstimate": [
+    {
+     "target": ".lhead > .logo > .hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "02-first-load-app-tour-1440": {
+   "violations": [],
+   "incomplete": 17,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "02-first-load-app-tour-768": {
+   "violations": [],
+   "incomplete": 4,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "02-first-load-app-tour-375": {
+   "violations": [],
+   "incomplete": 4,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "03-empty-canvas-1440": {
+   "violations": [],
+   "incomplete": 16,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "03-empty-canvas-768": {
+   "violations": [],
+   "incomplete": 19,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "03-empty-canvas-375": {
+   "violations": [],
+   "incomplete": 14,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "04-mid-build-1440": {
+   "violations": [],
+   "incomplete": 18,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "04-mid-build-768": {
+   "violations": [],
+   "incomplete": 20,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "04-mid-build-375": {
+   "violations": [],
+   "incomplete": 15,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "05-check-fail-1440": {
+   "violations": [],
+   "incomplete": 7,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "05-check-fail-768": {
+   "violations": [],
+   "incomplete": 10,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "05-check-fail-375": {
+   "violations": [],
+   "incomplete": 8,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "06-check-pass-1440": {
+   "violations": [],
+   "incomplete": 14,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "06-check-pass-768": {
+   "violations": [],
+   "incomplete": 17,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "06-check-pass-375": {
+   "violations": [],
+   "incomplete": 14,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "07-simulate-1440": {
+   "violations": [],
+   "incomplete": 19,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "07-simulate-768": {
+   "violations": [],
+   "incomplete": 20,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "07-simulate-375": {
+   "violations": [],
+   "incomplete": 14,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "08-learn-backend-1440": {
+   "violations": [],
+   "incomplete": 19,
+   "lowEstimate": [
+    {
+     "target": ".ghtx > p > b",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    }
+   ]
+  },
+  "08-learn-backend-768": {
+   "violations": [],
+   "incomplete": 21,
+   "lowEstimate": [
+    {
+     "target": ".ghtx > p > b",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    }
+   ]
+  },
+  "08-learn-backend-375": {
+   "violations": [],
+   "incomplete": 6,
+   "lowEstimate": [
+    {
+     "target": ".ghtx > p > b",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    }
+   ]
+  },
+  "09-learn-frontend-1440": {
+   "violations": [],
+   "incomplete": 61,
+   "lowEstimate": [
+    {
+     "target": ".ghtx > p > b",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    },
+    {
+     "target": "button[data-state=\"fix\"]",
+     "ratio": 4.38,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "Wired Fix: Scaled"
+    }
+   ]
+  },
+  "09-learn-frontend-768": {
+   "violations": [],
+   "incomplete": 45,
+   "lowEstimate": [
+    {
+     "target": ".ghtx > p > b",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    },
+    {
+     "target": "button[data-state=\"fix\"]",
+     "ratio": 4.38,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "Wired Fix: Scaled"
+    }
+   ]
+  },
+  "09-learn-frontend-375": {
+   "violations": [],
+   "incomplete": 29,
+   "lowEstimate": [
+    {
+     "target": ".ghtx > p > b",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    },
+    {
+     "target": "button[data-state=\"fix\"]",
+     "ratio": 4.38,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "Wired Fix: Scaled"
+    }
+   ]
+  },
+  "10-campaign-1440": {
+   "violations": [
+    {
+     "target": "div[onclick=\"openScenario('b2')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">The Viral Tweet</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('b3')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">The Slow Homepage</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('b4')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Photo Sharing MVP</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('b5')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Classic: URL Shortener</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('b6')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Sign In, Please</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i1')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: Signup Is Slow</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i2')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Public API Under Attack</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i3')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Twitter Home Timeline</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i4')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Real-time Chat</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i5')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: DB Down at 3 AM</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i6')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Autocomplete as You Type</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i7')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: Credential Stuffing</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i8')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: Search Melted the DB</div>"
+    }
+   ],
+   "incomplete": 2,
+   "lowEstimate": []
+  },
+  "10-campaign-768": {
+   "violations": [
+    {
+     "target": "div[onclick=\"openScenario('b2')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">The Viral Tweet</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('b3')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">The Slow Homepage</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('b4')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Photo Sharing MVP</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('b5')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Classic: URL Shortener</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('b6')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Sign In, Please</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i1')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: Signup Is Slow</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i2')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Public API Under Attack</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i3')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Twitter Home Timeline</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i4')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Real-time Chat</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i5')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: DB Down at 3 AM</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i6')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Autocomplete as You Type</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i7')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: Credential Stuffing</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i8')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: Search Melted the DB</div>"
+    }
+   ],
+   "incomplete": 2,
+   "lowEstimate": []
+  },
+  "10-campaign-375": {
+   "violations": [
+    {
+     "target": "div[onclick=\"openScenario('b2')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">The Viral Tweet</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('b3')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">The Slow Homepage</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('b4')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Photo Sharing MVP</div>"
+    }
+   ],
+   "incomplete": 2,
+   "lowEstimate": []
+  },
+  "11-daily-1440": {
+   "violations": [],
+   "incomplete": 16,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "11-daily-768": {
+   "violations": [],
+   "incomplete": 19,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "11-daily-375": {
+   "violations": [],
+   "incomplete": 14,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "12-pro-screen-attempt-1440": {
+   "violations": [],
+   "incomplete": 16,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "12-pro-screen-attempt-768": {
+   "violations": [],
+   "incomplete": 3,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "12-pro-screen-attempt-375": {
+   "violations": [],
+   "incomplete": 3,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "13-profile-1440": {
+   "violations": [
+    {
+     "target": ".ach.off:nth-child(1) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Hello World</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(1) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve your first scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(2) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Perfectionist</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(2) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Earn 3 stars on a scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(3) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>No Training Wheels</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(3) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve a scenario without hints</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(4) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Firefighter</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(4) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Resolve an incident scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(5) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Graduate</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(5) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Beginner scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(6) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Practitioner</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(6) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Intermediate scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(7) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Builder of Systems</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(7) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Advanced scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(8) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Gatekeeper</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(8) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Auth scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(9) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Search Party</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(9) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Search scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(10) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Frontend Graduate</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(10) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend Beginner scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(11) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Interface Practitioner</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(11) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend Intermediate scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(12) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Interface Architect</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(12) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend Advanced scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(13) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Live Wire</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(13) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend realtime scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(14) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Showtime</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(14) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend media scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(15) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>On Fire</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(15) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">3-day streak</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(16) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Unstoppable</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(16) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">7-day streak</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(17) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Daily Driver</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(17) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Complete a daily challenge</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(18) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Lego Master</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(18) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Place 50 components</div>"
+    }
+   ],
+   "incomplete": 18,
+   "lowEstimate": [
+    {
+     "target": ".on.lv.chipc > .mut",
+     "ratio": 4.27,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    }
+   ]
+  },
+  "13-profile-768": {
+   "violations": [
+    {
+     "target": ".ach.off:nth-child(1) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Hello World</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(1) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve your first scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(2) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Perfectionist</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(2) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Earn 3 stars on a scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(3) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>No Training Wheels</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(3) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve a scenario without hints</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(4) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Firefighter</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(4) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Resolve an incident scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(5) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Graduate</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(5) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Beginner scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(6) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Practitioner</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(6) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Intermediate scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(7) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Builder of Systems</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(7) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Advanced scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(8) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Gatekeeper</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(8) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Auth scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(9) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Search Party</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(9) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Search scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(10) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Frontend Graduate</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(10) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend Beginner scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(11) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Interface Practitioner</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(11) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend Intermediate scenario</div>"
+    },
+    {
+     "target": ".ach.off:nth-child(12) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Interface Architect</b>"
+    },
+    {
+     "target": ".ach.off:nth-child(12) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend Advanced scenario</div>"
+    }
+   ],
+   "incomplete": 18,
+   "lowEstimate": [
+    {
+     "target": ".on.lv.chipc > .mut",
+     "ratio": 4.27,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    }
+   ]
+  },
+  "13-profile-375": {
+   "violations": [
+    {
+     "target": ".ach.off:nth-child(1) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Hello World</b>"
+    }
+   ],
+   "incomplete": 14,
+   "lowEstimate": [
+    {
+     "target": ".on.lv.chipc > .mut",
+     "ratio": 4.27,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    }
+   ]
+  },
+  "14-learn-first-affiliate-1440": {
+   "violations": [],
+   "incomplete": 16,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "14-learn-first-affiliate-768": {
+   "violations": [],
+   "incomplete": 19,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "14-learn-first-affiliate-375": {
+   "violations": [],
+   "incomplete": 14,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "15-story-reader-1440": {
+   "violations": [],
+   "incomplete": 2,
+   "lowEstimate": []
+  },
+  "15-story-reader-768": {
+   "violations": [],
+   "incomplete": 2,
+   "lowEstimate": []
+  },
+  "15-story-reader-375": {
+   "violations": [],
+   "incomplete": 2,
+   "lowEstimate": []
+  },
+  "16-inspect-1440": {
+   "violations": [],
+   "incomplete": 6,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "16-inspect-768": {
+   "violations": [],
+   "incomplete": 3,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "16-inspect-375": {
+   "violations": [],
+   "incomplete": 3,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "17-file-menu-1440": {
+   "violations": [],
+   "incomplete": 16,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "17-file-menu-768": {
+   "violations": [],
+   "incomplete": 3,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "17-file-menu-375": {
+   "violations": [],
+   "incomplete": 3,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "18-check-pass-results-scrolled-1440": {
+   "violations": [],
+   "incomplete": 16,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "18-check-pass-results-scrolled-768": {
+   "violations": [],
+   "incomplete": 26,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "18-check-pass-results-scrolled-375": {
+   "violations": [],
+   "incomplete": 17,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-landing-problem-1440": {
+   "violations": [
+    {
+     "target": "button[data-state=\"problem\"]",
+     "fg": "#ffffff",
+     "bg": "#d9663e",
+     "ratio": 3.54,
+     "size": "9.4pt (12.5px)",
+     "weight": "bold",
+     "html": "<button type=\"button\" role=\"tab\" data-state=\"problem\" aria-selected=\"true\">Problem: Bottleneck</button>"
+    },
+    {
+     "target": ".lcheck:nth-child(1) > span",
+     "fg": "#b7b5af",
+     "bg": "#f0e2d8",
+     "ratio": 1.61,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<span>SPOF on one server</span>"
+    },
+    {
+     "target": ".lcheck:nth-child(2) > span",
+     "fg": "#b7b5af",
+     "bg": "#f0e2d8",
+     "ratio": 1.61,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<span>p99 840ms</span>"
+    },
+    {
+     "target": ".lcheck:nth-child(3) > span",
+     "fg": "#b7b5af",
+     "bg": "#f0e2d8",
+     "ratio": 1.61,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<span>No cache layer</span>"
+    },
+    {
+     "target": ".lcheck:nth-child(4) > span",
+     "fg": "#b7b5af",
+     "bg": "#f0e2d8",
+     "ratio": 1.61,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<span>Scale: 1 instance</span>"
+    }
+   ],
+   "incomplete": 5,
+   "lowEstimate": [
+    {
+     "target": ".lhead > .logo > .hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-landing-problem-768": {
+   "violations": [
+    {
+     "target": "button[data-state=\"problem\"]",
+     "fg": "#ffffff",
+     "bg": "#d9663e",
+     "ratio": 3.54,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<button type=\"button\" role=\"tab\" data-state=\"problem\" aria-selected=\"true\">Problem: Bottleneck</button>"
+    }
+   ],
+   "incomplete": 5,
+   "lowEstimate": [
+    {
+     "target": ".lhead > .logo > .hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-landing-problem-375": {
+   "violations": [
+    {
+     "target": "button[data-state=\"problem\"]",
+     "fg": "#ffffff",
+     "bg": "#d9663e",
+     "ratio": 3.54,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<button type=\"button\" role=\"tab\" data-state=\"problem\" aria-selected=\"true\">Problem: Bottleneck</button>"
+    }
+   ],
+   "incomplete": 5,
+   "lowEstimate": [
+    {
+     "target": ".lhead > .logo > .hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-frontend-app-1440": {
+   "violations": [],
+   "incomplete": 19,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-frontend-app-768": {
+   "violations": [],
+   "incomplete": 3,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-frontend-app-375": {
+   "violations": [],
+   "incomplete": 3,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-frontend-check-1440": {
+   "violations": [],
+   "incomplete": 9,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-frontend-check-768": {
+   "violations": [],
+   "incomplete": 8,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-frontend-check-375": {
+   "violations": [],
+   "incomplete": 8,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-incident-1440": {
+   "violations": [],
+   "incomplete": 22,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-incident-768": {
+   "violations": [],
+   "incomplete": 23,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-incident-375": {
+   "violations": [],
+   "incomplete": 19,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-concept-modal-1440": {
+   "violations": [],
+   "incomplete": 19,
+   "lowEstimate": [
+    {
+     "target": "p > b",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    }
+   ]
+  },
+  "x-concept-modal-768": {
+   "violations": [],
+   "incomplete": 21,
+   "lowEstimate": [
+    {
+     "target": "p > b",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    }
+   ]
+  },
+  "x-concept-modal-375": {
+   "violations": [],
+   "incomplete": 6,
+   "lowEstimate": [
+    {
+     "target": "p > b",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    }
+   ]
+  },
+  "x-reader-story-1440": {
+   "violations": [],
+   "incomplete": 2,
+   "lowEstimate": []
+  },
+  "x-reader-story-768": {
+   "violations": [],
+   "incomplete": 2,
+   "lowEstimate": []
+  },
+  "x-reader-story-375": {
+   "violations": [],
+   "incomplete": 2,
+   "lowEstimate": []
+  },
+  "x-clear-confirm-1440": {
+   "violations": [],
+   "incomplete": 1,
+   "lowEstimate": []
+  },
+  "x-clear-confirm-768": {
+   "violations": [],
+   "incomplete": 1,
+   "lowEstimate": []
+  },
+  "x-clear-confirm-375": {
+   "violations": [],
+   "incomplete": 1,
+   "lowEstimate": []
+  },
+  "x-kb-help-1440": {
+   "violations": [],
+   "incomplete": 7,
+   "lowEstimate": []
+  },
+  "x-kb-help-768": {
+   "violations": [],
+   "incomplete": 7,
+   "lowEstimate": []
+  },
+  "x-kb-help-375": {
+   "violations": [],
+   "incomplete": 7,
+   "lowEstimate": []
+  },
+  "x-custom-1440": {
+   "violations": [],
+   "incomplete": 1,
+   "lowEstimate": []
+  },
+  "x-custom-768": {
+   "violations": [],
+   "incomplete": 1,
+   "lowEstimate": []
+  },
+  "x-custom-375": {
+   "violations": [],
+   "incomplete": 1,
+   "lowEstimate": []
+  },
+  "x-campaign-seeded-1440": {
+   "violations": [
+    {
+     "target": "div[onclick=\"openScenario('b6')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Sign In, Please</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i2')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Public API Under Attack</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i3')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Twitter Home Timeline</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i4')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Real-time Chat</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i5')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: DB Down at 3 AM</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i6')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Autocomplete as You Type</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i7')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: Credential Stuffing</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i8')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: Search Melted the DB</div>"
+    }
+   ],
+   "incomplete": 3,
+   "lowEstimate": []
+  },
+  "x-campaign-seeded-768": {
+   "violations": [
+    {
+     "target": "div[onclick=\"openScenario('b6')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Sign In, Please</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i2')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Public API Under Attack</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i3')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Twitter Home Timeline</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i4')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Real-time Chat</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i5')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: DB Down at 3 AM</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i6')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">Autocomplete as You Type</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i7')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: Credential Stuffing</div>"
+    },
+    {
+     "target": "div[onclick=\"openScenario('i8')\"] > .ti",
+     "fg": "#747370",
+     "bg": "#f7f6f2",
+     "ratio": 4.38,
+     "size": "9.8pt (13px)",
+     "weight": "bold",
+     "html": "<div class=\"ti\">🚨 Incident: Search Melted the DB</div>"
+    }
+   ],
+   "incomplete": 3,
+   "lowEstimate": []
+  },
+  "x-campaign-seeded-375": {
+   "violations": [],
+   "incomplete": 1,
+   "lowEstimate": []
+  },
+  "x-profile-seeded-1440": {
+   "violations": [
+    {
+     "target": ".lv.on.chipc:nth-child(2) > .mut",
+     "fg": "#5a5146",
+     "bg": "#44d98a",
+     "ratio": 4.27,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<span class=\"mut\">400</span>"
+    },
+    {
+     "target": ".off.ach:nth-child(4) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Firefighter</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(4) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Resolve an incident scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(5) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Graduate</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(5) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Beginner scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(6) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Practitioner</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(6) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Intermediate scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(7) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Builder of Systems</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(7) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Advanced scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(8) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Gatekeeper</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(8) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Auth scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(9) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Search Party</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(9) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Search scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(10) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Frontend Graduate</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(10) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend Beginner scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(11) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Interface Practitioner</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(11) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend Intermediate scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(12) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Interface Architect</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(12) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend Advanced scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(13) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Live Wire</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(13) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend realtime scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(14) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Showtime</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(14) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend media scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(15) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>On Fire</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(15) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">3-day streak</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(16) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Unstoppable</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(16) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">7-day streak</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(18) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Lego Master</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(18) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Place 50 components</div>"
+    }
+   ],
+   "incomplete": 18,
+   "lowEstimate": [
+    {
+     "target": ".lv.on.chipc:nth-child(1) > .mut",
+     "ratio": 4.27,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    }
+   ]
+  },
+  "x-profile-seeded-768": {
+   "violations": [
+    {
+     "target": ".lv.on.chipc:nth-child(2) > .mut",
+     "fg": "#5a5146",
+     "bg": "#44d98a",
+     "ratio": 4.27,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<span class=\"mut\">400</span>"
+    },
+    {
+     "target": ".off.ach:nth-child(4) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Firefighter</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(4) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Resolve an incident scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(5) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Graduate</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(5) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Beginner scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(6) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Practitioner</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(6) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Intermediate scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(7) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Builder of Systems</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(7) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Advanced scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(8) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Gatekeeper</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(8) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Auth scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(9) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Search Party</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(9) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Search scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(10) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Frontend Graduate</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(10) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend Beginner scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(11) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Interface Practitioner</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(11) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend Intermediate scenario</div>"
+    },
+    {
+     "target": ".off.ach:nth-child(12) > b",
+     "fg": "#908d87",
+     "bg": "#f6f4f0",
+     "ratio": 3.01,
+     "size": "9.0pt (12px)",
+     "weight": "bold",
+     "html": "<b>Interface Architect</b>"
+    },
+    {
+     "target": ".off.ach:nth-child(12) > .mut",
+     "fg": "#aba69c",
+     "bg": "#f6f4f0",
+     "ratio": 2.2,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<div class=\"mut\">Solve every Frontend Advanced scenario</div>"
+    }
+   ],
+   "incomplete": 18,
+   "lowEstimate": [
+    {
+     "target": ".lv.on.chipc:nth-child(1) > .mut",
+     "ratio": 4.27,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    }
+   ]
+  },
+  "x-profile-seeded-375": {
+   "violations": [
+    {
+     "target": ".lv.on.chipc:nth-child(2) > .mut",
+     "fg": "#5a5146",
+     "bg": "#44d98a",
+     "ratio": 4.27,
+     "size": "9.0pt (12px)",
+     "weight": "normal",
+     "html": "<span class=\"mut\">400</span>"
+    }
+   ],
+   "incomplete": 14,
+   "lowEstimate": [
+    {
+     "target": ".lv.on.chipc:nth-child(1) > .mut",
+     "ratio": 4.27,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "0"
+    }
+   ]
+  },
+  "x-check-fail-hints-1440": {
+   "violations": [],
+   "incomplete": 6,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-check-fail-hints-768": {
+   "violations": [],
+   "incomplete": 9,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-check-fail-hints-375": {
+   "violations": [],
+   "incomplete": 7,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-learn-first-open-1440": {
+   "violations": [],
+   "incomplete": 16,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-learn-first-open-768": {
+   "violations": [],
+   "incomplete": 19,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-learn-first-open-375": {
+   "violations": [],
+   "incomplete": 14,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-toast-1440": {
+   "violations": [],
+   "incomplete": 16,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-toast-768": {
+   "violations": [],
+   "incomplete": 3,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  },
+  "x-toast-375": {
+   "violations": [],
+   "incomplete": 3,
+   "lowEstimate": [
+    {
+     "target": ".hex",
+     "ratio": 3,
+     "need": 4.5,
+     "img": false,
+     "opacity": 1,
+     "text": "⬡"
+    }
+   ]
+  }
+ }
+}

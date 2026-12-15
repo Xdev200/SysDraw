@@ -1,0 +1,96 @@
+# Mobile Lighthouse, 3 runs each, compressed server 8796, same machine. Before (Day 2 tip on this Mac): see before/lh/summary.txt
+
+## first cut (commit f137824: Latin-1 subsets, Plex 400 + 700 static, 2 preloads), mobile + desktop
+app desktop      LCP runs 946/955/947  median 947 ms | FCP median 376 | CLS median 0.0001 | perf 99/99/99
+app mobile       LCP runs 3022/2990/2985  median 2990 ms | FCP median 1038 | CLS median 0.0004 | perf 94/95/95
+landing desktop  LCP runs 941/943/941  median 941 ms | FCP median 377 | CLS median 0.0001 | perf 99/99/99
+landing mobile   LCP runs 2957/2959/2958  median 2958 ms | FCP median 1036 | CLS median 0.0004 | perf 95/95/95
+
+## A-tight-static
+app mobile       LCP runs 2849/2848/2851  median 2849 ms | FCP median 1037 | CLS median 0.0004 | perf 96/96/96
+landing mobile   LCP runs 2825/2823/2772  median 2823 ms | FCP median 1037 | CLS median 0.0004 | perf 96/96/96
+
+## B-plex-var
+app mobile       LCP runs 2767/2780/2761  median 2767 ms | FCP median 1012 | CLS median 0.0003 | perf 96/96/96
+landing mobile   LCP runs 2814/2728/2734  median 2734 ms | FCP median 1011 | CLS median 0.0003 | perf 96/96/96
+
+## C-var-nopreload
+app mobile       LCP runs 2850/2853/2851  median 2851 ms | FCP median 1041 | CLS median 0.0003 | perf 96/96/96
+landing mobile   LCP runs 2829/2780/2822  median 2822 ms | FCP median 1041 | CLS median 0.0003 | perf 96/96/96
+
+## D-var-plexonly-preload
+app mobile       LCP runs 2766/2768/2810  median 2768 ms | FCP median 1013 | CLS median 0.0003 | perf 96/96/96
+landing mobile   LCP runs 2781/2742/2777  median 2777 ms | FCP median 1026 | CLS median 0.0003 | perf 96/96/96
+
+## final config, supplementary app mobile runs (6 more, after the official 3; not part of the gate)
+app mobile       LCP runs 2765/2763/2845/2845/2848/2763  median 2845 ms | FCP median 1038 | CLS median 0.0003 | perf 96/96/96/96/96/96
+
+# ---------------------------------------------------------------------------------------------------------------
+# W2 Day 3 FIX-UP 8.3: lighter preload experiment (box, 11 Dec 2026). Lighthouse 13.x mobile, compressed server, 6 interleaved runs per variant and page
+# (order per round: Day 2, BASE, F, E, landing then app; rounds 1-6). Same box state for all variants, servers on 8796-8799, nothing else running.
+#   d2   = Day 2 tip 90463f2 (system fonts)
+#   base = Day 3 tip 331c8a3 (both fonts preloaded, Plex v1 files)
+#   f    = fix-ups 8.1 + 8.2 (Plex v2 files with neutral names, tier-chip SVG markers), both fonts preloaded  (commit db40ec2)
+#   e    = f without the Bricolage preload (Plex Sans preload only; Bricolage found through CSS, font-display:swap)
+landing  d2    LCP runs 2659/2627/2638/2627/2721/2572  median 2632.5  range 2572-2721  | FCP median 1036 | CLS max 0.0
+landing  base  LCP runs 2926/2819/2844/2811/2874/3025  median 2859.0  range 2811-3025  | FCP median 1038 | CLS max 0.0
+landing  f     LCP runs 2869/2825/2826/2853/2856/2921  median 2854.5  range 2825-2921  | FCP median 1036 | CLS max 0.0
+landing  e     LCP runs 2899/2898/2898/2853/2908/2913  median 2898.5  range 2853-2913  | FCP median 1052 | CLS max 0.0
+app      d2    LCP runs 2710/2696/2702/2726/2705/2706  median 2705.5  range 2696-2726  | FCP median 1034 | CLS max 0.0
+app      base  LCP runs 2862/2934/2877/2879/2854/2906  median 2878.0  range 2854-2934  | FCP median 1024 | CLS max 0.0
+app      f     LCP runs 2875/2880/2887/2910/3001/2905  median 2896.0  range 2875-3001  | FCP median 1028 | CLS max 0.0
+app      e     LCP runs 2963/2888/2910/2956/2963/2965  median 2959.5  range 2888-2965  | FCP median 1052 | CLS max 0.0
+
+# Deltas of the medians: f vs base landing -4.5 / app +18;  e vs f landing +44 / app +63.5;  e vs base landing +39.5 / app +81.5;  f vs d2 landing +222 / app +190.5 (budget +200).
+# CLS is 0 in all 48 runs. FCP is the same (1024-1052 ms) except e, +14 ms.
+# Decision: E is NOT kept. Removing the Bricolage preload made LCP worse, not better: 5 of its 6 landing runs and 5 of its 6 app runs are above the median of f. (Likely cause: without the
+# preload the display font is requested only after the CSS is parsed, so the headline paints in its final font later.) It was tested in a temporary copy of the tree and never committed.
+# Runs (variant-page-round LCP CLS FCP):
+d2-landing-1 2659 0 1039
+d2-app-1 2710 0 1033
+base-landing-1 2926 0 1061
+base-app-1 2862 0 1024
+f-landing-1 2869 0 1042
+f-app-1 2875 0 1025
+e-landing-1 2899 0 1053
+e-app-1 2963 0 1052
+d2-landing-2 2627 0 1032
+d2-app-2 2696 0 1033
+base-landing-2 2819 0 1026
+base-app-2 2934 0 1040
+f-landing-2 2825 0 1027
+f-app-2 2880 0 1028
+e-landing-2 2898 0 1052
+e-app-2 2888 0 1032
+d2-landing-3 2638 0 1036
+d2-app-3 2702 0 1039
+base-landing-3 2844 0 1033
+base-app-3 2877 0 1025
+f-landing-3 2826 0 1027
+f-app-3 2887 0 1025
+e-landing-3 2898 0 1051
+e-app-3 2910 0 1033
+d2-landing-4 2627 0 1032
+d2-app-4 2726 0 1032
+base-landing-4 2811 0 1023
+base-app-4 2879 0 1024
+f-landing-4 2853 0 1036
+f-app-4 2910 0 1029
+e-landing-4 2853 0 1034
+e-app-4 2956 0 1051
+d2-landing-5 2721 0 1088
+d2-app-5 2705 0 1043
+base-landing-5 2874 0 1043
+base-app-5 2854 0 1022
+f-landing-5 2856 0 1037
+f-app-5 3001 0 1061
+e-landing-5 2908 0 1055
+e-app-5 2963 0 1055
+d2-landing-6 2572 0 1035
+d2-app-6 2706 0 1034
+base-landing-6 3025 0 1089
+base-app-6 2906 0 1029
+f-landing-6 2921 0 1057
+f-app-6 2905 0 1031
+e-landing-6 2913 0 1052
+e-app-6 2965 0 1052

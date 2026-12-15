@@ -1,0 +1,269 @@
+{
+ "label": "before",
+ "selftest": {
+  "pass": 50,
+  "fail": 0
+ },
+ "axe": {
+  "landing": {
+   "violations": 1,
+   "nodes": 15,
+   "seriousNodes": 0,
+   "rules": [
+    "region:moderate:15"
+   ]
+  },
+  "appFirst": {
+   "violations": 1,
+   "nodes": 1,
+   "seriousNodes": 0,
+   "rules": [
+    "page-has-heading-one:moderate:1"
+   ]
+  },
+  "emptyCanvas": {
+   "violations": 1,
+   "nodes": 1,
+   "seriousNodes": 0,
+   "rules": [
+    "page-has-heading-one:moderate:1"
+   ]
+  },
+  "checkResult": {
+   "violations": 1,
+   "nodes": 1,
+   "seriousNodes": 0,
+   "rules": [
+    "page-has-heading-one:moderate:1"
+   ]
+  },
+  "campaign": {
+   "violations": 1,
+   "nodes": 1,
+   "seriousNodes": 0,
+   "rules": [
+    "heading-order:moderate:1"
+   ]
+  },
+  "learn": {
+   "violations": 0,
+   "nodes": 0,
+   "seriousNodes": 0,
+   "rules": []
+  },
+  "reader": {
+   "violations": 0,
+   "nodes": 0,
+   "seriousNodes": 0,
+   "rules": []
+  },
+  "profile": {
+   "violations": 1,
+   "nodes": 1,
+   "seriousNodes": 0,
+   "rules": [
+    "heading-order:moderate:1"
+   ]
+  },
+  "inspect": {
+   "violations": 1,
+   "nodes": 1,
+   "seriousNodes": 0,
+   "rules": [
+    "page-has-heading-one:moderate:1"
+   ]
+  }
+ },
+ "grading": {
+  "scenarios": 39,
+  "ks3": 0,
+  "ksLe1": 39,
+  "ksMaxStars": 1,
+  "b1": [
+   55,
+   0
+  ],
+  "refN": 24,
+  "ref3": 24,
+  "affiliates": 0,
+  "placeholderAffiliate": 0
+ },
+ "layout": {
+  "375": {
+   "emptyCanvas": {
+    "wrapW": 375,
+    "wrapH": 600,
+    "vw": 375,
+    "docScrollW": 375,
+    "headerH": 212
+   },
+   "b1Checked": {
+    "wrapW": 375,
+    "stars": 3,
+    "docScrollW": 375
+   }
+  },
+  "768": {
+   "emptyCanvas": {
+    "wrapW": 768,
+    "wrapH": 910,
+    "vw": 768,
+    "docScrollW": 768,
+    "headerH": 114
+   },
+   "b1Checked": {
+    "wrapW": 768,
+    "stars": 3,
+    "docScrollW": 768
+   }
+  },
+  "1440": {
+   "emptyCanvas": {
+    "wrapW": 868,
+    "wrapH": 841,
+    "vw": 1440,
+    "docScrollW": 1440,
+    "headerH": 59
+   },
+   "b1Checked": {
+    "wrapW": 868,
+    "stars": 3,
+    "docScrollW": 1440
+   }
+  }
+ },
+ "kb": {
+  "steps": [
+   "ok Tab reaches a palette item",
+   "ok Enter adds client",
+   "ok Enter adds server",
+   "ok Enter adds sql",
+   "ok C, arrows, Enter connects Client → Web/App Server",
+   "ok C, arrows, Enter connects Web/App Server → SQL DB"
+  ],
+  "mouseEvents": 0,
+  "stars": 3,
+  "nodes": 3,
+  "edges": 2,
+  "stepsOk": 6
+ },
+ "payload": {
+  "compressed": {
+   "landing": {
+    "requests": 26,
+    "encodedKB": 175.2,
+    "byKind": {
+     "doc": {
+      "n": 3,
+      "enc": 29887
+     },
+     "css": {
+      "n": 3,
+      "enc": 14132
+     },
+     "js": {
+      "n": 17,
+      "enc": 83659
+     },
+     "data": {
+      "n": 2,
+      "enc": 50869
+     },
+     "story-index": {
+      "n": 1,
+      "enc": 829
+     }
+    },
+    "storiesRequested": false,
+    "lcpMs": 708
+   },
+   "app": {
+    "requests": 26,
+    "encodedKB": 175.2,
+    "byKind": {
+     "doc": {
+      "n": 3,
+      "enc": 29887
+     },
+     "css": {
+      "n": 3,
+      "enc": 14132
+     },
+     "js": {
+      "n": 17,
+      "enc": 83659
+     },
+     "data": {
+      "n": 2,
+      "enc": 50869
+     },
+     "story-index": {
+      "n": 1,
+      "enc": 829
+     }
+    },
+    "storiesRequested": false,
+    "lcpMs": 696
+   }
+  },
+  "plain": {
+   "landing": {
+    "requests": 26,
+    "encodedKB": 548.6,
+    "byKind": {
+     "doc": {
+      "n": 3,
+      "enc": 35351
+     },
+     "css": {
+      "n": 3,
+      "enc": 60914
+     },
+     "js": {
+      "n": 17,
+      "enc": 261986
+     },
+     "data": {
+      "n": 2,
+      "enc": 200561
+     },
+     "story-index": {
+      "n": 1,
+      "enc": 2951
+     }
+    },
+    "storiesRequested": false,
+    "lcpMs": 148
+   },
+   "app": {
+    "requests": 26,
+    "encodedKB": 548.6,
+    "byKind": {
+     "doc": {
+      "n": 3,
+      "enc": 35351
+     },
+     "css": {
+      "n": 3,
+      "enc": 60914
+     },
+     "js": {
+      "n": 17,
+      "enc": 261986
+     },
+     "data": {
+      "n": 2,
+      "enc": 200561
+     },
+     "story-index": {
+      "n": 1,
+      "enc": 2951
+     }
+    },
+    "storiesRequested": false,
+    "lcpMs": 104
+   }
+  }
+ },
+ "errors": []
+}
