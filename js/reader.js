@@ -39,8 +39,8 @@ const Reader={open:false,id:null,mode:'standard',
     const tabBtn=(k,label)=>`<button role=tab data-mode="${k}" aria-selected="${m===k}" class="ghost${m===k?' on':''}" onclick="Reader.setMode('${k}')">${label}</button>`;
     const pager=`<nav class=rdpager aria-label="Topic navigation">${prev?`<button class=rdprev onclick="Reader.go('${esc(prev.id)}')"><small>← Previous</small><b>${esc(prev.title)}</b></button>`:'<span></span>'}${next?`<button class=rdnext onclick="Reader.go('${esc(next.id)}')"><small>Next →</small><b>${esc(next.title)}</b></button>`:''}</nav>`;
     return`<div class=rdtop><button class="gback rdback" onclick="Reader.back()">← Back to guide</button>
-      <div class=rdcrumb>${g?`<span class=gwk>${esc(g.badge)}</span><span class=rdmod>${esc(g.title)}</span><span class=rdpos>${i+1} / ${g.ids.length}</span>`:''}</div>
-      <div class=rdtabs id=rdTabs role=tablist aria-label="How do you want to learn?">${tabBtn('standard','📘 Standard')}${tabBtn('story','☕ Hinglish Story'+(s?'':' <em>soon</em>'))}</div>
+      <div class=rdcrumb>${g?`<span class="chip chip-caps chip-ok chip-lead">${esc(g.badge)}</span><span class=rdmod>${esc(g.title)}</span><span class=rdpos>${i+1} / ${g.ids.length}</span>`:''}</div>
+      <div class=rdtabs id=rdTabs role=tablist aria-label="How do you want to learn?">${tabBtn('standard','📘 Standard')}${tabBtn('story','☕ Hinglish Story'+(s?'':' <em class="chip chip-sunk">soon</em>'))}</div>
       <button class="x rdx" onclick="Reader.close()" aria-label="Close reader (Esc)">✕</button></div>
      <div class=rdprog role=progressbar aria-label="Reading progress" aria-valuemin=0 aria-valuemax=100><i id=rdBar></i></div>
      <div id=readerBody><article class="rdcol ${m}">${m==='story'?this.storyHTML(c,s):this.standardHTML(c)}${pager}</article></div>`},
@@ -61,16 +61,16 @@ const Reader={open:false,id:null,mode:'standard',
       <h2>Story coming soon ☕</h2><p>Is topic ki Hinglish kahani abhi likhi ja rahi hai. Tab tak Standard definition padho, wahan sab kuch hai.</p><button class=pri onclick="Reader.setMode('standard')">📘 Standard padho</button></div>`}
     // Format v3 (STORY-GUIDE.md §2): Problem, Symptom, Measure, then the Pause. Everything that explains or solves the
     // problem (Cause, Analogy / Idea, Fix, Trade-off, scoreboard, diagram, Kya seekha, takeaway, quick check) sits behind "Fix dikhao".
-    const v3=s.format===3,b=s.beats||{},beat=(k,l)=>`<section class="rdbeat b-${k}"><span class=rdbl>${l}</span><p>${md(b[k])}</p></section>`;
+    const v3=s.format===3,b=s.beats||{},beat=(k,l)=>`<section class="rdbeat b-${k}"><span class="chip chip-caps chip-ink">${l}</span><p>${md(b[k])}</p></section>`;
     // Kya seekha, the takeaway and the quick check name the concept too, so they also wait behind the Pause.
     const tail=`<h3>Kya seekha?</h3><div class=rdmap role=table aria-label="Story to concept mapping"><div class=rdmr role=row><span role=columnheader>Kahani mein</span><span role=columnheader>Tech term</span><span role=columnheader>Matlab</span></div>${s.kyaSeekha.map(([a,b,d])=>`<div class=rdmr role=row><span role=cell>${esc(a)}</span><b role=cell>${esc(b)}</b><span role=cell>${esc(d)}</span></div>`).join('')}</div>
      <p class=rdlimit><b>Analogy kahan tootti hai:</b> ${esc(s.limits)}</p>
      <div class=rdtake><b>Takeaway</b><p>${esc(s.takeaway)}</p></div>
      <h3>Quick check</h3><div class=rdcheck id=rdCheck><p class=rdq>${esc(s.check.q)}</p>${s.check.options.map((o,i)=>`<button class=rdopt onclick="Reader.answer(${i})">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')}<p class=rdwhy id=rdWhy hidden></p></div>
      ${this.snippetHTML(s.id)}
-     ${Concepts.get(s.teaser.next)?`<div class=rdteaser><span class=rdtag>Agla episode</span><p>${esc(s.teaser.text)}</p><button onclick="Reader.go('${esc(s.teaser.next)}')">Agli kahani: ${esc(Concepts.get(s.teaser.next).title)} →</button></div>`:''}`;
+     ${Concepts.get(s.teaser.next)?`<div class=rdteaser><span class="chip chip-caps chip-ok chip-float">Agla episode</span><p>${esc(s.teaser.text)}</p><button onclick="Reader.go('${esc(s.teaser.next)}')">Agli kahani: ${esc(Concepts.get(s.teaser.next).title)} →</button></div>`:''}`;
     const body=v3?`<div class=rdstory>${beat('symptom','Symptom')}${beat('measure','Measure')}</div>
-     <div class=rdpause id=rdPause><span class=rdtag>Pause: aap kya karoge?</span><p>${md(s.pause)}</p><button class=pri id=rdReveal onclick="Reader.reveal()">Fix dikhao</button></div>
+     <div class=rdpause id=rdPause><span class="chip chip-caps chip-acc chip-float">Pause: aap kya karoge?</span><p>${md(s.pause)}</p><button class=pri id=rdReveal onclick="Reader.reveal()">Fix dikhao</button></div>
      <div id=rdFix hidden><div class=rdstory>${beat('cause','Cause')}${beat('analogy','Analogy / Idea')}${beat('fix','Fix')}${beat('tradeoff','Trade-off')}</div>
      <h3>Scoreboard</h3><table class=rdscore><thead><tr><th>Metric</th><th>Pehle</th><th>Baad mein</th></tr></thead><tbody>${s.scoreboard.map(([m,a,z])=>`<tr><td>${esc(m)}</td><td class=bef>${esc(a)}</td><td class=aft>${esc(z)}</td></tr>`).join('')}</tbody></table>
      ${s.diagram&&typeof storyDiagramSVG==='function'?`<figure class=rddiag>${storyDiagramSVG(s.diagram,{uid:'rd',label:'Before and after: '+c.title})}<figcaption>Pehle → baad mein</figcaption></figure>`:''}
@@ -79,7 +79,7 @@ const Reader={open:false,id:null,mode:'standard',
     return`<div class=rdmeta><span class=gkick>☕ Hinglish Story</span><span>⏱ ${s.readMinutes} min read</span><span>${s.words} words</span></div>
      <h1 class=rdh>${esc(s.title)}</h1><p class=rdsub>${esc(c.title)}${s.id!==c.id&&Concepts.get(s.id)?` · kahani <b>${esc(Concepts.get(s.id).title)}</b> wali hai, idea same hai`:''}</p>
      ${v3?`<p class=rdframe><b>Problem:</b> ${md(s.frame.problem)}</p>`:''}
-     <div class=rdhook><span class=rdtag>Kahani shuru</span><p>${md(s.hook)}</p></div>
+     <div class=rdhook><span class="chip chip-caps chip-acc chip-float">Kahani shuru</span><p>${md(s.hook)}</p></div>
      ${body}`}};
 function openReader(id,mode){return Reader.show(id,mode)}
 // A topic opened from the guide or a Learn-first card: keep the reading panel in sync, then go full screen.

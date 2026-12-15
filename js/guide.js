@@ -70,19 +70,19 @@ function showLearn(){
   if(q){ // search results, grouped
     let any=0;groups.forEach(g=>{const hit=g.ids.map(id=>Concepts.get(id)).filter(match),gm=(g.title+' '+g.summary).toLowerCase().includes(q);
       const list=hit.length?hit:gm?g.ids.map(id=>Concepts.get(id)):[];if(!list.length)return;any++;
-      h+=`<section class=gres><h3><span class=gwk>${esc(g.badge)}</span>${esc(g.title)} <small>${list.length} match${list.length==1?'':'es'}</small></h3>${list.map(c=>topicRow(c,g.ids.indexOf(c.id)+1)).join('')}</section>`});
+      h+=`<section class=gres><h3><span class="chip chip-caps chip-ink chip-lead">${esc(g.badge)}</span>${esc(g.title)} <small>${list.length} match${list.length==1?'':'es'}</small></h3>${list.map(c=>topicRow(c,g.ids.indexOf(c.id)+1)).join('')}</section>`});
     if(!any)h+=`<p class="gempty">No ${fe?'topics':'concepts'} match “${esc(q)}”.</p>`;
   }else if(open){ // one module, expanded to its topic list
     const i=groups.indexOf(open),r=open.ids.filter(id=>Viewed.has(id)).length;
     h+=`<div class=gmod><button class=gback onclick="guideMod=null;showLearn()">← All ${fe?'modules':'parts'}</button><div class=gmodh>
-      <div class=gmodt><span class=gwk>${esc(open.badge)}</span><h2>${esc(open.title)}</h2><p>${esc(open.summary)}</p><div class=gmeta>${open.ids.length} ${fe?'topics':'concepts'} · ${r} read<div class=gbar><i style="width:${Math.round(r/open.ids.length*100)}%"></i></div></div></div>
+      <div class=gmodt><span class="chip chip-caps chip-ink chip-lead">${esc(open.badge)}</span><h2>${esc(open.title)}</h2><p>${esc(open.summary)}</p><div class=gmeta>${open.ids.length} ${fe?'topics':'concepts'} · ${r} read<div class=gbar><i style="width:${Math.round(r/open.ids.length*100)}%"></i></div></div></div>
       <div class="gtart m${i%6}">${motifSVG(fe?i:i==2?5:i==5?2:i)}</div></div>
       <div class=glist>${open.ids.map((id,n)=>topicRow(Concepts.get(id),n+1)).join('')}</div>
       <div class=gpager>${i>0?`<button onclick="guideMod='${esc(groups[i-1].id)}';showLearn()">← ${esc(groups[i-1].title)}</button>`:'<span></span>'}${i<groups.length-1?`<button onclick="guideMod='${esc(groups[i+1].id)}';showLearn()">${esc(groups[i+1].title)} →</button>`:''}</div></div>`;
   }else{ // tile overview
     h+=`<div class=gtiles>${groups.map((g,i)=>{const r=g.ids.filter(id=>Viewed.has(id)).length,pct=Math.round(r/g.ids.length*100);
       return`<button class="gtile m${i%6}" data-g="${esc(g.id)}" onclick="guideMod='${esc(g.id)}';showLearn()"><div class=gtart>${motifSVG(!fe&&i==2?5:!fe&&i==5?2:i)}</div><div class=gtb>
-       <span class=gwk>${esc(g.badge)}</span><b class=gtt>${esc(g.title)}</b><span class=gts>${esc(g.summary)}</span>
+       <span class="chip chip-caps chip-ink chip-lead">${esc(g.badge)}</span><b class=gtt>${esc(g.title)}</b><span class=gts>${esc(g.summary)}</span>
        <span class=gmeta>${g.ids.length} ${fe?'topics':'concepts'} · ${r?r+' read':'not started'}${pct==100?' ✓':''}<span class=gbar><i style="width:${pct}%"></i></span></span></div></button>`}).join('')}</div>`;
   }
   modal(h,'guide');
@@ -96,7 +96,7 @@ function conceptCard(c,full=true){if(!c)return'';const li=a=>a.map(x=>`<li>${esc
  const rel=c.related.filter(r=>Concepts.get(r)&&r!==c.id);
  const pager=g?`<nav class=cpager aria-label="Topic navigation">${prev?`<button class=cprev onclick="showConcept('${esc(prev.id)}')"><small>← Previous</small><b>${esc(prev.title)}</b></button>`:'<span></span>'}${next?`<button class=cnext onclick="showConcept('${esc(next.id)}')"><small>Next →</small><b>${esc(next.title)}</b></button>`:''}</nav>`:'';
  return`<article class=concept>${g?`<div class=cnav><button class=gback onclick="backToGuide('${esc(c.id)}')">← Back to guide</button><button class=gfull onclick="openReader('${esc(c.id)}')" title="Open full screen">⛶ Full screen${Stories.has(c.id)?' · ☕':''}</button><span class=cpos>${i+1} / ${g.ids.length}</span></div>`:''}
- <div class=chead><div class=ckicker>📖 Concept${g?` · <span class=cchip>${esc(g.badge)} · ${esc(g.title)}</span>`:c.category?` · <span class=cchip>${esc(c.category.replace(/-/g,' '))}</span>`:''}</div><div class=ctitle2>${esc(c.title)}</div></div><p class=clead>${esc(c.summary)}</p>
+ <div class=chead><div class=ckicker>📖 Concept${g?` · <span class="chip">${esc(g.badge)} · ${esc(g.title)}</span>`:c.category?` · <span class="chip">${esc(c.category.replace(/-/g,' '))}</span>`:''}</div><div class=ctitle2>${esc(c.title)}</div></div><p class=clead>${esc(c.summary)}</p>
  ${full?`${c.whenToUse?`<h3>When to use</h3><p>${esc(c.whenToUse)}</p>`:''}${c.pros.length?`<h3>Pros</h3><ul class="pc pro">${li(c.pros)}</ul>`:''}${c.cons.length?`<h3>Cons</h3><ul class="pc con">${li(c.cons)}</ul>`:''}${c.other.length?`<h3>Trade-offs</h3><ul class=pc>${li(c.other)}</ul>`:''}
  ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel onclick="showConcept('${esc(r)}')">${esc(Concepts.get(r).title)}</button>`).join('')}</div>`:''}
  ${linksHTML(c.links)}${pager}`:''}</article>`}
