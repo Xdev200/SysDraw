@@ -9,8 +9,8 @@ const hexes=(f)=>(strip(read(f),f.endsWith('.js')?'js':'css').match(HEX)||[]).ma
 const ALLOW={'css/app.css':{},'css/landing.css':{}};
 const APP_CSS_LIMIT=10;
 // In-scope JS (page DOM only): none left. Out of scope, not allowed to grow (DESIGN.md section 1).
-const JS_CLEAN=['js/guide.js','js/landing.js','js/reader.js','js/game.js'];
-const LITERAL_CEILING={'js/app.js':6,'index.html':1,'js/icons.js':29,'js/frontend-icons.js':34,'js/story-diagram.js':22};
+const JS_CLEAN=['js/guide.js','js/landing.js','js/reader.js','js/game.js','js/icons.js','js/frontend-icons.js'];
+const LITERAL_CEILING={'js/app.js':6,'index.html':1,'js/story-diagram.js':22};
 
 test('app.css has at most 10 hex literals and every one is on the allowlist',()=>{
   const h=hexes('css/app.css');assert.ok(h.length<=APP_CSS_LIMIT,'app.css has '+h.length+' hex literals: '+h.join(' '));
@@ -19,10 +19,10 @@ test('app.css has at most 10 hex literals and every one is on the allowlist',()=
 test('landing.css has only allowlisted hex literals',()=>{
   const bad=hexes('css/landing.css').filter(x=>!(x in ALLOW['css/landing.css']));assert.deepEqual(bad,[],'not on the allowlist: '+bad.join(' '));
 });
-test('guide.js, landing.js, reader.js and game.js use tokens, not hex',()=>{
+test('guide.js, landing.js, reader.js, game.js and the icon files (W2-6) use tokens or currentColor, not hex',()=>{
   for(const f of JS_CLEAN)assert.deepEqual(hexes(f),[],f+' has hex literals');
 });
-test('files that must stay literal (PNG export, shared with the ebook, icons for W2-6) do not gain hex',()=>{
+test('files that must stay literal (PNG export, shared with the ebook) do not gain hex',()=>{
   for(const [f,max] of Object.entries(LITERAL_CEILING)){const n=(read(f).match(HEX)||[]).length;assert.ok(n<=max,f+' has '+n+' hex literals, ceiling '+max)}
 });
 test('every var(--x) in css, js and index.html resolves: declared in a stylesheet or set from JS, or given a fallback',()=>{
