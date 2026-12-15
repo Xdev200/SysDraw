@@ -1,0 +1,612 @@
+{
+ "summary": {
+  "screens": 96,
+  "errors": [],
+  "max_gt8": {
+   "screen": "09-learn-frontend-1440",
+   "any": 1.7457,
+   "gt8": 1.0756,
+   "maxchan": 15
+  },
+  "max_any": {
+   "screen": "09-learn-frontend-375",
+   "any": 1.7544,
+   "gt8": 0.598,
+   "maxchan": 15
+  },
+  "over_1pct_gt8": [
+   "09-learn-frontend-1440"
+  ],
+  "over_1pct_any": [
+   "08-learn-backend-1440",
+   "08-learn-backend-375",
+   "08-learn-backend-768",
+   "09-learn-frontend-1440",
+   "09-learn-frontend-375",
+   "09-learn-frontend-768",
+   "x-clear-confirm-1440",
+   "x-concept-modal-1440",
+   "x-concept-modal-375",
+   "x-concept-modal-768"
+  ],
+  "identical": 0
+ },
+ "rows": [
+  {
+   "screen": "01-first-load-landing-1440",
+   "any": 0.487,
+   "gt8": 0.2656,
+   "maxchan": 15
+  },
+  {
+   "screen": "01-first-load-landing-375",
+   "any": 0.7452,
+   "gt8": 0.2739,
+   "maxchan": 14
+  },
+  {
+   "screen": "01-first-load-landing-768",
+   "any": 0.9819,
+   "gt8": 0.7074,
+   "maxchan": 14
+  },
+  {
+   "screen": "02-first-load-app-tour-1440",
+   "any": 0.399,
+   "gt8": 0.0,
+   "maxchan": 7
+  },
+  {
+   "screen": "02-first-load-app-tour-375",
+   "any": 0.0933,
+   "gt8": 0.0,
+   "maxchan": 7
+  },
+  {
+   "screen": "02-first-load-app-tour-768",
+   "any": 0.0361,
+   "gt8": 0.0,
+   "maxchan": 7
+  },
+  {
+   "screen": "03-empty-canvas-1440",
+   "any": 0.3993,
+   "gt8": 0.013,
+   "maxchan": 10
+  },
+  {
+   "screen": "03-empty-canvas-375",
+   "any": 0.0946,
+   "gt8": 0.0555,
+   "maxchan": 10
+  },
+  {
+   "screen": "03-empty-canvas-768",
+   "any": 0.0366,
+   "gt8": 0.0215,
+   "maxchan": 10
+  },
+  {
+   "screen": "04-mid-build-1440",
+   "any": 0.4697,
+   "gt8": 0.0642,
+   "maxchan": 14
+  },
+  {
+   "screen": "04-mid-build-375",
+   "any": 0.0946,
+   "gt8": 0.0555,
+   "maxchan": 10
+  },
+  {
+   "screen": "04-mid-build-768",
+   "any": 0.0366,
+   "gt8": 0.0215,
+   "maxchan": 10
+  },
+  {
+   "screen": "05-check-fail-1440",
+   "any": 0.54,
+   "gt8": 0.1154,
+   "maxchan": 14
+  },
+  {
+   "screen": "05-check-fail-375",
+   "any": 0.1734,
+   "gt8": 0.091,
+   "maxchan": 10
+  },
+  {
+   "screen": "05-check-fail-768",
+   "any": 0.1357,
+   "gt8": 0.0697,
+   "maxchan": 10
+  },
+  {
+   "screen": "06-check-pass-1440",
+   "any": 0.5977,
+   "gt8": 0.1591,
+   "maxchan": 14
+  },
+  {
+   "screen": "06-check-pass-375",
+   "any": 0.1192,
+   "gt8": 0.0594,
+   "maxchan": 10
+  },
+  {
+   "screen": "06-check-pass-768",
+   "any": 0.2305,
+   "gt8": 0.1148,
+   "maxchan": 10
+  },
+  {
+   "screen": "07-simulate-1440",
+   "any": 0.6103,
+   "gt8": 0.1665,
+   "maxchan": 14
+  },
+  {
+   "screen": "07-simulate-375",
+   "any": 0.1734,
+   "gt8": 0.091,
+   "maxchan": 10
+  },
+  {
+   "screen": "07-simulate-768",
+   "any": 0.2547,
+   "gt8": 0.127,
+   "maxchan": 10
+  },
+  {
+   "screen": "08-learn-backend-1440",
+   "any": 1.4827,
+   "gt8": 0.9127,
+   "maxchan": 15
+  },
+  {
+   "screen": "08-learn-backend-375",
+   "any": 1.403,
+   "gt8": 0.7356,
+   "maxchan": 15
+  },
+  {
+   "screen": "08-learn-backend-768",
+   "any": 1.2861,
+   "gt8": 0.849,
+   "maxchan": 15
+  },
+  {
+   "screen": "09-learn-frontend-1440",
+   "any": 1.7457,
+   "gt8": 1.0756,
+   "maxchan": 15
+  },
+  {
+   "screen": "09-learn-frontend-375",
+   "any": 1.7544,
+   "gt8": 0.598,
+   "maxchan": 15
+  },
+  {
+   "screen": "09-learn-frontend-768",
+   "any": 1.3505,
+   "gt8": 0.849,
+   "maxchan": 15
+  },
+  {
+   "screen": "10-campaign-1440",
+   "any": 0.2602,
+   "gt8": 0.0,
+   "maxchan": 2
+  },
+  {
+   "screen": "10-campaign-375",
+   "any": 0.0003,
+   "gt8": 0.0,
+   "maxchan": 1
+  },
+  {
+   "screen": "10-campaign-768",
+   "any": 0.0001,
+   "gt8": 0.0,
+   "maxchan": 1
+  },
+  {
+   "screen": "11-daily-1440",
+   "any": 0.3993,
+   "gt8": 0.013,
+   "maxchan": 10
+  },
+  {
+   "screen": "11-daily-375",
+   "any": 0.0946,
+   "gt8": 0.0555,
+   "maxchan": 10
+  },
+  {
+   "screen": "11-daily-768",
+   "any": 0.0366,
+   "gt8": 0.0215,
+   "maxchan": 10
+  },
+  {
+   "screen": "12-pro-screen-attempt-1440",
+   "any": 0.3993,
+   "gt8": 0.013,
+   "maxchan": 10
+  },
+  {
+   "screen": "12-pro-screen-attempt-375",
+   "any": 0.0946,
+   "gt8": 0.0555,
+   "maxchan": 10
+  },
+  {
+   "screen": "12-pro-screen-attempt-768",
+   "any": 0.0366,
+   "gt8": 0.0215,
+   "maxchan": 10
+  },
+  {
+   "screen": "13-profile-1440",
+   "any": 0.2602,
+   "gt8": 0.0,
+   "maxchan": 2
+  },
+  {
+   "screen": "13-profile-375",
+   "any": 0.0003,
+   "gt8": 0.0,
+   "maxchan": 1
+  },
+  {
+   "screen": "13-profile-768",
+   "any": 0.0001,
+   "gt8": 0.0,
+   "maxchan": 1
+  },
+  {
+   "screen": "14-learn-first-affiliate-1440",
+   "any": 0.3993,
+   "gt8": 0.013,
+   "maxchan": 10
+  },
+  {
+   "screen": "14-learn-first-affiliate-375",
+   "any": 0.0946,
+   "gt8": 0.0555,
+   "maxchan": 10
+  },
+  {
+   "screen": "14-learn-first-affiliate-768",
+   "any": 0.0366,
+   "gt8": 0.0215,
+   "maxchan": 10
+  },
+  {
+   "screen": "15-story-reader-1440",
+   "any": 0.0147,
+   "gt8": 0.0,
+   "maxchan": 8
+  },
+  {
+   "screen": "15-story-reader-375",
+   "any": 0.0627,
+   "gt8": 0.0,
+   "maxchan": 8
+  },
+  {
+   "screen": "15-story-reader-768",
+   "any": 0.228,
+   "gt8": 0.1564,
+   "maxchan": 10
+  },
+  {
+   "screen": "16-inspect-1440",
+   "any": 0.3993,
+   "gt8": 0.013,
+   "maxchan": 10
+  },
+  {
+   "screen": "16-inspect-375",
+   "any": 0.0946,
+   "gt8": 0.0555,
+   "maxchan": 10
+  },
+  {
+   "screen": "16-inspect-768",
+   "any": 0.0366,
+   "gt8": 0.0215,
+   "maxchan": 10
+  },
+  {
+   "screen": "17-file-menu-1440",
+   "any": 0.3993,
+   "gt8": 0.013,
+   "maxchan": 10
+  },
+  {
+   "screen": "17-file-menu-375",
+   "any": 0.0946,
+   "gt8": 0.0555,
+   "maxchan": 10
+  },
+  {
+   "screen": "17-file-menu-768",
+   "any": 0.0366,
+   "gt8": 0.0215,
+   "maxchan": 10
+  },
+  {
+   "screen": "18-check-pass-results-scrolled-1440",
+   "any": 0.5662,
+   "gt8": 0.1535,
+   "maxchan": 14
+  },
+  {
+   "screen": "18-check-pass-results-scrolled-375",
+   "any": 0.1278,
+   "gt8": 0.0644,
+   "maxchan": 21
+  },
+  {
+   "screen": "18-check-pass-results-scrolled-768",
+   "any": 0.2305,
+   "gt8": 0.1148,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-campaign-seeded-1440",
+   "any": 0.2515,
+   "gt8": 0.0,
+   "maxchan": 2
+  },
+  {
+   "screen": "x-campaign-seeded-375",
+   "any": 0.0062,
+   "gt8": 0.0,
+   "maxchan": 1
+  },
+  {
+   "screen": "x-campaign-seeded-768",
+   "any": 0.0369,
+   "gt8": 0.0,
+   "maxchan": 1
+  },
+  {
+   "screen": "x-check-fail-hints-1440",
+   "any": 0.4697,
+   "gt8": 0.0642,
+   "maxchan": 14
+  },
+  {
+   "screen": "x-check-fail-hints-375",
+   "any": 0.0946,
+   "gt8": 0.0555,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-check-fail-hints-768",
+   "any": 0.0366,
+   "gt8": 0.0215,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-clear-confirm-1440",
+   "any": 1.1939,
+   "gt8": 0.0,
+   "maxchan": 3
+  },
+  {
+   "screen": "x-clear-confirm-375",
+   "any": 0.2443,
+   "gt8": 0.0,
+   "maxchan": 2
+  },
+  {
+   "screen": "x-clear-confirm-768",
+   "any": 0.6811,
+   "gt8": 0.0,
+   "maxchan": 2
+  },
+  {
+   "screen": "x-concept-modal-1440",
+   "any": 1.4827,
+   "gt8": 0.9127,
+   "maxchan": 15
+  },
+  {
+   "screen": "x-concept-modal-375",
+   "any": 1.403,
+   "gt8": 0.7356,
+   "maxchan": 15
+  },
+  {
+   "screen": "x-concept-modal-768",
+   "any": 1.2861,
+   "gt8": 0.849,
+   "maxchan": 15
+  },
+  {
+   "screen": "x-custom-1440",
+   "any": 0.2602,
+   "gt8": 0.0,
+   "maxchan": 2
+  },
+  {
+   "screen": "x-custom-375",
+   "any": 0.0003,
+   "gt8": 0.0,
+   "maxchan": 1
+  },
+  {
+   "screen": "x-custom-768",
+   "any": 0.0001,
+   "gt8": 0.0,
+   "maxchan": 1
+  },
+  {
+   "screen": "x-frontend-app-1440",
+   "any": 0.3187,
+   "gt8": 0.013,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-frontend-app-375",
+   "any": 0.0946,
+   "gt8": 0.0555,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-frontend-app-768",
+   "any": 0.0366,
+   "gt8": 0.0215,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-frontend-check-1440",
+   "any": 0.3187,
+   "gt8": 0.013,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-frontend-check-375",
+   "any": 0.0946,
+   "gt8": 0.0555,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-frontend-check-768",
+   "any": 0.0366,
+   "gt8": 0.0215,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-incident-1440",
+   "any": 0.8577,
+   "gt8": 0.3461,
+   "maxchan": 227
+  },
+  {
+   "screen": "x-incident-375",
+   "any": 0.1383,
+   "gt8": 0.0709,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-incident-768",
+   "any": 0.4448,
+   "gt8": 0.2045,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-kb-help-1440",
+   "any": 0.4674,
+   "gt8": 0.0,
+   "maxchan": 2
+  },
+  {
+   "screen": "x-kb-help-375",
+   "any": 0.0003,
+   "gt8": 0.0,
+   "maxchan": 1
+  },
+  {
+   "screen": "x-kb-help-768",
+   "any": 0.0919,
+   "gt8": 0.0,
+   "maxchan": 2
+  },
+  {
+   "screen": "x-landing-problem-1440",
+   "any": 0.166,
+   "gt8": 0.0856,
+   "maxchan": 14
+  },
+  {
+   "screen": "x-landing-problem-375",
+   "any": 0.2959,
+   "gt8": 0.1044,
+   "maxchan": 14
+  },
+  {
+   "screen": "x-landing-problem-768",
+   "any": 0.3005,
+   "gt8": 0.2284,
+   "maxchan": 14
+  },
+  {
+   "screen": "x-learn-first-open-1440",
+   "any": 0.3993,
+   "gt8": 0.013,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-learn-first-open-375",
+   "any": 0.0946,
+   "gt8": 0.0555,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-learn-first-open-768",
+   "any": 0.0366,
+   "gt8": 0.0215,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-profile-seeded-1440",
+   "any": 0.2423,
+   "gt8": 0.0,
+   "maxchan": 2
+  },
+  {
+   "screen": "x-profile-seeded-375",
+   "any": 0.0062,
+   "gt8": 0.0,
+   "maxchan": 1
+  },
+  {
+   "screen": "x-profile-seeded-768",
+   "any": 0.0369,
+   "gt8": 0.0,
+   "maxchan": 1
+  },
+  {
+   "screen": "x-reader-story-1440",
+   "any": 0.015,
+   "gt8": 0.0,
+   "maxchan": 8
+  },
+  {
+   "screen": "x-reader-story-375",
+   "any": 0.064,
+   "gt8": 0.0,
+   "maxchan": 8
+  },
+  {
+   "screen": "x-reader-story-768",
+   "any": 0.2285,
+   "gt8": 0.1564,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-toast-1440",
+   "any": 0.3993,
+   "gt8": 0.013,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-toast-375",
+   "any": 0.0946,
+   "gt8": 0.0555,
+   "maxchan": 10
+  },
+  {
+   "screen": "x-toast-768",
+   "any": 0.0366,
+   "gt8": 0.0215,
+   "maxchan": 10
+  }
+ ]
+}

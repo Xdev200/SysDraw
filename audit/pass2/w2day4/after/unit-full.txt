@@ -1,0 +1,51 @@
+✔ there are shipped woff2 files and each name carries a version (0.897126ms)
+✔ no shipped woff2 name record that names the font contains "Plex" (legal records 0, 7, 13, 14 excepted) (2.531217ms)
+✔ Plex subsets are renamed SysDraw Sans / SysDraw Mono; copyright and licence records are intact in every file (2.988257ms)
+✔ the three OFL texts ship next to the fonts; only IBM Plex reserves a name (0.310027ms)
+✔ app.css has at most 10 hex literals and every one is on the allowlist (3.738002ms)
+✔ landing.css has only allowlisted hex literals (0.34051ms)
+✔ guide.js, landing.js, reader.js and game.js use tokens, not hex (0.81866ms)
+✔ files that must stay literal (PNG export, shared with the ebook, icons for W2-6) do not gain hex (1.92024ms)
+✔ every var(--x) in css, js and index.html resolves: declared in a stylesheet or set from JS, or given a fallback (2.779547ms)
+✔ the W2-4 tokens exist in tokens.css and tokens.css stays a small plain file (0.510291ms)
+✔ index.html carries canonical, Open Graph and Twitter tags that agree with the title and description (1.359544ms)
+✔ no third-party or real-person names in the social copy (0.37904ms)
+✔ robots.txt allows crawling and points at the sitemap (0.381466ms)
+✔ sitemap.xml lists only real, canonical URLs (0.430561ms)
+✔ og.png is 1200x630 and small (0.301744ms)
+✔ .vercelignore keeps og.png, robots.txt and sitemap.xml deployable and everything else as before (4.759326ms)
+PASS checker catches: wide line
+PASS checker catches: trailing comment
+PASS checker catches: line-count claim
+PASS checker awaits timers and catches changed output
+PASS fsd-05-07 (16 lines, max 54 cols)
+PASS fsd-05-08 (18 lines, max 46 cols)
+PASS rate-limiting (19 lines, max 56 cols)
+PASS retries-exponential-backoff (31 lines, max 60 cols)
+PASS circuit-breaker (22 lines, max 60 cols)
+PASS caching (30 lines, max 52 cols)
+PASS consistent-hashing (31 lines, max 57 cols)
+PASS fsd-07-04 (17 lines, max 58 cols)
+PASS idempotency (16 lines, max 56 cols)
+PASS bloom-filter (22 lines, max 58 cols)
+PASS fsd-05-09 (21 lines, max 60 cols)
+PASS fsd-06-08 (44 lines, max 60 cols)
+PASS fsd-04-10 (26 lines, max 54 cols)
+PASS fsd-07-14 (24 lines, max 57 cols)
+PASS fsd-05-06 (20 lines, max 58 cols)
+all 15 snippets ran in node:vm and matched
+✔ tests/snippets.test.js (2176.798381ms)
+story-lint tests: PASS (22 cases)
+✔ tests/story-lint.test.js (67.748069ms)
+✔ security headers are unchanged (1.057125ms)
+✔ /js, /css and /data are cached for an hour with a day of stale-while-revalidate (0.226766ms)
+✔ nothing else gets a long cache (index.html, robots.txt, sitemap.xml, og.png revalidate) (0.910509ms)
+✔ /fonts is cached for a year as immutable (file names carry a version, e.g. .v1.woff2) (0.487417ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2193.090388
