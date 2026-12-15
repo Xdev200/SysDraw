@@ -65,8 +65,8 @@
 
   /* shape */
   --bw:2px; --bw-strong:3px;
-  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-pill:999px;
-  --sh-1:3px 3px 0 var(--c-ink); --sh-2:4px 4px 0 var(--c-ink); --sh-3:6px 6px 0 var(--c-ink);
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:20px; --r-pill:999px;
+  --sh-0:2px 2px 0 var(--c-ink); --sh-1:3px 3px 0 var(--c-ink); --sh-2:4px 4px 0 var(--c-ink); --sh-3:6px 6px 0 var(--c-ink);
 
   /* space (4-pt, additive) */
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
