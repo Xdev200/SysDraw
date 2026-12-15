@@ -197,7 +197,7 @@ const Landing=(()=>{
           <p class="llead">Drag real components onto a canvas, wire them up, and see what breaks. Then fix the design and watch the checks go green.</p>
           <div class="lcta">
             <button class="pri lcta-pri" type="button" data-act="enter">Start Designing</button>
-            <button class="lcta-sec" type="button" data-act="stories">Read Hinglish Stories</button>
+            <button type="button" data-act="stories">Read Hinglish Stories</button>
           </div>
           <p class="lchips-label">Or jump into a problem</p>
           <div class="lchips" id="lChips">${chips}</div>
@@ -207,8 +207,8 @@ const Landing=(()=>{
             <div class="ldemo-top">
               <span class="ldemo-live"><i></i>Live demo</span>
               <div class="ldemo-toggle" role="tablist" aria-label="Demo state">
-                <button type="button" role="tab" data-state="problem" aria-selected="false">Problem: Bottleneck</button>
-                <button type="button" role="tab" data-state="fix" aria-selected="true">Wired Fix: Scaled</button>
+                <button type="button" class="ghost" role="tab" data-state="problem" aria-selected="false">Problem: Bottleneck</button>
+                <button type="button" class="ghost" role="tab" data-state="fix" aria-selected="true">Wired Fix: Scaled</button>
               </div>
             </div>
             <div class="ldemo-stage">${canvasHTML()}</div>

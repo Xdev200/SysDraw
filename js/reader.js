@@ -36,7 +36,7 @@ const Reader={open:false,id:null,mode:'standard',
     if(e.target&&['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const g=groupOf(this.id);if(!g)return;const i=g.ids.indexOf(this.id),j=i+(e.key==='ArrowRight'?1:-1);if(j>=0&&j<g.ids.length){e.preventDefault();this.go(g.ids[j])}}},
   html(c){const g=groupOf(c.id),i=g?g.ids.indexOf(c.id):-1,prev=i>0?Concepts.get(g.ids[i-1]):null,next=g&&i<g.ids.length-1?Concepts.get(g.ids[i+1]):null,s=Stories.get(c.id),m=this.mode;
-    const tabBtn=(k,label)=>`<button role=tab data-mode="${k}" aria-selected="${m===k}" class="${m===k?'on':''}" onclick="Reader.setMode('${k}')">${label}</button>`;
+    const tabBtn=(k,label)=>`<button role=tab data-mode="${k}" aria-selected="${m===k}" class="ghost${m===k?' on':''}" onclick="Reader.setMode('${k}')">${label}</button>`;
     const pager=`<nav class=rdpager aria-label="Topic navigation">${prev?`<button class=rdprev onclick="Reader.go('${esc(prev.id)}')"><small>← Previous</small><b>${esc(prev.title)}</b></button>`:'<span></span>'}${next?`<button class=rdnext onclick="Reader.go('${esc(next.id)}')"><small>Next →</small><b>${esc(next.title)}</b></button>`:''}</nav>`;
     return`<div class=rdtop><button class="gback rdback" onclick="Reader.back()">← Back to guide</button>
       <div class=rdcrumb>${g?`<span class=gwk>${esc(g.badge)}</span><span class=rdmod>${esc(g.title)}</span><span class=rdpos>${i+1} / ${g.ids.length}</span>`:''}</div>
@@ -68,7 +68,7 @@ const Reader={open:false,id:null,mode:'standard',
      <div class=rdtake><b>Takeaway</b><p>${esc(s.takeaway)}</p></div>
      <h3>Quick check</h3><div class=rdcheck id=rdCheck><p class=rdq>${esc(s.check.q)}</p>${s.check.options.map((o,i)=>`<button class=rdopt onclick="Reader.answer(${i})">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')}<p class=rdwhy id=rdWhy hidden></p></div>
      ${this.snippetHTML(s.id)}
-     ${Concepts.get(s.teaser.next)?`<div class=rdteaser><span class=rdtag>Agla episode</span><p>${esc(s.teaser.text)}</p><button class=pri onclick="Reader.go('${esc(s.teaser.next)}')">Agli kahani: ${esc(Concepts.get(s.teaser.next).title)} →</button></div>`:''}`;
+     ${Concepts.get(s.teaser.next)?`<div class=rdteaser><span class=rdtag>Agla episode</span><p>${esc(s.teaser.text)}</p><button onclick="Reader.go('${esc(s.teaser.next)}')">Agli kahani: ${esc(Concepts.get(s.teaser.next).title)} →</button></div>`:''}`;
     const body=v3?`<div class=rdstory>${beat('symptom','Symptom')}${beat('measure','Measure')}</div>
      <div class=rdpause id=rdPause><span class=rdtag>Pause: aap kya karoge?</span><p>${md(s.pause)}</p><button class=pri id=rdReveal onclick="Reader.reveal()">Fix dikhao</button></div>
      <div id=rdFix hidden><div class=rdstory>${beat('cause','Cause')}${beat('analogy','Analogy / Idea')}${beat('fix','Fix')}${beat('tradeoff','Trade-off')}</div>

@@ -205,7 +205,7 @@ const xpLine=r=>r.award&&r.award.total?`<div class=xpgain>+${r.award.gained} XP$
 // below the list: model answer, next scenario, affiliate slot
 function resultTail(){const r=lastRes;if(!r)return'';let h='';
  if(cur&&r.stars>0){const canModel=isPro()||cur.custom||CONFIG.FREE.modelAnswerTiers.includes(cur.tier);
-  h+=`<h3>Model answer</h3>`+(canModel?`<div class=model>${esc(cur.model||'—')}</div>`:`<div class=locked>🔒 Model answers for ${cur.tier} scenarios are a Pro feature.<br><button class=gold style="margin-top:8px" onclick="showPricing('Model answers')">Unlock with Pro</button></div>`);
+  h+=`<h3>Model answer</h3>`+(canModel?`<div class=model>${esc(cur.model||'—')}</div>`:`<div class=locked>🔒 Model answers for ${cur.tier} scenarios are a Pro feature.<br><button class=pri style="margin-top:8px" onclick="showPricing('Model answers')">Unlock with Pro</button></div>`);
   const nx=nextScenario();if(nx)h+=`<p><button class=pri onclick="openScenario('${nx.id}')">Next: ${esc(nx.title)} →</button></p>`}
  if(cur)h+=affiliateHTML('results');return h}
 // free build has no checklist, so it keeps the Review block
@@ -369,7 +369,7 @@ function showCampaign(){const d=dailyScenario();const list=typeof campaignScenar
 function showPricing(reason){if(!CONFIG.PRO_ENABLED)return;const C$=CONFIG.CURRENCY;
  let h=`<div style="text-align:center"><h1>💎 Upgrade to SysDraw Pro</h1><p class=mut>${reason?`<b class=why>${esc(reason)}</b> · `:''}Master system design interviews with every scenario, unlimited hints and model answers.</p></div>
  <div class=plans>${CONFIG.PRICING.map(p=>`<div class="plan${p.featured?' feat':''}">${p.featured?'<div class=tag>BEST VALUE</div>':''}<b>${p.name}</b><div class=price>${C$}${p.price}<small> ${p.per}</small></div><p class=mut style="font-size:12.5px">${p.note}</p>
-  <ul class=req style="font-size:12.5px;margin-bottom:14px">${CONFIG.PRO_FEATURES.slice(0,4).map(f=>`<li>${f}</li>`).join('')}</ul><button class="${p.featured?'gold':'pri'}" onclick="checkout('${p.id}')">Choose ${p.name}</button></div>`).join('')}</div>
+  <ul class=req style="font-size:12.5px;margin-bottom:14px">${CONFIG.PRO_FEATURES.slice(0,4).map(f=>`<li>${f}</li>`).join('')}</ul><button class="${p.featured?'pri':''}" onclick="checkout('${p.id}')">Choose ${p.name}</button></div>`).join('')}</div>
  <table class=cmp><tr><th>Feature</th><th>Free</th><th>Pro</th></tr>
  <tr><td>Beginner scenarios + 2 Intermediate</td><td>✅</td><td>✅</td></tr><tr><td>All ${SCENARIOS.length} scenarios incl. Advanced & Expert</td><td>—</td><td>✅</td></tr>
  <tr><td>Hints</td><td>${CONFIG.FREE.hintsPerDay}/day</td><td>Unlimited</td></tr><tr><td>Model answers</td><td>Beginner only</td><td>All</td></tr>
