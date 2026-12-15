@@ -63,5 +63,10 @@ iconDef('edge',{
  gw:'<path d="M4 21V10a8 8 0 0 1 16 0v11"{T}/><path d="M2.5 21h19"/><path d="M8 15.5h7.5'+iconHead(15.5,15.5,0,3)+'"/>',
  rl:'<path d="M3.5 16.5a8.5 8.5 0 0 1 17 0z"{T}/><path d="M12 8v2M5.99 10.49l1.41 1.41M18.01 10.49l-1.41 1.41M12 16.5l3.5-5"/><circle cx="12" cy="16.5" r="1.25"{S}/>'
 });
+iconDef('compute',{
+ server:'<rect x="4" y="3.5" width="16" height="7.5" rx="1.5"{T}/><rect x="4" y="13" width="16" height="7.5" rx="1.5"{T}/><circle cx="7.75" cy="7.25" r=".9"{S}/><circle cx="7.75" cy="16.75" r=".9"{S}/><path d="M11.5 7.25h5M11.5 16.75h5"/>',
+ micro:'<path d="M12 2.75l8 4.5v9.5l-8 4.5-8-4.5v-9.5z"{T}/><path d="M4 7.25l8 4.5 8-4.5M12 11.75v9.5"/>',
+ worker:'<path d="'+iconGear(12,12,9,6.6,8)+'"{T}/><circle cx="12" cy="12" r="2.75"/>'
+});
 // Decorative by default (every icon sits next to its visible name). Pass label for a standalone icon: role=img plus <title>.
 const iconSVG=(t,sz,label)=>'<svg viewBox="'+ICON_VB+'" width="'+sz+'" height="'+sz+'"'+(label?' role="img"><title>'+String(label).replace(/[<&]/g,c=>c=='<'?'&lt;':'&amp;')+'</title>':' aria-hidden="true" focusable="false">')+(ICON[t]||ICON.client)()+'</svg>';

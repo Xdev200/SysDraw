@@ -48,5 +48,12 @@ iconDef('edge',{
  'image-cdn':'<rect x="3" y="5" width="18" height="14" rx="2"{T}/><path d="M4 17l4.5-5 4 4 2.5-2.5 5 4.5"/><circle cx="16" cy="9" r="1.5"/>',
  'video-streaming':'<rect x="3" y="5" width="18" height="14" rx="3"{T}/><path d="M10 9v6l5-3z"{F}/>'
 });
+iconAlias('web-worker','worker');
+iconDef('compute',{
+ bff:'<rect x="9" y="2.5" width="6" height="8.5" rx="1.5"/><path d="M12 11v3"/><rect x="4" y="14" width="16" height="6.5" rx="1.5"{T}/><circle cx="7.5" cy="17.25" r=".9"{S}/><path d="M11 17.25h5.5"/>',
+ 'rest-api':'<path d="M8.5 4H8a2 2 0 0 0-2 2v3.5A2.5 2.5 0 0 1 3.5 12 2.5 2.5 0 0 1 6 14.5V18a2 2 0 0 0 2 2h.5M15.5 4h.5a2 2 0 0 1 2 2v3.5a2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0-2.5 2.5V18a2 2 0 0 1-2 2h-.5"/><path d="M10 12h.01M14 12h.01"/>',
+ 'graphql-layer':'<rect x="9" y="2.5" width="6" height="6" rx="1.25"{T}/><path d="M12 8.5V17M5 17v-2.5A1.5 1.5 0 0 1 6.5 13h11a1.5 1.5 0 0 1 1.5 1.5V17"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>',
+ 'upload-service':'<path d="M4 14.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4.5"/><path d="M12 15.5V3.5'+iconHead(12,3.5,-90,4)+'"/>'
+});
 // W2-6 transitional: legacy 64-unit drawings are scaled onto the 24-unit grid until their category is redrawn.
 for(const k in ICON){const f=ICON[k];ICON[k]=()=>{const s=f();return s.indexOf('class="ico')>=0||s.indexOf('class="legacy64"')>=0?s:'<g class="legacy64" transform="scale(.375)">'+s+'</g>'}}
