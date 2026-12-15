@@ -52,6 +52,9 @@ function iconAlias(k,src){ICON_CAT[k]=ICON_CAT[src];ICON[k]=()=>ICON[src]()}
 function iconHead(x,y,a,l){const p=d=>{const r=(a+180+d)*Math.PI/180;return (x+l*Math.cos(r)).toFixed(2)+' '+(y+l*Math.sin(r)).toFixed(2)};return 'M'+p(-40)+'L'+x+' '+y+'L'+p(40)}
 // Gear outline: n teeth, outer radius R, root radius r.
 function iconGear(cx,cy,R,r,n){const pt=(a,d)=>{a=a*Math.PI/180;return (cx+d*Math.cos(a)).toFixed(2)+' '+(cy+d*Math.sin(a)).toFixed(2)};let s='';for(let i=0;i<n;i++){const t=i*360/n;s+=(i?'L':'M')+pt(t-16,r)+'L'+pt(t-9,R)+'L'+pt(t+9,R)+'L'+pt(t+16,r)}return s+'Z'}
-
+iconDef('client',{
+ client:'<rect x="3" y="4" width="18" height="16" rx="2"{T}/><path d="M3 8.5h18"/><circle cx="6" cy="6.25" r=".9"{S}/><circle cx="8.75" cy="6.25" r=".9"{S}/>',
+ mobile:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"{T}/><path d="M10.5 18.5h3"/>'
+});
 // Decorative by default (every icon sits next to its visible name). Pass label for a standalone icon: role=img plus <title>.
 const iconSVG=(t,sz,label)=>'<svg viewBox="'+ICON_VB+'" width="'+sz+'" height="'+sz+'"'+(label?' role="img"><title>'+String(label).replace(/[<&]/g,c=>c=='<'?'&lt;':'&amp;')+'</title>':' aria-hidden="true" focusable="false">')+(ICON[t]||ICON.client)()+'</svg>';

@@ -36,6 +36,10 @@
   Object.assign(ICON,A);
 })();
 
-
+iconAlias('browser-client','client');
+iconDef('client',{
+ 'service-worker':'<path d="M4.95 9.43A7.5 7.5 0 0 1 18.5 8.25'+iconHead(18.5,8.25,60,3)+'M19.05 14.57A7.5 7.5 0 0 1 5.5 15.75'+iconHead(5.5,15.75,240,3)+'"/><circle cx="12" cy="12" r="2"{T}/>',
+ 'design-system':'<rect x="3.5" y="3.5" width="7" height="7" rx="1"{T}/><circle cx="17" cy="7" r="3.5"/><path d="M7 13.5l3.5 7h-7z"/><rect x="13.5" y="13.5" width="7" height="7" rx="3"/>'
+});
 // W2-6 transitional: legacy 64-unit drawings are scaled onto the 24-unit grid until their category is redrawn.
 for(const k in ICON){const f=ICON[k];ICON[k]=()=>{const s=f();return s.indexOf('class="ico')>=0||s.indexOf('class="legacy64"')>=0?s:'<g class="legacy64" transform="scale(.375)">'+s+'</g>'}}
