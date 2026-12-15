@@ -1,0 +1,8 @@
+after app desktop       LCP runs 1048/937  median 1048 ms | FCP median 426 | TBT median 0 | CLS median 0.0001 | perf 98/99 a11y 100 bp 100 seo 100
+after app mobile        LCP runs 2982/3011/2970  median 2982 ms | FCP median 1079 | TBT median 0 | CLS median 0.0005 | perf 94/94/95 a11y 100 bp 100 seo 100
+after landing desktop   LCP runs 922/966  median 966 ms | FCP median 398 | TBT median 0 | CLS median 0.0001 | perf 99/99 a11y 100 bp 100 seo 100
+after landing mobile    LCP runs 3006/2940/2930  median 2940 ms | FCP median 1080 | TBT median 0 | CLS median 0.0000 | perf 94/95/95 a11y 100 bp 100 seo 100
+before app desktop      LCP runs 1054/1112  median 1112 ms | FCP median 452 | TBT median 0 | CLS median 0.0001 | perf 98/98 a11y 100 bp 100 seo 100
+before app mobile       LCP runs 2947/2931/2963  median 2947 ms | FCP median 1050 | TBT median 39 | CLS median 0.0000 | perf 95/95/95 a11y 100 bp 100 seo 100
+before landing desktop  LCP runs 982/1014  median 1014 ms | FCP median 422 | TBT median 0 | CLS median 0.0001 | perf 99/99 a11y 100 bp 100 seo 100
+before landing mobile   LCP runs 3065/2873/2973  median 2973 ms | FCP median 1091 | TBT median 22 | CLS median 0.0000 | perf 94/95/95 a11y 100 bp 100 seo 100
