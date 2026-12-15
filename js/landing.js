@@ -100,7 +100,7 @@ const Landing=(()=>{
     return`<g class="ln ${n.cls}" data-node="${id}" transform="translate(${n.x},${n.y})">
       <g class="n-enter" style="animation-delay:${delay}s">
       <rect class="ln-bg" width="${NW}" height="${NH}" rx="12"/>
-      <svg x="5" y="5" width="48" height="48" viewBox="0 0 64 64">${ic}</svg>
+      <svg x="11" y="11" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>
       <text class="ln-label" x="58" y="35">${esc(n.label)}</text>${badge}</g></g>`;
   }
 

@@ -48,7 +48,7 @@ function draw(){const fa=document.activeElement,fn=fa&&fa.closest&&fa.closest('#
  if(armed&&!N(armed))armed=null;
  if(!armed)armedBy='ptr';const rid=N(kbId)?kbId:(g.nodes[0]&&g.nodes[0].id);
  g.nodes.forEach(n=>{const gr=el('g',{class:'node'+(sel&&sel.n==n?' sel':'')+(armed==n.id?' armed':''),transform:`translate(${n.x},${n.y})`,'data-id':n.id,tabindex:n.id==rid?0:-1,role:'button','aria-label':nodeAria(n)});gr.onfocus=()=>{kbId=n.id;ng.querySelectorAll('g.node').forEach(x=>x.setAttribute('tabindex',x===gr?'0':'-1'))};gr.onkeydown=e=>nodeKey(e,n);gr.append(el('rect',{width:W,height:H,rx:12}));
-  const ic=el('svg',{x:8,y:6,width:56,height:56,viewBox:'0 0 64 64'});ic.innerHTML=(ICON[n.t]||ICON.client)();const t2=el('text',{x:68,y:39});nodeText(t2,cname(n.t));gr.append(ic,t2);
+  const ic=el('svg',{x:14,y:14,width:40,height:40,viewBox:ICON_VB,'aria-hidden':'true'});ic.innerHTML=(ICON[n.t]||ICON.client)();const t2=el('text',{x:68,y:39});nodeText(t2,cname(n.t));gr.append(ic,t2);
   const ph=el('circle',{class:'porthit',cx:W,cy:H/2,r:14}),pt=el('circle',{class:'port',cx:W,cy:H/2,r:6});ph.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();startLink(n,ev)};gr.append(ph,pt);
   gr.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();sel={n};drag(n,ev);draw()};ng.append(gr)});
  $('#armNote').hidden=!armed;if(armed)$('#armNote').textContent=armedBy=='key'?`Connecting from ${nodeLabel(N(armed))}: arrow keys choose a part, Enter connects, Escape cancels`:'Tap another part to connect';
@@ -176,7 +176,7 @@ function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='in
  if(tab=='inspect'){if(inspectC){b.innerHTML=(inspectT?`<p><button onclick="inspectC=null;renderSide()">← ${esc(C[inspectT][1])}</button></p>`:'')+conceptCard(Concepts.get(inspectC));return}
   if(!inspectT){b.innerHTML='<p class=mut>Click any component (on the canvas or in the palette) to learn about it.</p>';return}const c=C[inspectT];
   const cc=Concepts.forComponent(inspectT),del=sel&&sel.n&&sel.n.t==inspectT?'<p><button type=button id=insDel class="dng" aria-label="Delete '+esc(nodeLabel(sel.n))+'">🗑 Delete this part</button></p><p class=mut>On a keyboard you can also press Delete. Undo brings it back.</p>':'';
-  b.innerHTML=`<div style="text-align:center">${iconSVG(inspectT,96)}</div><h2>${c[1]}</h2><p>${c[2]}</p>`+del+(cc?conceptCard(cc):`<h3>When to use</h3><p>${c[3]}</p><h3>Trade-offs</h3><p>${c[4]}</p>`)+connsHTML();return}
+  b.innerHTML=`<div style="text-align:center">${iconSVG(inspectT,64)}</div><h2>${c[1]}</h2><p>${c[2]}</p>`+del+(cc?conceptCard(cc):`<h3>When to use</h3><p>${c[3]}</p><h3>Trade-offs</h3><p>${c[4]}</p>`)+connsHTML();return}
  if(!cur){b.innerHTML=`<h2>Free build</h2><p>Sandbox mode: drag components, wire them up, then press <b>Check</b> for a quick sanity review (no XP).</p><button class=pri onclick="showCampaign()">🗺 Open the campaign</button> <button onclick="startDaily()">📅 Daily challenge</button>${hintsHTML()}${resultHTML()}`;return}
  const s=cur,isD=dailyScenario()&&dailyScenario().id==s.id;
  b.innerHTML=`<div><span class="chip ${TIER_CHIP[s.tier]}">${s.tier}</span>${s.type=='incident'?'<span class="chip chip-ink">🚨 Incident</span>':''}${isD?'<span class="chip chip-sunk">📅 Daily +75 XP</span>':''}</div>
@@ -330,8 +330,11 @@ function exportJSON(){download('sysdraw-design.json',new Blob([JSON.stringify({s
 function exportPNG(){if(!isPro()){showPricing('Export PNG');return}if(!g.nodes.length)return;
  const xs=g.nodes.map(n=>n.x),ys=g.nodes.map(n=>n.y),x0=Math.min(...xs)-30,y0=Math.min(...ys)-30,w=Math.max(...xs)+W+30-x0,h=Math.max(...ys)+H+30-y0;
  const cl=svg.cloneNode(true);cl.querySelector('#dg').innerHTML='';cl.querySelector('#vp').removeAttribute('transform');cl.setAttribute('viewBox',`${x0} ${y0} ${w} ${h}`);cl.setAttribute('width',w*2);cl.setAttribute('height',h*2);cl.setAttribute('xmlns',NS);
- const st=document.createElementNS(NS,'style');st.textContent='.node rect{fill:#fff;stroke:#111;stroke-width:2.5}.node text{fill:#111;font:700 13px system-ui,sans-serif}.port,.ehit{display:none}.edge{stroke:#111;stroke-width:2.5;fill:none;marker-end:url(#ar)}#ar path{fill:#111}';
- cl.prepend(st);cl.querySelector('defs').insertAdjacentHTML('beforeend',$('#gdefs').innerHTML);cl.insertAdjacentHTML('afterbegin',`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#FFFDF7"/>`);
+ const st=document.createElementNS(NS,'style');st.textContent='.node>rect{fill:#fff;stroke:#111;stroke-width:2.5}.node text{fill:#111;font:700 13px system-ui,sans-serif}.port,.ehit{display:none}.edge{stroke:#111;stroke-width:2.5;fill:none;marker-end:url(#ar)}#ar path{fill:#111}';
+ cl.prepend(st);
+ // icons are currentColor with the colour set by CSS, which a standalone SVG does not have: inline the resolved category colour (W2-6)
+ const probe=document.createElementNS(NS,'g');svg.append(probe);cl.querySelectorAll('.ico').forEach(e=>{probe.setAttribute('class',e.getAttribute('class'));e.setAttribute('color',getComputedStyle(probe).color)});probe.remove();
+ cl.querySelector('defs').insertAdjacentHTML('beforeend',$('#gdefs').innerHTML);cl.insertAdjacentHTML('afterbegin',`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#FFFDF7"/>`);
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>download('sysdraw-design.png',b))};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl))}
 // ---------- modals ----------

@@ -35,3 +35,7 @@
   A['video-streaming']=()=>SH(32,58,20)+box(260,32,10,18,24,60)+`<polygon points="28,22 28,34 40,28" fill="#fff" opacity=".85"/>`;
   Object.assign(ICON,A);
 })();
+
+
+// W2-6 transitional: legacy 64-unit drawings are scaled onto the 24-unit grid until their category is redrawn.
+for(const k in ICON){const f=ICON[k];ICON[k]=()=>{const s=f();return s.indexOf('class="ico')>=0||s.indexOf('class="legacy64"')>=0?s:'<g class="legacy64" transform="scale(.375)">'+s+'</g>'}}

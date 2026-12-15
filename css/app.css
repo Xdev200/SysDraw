@@ -20,11 +20,11 @@ button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}.sp{flex:1;min-wid
 main{flex:1;display:flex;min-height:0}
 #pal{width:var(--pal-w);background:var(--grain),var(--wood);border-left:3px solid var(--ink);overflow-y:auto;padding:8px 10px;flex:none}
 .pi{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 5px;margin:6px 0;border-radius:12px;background:var(--surface-card);cursor:grab;font-size:13px;font-weight:600;user-select:none;border:var(--bw) solid var(--ink);box-shadow:2px 2px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-.pi:hover{background:var(--paper);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}.ic{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 2px var(--shade-2))}.ic svg{display:block}
+.pi:hover{background:var(--paper);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}.ic{width:40px;height:40px;flex:none}.ic svg{display:block}
 .pgrp{display:flex;align-items:center;gap:6px;font-size:10.5px;text-transform:uppercase;letter-spacing:.9px;color:var(--ink);margin:14px 2px 4px;font-weight:800}.pgrp::before{content:'';width:10px;height:10px;background:var(--cobalt);border:2px solid var(--ink);border-radius:5px 5px 1px 1px}.pgrp:first-child{margin-top:2px}
 #wrap{flex:1;position:relative;overflow:hidden;background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px}
 svg#cv{width:100%;height:100%;display:block}
-.node rect{fill:var(--surface-card);stroke:var(--ink);stroke-width:2.5;filter:drop-shadow(3px 3px 0 var(--line))}.node.sel rect{stroke:var(--cobalt);stroke-width:3.5;fill:var(--cobalt-t);filter:drop-shadow(3px 3px 0 var(--accent))}
+.node>rect{fill:var(--surface-card);stroke:var(--ink);stroke-width:2.5;filter:drop-shadow(3px 3px 0 var(--line))}.node.sel>rect{stroke:var(--cobalt);stroke-width:3.5;fill:var(--cobalt-t);filter:drop-shadow(3px 3px 0 var(--accent))}
 .node text{fill:var(--ink);font-size:13px;font-weight:700;pointer-events:none;user-select:none}
 .port{fill:var(--cobalt);stroke:var(--ink);stroke-width:2;cursor:crosshair}.port:hover{fill:var(--mint)}
 .edge{stroke:var(--ink);stroke-width:2.5;fill:none;marker-end:url(#ar);pointer-events:none}.edge.sel{stroke:var(--terra);stroke-width:4}.edge.pending{stroke:var(--cobalt);stroke-dasharray:7 5;pointer-events:none}
@@ -249,12 +249,12 @@ details.notes{margin:12px 0 2px}details.notes summary{cursor:pointer;font-weight
 #wrap,#cv{touch-action:none}.pi{touch-action:manipulation}
 .porthit{fill:transparent;cursor:crosshair}.port{pointer-events:none}.porthit:hover+.port{fill:var(--mint)}
 @media (pointer:coarse){.porthit{r:22px}.ehit{stroke-width:28px}}
-.node.armed rect{stroke:var(--cobalt);stroke-width:3.5}.node.armed .port{fill:var(--mint);stroke-width:3;r:9px}
+.node.armed>rect{stroke:var(--cobalt);stroke-width:3.5}.node.armed .port{fill:var(--mint);stroke-width:3;r:9px}
 #armNote{font-size:12.5px;font-weight:700;color:var(--text-on-accent);background:var(--cobalt);border:var(--bw) solid var(--ink);border-radius:14px;padding:2px 10px;pointer-events:none}#armNote[hidden]{display:none}
 
 /* W5-1 keyboard canvas */
 .pi{width:100%;text-align:left;font-family:inherit;color:var(--ink)}
-.node:focus{outline:none}.node:focus-visible rect{stroke:var(--cobalt);stroke-width:5;filter:drop-shadow(3px 3px 0 var(--accent)) drop-shadow(0 0 7px var(--accent))}
+.node:focus{outline:none}.node:focus-visible>rect{stroke:var(--cobalt);stroke-width:5;filter:drop-shadow(3px 3px 0 var(--accent)) drop-shadow(0 0 7px var(--accent))}
 .conns{list-style:none;padding:0;margin:6px 0}.conns li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 0;border-bottom:1px dashed var(--shade-1)}.cx{min-width:32px;padding:2px 8px}
 .addconn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.addconn label{width:100%;font-weight:700;font-size:13px}.addconn select{flex:1;min-width:0;padding:4px 6px;font:inherit;font-size:13px;border:var(--bw) solid var(--ink);border-radius:8px;background:var(--surface-card)}
 #cnH:focus{outline:none}
@@ -276,3 +276,5 @@ header button,header .logo,header .seg button,#chip,.ddm button,#cvbar .tb,.dclo
  body *,body *::before,body *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 body.rdload,body.rdload *{cursor:progress}
+/* W2-6 component icons: stroke and tint are currentColor; the category sets the colour. .node>rect (not .node rect) keeps node box rules off icon rects. */
+.ico.k-client{color:var(--ic-client)}.ico.k-edge{color:var(--ic-edge)}.ico.k-compute{color:var(--ic-compute)}.ico.k-data{color:var(--ic-data)}.ico.k-realtime{color:var(--ic-realtime)}.ico.k-security{color:var(--ic-security)}.ico.k-observe{color:var(--ic-observe)}

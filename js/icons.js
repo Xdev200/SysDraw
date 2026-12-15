@@ -38,4 +38,20 @@ worker:()=>{const t=[...Array(8)].map((_,i)=>`<rect x="28" y="6" width="8" heigh
 rl:()=>SH(32,58,13)+`<rect x="23" y="5" width="22" height="48" rx="6" fill="${hg(220,15)('r')}"/><rect x="20" y="4" width="22" height="48" rx="6" fill="${hg(220,12)('l')}"/>`+[[0,13],[50,28],[130,43]].map(([h,y])=>sphere(h,31,y,5.3,90)).join('')+`<rect x="30" y="52" width="4" height="6" fill="#555"/>`,
 auth:()=>SH(32,58,16)+`<path d="M34,5 L54,12 V28 C54,42 44,51 34,56Z" fill="${hg(160,70)('r')}"/><path d="M32,5 L12,12 V28 C12,42 22,51 32,56 C42,51 52,42 52,28 V12Z" fill="${hg(160,70)('s')}" stroke="#fff" stroke-opacity=".5"/><rect x="24" y="27" width="16" height="13" rx="2.5" fill="hsl(48,95%,62%)"/><path d="M27,27 v-4 a5,5 0 0 1 10,0 v4" stroke="hsl(48,95%,62%)" stroke-width="2.6" fill="none"/><circle cx="32" cy="33" r="2" fill="#7a5b00"/>`,
 mon:()=>SH(32,57,24)+box(250,32,6,22,30,15)+`<polygon points="13,18 30,26.5 30,48 13,39.5" fill="#0b1020"/><polyline points="15,32 19,28 23,34 28,30" fill="none" stroke="#4ade80" stroke-width="2"/><polygon points="34,26.5 51,18 51,39.5 34,48" fill="#0b1020"/>`+[[37,3],[41,6],[45,10],[49,14]].map(([x,hh])=>`<polygon points="${x},${44-(x-34)/2} ${x+2},${43-(x-34)/2} ${x+2},${43-(x-34)/2-hh} ${x},${44-(x-34)/2-hh}" fill="hsl(${190+x},80%,60%)"/>`).join('')};
-const iconSVG=(t,sz)=>`<svg viewBox="0 0 64 64" width="${sz}" height="${sz}">${ICON[t]()}</svg>`;
+
+// W2-6 flat outlined icons (audit/pass2/w2day6/DESIGN.md): 24-unit grid, one stroke width (1.75), round caps and joins, currentColor.
+// Colour comes from CSS: .ico.k-<category>{color:var(--ic-<category>)}. In bodies, {T} is the tinted key shape (second tone),
+// {S} a solid mark without stroke, {F} a solid shape that keeps its stroke. Fills are none or currentColor only (tests/icons.test.js).
+const ICON_VB='0 0 24 24';
+const ICON_CAT={};
+const ICON_ATTR={T:' fill="currentColor" fill-opacity=".14"',S:' fill="currentColor" stroke="none"',F:' fill="currentColor"'};
+function iconDef(cat,map){for(const k in map){const g='<g class="ico k-'+cat+'" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+map[k].replace(/\{([TSF])\}/g,(m,a)=>ICON_ATTR[a])+'</g>';ICON_CAT[k]=cat;ICON[k]=()=>g}}
+// Same concept in the other track: same drawing, same category.
+function iconAlias(k,src){ICON_CAT[k]=ICON_CAT[src];ICON[k]=()=>ICON[src]()}
+// Arrowhead path segment: tip (x,y), pointing along angle a (degrees), arms of length l.
+function iconHead(x,y,a,l){const p=d=>{const r=(a+180+d)*Math.PI/180;return (x+l*Math.cos(r)).toFixed(2)+' '+(y+l*Math.sin(r)).toFixed(2)};return 'M'+p(-40)+'L'+x+' '+y+'L'+p(40)}
+// Gear outline: n teeth, outer radius R, root radius r.
+function iconGear(cx,cy,R,r,n){const pt=(a,d)=>{a=a*Math.PI/180;return (cx+d*Math.cos(a)).toFixed(2)+' '+(cy+d*Math.sin(a)).toFixed(2)};let s='';for(let i=0;i<n;i++){const t=i*360/n;s+=(i?'L':'M')+pt(t-16,r)+'L'+pt(t-9,R)+'L'+pt(t+9,R)+'L'+pt(t+16,r)}return s+'Z'}
+
+// Decorative by default (every icon sits next to its visible name). Pass label for a standalone icon: role=img plus <title>.
+const iconSVG=(t,sz,label)=>'<svg viewBox="'+ICON_VB+'" width="'+sz+'" height="'+sz+'"'+(label?' role="img"><title>'+String(label).replace(/[<&]/g,c=>c=='<'?'&lt;':'&amp;')+'</title>':' aria-hidden="true" focusable="false">')+(ICON[t]||ICON.client)()+'</svg>';

@@ -38,6 +38,7 @@
   --c-wood:#EADFC4;
   --c-wood-2:#E2D4AE;
   --c-hint:#6B4226;
+  --c-indigo:#2E4F94;     /* data icons (W2-6): 6.70 on paper */
 }
 
 /* 2. Semantic layer: components should use ONLY these (or the aliases below until W2-4). */
@@ -62,6 +63,9 @@
   /* canvas (additive: no rule reads these yet) */
   --node-bg:var(--surface-raised); --node-stroke:var(--c-ink); --node-sel:var(--c-terra);
   --port:var(--c-terra); --edge:var(--c-ink); --edge-sel:var(--c-terra);
+  /* W2-6 icon category colours (stroke and tint), all >= 3.8:1 on the surfaces icons sit on */
+  --ic-client:var(--c-chai); --ic-edge:var(--cat-measure); --ic-compute:var(--c-ink); --ic-data:var(--c-indigo);
+  --ic-realtime:var(--cat-cause); --ic-security:var(--c-terra-ink); --ic-observe:var(--cat-analogy);
 
   /* shape */
   --bw:2px; --bw-strong:3px;
