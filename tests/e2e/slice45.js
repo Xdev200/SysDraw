@@ -4,8 +4,8 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');const path=requ
 (async()=>{const {b,p,errs}=await launch();const A=api(p);const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  await sleep(600);await A.ev(()=>{Onboarding.active&&Onboarding.finish(true)});
  for(const [w,h] of [[1440,900],[375,812]]){await p.setViewport({width:w,height:h});
-  const lv=await A.ev(()=>{P.xp=1500;showProfile();const chips=[...document.querySelectorAll('#mbox .chipc.lv')];const box=document.querySelector('#mbox');
-   return{n:chips.length,on:chips.filter(c=>c.classList.contains('on')).length,txt:chips.map(c=>c.textContent),svg:chips.map(c=>c.querySelectorAll('svg[aria-hidden=true]').length),
+  const lv=await A.ev(()=>{P.xp=1500;showProfile();const chips=[...document.querySelectorAll('#mbox .chips .chip')];const box=document.querySelector('#mbox');
+   return{n:chips.length,on:chips.filter(c=>c.classList.contains('chip-ok')).length,txt:chips.map(c=>c.textContent),svg:chips.map(c=>c.querySelectorAll('svg[aria-hidden=true]').length),
     sr:chips.map(c=>(c.querySelector('.sr')||{}).textContent),y:chips.filter(c=>c.querySelector('svg.tk.y')).length,
     sz:chips.map(c=>{const r=c.querySelector('svg').getBoundingClientRect();return[Math.round(r.width),Math.round(r.height)]}),
     over:chips.some(c=>c.getBoundingClientRect().right>box.getBoundingClientRect().right-1||c.getBoundingClientRect().left<box.getBoundingClientRect().left),glyph:chips.some(c=>/[\u25CB\u2714]/.test(c.innerHTML))}});
@@ -17,5 +17,5 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');const path=requ
   t(!lv.over,w+'px: every tier chip stays inside the profile dialog (the stat grid below it overflows at 375 on the Day 2 tip as well: not part of this change)');
   await A.ev(()=>closeModal())}
  const css=fs.readFileSync(path.resolve(__dirname,'../../css/app.css'),'utf8');
- t(!/\.chipc[^{}]*\{[^}]*content:\s*['"]\u25CB/.test(css),'no ○ is supplied through CSS content either');
+ t(!/\.chip[^{}]*\{[^}]*content:\s*['"]\u25CB/.test(css),'no ○ is supplied through CSS content either');
  t(errs.length==0,'no console/page errors '+errs.join(' | '));await b.close()})();

@@ -8,7 +8,7 @@ const {launch,api,sleep}=require('./lib');
  const inView=async sel=>{const r=await rect(sel);return !!r&&r.w>0&&r.h>0&&r.l>=-0.5&&r.t>=-0.5&&r.r<=(await A.ev(()=>innerWidth))+0.5&&r.b<=(await A.ev(()=>innerHeight))+0.5};
  const vis=sel=>A.ev(s=>{const e=document.querySelector(s);return !!e&&getComputedStyle(e).visibility!='hidden'&&e.getBoundingClientRect().right>0&&e.getBoundingClientRect().left<innerWidth},sel);
  const drawer=()=>A.ev(()=>document.body.getAttribute('data-drawer'));
- const tap=async sel=>{const r=await rect(sel);await p.touchscreen.tap(r.l+r.w/2,r.t+r.h/2);await sleep(350)};
+ const tap=async sel=>{await A.ev(s=>document.querySelector(s).scrollIntoView({block:'nearest'}),sel);const r=await rect(sel);await p.touchscreen.tap(r.l+r.w/2,r.t+r.h/2);await sleep(350)};
  // ---------- 375 ----------
  await vp(375,812,true);await boot();await A.ev(()=>openScenario('b1',{quiet:true}));await sleep(200);
  const L=await A.ev(()=>({vw:innerWidth,sw:document.documentElement.scrollWidth,w:document.querySelector('#wrap').getBoundingClientRect().width,h:document.querySelector('#wrap').getBoundingClientRect().height}));

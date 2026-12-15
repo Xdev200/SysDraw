@@ -22,11 +22,11 @@ const strip=s=>s.replace(/\/\*[\s\S]*?\*\//g,'');
  t(unres.missing.length==0&&unres.distinct>30,unres.total+' var() uses ('+unres.distinct+' names) all resolve on :root'+(unres.missing.length?' — missing: '+unres.missing.join(','):''));
  // computed colours equal the Day 3 values
  const probe=async(html,css)=>A.ev((html,css)=>{const w=document.createElement('div');w.innerHTML=html;const e=w.firstElementChild;document.body.append(w);const cs=getComputedStyle(e);const r=Object.fromEntries(css.map(k=>[k,cs[k]]));w.remove();return r},html,css);
- const tier=await probe('<span class="badge t-Intermediate">x</span>',['backgroundColor','color']);
+ const tier=await probe('<span class="chip chip-acc">x</span>',['backgroundColor','color']);
  t(tier.backgroundColor=='rgb(168, 67, 31)'&&tier.color=='rgb(255, 255, 255)','tier chip: accent fill, white text '+JSON.stringify(tier));
- const lab={};for(const [k,v] of Object.entries({'b-measure':'rgb(62, 92, 99)','b-cause':'rgb(122, 59, 82)','b-analogy':'rgb(138, 106, 18)','b-fix':'rgb(36, 97, 61)','b-tradeoff':'rgb(168, 67, 31)'})){lab[k]=(await probe('<div class="'+k+'"><span class="rdbl">x</span></div>',[]),await A.ev(k=>{const w=document.createElement('div');w.innerHTML='<div class="'+k+'"><span class="rdbl">x</span></div>';document.body.append(w);const c=getComputedStyle(w.querySelector('.rdbl')).backgroundColor;w.remove();return c},k))==v}
+ const lab={};for(const [k,v] of Object.entries({'b-measure':'rgb(62, 92, 99)','b-cause':'rgb(122, 59, 82)','b-analogy':'rgb(138, 106, 18)','b-fix':'rgb(36, 97, 61)','b-tradeoff':'rgb(168, 67, 31)'})){lab[k]=(await probe('<div class="'+k+'"><span class="chip chip-caps chip-ink">x</span></div>',[]),await A.ev(k=>{const w=document.createElement('div');w.innerHTML='<div class="'+k+'"><span class="chip chip-caps chip-ink">x</span></div>';document.body.append(w);const c=getComputedStyle(w.querySelector('.chip')).backgroundColor;w.remove();return c},k))==v}
  t(Object.values(lab).every(Boolean),'reader label colours (measure, cause, analogy, fix, trade-off) are unchanged '+JSON.stringify(lab));
- const no=await probe('<span class="chipc no">x</span>',['color','backgroundColor']);
+ const no=await probe('<span class="chip chip-no">x</span>',['color','backgroundColor']);
  t(no.color=='rgb(179, 38, 30)','struck-through chip text uses --bad (snap from #8A2A0C): '+no.color);
  const ring=await probe('<div id="coachRing"></div>',['boxShadow']);
  t(/\/ 0\.25\)/.test(ring.boxShadow)&&/rgba\(58, 47, 36, 0\.35\)/.test(ring.boxShadow),'coach ring: 25% accent glow and 35% scrim from tokens ('+ring.boxShadow.slice(0,120)+')');
@@ -34,12 +34,12 @@ const strip=s=>s.replace(/\/\*[\s\S]*?\*\//g,'');
  const portFill=await A.ev(()=>{const w=document.createElement('div');w.innerHTML='<svg><rect class="porthit" width="5" height="5"/></svg>';document.body.append(w);const f=getComputedStyle(w.querySelector('rect')).fill;w.remove();return f});
  t(portFill=='rgba(0, 0, 0, 0)','port hit area is still a transparent fill: '+portFill);
  // hover colours and token overrides (the CSS follows the token, not a copy)
- await A.ev(()=>{const d=document.createElement('div');d.id='__probe';d.style.cssText='position:fixed;left:200px;top:300px;z-index:9999';d.innerHTML='<button class="pri" id="__pri">P</button> <button class="gold" id="__gold">G</button>';document.body.append(d)});
+ await A.ev(()=>{const d=document.createElement('div');d.id='__probe';d.style.cssText='position:fixed;left:200px;top:300px;z-index:9999';d.innerHTML='<button class="pri" id="__pri">P</button> <button id="__gold">G</button>';document.body.append(d)});
  const bg=id=>A.ev(id=>getComputedStyle(document.querySelector(id)).backgroundColor,id);
  await p.hover('#__pri');await sleep(450);const priH=await bg('#__pri');
  await A.ev(()=>document.documentElement.style.setProperty('--accent-hover','rgb(1, 2, 3)'));await sleep(450);const priO=await bg('#__pri');await A.ev(()=>document.documentElement.style.removeProperty('--accent-hover'));
  await p.hover('#__gold');await sleep(450);const goldH=await bg('#__gold');
- t(priH=='rgb(143, 56, 24)'&&goldH=='rgb(242, 193, 79)','button hover colours are the old #8F3818 and #F2C14F: '+priH+' / '+goldH);
+ t(priH=='rgb(143, 56, 24)'&&goldH=='rgb(234, 223, 196)','button hover colours: primary keeps #8F3818, secondary goes to the sunk surface #EADFC4 (W2-5 retired the gold button): '+priH+' / '+goldH);
  t(priO=='rgb(1, 2, 3)','button.pri:hover follows --accent-hover (override gave '+priO+')');
  await A.ev(()=>document.querySelector('#__probe').remove());
  // canvas node: white fill, ink shadow (snap from #111)
