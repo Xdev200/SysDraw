@@ -41,5 +41,12 @@ iconDef('client',{
  'service-worker':'<path d="M4.95 9.43A7.5 7.5 0 0 1 18.5 8.25'+iconHead(18.5,8.25,60,3)+'M19.05 14.57A7.5 7.5 0 0 1 5.5 15.75'+iconHead(5.5,15.75,240,3)+'"/><circle cx="12" cy="12" r="2"{T}/>',
  'design-system':'<rect x="3.5" y="3.5" width="7" height="7" rx="1"{T}/><circle cx="17" cy="7" r="3.5"/><path d="M7 13.5l3.5 7h-7z"/><rect x="13.5" y="13.5" width="7" height="7" rx="3"/>'
 });
+iconAlias('load-balancer','lb');iconAlias('api-gateway','gw');
+iconDef('edge',{
+ 'reverse-proxy':'<rect x="10.5" y="3" width="3" height="18" rx="1.5"{T}/><path d="M2.5 8.5H8'+iconHead(8,8.5,0,2.75)+'M8 15.5H2.5'+iconHead(2.5,15.5,180,2.75)+'M16 12h5.5'+iconHead(21.5,12,0,2.75)+'"/>',
+ 'edge-functions':'<path d="M7.5 6.5L2.5 12l5 5.5M16.5 6.5l5 5.5-5 5.5"/><path d="M13 5.5L9.5 12.5h5L11 18.5"/>',
+ 'image-cdn':'<rect x="3" y="5" width="18" height="14" rx="2"{T}/><path d="M4 17l4.5-5 4 4 2.5-2.5 5 4.5"/><circle cx="16" cy="9" r="1.5"/>',
+ 'video-streaming':'<rect x="3" y="5" width="18" height="14" rx="3"{T}/><path d="M10 9v6l5-3z"{F}/>'
+});
 // W2-6 transitional: legacy 64-unit drawings are scaled onto the 24-unit grid until their category is redrawn.
 for(const k in ICON){const f=ICON[k];ICON[k]=()=>{const s=f();return s.indexOf('class="ico')>=0||s.indexOf('class="legacy64"')>=0?s:'<g class="legacy64" transform="scale(.375)">'+s+'</g>'}}

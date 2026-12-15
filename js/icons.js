@@ -56,5 +56,12 @@ iconDef('client',{
  client:'<rect x="3" y="4" width="18" height="16" rx="2"{T}/><path d="M3 8.5h18"/><circle cx="6" cy="6.25" r=".9"{S}/><circle cx="8.75" cy="6.25" r=".9"{S}/>',
  mobile:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"{T}/><path d="M10.5 18.5h3"/>'
 });
+iconDef('edge',{
+ dns:'<path d="M12 21.5V2.5"/><path d="M12 5h6.5L21 7.75 18.5 10.5H12z"{T}/><path d="M12 13H5.5L3 15.75 5.5 18.5H12z"/>',
+ cdn:'<circle cx="12" cy="12" r="8.5"{T}/><ellipse cx="12" cy="12" rx="3.5" ry="8.5"/><path d="M3.5 12h17"/>',
+ lb:'<circle cx="5" cy="12" r="2.25"{T}/><path d="M7.25 12H11M11 12l6.25-6.5M11 12h6.25M11 12l6.25 6.5"/><circle cx="19" cy="5.5" r="1.75"/><circle cx="19" cy="12" r="1.75"/><circle cx="19" cy="18.5" r="1.75"/>',
+ gw:'<path d="M4 21V10a8 8 0 0 1 16 0v11"{T}/><path d="M2.5 21h19"/><path d="M8 15.5h7.5'+iconHead(15.5,15.5,0,3)+'"/>',
+ rl:'<path d="M3.5 16.5a8.5 8.5 0 0 1 17 0z"{T}/><path d="M12 8v2M5.99 10.49l1.41 1.41M18.01 10.49l-1.41 1.41M12 16.5l3.5-5"/><circle cx="12" cy="16.5" r="1.25"{S}/>'
+});
 // Decorative by default (every icon sits next to its visible name). Pass label for a standalone icon: role=img plus <title>.
 const iconSVG=(t,sz,label)=>'<svg viewBox="'+ICON_VB+'" width="'+sz+'" height="'+sz+'"'+(label?' role="img"><title>'+String(label).replace(/[<&]/g,c=>c=='<'?'&lt;':'&amp;')+'</title>':' aria-hidden="true" focusable="false">')+(ICON[t]||ICON.client)()+'</svg>';
