@@ -1,0 +1,4 @@
+before app desktop      LCP runs 1144/1070/1085  median 1085 ms | FCP median 440 | TBT median 0 | CLS median 0.0001 | perf 98/98/98 a11y 100 bp 100 seo 100
+before app mobile       LCP runs 2990/2968/2970  median 2970 ms | FCP median 1055 | TBT median 58 | CLS median 0.0000 | perf 94/95/95 a11y 100 bp 100 seo 100
+before landing desktop  LCP runs 1042/1139/1067  median 1067 ms | FCP median 437 | TBT median 0 | CLS median 0.0001 | perf 99/98/98 a11y 100 bp 100 seo 100
+before landing mobile   LCP runs 3020/2929/2954  median 2954 ms | FCP median 1063 | TBT median 14 | CLS median 0.0000 | perf 94/95/95 a11y 100 bp 100 seo 100
