@@ -55,5 +55,11 @@ iconDef('compute',{
  'graphql-layer':'<rect x="9" y="2.5" width="6" height="6" rx="1.25"{T}/><path d="M12 8.5V17M5 17v-2.5A1.5 1.5 0 0 1 6.5 13h11a1.5 1.5 0 0 1 1.5 1.5V17"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>',
  'upload-service':'<path d="M4 14.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4.5"/><path d="M12 15.5V3.5'+iconHead(12,3.5,-90,4)+'"/>'
 });
+iconAlias('object-storage','s3');iconAlias('search-service','search');
+iconDef('data',{
+ 'client-cache':'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18"/><path d="M13.25 10.5l-3.75 5h3.25l-.75 3.25 3.75-5H12.5z"{T}/>',
+ 'origin-cache':'<rect x="3" y="3.5" width="12" height="7.5" rx="1.5"{T}/><rect x="3" y="13" width="12" height="7.5" rx="1.5"{T}/><circle cx="6.5" cy="7.25" r=".9"{S}/><circle cx="6.5" cy="16.75" r=".9"{S}/><path d="M21 3.5L17.5 12h4L18 20.5"/>',
+ 'state-store':'<rect x="4.5" y="2.5" width="15" height="19" rx="2"{T}/><path d="M4.5 8.75h15M4.5 15.25h15M10.5 5.6h3M10.5 12h3M10.5 18.4h3"/>'
+});
 // W2-6 transitional: legacy 64-unit drawings are scaled onto the 24-unit grid until their category is redrawn.
 for(const k in ICON){const f=ICON[k];ICON[k]=()=>{const s=f();return s.indexOf('class="ico')>=0||s.indexOf('class="legacy64"')>=0?s:'<g class="legacy64" transform="scale(.375)">'+s+'</g>'}}

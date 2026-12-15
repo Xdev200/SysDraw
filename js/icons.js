@@ -68,5 +68,13 @@ iconDef('compute',{
  micro:'<path d="M12 2.75l8 4.5v9.5l-8 4.5-8-4.5v-9.5z"{T}/><path d="M4 7.25l8 4.5 8-4.5M12 11.75v9.5"/>',
  worker:'<path d="'+iconGear(12,12,9,6.6,8)+'"{T}/><circle cx="12" cy="12" r="2.75"/>'
 });
+iconDef('data',{
+ cache:'<path d="M13.5 2.5L5 13.5h6.5l-1 8 8.5-11h-6.5z"{T}/>',
+ sql:'<path d="M4.5 6v12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75V6"{T}/><ellipse cx="12" cy="6" rx="7.5" ry="2.75"/><path d="M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75"/>',
+ nosql:'<path d="M6 2.75h8l4.5 4.5v14H6z"{T}/><path d="M14 2.75v4.5h4.5M9 12h2M13.5 12h2M9 16h2M13.5 16h2"/>',
+ replica:'<path d="M3.5 4.5V14c0 1 1.8 1.75 4 1.75s4-.75 4-1.75V4.5"{T}/><ellipse cx="7.5" cy="4.5" rx="4" ry="1.75"/><path d="M12.5 10v9.5c0 1 1.8 1.75 4 1.75s4-.75 4-1.75V10"/><ellipse cx="16.5" cy="10" rx="4" ry="1.75"/>',
+ s3:'<path d="M4 6.5l1.75 13a1.5 1.5 0 0 0 1.5 1.25h9.5a1.5 1.5 0 0 0 1.5-1.25L20 6.5"{T}/><ellipse cx="12" cy="6.5" rx="8" ry="2.5"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6.5"{T}/><path d="M15.25 15.25l5.25 5.25"/>'
+});
 // Decorative by default (every icon sits next to its visible name). Pass label for a standalone icon: role=img plus <title>.
 const iconSVG=(t,sz,label)=>'<svg viewBox="'+ICON_VB+'" width="'+sz+'" height="'+sz+'"'+(label?' role="img"><title>'+String(label).replace(/[<&]/g,c=>c=='<'?'&lt;':'&amp;')+'</title>':' aria-hidden="true" focusable="false">')+(ICON[t]||ICON.client)()+'</svg>';
