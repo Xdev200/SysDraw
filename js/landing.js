@@ -104,6 +104,29 @@ const Landing=(()=>{
       <text class="ln-label" x="58" y="35">${esc(n.label)}</text>${badge}</g></g>`;
   }
 
+  // Demo labels are one line at x=58. A label wider than its node (Message Queue / Log, since the W3-1 rename)
+  // wraps onto two lines at the space nearest its middle, the same split the app canvas uses (nodeText).
+  // Measured, not counted, so it follows the real font; re-run once the web font has loaded.
+  const LABEL_X=58,LABEL_PAD=8;
+  function fitLabels(){
+    const cv=document.getElementById('lCanvas');if(!cv||!cv.getClientRects().length)return;
+    cv.querySelectorAll('.ln').forEach(g=>{
+      const t=g.querySelector('.ln-label'),bg=g.querySelector('.ln-bg');if(!t||!bg)return;
+      if(t.dataset.label==null)t.dataset.label=t.textContent;
+      const name=t.dataset.label,right=bg.getBBox().x+bg.getBBox().width-LABEL_PAD;
+      t.removeAttribute('data-wrapped');t.textContent=name;t.setAttribute('y','35');
+      let b;try{b=t.getBBox()}catch(e){return}
+      if(!b.width||b.x+b.width<=right)return;
+      const sp=[...name.matchAll(/ /g)].map(m=>m.index);if(!sp.length)return;
+      const k=sp.reduce((a,c)=>Math.abs(c-name.length/2)<Math.abs(a-name.length/2)?c:a);
+      t.textContent='';
+      [name.slice(0,k+1),name.slice(k+1)].forEach((part,i)=>{const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.setAttribute('x',LABEL_X);ts.setAttribute('y',i?42:26);ts.textContent=part;t.append(ts)});
+      t.dataset.wrapped='2';
+    });
+  }
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitLabels());
+  if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>fitLabels());
+
   function edgeSVG(a,b,kind,i){
     const d=dstr(nodes[a],nodes[b]);
     return`<path class="ledge e-draw e-${kind}" data-edge="${a}-${b}" d="${d}" style="animation-delay:${.18+i*.06}s"/>`;
@@ -330,6 +353,7 @@ const Landing=(()=>{
     if(checks)checks.innerHTML=checksHTML();
     el.querySelectorAll('.ldemo-toggle [data-state]').forEach(b=>b.setAttribute('aria-selected',b.dataset.state===state?'true':'false'));
     el.hidden=false;el.classList.add('on');
+    fitLabels();
     document.body.classList.add('landing-on');
     el.scrollTop=0;
     if(typeof Onboarding!=='undefined'&&Onboarding.active)Onboarding.finish(true),window._pendingTour=true;
