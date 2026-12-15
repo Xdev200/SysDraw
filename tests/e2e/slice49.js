@@ -6,12 +6,14 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');const
  const audit=(p,where,minIcons)=>p.evaluate((src,typo,where)=>{
    const em=new RegExp(src,'gu');const bad=s=>[...(s||'').matchAll(em)].map(m=>m[0].replace(/\uFE0F/,'')).filter(g=>!typo.includes(g));
    const vis=e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.width>0&&r.height>0&&cs.visibility!=='hidden'};
-   const out={where,icons:0,broken:[],unlabelled:[],emojiNames:[],emojiText:[]};
+   const out={where,icons:0,broken:[],unlabelled:[],emojiNames:[],emojiText:[],spacing:[]};
    for(const s of document.querySelectorAll('svg.ui')){if(!s.getBoundingClientRect().width&&s.closest('[hidden],.ddm')===null&&!s.closest('#landing[hidden]'))continue;
      if(!vis(s)&&!s.closest('.ddm'))continue;out.icons++;const u=s.querySelector('use');const tgt=u&&document.querySelector(u.getAttribute('href'));
      if(!tgt||tgt.tagName.toLowerCase()!=='symbol')out.broken.push((u&&u.getAttribute('href'))||'no use');
      const hid=s.getAttribute('aria-hidden')==='true',ttl=s.getAttribute('role')==='img'&&s.querySelector('title')&&s.querySelector('title').textContent.trim();
      if(!hid&&!ttl)out.unlabelled.push((u&&u.getAttribute('href'))||'?');
+     {const par=s.parentElement.cloneNode(true);par.querySelectorAll('svg').forEach(x=>x.remove());const hasText=par.textContent.trim().length>0,mr=parseFloat(getComputedStyle(s).marginRight);
+      if(!s.closest('.stars,.st,.achs')){if(hasText&&mr<1)out.spacing.push('touches text: '+s.parentElement.outerHTML.replace(/<svg.*?<\/svg>/g,'[i]').slice(0,70));if(!hasText&&mr>=1&&s.parentElement.closest('button,[role=button]')===s.parentElement)out.spacing.push('icon-only but offset: '+s.getAttribute('class')+' '+s.querySelector('use').getAttribute('href')+' in '+s.parentElement.tagName+'.'+s.parentElement.className+' < '+s.parentElement.parentElement.tagName+'.'+s.parentElement.parentElement.className+' '+s.parentElement.parentElement.id)}}
      const c=s.closest('button,summary,a,[role=button]');
      if(c){const name=(c.getAttribute('aria-label')||c.innerText||c.textContent||'').replace(/\s+/g,' ').trim()||(c.getAttribute('title')||'');
        if(!name)out.unlabelled.push('control without name: '+c.outerHTML.slice(0,80));if(bad(name).length)out.emojiNames.push(name)}}
@@ -19,6 +21,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');const
  const check=async(p,where,min)=>{const o=await audit(p,where);t(o.icons>=min,where+': '+o.icons+' ui icons render (want >= '+min+')');
    t(o.broken.length==0,where+': every icon points at a sprite symbol '+JSON.stringify(o.broken.slice(0,3)));
    t(o.unlabelled.length==0,where+': icons are aria-hidden or titled, controls have names '+JSON.stringify(o.unlabelled.slice(0,3)));
+   t(o.spacing.length==0,where+': an icon beside text has a gap, a lone icon has none '+JSON.stringify(o.spacing.slice(0,40)));
    t(o.emojiNames.length==0,where+': accessible names have no emoji '+JSON.stringify(o.emojiNames.slice(0,3)));
    t(o.emojiText.length==0,where+': visible text has no emoji '+JSON.stringify(o.emojiText.slice(0,5)))};
  // ---- landing ----
