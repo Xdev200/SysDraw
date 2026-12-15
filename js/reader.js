@@ -30,7 +30,7 @@ const Reader={open:false,id:null,mode:'standard',
   answer(i){const s=Stories.get(this.id);if(!s)return;const box=$('#rdCheck');if(!box||box.dataset.done)return;box.dataset.done='1';
     box.querySelectorAll('.rdopt').forEach((b,j)=>{b.disabled=true;b.classList.toggle('right',j===s.check.answer);b.classList.toggle('wrong',j===i&&i!==s.check.answer)});
     const wn=s.check.whyNot||[],L=k=>String.fromCharCode(65+k);
-    const w=$('#rdWhy');w.hidden=false;w.innerHTML=`<b>${i===s.check.answer?'✅ Sahi jawab!':'❌ Nahi, sahi jawab '+L(s.check.answer)+' hai.'}</b> ${esc(s.check.why)}${wn.some(Boolean)?`<span class=rdwhynot>${wn.map((t,k)=>t?`<span><b>${L(k)} kyun nahi:</b> ${esc(t)}</span>`:'').join('')}</span>`:''}`},
+    const w=$('#rdWhy');w.hidden=false;w.innerHTML=`<b>${i===s.check.answer?ui('checkcircle')+'Sahi jawab!':ui('xcircle')+'Nahi, sahi jawab '+L(s.check.answer)+' hai.'}</b> ${esc(s.check.why)}${wn.some(Boolean)?`<span class=rdwhynot>${wn.map((t,k)=>t?`<span><b>${L(k)} kyun nahi:</b> ${esc(t)}</span>`:'').join('')}</span>`:''}`},
   reveal(){const f=$('#rdFix'),b=$('#rdReveal');if(!f||!f.hidden)return;f.hidden=false;if(b){b.disabled=true;b.textContent='Fix neeche hai ↓'}f.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},
   key(e){if(e.key==='Escape'){e.preventDefault();this.close();return}
     if(e.target&&['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
@@ -40,25 +40,25 @@ const Reader={open:false,id:null,mode:'standard',
     const pager=`<nav class=rdpager aria-label="Topic navigation">${prev?`<button class=rdprev onclick="Reader.go('${esc(prev.id)}')"><small>← Previous</small><b>${esc(prev.title)}</b></button>`:'<span></span>'}${next?`<button class=rdnext onclick="Reader.go('${esc(next.id)}')"><small>Next →</small><b>${esc(next.title)}</b></button>`:''}</nav>`;
     return`<div class=rdtop><button class="gback rdback" onclick="Reader.back()">← Back to guide</button>
       <div class=rdcrumb>${g?`<span class="chip chip-caps chip-ok chip-lead">${esc(g.badge)}</span><span class=rdmod>${esc(g.title)}</span><span class=rdpos>${i+1} / ${g.ids.length}</span>`:''}</div>
-      <div class=rdtabs id=rdTabs role=tablist aria-label="How do you want to learn?">${tabBtn('standard','📘 Standard')}${tabBtn('story','☕ Hinglish Story'+(s?'':' <em class="chip chip-sunk">soon</em>'))}</div>
-      <button class="x rdx" onclick="Reader.close()" aria-label="Close reader (Esc)">✕</button></div>
+      <div class=rdtabs id=rdTabs role=tablist aria-label="How do you want to learn?">${tabBtn('standard',ui('doc')+'Standard')}${tabBtn('story',ui('cup')+'Hinglish Story'+(s?'':' <em class="chip chip-sunk">soon</em>'))}</div>
+      <button class="x rdx" onclick="Reader.close()" aria-label="Close reader (Esc)">${ui('close')}</button></div>
      <div class=rdprog role=progressbar aria-label="Reading progress" aria-valuemin=0 aria-valuemax=100><i id=rdBar></i></div>
      <div id=readerBody><article class="rdcol ${m}">${m==='story'?this.storyHTML(c,s):this.standardHTML(c)}${pager}</article></div>`},
   standardHTML(c){const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join(''),rel=c.related.filter(r=>Concepts.get(r)&&r!==c.id),s=Stories.get(c.id);
     const canon=c.canonical&&Concepts.get(c.canonical),dups=Object.values(Concepts.byId).filter(x=>x.canonical===c.id);
     const angle=canon?`<div class=rdangle><b>${esc(c.angleLabel||'Frontend angle')}</b><p>${esc(c.angle)}</p><button class=rel onclick="Reader.go('${esc(canon.id)}')">Full card: ${esc(canon.title)} →</button></div>`:'';
     const also=dups.length?`<p class=rdalso>Also: ${dups.map(d=>`<button class=rel onclick="Reader.go('${esc(d.id)}')">${esc(d.title)} (${esc(d.angleLabel.toLowerCase())})</button>`).join(' ')}</p>`:'';
-    return`<div class=chead><div class=ckicker>📖 Standard definition</div><h1 class=rdh>${esc(c.title)}</h1></div><p class=clead>${esc(c.summary)}</p>${angle}
+    return`<div class=chead><div class=ckicker>${ui('book')}Standard definition</div><h1 class=rdh>${esc(c.title)}</h1></div><p class=clead>${esc(c.summary)}</p>${angle}
      ${c.whenToUse?`<h3>When to use</h3><p>${esc(c.whenToUse)}</p>`:''}${c.pros.length?`<h3>Pros</h3><ul class="pc pro">${li(c.pros)}</ul>`:''}${c.cons.length?`<h3>Cons</h3><ul class="pc con">${li(c.cons)}</ul>`:''}${c.other.length?`<h3>Trade-offs</h3><ul class=pc>${li(c.other)}</ul>`:''}
-     ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel onclick="Reader.go('${esc(r)}')">${esc(Concepts.get(r).title)}${Stories.has(r)?' ☕':''}</button>`).join('')}</div>`:''}${also}${this.snippetHTML(c.id)}${linksHTML(c.links)}
-     ${s?`<div class=rdnudge>☕ Is topic ki ek ${s.readMinutes}-minute Hinglish kahani bhi hai. <button onclick="Reader.setMode('story')">Kahani padho →</button></div>`:''}`},
+     ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel onclick="Reader.go('${esc(r)}')">${esc(Concepts.get(r).title)}${Stories.has(r)?' '+ui('cup',null,'Hinglish story available'):''}</button>`).join('')}</div>`:''}${also}${this.snippetHTML(c.id)}${linksHTML(c.links)}
+     ${s?`<div class=rdnudge>${ui('cup')}Is topic ki ek ${s.readMinutes}-minute Hinglish kahani bhi hai. <button onclick="Reader.setMode('story')">Kahani padho →</button></div>`:''}`},
   snippetHTML(id){const d=window.SYSDRAW_SNIPPETS,sn=d&&d.snippets&&d.snippets[id];if(!sn)return'';
     return`<div class=rdsnip><h3>Code mein dekho: ${esc(sn.title)}</h3><pre><code>${esc(sn.code)}</code></pre>${sn.note?`<p>${esc(sn.note)}</p>`:''}</div>`},
   storyHTML(c,s){const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
     if(!s){const d=window.SYSDRAW_STORIES,mini=d&&d.mini&&d.mini[c.id];
-      if(mini)return`<div class=rdmini><span class=gkick>☕ Chhoti si kahani</span><h1 class=rdh>${esc(c.title)}</h1>${mini.map((l,k)=>`<p class=rdml${k}>${md(l)}</p>`).join('')}<p class=rdminisoon>Full story coming soon. Tab tak <button class=rel onclick="Reader.setMode('standard')">📘 Standard padho</button></p></div>`;
+      if(mini)return`<div class=rdmini><span class=gkick>${ui('cup')}Chhoti si kahani</span><h1 class=rdh>${esc(c.title)}</h1>${mini.map((l,k)=>`<p class=rdml${k}>${md(l)}</p>`).join('')}<p class=rdminisoon>Full story coming soon. Tab tak <button class=rel onclick="Reader.setMode('standard')">${ui('doc')}Standard padho</button></p></div>`;
       return`<div class=rdsoon><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 86V40a40 40 0 0 1 80 0v46z" fill="var(--surface-sunk)" stroke="var(--line)" stroke-width="3"/><rect x="42" y="44" width="36" height="30" rx="4" fill="var(--surface-card)" stroke="var(--line)" stroke-width="3"/><path d="M78 50h6a7 7 0 0 1 0 14h-6" fill="none" stroke="var(--line)" stroke-width="3"/><path d="M52 36c0-6 6-6 6-12M64 36c0-6 6-6 6-12" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>
-      <h2>Story coming soon ☕</h2><p>Is topic ki Hinglish kahani abhi likhi ja rahi hai. Tab tak Standard definition padho, wahan sab kuch hai.</p><button class=pri onclick="Reader.setMode('standard')">📘 Standard padho</button></div>`}
+      <h2>Story coming soon ${ui('cup')}</h2><p>Is topic ki Hinglish kahani abhi likhi ja rahi hai. Tab tak Standard definition padho, wahan sab kuch hai.</p><button class=pri onclick="Reader.setMode('standard')">${ui('doc')}Standard padho</button></div>`}
     // Format v3 (STORY-GUIDE.md §2): Problem, Symptom, Measure, then the Pause. Everything that explains or solves the
     // problem (Cause, Analogy / Idea, Fix, Trade-off, scoreboard, diagram, Kya seekha, takeaway, quick check) sits behind "Fix dikhao".
     const v3=s.format===3,b=s.beats||{},beat=(k,l)=>`<section class="rdbeat b-${k}"><span class="chip chip-caps chip-ink">${l}</span><p>${md(b[k])}</p></section>`;
@@ -76,7 +76,7 @@ const Reader={open:false,id:null,mode:'standard',
      ${s.diagram&&typeof storyDiagramSVG==='function'?`<figure class=rddiag>${storyDiagramSVG(s.diagram,{uid:'rd',label:'Before and after: '+c.title})}<figcaption>Pehle → baad mein</figcaption></figure>`:''}
      ${tail}</div>`
      :`<div class=rdstory>${s.paras.map(p=>`<p>${md(p)}</p>`).join('')}</div>${tail}`;
-    return`<div class=rdmeta><span class=gkick>☕ Hinglish Story</span><span>⏱ ${s.readMinutes} min read</span><span>${s.words} words</span></div>
+    return`<div class=rdmeta><span class=gkick>${ui('cup')}Hinglish Story</span><span>${ui('clock')}${s.readMinutes} min read</span><span>${s.words} words</span></div>
      <h1 class=rdh>${esc(s.title)}</h1><p class=rdsub>${esc(c.title)}${s.id!==c.id&&Concepts.get(s.id)?` · kahani <b>${esc(Concepts.get(s.id).title)}</b> wali hai, idea same hai`:''}</p>
      ${v3?`<p class=rdframe><b>Problem:</b> ${md(s.frame.problem)}</p>`:''}
      <div class=rdhook><span class="chip chip-caps chip-acc chip-float">Kahani shuru</span><p>${md(s.hook)}</p></div>

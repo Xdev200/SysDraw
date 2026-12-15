@@ -142,7 +142,7 @@ const Landing=(()=>{
   }
 
   function checksHTML(){
-    return CHECKS[state].map(c=>`<li class="lcheck ${c.on?'on':'off'}"><i>${c.on?'✓':'!'}</i><span>${esc(c.label)}</span></li>`).join('');
+    return CHECKS[state].map(c=>`<li class="lcheck ${c.on?'on':'off'}"><i>${c.on?ui('check'):'!'}</i><span>${esc(c.label)}</span></li>`).join('');
   }
 
   function miniPick(){
@@ -185,7 +185,7 @@ const Landing=(()=>{
       return`<button class="lchip" type="button" data-act="scenario" data-id="${esc(s.id)}"><small>${esc(track)}</small>${esc(s.title)}</button>`;
     }).join('');
     return`<header class="lhead">
-      <div class="logo"><span class="hex">⬡</span> SysDraw</div>
+      <div class="logo"><span class="hex">${ui('logo')}</span> SysDraw</div>
       <div class="lhead-sp"></div>
       <button class="lskip" type="button" data-act="enter">Open canvas</button>
     </header>

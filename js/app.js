@@ -393,7 +393,7 @@ function showProfile(){const L=levelOf(P.xp);
  <div class=chips style="margin-top:10px">${LEVELS.map((l,i)=>`<span class="chip${i<=L.i?' chip-ok':''}">${i<=L.i?TIER_ON:TIER_OFF}<span class=sr>${i<=L.i?'Reached:':'Not reached yet:'} </span>${l[1]} <span class=mut>${l[0]}</span></span>`).join('')}</div>
  <div class=pgrid><div class=pstat><b>${P.solves}</b>Scenarios solved</div><div class=pstat><b>${ui('star')}${totalStars()}</b>Stars</div><div class=pstat><b>${ui('flame')}${P.streak}</b>Day streak (best ${P.bestStreak})</div><div class=pstat><b>${visibleAch().filter(a=>P.ach[a[0]]).length}/${visibleAch().length}</b>Badges</div>
  <div class=pstat><b>${P.placed}</b>Components placed</div><div class=pstat><b>${P.wires}</b>Connections</div><div class=pstat><b>${P.totalHints}</b>Hints used</div><div class=pstat><b>${P.sims}</b>Simulations</div></div>
- <h3>Achievements</h3><div class=achs>${visibleAch().map(([id,ic,n,d])=>`<div class="ach${P.ach[id]?'':' off'}"><div class=ai>${ic}</div><b>${n}</b><div class=mut>${d}</div></div>`).join('')}</div>
+ <h3>Achievements</h3><div class=achs>${visibleAch().map(([id,ic,n,d])=>`<div class="ach${P.ach[id]?'':' off'}"><div class=ai>${ui(ic,28)}</div><b>${n}</b><div class=mut>${d}</div></div>`).join('')}</div>
  <p style="margin-top:14px"><button onclick="if(confirm('Reset all progress?')){STORE.del(PKEY);location.reload()}">Reset progress</button></p>`)}
 function showCustom(){if(!isPro()){showPricing('Custom scenarios');return}
  const ck=n=>`<div class=ckgrid>${Object.keys(C).map(k=>`<label style="margin:0;color:var(--txt)"><input type=checkbox name=${n} value=${k}> ${cname(k)}</label>`).join('')}</div>`;

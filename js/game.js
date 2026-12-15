@@ -65,31 +65,31 @@ const totalStars=()=>Object.values(P.best).reduce((a,b)=>a+(b.stars||0),0);
 const scenarioList=tr=>((tr==='frontend'?FRONTEND_SCENARIOS:BACKEND_SCENARIOS)||SCENARIOS);
 const solvedIn=(t,tr)=>scenarioList(tr||(typeof curTrack!=='undefined'?curTrack:'backend')).filter(s=>s.tier==t).every(s=>(P.best[s.id]||{}).stars>0);
 const ACH=[
- ['first','🚀','Hello World','Solve your first scenario',()=>P.solves>=1],
- ['three','⭐','Perfectionist','Earn 3 stars on a scenario',()=>Object.values(P.best).some(b=>b.stars==3)],
- ['nohint','🧠','No Training Wheels','Solve a scenario without hints',p=>p&&p.noHints&&p.stars>0],
- ['fire','🧯','Firefighter','Resolve an incident scenario',p=>p&&p.s.type=='incident'&&p.stars>0],
- ['beg','🎓','Graduate','Solve every Beginner scenario',()=>solvedIn('Beginner','backend'),()=>tierLive('Beginner')],
- ['int','🛠️','Practitioner','Solve every Intermediate scenario',()=>solvedIn('Intermediate','backend'),()=>tierLive('Intermediate')],
- ['adv','🏗️','Builder of Systems','Solve every Advanced scenario',()=>solvedIn('Advanced','backend'),()=>tierLive('Advanced')],
- ['exp','👑','Grand Architect','Solve every Expert scenario',()=>solvedIn('Expert','backend'),()=>tierLive('Expert')],
- ['auth','🔐','Gatekeeper','Solve every Auth scenario',()=>themeSolved('auth'),()=>themeLive('auth')],
- ['search','🔎','Search Party','Solve every Search scenario',()=>themeSolved('search'),()=>themeLive('search')],
- ['fbeg','🎓','Frontend Graduate','Solve every Frontend Beginner scenario',()=>solvedIn('Beginner','frontend'),()=>tierLive('Beginner')&&typeof FRONTEND_SCENARIOS!=='undefined'],
- ['fint','🖼️','Interface Practitioner','Solve every Frontend Intermediate scenario',()=>solvedIn('Intermediate','frontend'),()=>tierLive('Intermediate')&&typeof FRONTEND_SCENARIOS!=='undefined'],
- ['fadv','🎭','Interface Architect','Solve every Frontend Advanced scenario',()=>solvedIn('Advanced','frontend'),()=>tierLive('Advanced')&&typeof FRONTEND_SCENARIOS!=='undefined'],
- ['flive','📡','Live Wire','Solve every Frontend realtime scenario',()=>themeSolved('realtime'),()=>themeLive('realtime')],
- ['fmedia','🎬','Showtime','Solve every Frontend media scenario',()=>themeSolved('media'),()=>themeLive('media')],
- ['streak3','🔥','On Fire','3-day streak',()=>P.streak>=3],
- ['streak7','🌋','Unstoppable','7-day streak',()=>P.streak>=7],
- ['daily','📅','Daily Driver','Complete a daily challenge',()=>!!P.dailyDone],
- ['placer','🧱','Lego Master','Place 50 components',()=>P.placed>=50],
- ['wirer','🔌','Wire Wizard','Draw 50 connections',()=>P.wires>=50],
- ['sim','🌊','Traffic Controller','Run the simulator 5 times',()=>P.sims>=5],
- ['senior','🎖️','Promotion!','Reach Senior Engineer',()=>P.xp>=1200],
- ['stars30','🌟','Star Collector','Collect 30 stars',()=>totalStars()>=30],
- ['pro','💎','Supporter','Unlock SysDraw Pro',()=>CONFIG.PRO_ENABLED&&P.pro,()=>CONFIG.PRO_ENABLED],
- ['creator','✏️','Scenario Author','Create a custom scenario',()=>P.custom.length>0,()=>isPro()]
+ ['first','rocket','Hello World','Solve your first scenario',()=>P.solves>=1],
+ ['three','star','Perfectionist','Earn 3 stars on a scenario',()=>Object.values(P.best).some(b=>b.stars==3)],
+ ['nohint','brain','No Training Wheels','Solve a scenario without hints',p=>p&&p.noHints&&p.stars>0],
+ ['fire','extinguisher','Firefighter','Resolve an incident scenario',p=>p&&p.s.type=='incident'&&p.stars>0],
+ ['beg','cap','Graduate','Solve every Beginner scenario',()=>solvedIn('Beginner','backend'),()=>tierLive('Beginner')],
+ ['int','wrench','Practitioner','Solve every Intermediate scenario',()=>solvedIn('Intermediate','backend'),()=>tierLive('Intermediate')],
+ ['adv','crane','Builder of Systems','Solve every Advanced scenario',()=>solvedIn('Advanced','backend'),()=>tierLive('Advanced')],
+ ['exp','crown','Grand Architect','Solve every Expert scenario',()=>solvedIn('Expert','backend'),()=>tierLive('Expert')],
+ ['auth','lock','Gatekeeper','Solve every Auth scenario',()=>themeSolved('auth'),()=>themeLive('auth')],
+ ['search','search','Search Party','Solve every Search scenario',()=>themeSolved('search'),()=>themeLive('search')],
+ ['fbeg','cap','Frontend Graduate','Solve every Frontend Beginner scenario',()=>solvedIn('Beginner','frontend'),()=>tierLive('Beginner')&&typeof FRONTEND_SCENARIOS!=='undefined'],
+ ['fint','image','Interface Practitioner','Solve every Frontend Intermediate scenario',()=>solvedIn('Intermediate','frontend'),()=>tierLive('Intermediate')&&typeof FRONTEND_SCENARIOS!=='undefined'],
+ ['fadv','layout','Interface Architect','Solve every Frontend Advanced scenario',()=>solvedIn('Advanced','frontend'),()=>tierLive('Advanced')&&typeof FRONTEND_SCENARIOS!=='undefined'],
+ ['flive','signal','Live Wire','Solve every Frontend realtime scenario',()=>themeSolved('realtime'),()=>themeLive('realtime')],
+ ['fmedia','clapper','Showtime','Solve every Frontend media scenario',()=>themeSolved('media'),()=>themeLive('media')],
+ ['streak3','flame','On Fire','3-day streak',()=>P.streak>=3],
+ ['streak7','volcano','Unstoppable','7-day streak',()=>P.streak>=7],
+ ['daily','calendar','Daily Driver','Complete a daily challenge',()=>!!P.dailyDone],
+ ['placer','brick','Lego Master','Place 50 components',()=>P.placed>=50],
+ ['wirer','plug','Wire Wizard','Draw 50 connections',()=>P.wires>=50],
+ ['sim','wave','Traffic Controller','Run the simulator 5 times',()=>P.sims>=5],
+ ['senior','medal','Promotion!','Reach Senior Engineer',()=>P.xp>=1200],
+ ['stars30','sparkle','Star Collector','Collect 30 stars',()=>totalStars()>=30],
+ ['pro','gem','Supporter','Unlock SysDraw Pro',()=>CONFIG.PRO_ENABLED&&P.pro,()=>CONFIG.PRO_ENABLED],
+ ['creator','pencil','Scenario Author','Create a custom scenario',()=>P.custom.length>0,()=>isPro()]
 ];
 // a badge is shown/unlockable only if its 6th element (visibility) passes: keeps every visible badge reachable with live content
 const tierLive=t=>CONFIG.LIVE_TIERS.includes(t);
@@ -99,8 +99,8 @@ const themeSolved=th=>themeLive(th)&&themeOf(th).every(s=>(P.best[s.id]||{}).sta
 const visibleAch=()=>ACH.filter(a=>!a[5]||a[5]());
 // everything unlocked by one action shares a single toast
 function checkAch(ctx){const won=[];visibleAch().forEach(([id,ic,name,desc,f])=>{if(!P.ach[id]&&f(ctx)){P.ach[id]=today();saveP();won.push([ic,name,desc])}});
-  if(won.length==1)toast(`${won[0][0]} Achievement unlocked`,`<b>${won[0][1]}</b><br>${won[0][2]}`,'ach');
-  else if(won.length>1)toast(`🏅 ${won.length} achievements unlocked`,won.map(([ic,name,desc])=>`${ic} <b>${name}</b>: ${desc}`).join('<br>'),'ach')}
+  if(won.length==1)toast(`${ui(won[0][0])} Achievement unlocked`,`<b>${won[0][1]}</b><br>${won[0][2]}`,'ach');
+  else if(won.length>1)toast(`${ui('medal')} ${won.length} achievements unlocked`,won.map(([ic,name,desc])=>`${ui(ic)}<b>${name}</b>: ${desc}`).join('<br>'),'ach')}
 function bump(k,n=1){P[k]+=n;saveP();checkAch();if(P[k]===n&&typeof track=='function'){if(k=='placed')track('first_node');else if(k=='wires')track('first_connection')}}
 // --- access control ---
 const isFreeScenario=s=>s.custom||CONFIG.FREE.tiers.includes(s.tier)||CONFIG.FREE.extraScenarioIds.includes(s.id);
@@ -137,7 +137,7 @@ function award(s,res,noHints){const prev=P.best[s.id]||{stars:0,xp:0},base=s.cus
     const ds=dailyScenario();if(ds&&ds.id==s.id&&P.dailyDone!=d){bonus=75;P.dailyDone=d;isDaily=true}}
   const lvBefore=levelOf(P.xp).i;
   P.best[s.id]={stars:Math.max(prev.stars,res.stars),xp:Math.max(prev.xp,xp)};P.xp+=gained+bonus;saveP();
-  const lvAfter=levelOf(P.xp);if(lvAfter.i>lvBefore)setTimeout(()=>{toast('🎉 Level up!',`You are now a <b>${lvAfter.title}</b>`,'lvl');confetti(220)},900);
+  const lvAfter=levelOf(P.xp);if(lvAfter.i>lvBefore)setTimeout(()=>{toast(ui('sparkle')+'Level up!',`You are now a <b>${lvAfter.title}</b>`,'lvl');confetti(220)},900);
   checkAch({s,stars:res.stars,noHints});return{gained,bonus,isDaily,total:gained+bonus}}
 // --- license (PLACEHOLDER validation — see MONETIZATION.md) ---
 function licChecksum(body){let h=7;for(const c of body)h=(h*131+c.charCodeAt(0))%1679616;return h.toString(36).toUpperCase().padStart(4,'0')}

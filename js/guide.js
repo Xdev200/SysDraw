@@ -55,14 +55,14 @@ function heroSVG(track){const s='stroke="'+INK+'" stroke-width="3.5" stroke-line
   </svg>`}
 
 function topicRow(c,n){const v=Viewed.has(c.id);
-  return`<div class="lcard grow${v?' seen':''}" role="button" tabindex="0" onclick="openTopic('${esc(c.id)}')" onkeydown="if(event.key==='Enter')this.click()"><i class=gnum>${n==null?'':n}</i><div class=gtx><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div><em class=gtick title="${v?'Read':'Not read yet'}">${v?'✓':''}</em></div>`}
+  return`<div class="lcard grow${v?' seen':''}" role="button" tabindex="0" onclick="openTopic('${esc(c.id)}')" onkeydown="if(event.key==='Enter')this.click()"><i class=gnum>${n==null?'':n}</i><div class=gtx><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div><em class=gtick title="${v?'Read':'Not read yet'}">${v?ui('check'):''}</em></div>`}
 
 function showLearn(){
   const fe=typeof curTrack!=='undefined'&&curTrack==='frontend',track=fe?'frontend':'backend';
   const q=($('#learnQ')&&$('#learnQ').value||'').trim().toLowerCase();
   const groups=guideGroups(track),total=groups.reduce((n,g)=>n+g.ids.length,0),read=groups.reduce((n,g)=>n+g.ids.filter(id=>Viewed.has(id)).length,0);
   let open=groups.find(g=>g.id===guideMod)||null;if(!open)guideMod=null;
-  let h=`<div class=ghero><div class=ghtx><div class=gkick>${fe?'Frontend':'Backend'} track · Study guide</div><h1>📚 Learn ${fe?'Frontend':'Backend'} System Design</h1>
+  let h=`<div class=ghero><div class=ghtx><div class=gkick>${fe?'Frontend':'Backend'} track · Study guide</div><h1>${ui('books')}Learn ${fe?'Frontend':'Backend'} System Design</h1>
    <p>${groups.length} ${fe?'modules in roadmap order':'parts, grouped by topic'} · ${total} ${fe?'topics':'concepts'} · <b>${read}</b> read</p>
    <div class="gbar big"><i style="width:${total?Math.round(read/total*100):0}%"></i></div></div>${heroSVG(track)}</div>`;
   h+=`<div class=gsearch><input id=learnQ type=search autocomplete=off placeholder="Search ${fe?'topics':'concepts'}…" aria-label="Search the study guide" value="${esc(q)}" oninput="showLearn()"></div>`;
@@ -83,7 +83,7 @@ function showLearn(){
     h+=`<div class=gtiles>${groups.map((g,i)=>{const r=g.ids.filter(id=>Viewed.has(id)).length,pct=Math.round(r/g.ids.length*100);
       return`<button class="gtile m${i%6}" data-g="${esc(g.id)}" onclick="guideMod='${esc(g.id)}';showLearn()"><div class=gtart>${motifSVG(!fe&&i==2?5:!fe&&i==5?2:i)}</div><div class=gtb>
        <span class="chip chip-caps chip-ink chip-lead">${esc(g.badge)}</span><b class=gtt>${esc(g.title)}</b><span class=gts>${esc(g.summary)}</span>
-       <span class=gmeta>${g.ids.length} ${fe?'topics':'concepts'} · ${r?r+' read':'not started'}${pct==100?' ✓':''}<span class=gbar><i style="width:${pct}%"></i></span></span></div></button>`}).join('')}</div>`;
+       <span class=gmeta>${g.ids.length} ${fe?'topics':'concepts'} · ${r?r+' read':'not started'}${pct==100?' '+ui('check',null,'complete'):''}<span class=gbar><i style="width:${pct}%"></i></span></span></div></button>`}).join('')}</div>`;
   }
   modal(h,'guide');
   const inp=$('#learnQ');if(inp){inp.focus();const n=inp.value.length;inp.setSelectionRange(n,n)}
@@ -95,8 +95,8 @@ function conceptCard(c,full=true){if(!c)return'';const li=a=>a.map(x=>`<li>${esc
  const g=groupOf(c.id),i=g?g.ids.indexOf(c.id):-1,prev=i>0?Concepts.get(g.ids[i-1]):null,next=g&&i<g.ids.length-1?Concepts.get(g.ids[i+1]):null;
  const rel=c.related.filter(r=>Concepts.get(r)&&r!==c.id);
  const pager=g?`<nav class=cpager aria-label="Topic navigation">${prev?`<button class=cprev onclick="showConcept('${esc(prev.id)}')"><small>← Previous</small><b>${esc(prev.title)}</b></button>`:'<span></span>'}${next?`<button class=cnext onclick="showConcept('${esc(next.id)}')"><small>Next →</small><b>${esc(next.title)}</b></button>`:''}</nav>`:'';
- return`<article class=concept>${g?`<div class=cnav><button class=gback onclick="backToGuide('${esc(c.id)}')">← Back to guide</button><button class=gfull onclick="openReader('${esc(c.id)}')" title="Open full screen">⛶ Full screen${Stories.has(c.id)?' · ☕':''}</button><span class=cpos>${i+1} / ${g.ids.length}</span></div>`:''}
- <div class=chead><div class=ckicker>📖 Concept${g?` · <span class="chip">${esc(g.badge)} · ${esc(g.title)}</span>`:c.category?` · <span class="chip">${esc(c.category.replace(/-/g,' '))}</span>`:''}</div><div class=ctitle2>${esc(c.title)}</div></div><p class=clead>${esc(c.summary)}</p>
+ return`<article class=concept>${g?`<div class=cnav><button class=gback onclick="backToGuide('${esc(c.id)}')">← Back to guide</button><button class=gfull onclick="openReader('${esc(c.id)}')" title="Open full screen">${ui('expand')}Full screen${Stories.has(c.id)?' · '+ui('cup',null,'Hinglish story available'):''}</button><span class=cpos>${i+1} / ${g.ids.length}</span></div>`:''}
+ <div class=chead><div class=ckicker>${ui('book')}Concept${g?` · <span class="chip">${esc(g.badge)} · ${esc(g.title)}</span>`:c.category?` · <span class="chip">${esc(c.category.replace(/-/g,' '))}</span>`:''}</div><div class=ctitle2>${esc(c.title)}</div></div><p class=clead>${esc(c.summary)}</p>
  ${full?`${c.whenToUse?`<h3>When to use</h3><p>${esc(c.whenToUse)}</p>`:''}${c.pros.length?`<h3>Pros</h3><ul class="pc pro">${li(c.pros)}</ul>`:''}${c.cons.length?`<h3>Cons</h3><ul class="pc con">${li(c.cons)}</ul>`:''}${c.other.length?`<h3>Trade-offs</h3><ul class=pc>${li(c.other)}</ul>`:''}
  ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel onclick="showConcept('${esc(r)}')">${esc(Concepts.get(r).title)}</button>`).join('')}</div>`:''}
  ${linksHTML(c.links)}${pager}`:''}</article>`}

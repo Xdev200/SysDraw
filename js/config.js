@@ -27,7 +27,7 @@ const CONFIG={
     hintsPerDay:3,
     modelAnswerTiers:['Beginner']  // free users see model answers only for these tiers
   },
-  PRO_FEATURES:['All 19 campaign scenarios (Advanced & Expert)','Unlimited hints','Model answers & explanations','Export designs as PNG','Create custom scenarios','Support an indie developer ❤'],
+  PRO_FEATURES:['All 19 campaign scenarios (Advanced & Expert)','Unlimited hints','Model answers & explanations','Export designs as PNG','Create custom scenarios','Support an indie developer'],
   // Pluggable checkout. provider: 'none' | 'stripe' | 'lemonsqueezy' | 'gumroad'
   // Paste the hosted checkout URL per plan, e.g. https://buy.stripe.com/xxxx,
   // https://yourstore.lemonsqueezy.com/buy/xxxx, https://you.gumroad.com/l/xxxx
