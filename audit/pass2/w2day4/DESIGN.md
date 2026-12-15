@@ -116,3 +116,10 @@ Before any code: unit, e2e (45 slices), selftest and axe 9 screens (`day7.js`), 
 9. JS: landing.js.
 10. Acceptance tests (unit + slice46).
 11. `after/` gate outputs, compare images, CHANGELOG.
+
+## 10. Addendum after the first after-run (sections 1-9 are the plan as written before code)
+
+- **`--shade-2` is `#1114`, not `#0004`.** The first after-run showed the 6 px open-drawer shadow (`#1114`) as a full-height strip on every 375 and 768 state (1.4% of pixels), only because I had snapped it to `#0004`. The other user of this shade is the 40 px icon drop shadow (`.ic`, `#0004`, blurred), where the 4-level difference is invisible. So the snap moves from the drawer to the icon shadow: `#0004` -> `#1114`. Section 3's row "`#1114` -> `#0004`" becomes "`#0004` -> `#1114`, icon drop shadow in the palette and learn cards".
+- Guide and landing art use semantic tokens (`--accent`, `--accent-fill`, `--highlight`, `--ok-fill`, `--surface-sunk`, `--surface`, `--ok-tint`, `--line`, `--text`, `--surface-card`) instead of the raw `--c-*` names listed in section 5. Same values; semantic names are what tokens.css section 2 asks components to use.
+- In CSS the `#111` and `#F4F1EA` snaps use `--line` and `--surface` (same values as `--c-ink` and `--c-paper`) for the same reason.
+- Noise floor: the same tree screenshotted twice (`before` vs a second `before` run on the pre-change tree) differs in 5 of 72 states, all under 0.03% of pixels (07-simulate is time-driven, maxchan 227 on a moving packet). Differences above that are the snaps.
