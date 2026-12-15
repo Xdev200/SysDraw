@@ -53,9 +53,9 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
 
 #lCanvas .n-enter{transform-box:fill-box;transform-origin:center}
 #landing.on #lCanvas .n-enter{animation:lpop .55s cubic-bezier(.2,1.1,.4,1) both}
-#landing.on #lCanvas .e-draw{stroke-dasharray:8;animation:ldraw .7s ease both}
-#landing[data-demo="problem"] #lCanvas .e-problem.e-draw{stroke-dasharray:120;animation:ldraw .65s ease both}
-#landing[data-demo="fix"] #lCanvas .e-fix.e-draw{stroke-dasharray:160;animation:ldraw .7s ease both}
+#landing.on #lCanvas .e-draw{stroke-dasharray:1;animation:ldraw .7s ease both}
+#landing[data-demo="problem"] #lCanvas .e-problem.e-draw{stroke-dasharray:1;animation:ldraw .65s ease both}
+#landing[data-demo="fix"] #lCanvas .e-fix.e-draw{stroke-dasharray:1;animation:ldraw .7s ease both}
 
 #landing[data-demo="problem"] .ln[data-node="hot"] .ln-bg{fill:var(--salmon-t);stroke:var(--terra);stroke-width:3.2;animation:lthrob 1.15s ease-in-out infinite}
 
@@ -90,7 +90,8 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
 .lfoot{margin-top:auto;padding:16px 28px;border-top:3px solid var(--ink);background:var(--wood);color:var(--ink);font-size:13.5px;font-weight:600}
 
 @keyframes lpop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes ldraw{from{stroke-dashoffset:160}to{stroke-dashoffset:0}}
+/* Edges carry pathLength="1", so the dash is a fraction of each edge: every edge draws fully, however long. */
+@keyframes ldraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes ldash{to{stroke-dashoffset:-400}}
 @keyframes lflow{to{offset-distance:100%}}
 @keyframes lthrob{50%{filter:drop-shadow(3px 3px 0 var(--accent))} }
