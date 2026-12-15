@@ -1,7 +1,7 @@
 const {chromium}=require('playwright-core');const fs=require('fs');
 // Pass 2 W2-1: same 72 screens as Pass 1 shots.js, but the output folder and port are arguments (audit/screens is Pass 1 evidence and stays untouched).
 // usage: NODE_PATH=/workspace/audit-tools/node_modules node audit/tools/w2-shots.js <outdir> <port>
-const path=require('path');const OUT=path.resolve(process.argv[2]||'.')+'/';fs.mkdirSync(OUT,{recursive:true});const BASE=`http://localhost:${process.argv[3]||'8790'}/`;
+const path=require('path');const OUT=path.resolve(process.argv[2]||'.')+'/';if(require.main===module)fs.mkdirSync(OUT,{recursive:true});const BASE=`http://localhost:${process.argv[3]||'8790'}/`;
 // STABLE=1: emulate prefers-reduced-motion (no confetti, no animation) so screens are deterministic; the default mode matches Pass 1 but 06-check-pass (confetti) and a few timers are noisy.
 const STABLE=process.env.STABLE==='1';
 const VPS=[[375,812],[768,1024],[1024,768],[1440,900]];

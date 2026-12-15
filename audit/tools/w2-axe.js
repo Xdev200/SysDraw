@@ -4,7 +4,7 @@
 // Output: <outdir>/axe-contrast.json (per screen: violations with selector, fg, bg, ratio; incomplete count) and a console summary.
 const {chromium}=require('playwright-core');const fs=require('fs'),path=require('path');
 const {SCREENS}=require('./w2-shots.js');
-const OUT=path.resolve(process.argv[2]||'.');fs.mkdirSync(OUT,{recursive:true});const BASE=`http://localhost:${process.argv[3]||'8790'}/`;
+const OUT=path.resolve(process.argv[2]||'.');if(require.main===module)fs.mkdirSync(OUT,{recursive:true});const BASE=`http://localhost:${process.argv[3]||'8790'}/`;
 const axeSrc=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');const sl=ms=>new Promise(r=>setTimeout(r,ms));
 const app=async(p,keepTour)=>{await p.goto(BASE+'?app=1');await sl(700);if(!keepTour)await p.evaluate(()=>Onboarding.active&&Onboarding.finish(true))};
 const B1=p=>p.evaluate(()=>{SysDraw.openScenario('b1');build([['client',40,180],['server',300,180],['sql',560,180]],[[1,2],[2,3]])});
@@ -42,8 +42,8 @@ const ESTIMATE=function(sel){
   const r=ratio(fg,bg);return{ratio:+r.toFixed(2),need:large?3:4.5,img,opacity:+op.toFixed(2),text:(el.textContent||'').trim().slice(0,30)}
 };
 const WIDTHS=[[1440,900],[768,1024],[375,812]];
-(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});const rows={};let total=0,inc=0,lowTotal=0;const lines=[];
-const ALL={...SCREENS,...EXTRA};
+const ALL={...SCREENS,...EXTRA};module.exports={ALL,EXTRA,WIDTHS};
+if(require.main===module)(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});const rows={};let total=0,inc=0,lowTotal=0;const lines=[];
 for(const [name,fn] of Object.entries(ALL))for(const [w,h] of WIDTHS){const key=`${name}-${w}`;
  const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce'});const p=await ctx.newPage();
  try{await fn(p);await sl(1000);if(process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await p.screenshot({path:path.join(process.env.SHOTS,key+'.png')})}await p.addScriptTag({content:axeSrc});
