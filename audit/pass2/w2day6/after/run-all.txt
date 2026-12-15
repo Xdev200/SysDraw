@@ -1,0 +1,1093 @@
+
+## slice1.js
+PASS reading panel is on the left, palette on the right
+PASS palette drag → canvas x3
+PASS drag moves node
+PASS dragging a node does NOT switch side panel to Inspect
+PASS plain click on node opens Inspect
+PASS port → node connect x2
+PASS Esc cancels an in-progress connection
+PASS edge selectable 5px off the line
+PASS Delete removes selected edge
+PASS select node + Backspace removes node and its edges
+PASS Inspect panel drops stale "Press Delete" text after delete
+PASS Delete ignored while a modal is open
+PASS drag background pans
+PASS drop lands under cursor after pan
+PASS connect after pan
+PASS right-drag does not move node
+PASS 💡 Hint shows a toast
+PASS toast sits in the canvas gutter, clear of both panels
+PASS 💡 Hint persists in the Scenario panel after the toast fades
+PASS second 💡 Hint reveals a different failing check (2)
+PASS revealed hints survive a re-Check
+PASS Export PNG downloads a file sysdraw-design.png
+PASS no console/page errors 
+
+## slice10.js
+PASS 1440px layout: side left (340), palette right (232), canvas 868px, no page overflow
+PASS 1440px: 25 cards, no row overflow, all inside their row and the modal inside the viewport
+PASS 1440px: the last Intermediate card (8th) is visible and hit-testable without scrolling sideways
+PASS 1280px layout: side left (340), palette right (232), canvas 708px, no page overflow
+PASS 1280px: 25 cards, no row overflow, all inside their row and the modal inside the viewport
+PASS 1280px: the last Intermediate card (8th) is visible and hit-testable without scrolling sideways
+PASS 1280px: long rows wrap onto a second line
+PASS 1024px layout: side left (300), palette right (200), canvas 524px, no page overflow
+PASS 1024px: 25 cards, no row overflow, all inside their row and the modal inside the viewport
+PASS 1024px: the last Intermediate card (8th) is visible and hit-testable without scrolling sideways
+PASS 1024px: long rows wrap onto a second line
+PASS 901px layout: side left (300), palette right (200), canvas 401px, no page overflow
+PASS 901px: 25 cards, no row overflow, all inside their row and the modal inside the viewport
+PASS 901px: the last Intermediate card (8th) is visible and hit-testable without scrolling sideways
+PASS 901px: long rows wrap onto a second line
+PASS 900px layout: canvas full width (side panel and palette are drawers since W1-4), canvas 900px, no page overflow
+PASS 900px: 25 cards, no row overflow, all inside their row and the modal inside the viewport
+PASS 900px: the last Intermediate card (8th) is visible and hit-testable without scrolling sideways
+PASS 900px: long rows wrap onto a second line
+PASS 820px layout: canvas full width (side panel and palette are drawers since W1-4), canvas 820px, no page overflow
+PASS 820px: 25 cards, no row overflow, all inside their row and the modal inside the viewport
+PASS 820px: the last Intermediate card (8th) is visible and hit-testable without scrolling sideways
+PASS 820px: long rows wrap onto a second line
+PASS 768px layout: canvas full width (side panel and palette are drawers since W1-4), canvas 768px, no page overflow
+PASS 768px: 25 cards, no row overflow, all inside their row and the modal inside the viewport
+PASS 768px: the last Intermediate card (8th) is visible and hit-testable without scrolling sideways
+PASS 768px: long rows wrap onto a second line
+PASS no console errors 
+
+## slice11.js
+PASS default track is Backend with 19 palette items
+PASS 65 backend + 150 frontend concepts loaded
+PASS switching to Frontend shows 30 grouped blocks (9 categories)
+PASS frontend campaign has 15 live scenarios
+PASS track selection persists after reload
+PASS Learn lists modules in roadmap order with no third-party credit
+PASS Learn search for "debounc" finds Debouncing: Debouncing
+PASS clicking a Learn result opens the concept card
+PASS topic opens the full-screen reader
+PASS fb1 placed 5/5 blocks by mouse
+PASS fb1 mouse-solved at 3★ (got 3)
+PASS fb4 placed 4/4 blocks by mouse
+PASS fb4 mouse-solved at 3★ (got 3)
+PASS fb5 placed 5/5 blocks by mouse
+PASS fb5 mouse-solved at 3★ (got 3)
+PASS XP and stars are shared across tracks (frontend + backend)
+PASS frontend badges (Graduate, Live Wire, Showtime) are visible
+PASS no console/page errors 
+
+## slice12.js
+PASS frontend Learn shows 10 module tiles, hero art and a sticky search {"tiles":10,"hero":true,"sticky":"sticky","first":"Week 1"}
+PASS clicking a tile expands it to its 15-topic list
+PASS topic opens the full-screen reader
+PASS topic row opens the reading-panel card with module chip and position {"tab":"inspect","t":"DOM & CSSOM","pos":"2 / 15","paper":true,"chip":"Week 1 · Browser & UI Architecture","open":false}
+PASS Next goes to topic 3 of the module: JavaScript Runtime 3 / 15
+PASS Previous returns to topic 2
+PASS first topic has Next but no Previous
+PASS Back to guide reopens the same module with viewed topics ticked 3
+PASS viewed topics persist in localStorage under the app namespace
+PASS tile shows module progress (3 read)
+PASS backend Learn groups all 65 concepts into 6 category tiles foundations,networking,data-storage,scaling-reliability,distributed-systems,architecture-patterns
+PASS backend concept card shows its category chip and Next
+PASS backend search finds sharding and keeps focus in the search box
+PASS Learn modal fits without horizontal scroll at 1024px
+PASS Learn modal fits without horizontal scroll at 768px
+PASS no console/page errors 
+
+## slice13.js
+PASS pilot stories load on file:// and map to real concepts
+PASS every story maps to a real concept with 250-400 words, a mapping, a valid check and a real teaser target
+PASS every pilot has 250-400 words, a mapping, a valid quick check and a real teaser target
+PASS clicking a topic opens the full-screen reader on the Story tab (no choice saved yet), side panel in sync {"on":true,"modal":false,"mode":"story","tab":"story","hook":true,"map":6,"side":"Load Balancer"}
+PASS story shows read time, progress bar, takeaway and teaser
+PASS progress bar fills as you scroll to the end
+PASS quick check reveals the right answer and the why
+PASS switching to Standard shows the definition and saves the choice
+PASS Esc closes the reader
+PASS saved Standard preference survives a reload
+PASS Story preference persists and opens the next pilot as a story
+PASS teaser button opens the next story (CDN to Sharding)
+PASS topic without a story opens Standard and marks the Story tab "soon"
+PASS Story tab shows the mini-analogy with a "Full story coming soon" note
+PASS "Standard padho" goes back to the definition
+PASS Arrow keys move to next/previous topic in the module 7 / 15 then 8 / 15
+PASS Next button moves within the module
+PASS Back to guide closes the reader and opens the topic module
+PASS reading panel "Full screen" button opens the reader
+PASS keys inside the reader never edit the canvas
+PASS no horizontal scroll in the reader at 768px (fsd-04-07)
+PASS no horizontal scroll in the reader at 768px (load-balancer)
+PASS no console/page errors 
+
+## slice14.js
+PASS quick-check answers are spread across A/B/C {"A":67,"B":67,"C":66}
+PASS reader options are labelled A. B. C. ["A.","B.","C."]
+PASS wrong pick names the right letter, matching the option label: ❌ Nahi, sahi jawab A hai. Health check se load balancer jaan
+PASS all 150 frontend cards have When to use plus labelled Pro and Con
+PASS frontend related lists are curated (2-5, never self)
+PASS every related id resolves and lists are at most 5
+PASS duplicate topic shows its angle box and a link to the canonical card
+PASS canonical card opens and links back to the angle card
+PASS no console/page errors 
+
+## slice15.js
+PASS v3 stories present: 200 of 200
+PASS frame line shows only the Problem (no Idea)
+PASS beats labelled Symptom, Measure, Cause, Analogy / Idea, Fix, Trade-off in order ["symptom","measure","cause","analogy / idea","fix","trade-off"]
+PASS Pause box asks a question and hides Cause onward
+PASS "Fix dikhao" reveals Cause, Analogy, Fix and Trade-off
+PASS scoreboard table shows 2 before/after rows
+PASS before/after diagram renders as SVG (16 boxes)
+PASS answering shows a why-not line for both wrong options ["B kyun nahi: H","C kyun nahi: B"]
+PASS every v3 story keeps whyNot aligned with the shuffled options
+PASS every topic without a story has a mini-analogy (0 without a story, 0 minis)
+PASS mini-analogy: 3 lines plus "Full story coming soon" {"lines":3,"soon":true,"old":false}
+PASS Standard view shows the runnable debounce snippet, same code as the ebook, within 60 columns
+PASS app ships all 15 snippets, including JWT verify, optimistic rollback, cache-first and virtual list
+PASS JWT snippet (60 columns) shows in the reader without horizontal scroll
+PASS JWT snippet fits a 390px phone without horizontal scroll
+PASS no horizontal scroll for a v3 story at 768px
+PASS no console/page errors 
+
+## slice16.js
+PASS all 200 stories are format v3
+PASS DOM order is Problem, hook, Symptom, Measure, Pause, Cause, Analogy, Fix, Trade-off, scoreboard in every story 
+PASS Cause onward (incl. Kya seekha, takeaway, quick check) is hidden until "Fix dikhao" in every story 
+PASS top frame shows only the Problem in every story 
+PASS topic name never visible above the Pause 
+PASS "Fix dikhao" reveals Cause → Analogy / Idea → Fix → Trade-off in every story 
+PASS beat labels use six distinct colours rgb(31, 26, 23) rgb(62, 92, 99) rgb(122, 59, 82) rgb(138, 106, 18) rgb(36, 97, 61) rgb(168, 67, 31)
+PASS no console/page errors 
+
+## slice17.js
+PASS GET / shows the landing page
+PASS workspace header is hidden under the landing overlay
+PASS animated canvas has architecture nodes
+PASS request packets are present on the canvas
+PASS edges are drawn on the canvas
+PASS scenario stat matches live globals (39)
+PASS component stat matches live globals (49)
+PASS story stat matches live globals (200)
+PASS Problem: Bottleneck toggle sets the demo state
+PASS problem state shows failed checks (SPOF / latency)
+PASS Wired Fix: Scaled turns the checks green
+PASS problem chip dismisses the landing page
+PASS chip opens Classic: URL Shortener on the canvas (BACKEND Classic: URL Shortener)
+PASS workspace header and palette are visible
+PASS clicking the SysDraw logo returns to the landing page
+PASS Start Designing opens the canvas
+PASS Read Hinglish Stories opens the reader
+PASS closing the reader returns to the landing page
+PASS backend guide card counts match guideGroups (6 parts · 65 concepts)
+PASS frontend guide card counts match guideGroups (10 modules · 150 topics)
+PASS Learn Backend System Design opens the backend study guide
+PASS guide opens over the landing page (not the #show= test route)
+PASS closing the backend guide returns to the landing page
+PASS Learn Frontend System Design opens the frontend study guide
+PASS closing the frontend guide with ✕ returns to the landing page
+PASS no console/page errors 
+PASS file:// index.html shows the landing page
+PASS no JS errors on file:// landing
+PASS ?app=1 skips the landing page and boots the workspace
+PASS no console/page errors on ?app=1 
+PASS #learn=frontend opens the frontend guide on the landing page (📚 Learn Frontend System Design)
+PASS #learn= does not trigger #show= nofx/test namespace
+PASS no console/page errors on #learn=frontend 
+
+## slice18.js
+PASS 39 scenarios (24 backend + 15 frontend)
+PASS kitchen sink gets ≤1★ on all 39 scenarios []
+PASS kitchen sink fails both sanity rules everywhere
+PASS b1 Client → Server gets 0★, capped by "Uses SQL DB" {"stars":0,"capped":"Uses SQL DB"}
+PASS all 39 reference solutions grade 3★ []
+PASS every scenario has an allow-list covering required + reference solution 
+PASS b2 + Monitoring + DNS still 3★ (always-related components) {"stars":3,"capped":null,"hints":[]}
+PASS b2 with a Mobile App instead of a Client still 3★ {"stars":3,"capped":null,"hints":[]}
+PASS b2 + unrelated Queue capped at 1★, hint names the queue {"stars":1,"capped":"Only components this brief needs","hints":["Not needed here: Message Queue / Log. Remove it."]}
+PASS b2 + SQL → Server arrow capped at 1★, hint names the arrow {"stars":1,"capped":"Arrows point downstream (caller → callee)","hints":["Reverse: SQL DB → Web/App Server."]}
+PASS b2 + Server → Client arrow capped at 1★ {"stars":1,"capped":"Arrows point downstream (caller → callee)","hints":["Reverse: Web/App Server → Client/Browser."]}
+PASS fb1 with State Store → Browser arrows (in-browser) still 3★ {"stars":3,"capped":null,"hints":[]}
+PASS results explain the cap: 9 of 11 checks pass. Capped at 0★ until “Uses SQL DB” passes.
+PASS saved b2 design with a Queue loads (6 nodes), grades 1★, stored best stays 3★ {"ok":true,"n":6,"stars":1,"best":3}
+PASS no errors 
+
+## slice19.js
+PASS legacy profile loads unchanged: xp, best, custom {"xp":385,"best":{"b1":{"stars":3,"xp":155},"b2":{"stars":3,"xp":155}}}
+PASS legacy saved designs b2 and b3 open exactly as stored
+PASS legacy viewed topics and track preserved
+PASS legacy data migrated 0 → 1: schema stamped {"from":0,"to":1}
+PASS migration did not rewrite the stored profile (byte-identical)
+PASS pre-migration backups written: sysdraw.backup.0.design.b2,sysdraw.backup.0.design.b3,sysdraw.backup.0.onboarded,sysdraw.backup.0.profile.v1,sysdraw.backup.0.seen,sysdraw.backup.0.track,sysdraw.backup.0.viewed
+PASS valid legacy data was not quarantined
+PASS every legacy key still holds its original text
+PASS solving b3 on a legacy profile adds XP and keeps b1/b2
+PASS second boot: no migration, backup untouched
+PASS corrupt profile/designs/viewed/track: app boots with defaults {"xp":0,"best":0,"viewed":0,"b2":0,"b1":0,"track":"backend","errors":0}
+PASS no page errors on corrupt storage 
+PASS corrupt originals quarantined verbatim (nothing deleted) {"p":{"at":"2026-12-15T10:32:43.267Z","why":"unparseable","raw":"{not json"},"d":{"at":"2026-12-15T10:32:43.598Z","why":"unparseable","raw":"[[["},"d1":{"at":"2
+PASS original corrupt design key is left in place
+PASS after recovery the app saves normally and the corrupt copy survives the overwrite
+PASS wrong-typed profile fields fall back, valid ones and unknown keys are kept {"xp":0,"streak":7,"best":["b2"],"custom":["x"]}
+PASS design keeps drawable nodes (unknown type kept), drops dangling edges {"nodes":[{"id":1,"t":"client","x":10,"y":10},{"id":3,"t":"oldType","x":5,"y":5}],"edges":[{"a":1,"b":3}]}
+PASS lossy repairs quarantine the raw payload: sysdraw.corrupt.profile.v1.0,sysdraw.corrupt.design.b1.0
+PASS blocked/full storage: app boots, Check works in memory, Save says "Not saved", no errors {"stars":3,"xp":230,"toast":"🏆 Perfect design!\n⭐⭐⭐ +230 XP\n⚠ Not saved\nThis browser blocked or filled its storage. Use File → Export JSON to keep a copy."}
+PASS migration hook: steps run in order, a failing step stops the chain at its last good version, data and backup intact {"res":{"from":1,"to":2,"error":"boom"},"log":["1→2","2→3"],"schema":"2","demo":"yes","bk":true,"same":true}
+PASS data from a newer schema is left alone {"res":{"from":7,"to":7,"newer":true},"schema":"7","keys":0}
+PASS no errors 
+
+## slice2.js
+PASS Go Pro button hidden
+PASS File menu has no locks: ⌨ Keyboard help / 💾 Save / 📂 Load / 🎓 Show tutorial / ↺ Reset scenario / 🗑 Clear canvas / ⬆ Import JSON / ⬇ Export JSON / 🖼 Export PNG / ✏️ Custom scenario
+PASS campaign map has no Pro/💎 markers
+PASS no .pro cards
+PASS pricing modal never opens
+PASS license activation disabled
+PASS no money-back / demo key in DOM
+PASS deleted 2 sync Server→Worker edges by mouse
+PASS i1 incident solved with mouse, stars=3 [{"a":1,"b":2},{"a":2,"b":3},{"a":2,"b":4},{"a":3,"b":6},{"a":4,"b":6},{"a":3,"b":7},{"a":4,"b":7},{"a":7,"b":5}]
+PASS model answer shown free on Intermediate
+PASS no errors 
+
+## slice20.js
+PASS profile with b1 solved reopens on b2
+PASS status says "Saving…" while the write is pending
+PASS status says "✓ Draft saved" after the debounce
+PASS draft.b2 holds the canvas in a versioned envelope
+PASS reload restores 3 components and 2 connections exactly
+PASS …on the same scenario
+PASS dragging a node is autosaved too
+PASS 6 rapid edits produce 1 write (debounced) — writes: 1
+PASS switching scenario inside the debounce window still saves the old one to its own slot
+PASS b1 has its own draft (1 component), b2 untouched
+PASS reopening b2 restores its draft, not b1's
+PASS reopening b1 restores b1
+PASS reload inside the debounce window loses nothing (pagehide flush)
+PASS autosaved draft (newest) wins over the explicit save on reload
+PASS 📂 Load still restores the explicit save
+PASS design.b1 (explicit save) was never overwritten by autosave
+PASS incident i1: an edited starting design restores (7 → 6 edges)
+PASS Reset restores the start and removes the draft
+PASS …and nothing re-creates it
+PASS free build sandbox restores its own draft
+PASS write failure shows "⚠ Not saved" and the canvas keeps working
+PASS no errors 
+
+## slice21.js
+PASS Undo and Redo buttons exist with accessible names {"u":"Undo (nothing to undo), Ctrl+Z","r":"Redo (nothing to redo), Ctrl+Shift+Z","role":"toolbar"}
+PASS both disabled on a fresh scenario, label says nothing to undo
+PASS built 3 components, 2 connections; Undo enabled
+PASS Undo button removes the last connection; Redo enabled
+PASS two more undos remove the SQL DB and the other connection → 2n0e
+PASS Redo button re-adds the SQL DB and a connection
+PASS Ctrl+Z undoes
+PASS Ctrl+Shift+Z redoes
+PASS Ctrl+Y redoes
+PASS Cmd+Z (Meta) undoes
+PASS Cmd+Shift+Z redoes
+PASS a new edit after undo clears Redo
+PASS moved a node
+PASS Ctrl+Z puts a dragged node back exactly
+PASS Delete of a node is undone (3n0e → 4n0e)
+PASS node ids stay unique after undo → new node 1,2,3,4
+PASS Ctrl+Z does nothing while a dialog is open
+PASS Clear opens a confirm dialog (alertdialog, labelled, Cancel focused) {"on":true,"role":"alertdialog","title":"Clear the canvas?","focus":"cfCancel","body":"This removes 4 components and 0 connections. You can undo it with Ctrl+Z. A design you saved with File → Save is 
+PASS dialog says what will be removed and that it can be undone
+PASS Cancel keeps the whole design
+PASS Escape cancels too
+PASS …and the autosaved draft still has every component
+PASS Confirm clears the canvas
+PASS Ctrl+Z after Clear brings the whole design back
+PASS Clear on an empty canvas asks nothing
+PASS Reset opens a confirm that mentions the saved copy
+PASS Cancel keeps canvas, saved design and draft
+PASS Confirm resets b1 to its start and drops saved design + draft
+PASS the discarded saved design is kept as backup.reset.design.b1
+PASS Ctrl+Z after Reset restores the canvas
+PASS Reset on an untouched incident asks nothing and keeps the start design
+PASS Reset on an edited incident asks first
+PASS …and restores its starting design
+PASS opening a scenario starts a fresh history
+PASS history is capped at 100 steps
+PASS 100 undos reach the oldest kept state (30 components)
+PASS undo/redo results are autosaved
+PASS no errors 
+
+## slice22.js
+PASS replica dropped on the canvas with the mouse
+PASS Server → Replica drawn
+PASS Server → Replica alone fails "Database has a replica / failover copy"
+PASS A3: hint names DB → Replica and the sync / semi-sync trade-off: A single DB is a single point of failure. Connect the primary to a replica (DB → Replica) so you have a second copy. For failover, use a synchronous or semi-sync standby: an async replica can lose the most recent writes.
+PASS DB → Replica passes the check
+PASS removing the Server → Replica arrow keeps the check passing
+PASS i5 reference design with DB → Replica still earns 3 stars
+PASS A1: a1 model credits the atomic stock decrement, not the queue, for preventing overselling
+PASS A4: palette says "Message Queue / Log"
+PASS A4: node label shows the full name and stays inside the node {"text":"Message Queue / Log","fits":true,"w":74,"box":180}
+PASS A4: Inspect panel title uses the new name
+PASS no leftover "(Kafka)" label in the page
+PASS no console/page errors 
+
+## slice23.js
+PASS 0★ (capped): 9 of 11 checks pass. Capped at 0★ until “Uses SQL DB” passes.
+PASS no toast on a 0★ Check (the Scenario panel carries the result)
+PASS 2★ score line is honest: 9 of 11 checks pass. Fix the rest for 3★.
+PASS one result toast + one merged achievements toast: 2
+PASS partial toast says "still failing": ["🏅 3 achievements unlocked | 🚀 Hello World: Solve your first scenario | 🧠 No Training Wheels: Solve a scenario without hints | 📅 Daily Driver: Complete a daily challenge","2★ earned | 2 checks still failing. +172 XP"]
+PASS no "Scenario solved" wording at partial credit
+PASS achievements merged into one toast
+PASS never more than 2 toasts at once (max seen 2)
+PASS panel never says "Solved!" below 3 stars
+PASS repeat Check: "No new XP. Beat your best score to earn more." ["2★ earned | 2 checks still failing. No new XP. Beat your best score to earn more."]
+PASS 3★ score line: All 11 checks pass.
+PASS 3★ toast is "Perfect design!": ["⭐ Achievement unlocked | Perfectionist | Earn 3 stars on a scenario","🏆 Perfect design! | ⭐⭐⭐ +58 XP"]
+PASS confetti fires at 3★
+PASS no confetti below 3★
+PASS 0★ line gives a target: Pass 3 more checks to earn your first star.
+PASS loose nodes earn 1★ (8 of 11 checks pass. Fix the rest for 3★.)
+PASS 1★ toast contains "still failing": ["1★ earned | 3 checks still failing. No new XP. Beat your best score to earn more."]
+PASS toast() keeps at most 2 on screen
+PASS the newest two stay
+PASS no console/page errors 
+
+## slice24.js
+PASS 1440×900: Requirements heading top is 353 px (<600)
+PASS before the first Check the panel lists all 11 graded checks as ☐
+PASS the rows are the graded rule labels, in grading order
+PASS no stars or Reveal buttons before the first Check
+PASS order: Requirements → checklist → Learn first → Targets {"req":3,"learn":6,"chk":4,"tgt":7}
+PASS Learn first is collapsed on a fresh profile
+PASS clicking the summary opens it
+PASS stays open after the panel re-renders
+PASS open state remembered after reload, on another scenario
+PASS closing it is remembered too
+PASS the client's original bullets are still there, collapsed (3)
+PASS 💡 Hint before Check shows the hint inside its checklist row
+PASS after Check each row is ✅ or ❌ {"n":11,"ok":9,"fail":2,"res":true,"resBeforeList":4,"todo":0,"expOk":9,"btn":2,"revealed":0}
+PASS stars and score sit directly above the list
+PASS every failing row without a revealed hint offers "Reveal hint"
+PASS Reveal hint on a ❌ row reveals that row
+PASS no stale note right after a Check
+PASS editing after a Check shows "Edited since your last Check"
+PASS no re-render on edit (scroll position kept)
+PASS Check again clears the stale note
+PASS free build still shows the Review list
+PASS rows carry a screen-reader state word
+PASS no console/page errors 
+
+## slice25.js
+PASS empty b1 canvas shows .empty-state with an "Add Client" button {"txt":"Your canvas is empty. Drag a part from the palette, or start with one click. |  | Add Client","inCanvas":true,"btn":"Add Client"}
+PASS the tip pill stays hidden while the card is showing
+PASS dragging a part onto the card places it and hides the card
+PASS undo back to an empty canvas brings the card back
+PASS clicking "Add Client" places a Client and the card disappears
+PASS the placed node is fully inside the visible canvas
+PASS tip pill A (connect instruction) shows once a node exists: "Drag a part onto the canvas, then drag from its orange dot to another part to connect them."
+PASS still tip A with two unconnected nodes
+PASS after the first connection the pill switches to the Delete / pan tips
+PASS the tips hide by themselves after 8 s (ui.tipDone=1)
+PASS after that the pill never comes back (even with no connections)
+PASS still hidden after a reload
+PASS Clear canvas brings the card back
+PASS the card is hidden while the tutorial runs
+PASS skipping the tutorial on an empty canvas shows the card
+PASS a saved design with arrows opens with no card and no tip pill
+PASS frontend track: button says "Add Browser" {"txt":"Your canvas is empty. Drag a part from the palette, or start with one click. |  | Add Browser","inCanvas":true,"btn":"Add Browser"}
+PASS it places the track's first part (browser-client)
+PASS 768px: the empty card is shown inside the canvas with its button
+PASS 768px: the Add button is on screen
+PASS 375px: the empty card is shown inside the canvas with its button
+PASS 375px: the Add button is on screen
+PASS no console/page errors 
+
+## slice26.js
+PASS 375×812: #wrap is 375 px wide (≥343), no horizontal overflow (viewport 375, doc 375)
+PASS 375×812: canvas is 600 px tall
+PASS toolbar (Undo, Redo, Panel, Parts) and Check design are on screen
+PASS both drawers start closed (visibility hidden, out of the tab order)
+PASS slice25 re-check: the empty-state card and its Add Client button are inside the canvas and on screen at 375
+PASS tapping Add Client places a Client and hides the card
+PASS the placed node is fully on screen (75,478)
+PASS Parts opens the palette drawer (aria-expanded=true)
+PASS drawer fits the screen and leaves a strip of canvas (315 px)
+PASS scrim dims the canvas
+PASS tapping the scrim closes the drawer
+PASS Escape closes it
+PASS ✕ Close closes it
+PASS focus returns to the Parts button
+PASS tapping a part adds it and closes the drawer
+PASS four tapped parts do not overlap each other
+PASS every tapped part, including the last, is on screen horizontally and the last is panned into view
+PASS Panel opens the brief and checklist drawer
+PASS Check design opens the Panel drawer with the stars and score line in view
+PASS the drawer header and tabs stay put while the result scrolls inside the panel
+PASS after Check the stars and score line are scrolled into view and not covered by a toast
+PASS toasts fit the 375 px screen (2)
+PASS tapping a toast dismisses it on a phone
+PASS opening a scenario (campaign / daily / Next) opens the brief drawer
+PASS opening with {quiet:true} (page load, track switch) leaves the canvas clear
+PASS mobile tour starts with "Add a component"
+PASS coach card is on screen and the ring surrounds the 🧩 Parts button
+PASS tour wording is for touch (tap Parts, tap a component)
+PASS with Parts open the ring moves to the first part [{"l":69,"t":273,"r":369,"b":335,"w":300,"h":62},{"l":73,"t":277,"r":365,"b":331,"w":292,"h":54}]
+PASS tapping a part adds it, closes the drawer and advances the tour to step 2
+PASS step 2 coach is on screen, anchored to a visible node
+PASS 768×900: #wrap is 768 px wide (≥700)
+PASS 768: drawers closed, toggles on screen
+PASS 768: Parts drawer opens (≤340 px wide)
+PASS 901 px: unchanged three-column layout, no drawer buttons (canvas 401 px)
+PASS 1024 px: unchanged three-column layout, no drawer buttons (canvas 524 px)
+PASS 1440 px: unchanged three-column layout, no drawer buttons (canvas 868 px)
+PASS desktop: tapping a palette item still opens Inspect and adds nothing
+PASS growing past 900 px closes an open drawer
+PASS no console/page errors 
+
+## slice27.js
+PASS two parts placed by tapping (Add Client, Parts → Web/App Server)
+PASS touch-action is none on #wrap and #cv
+PASS port touch target is ≥44 px across on a coarse pointer (r=22px)
+PASS touch drag from a port onto another node creates 1 edge
+PASS no pending line or armed state is left behind
+PASS tapping a port arms it: node highlighted and "Tap another part to connect" shown
+PASS arming creates no edge yet
+PASS tapping a second node completes the connection and disarms
+PASS direction is port-node → target
+PASS repeating the same connection does not add a duplicate
+PASS armed (second node)
+PASS tapping the same port again disarms
+PASS tapping empty canvas disarms
+PASS Escape disarms
+PASS tap port, then tap another node's port also connects (target is that node)
+PASS finger drag moves the node by the drag distance (40,60)
+PASS a 3 px finger wobble is a tap: node does not move, Inspect opens
+PASS a horizontal swipe on the canvas pans it by the swipe distance (-280)
+PASS the swipe does not navigate the page (no back-swipe, no page scroll)
+PASS swipe starting at the screen edge (2 → 300) does not navigate
+PASS swipe starting at the screen edge (373 → 70) does not navigate
+PASS touchcancel mid-link: no edge, no pending line
+PASS the next gesture works after a cancel
+PASS tapping 8 px off an edge selects it (wider touch hit area) {"mid":{"x":304.5,"y":437},"hitEl":"ehit"}
+PASS Check design by touch opens the Panel drawer
+PASS mouse: drag port → node still creates 1 edge
+PASS mouse: a plain click on a port arms it too
+PASS mouse: then a click on a node connects (server → client)
+PASS mouse: port hit radius stays 14
+PASS no console/page errors 
+
+## slice28.js
+PASS palette parts are real <button>s
+PASS palette is one tab stop (roving tabindex)
+PASS Tab reaches the palette
+PASS ArrowDown moves to the next part
+PASS End jumps to the last part
+PASS Home jumps to the first part
+PASS the roving tab stop follows focus
+PASS Enter on a palette part adds it to an empty canvas
+PASS focus moves to the new part
+PASS a part is role=button with a name that includes its connection counts
+PASS the first part lands in the middle of the canvas
+PASS adding is announced in #sr: "Client/Browser added. 1 part on the canvas."
+PASS the next part is placed beside the focused one, not on top of it
+PASS three parts, none overlapping
+PASS parts are one tab stop (roving tabindex)
+PASS Shift+Tab from the palette lands on the canvas parts
+PASS arrow keys move focus to a neighbouring part
+PASS Shift+arrows nudge the part 10 px each press
+PASS focus survives the redraw after a nudge
+PASS each nudge is one undo step
+PASS Ctrl+Z puts the part back
+PASS C starts connect mode: the part is highlighted and the prompt is shown
+PASS the prompt is announced in #sr
+PASS focus stays on the source part
+PASS Escape cancels connect mode and adds nothing
+PASS cancel is announced and focus stays put
+PASS arrows move the target choice while connecting
+PASS Enter on the target connects source → target
+PASS the connection is announced
+PASS the target part’s name now counts the new connection
+PASS Tab also steps through targets in connect mode
+PASS connecting twice is refused and announced (no duplicate edge)
+PASS Enter on the source part again leaves connect mode
+PASS a second connection (Web/App Server → SQL DB) the same way
+PASS Enter on a focused part opens Inspect with its Connections list
+PASS the list names each arrow: ["Sends to SQL DB✕","Receives from Client/Browser✕"]
+PASS every ✕ has an accessible name ("Remove connection A to B")
+PASS Enter on a ✕ removes that arrow and the list updates
+PASS removal is announced and focus stays inside the list
+PASS "Add connection" adds the chosen arrow (SQL DB)
+PASS the select lists only parts not already connected
+PASS Delete removes the focused part and its arrows
+PASS focus moves to the nearest remaining part (not lost to <body>)
+PASS removal and the new focus are announced: "SQL DB removed. Focus is on Web/App Server."
+PASS Ctrl+Z brings the part back
+PASS --- acceptance: keyboard-only build of b1 to 3★ ---
+PASS Ctrl+Enter runs Check: b1 reaches 3★
+PASS zero mouse or pointer events were fired during the whole keyboard session (count 0)
+PASS File → Keyboard help lists the keys
+PASS the canvas has a screen-reader description of the keys
+PASS 375 px: Enter in the Parts drawer adds the part, closes the drawer and focuses the part
+PASS mouse: dragging from the (now <button>) palette still adds parts
+PASS mouse: drag from a port still connects
+PASS mouse: clicking a palette part still opens Inspect (desktop)
+PASS no console/page errors 
+
+## slice29.js
+PASS Campaign: role=dialog, aria-modal=true
+PASS the dialog has an accessible name ("🗺 Campaign")
+PASS focus is inside the dialog on open
+PASS the ✕ has an accessible name
+PASS the app behind the dialog is inert
+PASS 40 Tab presses never reach the app behind the dialog
+PASS 40 Shift+Tab presses never reach the app behind the dialog
+PASS Escape closes it and un-inerts the app
+PASS focus returns to the button that opened it (btnMap)
+PASS Learn: dialog, named ("📚 Learn Backend System Design"), focus inside
+PASS activating ✕ closes it and returns focus to Learn
+PASS Profile: dialog, named ("👤 Your profile")
+PASS File menu opens from the keyboard
+PASS Clear canvas: alertdialog named "Clear the canvas?"
+PASS focus starts on Cancel (the safe choice)
+PASS after the confirm closes, focus is back on the File menu button (BUTTON.)
+PASS Reader: dialog, named, focus inside, app behind inert
+PASS closing the Reader un-inerts the app
+PASS #toasts is role=status, aria-live=polite
+PASS #sr is a role=status region outside the inert areas
+PASS an incomplete Check is announced with what is missing: "Check result: 0 of 3 stars. 9 of 11 checks pass. Capped at 0★ until “Uses SQL DB” passes. Not yet: Uses SQL DB; Durable database behind the servers."
+PASS a 3★ Check is announced: "Check result: 3 of 3 stars. All 11 checks pass."
+PASS a toast is inserted inside the live region
+PASS no console/page errors 
+
+## slice3.js
+PASS some tiers not live: {"live":["Beginner","Intermediate","Advanced"],"nLive":20,"nSoon":4,"soonIds":["e1","e2","e3","e4"]}
+PASS 4 non-live cards marked Coming soon (4)
+PASS star total counts only the 20 live scenarios
+PASS clicking a Coming-soon card only toasts
+PASS non-live scenarios not openable via API either
+PASS profile shows 23 badges; hidden: Grand Architect, Supporter
+PASS badge/level thresholds reachable with live content {"xp":5978,"stars":60,"inc":5,"tiers":true,"themes":true}
+PASS no errors 
+
+## slice30.js
+PASS 1440 px: no visible control is under 24 px (95 scanned)
+PASS 1440 px: header buttons and File-menu rows are ≥32 px tall
+PASS 1440 px: track switch buttons are ≥32 px (74.3×32, 76.6×32, 74.3×32, 76.6×32)
+PASS 1440 px: canvas toolbar buttons are ≥32 px (32, 32, 32, 32)
+PASS 1440 px: port hit area is ≥24 px (28 px)
+PASS 1440 px: the Connections ✕ buttons are ≥32 px (32×32, 32×32)
+PASS 768 px: no visible control is under 24 px (113 scanned)
+PASS 768 px: header buttons and File-menu rows are ≥32 px tall
+PASS 768 px: track switch buttons are ≥32 px (74.3×44, 76.6×44, 74.3×44, 76.6×44, 74.3×44, 76.6×44, 74.3×44, 76.6×44)
+PASS 768 px: canvas toolbar buttons are ≥32 px (44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44)
+PASS 768 px: port hit area is ≥24 px (44 px)
+PASS 768 px: drawer ✕ Close buttons are ≥32 px
+PASS 768 px: the Connections ✕ buttons are ≥32 px (32×44)
+PASS 375 px: no visible control is under 24 px (109 scanned)
+PASS 375 px: header buttons and File-menu rows are ≥32 px tall
+PASS 375 px: track switch buttons are ≥32 px (74.3×44, 76.6×44, 74.3×44, 76.6×44, 74.3×44, 76.6×44, 74.3×44, 76.6×44)
+PASS 375 px: canvas toolbar buttons are ≥32 px (44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44)
+PASS 375 px: port hit area is ≥24 px (44 px)
+PASS 375 px: drawer ✕ Close buttons are ≥32 px
+PASS 375 px: the Connections ✕ buttons are ≥32 px (32×44)
+PASS tutorial buttons are ≥24 px (BUTTON Skip tour 33.5, .pri Next → 33.5)
+PASS the profile chip is a focusable button
+PASS Enter on the profile chip opens the profile dialog
+PASS focus returns to the profile chip
+PASS no console/page errors 
+
+## slice31.js
+PASS both runs solve b1 to 3★
+PASS control (no preference): #confetti is shown on a 3★ solve, so the probe can see it
+PASS reduced motion: #confetti never displays on a 3★ solve
+PASS control: the tour ring pulses forever without the preference (1 infinite animation, ring)
+PASS reduced motion: the tour ring is still shown but does not animate (infinite animations: 0)
+PASS reduced motion: toasts appear without the slide-in (none,none vs tin,tin)
+PASS reduced motion: button transitions are off (0s vs 0.12s, 0.12s, 0.12s)
+PASS reduced motion: the XP-gain pop does not animate
+PASS reduced motion: document.getAnimations() is empty during the solve (0)
+PASS reduced motion: the phone drawer opens without sliding (0s vs 0.2s, 0s)
+PASS no console/page errors
+
+## slice32.js
+PASS ?app=1 does not request stories.js or snippets.js
+PASS the small story index is the only story file requested
+PASS no story data is in memory yet
+PASS every script tag in index.html is deferred
+PASS the app boots normally with deferred scripts
+PASS the "Full screen · ☕" mark still shows (from the index)
+PASS browsing Learn still requests no story text
+PASS opening the reader requests stories.js and snippets.js once each
+PASS the reader opens on the story (607 words) with focus inside
+PASS a second open does not fetch again
+PASS no CSP violations or page errors (script injection is same-origin)
+PASS the landing page does not request stories.js or snippets.js
+PASS the landing page still shows the story count (200) from the index
+PASS "Read Hinglish Stories" loads the stories, then opens the reader in story mode
+PASS a reader opened after a wait takes focus
+PASS Escape closes a lazily opened reader and releases the app
+PASS focus returns to the button that opened the lazily loaded reader
+PASS if stories.js cannot load the reader still opens, on the Standard tab (122 words)
+PASS a failed load throws no page error
+PASS no console/page errors in the launch page 
+
+## slice33.js
+PASS /js/app.js: Cache-Control is max-age=3600, stale-while-revalidate=86400
+PASS /css and /data carry the same header
+PASS the HTML document still revalidates (max-age=0, must-revalidate)
+PASS the security headers are still sent with them
+PASS first visit fetched the files (23)
+PASS repeat visit: 0 requests (no revalidation) for /js, /css, /data (got 0)
+PASS repeat visit: the HTML is revalidated with a 304
+PASS the app works from cache
+
+## slice34.js
+PASS /robots.txt: 200 text/plain with the Sitemap line
+PASS /sitemap.xml: 200 application/xml
+PASS /og.png: 200 image/png 1200×630 (72905 bytes)
+PASS robots.txt and sitemap.xml revalidate (no long cache)
+PASS /tests/e2e/lib.js is still excluded (404)
+PASS /audit/10-roadmap.md is still excluded (404)
+PASS /icons.png is still excluded (404)
+PASS /onboarding.png is still excluded (404)
+PASS /data/stories.json is still excluded (404)
+PASS /scripts/og.html is still excluded (404)
+PASS canonical and og:url are the canonical host
+PASS og:title, twitter:title and <title> agree; twitter:card is summary_large_image
+PASS og:image and twitter:image are the absolute og.png URL, with alt text
+PASS the og:image path resolves on this server
+PASS the app still boots with the new head tags
+
+## slice35.js
+PASS 23:59 IST on 5 Dec is still 2026-12-05
+PASS 00:01 IST on 6 Dec is 2026-12-06 (was 5 Dec until 05:30 IST)
+PASS 01:00 IST rolls the day
+PASS 23:59 IST on 6 Dec is still 2026-12-06
+PASS b1 solved at 23:50 IST
+PASS streak 1, lastDay = the local date
+PASS b2 solved at 00:10 IST the next local day
+PASS streak is 2 after the local midnight (UTC days would have kept it at 1)
+PASS a second solve on the same local day does not add a streak day
+PASS a missed local day still resets the streak (gap of 2 days)
+PASS New York at 01:00Z is the previous local day
+PASS a legacy lastDay one day ahead of the local date keeps the streak (4) instead of resetting it
+PASS a brand-new user: b1 is the only playable scenario, so the daily is b1
+PASS after b1 is solved and b2 unlocks the daily is not b1 (it is b2)
+PASS the daily is unsolved
+PASS b1 no longer wears the Daily badge
+PASS the daily scenario shows the "Daily +75 XP" badge
+PASS opening the daily does not change it (stable while it is the open scenario)
+PASS the day’s pick survives a reload
+PASS solving the daily gives the +75 XP bonus and records dailyDone (local date)
+PASS the daily stays the same after it is solved (until local midnight)
+PASS at local midnight the daily is picked again for the new day
+PASS no console/page errors 
+
+## slice36.js
+PASS the landing page records landing_view
+PASS Start Designing records app_open
+PASS app_open says it came from the landing page
+PASS dropping the first component records first_node
+PASS first_node is recorded once, not for every component
+PASS no first_connection before a wire exists
+PASS the first wire records first_connection
+PASS no first_check before Check is pressed
+PASS the funnel is in order: landing_view > app_open > first_node > first_connection > first_check > first_pass
+PASS first_pass carries only the scenario id and star count
+PASS a second check and another component add no first_* events
+PASS after a reload only app_open fires (direct open)
+PASS building and checking again after a reload records no first_* events
+PASS coming back the day after the last play records day2_return
+PASS day2_return is not repeated on the same day
+PASS no POST or beacon request with the default config 
+PASS the shipped config has no handler and no endpoint
+PASS a same-origin endpoint receives one JSON beacon per event
+PASS endpoint "https://evil.example/a" is refused
+PASS endpoint "//evil.example/a" is refused
+PASS endpoint "/\\evil.example" is refused
+PASS endpoint "http://localhost:1/a" is refused
+PASS endpoint "a/b" is refused
+PASS endpoint "" is refused
+PASS Do Not Track switches the beacon off
+PASS (endpoint restored)
+PASS a throwing handler cannot break the app
+PASS no CSP violations ([])
+PASS no console/page errors 
+
+## slice37.js
+PASS no selection: the Delete button is hidden
+PASS selecting a part on a phone shows the 🗑 Delete button on screen, ≥32 px tall
+PASS the button has an aria-label naming the part ("Delete Web/App Server")
+PASS the toolbar stays on one row with the Delete button showing (44 px tall), so it never covers the canvas
+PASS tapping Delete removes the part and its arrows
+PASS the button hides again once nothing is selected
+PASS Undo (tap) brings the part and both arrows back
+PASS selecting an arrow shows the button labelled for the arrow ("Delete the selected arrow")
+PASS tapping Delete removes only the selected arrow
+PASS Undo restores the arrow
+PASS Inspect shows a labelled Delete button for the selected part ("Delete SQL DB")
+PASS the old keyboard-only "Press Delete…" copy is replaced
+PASS tapping Inspect › Delete removes the part
+PASS Inspect drops the Delete button after the part is gone
+PASS Undo restores it
+PASS keyboard Delete still removes the selected part on desktop
+PASS no console/page errors 
+
+## slice38.js
+PASS 820 px portrait: canvas is 820 px wide (full width), no horizontal overflow
+PASS 820 px: Panel and Parts start as closed drawers
+PASS 820 px: Panel, Parts, Undo and Check are on screen
+PASS 820 px: Parts drawer opens (≤340 px)
+PASS tapping a part in the drawer adds it to the canvas
+PASS the new part is on screen
+PASS 900 px portrait: canvas is 900 px wide (full width), no horizontal overflow
+PASS 900 px: Panel and Parts start as closed drawers
+PASS 900 px: Panel, Parts, Undo and Check are on screen
+PASS 900 px: Parts drawer opens (≤340 px)
+PASS tapping a part in the drawer adds it to the canvas
+PASS the new part is on screen
+PASS 901 px: three-column layout kept (canvas 401 px), no overflow
+PASS 1024 px: three-column layout kept (canvas 524 px), no overflow
+PASS no console/page errors 
+
+## slice39.js
+PASS 375: tapping File opens the menu
+PASS 375: the whole menu is inside the viewport and every one of its 10 items can be tapped (off: none)
+PASS 375: items are ≥32 px tall (44)
+PASS 375: tapping Save saves and closes the menu
+PASS 375: tapping Load restores the saved design
+PASS 375: tapping Clear asks first
+PASS 375: confirming Clear empties the canvas
+PASS 768: tapping File opens the menu
+PASS 768: the whole menu is inside the viewport and every one of its 10 items can be tapped (off: none)
+PASS 768: items are ≥32 px tall (44)
+PASS 768: tapping Save saves and closes the menu
+PASS 768: tapping Load restores the saved design
+PASS 768: tapping Clear asks first
+PASS 768: confirming Clear empties the canvas
+PASS 820: tapping File opens the menu
+PASS 820: the whole menu is inside the viewport and every one of its 10 items can be tapped (off: none)
+PASS 820: items are ≥32 px tall (44)
+PASS 820: tapping Save saves and closes the menu
+PASS 820: tapping Load restores the saved design
+PASS 820: tapping Clear asks first
+PASS 820: confirming Clear empties the canvas
+PASS 812×375 landscape: the menu box is capped to the screen (items scroll inside it)
+PASS no console/page errors 
+
+## slice4.js
+PASS real progress saved under sysdraw.* {"xp":230,"stars":3,"key":true}
+PASS selftest passes in test namespace (SELFTEST PASS)
+PASS real profile + saved design intact after test routes {"xp":230,"b1":{"stars":3,"xp":155},"ns":"sysdraw.","design":true,"keys":["sysdraw.daily","sysdraw.ui.firstCheck","sysdraw-test.draft.i1","sysdraw-test.backup.0.profile.v1","sysdraw-test.backup.0.st.bad","sysdraw-test.ui.lastScenario","sysdraw-test.ui.tipDone","sysdraw-test.daily","sysdraw-test.draft.b2","sysdraw.design.b1","sysdraw.profile.v1","sysdraw.onboarded","sysdraw-test.backup.0.ui.tipDone","sysdraw.track","sysdraw-test.st.bad","sysdraw.draft.b1","sysdraw-test.backup.0.draft.b2","sysdraw.schema","sysdraw-test.ui.firstCheck","sysdraw.ui.view","sysdraw-test.corrupt.st.bad.0","sysdraw-test.backup.0.daily","sysdraw-test.schema","sysdraw-test.backup.0.ui.lastScenario","sysdraw.seen","sysdraw-test.ui.view","sysdraw.ui.lastScenario","sysdraw-test.backup.0.ui.firstCheck","sysdraw.ui.tipDone","sysdraw-test.profile.v1"]}
+PASS test data lived in sysdraw-test.*
+PASS no errors 
+
+## slice40.js
+PASS first-time visitor: the landing page is shown
+PASS first-time visitor: landing_view recorded
+PASS reload without entering the app: still the landing
+PASS Start Designing enters the app and remembers it (ui.view = app)
+PASS reload at / (no ?app=1): straight back in the app, no landing page
+PASS the autosaved design is restored (3 parts, 2 arrows)
+PASS funnel: a remembered return logs app_open from "return" and no landing_view (["app_open:return"])
+PASS the landing layer is hidden
+PASS clicking the SysDraw brand goes Home to the landing page
+PASS going Home is remembered (ui.view = home)
+PASS reload after going Home: the landing page stays
+PASS Start Designing from Home returns to the design
+PASS and the next reload goes straight back to the app again
+PASS a #learn=backend deep link still opens the landing with the guide
+PASS ?app=1 still opens the app directly (and counts as having entered)
+PASS no console/page errors 
+
+## slice41.js
+PASS baseline: with b1–b3 solved and nothing remembered, a legacy profile opens the next unsolved one (b4)
+PASS opening a scenario records ui.lastScenario = b2
+PASS reload: the app reopens b2 (the one I was working on), not b4
+PASS its autosaved draft is restored (1 parts, CDN still there)
+PASS after picking a scenario from the campaign map (b3), reload reopens it
+PASS a locked scenario → falls back to the next unsolved scenario (b5)
+PASS an unknown id → falls back to the next unsolved scenario (b5)
+PASS no key at all → falls back to the next unsolved scenario (b5)
+PASS a brand-new profile still starts on b1
+PASS no console/page errors 
+
+## slice42.js
+PASS css/tokens.css is served (200, text/css)
+PASS tokens.css carries the same /css cache rule as app.css (public, max-age=3600, stale-while-revalidate=86400)
+PASS tokens.css is a plain file (no @import) of 8778 bytes (limit 12000: W2-4 added 12 tokens; was 8000)
+PASS index.html links tokens.css first, then app.css and landing.css (css/tokens.css, css/app.css, css/landing.css)
+PASS tokens.css is the first parsed stylesheet and has rules
+PASS no CSP violation and no console errors with the extra stylesheet
+PASS all 26 legacy colour names resolve to their Blueprint values
+PASS --bw is 2px and --sh is 3px 3px 0 ink (2px / 3px 3px 0 #1F1A17)
+PASS the three textures (--grain, --waves, --grid) match the recoloured textures in tokens.css (hash)
+PASS all 57 semantic and 13 raw tokens are defined
+PASS app.css and landing.css no longer declare any legacy colour variable (single source): none; layout vars stay: true
+PASS header, page and Check button colours are the Blueprint ones (#6B4226, #F4ECD8, #A8431F): {"head":"rgb(107, 66, 38)","body":"rgb(244, 236, 216)","chk":"rgb(168, 67, 31)"}
+PASS overriding --c-chai recolours the header: the alias chain --brown → --header-bg → --c-chai is live
+PASS overriding --accent recolours a primary button (button.pri uses --cobalt → --accent, the ink variant; D1)
+PASS the landing page loads the same tokens with no CSP violation
+PASS no console/page errors 
+
+## slice43.js
+PASS landing @1440: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS landing @1440: axe color-contrast, 0 violations
+PASS landing, problem state @1440: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS landing, problem state @1440: axe color-contrast, 0 violations
+PASS app, first load (tour) @1440: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS app, first load (tour) @1440: axe color-contrast, 0 violations
+PASS mid-build, node selected @1440: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS mid-build, node selected @1440: axe color-contrast, 0 violations
+PASS check failed @1440: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS check failed @1440: axe color-contrast, 0 violations
+PASS check passed (3 stars) @1440: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS check passed (3 stars) @1440: axe color-contrast, 0 violations
+PASS learn (backend) @1440: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS learn (backend) @1440: axe color-contrast, 0 violations
+PASS campaign (seeded) @1440: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS campaign (seeded) @1440: axe color-contrast, 0 violations
+PASS profile (achievements) @1440: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS profile (achievements) @1440: axe color-contrast, 0 violations
+PASS story reader @1440: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS story reader @1440: axe color-contrast, 0 violations
+PASS inspect @1440: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS inspect @1440: axe color-contrast, 0 violations
+PASS pricing @1440: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS pricing @1440: axe color-contrast, 0 violations
+PASS landing @375: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS landing @375: axe color-contrast, 0 violations
+PASS landing, problem state @375: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS landing, problem state @375: axe color-contrast, 0 violations
+PASS app, first load (tour) @375: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS app, first load (tour) @375: axe color-contrast, 0 violations
+PASS mid-build, node selected @375: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS mid-build, node selected @375: axe color-contrast, 0 violations
+PASS check failed @375: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS check failed @375: axe color-contrast, 0 violations
+PASS check passed (3 stars) @375: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS check passed (3 stars) @375: axe color-contrast, 0 violations
+PASS learn (backend) @375: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS learn (backend) @375: axe color-contrast, 0 violations
+PASS campaign (seeded) @375: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS campaign (seeded) @375: axe color-contrast, 0 violations
+PASS profile (achievements) @375: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS profile (achievements) @375: axe color-contrast, 0 violations
+PASS story reader @375: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS story reader @375: axe color-contrast, 0 violations
+PASS inspect @375: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS inspect @375: axe color-contrast, 0 violations
+PASS pricing @375: text contrast estimate, 0 below 4.5:1 (3:1 large)
+PASS pricing @375: axe color-contrast, 0 violations
+PASS 24 screen/width states audited
+PASS no CSP violations while auditing
+PASS no console/page errors 
+
+## slice44.js
+PASS fonts/bricolage-grotesque-700.v1.woff2 is served 200 as font/woff2 (12788 bytes, wOF2 signature)
+PASS fonts/bricolage-grotesque-700.v1.woff2 carries the long immutable cache rule (public, max-age=31536000, immutable)
+PASS fonts/bricolage-grotesque-700.v1.woff2 gets the site CSP (font-src 'self') and is not re-compressed
+PASS fonts/ibm-plex-sans-400-700.v2.woff2 is served 200 as font/woff2 (15104 bytes, wOF2 signature)
+PASS fonts/ibm-plex-sans-400-700.v2.woff2 carries the long immutable cache rule (public, max-age=31536000, immutable)
+PASS fonts/ibm-plex-sans-400-700.v2.woff2 gets the site CSP (font-src 'self') and is not re-compressed
+PASS fonts/ibm-plex-mono-400.v2.woff2 is served 200 as font/woff2 (5656 bytes, wOF2 signature)
+PASS fonts/ibm-plex-mono-400.v2.woff2 carries the long immutable cache rule (public, max-age=31536000, immutable)
+PASS fonts/ibm-plex-mono-400.v2.woff2 gets the site CSP (font-src 'self') and is not re-compressed
+PASS the two preloaded files together are 27892 bytes (< 60 KB, R8)
+PASS fonts/OFL-BricolageGrotesque.txt exists, is the SIL OFL 1.1 text and is served (200)
+PASS fonts/OFL-IBMPlexSans.txt exists, is the SIL OFL 1.1 text and is served (200)
+PASS fonts/OFL-IBMPlexMono.txt exists, is the SIL OFL 1.1 text and is served (200)
+PASS exactly 2 font preloads: fonts/bricolage-grotesque-700.v1.woff2, fonts/ibm-plex-sans-400-700.v2.woff2
+PASS both preloads have type=font/woff2 and crossorigin, and come before the stylesheets in <head>
+PASS 3 web @font-face rules, all font-display:swap with a unicode-range
+PASS each preloaded file is the src of an @font-face rule
+PASS no data: or off-site font URL in any @font-face
+PASS metric-adjusted fallback faces use local() only
+PASS each preloaded font is fetched once (preload reused by @font-face): {"fonts/bricolage-grotesque-700.v1.woff2":1,"fonts/ibm-plex-sans-400-700.v2.woff2":1}
+PASS no failed or 4xx/5xx font request 
+PASS Bricolage Grotesque 700 and IBM Plex Sans 400 and 700 (one variable file) are loaded on the landing page
+PASS body uses the Plex Sans stack, the landing h1 the Bricolage stack ("IBM Plex Sans", "Plex Sans Fallback", system-ui, sans-serif | "Bricolage Grotesque", "Bricolage Fallback", system-ui, sans-serif)
+PASS no CSP violation on the landing page 
+PASS var(--grain) is used by #pal only (W2-3): ["#pal"]
+PASS the scenario brief is upright on a flat colour (rgb(234, 223, 196))
+PASS campaign tiles keep their flat colour without grain (rgb(234, 223, 196))
+PASS #pal keeps the wood grain
+PASS licence input uses the mono stack, the logo the display stack
+PASS no CSP violation in the app 
+PASS no console/page errors 
+
+## slice45.js
+PASS 1440px: 5 tier chips, 3 reached at 1500 XP (Senior Engineer)
+PASS 1440px: no ○ (U+25CB) or ✔ (U+2714) left in the chips
+PASS 1440px: one 14 px aria-hidden SVG per chip, a check mark on the 3 reached ones
+PASS 1440px: the state is also text for screen readers ["Reached: ","Reached: ","Reached: ","Not reached yet: ","Not reached yet: "]
+PASS 1440px: chip text reads naturally (Reached: Intern 0 | Not reached yet: Principal Architect 5000)
+PASS 1440px: every tier chip stays inside the profile dialog (the stat grid below it overflows at 375 on the Day 2 tip as well: not part of this change)
+PASS 375px: 5 tier chips, 3 reached at 1500 XP (Senior Engineer)
+PASS 375px: no ○ (U+25CB) or ✔ (U+2714) left in the chips
+PASS 375px: one 14 px aria-hidden SVG per chip, a check mark on the 3 reached ones
+PASS 375px: the state is also text for screen readers ["Reached: ","Reached: ","Reached: ","Not reached yet: ","Not reached yet: "]
+PASS 375px: chip text reads naturally (Reached: Intern 0 | Not reached yet: Principal Architect 5000)
+PASS 375px: every tier chip stays inside the profile dialog (the stat grid below it overflows at 375 on the Day 2 tip as well: not part of this change)
+PASS no ○ is supplied through CSS content either
+PASS no console/page errors 
+
+## slice46.js
+PASS app.css serves 0 hex literals (gate <= 10)
+PASS landing.css serves 0 hex literals
+PASS js/guide.js serves 0 hex literals
+PASS js/landing.js serves 0 hex literals
+PASS js/reader.js serves 0 hex literals
+PASS js/game.js serves 0 hex literals
+PASS 630 var() uses (97 names) all resolve on :root
+PASS tier chip: accent fill, white text {"backgroundColor":"rgb(168, 67, 31)","color":"rgb(255, 255, 255)"}
+PASS reader label colours (measure, cause, analogy, fix, trade-off) are unchanged {"b-measure":true,"b-cause":true,"b-analogy":true,"b-fix":true,"b-tradeoff":true}
+PASS struck-through chip text uses --bad (snap from #8A2A0C): rgb(179, 38, 30)
+PASS coach ring: 25% accent glow and 35% scrim from tokens (oklab(0.514188 0.110354 0.0890257 / 0.25) 0px 0px 0px 5px, rgba(58, 47, 36, 0.35) 0px 0px 0px 9999px)
+PASS port hit area is still a transparent fill: rgba(0, 0, 0, 0)
+PASS button hover colours: primary keeps #8F3818, secondary goes to the sunk surface #EADFC4 (W2-5 retired the gold button): rgb(143, 56, 24) / rgb(234, 223, 196)
+PASS button.pri:hover follows --accent-hover (override gave rgb(1, 2, 3))
+PASS node rect: white fill, ink drop shadow {"fill":"rgb(255, 255, 255)","filter":"drop-shadow(rgb(31, 26, 23) 3px 3px 0px)"}
+PASS canvas dot grid comes from --dot: radial-gradient(rgba(17, 17, 31, 0.18) 1.2px, rgba(0, 0, 0, 0) 1.3px)
+PASS modal scrim is --scrim-strong and follows it: rgba(58, 47, 36, 0.7) / rgb(9, 9, 9)
+PASS drawer scrim (<= 768 px) is --scrim: rgba(58, 47, 36, 0.35)
+PASS guide tiles: 35 SVG attributes use var(), all resolve to the token colour, none left as hex [][]
+PASS landing: demo card is white, step numbers white text {"card":"rgb(255, 255, 255)","num":"rgb(255, 255, 255)","vis":true}
+PASS landing demo and hero art: 101 SVG attributes use var(), all resolve, none left as hex [][]
+PASS landing "problem" state SVG resolves too []
+PASS confetti palette is read from tokens and equals the old six colours ["rgb(168, 67, 31)","rgb(148, 205, 165)","rgb(233, 168, 32)","rgb(196, 86, 47)","rgb(234, 223, 196)","rgb(31, 26, 23)"]
+PASS no CSP violation
+PASS no console/page errors 
+
+## slice47.js
+PASS secondary, primary, ghost and selected-ghost are four distinct looks (3 variants + selected state)
+PASS secondary: white, 2px ink border, 2px hard shadow rgb(255, 255, 255)|rgb(31, 26, 23)|rgb(31, 26, 23) 2px 2px 0px 0px|rgb(31, 26, 23)|2px
+PASS primary: accent fill, white text
+PASS ghost: no fill, no border, no shadow
+PASS selected ghost: accent tint with an accent underline and ink text (rgb(246, 224, 213))
+PASS disabled: half opacity, not-allowed cursor, no shadow, on secondary and primary
+PASS every chip tone is a pill with a 1.5px ink border
+PASS seven distinct chip fills (card, ok, accent, highlight, sunk, ink, no)
+PASS caps modifier is 11px uppercase, base chip is 12px
+PASS chip text meets 4.5:1 on every tone
+PASS secondary and ghost hover to the sunk surface (rgb(234, 223, 196) / rgb(234, 223, 196))
+PASS primary hovers to --accent-hover (rgb(143, 56, 24))
+PASS selected ghost keeps its tint on hover (rgb(246, 224, 213))
+PASS 199 buttons over 11 screens all use one of the three looks
+PASS button radii are 10px, square (tabs) or round (close): 10px, 0px, 50%
+PASS 102 chips seen on 11 screens, all pills with the shared border
+PASS 6 modals (profile, pricing, campaign, learn, reader, custom) share one shadow, radius and border: 
+PASS the tutorial coach card uses the same modal shadow {"sh":"rgb(31, 26, 23) 6px 6px 0px 0px","r":"20px","bw":"3px"}
+PASS 13 keyboard-focused buttons show a 3px solid accent ring
+PASS the 375px touch emulation reports a coarse pointer
+PASS with a coarse pointer every visible button is at least 44px tall
+PASS no console/page errors 
+
+## slice48.js
+PASS 7 distinct category colours resolve: {"client":"rgb(107, 66, 38)","edge":"rgb(62, 92, 99)","compute":"rgb(31, 26, 23)","data":"rgb(46, 79, 148)","realtime":"rgb(122, 59, 82)","security":"rgb(168, 67, 31)","observe":"rgb(138, 106, 18)"}
+PASS backend palette: 19 icons (want 19)
+PASS backend palette: viewBox 24, aria-hidden, stroke = category token, inside the 24 grid, no gradient
+PASS backend canvas: 19 icons (want 19)
+PASS backend canvas: viewBox 24, aria-hidden, stroke = category token, inside the 24 grid, no gradient
+PASS node box keeps its 2.5px ink stroke (2.5px)
+PASS frontend palette: 30 icons (want 30)
+PASS frontend palette: viewBox 24, aria-hidden, stroke = category token, inside the 24 grid, no gradient
+PASS frontend canvas: 30 icons (want 30)
+PASS frontend canvas: viewBox 24, aria-hidden, stroke = category token, inside the 24 grid, no gradient
+PASS node box keeps its 2.5px ink stroke (2.5px)
+PASS export SVG has one icon per node (30/30)
+PASS export inlines each icon colour from its category token (no currentColor left to chance)
+PASS export PNG pixels carry every category colour: {"compute":8399,"data":6877,"client":3824,"edge":9875,"realtime":3324,"security":2702,"observe":2737}
+PASS PNG downloaded sysdraw-design.png
+PASS no page errors 
+
+## slice5.js
+PASS Export JSON downloaded sysdraw-design.json
+PASS canvas cleared
+PASS round-trip import via File → Import JSON restores design
+PASS import fits design into view
+PASS rejects notjson.json with message, canvas untouched: notjson.json is not valid JSON: Expected property name or '}' in JSON at position 1 (line 
+PASS rejects wrongtype.json with message, canvas untouched: The file must contain a JSON object like {"nodes":[…],"edges":[…]}.
+PASS rejects badcomp.json with message, canvas untouched: nodes[0].t "mainframe" is not a known component (client, mobile, dns, cdn, lb, gw, server,
+PASS rejects dangling.json with message, canvas untouched: edges[0] references a missing node (1 → 9).
+PASS rejects dupid.json with message, canvas untouched: Duplicate node id 1.
+PASS rejects nocoords.json with message, canvas untouched: nodes[0] needs numeric x and y within ±100000.
+PASS duplicates/self-loops dropped with warnings
+PASS no errors 
+
+## slice6.js
+PASS first run: coach mark 1 (drag) shown, no modal covering it
+PASS card placed beside the palette (left of it, over the canvas)
+PASS dropping a component advances to step 2 (connect)
+PASS step 2 ring highlights the first node port
+PASS drawing a connection advances to step 3 (check)
+PASS clicking Check finishes the tour and remembers it
+PASS onboarding_done tracked (skipped:false)
+PASS not shown again after reload
+PASS File → Show tutorial replays it
+PASS ✕ dismisses the tour
+PASS fresh profile shows tour again
+PASS Skip tour dismisses and remembers
+PASS skipped tour stays dismissed after reload
+PASS no errors 
+
+## slice7.js
+PASS 215 concepts (65 backend + 150 frontend) loaded on file://
+PASS all 19 components mapped to a concept
+PASS Search → search-indexing, Auth → authentication-authorization
+PASS b1 Learn first lists 3 concepts: Client-Server Model | HTTP / HTTPS | SQL vs NoSQL
+PASS default config: no affiliate block and no placeholder text in Learn first
+PASS clicking a Learn-first card opens the concept card
+PASS topic opens the full-screen reader
+PASS clicking Web/App Server shows concept card with split Pros/Cons {"title":"Stateless vs Stateful","pros":2,"cons":2,"rel":5}
+PASS related chip navigates to Authentication & Authorization
+PASS back button returns to component concept
+PASS unmapped component falls back to component description
+PASS track: scenario_start + scenario_complete fired scenario_start:b1,app_open:,onboarding_done:,first_node:,first_connection:,first_check:b1,first_pass:b1,scenario_complete:b1
+PASS default config: AFFILIATES empty, no .aff in Learn first or results, no placeholder text {"cfg":0,"aff":0,"ph":false}
+PASS with AFFILIATES: block in Learn first + results, disclosure visible, non-https dropped [{"ctx":"learn","items":1,"disc":true,"rel":"sponsored noopener noreferrer"},{"ctx":"results","items":1,"disc":true,"rel":"sponsored noopener noreferrer"}]
+PASS affiliate click tracked (opens new tab)
+PASS ANALYTICS.handler receives events; a throwing handler does not break the app
+PASS no errors 
+PASS fallback test server is up on its own port 33727
+PASS over http without concepts.js: loader fetches data/concepts.json (frontend js still provides 150)
+
+## slice8.js
+PASS 20 live scenarios: b1,b2,b3,b4,b5,b6,i1,i2,i3,i4,i5,i6,i7,i8,a1,a2,a3,a4,a5,a6
+PASS every live scenario has a reference solution
+PASS all reference solutions grade 3★ []
+PASS no live scenario passes from its starting state []
+PASS every live scenario has brief, targets, requirements, rules with hints, model answer, 2+ valid learn concepts []
+PASS max reachable XP 5978 (Principal at 5000) [["Beginner",6,930],["Intermediate",8,2240],["Advanced",6,2808],["Expert",0,0]]
+PASS perfect run via award(): 6053 XP → Principal Architect; replays add 0
+PASS visible badges now include Builder of Systems, Gatekeeper, Search Party; Grand Architect still hidden (23)
+PASS every scenario/XP/star badge unlocked by the perfect run (remaining are activity badges: fbeg,fint,fadv,flive,fmedia,streak3,streak7,placer,wirer,sim,creator)
+PASS open b6
+PASS b6 solved by mouse: 3★ 
+PASS b6 shows model answer after solving
+PASS open i8
+PASS i8 solved by mouse: 3★ 
+PASS open i7
+PASS i7 solved by mouse: 3★ 
+PASS open a6
+PASS a6 solved by mouse: 3★ 
+PASS campaign: 4 Expert cards Coming soon, star total 60
+PASS no errors 
+
+## slice9.js
+PASS GET / → index.html with CSP header
+PASS excluded by .vercelignore: tests/e2e/lib.js
+PASS excluded by .vercelignore: scripts/build-concepts.js
+PASS excluded by .vercelignore: NOTES-MVP.md
+PASS excluded by .vercelignore: screenshot.png
+PASS served: js/app.js
+PASS served: css/app.css
+PASS served: data/concepts.js
+PASS served: data/concepts.json
+PASS served: data/frontend-concepts.js
+PASS served: js/frontend-scenarios.js
+PASS served: js/tracks.js
+PASS app boots over http with 215 concepts
+PASS drag, connect and Check work over http (b1 3★)
+PASS inline onclick handlers + concept card work under CSP
+PASS Export PNG works under CSP (data: image → canvas → blob download)
+PASS progress persists across reload on http origin
+PASS no CSP violations 
+PASS no console/page errors 
+
+ALL PASS
