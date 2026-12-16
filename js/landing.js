@@ -9,15 +9,15 @@ const Landing=(()=>{
   const CHECKS={
     problem:[
       {on:false,label:'SPOF on one server'},
-      {on:false,label:'p99 840ms'},
+      {on:false,label:'Slow responses under load'},
       {on:false,label:'No cache layer'},
-      {on:false,label:'Scale: 1 instance'}
+      {on:false,label:'Scale: a single instance'}
     ],
     fix:[
       {on:true,label:'No SPOF'},
-      {on:true,label:'p99 < 25ms'},
+      {on:true,label:'Fast reads: cache serves hot data'},
       {on:true,label:'Cache layer active'},
-      {on:true,label:'Scale: 100K RPS'}
+      {on:true,label:'Scales out: add servers behind the load balancer'}
     ]
   };
   let state='fix',timer=null,paused=false,built=false,fromStories=false;
@@ -212,7 +212,7 @@ const Landing=(()=>{
       <text x="50" y="34" font-size="11" font-weight="800" font-family="IBM Plex Sans,Plex Sans Fallback,sans-serif" fill="var(--text)">No SPOF</text>
       <rect x="20" y="50" width="220" height="24" rx="8" fill="var(--ok-tint)" stroke="var(--line)" stroke-width="2"/>
       <circle cx="36" cy="62" r="6" fill="var(--ok-fill)" stroke="var(--line)" stroke-width="1.6"/>
-      <text x="50" y="66" font-size="11" font-weight="800" font-family="IBM Plex Sans,Plex Sans Fallback,sans-serif" fill="var(--text)">p99 &lt; 25ms</text>
+      <text x="50" y="66" font-size="11" font-weight="800" font-family="IBM Plex Sans,Plex Sans Fallback,sans-serif" fill="var(--text)">Fast reads from cache</text>
     </svg>`;
   }
 
