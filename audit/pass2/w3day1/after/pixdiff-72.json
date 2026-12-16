@@ -1,0 +1,455 @@
+{
+ "summary": {
+  "screens": 72,
+  "errors": [],
+  "max_gt8": {
+   "screen": "16-inspect-375",
+   "any": 0.0365,
+   "gt8": 0.0122,
+   "maxchan": 49
+  },
+  "max_any": {
+   "screen": "16-inspect-375",
+   "any": 0.0365,
+   "gt8": 0.0122,
+   "maxchan": 49
+  },
+  "over_1pct_gt8": [],
+  "over_1pct_any": [],
+  "identical": 70
+ },
+ "rows": [
+  {
+   "screen": "01-first-load-landing-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "01-first-load-landing-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "01-first-load-landing-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "01-first-load-landing-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "02-first-load-app-tour-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "02-first-load-app-tour-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "02-first-load-app-tour-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "02-first-load-app-tour-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "03-empty-canvas-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "03-empty-canvas-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "03-empty-canvas-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "03-empty-canvas-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "04-mid-build-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "04-mid-build-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "04-mid-build-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "04-mid-build-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "05-check-fail-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "05-check-fail-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "05-check-fail-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "05-check-fail-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "06-check-pass-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "06-check-pass-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "06-check-pass-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "06-check-pass-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "07-simulate-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "07-simulate-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "07-simulate-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "07-simulate-768",
+   "any": 0.0018,
+   "gt8": 0.0001,
+   "maxchan": 17
+  },
+  {
+   "screen": "08-learn-backend-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "08-learn-backend-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "08-learn-backend-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "08-learn-backend-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "09-learn-frontend-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "09-learn-frontend-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "09-learn-frontend-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "09-learn-frontend-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "10-campaign-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "10-campaign-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "10-campaign-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "10-campaign-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "11-daily-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "11-daily-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "11-daily-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "11-daily-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "12-pro-screen-attempt-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "12-pro-screen-attempt-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "12-pro-screen-attempt-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "12-pro-screen-attempt-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "13-profile-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "13-profile-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "13-profile-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "13-profile-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "14-learn-first-affiliate-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "14-learn-first-affiliate-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "14-learn-first-affiliate-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "14-learn-first-affiliate-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "15-story-reader-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "15-story-reader-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "15-story-reader-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "15-story-reader-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "16-inspect-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "16-inspect-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "16-inspect-375",
+   "any": 0.0365,
+   "gt8": 0.0122,
+   "maxchan": 49
+  },
+  {
+   "screen": "16-inspect-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "17-file-menu-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "17-file-menu-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "17-file-menu-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "17-file-menu-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "18-check-pass-results-scrolled-1024",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "18-check-pass-results-scrolled-1440",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "18-check-pass-results-scrolled-375",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  },
+  {
+   "screen": "18-check-pass-results-scrolled-768",
+   "any": 0.0,
+   "gt8": 0.0,
+   "maxchan": 0
+  }
+ ]
+}
