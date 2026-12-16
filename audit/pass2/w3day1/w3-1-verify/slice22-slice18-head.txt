@@ -1,0 +1,28 @@
+PASS replica dropped on the canvas with the mouse
+PASS Server → Replica drawn
+PASS Server → Replica alone fails "Database has a replica / failover copy"
+PASS A3: hint names DB → Replica and the sync / semi-sync trade-off: A single DB is a single point of failure. Connect the primary to a replica (DB → Replica) so you have a second copy. For failover, use a synchronous or semi-sync standby: an async replica can lose the most recent writes.
+PASS DB → Replica passes the check
+PASS removing the Server → Replica arrow keeps the check passing
+PASS i5 reference design with DB → Replica still earns 3 stars
+PASS A1: a1 model credits the atomic stock decrement, not the queue, for preventing overselling
+PASS A4: palette says "Message Queue / Log"
+PASS A4: node label shows the full name and stays inside the node {"text":"Message Queue / Log","fits":true,"w":74,"box":180}
+PASS A4: Inspect panel title uses the new name
+PASS no leftover "(Kafka)" label in the page
+PASS no console/page errors 
+PASS 39 scenarios (24 backend + 15 frontend)
+PASS kitchen sink gets ≤1★ on all 39 scenarios []
+PASS kitchen sink fails both sanity rules everywhere
+PASS b1 Client → Server gets 0★, capped by "Uses SQL DB" {"stars":0,"capped":"Uses SQL DB"}
+PASS all 39 reference solutions grade 3★ []
+PASS every scenario has an allow-list covering required + reference solution 
+PASS b2 + Monitoring + DNS still 3★ (always-related components) {"stars":3,"capped":null,"hints":[]}
+PASS b2 with a Mobile App instead of a Client still 3★ {"stars":3,"capped":null,"hints":[]}
+PASS b2 + unrelated Queue capped at 1★, hint names the queue {"stars":1,"capped":"Only components this brief needs","hints":["Not needed here: Message Queue / Log. Remove it."]}
+PASS b2 + SQL → Server arrow capped at 1★, hint names the arrow {"stars":1,"capped":"Arrows point downstream (caller → callee)","hints":["Reverse: SQL DB → Web/App Server."]}
+PASS b2 + Server → Client arrow capped at 1★ {"stars":1,"capped":"Arrows point downstream (caller → callee)","hints":["Reverse: Web/App Server → Client/Browser."]}
+PASS fb1 with State Store → Browser arrows (in-browser) still 3★ {"stars":3,"capped":null,"hints":[]}
+PASS results explain the cap: 9 of 11 checks pass. Capped at 0★ until “Uses SQL DB” passes.
+PASS saved b2 design with a Queue loads (6 nodes), grades 1★, stored best stays 3★ {"ok":true,"n":6,"stars":1,"best":3}
+PASS no errors 

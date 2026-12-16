@@ -1,0 +1,36 @@
+PASS landing demo 1440 problem: 4 checks shown (4)
+FAIL landing demo 1440 problem: no unlabelled numeric claim (SPOF on one server | p99 840ms | No cache layer | Scale: 1 instance) -- numeric: p99 840ms, Scale: 1 instance
+PASS landing demo 1440 problem: check text stays inside its chip
+PASS landing demo 1440 problem: every check has text
+PASS landing demo 1440 fix: 4 checks shown (4)
+FAIL landing demo 1440 fix: no unlabelled numeric claim (No SPOF | p99 < 25ms | Cache layer active | Scale: 100K RPS) -- numeric: p99 < 25ms, Scale: 100K RPS
+PASS landing demo 1440 fix: check text stays inside its chip
+PASS landing demo 1440 fix: every check has text
+PASS landing demo 1440 problem: 4 checks shown (4)
+FAIL landing demo 1440 problem: no unlabelled numeric claim (SPOF on one server | p99 840ms | No cache layer | Scale: 1 instance) -- numeric: p99 840ms, Scale: 1 instance
+PASS landing demo 1440 problem: check text stays inside its chip
+PASS landing demo 1440 problem: every check has text
+PASS landing demo 1440 fix: 4 checks shown (4)
+FAIL landing demo 1440 fix: no unlabelled numeric claim (No SPOF | p99 < 25ms | Cache layer active | Scale: 100K RPS) -- numeric: p99 < 25ms, Scale: 100K RPS
+PASS landing demo 1440 fix: check text stays inside its chip
+PASS landing demo 1440 fix: every check has text
+FAIL landing 1440: "how it works" mini cards make no numeric latency or throughput claim (URL Chat Feed || Client Cache || No SPOF p99 < 25ms)
+PASS landing 1440: no page errors 
+PASS landing demo 375 problem: 4 checks shown (4)
+FAIL landing demo 375 problem: no unlabelled numeric claim (SPOF on one server | p99 840ms | No cache layer | Scale: 1 instance) -- numeric: p99 840ms, Scale: 1 instance
+PASS landing demo 375 problem: check text stays inside its chip
+PASS landing demo 375 problem: every check has text
+PASS landing demo 375 fix: 4 checks shown (4)
+FAIL landing demo 375 fix: no unlabelled numeric claim (No SPOF | p99 < 25ms | Cache layer active | Scale: 100K RPS) -- numeric: p99 < 25ms, Scale: 100K RPS
+PASS landing demo 375 fix: check text stays inside its chip
+PASS landing demo 375 fix: every check has text
+PASS landing demo 375 problem: 4 checks shown (4)
+FAIL landing demo 375 problem: no unlabelled numeric claim (SPOF on one server | p99 840ms | No cache layer | Scale: 1 instance) -- numeric: p99 840ms, Scale: 1 instance
+PASS landing demo 375 problem: check text stays inside its chip
+PASS landing demo 375 problem: every check has text
+PASS landing demo 375 fix: 4 checks shown (4)
+FAIL landing demo 375 fix: no unlabelled numeric claim (No SPOF | p99 < 25ms | Cache layer active | Scale: 100K RPS) -- numeric: p99 < 25ms, Scale: 100K RPS
+PASS landing demo 375 fix: check text stays inside its chip
+PASS landing demo 375 fix: every check has text
+FAIL landing 375: "how it works" mini cards make no numeric latency or throughput claim (URL Chat Feed || Client Cache || No SPOF p99 < 25ms)
+PASS landing 375: no page errors 

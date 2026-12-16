@@ -1,0 +1,36 @@
+PASS landing demo 1440 problem: 4 checks shown (4)
+PASS landing demo 1440 problem: no unlabelled numeric claim (SPOF on one server | Slow responses under load | No cache layer | Scale: a single instance)
+PASS landing demo 1440 problem: check text stays inside its chip
+PASS landing demo 1440 problem: every check has text
+PASS landing demo 1440 fix: 4 checks shown (4)
+PASS landing demo 1440 fix: no unlabelled numeric claim (No SPOF | Fast reads: cache serves hot data | Cache layer active | Scales out: add servers behind the load balancer)
+PASS landing demo 1440 fix: check text stays inside its chip
+PASS landing demo 1440 fix: every check has text
+PASS landing demo 1440 problem: 4 checks shown (4)
+PASS landing demo 1440 problem: no unlabelled numeric claim (SPOF on one server | Slow responses under load | No cache layer | Scale: a single instance)
+PASS landing demo 1440 problem: check text stays inside its chip
+PASS landing demo 1440 problem: every check has text
+PASS landing demo 1440 fix: 4 checks shown (4)
+PASS landing demo 1440 fix: no unlabelled numeric claim (No SPOF | Fast reads: cache serves hot data | Cache layer active | Scales out: add servers behind the load balancer)
+PASS landing demo 1440 fix: check text stays inside its chip
+PASS landing demo 1440 fix: every check has text
+PASS landing 1440: "how it works" mini cards make no numeric latency or throughput claim (URL Chat Feed || Client Cache || No SPOF Fast reads from cache)
+PASS landing 1440: no page errors 
+PASS landing demo 375 problem: 4 checks shown (4)
+PASS landing demo 375 problem: no unlabelled numeric claim (SPOF on one server | Slow responses under load | No cache layer | Scale: a single instance)
+PASS landing demo 375 problem: check text stays inside its chip
+PASS landing demo 375 problem: every check has text
+PASS landing demo 375 fix: 4 checks shown (4)
+PASS landing demo 375 fix: no unlabelled numeric claim (No SPOF | Fast reads: cache serves hot data | Cache layer active | Scales out: add servers behind the load balancer)
+PASS landing demo 375 fix: check text stays inside its chip
+PASS landing demo 375 fix: every check has text
+PASS landing demo 375 problem: 4 checks shown (4)
+PASS landing demo 375 problem: no unlabelled numeric claim (SPOF on one server | Slow responses under load | No cache layer | Scale: a single instance)
+PASS landing demo 375 problem: check text stays inside its chip
+PASS landing demo 375 problem: every check has text
+PASS landing demo 375 fix: 4 checks shown (4)
+PASS landing demo 375 fix: no unlabelled numeric claim (No SPOF | Fast reads: cache serves hot data | Cache layer active | Scales out: add servers behind the load balancer)
+PASS landing demo 375 fix: check text stays inside its chip
+PASS landing demo 375 fix: every check has text
+PASS landing 375: "how it works" mini cards make no numeric latency or throughput claim (URL Chat Feed || Client Cache || No SPOF Fast reads from cache)
+PASS landing 375: no page errors 
