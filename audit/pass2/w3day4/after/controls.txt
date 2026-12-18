@@ -1,0 +1,50 @@
+button: 2157 instances, 15 distinct visual signatures (bg|fg|border|radius|shadow|weight)
+chip: 509 instances, 11 distinct visual signatures (bg|fg|border|radius|shadow|weight)
+dialog: 39 instances, 3 distinct visual signatures (bg|fg|border|radius|shadow|weight)
+popover: 27 instances, 3 distinct visual signatures (bg|fg|border|radius|shadow|weight)
+card: 84 instances, 2 distinct visual signatures (bg|fg|border|radius|shadow|weight)
+button distinct shapes (border width/style, radius, shadow): 7; radii 10px 0px 12px 50%; shadows 3
+chip distinct shapes (border width/style, radius, shadow): 1; radii 999px; shadows 1
+dialog distinct shapes (border width/style, radius, shadow): 2; radii 20px 0px; shadows 2
+popover distinct shapes (border width/style, radius, shadow): 1; radii 12px; shadows 1
+card distinct shapes (border width/style, radius, shadow): 2; radii 18px 110px; shadows 2
+375: 39 button classes under 44 px (531 button instances in 32 states)
+  ghost                        n=37 min 74x31
+  ghost on                     n=31 min 74x32
+  #btnMap                      n=29 min 101x32
+  #btnDaily                    n=29 min 70x32
+  #btnLearn                    n=29 min 74x32
+  pri#chk                      n=29 min 120x32
+  #hint                        n=29 min 66x32
+  #sim                         n=29 min 68x32
+  File                         n=29 min 62x32
+  tb#undo                      n=29 min 41x32
+  tb#redo                      n=29 min 41x32
+  tb nar#btnPanel              n=29 min 74x32
+  tb nar#btnParts              n=29 min 72x32
+  pri#esAdd                    n=18 min 89x31
+  Reveal hint                  n=18 min 97x24
+  dclose                       n=15 min 75x32
+  x                            n=10 min 36x36
+  pri                          n=6 min 69x34
+  lskip                        n=3 min 98x32
+  Free build sandbox           n=2 min 161x34
+  Reset progress               n=2 min 116x34
+  gback rdback                 n=2 min 133x32
+  x rdx                        n=2 min 41x31
+  pri#rdReveal                 n=2 min 88x36
+  x ghost                      n=1 min 33x32
+  Skip tour                    n=1 min 81x34
+  tb#delSel                    n=1 min 79x32
+  ghost#kbh                    n=1 min 194x32
+  ghost#sv                     n=1 min 194x32
+  ghost#ld                     n=1 min 194x32
+  ghost#tour                   n=1 min 194x32
+  ghost#rst                    n=1 min 194x32
+  ghost#clr                    n=1 min 194x32
+  ghost#imj                    n=1 min 194x32
+  ghost#exj                    n=1 min 194x32
+  ghost#exp                    n=1 min 194x32
+  ghost#cust                   n=1 min 194x32
+  #cfCancel                    n=1 min 67x34
+  pri#cfOk                     n=1 min 103x34
