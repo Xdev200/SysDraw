@@ -286,3 +286,5 @@ body.rdload,body.rdload *{cursor:progress}
 .storylink{margin:8px 0 6px}.storylink button{display:inline-grid;grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:6px;row-gap:1px;max-width:100%;text-align:left;font-weight:700}
 .storylink button small{grid-column:2;font-weight:600;font-size:12.5px;color:var(--mut)}
 .storylink button>svg{grid-row:1/span 2}
+/* W3-5 tips shown by the Hint button; W3-6 Standard/Hinglish switch beside the brief */
+.tips{margin:0 0 4px}.briefsw{display:inline-flex;margin:0 0 6px}.briefsw button{padding:3px 10px;font-size:12.5px}.briefsw button[aria-pressed="true"]{background:var(--accent-tint);box-shadow:inset 0 -3px 0 var(--accent)}

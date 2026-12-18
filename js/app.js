@@ -1,7 +1,7 @@
 // ---- SysDraw app: canvas editor + scenario UI ----
 const TIER_CHIP={Beginner:'chip-ok',Intermediate:'chip-acc',Advanced:'chip-hi',Expert:'chip-acc',Custom:'chip-sunk'};
 const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',W=180,H=68;
-let g={nodes:[],edges:[]},sel=null,pan={x:0,y:0},nid=1,cur=null,attemptHints=0,revealed=new Set(),lastRes=null,tab='brief',inspectT=null,linking=null,kbId=null,inspectId=null,armedBy='ptr';
+let g={nodes:[],edges:[]},sel=null,pan={x:0,y:0},nid=1,cur=null,attemptHints=0,revealed=new Set(),tipsShown=0,lastRes=null,tab='brief',inspectT=null,linking=null,kbId=null,inspectId=null,armedBy='ptr';
 const errors=[];window.addEventListener('error',e=>errors.push(e.message));
 const allScenarios=()=>[...(typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS),...P.custom.filter(x=>!x.track||x.track===(typeof curTrack!=='undefined'?curTrack:'backend'))];
 const findS=id=>(typeof allCampaignScenarios==='function'?allCampaignScenarios():SCENARIOS).concat(P.custom).find(s=>s.id==id);
@@ -180,8 +180,8 @@ function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='in
  if(!cur){b.innerHTML=`<h2>Free build</h2><p>Free build: no scenario and no XP. Check design runs 4 basic checks (entry, database, monitoring, everything wired).</p><button class=pri onclick="showCampaign()">${ui('map')}Open the campaign</button> <button onclick="startDaily()">${ui('calendar')}Daily challenge</button>${hintsHTML()}${resultHTML()}`;return}
  const s=cur,isD=dailyScenario()&&dailyScenario().id==s.id;
  b.innerHTML=`<div><span class="chip ${TIER_CHIP[s.tier]}">${s.tier}</span>${s.type=='incident'?'<span class="chip chip-ink">'+ui('siren')+'Incident</span>':''}${isD?'<span class="chip chip-sunk">'+ui('calendar')+'Today\'s daily · +75 XP bonus</span>':''}</div>
- <h2>${esc(s.title)}</h2>${castIntroHTML(s)}<div class=brief>${esc(s.brief)}</div>
- <h3>Requirements</h3>${checklistHTML(s)}${learnHTML(s)}
+ <h2>${esc(s.title)}</h2>${castIntroHTML(s)}${briefHTML(s)}
+ <h3>Requirements</h3>${checklistHTML(s)}${tipsHTML()}${learnHTML(s)}
  ${s.stats&&Object.keys(s.stats).length?`<h3>Targets</h3><div class=stats>${Object.entries(s.stats).map(([k,v])=>`<div class=stat><small>${k.replace('ReadWrite','Read : Write')}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}
  ${(s.required||[]).length?`<h3>Must use</h3><div class=chips>${s.required.map(t=>chip(t)).join('')}</div>`:''}
  ${(s.forbidden||[]).length?`<h3>Forbidden</h3><div class=chips>${s.forbidden.map(([t])=>chip(t,1)).join('')}</div>`:''}
@@ -233,12 +233,12 @@ function openScenario(id,opts){const s=findS(id);if(!s)return false;
  if(!s.custom&&!isLive(s)){soonToast(s.tier);return false}
  if(proLocked(s)){showPricing(`"${s.title}" is a Pro scenario`);return false}
  if(!(opts&&opts.fromLanding)&&!playable(s)){toast(ui('lock')+'Locked',lockWhy(s));return false}
- flushAutosave();cur=s;attemptHints=0;revealed=new Set();lastRes=null;closeModal();track('scenario_start',{id:s.id,tier:s.tier,type:s.type});
+ flushAutosave();cur=s;attemptHints=0;revealed=new Set();tipsShown=0;lastRes=null;closeModal();track('scenario_start',{id:s.id,tier:s.tier,type:s.type});
  setGraph(storedGraph('draft.'+s.id)||storedGraph('design.'+s.id)||s.start);
  $('#banner').style.display=s.type=='incident'?'block':'none';$('#banner').innerHTML=s.type=='incident'?ui('siren')+'Incident: fix the existing (broken) design':'';
  if(!s.custom)STORE.set('ui.lastScenario',s.id); // D8-5: re-entering the app reopens this one (additive key, no schema change)
  updateHeader();setTab('brief');if(narrow()&&!(opts&&opts.quiet))setDrawer('side');return true}
-function freeBuild(){flushAutosave();cur=null;lastRes=null;const d=storedGraph('draft.free');if(d)setGraph(d);$('#banner').style.display='none';updateHeader();setTab('brief')}
+function freeBuild(){flushAutosave();cur=null;lastRes=null;tipsShown=0;revealed=new Set();attemptHints=0;const d=storedGraph('draft.free');if(d)setGraph(d);$('#banner').style.display='none';updateHeader();setTab('brief')}
 function startDaily(){const d=dailyScenario();if(d)openScenario(d.id)}
 // the Check result goes to screen readers as one sentence plus the first failing checks
 function announceCheck(r){const d=document.createElement('div');d.innerHTML=scoreLine(r);const fails=r.rs.filter(x=>!x.ok).map(x=>x.label);
@@ -250,9 +250,24 @@ function doCheck(){const s=cur||{rules:['entry','db','mon','conn'],required:[],f
 function revealHint(label){if(revealed.has(label))return;if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(label);updateHeader();renderSide()}
 function hintBtn(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);const fail=r.rs.filter(x=>!x.ok);
  if(!fail.length){toast(ui('check')+'All checks pass','Press Check design to collect your stars.');return}
+ // W3-5: the scenario's tips come first, one per click, then the failing checks' hints
+ const tips=scenarioTips();if(tipsShown<tips.length){const k=tipsShown++;toast(ui('bulb')+'Tip '+(k+1)+' of '+tips.length,esc(tips[k]));updateHeader();setTab('brief');return}
  const x=fail.find(x=>!revealed.has(x.label));if(!x){toast(ui('bulb')+'All hints revealed','Every failing check already shows its hint in the Scenario tab.');setTab('brief');return}
  if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(x.label);
  toast(ui('bulb')+'Hint',esc(x.hint));updateHeader();setTab('brief')}
+// W3-5 progressive hints: tips[] (until now only in the ebook) are the first Hint steps. They are free: no hint spent, no-hint bonus kept.
+const scenarioTips=()=>cur&&Array.isArray(cur.tips)?cur.tips.filter(t=>typeof t==='string'&&t.trim()):[];
+function tipsHTML(){const tips=scenarioTips(),n=Math.min(tipsShown,tips.length);if(!n)return'';
+ return '<h3>Tips</h3><div class=tips>'+tips.slice(0,n).map((t,i)=>'<div class="rule tip"><span aria-hidden="true">'+ui('bulb')+'</span><div><span class=sr>Tip '+(i+1)+' of '+tips.length+': </span>'+esc(t)+'</div></div>').join('')+'</div>'}
+// W3-6: optional Hinglish brief. The Standard/Hinglish choice is remembered in ui.briefLang; no brief_hi means no switch and the Standard brief.
+const briefLang=()=>STORE.get('ui.briefLang')==='hi'?'hi':'standard';
+const hasBriefHi=s=>!!(s&&typeof s.brief_hi==='string'&&s.brief_hi.trim());
+function briefHTML(s){const hi=hasBriefHi(s),show=hi&&briefLang()==='hi',sel=show?'hi':'standard';
+ const btn=(k,label)=>`<button type=button data-lang="${k}" aria-pressed="${sel===k}" class="ghost${sel===k?' on':''}" onclick="setBriefLang('${k}')">${label}</button>`;
+ const sw=hi?`<div class="briefsw rdtabs" role=group aria-label="Brief language">${btn('standard','Standard')}${btn('hi','Hinglish')}</div>`:'';
+ return sw+`<div class=brief${show?' lang=hi-Latn':''}>${esc(show?s.brief_hi:s.brief)}</div>`}
+function setBriefLang(k){if(k!=='standard'&&k!=='hi')return;STORE.set('ui.briefLang',k);renderSide();
+ const b=document.querySelector('.briefsw [data-lang="'+k+'"]');if(b)b.focus({preventScroll:true})}
 function hintsHTML(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const rs=scenarioRules(s).filter(x=>revealed.has(x.label));if(!rs.length||lastRes)return'';
  return`<h3>Hints</h3>`+rs.map(x=>`<div class="rule f"><span>${ui('bulb')}</span><div>${esc(x.label)}<div class=h>${esc(x.hint)}</div></div></div>`).join('')}
 // ---------- header ----------
@@ -304,7 +319,7 @@ const slot=()=>'design.'+(cur?cur.id:'free');
 function saveDesign(){if(STORE.set(slot(),JSON.stringify(g)))toast(ui('save')+'Saved','Saved in this browser only. Use Export JSON to keep a copy.');else toast(ui('warning')+'Not saved','This browser blocked or filled its storage. Use File → Export JSON to keep a copy.')}
 function loadDesign(){const s=storedGraph(slot());if(s){replaceGraph(s);toast(ui('folder')+'Loaded','Restored your saved design.')}else toast('Nothing saved','No saved design for this scenario yet.')}
 function resetDesign(){const base=cur&&cur.start?{nodes:cur.start.nodes,edges:cur.start.edges}:{nodes:[],edges:[]},dirty=Hist.snap()!==JSON.stringify(base),saved=STORE.get(slot())!=null;
- const go=()=>{const old=STORE.get(slot());if(old!=null)STORE.set('backup.reset.'+slot(),old);STORE.del(slot());setGraph(base,true);Hist.push();dropDraft();lastRes=null;renderSide()};
+ const go=()=>{const old=STORE.get(slot());if(old!=null)STORE.set('backup.reset.'+slot(),old);STORE.del(slot());setGraph(base,true);Hist.push();dropDraft();lastRes=null;revealed=new Set();attemptHints=0;tipsShown=0;renderSide()};
  if(!dirty&&!saved){go();return}
  askConfirm({title:'Reset this scenario?',body:`The canvas goes back to ${cur&&cur.start?'the starting design':'empty'}, discarding your ${plural(g.nodes.length,'component')}${saved?' and your saved copy of this scenario':''}. You can undo the canvas change with ${MOD}Z.`,ok:'Reset scenario'},go)}
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
