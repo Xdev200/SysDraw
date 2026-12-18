@@ -258,7 +258,7 @@ function hintBtn(){const s=cur||{rules:['entry','db','mon','conn'],required:[],f
 // W3-5 progressive hints: tips[] (until now only in the ebook) are the first Hint steps. They are free: no hint spent, no-hint bonus kept.
 const scenarioTips=()=>cur&&Array.isArray(cur.tips)?cur.tips.filter(t=>typeof t==='string'&&t.trim()):[];
 function tipsHTML(){const tips=scenarioTips(),n=Math.min(tipsShown,tips.length);if(!n)return'';
- return '<h3>Tips</h3><div class=tips>'+tips.slice(0,n).map((t,i)=>'<div class="rule tip"><span aria-hidden="true">'+ui('bulb')+'</span><div><span class=sr>Tip '+(i+1)+' of '+tips.length+': </span>'+esc(t)+'</div></div>').join('')+'</div>'}
+ return '<h3>Tips</h3><div class=tips>'+tips.slice(0,n).map((t,i)=>'<div class="tip"><span aria-hidden="true">'+ui('bulb')+'</span><div><span class=sr>Tip '+(i+1)+' of '+tips.length+': </span>'+esc(t)+'</div></div>').join('')+'</div>'}
 // W3-6: optional Hinglish brief. The Standard/Hinglish choice is remembered in ui.briefLang; no brief_hi means no switch and the Standard brief.
 const briefLang=()=>STORE.get('ui.briefLang')==='hi'?'hi':'standard';
 const hasBriefHi=s=>!!(s&&typeof s.brief_hi==='string'&&s.brief_hi.trim());

@@ -23,6 +23,9 @@ const {launch,api,sleep}=require('./lib');
  t(await A.ev(()=>!document.querySelector('details.learn').open&&STORE.get('ui.learnOpen')=='0'),'closing it is remembered too');
  t(await A.ev(()=>document.querySelectorAll('details.notes li').length)==3,"the client's original bullets are still there, collapsed (3)");
  // hint before the first Check lands in its row
+ // W3-5: tips come first, so the check hint is the Hint after the last tip
+ await A.ev(()=>{const n=((cur&&cur.tips)||[]).length;for(let i=0;i<n;i++)hintBtn()});await sleep(100);
+ t(await A.ev(()=>document.querySelectorAll('#sideBody .tips .tip').length==((cur&&cur.tips)||[]).length&&document.querySelectorAll('#sideBody .rule.todo .h').length==0),'W3-5: the first Hints show every tip and no check hint yet');
  await A.click('#hint');await sleep(100);
  t(await A.ev(()=>document.querySelectorAll('#sideBody .rule.todo .h').length)==1,'💡 Hint before Check shows the hint inside its checklist row');
  // build a partial design with the mouse, Check

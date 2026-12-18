@@ -24,7 +24,8 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');
  await A.connectNodes(s,nd.id);g=await A.graph();t(g.edges.length==1,'connect after pan');
  // right-click does not start a drag
  const bx=await A.nodeBox(c);await p.mouse.move(bx.x+100,bx.y+15);await p.mouse.down({button:'right'});await p.mouse.move(bx.x+300,bx.y+200,{steps:5});await p.mouse.up({button:'right'});const nb2=await A.nodeBox(c);t(nb2.x==bx.x&&nb2.y==bx.y,'right-drag does not move node');
- // hints
+ // hints. W3-5: the first Hints show the scenario's tips (slice57 covers that order), so walk past them to the check hints this slice tests.
+ await A.ev(()=>{const n=((cur&&cur.tips)||[]).length;for(let i=0;i<n;i++)hintBtn();document.querySelector('#toasts').innerHTML=''});await sleep(100);
  await A.click('#hint');t(/Hint/.test(await A.ev(()=>document.querySelector('#toasts').innerText)),'💡 Hint shows a toast');
  t(await A.ev(()=>{const t=document.querySelector('#toasts .toast').getBoundingClientRect(),s=document.querySelector('#side').getBoundingClientRect(),p=document.querySelector('#pal').getBoundingClientRect();return t.left>=s.right-2&&t.right<=p.left+2}),'toast sits in the canvas gutter, clear of both panels');
  await sleep(4600);let side=await A.ev(()=>document.querySelector('#sideBody').innerText);t(/Hints/i.test(side)||await A.ev(()=>!!document.querySelector('#sideBody .rule .h')),'💡 Hint persists in the Scenario panel after the toast fades');
