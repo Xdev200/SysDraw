@@ -1,0 +1,318 @@
+✔ 39 scenario ids unchanged, in order (1.107114ms)
+✔ 49 component type ids unchanged (0.956021ms)
+✔ the name check itself catches the old Day 3 strings (0.629286ms)
+✔ b1 Hello, Production: no C7 name in title, brief, tips, reqs, stats or model (0.842009ms)
+✔ b2 The Viral Post: no C7 name in title, brief, tips, reqs, stats or model (0.132984ms)
+✔ b3 The Slow Homepage: no C7 name in title, brief, tips, reqs, stats or model (0.116092ms)
+✔ b4 Photo Sharing MVP: no C7 name in title, brief, tips, reqs, stats or model (0.095081ms)
+✔ b5 Classic: URL Shortener: no C7 name in title, brief, tips, reqs, stats or model (0.08105ms)
+✔ b6 Sign In, Please: no C7 name in title, brief, tips, reqs, stats or model (0.100605ms)
+✔ i1 Incident: Signup Is Slow: no C7 name in title, brief, tips, reqs, stats or model (0.154907ms)
+✔ i2 Public API Under Attack: no C7 name in title, brief, tips, reqs, stats or model (0.128616ms)
+✔ i3 Kulhad Feed: Home Timeline: no C7 name in title, brief, tips, reqs, stats or model (0.071291ms)
+✔ i4 Real-time Chat: no C7 name in title, brief, tips, reqs, stats or model (0.051152ms)
+✔ i5 Incident: DB Down at 3 AM: no C7 name in title, brief, tips, reqs, stats or model (0.046566ms)
+✔ i6 Autocomplete as You Type: no C7 name in title, brief, tips, reqs, stats or model (0.035702ms)
+✔ i7 Incident: Credential Stuffing: no C7 name in title, brief, tips, reqs, stats or model (0.035416ms)
+✔ i8 Incident: Search Melted the DB: no C7 name in title, brief, tips, reqs, stats or model (0.032039ms)
+✔ a1 Kulhad Labs Flash Sale: no C7 name in title, brief, tips, reqs, stats or model (0.032944ms)
+✔ a2 Video Streaming Platform: no C7 name in title, brief, tips, reqs, stats or model (0.029938ms)
+✔ a3 Search Everything: no C7 name in title, brief, tips, reqs, stats or model (0.032906ms)
+✔ a4 Breaking the Monolith: no C7 name in title, brief, tips, reqs, stats or model (0.029526ms)
+✔ a5 Incident: Celebrity Fan-out: no C7 name in title, brief, tips, reqs, stats or model (0.051355ms)
+✔ a6 SSO for Your API Platform: no C7 name in title, brief, tips, reqs, stats or model (0.036132ms)
+✔ e1 Going Global: Second Region: no C7 name in title, brief, tips, reqs, stats or model (0.032828ms)
+✔ e2 Ride Hailing at City Scale: no C7 name in title, brief, tips, reqs, stats or model (0.030346ms)
+✔ e3 Payments at Scale: no C7 name in title, brief, tips, reqs, stats or model (0.029323ms)
+✔ e4 Incident: Region Outage: no C7 name in title, brief, tips, reqs, stats or model (0.030609ms)
+✔ fb1 Infinite Scroll Feed: no C7 name in title, brief, tips, reqs, stats or model (0.033406ms)
+✔ fb2 File Upload System: no C7 name in title, brief, tips, reqs, stats or model (0.038379ms)
+✔ fb3 Notification System: no C7 name in title, brief, tips, reqs, stats or model (0.04534ms)
+✖ fb4 Typeahead Search: no C7 name in title, brief, tips, reqs, stats or model (1.090265ms)
+✔ fb5 Chat Application: no C7 name in title, brief, tips, reqs, stats or model (0.111558ms)
+✖ fi1 Instagram-style Feed: no C7 name in title, brief, tips, reqs, stats or model (0.297318ms)
+✖ fi2 Home Timeline (Twitter/X): no C7 name in title, brief, tips, reqs, stats or model (0.179204ms)
+✖ fi3 Incident: Chat Without a Socket: no C7 name in title, brief, tips, reqs, stats or model (0.174426ms)
+✔ fi4 Real-Time Dashboard: no C7 name in title, brief, tips, reqs, stats or model (0.058745ms)
+✔ fi5 E-commerce Platform: no C7 name in title, brief, tips, reqs, stats or model (0.066304ms)
+✖ fa1 YouTube Watch Page: no C7 name in title, brief, tips, reqs, stats or model (0.157517ms)
+✖ fa2 Netflix-style Browse: no C7 name in title, brief, tips, reqs, stats or model (0.179304ms)
+✔ fa3 Video Streaming Platform: no C7 name in title, brief, tips, reqs, stats or model (0.056871ms)
+✔ fa4 Collaborative Docs: no C7 name in title, brief, tips, reqs, stats or model (0.047759ms)
+✔ fa5 Collaborative Whiteboard: no C7 name in title, brief, tips, reqs, stats or model (0.043913ms)
+✖ shared RL rule labels and hints: no C7 name (0.480967ms)
+✖ all 49 components: no C7 name in label, description, when-to-use or caveat (0.413069ms)
+✖ landing demo node labels: no C7 name (0.434616ms)
+✖ approved Day 3 titles and labels (0.317213ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 36
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.974566
+
+✖ failing tests:
+
+test at tests/w3-2b-all-names.test.js:30:36
+✖ fb4 Typeahead Search: no C7 name in title, brief, tips, reqs, stats or model (1.090265ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'brief: Google'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/workspace/sysdraw-w3d3/before/tests/w3-2b-all-names.test.js:31:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'brief: Google' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2b-all-names.test.js:30:36
+✖ fi1 Instagram-style Feed: no C7 name in title, brief, tips, reqs, stats or model (0.297318ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'title: Instagram'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/workspace/sysdraw-w3d3/before/tests/w3-2b-all-names.test.js:31:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'title: Instagram' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2b-all-names.test.js:30:36
+✖ fi2 Home Timeline (Twitter/X): no C7 name in title, brief, tips, reqs, stats or model (0.179204ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'title: Twitter'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/workspace/sysdraw-w3d3/before/tests/w3-2b-all-names.test.js:31:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'title: Twitter' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2b-all-names.test.js:30:36
+✖ fi3 Incident: Chat Without a Socket: no C7 name in title, brief, tips, reqs, stats or model (0.174426ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'brief: WhatsApp'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/workspace/sysdraw-w3d3/before/tests/w3-2b-all-names.test.js:31:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'brief: WhatsApp' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2b-all-names.test.js:30:36
+✖ fa1 YouTube Watch Page: no C7 name in title, brief, tips, reqs, stats or model (0.157517ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'title: YouTube'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/workspace/sysdraw-w3d3/before/tests/w3-2b-all-names.test.js:31:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'title: YouTube' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2b-all-names.test.js:30:36
+✖ fa2 Netflix-style Browse: no C7 name in title, brief, tips, reqs, stats or model (0.179304ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'title: Netflix'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/workspace/sysdraw-w3d3/before/tests/w3-2b-all-names.test.js:31:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'title: Netflix' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2b-all-names.test.js:33:1
+✖ shared RL rule labels and hints: no C7 name (0.480967ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'cache.hint: Redis',
+  +   'cdnOrigin.hint: S3',
+  +   's3.hint: S3',
+  +   'rlstore.label: Redis',
+  +   'rlstore.hint: Redis',
+  +   'nosql.hint: tweets',
+  +   'search.hint: Elasticsearch',
+  +   'sessionCache.hint: Redis',
+  +   'searchRead.hint: Elasticsearch',
+  +   'tokenCache.hint: Redis'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/workspace/sysdraw-w3d3/before/tests/w3-2b-all-names.test.js:36:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'cache.hint: Redis', 'cdnOrigin.hint: S3', 's3.hint: S3', 'rlstore.label: Redis', 'rlstore.hint: Redis', 'nosql.hint: tweets', 'search.hint: Elasticsearch', 'sessionCache.hint: Redis', 'searchRead.hint: Elasticsearch', 'tokenCache.hint: Redis' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2b-all-names.test.js:38:1
+✖ all 49 components: no C7 name in label, description, when-to-use or caveat (0.413069ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'cache[1]: Redis',
+  +   'sql[2]: Postgres',
+  +   'nosql[2]: Cassandra',
+  +   's3[1]: S3',
+  +   'search[1]: Elasticsearch',
+  +   'rl[4]: Redis'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/workspace/sysdraw-w3d3/before/tests/w3-2b-all-names.test.js:40:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'cache[1]: Redis', 'sql[2]: Postgres', 'nosql[2]: Cassandra', 's3[1]: S3', 'search[1]: Elasticsearch', 'rl[4]: Redis' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2b-all-names.test.js:42:1
+✖ landing demo node labels: no C7 name (0.434616ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'Redis Cache'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/workspace/sysdraw-w3d3/before/tests/w3-2b-all-names.test.js:45:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Redis Cache' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2b-all-names.test.js:47:1
+✖ approved Day 3 titles and labels (0.317213ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Instagram-style Feed'
+  - 'Kulhad Feed: Photo Stream'
+  
+      at TestContext.<anonymous> (/workspace/sysdraw-w3d3/before/tests/w3-2b-all-names.test.js:49:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Instagram-style Feed',
+    expected: 'Kulhad Feed: Photo Stream',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

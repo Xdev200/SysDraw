@@ -1,0 +1,98 @@
+PASS 1440 frontend campaign lists its scenarios (16 tiles)
+PASS 1440 frontend campaign titles: 0 C7 names
+PASS 1440 campaign shows "Kulhad Feed: Photo Stream" (fi1)
+PASS 1440 campaign shows "Kulhad Feed: Home Timeline (Frontend)" (fi2)
+PASS 1440 campaign shows "Video Watch Page" (fa1)
+PASS 1440 campaign shows "Streaming Browse Page" (fa2)
+PASS 1440 frontend campaign titles not clipped
+PASS 1440 fb1 opens under its id
+PASS 1440 fb2 opens under its id
+PASS 1440 fb3 opens under its id
+PASS 1440 fb4 opens under its id
+PASS 1440 fb4 "Typeahead Search": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 fb5 opens under its id
+PASS 1440 fi1 opens under its id
+PASS 1440 fi1 "Kulhad Feed: Photo Stream": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 fi1 panel title is "Kulhad Feed: Photo Stream" (got "Kulhad Feed: Photo Stream")
+PASS 1440 fi2 opens under its id
+PASS 1440 fi2 "Kulhad Feed: Home Timeline (Frontend)": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 fi2 panel title is "Kulhad Feed: Home Timeline (Frontend)" (got "Kulhad Feed: Home Timeline (Frontend)")
+PASS 1440 fi3 opens under its id
+PASS 1440 fi3 "Incident: Chat Without a Socket": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 fi4 opens under its id
+PASS 1440 fi5 opens under its id
+PASS 1440 fa1 opens under its id
+PASS 1440 fa1 "Video Watch Page": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 fa1 panel title is "Video Watch Page" (got "Video Watch Page")
+PASS 1440 fa2 opens under its id
+PASS 1440 fa2 "Streaming Browse Page": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 fa2 panel title is "Streaming Browse Page" (got "Streaming Browse Page")
+PASS 1440 fa3 opens under its id
+PASS 1440 fa4 opens under its id
+PASS 1440 fa5 opens under its id
+PASS 1440 all 15 frontend scenario panels, checklist labels/hints and models: 0 C7 names (705 strings)
+PASS 1440 backend checklist labels, hints and required chips across 24 scenarios: 0 C7 names (503 strings)
+PASS 1440 backend palette (19 items) and Inspect text: 0 C7 names
+PASS 1440 backend palette labels not clipped
+PASS 1440 backend palette has "In-memory Cache"
+PASS 1440 backend palette has "Object Storage"
+PASS 1440 backend palette has "Search Index"
+PASS 1440 frontend palette (30 items) and Inspect text: 0 C7 names
+PASS 1440 saved frontend design under fi1 loads with the same nodes and edges, stored text untouched
+PASS 1440 saved frontend design under fi2 loads with the same nodes and edges, stored text untouched
+PASS 1440 saved frontend design under fa1 loads with the same nodes and edges, stored text untouched
+PASS 1440 saved frontend design under fa2 loads with the same nodes and edges, stored text untouched
+PASS 1440 no page errors 
+PASS 1440 landing demo fix: 0 C7 names (20 strings)
+PASS 1440 landing demo fix shows "In-memory Cache"
+PASS 1440 landing demo problem: 0 C7 names (24 strings)
+PASS 1440 landing: no page errors 
+PASS 375 frontend campaign lists its scenarios (16 tiles)
+PASS 375 frontend campaign titles: 0 C7 names
+PASS 375 campaign shows "Kulhad Feed: Photo Stream" (fi1)
+PASS 375 campaign shows "Kulhad Feed: Home Timeline (Frontend)" (fi2)
+PASS 375 campaign shows "Video Watch Page" (fa1)
+PASS 375 campaign shows "Streaming Browse Page" (fa2)
+PASS 375 frontend campaign titles not clipped
+PASS 375 fb1 opens under its id
+PASS 375 fb2 opens under its id
+PASS 375 fb3 opens under its id
+PASS 375 fb4 opens under its id
+PASS 375 fb4 "Typeahead Search": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 fb5 opens under its id
+PASS 375 fi1 opens under its id
+PASS 375 fi1 "Kulhad Feed: Photo Stream": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 fi1 panel title is "Kulhad Feed: Photo Stream" (got "Kulhad Feed: Photo Stream")
+PASS 375 fi2 opens under its id
+PASS 375 fi2 "Kulhad Feed: Home Timeline (Frontend)": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 fi2 panel title is "Kulhad Feed: Home Timeline (Frontend)" (got "Kulhad Feed: Home Timeline (Frontend)")
+PASS 375 fi3 opens under its id
+PASS 375 fi3 "Incident: Chat Without a Socket": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 fi4 opens under its id
+PASS 375 fi5 opens under its id
+PASS 375 fa1 opens under its id
+PASS 375 fa1 "Video Watch Page": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 fa1 panel title is "Video Watch Page" (got "Video Watch Page")
+PASS 375 fa2 opens under its id
+PASS 375 fa2 "Streaming Browse Page": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 fa2 panel title is "Streaming Browse Page" (got "Streaming Browse Page")
+PASS 375 fa3 opens under its id
+PASS 375 fa4 opens under its id
+PASS 375 fa5 opens under its id
+PASS 375 all 15 frontend scenario panels, checklist labels/hints and models: 0 C7 names (705 strings)
+PASS 375 backend checklist labels, hints and required chips across 24 scenarios: 0 C7 names (503 strings)
+PASS 375 backend palette (19 items) and Inspect text: 0 C7 names
+PASS 375 backend palette labels not clipped
+PASS 375 backend palette has "In-memory Cache"
+PASS 375 backend palette has "Object Storage"
+PASS 375 backend palette has "Search Index"
+PASS 375 frontend palette (30 items) and Inspect text: 0 C7 names
+PASS 375 saved frontend design under fi1 loads with the same nodes and edges, stored text untouched
+PASS 375 saved frontend design under fi2 loads with the same nodes and edges, stored text untouched
+PASS 375 saved frontend design under fa1 loads with the same nodes and edges, stored text untouched
+PASS 375 saved frontend design under fa2 loads with the same nodes and edges, stored text untouched
+PASS 375 no page errors 
+PASS 375 landing demo fix: 0 C7 names (20 strings)
+PASS 375 landing demo fix shows "In-memory Cache"
+PASS 375 landing demo problem: 0 C7 names (24 strings)
+PASS 375 landing: no page errors 

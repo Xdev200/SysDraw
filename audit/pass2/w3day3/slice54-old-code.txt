@@ -1,0 +1,98 @@
+PASS 1440 frontend campaign lists its scenarios (16 tiles)
+FAIL 1440 frontend campaign titles: 0 C7 names -- Instagram in "Instagram-style Feed"; Twitter in "Home Timeline (Twitter/X)"; YouTube in "YouTube Watch Page"; Netflix in "Netflix-style Browse"
+FAIL 1440 campaign shows "Kulhad Feed: Photo Stream" (fi1)
+FAIL 1440 campaign shows "Kulhad Feed: Home Timeline (Frontend)" (fi2)
+FAIL 1440 campaign shows "Video Watch Page" (fa1)
+FAIL 1440 campaign shows "Streaming Browse Page" (fa2)
+PASS 1440 frontend campaign titles not clipped
+PASS 1440 fb1 opens under its id
+PASS 1440 fb2 opens under its id
+PASS 1440 fb3 opens under its id
+PASS 1440 fb4 opens under its id
+PASS 1440 fb4 "Typeahead Search": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 fb5 opens under its id
+PASS 1440 fi1 opens under its id
+PASS 1440 fi1 "Instagram-style Feed": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 1440 fi1 panel title is "Kulhad Feed: Photo Stream" (got "Instagram-style Feed")
+PASS 1440 fi2 opens under its id
+PASS 1440 fi2 "Home Timeline (Twitter/X)": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 1440 fi2 panel title is "Kulhad Feed: Home Timeline (Frontend)" (got "Home Timeline (Twitter/X)")
+PASS 1440 fi3 opens under its id
+PASS 1440 fi3 "Incident: Chat Without a Socket": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 fi4 opens under its id
+PASS 1440 fi5 opens under its id
+PASS 1440 fa1 opens under its id
+PASS 1440 fa1 "YouTube Watch Page": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 1440 fa1 panel title is "Video Watch Page" (got "YouTube Watch Page")
+PASS 1440 fa2 opens under its id
+PASS 1440 fa2 "Netflix-style Browse": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 1440 fa2 panel title is "Streaming Browse Page" (got "Netflix-style Browse")
+PASS 1440 fa3 opens under its id
+PASS 1440 fa4 opens under its id
+PASS 1440 fa5 opens under its id
+FAIL 1440 all 15 frontend scenario panels, checklist labels/hints and models: 0 C7 names (705 strings) -- Google in "You are building the search box for a docs site that wants to feel lik"; Instagram in "Instagram-style Feed"; Instagram in "Instagram-style Feed · Intermediate"; Twitter in "Home Timeline (Twitter/X)"; Twitter in "Home Timeline (Twitter/X) · Intermediate"; WhatsApp in "WhatsApp-style web chat shipped with only Browser → BFF REST calls. Me"; YouTube in "YouTube Watch Page"; YouTube in "YouTube Watch Page · Advanced"
+FAIL 1440 backend checklist labels, hints and required chips across 24 scenarios: 0 C7 names (503 strings) -- Redis in "Failing: Cache absorbs hot readsReads dominate. Connect Server → Cache"; Redis in "Reads dominate. Connect Server → Cache (Redis) so most reads never tou"; S3 in "Failing: Large blobs live in Object StorageDatabases are a terrible pl"; S3 in "Databases are a terrible place for images/video. Have servers or worke"; S3 in "Failing: CDN pulls from Object Storage (origin)The CDN needs an origin"; S3 in "The CDN needs an origin to fetch misses from. Connect CDN → Object Sto"; Redis in "Failing: Cache absorbs hot readsReads dominate. Connect Server → Cache"; Redis in "Reads dominate. Connect Server → Cache (Redis) so most reads never tou"
+FAIL 1440 backend palette (19 items) and Inspect text: 0 C7 names -- Redis in "Cache (Redis)"; S3 in "Object Storage (S3)"; Elasticsearch in "Search (Elasticsearch)"; Redis in "Cache (Redis) | In-memory key-value store, sub-ms reads."; Postgres in "SQL DB | Relational DB (Postgres/MySQL) with ACID transactions & joins"; Cassandra in "NoSQL DB | Key-value / wide-column / document store (Cassandra, Dynamo"
+PASS 1440 backend palette labels not clipped
+FAIL 1440 backend palette has "In-memory Cache"
+FAIL 1440 backend palette has "Object Storage"
+FAIL 1440 backend palette has "Search Index"
+PASS 1440 frontend palette (30 items) and Inspect text: 0 C7 names
+PASS 1440 saved frontend design under fi1 loads with the same nodes and edges, stored text untouched
+PASS 1440 saved frontend design under fi2 loads with the same nodes and edges, stored text untouched
+PASS 1440 saved frontend design under fa1 loads with the same nodes and edges, stored text untouched
+PASS 1440 saved frontend design under fa2 loads with the same nodes and edges, stored text untouched
+PASS 1440 no page errors 
+FAIL 1440 landing demo fix: 0 C7 names (20 strings) -- Redis in "Redis Cache"
+FAIL 1440 landing demo fix shows "In-memory Cache"
+FAIL 1440 landing demo problem: 0 C7 names (24 strings) -- Redis in "Redis Cache"
+PASS 1440 landing: no page errors 
+PASS 375 frontend campaign lists its scenarios (16 tiles)
+FAIL 375 frontend campaign titles: 0 C7 names -- Instagram in "Instagram-style Feed"; Twitter in "Home Timeline (Twitter/X)"; YouTube in "YouTube Watch Page"; Netflix in "Netflix-style Browse"
+FAIL 375 campaign shows "Kulhad Feed: Photo Stream" (fi1)
+FAIL 375 campaign shows "Kulhad Feed: Home Timeline (Frontend)" (fi2)
+FAIL 375 campaign shows "Video Watch Page" (fa1)
+FAIL 375 campaign shows "Streaming Browse Page" (fa2)
+PASS 375 frontend campaign titles not clipped
+PASS 375 fb1 opens under its id
+PASS 375 fb2 opens under its id
+PASS 375 fb3 opens under its id
+PASS 375 fb4 opens under its id
+PASS 375 fb4 "Typeahead Search": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 fb5 opens under its id
+PASS 375 fi1 opens under its id
+PASS 375 fi1 "Instagram-style Feed": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 375 fi1 panel title is "Kulhad Feed: Photo Stream" (got "Instagram-style Feed")
+PASS 375 fi2 opens under its id
+PASS 375 fi2 "Home Timeline (Twitter/X)": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 375 fi2 panel title is "Kulhad Feed: Home Timeline (Frontend)" (got "Home Timeline (Twitter/X)")
+PASS 375 fi3 opens under its id
+PASS 375 fi3 "Incident: Chat Without a Socket": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 fi4 opens under its id
+PASS 375 fi5 opens under its id
+PASS 375 fa1 opens under its id
+PASS 375 fa1 "YouTube Watch Page": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 375 fa1 panel title is "Video Watch Page" (got "YouTube Watch Page")
+PASS 375 fa2 opens under its id
+PASS 375 fa2 "Netflix-style Browse": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 375 fa2 panel title is "Streaming Browse Page" (got "Netflix-style Browse")
+PASS 375 fa3 opens under its id
+PASS 375 fa4 opens under its id
+PASS 375 fa5 opens under its id
+FAIL 375 all 15 frontend scenario panels, checklist labels/hints and models: 0 C7 names (705 strings) -- Google in "You are building the search box for a docs site that wants to feel lik"; Instagram in "Instagram-style Feed"; Instagram in "Instagram-style Feed · Intermediate"; Twitter in "Home Timeline (Twitter/X)"; Twitter in "Home Timeline (Twitter/X) · Intermediate"; WhatsApp in "WhatsApp-style web chat shipped with only Browser → BFF REST calls. Me"; YouTube in "YouTube Watch Page"; YouTube in "YouTube Watch Page · Advanced"
+FAIL 375 backend checklist labels, hints and required chips across 24 scenarios: 0 C7 names (503 strings) -- Redis in "Failing: Cache absorbs hot readsReads dominate. Connect Server → Cache"; Redis in "Reads dominate. Connect Server → Cache (Redis) so most reads never tou"; S3 in "Failing: Large blobs live in Object StorageDatabases are a terrible pl"; S3 in "Databases are a terrible place for images/video. Have servers or worke"; S3 in "Failing: CDN pulls from Object Storage (origin)The CDN needs an origin"; S3 in "The CDN needs an origin to fetch misses from. Connect CDN → Object Sto"; Redis in "Failing: Cache absorbs hot readsReads dominate. Connect Server → Cache"; Redis in "Reads dominate. Connect Server → Cache (Redis) so most reads never tou"
+FAIL 375 backend palette (19 items) and Inspect text: 0 C7 names -- Redis in "Cache (Redis)"; S3 in "Object Storage (S3)"; Elasticsearch in "Search (Elasticsearch)"; Redis in "Cache (Redis) | In-memory key-value store, sub-ms reads."; Postgres in "SQL DB | Relational DB (Postgres/MySQL) with ACID transactions & joins"; Cassandra in "NoSQL DB | Key-value / wide-column / document store (Cassandra, Dynamo"
+PASS 375 backend palette labels not clipped
+FAIL 375 backend palette has "In-memory Cache"
+FAIL 375 backend palette has "Object Storage"
+FAIL 375 backend palette has "Search Index"
+PASS 375 frontend palette (30 items) and Inspect text: 0 C7 names
+PASS 375 saved frontend design under fi1 loads with the same nodes and edges, stored text untouched
+PASS 375 saved frontend design under fi2 loads with the same nodes and edges, stored text untouched
+PASS 375 saved frontend design under fa1 loads with the same nodes and edges, stored text untouched
+PASS 375 saved frontend design under fa2 loads with the same nodes and edges, stored text untouched
+PASS 375 no page errors 
+FAIL 375 landing demo fix: 0 C7 names (20 strings) -- Redis in "Redis Cache"
+FAIL 375 landing demo fix shows "In-memory Cache"
+FAIL 375 landing demo problem: 0 C7 names (24 strings) -- Redis in "Redis Cache"
+PASS 375 landing: no page errors 
