@@ -5,9 +5,9 @@ const Onboarding={
     {id:'drag',title:'Drag a component',body:'Grab any component from the palette and drop it onto the canvas.',
      anchor:()=>document.querySelector('#pal'),place:'left',done:o=>g.nodes.length>o.base.nodes,
      nar:{title:'Add a component',body:'Tap <b>'+ui('puzzle')+'Parts</b>, then tap any component to put it on the canvas.',anchor:()=>document.body.hasAttribute('data-drawer')?document.querySelector('#pal .pi'):document.querySelector('#btnParts'),place:'below'}},
-    {id:'connect',title:'Connect two components',body:'Drag from the <b class=port-word>orange port</b> on the right edge of a node and drop it on another node to draw an arrow. (Add a second component first if you need one.)',
+    {id:'connect',title:'Connect two components',body:'Drag from the <b class=port-word>orange dot</b> on a part\'s right edge and drop it on another part. Need two parts? Add one more first.',
      anchor:()=>{const ps=document.querySelectorAll('#ng .port');return ps.length?ps[0]:document.querySelector('#wrap')},place:'below',done:o=>g.edges.length>o.base.edges,
-     nar:{body:'Tap the <b class=port-word>orange port</b> on a node, then tap another node to draw an arrow. Dragging from the port works too. (Add a second component first if you need one.)'}},
+     nar:{body:'Tap the <b class=port-word>orange dot</b> on a part, then tap another part. Dragging from the dot works too. Need two parts? Add one more first.'}},
     {id:'check',title:'Check your design',body:'Press <b>Check design</b> to grade it against the scenario. Stuck? <b>'+ui('bulb')+'Hint</b> reveals what\'s missing.',
      anchor:()=>document.querySelector('#chk'),place:'below',done:o=>o.checked}
   ],

@@ -8,13 +8,13 @@ const Landing=(()=>{
   const NW=158,NH=58;
   const CHECKS={
     problem:[
-      {on:false,label:'SPOF on one server'},
+      {on:false,label:'One server: one crash takes the site down'},
       {on:false,label:'Slow responses under load'},
       {on:false,label:'No cache layer'},
       {on:false,label:'Scale: a single instance'}
     ],
     fix:[
-      {on:true,label:'No SPOF'},
+      {on:true,label:'No single point of failure'},
       {on:true,label:'Fast reads: cache serves hot data'},
       {on:true,label:'Cache layer active'},
       {on:true,label:'Scales out: add servers behind the load balancer'}

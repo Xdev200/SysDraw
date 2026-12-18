@@ -151,7 +151,7 @@ function affiliateHTML(ctx){const A=(CONFIG.AFFILIATES||[]).map((a,i)=>({...a,i}
 // the Learn card starts collapsed and keeps the user's last choice
 function setLearnOpen(on){const v=on?'1':'0';if(STORE.get('ui.learnOpen')!==v)STORE.set('ui.learnOpen',v)}
 function learnHTML(s){const L=s.learn||{},cs=(L.concepts||[]).map(id=>Concepts.get(id)).filter(Boolean),links=linksHTML(L.links),aff=affiliateHTML('learn');if(!cs.length&&!links&&!aff)return'';
- return`<details class=learn${STORE.get('ui.learnOpen')=='1'?' open':''} ontoggle="setLearnOpen(this.open)"><summary>${ui('books')}Learn first <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard onclick="openTopic('${esc(c.id)}')"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
+ return`<details class=learn${STORE.get('ui.learnOpen')=='1'?' open':''} ontoggle="setLearnOpen(this.open)"><summary>${ui('books')}Read first (optional) · <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard onclick="openTopic('${esc(c.id)}')"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
 const chip=(t,no)=>`<span class="chip${no?' chip-no':''}">${iconSVG(t,22)}${cname(t)}</span>`;
 // Inspect → Connections: the same list serves keyboard, screen-reader and touch users (no drag needed to add or remove an arrow)
 function connsHTML(){const n=N(inspectId);if(!n)return'';const outs=g.edges.filter(e=>e.a==n.id),ins=g.edges.filter(e=>e.b==n.id);
@@ -177,9 +177,9 @@ function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='in
   if(!inspectT){b.innerHTML='<p class=mut>Click any component (on the canvas or in the palette) to learn about it.</p>';return}const c=C[inspectT];
   const cc=Concepts.forComponent(inspectT),del=sel&&sel.n&&sel.n.t==inspectT?'<p><button type=button id=insDel class="dng" aria-label="Delete '+esc(nodeLabel(sel.n))+'">'+ui('trash')+'Delete this part</button></p><p class=mut>On a keyboard you can also press Delete. Undo brings it back.</p>':'';
   b.innerHTML=`<div style="text-align:center">${iconSVG(inspectT,64)}</div><h2>${c[1]}</h2><p>${c[2]}</p>`+del+(cc?conceptCard(cc):`<h3>When to use</h3><p>${c[3]}</p><h3>Trade-offs</h3><p>${c[4]}</p>`)+connsHTML();return}
- if(!cur){b.innerHTML=`<h2>Free build</h2><p>Sandbox mode: drag components, wire them up, then press <b>Check</b> for a quick sanity review (no XP).</p><button class=pri onclick="showCampaign()">${ui('map')}Open the campaign</button> <button onclick="startDaily()">${ui('calendar')}Daily challenge</button>${hintsHTML()}${resultHTML()}`;return}
+ if(!cur){b.innerHTML=`<h2>Free build</h2><p>Free build: no scenario and no XP. Check design runs 4 basic checks (entry, database, monitoring, everything wired).</p><button class=pri onclick="showCampaign()">${ui('map')}Open the campaign</button> <button onclick="startDaily()">${ui('calendar')}Daily challenge</button>${hintsHTML()}${resultHTML()}`;return}
  const s=cur,isD=dailyScenario()&&dailyScenario().id==s.id;
- b.innerHTML=`<div><span class="chip ${TIER_CHIP[s.tier]}">${s.tier}</span>${s.type=='incident'?'<span class="chip chip-ink">'+ui('siren')+'Incident</span>':''}${isD?'<span class="chip chip-sunk">'+ui('calendar')+'Daily +75 XP</span>':''}</div>
+ b.innerHTML=`<div><span class="chip ${TIER_CHIP[s.tier]}">${s.tier}</span>${s.type=='incident'?'<span class="chip chip-ink">'+ui('siren')+'Incident</span>':''}${isD?'<span class="chip chip-sunk">'+ui('calendar')+'Today\'s daily · +75 XP bonus</span>':''}</div>
  <h2>${esc(s.title)}</h2><div class=brief>${esc(s.brief)}</div>
  <h3>Requirements</h3>${checklistHTML(s)}${learnHTML(s)}
  ${s.stats&&Object.keys(s.stats).length?`<h3>Targets</h3><div class=stats>${Object.entries(s.stats).map(([k,v])=>`<div class=stat><small>${k.replace('ReadWrite','Read : Write')}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}
@@ -215,11 +215,14 @@ function resultHTML(){if(!lastRes)return'';const r=lastRes;
  return`<h3>Review</h3><div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>${xpLine(r)}<p class="mut stale" id=stale${r.stale?'':' hidden'}>Edited since your last Check. Press <b>Check design</b> to refresh.</p>${r.rs.map((x,i)=>ruleRow(x,i,x.ok?'ok':'fail')).join('')}</div>`}
 function nextScenario(){const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;const i=list.indexOf(cur);return i>=0?list.slice(i+1).find(playable):null}
 // ---------- scenario flow ----------
+function lockWhy(s){const list=scenarioList(s.track||'backend'),i=list.indexOf(s),prev=list[i-1];
+ if(!prev)return 'Solve the previous scenario to unlock this one.';
+ return prev.tier!=s.tier?`Solve 60% of the ${prev.tier} scenarios first.`:`Solve “${esc(prev.title)}” first.`}
 function openScenario(id,opts){const s=findS(id);if(!s)return false;
  if(s.track&&typeof setTrack==='function'&&s.track!==curTrack)setTrack(s.track,{keepScenario:true});
  if(!s.custom&&!isLive(s)){soonToast(s.tier);return false}
  if(proLocked(s)){showPricing(`"${s.title}" is a Pro scenario`);return false}
- if(!(opts&&opts.fromLanding)&&!playable(s)){toast(ui('lock')+'Locked','Solve the previous scenario to unlock this one.');return false}
+ if(!(opts&&opts.fromLanding)&&!playable(s)){toast(ui('lock')+'Locked',lockWhy(s));return false}
  flushAutosave();cur=s;attemptHints=0;revealed=new Set();lastRes=null;closeModal();track('scenario_start',{id:s.id,tier:s.tier,type:s.type});
  setGraph(storedGraph('draft.'+s.id)||storedGraph('design.'+s.id)||s.start);
  $('#banner').style.display=s.type=='incident'?'block':'none';$('#banner').innerHTML=s.type=='incident'?ui('siren')+'Incident: fix the existing (broken) design':'';
@@ -236,8 +239,8 @@ function doCheck(){const s=cur||{rules:['entry','db','mon','conn'],required:[],f
  lastRes=r;announceCheck(r);updateHeader();setTab('brief');if(narrow()){setDrawer('side');const sb=$('#sideBody'),rs=$('#sideBody .res');if(rs)sb.scrollTop+=rs.getBoundingClientRect().top-sb.getBoundingClientRect().top-6}Onboarding.onCheck();return r}
 function revealHint(label){if(revealed.has(label))return;if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(label);updateHeader();renderSide()}
 function hintBtn(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);const fail=r.rs.filter(x=>!x.ok);
- if(!fail.length){toast(ui('check')+'Looks good','All checks pass. Hit Check to claim your stars!');return}
- const x=fail.find(x=>!revealed.has(x.label));if(!x){toast(ui('bulb')+'All hints revealed','Every failing check already has its hint shown in the Scenario panel.');setTab('brief');return}
+ if(!fail.length){toast(ui('check')+'All checks pass','Press Check design to collect your stars.');return}
+ const x=fail.find(x=>!revealed.has(x.label));if(!x){toast(ui('bulb')+'All hints revealed','Every failing check already shows its hint in the Scenario tab.');setTab('brief');return}
  if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(x.label);
  toast(ui('bulb')+'Hint',esc(x.hint));updateHeader();setTab('brief')}
 function hintsHTML(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const rs=scenarioRules(s).filter(x=>revealed.has(x.label));if(!rs.length||lastRes)return'';
@@ -246,7 +249,7 @@ function hintsHTML(){const s=cur||{rules:['entry','db','mon','conn'],required:[]
 function updateHeader(){const L=levelOf(P.xp);$('#lvlRing').style.setProperty('--p',(L.pct*100)+'%');$('#lvlNum').textContent=L.i+1;$('#lvlTitle').textContent=L.title;
  $('#xpTxt').textContent=`${P.xp} XP`+(L.next?` / ${L.next}`:'');$('#xpFill').style.width=(L.pct*100)+'%';$('#streak').innerHTML=ui('flame')+P.streak;
  $('#scTitle').innerHTML=cur?`<b>${esc(cur.title)}</b> · ${cur.tier}`:'Free build';
- const hl=hintsLeft();$('#hintLeft').textContent=hl==Infinity?'∞':hl;$('#hint').setAttribute('aria-label',hl==Infinity?'Hint, unlimited':'Hint, '+hl+' left');$('#goPro').style.display=isPro()?'none':'';$('#proTag').style.display=CONFIG.PRO_ENABLED&&P.pro?'':'none';
+ const hl=hintsLeft();$('#hintLeft').textContent=hl==Infinity?'':hl;$('#hint').setAttribute('aria-label',hl==Infinity?'Hint, unlimited':'Hint, '+hl+' left');$('#goPro').style.display=isPro()?'none':'';$('#proTag').style.display=CONFIG.PRO_ENABLED&&P.pro?'':'none';
  document.querySelectorAll('[data-pro]').forEach(b=>b.querySelector('.lk')&&(b.querySelector('.lk').innerHTML=isPro()?'':ui('lock',null,'Pro feature')))}
 // ---------- simulate ----------
 let simT=null;function toggleSim(){if(simT){clearInterval(simT);simT=null;$('#dg').innerHTML='';$('#sim').innerHTML=ui('play')+'Simulate';return}$('#sim').innerHTML=ui('stop')+'Stop';bump('sims');
@@ -288,7 +291,7 @@ addEventListener('pagehide',flushAutosave);addEventListener('beforeunload',flush
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flushAutosave()});
 // ---------- save / export ----------
 const slot=()=>'design.'+(cur?cur.id:'free');
-function saveDesign(){if(STORE.set(slot(),JSON.stringify(g)))toast(ui('save')+'Saved','Design saved in this browser.');else toast(ui('warning')+'Not saved','This browser blocked or filled its storage. Use File → Export JSON to keep a copy.')}
+function saveDesign(){if(STORE.set(slot(),JSON.stringify(g)))toast(ui('save')+'Saved','Saved in this browser only. Use Export JSON to keep a copy.');else toast(ui('warning')+'Not saved','This browser blocked or filled its storage. Use File → Export JSON to keep a copy.')}
 function loadDesign(){const s=storedGraph(slot());if(s){replaceGraph(s);toast(ui('folder')+'Loaded','Restored your saved design.')}else toast('Nothing saved','No saved design for this scenario yet.')}
 function resetDesign(){const base=cur&&cur.start?{nodes:cur.start.nodes,edges:cur.start.edges}:{nodes:[],edges:[]},dirty=Hist.snap()!==JSON.stringify(base),saved=STORE.get(slot())!=null;
  const go=()=>{const old=STORE.get(slot());if(old!=null)STORE.set('backup.reset.'+slot(),old);STORE.del(slot());setGraph(base,true);Hist.push();dropDraft();lastRes=null;renderSide()};
@@ -361,7 +364,7 @@ $('#modal').onmousedown=e=>{if(e.target.id=='modal')closeModal()};
 
 function trackStars(){return liveScenarios().reduce((a,s)=>a+((P.best[s.id]||{}).stars||0),0)}
 function campaignIcon(s){const t=(s.required&&s.required[0])||(typeof curTrack!=='undefined'&&curTrack==='frontend'?'browser-client':'server');return iconSVG(s.type=='incident'?(ICON['error-tracking']?'error-tracking':'mon'):t,34)}
-function showCampaign(){const d=dailyScenario();const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;let h=`<h1>${ui('map')}Campaign</h1><p class=mut>${trackStars()} / ${liveScenarios().length*3} stars · Solve scenarios to unlock the next. Orange outline = today's daily challenge.</p>`;
+function showCampaign(){const d=dailyScenario();const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;let h=`<h1>${ui('map')}Campaign</h1><p class=mut>${trackStars()} / ${liveScenarios().length*3} stars · Solve a scenario to unlock the next one. Today's daily challenge (+75 XP) has an orange outline.</p>`;
  TIERS.forEach(t=>{const ss=list.filter(s=>s.tier==t),done=ss.filter(s=>(P.best[s.id]||{}).stars>0).length;
   if(!tierLive(t)){h+=`<div class="tierRow soonRow"><h3><span class="chip ${TIER_CHIP[t]}">${t}</span> <span class="chip chip-sunk">${ui('barrier')}Coming soon</span> <span class=mut>${ss.length} scenarios in the works</span></h3><div class=trk>`+ss.map((s,i)=>(i?'<div class=conn></div>':'')+`<div class="mn soon" onclick="soonToast('${t}')"><span class=lk>${ui('barrier',null,'Coming soon')}</span><div>${campaignIcon(s)}</div><div class=ti>${s.type=='incident'?ui('siren'):''}${esc(s.title)}</div><div class="mut" style="font-size:11.5px">Coming soon</div></div>`).join('')+`</div></div>`;return}
   h+=`<div class=tierRow><h3><span class="chip ${TIER_CHIP[t]}">${t}</span> <span class=mut>${done}/${ss.length} solved · ${TIER_XP[t]} XP each</span></h3><div class=trk>`+ss.map((s,i)=>{const b=P.best[s.id]||{},pl=proLocked(s),pu=progressUnlocked(s);
@@ -394,7 +397,7 @@ function showProfile(){const L=levelOf(P.xp);
  <div class=pgrid><div class=pstat><b>${P.solves}</b>Scenarios solved</div><div class=pstat><b>${ui('star')}${totalStars()}</b>Stars</div><div class=pstat><b>${ui('flame')}${P.streak}</b>Day streak (best ${P.bestStreak})</div><div class=pstat><b>${visibleAch().filter(a=>P.ach[a[0]]).length}/${visibleAch().length}</b>Badges</div>
  <div class=pstat><b>${P.placed}</b>Components placed</div><div class=pstat><b>${P.wires}</b>Connections</div><div class=pstat><b>${P.totalHints}</b>Hints used</div><div class=pstat><b>${P.sims}</b>Simulations</div></div>
  <h3>Achievements</h3><div class=achs>${visibleAch().map(([id,ic,n,d])=>`<div class="ach${P.ach[id]?'':' off'}"><div class=ai>${ui(ic,28)}</div><b>${n}</b><div class=mut>${d}</div></div>`).join('')}</div>
- <p style="margin-top:14px"><button onclick="if(confirm('Reset all progress?')){STORE.del(PKEY);location.reload()}">Reset progress</button></p>`)}
+ <p style="margin-top:14px"><button onclick="if(confirm('Delete all XP, stars, streak and badges on this browser? Saved designs stay. This can\'t be undone.')){STORE.del(PKEY);location.reload()}">Reset progress</button></p>`)}
 function showCustom(){if(!isPro()){showPricing('Custom scenarios');return}
  const ck=n=>`<div class=ckgrid>${Object.keys(C).map(k=>`<label style="margin:0;color:var(--txt)"><input type=checkbox name=${n} value=${k}> ${cname(k)}</label>`).join('')}</div>`;
  modal(`<h1>${ui('pencil')}Create a custom scenario</h1><p class=mut>Great for bootcamps, interview prep or teaching your team.</p><div class=form>

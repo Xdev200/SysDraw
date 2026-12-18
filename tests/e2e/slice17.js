@@ -23,9 +23,9 @@ const {start}=require('./serve');
  // 2. Before / after toggle
  await p.click('.ldemo-toggle [data-state="problem"]');await sleep(200);
  t(await A.ev(()=>document.getElementById('landing').dataset.demo==='problem'&&Landing.state==='problem'),'Problem: Bottleneck toggle sets the demo state');
- t(await A.ev(()=>/SPOF/i.test(document.getElementById('lChecks').innerText)&&document.querySelectorAll('#lChecks .lcheck.off').length>=3),'problem state shows failed checks (SPOF / latency)');
+ t(await A.ev(()=>/one crash takes the site down/i.test(document.getElementById('lChecks').innerText)&&document.querySelectorAll('#lChecks .lcheck.off').length>=3),'problem state shows failed checks (single point of failure / latency)');
  await p.click('.ldemo-toggle [data-state="fix"]');await sleep(200);
- t(await A.ev(()=>document.getElementById('landing').dataset.demo==='fix'&&/No SPOF/i.test(document.getElementById('lChecks').innerText)&&document.querySelectorAll('#lChecks .lcheck.on').length===4),'Wired Fix: Scaled turns the checks green');
+ t(await A.ev(()=>document.getElementById('landing').dataset.demo==='fix'&&/No single point of failure/i.test(document.getElementById('lChecks').innerText)&&document.querySelectorAll('#lChecks .lcheck.on').length===4),'Wired Fix: Scaled turns the checks green');
 
  // 3. Quick-start chip launches that scenario on the canvas
  const chipTitle=await A.ev(()=>{const b=document.querySelector('.lchip[data-id="b5"]');return b?b.innerText:''});
