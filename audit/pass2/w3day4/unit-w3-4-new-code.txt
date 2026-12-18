@@ -1,0 +1,30 @@
+✔ #1 instruction pill: After present, Before gone (1.052354ms)
+✔ #2 score line: After present, Before gone (0.148402ms)
+✔ #3 score line, no star: After present, Before gone (0.134807ms)
+✔ #4 success toast: After present, Before gone (0.140637ms)
+✔ #5 no new XP: After present, Before gone (0.139483ms)
+✔ #6 hint toast, all pass: After present, Before gone (0.19366ms)
+✔ #7 hint toast, all revealed: After present, Before gone (0.112559ms)
+✔ #8 hint button: After present, Before gone (0.125415ms)
+✔ #9 save toast: After present, Before gone (0.121284ms)
+✔ #10 Reset menu label: After present, Before gone (0.188687ms)
+✔ #11 Clear menu label: After present, Before gone (0.18141ms)
+✔ #12 locked toast: After present, Before gone (0.117342ms)
+✔ #13 campaign subtitle: After present, Before gone (0.070269ms)
+✔ #14 daily badge: After present, Before gone (0.100296ms)
+✔ #15 coach step 2: After present, Before gone (0.192593ms)
+✔ #16 Learn first: After present, Before gone (0.117171ms)
+✔ #17 affiliate block: After present, Before gone (0.101087ms)
+✔ #18 profile reset: After present, Before gone (0.076852ms)
+✔ #19 landing demo checks: After present, Before gone (1.081488ms)
+✔ #20 free-build panel: After present, Before gone (0.150537ms)
+✔ #10/#11 the W1-9 confirms still say the canvas change can be undone (0.512193ms)
+✔ #12 tier-boundary lock names the 60% rule instead of one scenario (0.413103ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70.513535

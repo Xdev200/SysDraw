@@ -397,7 +397,7 @@ function showProfile(){const L=levelOf(P.xp);
  <div class=pgrid><div class=pstat><b>${P.solves}</b>Scenarios solved</div><div class=pstat><b>${ui('star')}${totalStars()}</b>Stars</div><div class=pstat><b>${ui('flame')}${P.streak}</b>Day streak (best ${P.bestStreak})</div><div class=pstat><b>${visibleAch().filter(a=>P.ach[a[0]]).length}/${visibleAch().length}</b>Badges</div>
  <div class=pstat><b>${P.placed}</b>Components placed</div><div class=pstat><b>${P.wires}</b>Connections</div><div class=pstat><b>${P.totalHints}</b>Hints used</div><div class=pstat><b>${P.sims}</b>Simulations</div></div>
  <h3>Achievements</h3><div class=achs>${visibleAch().map(([id,ic,n,d])=>`<div class="ach${P.ach[id]?'':' off'}"><div class=ai>${ui(ic,28)}</div><b>${n}</b><div class=mut>${d}</div></div>`).join('')}</div>
- <p style="margin-top:14px"><button onclick="if(confirm('Delete all XP, stars, streak and badges on this browser? Saved designs stay. This can\'t be undone.')){STORE.del(PKEY);location.reload()}">Reset progress</button></p>`)}
+ <p style="margin-top:14px"><button onclick="if(confirm('Delete all XP, stars, streak and badges on this browser? Saved designs stay. This can\\\'t be undone.')){STORE.del(PKEY);location.reload()}">Reset progress</button></p>`)}
 function showCustom(){if(!isPro()){showPricing('Custom scenarios');return}
  const ck=n=>`<div class=ckgrid>${Object.keys(C).map(k=>`<label style="margin:0;color:var(--txt)"><input type=checkbox name=${n} value=${k}> ${cname(k)}</label>`).join('')}</div>`;
  modal(`<h1>${ui('pencil')}Create a custom scenario</h1><p class=mut>Great for bootcamps, interview prep or teaching your team.</p><div class=form>

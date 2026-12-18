@@ -1,0 +1,305 @@
+✔ #1 instruction pill: After present, Before gone (1.114239ms)
+✔ #2 score line: After present, Before gone (0.160006ms)
+✔ #3 score line, no star: After present, Before gone (0.141511ms)
+✔ #4 success toast: After present, Before gone (0.135012ms)
+✔ #5 no new XP: After present, Before gone (0.139772ms)
+✖ #6 hint toast, all pass: After present, Before gone (0.621098ms)
+✖ #7 hint toast, all revealed: After present, Before gone (0.174962ms)
+✖ #8 hint button: After present, Before gone (0.148577ms)
+✖ #9 save toast: After present, Before gone (0.149076ms)
+✖ #10 Reset menu label: After present, Before gone (0.213875ms)
+✖ #11 Clear menu label: After present, Before gone (0.165868ms)
+✖ #12 locked toast: After present, Before gone (0.116809ms)
+✖ #13 campaign subtitle: After present, Before gone (0.084788ms)
+✖ #14 daily badge: After present, Before gone (0.105245ms)
+✖ #15 coach step 2: After present, Before gone (0.100591ms)
+✖ #16 Learn first: After present, Before gone (0.145922ms)
+✔ #17 affiliate block: After present, Before gone (0.186831ms)
+✖ #18 profile reset: After present, Before gone (0.985678ms)
+✖ #19 landing demo checks: After present, Before gone (0.159909ms)
+✖ #20 free-build panel: After present, Before gone (0.069606ms)
+✔ #10/#11 the W1-9 confirms still say the canvas change can be undone (0.551534ms)
+✖ #12 tier-boundary lock names the 60% rule instead of one scenario (3.815959ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 7
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.789486
+
+✖ failing tests:
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #6 hint toast, all pass: After present, Before gone (0.621098ms)
+  AssertionError [ERR_ASSERTION]: missing After: Press Check design to collect your stars.
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #7 hint toast, all revealed: After present, Before gone (0.174962ms)
+  AssertionError [ERR_ASSERTION]: missing After: Every failing check already shows its hint in the Scenario tab.
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #8 hint button: After present, Before gone (0.148577ms)
+  AssertionError [ERR_ASSERTION]: missing After: $('#hintLeft').textContent=hl==Infinity?'':hl;
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #9 save toast: After present, Before gone (0.149076ms)
+  AssertionError [ERR_ASSERTION]: missing After: Saved in this browser only. Use Export JSON to keep a copy.
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #10 Reset menu label: After present, Before gone (0.213875ms)
+  AssertionError [ERR_ASSERTION]: missing After: Reset to starting design…
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #11 Clear menu label: After present, Before gone (0.165868ms)
+  AssertionError [ERR_ASSERTION]: missing After: Clear canvas…
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #12 locked toast: After present, Before gone (0.116809ms)
+  AssertionError [ERR_ASSERTION]: missing After: Solve “${esc(prev.title)}” first.
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #13 campaign subtitle: After present, Before gone (0.084788ms)
+  AssertionError [ERR_ASSERTION]: missing After: Solve a scenario to unlock the next one. Today's daily challenge (+75 XP) has an orange outline.
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #14 daily badge: After present, Before gone (0.105245ms)
+  AssertionError [ERR_ASSERTION]: missing After: Today\'s daily · +75 XP bonus
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #15 coach step 2: After present, Before gone (0.100591ms)
+  AssertionError [ERR_ASSERTION]: missing After: on a part\'s right edge and drop it on another part. Need two parts? Add one more first.
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #16 Learn first: After present, Before gone (0.145922ms)
+  AssertionError [ERR_ASSERTION]: missing After: Read first (optional) · <span class=mut>
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #18 profile reset: After present, Before gone (0.985678ms)
+  AssertionError [ERR_ASSERTION]: missing After: Delete all XP, stars, streak and badges on this browser? Saved designs stay. This can
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #19 landing demo checks: After present, Before gone (0.159909ms)
+  AssertionError [ERR_ASSERTION]: missing After: One server: one crash takes the site down
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:29:43
+✖ #20 free-build panel: After present, Before gone (0.069606ms)
+  AssertionError [ERR_ASSERTION]: missing After: Free build: no scenario and no XP. Check design runs 4 basic checks (entry, database, monitoring, everything wired).
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:30:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-4-microcopy.test.js:37:1
+✖ #12 tier-boundary lock names the 60% rule instead of one scenario (3.815959ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(rd('js/app.js').includes('Solve 60% of the ${prev.tier} scenarios first.'))
+  
+      at TestContext.<anonymous> (/tmp/w3d4-old/tests/w3-4-microcopy.test.js:38:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

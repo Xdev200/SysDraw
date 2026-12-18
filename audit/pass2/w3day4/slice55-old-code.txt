@@ -1,0 +1,80 @@
+FAIL 1440 landing problem: check reads "One server: one crash takes the site down" (SPOF on one server | Slow responses under load | No cache layer | Scale: a single instance)
+FAIL 1440 landing problem: no check says "SPOF on one server" or "SPOF"
+PASS 1440 landing problem: check text not clipped []
+FAIL 1440 landing fix: check reads "No single point of failure" (No SPOF | Fast reads: cache serves hot data | Cache layer active | Scales out: add servers behind the load balancer)
+FAIL 1440 landing fix: no check says "No SPOF" or "SPOF"
+PASS 1440 landing fix: check text not clipped []
+PASS 1440 landing: no page errors 
+FAIL 1440 hint button reads "Hint" with no ∞ (visible "Hint ∞")
+PASS 1440 hint button accessible name stays "Hint, unlimited"
+FAIL 1440 campaign subtitle: "3 / 60 stars · Solve scenarios to unlock the next. Orange outline = today's daily challenge."
+FAIL 1440 campaign subtitle: old "Orange outline =" gone
+PASS 1440 campaign subtitle not clipped
+FAIL 1440 daily badge reads "Today's daily · +75 XP bonus"
+FAIL 1440 daily badge: old "Daily +75 XP" gone
+PASS 1440 daily badge not clipped ["ok"]
+FAIL 1440 Learn first summary reads "Learn first 3 concepts"
+FAIL 1440 old "Learn first" gone from the summary
+PASS 1440 Read first summary not clipped
+FAIL 1440 all-revealed hint toast: ["All hints revealed Every failing check already has its hint shown in the Scenario panel.","All hints revealed Every failing check already has its hint shown in the Scenario panel."]
+FAIL 1440 all-revealed hint toast: old "Scenario panel" gone
+FAIL 1440 all-pass hint toast: ["Looks good All checks pass. Hit Check to claim your stars!"]
+FAIL 1440 all-pass hint toast: old "Looks good" / "Hit Check" gone
+FAIL 1440 save toast: ["Saved Design saved in this browser."]
+FAIL 1440 save toast: old "Design saved in this browser." gone
+PASS 1440 save toast not clipped ["ok"]
+FAIL 1440 locked toast names the prerequisite "The Slow Homepage": ["Locked Solve the previous scenario to unlock this one."]
+FAIL 1440 locked toast: old "Solve the previous scenario…" gone
+FAIL 1440 tier-boundary locked toast (i1): ["Locked Solve the previous scenario to unlock this one."]
+FAIL 1440 File menu Reset reads "Reset scenario"
+FAIL 1440 File menu Clear reads "Clear canvas"
+PASS 1440 Clear confirm still says it can be undone: "Clear the canvas? This removes 2 components and 1 connection. You can undo it with Ctrl+Z. A design you saved with File → Save is not touche"
+PASS 1440 Reset confirm still says the canvas change can be undone: "Reset this scenario? The canvas goes back to empty, discarding your 2 components and your saved copy of this scenario. You can undo the canv"
+FAIL 1440 profile reset confirm: "Reset all progress?"
+FAIL 1440 free-build panel: "Free build Sandbox mode: drag components, wire them up, then press Check for a quick sanity review (no XP). Open the campaign Daily challenge"
+FAIL 1440 free-build panel: old "Sandbox mode" / "sanity review" gone
+PASS 1440 free-build text not clipped
+PASS 1440 workspace: no page errors 
+FAIL 1440 coach step 2: "STEP 2 OF 3 Connect two components Drag from the orange port on the right edge of a node and drop it on another node to draw an arrow. (Add a second component first if you need one.) Skip tour Next →"
+FAIL 1440 coach step 2: old "orange port" / "second component" gone
+PASS 1440 coach: no page errors 
+FAIL 375 landing problem: check reads "One server: one crash takes the site down" (SPOF on one server | Slow responses under load | No cache layer | Scale: a single instance)
+FAIL 375 landing problem: no check says "SPOF on one server" or "SPOF"
+PASS 375 landing problem: check text not clipped []
+FAIL 375 landing fix: check reads "No single point of failure" (No SPOF | Fast reads: cache serves hot data | Cache layer active | Scales out: add servers behind the load balancer)
+FAIL 375 landing fix: no check says "No SPOF" or "SPOF"
+PASS 375 landing fix: check text not clipped []
+PASS 375 landing: no page errors 
+FAIL 375 hint button reads "Hint" with no ∞ (visible "Hint ∞")
+PASS 375 hint button accessible name stays "Hint, unlimited"
+FAIL 375 campaign subtitle: "3 / 60 stars · Solve scenarios to unlock the next. Orange outline = today's daily challenge."
+FAIL 375 campaign subtitle: old "Orange outline =" gone
+PASS 375 campaign subtitle not clipped
+FAIL 375 daily badge reads "Today's daily · +75 XP bonus"
+FAIL 375 daily badge: old "Daily +75 XP" gone
+PASS 375 daily badge not clipped ["ok"]
+FAIL 375 Learn first summary reads "Learn first 3 concepts"
+FAIL 375 old "Learn first" gone from the summary
+PASS 375 Read first summary not clipped
+FAIL 375 all-revealed hint toast: ["All hints revealed Every failing check already has its hint shown in the Scenario panel.","All hints revealed Every failing check already has its hint shown in the Scenario panel."]
+FAIL 375 all-revealed hint toast: old "Scenario panel" gone
+FAIL 375 all-pass hint toast: ["Looks good All checks pass. Hit Check to claim your stars!"]
+FAIL 375 all-pass hint toast: old "Looks good" / "Hit Check" gone
+FAIL 375 save toast: ["Saved Design saved in this browser."]
+FAIL 375 save toast: old "Design saved in this browser." gone
+PASS 375 save toast not clipped ["ok"]
+FAIL 375 locked toast names the prerequisite "The Slow Homepage": ["Locked Solve the previous scenario to unlock this one."]
+FAIL 375 locked toast: old "Solve the previous scenario…" gone
+FAIL 375 tier-boundary locked toast (i1): ["Locked Solve the previous scenario to unlock this one."]
+FAIL 375 File menu Reset reads "Reset scenario"
+FAIL 375 File menu Clear reads "Clear canvas"
+PASS 375 Clear confirm still says it can be undone: "Clear the canvas? This removes 2 components and 1 connection. You can undo it with Ctrl+Z. A design you saved with File → Save is not touche"
+PASS 375 Reset confirm still says the canvas change can be undone: "Reset this scenario? The canvas goes back to empty, discarding your 2 components and your saved copy of this scenario. You can undo the canv"
+FAIL 375 profile reset confirm: "Reset all progress?"
+FAIL 375 free-build panel: "Free build Sandbox mode: drag components, wire them up, then press Check for a quick sanity review (no XP). Open the campaign Daily challenge"
+FAIL 375 free-build panel: old "Sandbox mode" / "sanity review" gone
+PASS 375 free-build text not clipped
+PASS 375 workspace: no page errors 
+FAIL 375 coach step 2: "STEP 2 OF 3 Connect two components Tap the orange port on a node, then tap another node to draw an arrow. Dragging from the port works too. (Add a second component first if you need one.) Skip tour Next →"
+FAIL 375 coach step 2: old "orange port" / "second component" gone
+PASS 375 coach: no page errors 
