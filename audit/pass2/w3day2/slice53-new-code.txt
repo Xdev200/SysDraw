@@ -1,0 +1,96 @@
+PASS 1440 campaign lists the backend scenarios (25 tiles)
+PASS 1440 campaign titles: 0 C7 names
+PASS 1440 campaign shows "The Viral Post" (b2)
+PASS 1440 campaign shows "Kulhad Feed: Home Timeline" (i3)
+PASS 1440 campaign shows "Kulhad Labs Flash Sale" (a1)
+PASS 1440 campaign titles not clipped
+PASS 1440 b1 opens under its id
+PASS 1440 b2 opens under its id
+PASS 1440 b2 "The Viral Post": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 b2 panel title is "The Viral Post" (got "The Viral Post")
+PASS 1440 b3 opens under its id
+PASS 1440 b4 opens under its id
+PASS 1440 b5 opens under its id
+PASS 1440 b5 "Classic: URL Shortener": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 b6 opens under its id
+PASS 1440 i1 opens under its id
+PASS 1440 i1 "Incident: Signup Is Slow": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 i2 opens under its id
+PASS 1440 i3 opens under its id
+PASS 1440 i3 "Kulhad Feed: Home Timeline": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 i3 panel title is "Kulhad Feed: Home Timeline" (got "Kulhad Feed: Home Timeline")
+PASS 1440 i4 opens under its id
+PASS 1440 i4 "Real-time Chat": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 i5 opens under its id
+PASS 1440 i6 opens under its id
+PASS 1440 i7 opens under its id
+PASS 1440 i8 opens under its id
+PASS 1440 a1 opens under its id
+PASS 1440 a1 "Kulhad Labs Flash Sale": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 a1 panel title is "Kulhad Labs Flash Sale" (got "Kulhad Labs Flash Sale")
+PASS 1440 a2 opens under its id
+PASS 1440 a2 "Video Streaming Platform": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 a3 opens under its id
+PASS 1440 a4 opens under its id
+PASS 1440 a5 opens under its id
+PASS 1440 a6 opens under its id
+PASS 1440 e1 opens under its id
+PASS 1440 e2 opens under its id
+PASS 1440 e2 "Ride Hailing at City Scale": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 e3 opens under its id
+PASS 1440 e4 opens under its id
+PASS 1440 e4 "Incident: Region Outage": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 all 24 backend scenario panels, tips and models: 0 C7 names (257 strings)
+PASS 1440 saved design under b2 loads with the same nodes and edges, stored text untouched
+PASS 1440 saved design under i3 loads with the same nodes and edges, stored text untouched
+PASS 1440 saved design under a1 loads with the same nodes and edges, stored text untouched
+PASS 1440 saved design under e2 loads with the same nodes and edges, stored text untouched
+PASS 1440 no page errors 
+PASS 375 campaign lists the backend scenarios (25 tiles)
+PASS 375 campaign titles: 0 C7 names
+PASS 375 campaign shows "The Viral Post" (b2)
+PASS 375 campaign shows "Kulhad Feed: Home Timeline" (i3)
+PASS 375 campaign shows "Kulhad Labs Flash Sale" (a1)
+PASS 375 campaign titles not clipped
+PASS 375 b1 opens under its id
+PASS 375 b2 opens under its id
+PASS 375 b2 "The Viral Post": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 b2 panel title is "The Viral Post" (got "The Viral Post")
+PASS 375 b3 opens under its id
+PASS 375 b4 opens under its id
+PASS 375 b5 opens under its id
+PASS 375 b5 "Classic: URL Shortener": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 b6 opens under its id
+PASS 375 i1 opens under its id
+PASS 375 i1 "Incident: Signup Is Slow": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 i2 opens under its id
+PASS 375 i3 opens under its id
+PASS 375 i3 "Kulhad Feed: Home Timeline": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 i3 panel title is "Kulhad Feed: Home Timeline" (got "Kulhad Feed: Home Timeline")
+PASS 375 i4 opens under its id
+PASS 375 i4 "Real-time Chat": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 i5 opens under its id
+PASS 375 i6 opens under its id
+PASS 375 i7 opens under its id
+PASS 375 i8 opens under its id
+PASS 375 a1 opens under its id
+PASS 375 a1 "Kulhad Labs Flash Sale": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 a1 panel title is "Kulhad Labs Flash Sale" (got "Kulhad Labs Flash Sale")
+PASS 375 a2 opens under its id
+PASS 375 a2 "Video Streaming Platform": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 a3 opens under its id
+PASS 375 a4 opens under its id
+PASS 375 a5 opens under its id
+PASS 375 a6 opens under its id
+PASS 375 e1 opens under its id
+PASS 375 e2 opens under its id
+PASS 375 e2 "Ride Hailing at City Scale": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 e3 opens under its id
+PASS 375 e4 opens under its id
+PASS 375 e4 "Incident: Region Outage": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 all 24 backend scenario panels, tips and models: 0 C7 names (257 strings)
+PASS 375 saved design under b2 loads with the same nodes and edges, stored text untouched
+PASS 375 saved design under i3 loads with the same nodes and edges, stored text untouched
+PASS 375 saved design under a1 loads with the same nodes and edges, stored text untouched
+PASS 375 saved design under e2 loads with the same nodes and edges, stored text untouched
+PASS 375 no page errors 

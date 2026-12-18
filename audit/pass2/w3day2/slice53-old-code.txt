@@ -1,0 +1,96 @@
+PASS 1440 campaign lists the backend scenarios (25 tiles)
+FAIL 1440 campaign titles: 0 C7 names -- Tweet in "The Viral Tweet"; Twitter in "Twitter Home Timeline"; Black Friday in "Black Friday Flash Sale"
+FAIL 1440 campaign shows "The Viral Post" (b2)
+FAIL 1440 campaign shows "Kulhad Feed: Home Timeline" (i3)
+FAIL 1440 campaign shows "Kulhad Labs Flash Sale" (a1)
+PASS 1440 campaign titles not clipped
+PASS 1440 b1 opens under its id
+PASS 1440 b2 opens under its id
+PASS 1440 b2 "The Viral Tweet": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 1440 b2 panel title is "The Viral Post" (got "The Viral Tweet")
+PASS 1440 b3 opens under its id
+PASS 1440 b4 opens under its id
+PASS 1440 b5 opens under its id
+PASS 1440 b5 "Classic: URL Shortener": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 b6 opens under its id
+PASS 1440 i1 opens under its id
+PASS 1440 i1 "Incident: Signup Is Slow": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 i2 opens under its id
+PASS 1440 i3 opens under its id
+PASS 1440 i3 "Twitter Home Timeline": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 1440 i3 panel title is "Kulhad Feed: Home Timeline" (got "Twitter Home Timeline")
+PASS 1440 i4 opens under its id
+PASS 1440 i4 "Real-time Chat": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 i5 opens under its id
+PASS 1440 i6 opens under its id
+PASS 1440 i7 opens under its id
+PASS 1440 i8 opens under its id
+PASS 1440 a1 opens under its id
+PASS 1440 a1 "Black Friday Flash Sale": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 1440 a1 panel title is "Kulhad Labs Flash Sale" (got "Black Friday Flash Sale")
+PASS 1440 a2 opens under its id
+PASS 1440 a2 "Video Streaming Platform": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 a3 opens under its id
+PASS 1440 a4 opens under its id
+PASS 1440 a5 opens under its id
+PASS 1440 a6 opens under its id
+PASS 1440 e1 opens under its id
+PASS 1440 e2 opens under its id
+PASS 1440 e2 "Ride Hailing at City Scale": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 1440 e3 opens under its id
+PASS 1440 e4 opens under its id
+PASS 1440 e4 "Incident: Region Outage": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 1440 all 24 backend scenario panels, tips and models: 0 C7 names (257 strings) -- Tweet in "The Viral Tweet"; tweeted in "You're the first engineer at a startup. A celebrity just tweeted about"; Tweet in "The Viral Tweet · Beginner"; Redis in "model: LB → servers → Redis cache (cache-aside) → SQL DB. With a 100:1"; Postgres in "Users upload photos and share them with friends worldwide. The intern "; S3 in "model: Client → CDN → S3 for image bytes; Client → Server → SQL for me"; bit.ly in "Build bit.ly. Marketing expects 100M new links per month, and every li"; Redis in "model: Client → DNS → LB → servers → Redis → DB. Generate codes with b"; Redis in "Keep app servers stateless: sessions live in Redis with a TTL, or use "; Redis in "model: Client → Server → Auth Service → SQL (users table with bcrypt/a"; PagerDuty in "🚨 PagerDuty: signup p99 is 8 seconds. Every signup synchronously call"; Redis in "Keep counters in a shared store (Redis) with a token bucket or sliding"; Redis in "model: Client → LB → Rate Limiter (token bucket in Redis) → servers → "; Twitter in "Twitter Home Timeline"; tweet in "300M users open their home timeline 20 times a day, and each tweet mus"; tweets in "Fan-out tweets to followers asynchronously"; Twitter in "Twitter Home Timeline · Intermediate"; tweets in "Home timelines are read far more than tweets are written: precompute t"; tweet in "model: Write path: Server → Queue → fan-out Workers push tweet IDs int"; WhatsApp in "Build WhatsApp-lite: 1:1 and group chats on mobile. Messages must arri"; Redis in "model: Mobile → LB → stateful WebSocket servers (connection registry i"; Google in "Product wants Google-style suggestions in your marketplace search box."; Redis in "model: Client (debounced ~150 ms) → LB → suggest servers → Redis (top-"; Redis in "model: Client → LB → Rate Limiter (per-IP and per-account sliding wind"; Elasticsearch in "model: Servers write tickets to SQL and publish a "ticket changed" eve"; Black Friday in "Black Friday Flash Sale"; PS6 in "At 00:00 a PS6 drops at 50% off: 5,000 units, and 2 million shoppers h"; Black Friday in "Black Friday Flash Sale · Advanced"; Redis in "model: DNS → CDN for the product page; LB → Rate Limiter → servers. St"; YouTube in "Launch a YouTube competitor. Creators upload 4K videos that must be tr"; S3 in "model: Upload → S3 (raw) → Queue → transcode Workers (HLS/DASH renditi"; Elasticsearch in "model: Writes go to SQL (source of truth) and emit change events (CDC/"; Kafka in "model: Client → API Gateway (auth, routing, throttling) → Users / Orde"; Redis in "model: Scale out behind an LB. Posting writes one row and enqueues a f"; Okta in "Enterprise customers want to log in with their company identity provid"; Redis in "model: Clients → Rate Limiter → API Gateway → Users / Orders / Billing"; us-east in "50% of your users are now in Asia and see 400 ms of latency to us-east"; Spanner in "model: DNS (latency/geo routing + health checks) → LB in each region →"; Uber in "Build Uber for 20 cities. Every 4 seconds, 500k drivers stream GPS loc"; Kafka in "model: Mobile → API Gateway → Location, Matching and Trip microservice"; us-east-1 in "🚨 us-east-1 is down. Your whole stack lived there, and the status pag"
+PASS 1440 saved design under b2 loads with the same nodes and edges, stored text untouched
+PASS 1440 saved design under i3 loads with the same nodes and edges, stored text untouched
+PASS 1440 saved design under a1 loads with the same nodes and edges, stored text untouched
+PASS 1440 saved design under e2 loads with the same nodes and edges, stored text untouched
+PASS 1440 no page errors 
+PASS 375 campaign lists the backend scenarios (25 tiles)
+FAIL 375 campaign titles: 0 C7 names -- Tweet in "The Viral Tweet"; Twitter in "Twitter Home Timeline"; Black Friday in "Black Friday Flash Sale"
+FAIL 375 campaign shows "The Viral Post" (b2)
+FAIL 375 campaign shows "Kulhad Feed: Home Timeline" (i3)
+FAIL 375 campaign shows "Kulhad Labs Flash Sale" (a1)
+PASS 375 campaign titles not clipped
+PASS 375 b1 opens under its id
+PASS 375 b2 opens under its id
+PASS 375 b2 "The Viral Tweet": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 375 b2 panel title is "The Viral Post" (got "The Viral Tweet")
+PASS 375 b3 opens under its id
+PASS 375 b4 opens under its id
+PASS 375 b5 opens under its id
+PASS 375 b5 "Classic: URL Shortener": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 b6 opens under its id
+PASS 375 i1 opens under its id
+PASS 375 i1 "Incident: Signup Is Slow": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 i2 opens under its id
+PASS 375 i3 opens under its id
+PASS 375 i3 "Twitter Home Timeline": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 375 i3 panel title is "Kulhad Feed: Home Timeline" (got "Twitter Home Timeline")
+PASS 375 i4 opens under its id
+PASS 375 i4 "Real-time Chat": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 i5 opens under its id
+PASS 375 i6 opens under its id
+PASS 375 i7 opens under its id
+PASS 375 i8 opens under its id
+PASS 375 a1 opens under its id
+PASS 375 a1 "Black Friday Flash Sale": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 375 a1 panel title is "Kulhad Labs Flash Sale" (got "Black Friday Flash Sale")
+PASS 375 a2 opens under its id
+PASS 375 a2 "Video Streaming Platform": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 a3 opens under its id
+PASS 375 a4 opens under its id
+PASS 375 a5 opens under its id
+PASS 375 a6 opens under its id
+PASS 375 e1 opens under its id
+PASS 375 e2 opens under its id
+PASS 375 e2 "Ride Hailing at City Scale": panel title and brief not clipped {"title":"ok","brief":"ok"}
+PASS 375 e3 opens under its id
+PASS 375 e4 opens under its id
+PASS 375 e4 "Incident: Region Outage": panel title and brief not clipped {"title":"ok","brief":"ok"}
+FAIL 375 all 24 backend scenario panels, tips and models: 0 C7 names (257 strings) -- Tweet in "The Viral Tweet"; tweeted in "You're the first engineer at a startup. A celebrity just tweeted about"; Tweet in "The Viral Tweet · Beginner"; Redis in "model: LB → servers → Redis cache (cache-aside) → SQL DB. With a 100:1"; Postgres in "Users upload photos and share them with friends worldwide. The intern "; S3 in "model: Client → CDN → S3 for image bytes; Client → Server → SQL for me"; bit.ly in "Build bit.ly. Marketing expects 100M new links per month, and every li"; Redis in "model: Client → DNS → LB → servers → Redis → DB. Generate codes with b"; Redis in "Keep app servers stateless: sessions live in Redis with a TTL, or use "; Redis in "model: Client → Server → Auth Service → SQL (users table with bcrypt/a"; PagerDuty in "🚨 PagerDuty: signup p99 is 8 seconds. Every signup synchronously call"; Redis in "Keep counters in a shared store (Redis) with a token bucket or sliding"; Redis in "model: Client → LB → Rate Limiter (token bucket in Redis) → servers → "; Twitter in "Twitter Home Timeline"; tweet in "300M users open their home timeline 20 times a day, and each tweet mus"; tweets in "Fan-out tweets to followers asynchronously"; Twitter in "Twitter Home Timeline · Intermediate"; tweets in "Home timelines are read far more than tweets are written: precompute t"; tweet in "model: Write path: Server → Queue → fan-out Workers push tweet IDs int"; WhatsApp in "Build WhatsApp-lite: 1:1 and group chats on mobile. Messages must arri"; Redis in "model: Mobile → LB → stateful WebSocket servers (connection registry i"; Google in "Product wants Google-style suggestions in your marketplace search box."; Redis in "model: Client (debounced ~150 ms) → LB → suggest servers → Redis (top-"; Redis in "model: Client → LB → Rate Limiter (per-IP and per-account sliding wind"; Elasticsearch in "model: Servers write tickets to SQL and publish a "ticket changed" eve"; Black Friday in "Black Friday Flash Sale"; PS6 in "At 00:00 a PS6 drops at 50% off: 5,000 units, and 2 million shoppers h"; Black Friday in "Black Friday Flash Sale · Advanced"; Redis in "model: DNS → CDN for the product page; LB → Rate Limiter → servers. St"; YouTube in "Launch a YouTube competitor. Creators upload 4K videos that must be tr"; S3 in "model: Upload → S3 (raw) → Queue → transcode Workers (HLS/DASH renditi"; Elasticsearch in "model: Writes go to SQL (source of truth) and emit change events (CDC/"; Kafka in "model: Client → API Gateway (auth, routing, throttling) → Users / Orde"; Redis in "model: Scale out behind an LB. Posting writes one row and enqueues a f"; Okta in "Enterprise customers want to log in with their company identity provid"; Redis in "model: Clients → Rate Limiter → API Gateway → Users / Orders / Billing"; us-east in "50% of your users are now in Asia and see 400 ms of latency to us-east"; Spanner in "model: DNS (latency/geo routing + health checks) → LB in each region →"; Uber in "Build Uber for 20 cities. Every 4 seconds, 500k drivers stream GPS loc"; Kafka in "model: Mobile → API Gateway → Location, Matching and Trip microservice"; us-east-1 in "🚨 us-east-1 is down. Your whole stack lived there, and the status pag"
+PASS 375 saved design under b2 loads with the same nodes and edges, stored text untouched
+PASS 375 saved design under i3 loads with the same nodes and edges, stored text untouched
+PASS 375 saved design under a1 loads with the same nodes and edges, stored text untouched
+PASS 375 saved design under e2 loads with the same nodes and edges, stored text untouched
+PASS 375 no page errors 

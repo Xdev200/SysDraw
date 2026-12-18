@@ -1,0 +1,35 @@
+✔ there are 24 backend scenarios with the original ids, in order (0.936241ms)
+✔ the name check itself catches the old strings (0.602177ms)
+✔ b1 Hello, Production: no C7 name in title, brief, tips, reqs or model (1.37228ms)
+✔ b2 The Viral Post: no C7 name in title, brief, tips, reqs or model (0.14831ms)
+✔ b3 The Slow Homepage: no C7 name in title, brief, tips, reqs or model (0.111134ms)
+✔ b4 Photo Sharing MVP: no C7 name in title, brief, tips, reqs or model (0.088468ms)
+✔ b5 Classic: URL Shortener: no C7 name in title, brief, tips, reqs or model (0.082117ms)
+✔ b6 Sign In, Please: no C7 name in title, brief, tips, reqs or model (0.078908ms)
+✔ i1 Incident: Signup Is Slow: no C7 name in title, brief, tips, reqs or model (0.100333ms)
+✔ i2 Public API Under Attack: no C7 name in title, brief, tips, reqs or model (0.184021ms)
+✔ i3 Kulhad Feed: Home Timeline: no C7 name in title, brief, tips, reqs or model (0.099312ms)
+✔ i4 Real-time Chat: no C7 name in title, brief, tips, reqs or model (0.075255ms)
+✔ i5 Incident: DB Down at 3 AM: no C7 name in title, brief, tips, reqs or model (0.074592ms)
+✔ i6 Autocomplete as You Type: no C7 name in title, brief, tips, reqs or model (0.056695ms)
+✔ i7 Incident: Credential Stuffing: no C7 name in title, brief, tips, reqs or model (0.038253ms)
+✔ i8 Incident: Search Melted the DB: no C7 name in title, brief, tips, reqs or model (0.039624ms)
+✔ a1 Kulhad Labs Flash Sale: no C7 name in title, brief, tips, reqs or model (0.044896ms)
+✔ a2 Video Streaming Platform: no C7 name in title, brief, tips, reqs or model (0.031576ms)
+✔ a3 Search Everything: no C7 name in title, brief, tips, reqs or model (0.031397ms)
+✔ a4 Breaking the Monolith: no C7 name in title, brief, tips, reqs or model (0.045833ms)
+✔ a5 Incident: Celebrity Fan-out: no C7 name in title, brief, tips, reqs or model (0.038255ms)
+✔ a6 SSO for Your API Platform: no C7 name in title, brief, tips, reqs or model (0.032822ms)
+✔ e1 Going Global: Second Region: no C7 name in title, brief, tips, reqs or model (0.029855ms)
+✔ e2 Ride Hailing at City Scale: no C7 name in title, brief, tips, reqs or model (0.027921ms)
+✔ e3 Payments at Scale: no C7 name in title, brief, tips, reqs or model (0.026776ms)
+✔ e4 Incident: Region Outage: no C7 name in title, brief, tips, reqs or model (0.028195ms)
+✔ approved renamed titles (0.119629ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.640656

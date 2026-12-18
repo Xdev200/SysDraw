@@ -1,0 +1,603 @@
+✔ there are 24 backend scenarios with the original ids, in order (0.9756ms)
+✔ the name check itself catches the old strings (0.616897ms)
+✔ b1 Hello, Production: no C7 name in title, brief, tips, reqs or model (1.503192ms)
+✖ b2 The Viral Tweet: no C7 name in title, brief, tips, reqs or model (1.301797ms)
+✖ b3 The Slow Homepage: no C7 name in title, brief, tips, reqs or model (0.301409ms)
+✖ b4 Photo Sharing MVP: no C7 name in title, brief, tips, reqs or model (0.195914ms)
+✖ b5 Classic: URL Shortener: no C7 name in title, brief, tips, reqs or model (0.164786ms)
+✖ b6 Sign In, Please: no C7 name in title, brief, tips, reqs or model (0.180401ms)
+✖ i1 Incident: Signup Is Slow: no C7 name in title, brief, tips, reqs or model (0.194907ms)
+✖ i2 Public API Under Attack: no C7 name in title, brief, tips, reqs or model (0.245154ms)
+✖ i3 Twitter Home Timeline: no C7 name in title, brief, tips, reqs or model (0.180543ms)
+✖ i4 Real-time Chat: no C7 name in title, brief, tips, reqs or model (0.152ms)
+✔ i5 Incident: DB Down at 3 AM: no C7 name in title, brief, tips, reqs or model (0.078636ms)
+✖ i6 Autocomplete as You Type: no C7 name in title, brief, tips, reqs or model (0.131123ms)
+✖ i7 Incident: Credential Stuffing: no C7 name in title, brief, tips, reqs or model (0.107253ms)
+✖ i8 Incident: Search Melted the DB: no C7 name in title, brief, tips, reqs or model (0.175254ms)
+✖ a1 Black Friday Flash Sale: no C7 name in title, brief, tips, reqs or model (0.116475ms)
+✖ a2 Video Streaming Platform: no C7 name in title, brief, tips, reqs or model (0.109052ms)
+✖ a3 Search Everything: no C7 name in title, brief, tips, reqs or model (0.106619ms)
+✖ a4 Breaking the Monolith: no C7 name in title, brief, tips, reqs or model (0.102338ms)
+✖ a5 Incident: Celebrity Fan-out: no C7 name in title, brief, tips, reqs or model (0.079229ms)
+✖ a6 SSO for Your API Platform: no C7 name in title, brief, tips, reqs or model (0.102831ms)
+✖ e1 Going Global: Second Region: no C7 name in title, brief, tips, reqs or model (0.094342ms)
+✖ e2 Ride Hailing at City Scale: no C7 name in title, brief, tips, reqs or model (0.085604ms)
+✔ e3 Payments at Scale: no C7 name in title, brief, tips, reqs or model (0.058572ms)
+✖ e4 Incident: Region Outage: no C7 name in title, brief, tips, reqs or model (0.094125ms)
+✖ approved renamed titles (0.33083ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 5
+ℹ fail 22
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70.755158
+
+✖ failing tests:
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ b2 The Viral Tweet: no C7 name in title, brief, tips, reqs or model (1.301797ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'title: Tweet',
+  +   'brief: tweeted'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'title: Tweet', 'brief: tweeted' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ b3 The Slow Homepage: no C7 name in title, brief, tips, reqs or model (0.301409ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'model: Redis'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'model: Redis' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ b4 Photo Sharing MVP: no C7 name in title, brief, tips, reqs or model (0.195914ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'brief: Postgres',
+  +   'model: S3'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'brief: Postgres', 'model: S3' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ b5 Classic: URL Shortener: no C7 name in title, brief, tips, reqs or model (0.164786ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'brief: bit.ly',
+  +   'model: Redis'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'brief: bit.ly', 'model: Redis' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ b6 Sign In, Please: no C7 name in title, brief, tips, reqs or model (0.180401ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'model: Redis',
+  +   'tips[1]: Redis'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'model: Redis', 'tips[1]: Redis' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ i1 Incident: Signup Is Slow: no C7 name in title, brief, tips, reqs or model (0.194907ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'brief: PagerDuty'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'brief: PagerDuty' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ i2 Public API Under Attack: no C7 name in title, brief, tips, reqs or model (0.245154ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'model: Redis',
+  +   'tips[1]: Redis'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'model: Redis', 'tips[1]: Redis' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ i3 Twitter Home Timeline: no C7 name in title, brief, tips, reqs or model (0.180543ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'title: Twitter',
+  +   'brief: tweet',
+  +   'model: tweet',
+  +   'tips[0]: tweets',
+  +   'reqs[0]: tweets'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'title: Twitter', 'brief: tweet', 'model: tweet', 'tips[0]: tweets', 'reqs[0]: tweets' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ i4 Real-time Chat: no C7 name in title, brief, tips, reqs or model (0.152ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'brief: WhatsApp',
+  +   'model: Redis'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'brief: WhatsApp', 'model: Redis' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ i6 Autocomplete as You Type: no C7 name in title, brief, tips, reqs or model (0.131123ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'brief: Google',
+  +   'model: Redis'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'brief: Google', 'model: Redis' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ i7 Incident: Credential Stuffing: no C7 name in title, brief, tips, reqs or model (0.107253ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'model: Redis'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'model: Redis' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ i8 Incident: Search Melted the DB: no C7 name in title, brief, tips, reqs or model (0.175254ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'model: Elasticsearch'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'model: Elasticsearch' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ a1 Black Friday Flash Sale: no C7 name in title, brief, tips, reqs or model (0.116475ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'title: Black Friday',
+  +   'brief: PS6',
+  +   'model: Redis'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'title: Black Friday', 'brief: PS6', 'model: Redis' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ a2 Video Streaming Platform: no C7 name in title, brief, tips, reqs or model (0.109052ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'brief: YouTube',
+  +   'model: S3'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'brief: YouTube', 'model: S3' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ a3 Search Everything: no C7 name in title, brief, tips, reqs or model (0.106619ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'model: Elasticsearch'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'model: Elasticsearch' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ a4 Breaking the Monolith: no C7 name in title, brief, tips, reqs or model (0.102338ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'model: Kafka'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'model: Kafka' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ a5 Incident: Celebrity Fan-out: no C7 name in title, brief, tips, reqs or model (0.079229ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'model: Redis'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'model: Redis' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ a6 SSO for Your API Platform: no C7 name in title, brief, tips, reqs or model (0.102831ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'brief: Okta',
+  +   'model: Redis'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'brief: Okta', 'model: Redis' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ e1 Going Global: Second Region: no C7 name in title, brief, tips, reqs or model (0.094342ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'brief: us-east',
+  +   'model: Spanner'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'brief: us-east', 'model: Spanner' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ e2 Ride Hailing at City Scale: no C7 name in title, brief, tips, reqs or model (0.085604ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'brief: Uber',
+  +   'model: Kafka'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'brief: Uber', 'model: Kafka' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:19:18
+✖ e4 Incident: Region Outage: no C7 name in title, brief, tips, reqs or model (0.094125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'brief: us-east-1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'brief: us-east-1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/w3-2a-backend-names.test.js:23:1
+✖ approved renamed titles (0.33083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'The Viral Tweet'
+  - 'The Viral Post'
+               ^
+  
+      at TestContext.<anonymous> (/tmp/w3d2old/tests/w3-2a-backend-names.test.js:25:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'The Viral Tweet',
+    expected: 'The Viral Post',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
