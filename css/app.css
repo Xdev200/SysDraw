@@ -281,3 +281,8 @@ body.rdload,body.rdload *{cursor:progress}
 .stars .ui,.st .ui{color:var(--c-chai);margin-right:2px}.achs .ai .ui{width:28px;height:28px;margin:0 auto;display:block}
 /* W2-6 component icons: stroke and tint are currentColor; the category sets the colour. .node>rect (not .node rect) keeps node box rules off icon rects. */
 .ico.k-client{color:var(--ic-client)}.ico.k-edge{color:var(--ic-edge)}.ico.k-compute{color:var(--ic-compute)}.ico.k-data{color:var(--ic-data)}.ico.k-realtime{color:var(--ic-realtime)}.ico.k-security{color:var(--ic-security)}.ico.k-observe{color:var(--ic-observe)}
+/* W3-3 story bridge: one-line cast intro under the scenario title, and the "Read the story" link under the Check result */
+.castintro{margin:-2px 0 8px;padding:1px 0 1px 9px;border-left:3px solid var(--accent,var(--ink));font-size:13px;line-height:1.45;color:var(--mut);font-style:italic}
+.storylink{margin:8px 0 6px}.storylink button{display:inline-grid;grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:6px;row-gap:1px;max-width:100%;text-align:left;font-weight:700}
+.storylink button small{grid-column:2;font-weight:600;font-size:12.5px;color:var(--mut)}
+.storylink button>svg{grid-row:1/span 2}

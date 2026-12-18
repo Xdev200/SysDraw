@@ -180,7 +180,7 @@ function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='in
  if(!cur){b.innerHTML=`<h2>Free build</h2><p>Free build: no scenario and no XP. Check design runs 4 basic checks (entry, database, monitoring, everything wired).</p><button class=pri onclick="showCampaign()">${ui('map')}Open the campaign</button> <button onclick="startDaily()">${ui('calendar')}Daily challenge</button>${hintsHTML()}${resultHTML()}`;return}
  const s=cur,isD=dailyScenario()&&dailyScenario().id==s.id;
  b.innerHTML=`<div><span class="chip ${TIER_CHIP[s.tier]}">${s.tier}</span>${s.type=='incident'?'<span class="chip chip-ink">'+ui('siren')+'Incident</span>':''}${isD?'<span class="chip chip-sunk">'+ui('calendar')+'Today\'s daily · +75 XP bonus</span>':''}</div>
- <h2>${esc(s.title)}</h2><div class=brief>${esc(s.brief)}</div>
+ <h2>${esc(s.title)}</h2>${castIntroHTML(s)}<div class=brief>${esc(s.brief)}</div>
  <h3>Requirements</h3>${checklistHTML(s)}${learnHTML(s)}
  ${s.stats&&Object.keys(s.stats).length?`<h3>Targets</h3><div class=stats>${Object.entries(s.stats).map(([k,v])=>`<div class=stat><small>${k.replace('ReadWrite','Read : Write')}</small><b>${esc(v)}</b></div>`).join('')}</div>`:''}
  ${(s.required||[]).length?`<h3>Must use</h3><div class=chips>${s.required.map(t=>chip(t)).join('')}</div>`:''}
@@ -202,8 +202,18 @@ function checkToast(r){const f=r.rs.filter(x=>!x.ok).length,xp=r.award.total?`+$
 const ruleRow=(x,i,state)=>`<div class="rule${state=='fail'?' f':state=='todo'?' todo':''}"><span aria-hidden="true">${ui(state=='ok'?'checkcircle':state=='fail'?'xcircle':'box')}</span><div><span class=sr>${state=='ok'?'Passing: ':state=='fail'?'Failing: ':'Not checked yet: '}</span>${esc(x.label)}${state=='fail'?(revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:`<div><button onclick="revealHint(lastRes.rs[${i}].label)">${ui('bulb')}Reveal hint</button></div>`):state=='todo'&&revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:''}</div></div>`;
 function checklistHTML(s){const r=lastRes;
  if(!r){const live=grade(s,g).rs;return`<div class=checklist>${live.map((x,i)=>ruleRow(x,i,'todo')).join('')}</div><p class=mut id=chkNote>${plural(live.length,'check')} grade your design. Press <b>Check design</b> to see which pass.</p>`}
- return`<div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>${xpLine(r)}<p class="mut stale" id=stale${r.stale?'':' hidden'}>Edited since your last Check. Press <b>Check design</b> to refresh.</p></div><div class=checklist>${r.rs.map((x,i)=>ruleRow(x,i,x.ok?'ok':'fail')).join('')}</div>`}
+ return`<div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>${xpLine(r)}<p class="mut stale" id=stale${r.stale?'':' hidden'}>Edited since your last Check. Press <b>Check design</b> to refresh.</p></div>${storyLinkHTML(s)}<div class=checklist>${r.rs.map((x,i)=>ruleRow(x,i,x.ok?'ok':'fail')).join('')}</div>`}
 const xpLine=r=>r.award&&r.award.total?`<div class=xpgain>+${r.award.gained} XP${r.award.bonus?` · +${r.award.bonus} daily bonus`:''}${r.noHints&&r.stars?' · '+ui('brain')+'no-hint bonus':''}</div>`:'';
+// W3-3 story bridge: each scenario names a story (storyId) and carries a one-line cast intro.
+// Stories stay lazy: the link checks the small eager index (Stories.has) and the reader loads data/stories.js when it opens.
+function storyFor(s){if(!s||s.custom)return null;
+ if(s.storyId&&Stories.has(s.storyId))return s.storyId;
+ for(const id of (s.learn&&s.learn.concepts)||[])if(Stories.has(id))return id;
+ return null}
+const castIntroHTML=s=>s.castIntro?`<p class=castintro>${esc(s.castIntro)}</p>`:'';
+function storyLinkHTML(s){const id=lastRes&&storyFor(s);if(!id)return'';const c=Concepts.get(id);
+ return`<p class=storylink><button type=button id=readStory data-story="${esc(id)}" onclick="readScenarioStory('${esc(id)}')">${ui('cup')}<span>Read the story <span aria-hidden=true>→</span></span>${c?'<small>'+esc(c.title)+'</small>':''}</button></p>`}
+function readScenarioStory(id){if(!Concepts.get(id))return;Reader.fromScenario=true;openReader(id,'story')}
 // below the list: model answer, next scenario, affiliate slot
 function resultTail(){const r=lastRes;if(!r)return'';let h='';
  if(cur&&r.stars>0){const canModel=isPro()||cur.custom||CONFIG.FREE.modelAnswerTiers.includes(cur.tier);

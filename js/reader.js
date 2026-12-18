@@ -22,10 +22,10 @@ const Reader={open:false,id:null,mode:'standard',
     let r=$('#reader');if(!r){r=document.createElement('div');r.id='reader';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');r.tabIndex=-1;document.body.append(r)}
     r.innerHTML=this.html(c);r.classList.add('on');r.setAttribute('aria-label',c.title);document.body.classList.add('reading');
     const b=$('#readerBody');b.scrollTop=0;b.onscroll=()=>this.progress();this.progress();r.focus({preventScroll:true});return true},
-  close(){const r=$('#reader'),was=this.open;if(r)r.classList.remove('on');this.open=false;document.body.classList.remove('reading');if(was&&typeof setInert=='function'){if(!$('#modal').classList.contains('on'))setInert(false);const o=this.opener;this.opener=null;if(typeof restoreFocus=='function')restoreFocus(o)}},
+  close(){const r=$('#reader'),was=this.open;this.fromScenario=false;if(r)r.classList.remove('on');this.open=false;document.body.classList.remove('reading');if(was&&typeof setInert=='function'){if(!$('#modal').classList.contains('on'))setInert(false);const o=this.opener;this.opener=null;if(typeof restoreFocus=='function')restoreFocus(o)}},
   setMode(m){if(m!=='story'&&m!=='standard')return;STORE.set('readMode',m);this.show(this.id,m)},
   go(id){if(Concepts.get(id)){if(typeof inspectC!=='undefined'){inspectC=id;if(typeof renderSide==='function'&&tab==='inspect')renderSide()}this.show(id)}},
-  back(){const id=this.id;this.close();backToGuide(id)},
+  back(){const id=this.id,from=this.fromScenario;this.close();if(!from)backToGuide(id)},
   progress(){const b=$('#readerBody'),bar=$('#rdBar');if(!b||!bar)return;const max=b.scrollHeight-b.clientHeight,p=max>0?Math.min(1,b.scrollTop/max):1;bar.style.width=Math.round(p*100)+'%';bar.parentNode.setAttribute('aria-valuenow',Math.round(p*100))},
   answer(i){const s=Stories.get(this.id);if(!s)return;const box=$('#rdCheck');if(!box||box.dataset.done)return;box.dataset.done='1';
     box.querySelectorAll('.rdopt').forEach((b,j)=>{b.disabled=true;b.classList.toggle('right',j===s.check.answer);b.classList.toggle('wrong',j===i&&i!==s.check.answer)});
@@ -38,7 +38,7 @@ const Reader={open:false,id:null,mode:'standard',
   html(c){const g=groupOf(c.id),i=g?g.ids.indexOf(c.id):-1,prev=i>0?Concepts.get(g.ids[i-1]):null,next=g&&i<g.ids.length-1?Concepts.get(g.ids[i+1]):null,s=Stories.get(c.id),m=this.mode;
     const tabBtn=(k,label)=>`<button role=tab data-mode="${k}" aria-selected="${m===k}" class="ghost${m===k?' on':''}" onclick="Reader.setMode('${k}')">${label}</button>`;
     const pager=`<nav class=rdpager aria-label="Topic navigation">${prev?`<button class=rdprev onclick="Reader.go('${esc(prev.id)}')"><small>← Previous</small><b>${esc(prev.title)}</b></button>`:'<span></span>'}${next?`<button class=rdnext onclick="Reader.go('${esc(next.id)}')"><small>Next →</small><b>${esc(next.title)}</b></button>`:''}</nav>`;
-    return`<div class=rdtop><button class="gback rdback" onclick="Reader.back()">← Back to guide</button>
+    return`<div class=rdtop><button class="gback rdback" onclick="Reader.back()">${this.fromScenario?'← Back to scenario':'← Back to guide'}</button>
       <div class=rdcrumb>${g?`<span class="chip chip-caps chip-ok chip-lead">${esc(g.badge)}</span><span class=rdmod>${esc(g.title)}</span><span class=rdpos>${i+1} / ${g.ids.length}</span>`:''}</div>
       <div class=rdtabs id=rdTabs role=tablist aria-label="How do you want to learn?">${tabBtn('standard',ui('doc')+'Standard')}${tabBtn('story',ui('cup')+'Hinglish Story'+(s?'':' <em class="chip chip-sunk">soon</em>'))}</div>
       <button class="x rdx" onclick="Reader.close()" aria-label="Close reader (Esc)">${ui('close')}</button></div>
