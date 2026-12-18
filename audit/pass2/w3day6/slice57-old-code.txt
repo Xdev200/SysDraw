@@ -1,0 +1,68 @@
+FAIL 1440 b3 Hint 1 shows tip 1 of 3: {"title":"Hint","body":"This scenario requires a In-memory Cache. Read-heavy workloads, sessions, counters, leaderboards."}
+FAIL 1440 b3 Hint 2 shows tip 2 of 3: {"title":"Hint","body":"Draw a chain of arrows from the Client / Mobile App all the way to a Web/App Server or Microservice."}
+FAIL 1440 b3 Hint 3 shows tip 3 of 3: {"title":"Hint","body":"One server is a single point of failure and a capacity ceiling. Put a Load Balancer in front and connect it to at least two servers."}
+FAIL 1440 b3 the Scenario panel lists the 3 tips in order (0)
+FAIL 1440 b3 tips reveal no check hint and do not count as hints used {"revealed":3,"attempt":3}
+FAIL 1440 b3 Hint 4 shows the failing check's hint: {"title":"Hint","body":"Servers must persist data. Add a SQL or NoSQL DB and draw Server → DB."}
+FAIL 1440 b3 after switching scenario, Hint starts again at tip 1: {"title":"Hint","body":"This scenario requires a Object Storage. Images, video, backups, large files."}
+FAIL 1440 fi3 Hint 1 shows tip 1 of 3: {"title":"Hint","body":"This scenario requires a WebSocket Server. Low-latency two-way updates: chat, live cursors, co-editing, typing indicators."}
+FAIL 1440 fi3 Hint 2 shows tip 2 of 3: {"title":"Hint","body":"This scenario requires a Presence Service. Live cursors, online status, or typing indicators."}
+FAIL 1440 fi3 Hint 3 shows tip 3 of 3: {"title":"Hint","body":"This scenario requires a Service Worker. Offline support, stale-while-revalidate asset caching, or web push when the tab is backgrounded."}
+FAIL 1440 fi3 the Scenario panel lists the 3 tips in order (0)
+FAIL 1440 fi3 tips reveal no check hint and do not count as hints used {"revealed":3,"attempt":3}
+FAIL 1440 fi3 Hint 4 shows the failing check's hint: {"title":"Hint","body":"This scenario requires a Client Cache. Typeahead, repeated list pages, or revisiting a screen that should feel instant."}
+FAIL 1440 fi3 after switching scenario, Hint starts again at tip 1: {"title":"Hint","body":"This scenario requires a Browser / Client. Start every design here — it is the entry point and the place the user feels latency."}
+FAIL 1440 b2 Reset scenario clears tips and revealed hints, next Hint is tip 1 {"pre":{"tips":0,"revealed":4},"post":{"tips":0,"revealed":4},"again":{"title":"Hint","body":"Some components are floating unconnected. Connect them or delete them."}}
+PASS 1440 free build (no tips) skips straight to check hints: {"title":"Hint","body":"You can't fix what you can't see. Add Monitoring and connect it to the components it watches (e.g. Monitoring → Servers / DB)."}
+FAIL 1440 reader story mode: article lang="hi-Latn" {"cls":"rdcol story","lang":null}
+PASS 1440 reader Standard mode: article is not marked Hinglish null
+FAIL 1440 reader Standard mode: the Hinglish nudge is lang="hi-Latn" (null)
+FAIL 1440 b3 shows a Standard/Hinglish switch just before the brief {"labels":[],"group":null}
+FAIL 1440 b3 default is the Standard brief, not marked Hinglish, Standard pressed
+FAIL 1440 b3 Hinglish shows brief_hi with lang="hi-Latn" and stores the choice {"lang":null,"stored":null,"pressed":[]}
+FAIL 1440 b3 focus stays on the Hinglish button after switching
+FAIL 1440 fi3 (another track) keeps Hinglish after a scenario switch
+FAIL 1440 b3 Hinglish choice survives a reload {"lang":null,"stored":null}
+FAIL 1440 b3 Standard brings back the English brief without lang
+FAIL 1440 b3 Standard choice survives a reload
+PASS 1440 custom scenario without brief_hi: switch hidden, Standard brief shown {"sw":false,"text":"A custom brief written by the learner.","lang":null}
+FAIL 1440 standard all 39 scenarios show the switch -- missing: b1,b2,b3,b4,b5,b6,i1,i2,i3,i4,i5,i6,i7,i8,a1,a2,a3,a4,a5,a6,e1,e2,e3,e4,fb1,fb2,fb3,fb4,fb5,fi1,fi2,fi3,fi4,fi5,fa1,fa2,fa3,fa4,fa5
+PASS 1440 standard Requirements heading top < 600 px on all 39 (max 467 px, fi3)
+FAIL 1440 hi all 39 scenarios show the switch -- missing: b1,b2,b3,b4,b5,b6,i1,i2,i3,i4,i5,i6,i7,i8,a1,a2,a3,a4,a5,a6,e1,e2,e3,e4,fb1,fb2,fb3,fb4,fb5,fi1,fi2,fi3,fi4,fi5,fa1,fa2,fa3,fa4,fa5
+PASS 1440 hi Requirements heading top < 600 px on all 39 (max 467 px, fi3)
+PASS 1440 axe (contrast, lang, aria) on the Hinglish brief with a tip shown: []
+PASS 1440 no page errors 
+FAIL 375 b3 Hint 1 shows tip 1 of 3: {"title":"Hint","body":"This scenario requires a In-memory Cache. Read-heavy workloads, sessions, counters, leaderboards."}
+FAIL 375 b3 Hint 2 shows tip 2 of 3: {"title":"Hint","body":"Draw a chain of arrows from the Client / Mobile App all the way to a Web/App Server or Microservice."}
+FAIL 375 b3 Hint 3 shows tip 3 of 3: {"title":"Hint","body":"One server is a single point of failure and a capacity ceiling. Put a Load Balancer in front and connect it to at least two servers."}
+FAIL 375 b3 the Scenario panel lists the 3 tips in order (0)
+FAIL 375 b3 tips reveal no check hint and do not count as hints used {"revealed":3,"attempt":3}
+FAIL 375 b3 Hint 4 shows the failing check's hint: {"title":"Hint","body":"Servers must persist data. Add a SQL or NoSQL DB and draw Server → DB."}
+FAIL 375 b3 after switching scenario, Hint starts again at tip 1: {"title":"Hint","body":"This scenario requires a Object Storage. Images, video, backups, large files."}
+FAIL 375 fi3 Hint 1 shows tip 1 of 3: {"title":"Hint","body":"This scenario requires a WebSocket Server. Low-latency two-way updates: chat, live cursors, co-editing, typing indicators."}
+FAIL 375 fi3 Hint 2 shows tip 2 of 3: {"title":"Hint","body":"This scenario requires a Presence Service. Live cursors, online status, or typing indicators."}
+FAIL 375 fi3 Hint 3 shows tip 3 of 3: {"title":"Hint","body":"This scenario requires a Service Worker. Offline support, stale-while-revalidate asset caching, or web push when the tab is backgrounded."}
+FAIL 375 fi3 the Scenario panel lists the 3 tips in order (0)
+FAIL 375 fi3 tips reveal no check hint and do not count as hints used {"revealed":3,"attempt":3}
+FAIL 375 fi3 Hint 4 shows the failing check's hint: {"title":"Hint","body":"This scenario requires a Client Cache. Typeahead, repeated list pages, or revisiting a screen that should feel instant."}
+FAIL 375 fi3 after switching scenario, Hint starts again at tip 1: {"title":"Hint","body":"This scenario requires a Browser / Client. Start every design here — it is the entry point and the place the user feels latency."}
+FAIL 375 b2 Reset scenario clears tips and revealed hints, next Hint is tip 1 {"pre":{"tips":0,"revealed":4},"post":{"tips":0,"revealed":4},"again":{"title":"Hint","body":"Some components are floating unconnected. Connect them or delete them."}}
+PASS 375 free build (no tips) skips straight to check hints: {"title":"Hint","body":"You can't fix what you can't see. Add Monitoring and connect it to the components it watches (e.g. Monitoring → Servers / DB)."}
+FAIL 375 reader story mode: article lang="hi-Latn" {"cls":"rdcol story","lang":null}
+PASS 375 reader Standard mode: article is not marked Hinglish null
+FAIL 375 reader Standard mode: the Hinglish nudge is lang="hi-Latn" (null)
+FAIL 375 b3 shows a Standard/Hinglish switch just before the brief {"labels":[],"group":null}
+FAIL 375 b3 default is the Standard brief, not marked Hinglish, Standard pressed
+FAIL 375 b3 Hinglish shows brief_hi with lang="hi-Latn" and stores the choice {"lang":null,"stored":null,"pressed":[]}
+FAIL 375 b3 focus stays on the Hinglish button after switching
+FAIL 375 fi3 (another track) keeps Hinglish after a scenario switch
+FAIL 375 b3 Hinglish choice survives a reload {"lang":null,"stored":null}
+FAIL 375 b3 Standard brings back the English brief without lang
+FAIL 375 b3 Standard choice survives a reload
+PASS 375 custom scenario without brief_hi: switch hidden, Standard brief shown {"sw":false,"text":"A custom brief written by the learner.","lang":null}
+FAIL 375 standard all 39 scenarios show the switch -- missing: b1,b2,b3,b4,b5,b6,i1,i2,i3,i4,i5,i6,i7,i8,a1,a2,a3,a4,a5,a6,e1,e2,e3,e4,fb1,fb2,fb3,fb4,fb5,fi1,fi2,fi3,fi4,fi5,fa1,fa2,fa3,fa4,fa5
+INFO 375 standard Requirements heading top max 667 px (fi3)
+FAIL 375 hi all 39 scenarios show the switch -- missing: b1,b2,b3,b4,b5,b6,i1,i2,i3,i4,i5,i6,i7,i8,a1,a2,a3,a4,a5,a6,e1,e2,e3,e4,fb1,fb2,fb3,fb4,fb5,fi1,fi2,fi3,fi4,fi5,fa1,fa2,fa3,fa4,fa5
+INFO 375 hi Requirements heading top max 667 px (fi3)
+PASS 375 axe (contrast, lang, aria) on the Hinglish brief with a tip shown: []
+PASS 375 no page errors 

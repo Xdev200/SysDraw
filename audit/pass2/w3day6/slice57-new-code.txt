@@ -1,0 +1,68 @@
+PASS 1440 b3 Hint 1 shows tip 1 of 3: {"title":"Tip 1 of 3","body":"The same 50 articles are read thousands of times a second: that is a cache problem, not a database problem."}
+PASS 1440 b3 Hint 2 shows tip 2 of 3: {"title":"Tip 2 of 3","body":"Use cache-aside: read the cache first, fall back to the DB on a miss, then fill the cache with a TTL."}
+PASS 1440 b3 Hint 3 shows tip 3 of 3: {"title":"Tip 3 of 3","body":"Invalidate (or refresh) the cached homepage when an article is published, and coalesce misses so a cold cache does not stampede the DB."}
+PASS 1440 b3 the Scenario panel lists the 3 tips in order (3)
+PASS 1440 b3 tips reveal no check hint and do not count as hints used {"revealed":0,"attempt":0}
+PASS 1440 b3 Hint 4 shows the failing check's hint: {"title":"Hint","body":"This scenario requires a In-memory Cache. Read-heavy workloads, sessions, counters, leaderboards."}
+PASS 1440 b3 after switching scenario, Hint starts again at tip 1: {"title":"Tip 1 of 3","body":"Image bytes do not belong in SQL: store them in blob storage and keep only the object key in the database."}
+PASS 1440 fi3 Hint 1 shows tip 1 of 3: {"title":"Tip 1 of 3","body":"Polling a REST BFF for every message is the bottleneck; add a WebSocket server for live delivery."}
+PASS 1440 fi3 Hint 2 shows tip 2 of 3: {"title":"Tip 2 of 3","body":"Presence is ephemeral and belongs in a presence service, not in the message history."}
+PASS 1440 fi3 Hint 3 shows tip 3 of 3: {"title":"Tip 3 of 3","body":"A service worker and client cache let the app reopen with recent messages and survive brief disconnects."}
+PASS 1440 fi3 the Scenario panel lists the 3 tips in order (3)
+PASS 1440 fi3 tips reveal no check hint and do not count as hints used {"revealed":0,"attempt":0}
+PASS 1440 fi3 Hint 4 shows the failing check's hint: {"title":"Hint","body":"This scenario requires a WebSocket Server. Low-latency two-way updates: chat, live cursors, co-editing, typing indicators."}
+PASS 1440 fi3 after switching scenario, Hint starts again at tip 1: {"title":"Tip 1 of 3","body":"Use cursor pagination so new posts do not make pages skip or repeat items."}
+PASS 1440 b2 Reset scenario clears tips and revealed hints, next Hint is tip 1 {"pre":{"tips":3,"revealed":1},"post":{"tips":0,"revealed":0},"again":{"title":"Tip 1 of 3","body":"Traffic is 10x in an hour: adding servers is faster than buying a bigger one, but only if a load balancer sits in front."}}
+PASS 1440 free build (no tips) skips straight to check hints: {"title":"Hint","body":"Draw a chain of arrows from the Client / Mobile App all the way to a Web/App Server or Microservice."}
+PASS 1440 reader story mode: article lang="hi-Latn" {"cls":"rdcol story","lang":"hi-Latn"}
+PASS 1440 reader Standard mode: article is not marked Hinglish null
+PASS 1440 reader Standard mode: the Hinglish nudge is lang="hi-Latn" (hi-Latn)
+PASS 1440 b3 shows a Standard/Hinglish switch just before the brief {"labels":["Standard","Hinglish"],"group":"group|Brief language"}
+PASS 1440 b3 default is the Standard brief, not marked Hinglish, Standard pressed
+PASS 1440 b3 Hinglish shows brief_hi with lang="hi-Latn" and stores the choice {"lang":"hi-Latn","stored":"hi","pressed":["hi"]}
+PASS 1440 b3 focus stays on the Hinglish button after switching
+PASS 1440 fi3 (another track) keeps Hinglish after a scenario switch
+PASS 1440 b3 Hinglish choice survives a reload {"lang":"hi-Latn","stored":"hi"}
+PASS 1440 b3 Standard brings back the English brief without lang
+PASS 1440 b3 Standard choice survives a reload
+PASS 1440 custom scenario without brief_hi: switch hidden, Standard brief shown {"sw":false,"text":"A custom brief written by the learner.","lang":null}
+PASS 1440 standard all 39 scenarios show the switch
+PASS 1440 standard Requirements heading top < 600 px on all 39 (max 512 px, fi3)
+PASS 1440 hi all 39 scenarios show the switch
+PASS 1440 hi Requirements heading top < 600 px on all 39 (max 528 px, fa5)
+PASS 1440 axe (contrast, lang, aria) on the Hinglish brief with a tip shown: []
+PASS 1440 no page errors 
+PASS 375 b3 Hint 1 shows tip 1 of 3: {"title":"Tip 1 of 3","body":"The same 50 articles are read thousands of times a second: that is a cache problem, not a database problem."}
+PASS 375 b3 Hint 2 shows tip 2 of 3: {"title":"Tip 2 of 3","body":"Use cache-aside: read the cache first, fall back to the DB on a miss, then fill the cache with a TTL."}
+PASS 375 b3 Hint 3 shows tip 3 of 3: {"title":"Tip 3 of 3","body":"Invalidate (or refresh) the cached homepage when an article is published, and coalesce misses so a cold cache does not stampede the DB."}
+PASS 375 b3 the Scenario panel lists the 3 tips in order (3)
+PASS 375 b3 tips reveal no check hint and do not count as hints used {"revealed":0,"attempt":0}
+PASS 375 b3 Hint 4 shows the failing check's hint: {"title":"Hint","body":"This scenario requires a In-memory Cache. Read-heavy workloads, sessions, counters, leaderboards."}
+PASS 375 b3 after switching scenario, Hint starts again at tip 1: {"title":"Tip 1 of 3","body":"Image bytes do not belong in SQL: store them in blob storage and keep only the object key in the database."}
+PASS 375 fi3 Hint 1 shows tip 1 of 3: {"title":"Tip 1 of 3","body":"Polling a REST BFF for every message is the bottleneck; add a WebSocket server for live delivery."}
+PASS 375 fi3 Hint 2 shows tip 2 of 3: {"title":"Tip 2 of 3","body":"Presence is ephemeral and belongs in a presence service, not in the message history."}
+PASS 375 fi3 Hint 3 shows tip 3 of 3: {"title":"Tip 3 of 3","body":"A service worker and client cache let the app reopen with recent messages and survive brief disconnects."}
+PASS 375 fi3 the Scenario panel lists the 3 tips in order (3)
+PASS 375 fi3 tips reveal no check hint and do not count as hints used {"revealed":0,"attempt":0}
+PASS 375 fi3 Hint 4 shows the failing check's hint: {"title":"Hint","body":"This scenario requires a WebSocket Server. Low-latency two-way updates: chat, live cursors, co-editing, typing indicators."}
+PASS 375 fi3 after switching scenario, Hint starts again at tip 1: {"title":"Tip 1 of 3","body":"Use cursor pagination so new posts do not make pages skip or repeat items."}
+PASS 375 b2 Reset scenario clears tips and revealed hints, next Hint is tip 1 {"pre":{"tips":3,"revealed":1},"post":{"tips":0,"revealed":0},"again":{"title":"Tip 1 of 3","body":"Traffic is 10x in an hour: adding servers is faster than buying a bigger one, but only if a load balancer sits in front."}}
+PASS 375 free build (no tips) skips straight to check hints: {"title":"Hint","body":"Draw a chain of arrows from the Client / Mobile App all the way to a Web/App Server or Microservice."}
+PASS 375 reader story mode: article lang="hi-Latn" {"cls":"rdcol story","lang":"hi-Latn"}
+PASS 375 reader Standard mode: article is not marked Hinglish null
+PASS 375 reader Standard mode: the Hinglish nudge is lang="hi-Latn" (hi-Latn)
+PASS 375 b3 shows a Standard/Hinglish switch just before the brief {"labels":["Standard","Hinglish"],"group":"group|Brief language"}
+PASS 375 b3 default is the Standard brief, not marked Hinglish, Standard pressed
+PASS 375 b3 Hinglish shows brief_hi with lang="hi-Latn" and stores the choice {"lang":"hi-Latn","stored":"hi","pressed":["hi"]}
+PASS 375 b3 focus stays on the Hinglish button after switching
+PASS 375 fi3 (another track) keeps Hinglish after a scenario switch
+PASS 375 b3 Hinglish choice survives a reload {"lang":"hi-Latn","stored":"hi"}
+PASS 375 b3 Standard brings back the English brief without lang
+PASS 375 b3 Standard choice survives a reload
+PASS 375 custom scenario without brief_hi: switch hidden, Standard brief shown {"sw":false,"text":"A custom brief written by the learner.","lang":null}
+PASS 375 standard all 39 scenarios show the switch
+INFO 375 standard Requirements heading top max 713 px (fi3)
+PASS 375 hi all 39 scenarios show the switch
+INFO 375 hi Requirements heading top max 713 px (fi3)
+PASS 375 axe (contrast, lang, aria) on the Hinglish brief with a tip shown: []
+PASS 375 no page errors 

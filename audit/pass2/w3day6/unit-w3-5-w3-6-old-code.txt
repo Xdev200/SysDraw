@@ -1,0 +1,848 @@
+✔ 39 scenario ids unchanged, in order (1.586702ms)
+✔ b1 Hello, Production: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.698837ms)
+✖ b1 Hello, Production: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.655153ms)
+✔ b2 The Viral Post: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.141243ms)
+✖ b2 The Viral Post: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.146086ms)
+✔ b3 The Slow Homepage: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.096651ms)
+✖ b3 The Slow Homepage: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.096115ms)
+✔ b4 Photo Sharing MVP: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.077555ms)
+✖ b4 Photo Sharing MVP: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.124284ms)
+✔ b5 Classic: URL Shortener: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.151924ms)
+✖ b5 Classic: URL Shortener: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.153098ms)
+✔ b6 Sign In, Please: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.065077ms)
+✖ b6 Sign In, Please: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.070477ms)
+✔ i1 Incident: Signup Is Slow: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.036334ms)
+✖ i1 Incident: Signup Is Slow: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.05486ms)
+✔ i2 Public API Under Attack: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.03221ms)
+✖ i2 Public API Under Attack: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.055908ms)
+✔ i3 Kulhad Feed: Home Timeline: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.053739ms)
+✖ i3 Kulhad Feed: Home Timeline: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.11453ms)
+✔ i4 Real-time Chat: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.08199ms)
+✖ i4 Real-time Chat: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.12019ms)
+✔ i5 Incident: DB Down at 3 AM: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.056974ms)
+✖ i5 Incident: DB Down at 3 AM: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.062489ms)
+✔ i6 Autocomplete as You Type: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.037399ms)
+✖ i6 Autocomplete as You Type: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.053774ms)
+✔ i7 Incident: Credential Stuffing: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.035875ms)
+✖ i7 Incident: Credential Stuffing: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.051136ms)
+✔ i8 Incident: Search Melted the DB: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.037851ms)
+✖ i8 Incident: Search Melted the DB: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.061686ms)
+✔ a1 Kulhad Labs Flash Sale: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.04566ms)
+✖ a1 Kulhad Labs Flash Sale: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.082378ms)
+✔ a2 Video Streaming Platform: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.043719ms)
+✖ a2 Video Streaming Platform: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.067274ms)
+✔ a3 Search Everything: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.059954ms)
+✖ a3 Search Everything: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.069687ms)
+✔ a4 Breaking the Monolith: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.045072ms)
+✖ a4 Breaking the Monolith: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.075051ms)
+✔ a5 Incident: Celebrity Fan-out: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.045812ms)
+✖ a5 Incident: Celebrity Fan-out: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.059948ms)
+✔ a6 SSO for Your API Platform: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.040841ms)
+✖ a6 SSO for Your API Platform: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.074493ms)
+✔ e1 Going Global: Second Region: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.046738ms)
+✖ e1 Going Global: Second Region: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.064593ms)
+✔ e2 Ride Hailing at City Scale: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.067546ms)
+✖ e2 Ride Hailing at City Scale: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.064869ms)
+✔ e3 Payments at Scale: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.063607ms)
+✖ e3 Payments at Scale: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.086459ms)
+✔ e4 Incident: Region Outage: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.073652ms)
+✖ e4 Incident: Region Outage: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.129135ms)
+✔ fb1 Infinite Scroll Feed: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.05397ms)
+✖ fb1 Infinite Scroll Feed: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.063945ms)
+✔ fb2 File Upload System: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.061136ms)
+✖ fb2 File Upload System: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.065789ms)
+✔ fb3 Notification System: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.040995ms)
+✖ fb3 Notification System: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.06986ms)
+✔ fb4 Typeahead Search: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.04937ms)
+✖ fb4 Typeahead Search: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.061441ms)
+✔ fb5 Chat Application: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.043928ms)
+✖ fb5 Chat Application: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.060751ms)
+✔ fi1 Kulhad Feed: Photo Stream: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.042052ms)
+✖ fi1 Kulhad Feed: Photo Stream: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.060231ms)
+✔ fi2 Kulhad Feed: Home Timeline (Frontend): tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.040221ms)
+✖ fi2 Kulhad Feed: Home Timeline (Frontend): brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.060182ms)
+✔ fi3 Incident: Chat Without a Socket: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.041706ms)
+✖ fi3 Incident: Chat Without a Socket: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.059607ms)
+✔ fi4 Real-Time Dashboard: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.037756ms)
+✖ fi4 Real-Time Dashboard: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.057999ms)
+✔ fi5 E-commerce Platform: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.039845ms)
+✖ fi5 E-commerce Platform: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.0547ms)
+✔ fa1 Video Watch Page: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.082877ms)
+✖ fa1 Video Watch Page: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.090764ms)
+✔ fa2 Streaming Browse Page: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.032005ms)
+✖ fa2 Streaming Browse Page: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.04632ms)
+✔ fa3 Video Streaming Platform: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.023047ms)
+✖ fa3 Video Streaming Platform: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.041575ms)
+✔ fa4 Collaborative Docs: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.022234ms)
+✖ fa4 Collaborative Docs: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.039909ms)
+✔ fa5 Collaborative Whiteboard: tips[] has 3 distinct non-empty tips, no C7 name, no emoji (0.024691ms)
+✖ fa5 Collaborative Whiteboard: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.039946ms)
+✖ W3-5: Hint shows tips before failing-check hints, and tips are free (0.52856ms)
+✖ W3-5: tip progression resets on scenario switch and on Reset (0.506897ms)
+✖ W3-6: reader marks Hinglish story content lang="hi-Latn"; app marks the Hinglish brief (0.220177ms)
+ℹ tests 82
+ℹ suites 0
+ℹ pass 40
+ℹ fail 42
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.433948
+
+✖ failing tests:
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ b1 Hello, Production: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.655153ms)
+  AssertionError [ERR_ASSERTION]: b1 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ b2 The Viral Post: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.146086ms)
+  AssertionError [ERR_ASSERTION]: b2 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ b3 The Slow Homepage: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.096115ms)
+  AssertionError [ERR_ASSERTION]: b3 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ b4 Photo Sharing MVP: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.124284ms)
+  AssertionError [ERR_ASSERTION]: b4 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ b5 Classic: URL Shortener: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.153098ms)
+  AssertionError [ERR_ASSERTION]: b5 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ b6 Sign In, Please: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.070477ms)
+  AssertionError [ERR_ASSERTION]: b6 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ i1 Incident: Signup Is Slow: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.05486ms)
+  AssertionError [ERR_ASSERTION]: i1 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ i2 Public API Under Attack: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.055908ms)
+  AssertionError [ERR_ASSERTION]: i2 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ i3 Kulhad Feed: Home Timeline: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.11453ms)
+  AssertionError [ERR_ASSERTION]: i3 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ i4 Real-time Chat: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.12019ms)
+  AssertionError [ERR_ASSERTION]: i4 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ i5 Incident: DB Down at 3 AM: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.062489ms)
+  AssertionError [ERR_ASSERTION]: i5 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ i6 Autocomplete as You Type: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.053774ms)
+  AssertionError [ERR_ASSERTION]: i6 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ i7 Incident: Credential Stuffing: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.051136ms)
+  AssertionError [ERR_ASSERTION]: i7 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ i8 Incident: Search Melted the DB: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.061686ms)
+  AssertionError [ERR_ASSERTION]: i8 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ a1 Kulhad Labs Flash Sale: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.082378ms)
+  AssertionError [ERR_ASSERTION]: a1 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ a2 Video Streaming Platform: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.067274ms)
+  AssertionError [ERR_ASSERTION]: a2 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ a3 Search Everything: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.069687ms)
+  AssertionError [ERR_ASSERTION]: a3 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ a4 Breaking the Monolith: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.075051ms)
+  AssertionError [ERR_ASSERTION]: a4 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ a5 Incident: Celebrity Fan-out: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.059948ms)
+  AssertionError [ERR_ASSERTION]: a5 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ a6 SSO for Your API Platform: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.074493ms)
+  AssertionError [ERR_ASSERTION]: a6 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ e1 Going Global: Second Region: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.064593ms)
+  AssertionError [ERR_ASSERTION]: e1 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ e2 Ride Hailing at City Scale: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.064869ms)
+  AssertionError [ERR_ASSERTION]: e2 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ e3 Payments at Scale: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.086459ms)
+  AssertionError [ERR_ASSERTION]: e3 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ e4 Incident: Region Outage: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.129135ms)
+  AssertionError [ERR_ASSERTION]: e4 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fb1 Infinite Scroll Feed: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.063945ms)
+  AssertionError [ERR_ASSERTION]: fb1 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fb2 File Upload System: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.065789ms)
+  AssertionError [ERR_ASSERTION]: fb2 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fb3 Notification System: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.06986ms)
+  AssertionError [ERR_ASSERTION]: fb3 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fb4 Typeahead Search: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.061441ms)
+  AssertionError [ERR_ASSERTION]: fb4 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fb5 Chat Application: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.060751ms)
+  AssertionError [ERR_ASSERTION]: fb5 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fi1 Kulhad Feed: Photo Stream: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.060231ms)
+  AssertionError [ERR_ASSERTION]: fi1 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fi2 Kulhad Feed: Home Timeline (Frontend): brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.060182ms)
+  AssertionError [ERR_ASSERTION]: fi2 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fi3 Incident: Chat Without a Socket: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.059607ms)
+  AssertionError [ERR_ASSERTION]: fi3 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fi4 Real-Time Dashboard: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.057999ms)
+  AssertionError [ERR_ASSERTION]: fi4 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fi5 E-commerce Platform: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.0547ms)
+  AssertionError [ERR_ASSERTION]: fi5 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fa1 Video Watch Page: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.090764ms)
+  AssertionError [ERR_ASSERTION]: fa1 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fa2 Streaming Browse Page: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.04632ms)
+  AssertionError [ERR_ASSERTION]: fa2 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fa3 Video Streaming Platform: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.041575ms)
+  AssertionError [ERR_ASSERTION]: fa3 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fa4 Collaborative Docs: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.039909ms)
+  AssertionError [ERR_ASSERTION]: fa4 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:31:3
+✖ fa5 Collaborative Whiteboard: brief_hi is Hinglish, differs from brief, no C7 name, no emoji (0.039946ms)
+  AssertionError [ERR_ASSERTION]: fa5 has no brief_hi
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:41:1
+✖ W3-5: Hint shows tips before failing-check hints, and tips are free (0.52856ms)
+  AssertionError [ERR_ASSERTION]: hintBtn does not check for unshown tips
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:45:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:51:1
+✖ W3-5: tip progression resets on scenario switch and on Reset (0.506897ms)
+  AssertionError [ERR_ASSERTION]: openScenario does not reset tipsShown
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:54:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-5-w3-6-tips-hinglish.test.js:58:1
+✖ W3-6: reader marks Hinglish story content lang="hi-Latn"; app marks the Hinglish brief (0.220177ms)
+  AssertionError [ERR_ASSERTION]: story article has no lang="hi-Latn"
+      at TestContext.<anonymous> (/tmp/w3d6-old/tests/w3-5-w3-6-tips-hinglish.test.js:60:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
