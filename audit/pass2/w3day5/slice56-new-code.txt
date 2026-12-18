@@ -1,0 +1,80 @@
+PASS scenario files declare a storyId for 39 scenarios (39)
+PASS 1440 ?app=1 boot does not request data/stories.js (0)
+PASS 1440 all 39 scenarios show their cast intro between the title and the brief, unclipped, with the cast and no emoji, and no story link before Check
+PASS 1440 Requirements heading top stays < 600 px on all 39 (max 467)
+INFO 1440 Requirements tops b1:402 b2:377 b3:418 b4:396 b5:396 b6:461 i1:380 i2:418 i3:396 i4:396 i5:380 i6:399 i7:402 i8:402 a1:377 a2:396 a3:396 a4:377 a5:399 a6:418 e1:396 e2:396 e3:377 e4:421 fb1:442 fb2:440 fb3:421 fb4:440 fb5:440 fi1:440 fi2:444 fi3:467 fi4:461 fi5:440 fa1:440 fa2:418 fa3:440 fa4:461 fa5:461
+PASS 1440 opening scenarios and reading briefs requests no story text (0)
+PASS 1440 b3 (backend): "Read the story" appears after Check (Read the story →Caching)
+PASS 1440 b3: the link targets the mapped story caching (caching)
+PASS 1440 b3: the link sits under the Check result and above the checklist
+PASS 1440 b3: the link is not clipped
+PASS 1440 b3: clicking it opens the reader in story mode on caching {"open":true,"id":"caching","mode":"story","story":true,"back":"← Back to scenario","loaded":true}
+PASS 1440 b3: stories.js loads only when the reader opens (0 → 1)
+PASS 1440 b3: the reader offers "Back to scenario" (← Back to scenario)
+PASS 1440 b3: Back to scenario closes the reader and returns to the same scenario with its result {"open":false,"modal":false,"cur":"b3","res":true}
+PASS 1440 e1 (backend expert, no learn block): "Read the story" appears after Check (Read the story →Availability)
+PASS 1440 e1: the link targets the mapped story availability (availability)
+PASS 1440 e1: the link sits under the Check result and above the checklist
+PASS 1440 e1: the link is not clipped
+PASS 1440 e1: clicking it opens the reader in story mode on availability {"open":true,"id":"availability","mode":"story","story":true,"back":"← Back to scenario","loaded":true}
+PASS 1440 e1: stories.js loads only when the reader opens (1 → 1)
+PASS 1440 e1: the reader offers "Back to scenario" (← Back to scenario)
+PASS 1440 e1: Back to scenario closes the reader and returns to the same scenario with its result {"open":false,"modal":false,"cur":"e1","res":true}
+PASS 1440 fi3 (frontend): "Read the story" appears after Check (Read the story →Network Failure Handling)
+PASS 1440 fi3: the link targets the mapped story fsd-08-15 (fsd-08-15)
+PASS 1440 fi3: the link sits under the Check result and above the checklist
+PASS 1440 fi3: the link is not clipped
+PASS 1440 fi3: clicking it opens the reader in story mode on fsd-08-15 {"open":true,"id":"fsd-08-15","mode":"story","story":true,"back":"← Back to scenario","loaded":true}
+PASS 1440 fi3: stories.js loads only when the reader opens (1 → 1)
+PASS 1440 fi3: the reader offers "Back to scenario" (← Back to scenario)
+PASS 1440 fi3: Back to scenario closes the reader and returns to the same scenario with its result {"open":false,"modal":false,"cur":"fi3","res":true}
+PASS 1440 fb5 (frontend duplicate concept): "Read the story" appears after Check (Read the story →WebSockets)
+PASS 1440 fb5: the link targets the mapped story websockets (websockets)
+PASS 1440 fb5: the link sits under the Check result and above the checklist
+PASS 1440 fb5: the link is not clipped
+PASS 1440 fb5: clicking it opens the reader in story mode on websockets {"open":true,"id":"websockets","mode":"story","story":true,"back":"← Back to scenario","loaded":true}
+PASS 1440 fb5: stories.js loads only when the reader opens (1 → 1)
+PASS 1440 fb5: the reader offers "Back to scenario" (← Back to scenario)
+PASS 1440 fb5: Back to scenario closes the reader and returns to the same scenario with its result {"open":false,"modal":false,"cur":"fb5","res":true}
+PASS 1440 free build shows no cast intro and no story link
+PASS 1440 a reader opened from the guide still says "Back to guide"
+PASS 1440 no page errors 
+PASS 375 ?app=1 boot does not request data/stories.js (0)
+PASS 375 all 39 scenarios show their cast intro between the title and the brief, unclipped, with the cast and no emoji, and no story link before Check
+INFO 375 Requirements tops b1:562 b2:559 b3:578 b4:578 b5:556 b6:643 i1:562 i2:578 i3:556 i4:556 i5:562 i6:600 i7:602 i8:602 a1:578 a2:578 a3:578 a4:578 a5:581 a6:600 e1:578 e2:578 e3:578 e4:602 fb1:624 fb2:621 fb3:643 fb4:621 fb5:621 fi1:600 fi2:604 fi3:667 fi4:621 fi5:621 fa1:600 fa2:600 fa3:600 fa4:643 fa5:643
+PASS 375 opening scenarios and reading briefs requests no story text (0)
+PASS 375 b3 (backend): "Read the story" appears after Check (Read the story →Caching)
+PASS 375 b3: the link targets the mapped story caching (caching)
+PASS 375 b3: the link sits under the Check result and above the checklist
+PASS 375 b3: the link is not clipped
+PASS 375 b3: clicking it opens the reader in story mode on caching {"open":true,"id":"caching","mode":"story","story":true,"back":"← Back to scenario","loaded":true}
+PASS 375 b3: stories.js loads only when the reader opens (0 → 1)
+PASS 375 b3: the reader offers "Back to scenario" (← Back to scenario)
+PASS 375 b3: Back to scenario closes the reader and returns to the same scenario with its result {"open":false,"modal":false,"cur":"b3","res":true}
+PASS 375 e1 (backend expert, no learn block): "Read the story" appears after Check (Read the story →Availability)
+PASS 375 e1: the link targets the mapped story availability (availability)
+PASS 375 e1: the link sits under the Check result and above the checklist
+PASS 375 e1: the link is not clipped
+PASS 375 e1: clicking it opens the reader in story mode on availability {"open":true,"id":"availability","mode":"story","story":true,"back":"← Back to scenario","loaded":true}
+PASS 375 e1: stories.js loads only when the reader opens (1 → 1)
+PASS 375 e1: the reader offers "Back to scenario" (← Back to scenario)
+PASS 375 e1: Back to scenario closes the reader and returns to the same scenario with its result {"open":false,"modal":false,"cur":"e1","res":true}
+PASS 375 fi3 (frontend): "Read the story" appears after Check (Read the story →Network Failure Handling)
+PASS 375 fi3: the link targets the mapped story fsd-08-15 (fsd-08-15)
+PASS 375 fi3: the link sits under the Check result and above the checklist
+PASS 375 fi3: the link is not clipped
+PASS 375 fi3: clicking it opens the reader in story mode on fsd-08-15 {"open":true,"id":"fsd-08-15","mode":"story","story":true,"back":"← Back to scenario","loaded":true}
+PASS 375 fi3: stories.js loads only when the reader opens (1 → 1)
+PASS 375 fi3: the reader offers "Back to scenario" (← Back to scenario)
+PASS 375 fi3: Back to scenario closes the reader and returns to the same scenario with its result {"open":false,"modal":false,"cur":"fi3","res":true}
+PASS 375 fb5 (frontend duplicate concept): "Read the story" appears after Check (Read the story →WebSockets)
+PASS 375 fb5: the link targets the mapped story websockets (websockets)
+PASS 375 fb5: the link sits under the Check result and above the checklist
+PASS 375 fb5: the link is not clipped
+PASS 375 fb5: clicking it opens the reader in story mode on websockets {"open":true,"id":"websockets","mode":"story","story":true,"back":"← Back to scenario","loaded":true}
+PASS 375 fb5: stories.js loads only when the reader opens (1 → 1)
+PASS 375 fb5: the reader offers "Back to scenario" (← Back to scenario)
+PASS 375 fb5: Back to scenario closes the reader and returns to the same scenario with its result {"open":false,"modal":false,"cur":"fb5","res":true}
+PASS 375 free build shows no cast intro and no story link
+PASS 375 a reader opened from the guide still says "Back to guide"
+PASS 375 no page errors 

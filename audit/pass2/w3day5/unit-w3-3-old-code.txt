@@ -1,0 +1,1494 @@
+✔ 39 scenario ids unchanged, in order (6.545203ms)
+✔ story data has 200 stories and the index lists the same ids (0.825279ms)
+✖ b1 Hello, Production: storyId names an existing story (0.652563ms)
+✖ b1 Hello, Production: cast intro is one line, names the story world, no C7 name, no emoji (0.166538ms)
+✖ b2 The Viral Post: storyId names an existing story (0.10859ms)
+✖ b2 The Viral Post: cast intro is one line, names the story world, no C7 name, no emoji (0.084369ms)
+✖ b3 The Slow Homepage: storyId names an existing story (0.106545ms)
+✖ b3 The Slow Homepage: cast intro is one line, names the story world, no C7 name, no emoji (0.117489ms)
+✖ b4 Photo Sharing MVP: storyId names an existing story (0.175264ms)
+✖ b4 Photo Sharing MVP: cast intro is one line, names the story world, no C7 name, no emoji (0.237401ms)
+✖ b5 Classic: URL Shortener: storyId names an existing story (0.158109ms)
+✖ b5 Classic: URL Shortener: cast intro is one line, names the story world, no C7 name, no emoji (0.110207ms)
+✖ b6 Sign In, Please: storyId names an existing story (0.066653ms)
+✖ b6 Sign In, Please: cast intro is one line, names the story world, no C7 name, no emoji (0.051905ms)
+✖ i1 Incident: Signup Is Slow: storyId names an existing story (0.047553ms)
+✖ i1 Incident: Signup Is Slow: cast intro is one line, names the story world, no C7 name, no emoji (0.04567ms)
+✖ i2 Public API Under Attack: storyId names an existing story (0.055262ms)
+✖ i2 Public API Under Attack: cast intro is one line, names the story world, no C7 name, no emoji (0.044041ms)
+✖ i3 Kulhad Feed: Home Timeline: storyId names an existing story (0.045471ms)
+✖ i3 Kulhad Feed: Home Timeline: cast intro is one line, names the story world, no C7 name, no emoji (0.044343ms)
+✖ i4 Real-time Chat: storyId names an existing story (0.04191ms)
+✖ i4 Real-time Chat: cast intro is one line, names the story world, no C7 name, no emoji (0.046555ms)
+✖ i5 Incident: DB Down at 3 AM: storyId names an existing story (0.047049ms)
+✖ i5 Incident: DB Down at 3 AM: cast intro is one line, names the story world, no C7 name, no emoji (0.046036ms)
+✖ i6 Autocomplete as You Type: storyId names an existing story (0.04918ms)
+✖ i6 Autocomplete as You Type: cast intro is one line, names the story world, no C7 name, no emoji (0.048501ms)
+✖ i7 Incident: Credential Stuffing: storyId names an existing story (0.048812ms)
+✖ i7 Incident: Credential Stuffing: cast intro is one line, names the story world, no C7 name, no emoji (0.046231ms)
+✖ i8 Incident: Search Melted the DB: storyId names an existing story (0.046775ms)
+✖ i8 Incident: Search Melted the DB: cast intro is one line, names the story world, no C7 name, no emoji (0.049133ms)
+✖ a1 Kulhad Labs Flash Sale: storyId names an existing story (0.048608ms)
+✖ a1 Kulhad Labs Flash Sale: cast intro is one line, names the story world, no C7 name, no emoji (0.049007ms)
+✖ a2 Video Streaming Platform: storyId names an existing story (0.049328ms)
+✖ a2 Video Streaming Platform: cast intro is one line, names the story world, no C7 name, no emoji (0.050694ms)
+✖ a3 Search Everything: storyId names an existing story (0.052557ms)
+✖ a3 Search Everything: cast intro is one line, names the story world, no C7 name, no emoji (0.04754ms)
+✖ a4 Breaking the Monolith: storyId names an existing story (0.04744ms)
+✖ a4 Breaking the Monolith: cast intro is one line, names the story world, no C7 name, no emoji (0.047635ms)
+✖ a5 Incident: Celebrity Fan-out: storyId names an existing story (0.048388ms)
+✖ a5 Incident: Celebrity Fan-out: cast intro is one line, names the story world, no C7 name, no emoji (0.049486ms)
+✖ a6 SSO for Your API Platform: storyId names an existing story (0.048117ms)
+✖ a6 SSO for Your API Platform: cast intro is one line, names the story world, no C7 name, no emoji (0.048344ms)
+✖ e1 Going Global: Second Region: storyId names an existing story (0.049453ms)
+✖ e1 Going Global: Second Region: cast intro is one line, names the story world, no C7 name, no emoji (0.05504ms)
+✖ e2 Ride Hailing at City Scale: storyId names an existing story (0.048097ms)
+✖ e2 Ride Hailing at City Scale: cast intro is one line, names the story world, no C7 name, no emoji (0.084681ms)
+✖ e3 Payments at Scale: storyId names an existing story (0.056035ms)
+✖ e3 Payments at Scale: cast intro is one line, names the story world, no C7 name, no emoji (0.072357ms)
+✖ e4 Incident: Region Outage: storyId names an existing story (0.056676ms)
+✖ e4 Incident: Region Outage: cast intro is one line, names the story world, no C7 name, no emoji (0.07012ms)
+✖ fb1 Infinite Scroll Feed: storyId names an existing story (0.055366ms)
+✖ fb1 Infinite Scroll Feed: cast intro is one line, names the story world, no C7 name, no emoji (0.052391ms)
+✖ fb2 File Upload System: storyId names an existing story (0.049869ms)
+✖ fb2 File Upload System: cast intro is one line, names the story world, no C7 name, no emoji (0.046369ms)
+✖ fb3 Notification System: storyId names an existing story (0.053241ms)
+✖ fb3 Notification System: cast intro is one line, names the story world, no C7 name, no emoji (0.055768ms)
+✖ fb4 Typeahead Search: storyId names an existing story (0.04993ms)
+✖ fb4 Typeahead Search: cast intro is one line, names the story world, no C7 name, no emoji (0.049779ms)
+✖ fb5 Chat Application: storyId names an existing story (0.073048ms)
+✖ fb5 Chat Application: cast intro is one line, names the story world, no C7 name, no emoji (0.04949ms)
+✖ fi1 Kulhad Feed: Photo Stream: storyId names an existing story (0.04991ms)
+✖ fi1 Kulhad Feed: Photo Stream: cast intro is one line, names the story world, no C7 name, no emoji (0.04889ms)
+✖ fi2 Kulhad Feed: Home Timeline (Frontend): storyId names an existing story (0.045769ms)
+✖ fi2 Kulhad Feed: Home Timeline (Frontend): cast intro is one line, names the story world, no C7 name, no emoji (0.067301ms)
+✖ fi3 Incident: Chat Without a Socket: storyId names an existing story (0.070733ms)
+✖ fi3 Incident: Chat Without a Socket: cast intro is one line, names the story world, no C7 name, no emoji (0.106095ms)
+✖ fi4 Real-Time Dashboard: storyId names an existing story (0.064461ms)
+✖ fi4 Real-Time Dashboard: cast intro is one line, names the story world, no C7 name, no emoji (0.087145ms)
+✖ fi5 E-commerce Platform: storyId names an existing story (0.06551ms)
+✖ fi5 E-commerce Platform: cast intro is one line, names the story world, no C7 name, no emoji (0.051891ms)
+✖ fa1 Video Watch Page: storyId names an existing story (0.05611ms)
+✖ fa1 Video Watch Page: cast intro is one line, names the story world, no C7 name, no emoji (0.048755ms)
+✖ fa2 Streaming Browse Page: storyId names an existing story (0.048487ms)
+✖ fa2 Streaming Browse Page: cast intro is one line, names the story world, no C7 name, no emoji (0.875406ms)
+✖ fa3 Video Streaming Platform: storyId names an existing story (0.125821ms)
+✖ fa3 Video Streaming Platform: cast intro is one line, names the story world, no C7 name, no emoji (0.057725ms)
+✖ fa4 Collaborative Docs: storyId names an existing story (0.046976ms)
+✖ fa4 Collaborative Docs: cast intro is one line, names the story world, no C7 name, no emoji (0.044051ms)
+✖ fa5 Collaborative Whiteboard: storyId names an existing story (0.045473ms)
+✖ fa5 Collaborative Whiteboard: cast intro is one line, names the story world, no C7 name, no emoji (0.071865ms)
+ℹ tests 80
+ℹ suites 0
+ℹ pass 2
+ℹ fail 78
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.252402
+
+✖ failing tests:
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ b1 Hello, Production: storyId names an existing story (0.652563ms)
+  AssertionError [ERR_ASSERTION]: b1 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ b1 Hello, Production: cast intro is one line, names the story world, no C7 name, no emoji (0.166538ms)
+  AssertionError [ERR_ASSERTION]: b1 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ b2 The Viral Post: storyId names an existing story (0.10859ms)
+  AssertionError [ERR_ASSERTION]: b2 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ b2 The Viral Post: cast intro is one line, names the story world, no C7 name, no emoji (0.084369ms)
+  AssertionError [ERR_ASSERTION]: b2 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ b3 The Slow Homepage: storyId names an existing story (0.106545ms)
+  AssertionError [ERR_ASSERTION]: b3 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ b3 The Slow Homepage: cast intro is one line, names the story world, no C7 name, no emoji (0.117489ms)
+  AssertionError [ERR_ASSERTION]: b3 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ b4 Photo Sharing MVP: storyId names an existing story (0.175264ms)
+  AssertionError [ERR_ASSERTION]: b4 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ b4 Photo Sharing MVP: cast intro is one line, names the story world, no C7 name, no emoji (0.237401ms)
+  AssertionError [ERR_ASSERTION]: b4 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ b5 Classic: URL Shortener: storyId names an existing story (0.158109ms)
+  AssertionError [ERR_ASSERTION]: b5 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ b5 Classic: URL Shortener: cast intro is one line, names the story world, no C7 name, no emoji (0.110207ms)
+  AssertionError [ERR_ASSERTION]: b5 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ b6 Sign In, Please: storyId names an existing story (0.066653ms)
+  AssertionError [ERR_ASSERTION]: b6 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ b6 Sign In, Please: cast intro is one line, names the story world, no C7 name, no emoji (0.051905ms)
+  AssertionError [ERR_ASSERTION]: b6 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ i1 Incident: Signup Is Slow: storyId names an existing story (0.047553ms)
+  AssertionError [ERR_ASSERTION]: i1 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ i1 Incident: Signup Is Slow: cast intro is one line, names the story world, no C7 name, no emoji (0.04567ms)
+  AssertionError [ERR_ASSERTION]: i1 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ i2 Public API Under Attack: storyId names an existing story (0.055262ms)
+  AssertionError [ERR_ASSERTION]: i2 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ i2 Public API Under Attack: cast intro is one line, names the story world, no C7 name, no emoji (0.044041ms)
+  AssertionError [ERR_ASSERTION]: i2 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ i3 Kulhad Feed: Home Timeline: storyId names an existing story (0.045471ms)
+  AssertionError [ERR_ASSERTION]: i3 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ i3 Kulhad Feed: Home Timeline: cast intro is one line, names the story world, no C7 name, no emoji (0.044343ms)
+  AssertionError [ERR_ASSERTION]: i3 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ i4 Real-time Chat: storyId names an existing story (0.04191ms)
+  AssertionError [ERR_ASSERTION]: i4 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ i4 Real-time Chat: cast intro is one line, names the story world, no C7 name, no emoji (0.046555ms)
+  AssertionError [ERR_ASSERTION]: i4 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ i5 Incident: DB Down at 3 AM: storyId names an existing story (0.047049ms)
+  AssertionError [ERR_ASSERTION]: i5 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ i5 Incident: DB Down at 3 AM: cast intro is one line, names the story world, no C7 name, no emoji (0.046036ms)
+  AssertionError [ERR_ASSERTION]: i5 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ i6 Autocomplete as You Type: storyId names an existing story (0.04918ms)
+  AssertionError [ERR_ASSERTION]: i6 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ i6 Autocomplete as You Type: cast intro is one line, names the story world, no C7 name, no emoji (0.048501ms)
+  AssertionError [ERR_ASSERTION]: i6 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ i7 Incident: Credential Stuffing: storyId names an existing story (0.048812ms)
+  AssertionError [ERR_ASSERTION]: i7 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ i7 Incident: Credential Stuffing: cast intro is one line, names the story world, no C7 name, no emoji (0.046231ms)
+  AssertionError [ERR_ASSERTION]: i7 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ i8 Incident: Search Melted the DB: storyId names an existing story (0.046775ms)
+  AssertionError [ERR_ASSERTION]: i8 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ i8 Incident: Search Melted the DB: cast intro is one line, names the story world, no C7 name, no emoji (0.049133ms)
+  AssertionError [ERR_ASSERTION]: i8 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ a1 Kulhad Labs Flash Sale: storyId names an existing story (0.048608ms)
+  AssertionError [ERR_ASSERTION]: a1 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ a1 Kulhad Labs Flash Sale: cast intro is one line, names the story world, no C7 name, no emoji (0.049007ms)
+  AssertionError [ERR_ASSERTION]: a1 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ a2 Video Streaming Platform: storyId names an existing story (0.049328ms)
+  AssertionError [ERR_ASSERTION]: a2 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ a2 Video Streaming Platform: cast intro is one line, names the story world, no C7 name, no emoji (0.050694ms)
+  AssertionError [ERR_ASSERTION]: a2 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ a3 Search Everything: storyId names an existing story (0.052557ms)
+  AssertionError [ERR_ASSERTION]: a3 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ a3 Search Everything: cast intro is one line, names the story world, no C7 name, no emoji (0.04754ms)
+  AssertionError [ERR_ASSERTION]: a3 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ a4 Breaking the Monolith: storyId names an existing story (0.04744ms)
+  AssertionError [ERR_ASSERTION]: a4 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ a4 Breaking the Monolith: cast intro is one line, names the story world, no C7 name, no emoji (0.047635ms)
+  AssertionError [ERR_ASSERTION]: a4 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ a5 Incident: Celebrity Fan-out: storyId names an existing story (0.048388ms)
+  AssertionError [ERR_ASSERTION]: a5 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ a5 Incident: Celebrity Fan-out: cast intro is one line, names the story world, no C7 name, no emoji (0.049486ms)
+  AssertionError [ERR_ASSERTION]: a5 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ a6 SSO for Your API Platform: storyId names an existing story (0.048117ms)
+  AssertionError [ERR_ASSERTION]: a6 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ a6 SSO for Your API Platform: cast intro is one line, names the story world, no C7 name, no emoji (0.048344ms)
+  AssertionError [ERR_ASSERTION]: a6 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ e1 Going Global: Second Region: storyId names an existing story (0.049453ms)
+  AssertionError [ERR_ASSERTION]: e1 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ e1 Going Global: Second Region: cast intro is one line, names the story world, no C7 name, no emoji (0.05504ms)
+  AssertionError [ERR_ASSERTION]: e1 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ e2 Ride Hailing at City Scale: storyId names an existing story (0.048097ms)
+  AssertionError [ERR_ASSERTION]: e2 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ e2 Ride Hailing at City Scale: cast intro is one line, names the story world, no C7 name, no emoji (0.084681ms)
+  AssertionError [ERR_ASSERTION]: e2 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ e3 Payments at Scale: storyId names an existing story (0.056035ms)
+  AssertionError [ERR_ASSERTION]: e3 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ e3 Payments at Scale: cast intro is one line, names the story world, no C7 name, no emoji (0.072357ms)
+  AssertionError [ERR_ASSERTION]: e3 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ e4 Incident: Region Outage: storyId names an existing story (0.056676ms)
+  AssertionError [ERR_ASSERTION]: e4 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ e4 Incident: Region Outage: cast intro is one line, names the story world, no C7 name, no emoji (0.07012ms)
+  AssertionError [ERR_ASSERTION]: e4 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fb1 Infinite Scroll Feed: storyId names an existing story (0.055366ms)
+  AssertionError [ERR_ASSERTION]: fb1 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fb1 Infinite Scroll Feed: cast intro is one line, names the story world, no C7 name, no emoji (0.052391ms)
+  AssertionError [ERR_ASSERTION]: fb1 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fb2 File Upload System: storyId names an existing story (0.049869ms)
+  AssertionError [ERR_ASSERTION]: fb2 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fb2 File Upload System: cast intro is one line, names the story world, no C7 name, no emoji (0.046369ms)
+  AssertionError [ERR_ASSERTION]: fb2 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fb3 Notification System: storyId names an existing story (0.053241ms)
+  AssertionError [ERR_ASSERTION]: fb3 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fb3 Notification System: cast intro is one line, names the story world, no C7 name, no emoji (0.055768ms)
+  AssertionError [ERR_ASSERTION]: fb3 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fb4 Typeahead Search: storyId names an existing story (0.04993ms)
+  AssertionError [ERR_ASSERTION]: fb4 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fb4 Typeahead Search: cast intro is one line, names the story world, no C7 name, no emoji (0.049779ms)
+  AssertionError [ERR_ASSERTION]: fb4 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fb5 Chat Application: storyId names an existing story (0.073048ms)
+  AssertionError [ERR_ASSERTION]: fb5 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fb5 Chat Application: cast intro is one line, names the story world, no C7 name, no emoji (0.04949ms)
+  AssertionError [ERR_ASSERTION]: fb5 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fi1 Kulhad Feed: Photo Stream: storyId names an existing story (0.04991ms)
+  AssertionError [ERR_ASSERTION]: fi1 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fi1 Kulhad Feed: Photo Stream: cast intro is one line, names the story world, no C7 name, no emoji (0.04889ms)
+  AssertionError [ERR_ASSERTION]: fi1 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fi2 Kulhad Feed: Home Timeline (Frontend): storyId names an existing story (0.045769ms)
+  AssertionError [ERR_ASSERTION]: fi2 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fi2 Kulhad Feed: Home Timeline (Frontend): cast intro is one line, names the story world, no C7 name, no emoji (0.067301ms)
+  AssertionError [ERR_ASSERTION]: fi2 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fi3 Incident: Chat Without a Socket: storyId names an existing story (0.070733ms)
+  AssertionError [ERR_ASSERTION]: fi3 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fi3 Incident: Chat Without a Socket: cast intro is one line, names the story world, no C7 name, no emoji (0.106095ms)
+  AssertionError [ERR_ASSERTION]: fi3 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fi4 Real-Time Dashboard: storyId names an existing story (0.064461ms)
+  AssertionError [ERR_ASSERTION]: fi4 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fi4 Real-Time Dashboard: cast intro is one line, names the story world, no C7 name, no emoji (0.087145ms)
+  AssertionError [ERR_ASSERTION]: fi4 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fi5 E-commerce Platform: storyId names an existing story (0.06551ms)
+  AssertionError [ERR_ASSERTION]: fi5 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fi5 E-commerce Platform: cast intro is one line, names the story world, no C7 name, no emoji (0.051891ms)
+  AssertionError [ERR_ASSERTION]: fi5 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fa1 Video Watch Page: storyId names an existing story (0.05611ms)
+  AssertionError [ERR_ASSERTION]: fa1 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fa1 Video Watch Page: cast intro is one line, names the story world, no C7 name, no emoji (0.048755ms)
+  AssertionError [ERR_ASSERTION]: fa1 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fa2 Streaming Browse Page: storyId names an existing story (0.048487ms)
+  AssertionError [ERR_ASSERTION]: fa2 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fa2 Streaming Browse Page: cast intro is one line, names the story world, no C7 name, no emoji (0.875406ms)
+  AssertionError [ERR_ASSERTION]: fa2 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fa3 Video Streaming Platform: storyId names an existing story (0.125821ms)
+  AssertionError [ERR_ASSERTION]: fa3 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fa3 Video Streaming Platform: cast intro is one line, names the story world, no C7 name, no emoji (0.057725ms)
+  AssertionError [ERR_ASSERTION]: fa3 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fa4 Collaborative Docs: storyId names an existing story (0.046976ms)
+  AssertionError [ERR_ASSERTION]: fa4 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fa4 Collaborative Docs: cast intro is one line, names the story world, no C7 name, no emoji (0.044051ms)
+  AssertionError [ERR_ASSERTION]: fa4 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:26:3
+✖ fa5 Collaborative Whiteboard: storyId names an existing story (0.045473ms)
+  AssertionError [ERR_ASSERTION]: fa5 has no storyId
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-3-story-bridge.test.js:31:3
+✖ fa5 Collaborative Whiteboard: cast intro is one line, names the story world, no C7 name, no emoji (0.071865ms)
+  AssertionError [ERR_ASSERTION]: fa5 has no cast intro
+      at TestContext.<anonymous> (/tmp/w3d5-old/tests/w3-3-story-bridge.test.js:33:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

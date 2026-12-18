@@ -1,0 +1,24 @@
+FAIL scenario files declare a storyId for 39 scenarios (0)
+PASS 1440 ?app=1 boot does not request data/stories.js (0)
+FAIL 1440 all 39 scenarios show their cast intro between the title and the brief, unclipped, with the cast and no emoji, and no story link before Check — b1 no intro; b2 no intro; b3 no intro; b4 no intro; b5 no intro; b6 no intro; i1 no intro; i2 no intro; i3 no intro; i4 no intro; i5 no intro; i6 no intro; i7 no intro; i8 no intro; a1 no intro; a2 no intro; a3 no intro; a4 no intro; a5 no intro; a6 no intro; e1 no intro; e2 no intro; e3 no intro; e4 no intro; fb1 no intro; fb2 no intro; fb3 no intro; fb4 no intro; fb5 no intro; fi1 no intro; fi2 no intro; fi3 no intro; fi4 no intro; fi5 no intro; fa1 no intro; fa2 no intro; fa3 no intro; fa4 no intro; fa5 no intro
+PASS 1440 Requirements heading top stays < 600 px on all 39 (max 421)
+INFO 1440 Requirements tops b1:356 b2:332 b3:353 b4:332 b5:332 b6:397 i1:334 i2:353 i3:332 i4:332 i5:334 i6:353 i7:356 i8:356 a1:332 a2:332 a3:332 a4:332 a5:334 a6:353 e1:332 e2:332 e3:332 e4:356 fb1:378 fb2:375 fb3:375 fb4:375 fb5:375 fi1:375 fi2:398 fi3:421 fi4:397 fi5:375 fa1:375 fa2:353 fa3:375 fa4:397 fa5:397
+PASS 1440 opening scenarios and reading briefs requests no story text (0)
+FAIL 1440 b3 (backend): "Read the story" appears after Check — missing
+FAIL 1440 e1 (backend expert, no learn block): "Read the story" appears after Check — missing
+FAIL 1440 fi3 (frontend): "Read the story" appears after Check — missing
+FAIL 1440 fb5 (frontend duplicate concept): "Read the story" appears after Check — missing
+PASS 1440 free build shows no cast intro and no story link
+PASS 1440 a reader opened from the guide still says "Back to guide"
+PASS 1440 no page errors 
+PASS 375 ?app=1 boot does not request data/stories.js (0)
+FAIL 375 all 39 scenarios show their cast intro between the title and the brief, unclipped, with the cast and no emoji, and no story link before Check — b1 no intro; b2 no intro; b3 no intro; b4 no intro; b5 no intro; b6 no intro; i1 no intro; i2 no intro; i3 no intro; i4 no intro; i5 no intro; i6 no intro; i7 no intro; i8 no intro; a1 no intro; a2 no intro; a3 no intro; a4 no intro; a5 no intro; a6 no intro; e1 no intro; e2 no intro; e3 no intro; e4 no intro; fb1 no intro; fb2 no intro; fb3 no intro; fb4 no intro; fb5 no intro; fi1 no intro; fi2 no intro; fi3 no intro; fi4 no intro; fi5 no intro; fa1 no intro; fa2 no intro; fa3 no intro; fa4 no intro; fa5 no intro
+INFO 375 Requirements tops b1:516 b2:513 b3:513 b4:513 b5:492 b6:578 i1:516 i2:513 i3:492 i4:492 i5:516 i6:535 i7:538 i8:538 a1:513 a2:513 a3:513 a4:513 a5:516 a6:535 e1:513 e2:513 e3:513 e4:538 fb1:559 fb2:557 fb3:578 fb4:557 fb5:557 fi1:535 fi2:558 fi3:603 fi4:557 fi5:557 fa1:535 fa2:535 fa3:535 fa4:578 fa5:578
+PASS 375 opening scenarios and reading briefs requests no story text (0)
+FAIL 375 b3 (backend): "Read the story" appears after Check — missing
+FAIL 375 e1 (backend expert, no learn block): "Read the story" appears after Check — missing
+FAIL 375 fi3 (frontend): "Read the story" appears after Check — missing
+FAIL 375 fb5 (frontend duplicate concept): "Read the story" appears after Check — missing
+PASS 375 free build shows no cast intro and no story link
+PASS 375 a reader opened from the guide still says "Back to guide"
+PASS 375 no page errors 
