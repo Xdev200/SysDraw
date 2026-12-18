@@ -1,0 +1,23 @@
+PASS reading panel is on the left, palette on the right
+PASS palette drag → canvas x3
+PASS drag moves node
+PASS dragging a node does NOT switch side panel to Inspect
+PASS plain click on node opens Inspect
+PASS port → node connect x2
+PASS Esc cancels an in-progress connection
+PASS edge selectable 5px off the line
+PASS Delete removes selected edge
+PASS select node + Backspace removes node and its edges
+PASS Inspect panel drops stale "Press Delete" text after delete
+PASS Delete ignored while a modal is open
+PASS drag background pans
+PASS drop lands under cursor after pan
+PASS connect after pan
+PASS right-drag does not move node
+PASS 💡 Hint shows a toast
+PASS toast sits in the canvas gutter, clear of both panels
+PASS 💡 Hint persists in the Scenario panel after the toast fades
+PASS second 💡 Hint reveals a different failing check (2)
+PASS revealed hints survive a re-Check
+PASS Export PNG downloads a file sysdraw-design.png
+PASS no console/page errors 
