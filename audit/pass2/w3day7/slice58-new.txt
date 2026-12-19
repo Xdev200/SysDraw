@@ -1,0 +1,42 @@
+PASS 1440 landing no horizontal overflow
+PASS 1440 landing has In-memory Cache node
+PASS 1440 landing demo has qualitative checks (no p99/100K RPS)
+PASS 1440 landing zero console/page errors (0)
+PASS 1440 Hinglish brief switch sets lang="hi-Latn"
+PASS 1440 Hint shows Tip 1 first (Tip 1 of 3)
+PASS 1440 Check -> Read the story opens reader in story mode with lang="hi-Latn"
+PASS 1440 story cdn renders edited hook with hi-Latn
+PASS 1440 story cdn no horizontal overflow
+PASS 1440 story idempotency renders edited hook with hi-Latn
+PASS 1440 story idempotency no horizontal overflow
+PASS 1440 story api-gateway renders edited hook with hi-Latn
+PASS 1440 story api-gateway no horizontal overflow
+PASS 1440 app zero console/page errors (0)
+PASS 768 landing no horizontal overflow
+PASS 768 landing has In-memory Cache node
+PASS 768 landing demo has qualitative checks (no p99/100K RPS)
+PASS 768 landing zero console/page errors (0)
+PASS 768 Hinglish brief switch sets lang="hi-Latn"
+PASS 768 Hint shows Tip 1 first (Tip 1 of 3)
+PASS 768 Check -> Read the story opens reader in story mode with lang="hi-Latn"
+PASS 768 story cdn renders edited hook with hi-Latn
+PASS 768 story cdn no horizontal overflow
+PASS 768 story idempotency renders edited hook with hi-Latn
+PASS 768 story idempotency no horizontal overflow
+PASS 768 story api-gateway renders edited hook with hi-Latn
+PASS 768 story api-gateway no horizontal overflow
+PASS 768 app zero console/page errors (0)
+PASS 375 landing no horizontal overflow
+PASS 375 landing has In-memory Cache node
+PASS 375 landing demo has qualitative checks (no p99/100K RPS)
+PASS 375 landing zero console/page errors (0)
+PASS 375 Hinglish brief switch sets lang="hi-Latn"
+PASS 375 Hint shows Tip 1 first (Tip 1 of 3)
+PASS 375 Check -> Read the story opens reader in story mode with lang="hi-Latn"
+PASS 375 story cdn renders edited hook with hi-Latn
+PASS 375 story cdn no horizontal overflow
+PASS 375 story idempotency renders edited hook with hi-Latn
+PASS 375 story idempotency no horizontal overflow
+PASS 375 story api-gateway renders edited hook with hi-Latn
+PASS 375 story api-gateway no horizontal overflow
+PASS 375 app zero console/page errors (0)

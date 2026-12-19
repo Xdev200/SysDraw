@@ -1,0 +1,72 @@
+✔ 200 stories exist in data/stories.json and data/stories.js (0.956146ms)
+✔ data/stories.json and data/stories.js stay in sync (ids, hooks, analogies) (0.677073ms)
+✖ max opening 3-word phrase across all 200 hooks is <= 40 (5.244288ms)
+✖ hooks starting with "Kulhad Labs" <= 40 (0.447786ms)
+✖ formulaic "tapri" reuse reduced to <= 35 stories (5.288643ms)
+✔ no banned third-party or personal names in any story (5.843168ms)
+✔ story-lint reports 0 errors across all 200 stories and word budgets hold (169.801703ms)
+✔ all 39 scenario storyIds resolve to valid stories (0.245595ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 322.289689
+
+✖ failing tests:
+
+test at tests/w3-8-story-hooks.test.js:66:1
+✖ max opening 3-word phrase across all 200 hooks is <= 40 (5.244288ms)
+  AssertionError [ERR_ASSERTION]: top opening 3-word phrase "kulhad labs ke" appears 47 times (max 40)
+      at TestContext.<anonymous> (/tmp/sysdraw-old-7373cc9/tests/w3-8-story-hooks.test.js:73:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-8-story-hooks.test.js:76:1
+✖ hooks starting with "Kulhad Labs" <= 40 (0.447786ms)
+  AssertionError [ERR_ASSERTION]: 140 hooks start with "Kulhad Labs" (max 40)
+      at TestContext.<anonymous> (/tmp/sysdraw-old-7373cc9/tests/w3-8-story-hooks.test.js:78:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/w3-8-story-hooks.test.js:81:1
+✖ formulaic "tapri" reuse reduced to <= 35 stories (5.288643ms)
+  AssertionError [ERR_ASSERTION]: "tapri" appears in 52 stories (max 35)
+      at TestContext.<anonymous> (/tmp/sysdraw-old-7373cc9/tests/w3-8-story-hooks.test.js:83:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

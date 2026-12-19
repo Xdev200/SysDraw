@@ -1,0 +1,16 @@
+✔ 200 stories exist in data/stories.json and data/stories.js (0.746725ms)
+✔ data/stories.json and data/stories.js stay in sync (ids, hooks, analogies) (0.461587ms)
+✔ max opening 3-word phrase across all 200 hooks is <= 40 (2.166138ms)
+✔ hooks starting with "Kulhad Labs" <= 40 (0.279889ms)
+✔ formulaic "tapri" reuse reduced to <= 35 stories (3.581576ms)
+✔ no banned third-party or personal names in any story (5.56313ms)
+✔ story-lint reports 0 errors across all 200 stories and word budgets hold (141.367219ms)
+✔ all 39 scenario storyIds resolve to valid stories (0.224665ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 259.263918
