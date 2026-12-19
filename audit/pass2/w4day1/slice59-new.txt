@@ -1,0 +1,30 @@
+PASS 1440 landing has og:title, og:image (og.png) and twitter:card
+PASS 1440 og.png served 200, 1200x630 (200x1200x630)
+PASS 1440 landing no horizontal overflow
+PASS 1440 landing zero console/page errors 
+PASS 1440 W4-1 01:00 IST on 6 Dec is the local day 2026-12-06
+PASS 1440 W4-1 23:59 IST on 5 Dec is still 2026-12-05
+PASS 1440 W4-1 b1 solved at 23:59 IST
+PASS 1440 W4-1 streak 1, lastDay is the local date
+PASS 1440 W4-1 a solve at 00:10 IST next local day makes the streak 2
+PASS 1440 W4-1 daily is not b1 once b2 is unlocked (daily b2)
+PASS 1440 W4-2 funnel first_node > first_connection > first_check > first_pass, once each: first_node > first_connection > first_check > first_pass
+PASS 1440 W4-2 analytics stays local by default
+PASS 1440 W4-6 Pro is off and no Pro/upgrade UI shows
+PASS 1440 app no horizontal overflow
+PASS 1440 app zero console/page errors 
+PASS 375 landing has og:title, og:image (og.png) and twitter:card
+PASS 375 og.png served 200, 1200x630 (200x1200x630)
+PASS 375 landing no horizontal overflow
+PASS 375 landing zero console/page errors 
+PASS 375 W4-1 01:00 IST on 6 Dec is the local day 2026-12-06
+PASS 375 W4-1 23:59 IST on 5 Dec is still 2026-12-05
+PASS 375 W4-1 b1 solved at 23:59 IST
+PASS 375 W4-1 streak 1, lastDay is the local date
+PASS 375 W4-1 a solve at 00:10 IST next local day makes the streak 2
+PASS 375 W4-1 daily is not b1 once b2 is unlocked (daily b2)
+PASS 375 W4-2 funnel first_node > first_connection > first_check > first_pass, once each: first_node > first_connection > first_check > first_pass
+PASS 375 W4-2 analytics stays local by default
+PASS 375 W4-6 Pro is off and no Pro/upgrade UI shows
+PASS 375 app no horizontal overflow
+PASS 375 app zero console/page errors 
