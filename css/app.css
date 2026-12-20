@@ -288,3 +288,5 @@ body.rdload,body.rdload *{cursor:progress}
 .storylink button>svg{grid-row:1/span 2}
 /* W3-5 tips shown by the Hint button; W3-6 Standard/Hinglish switch beside the brief */
 .tips{margin:0 0 4px}.tips .tip{display:flex;gap:8px;align-items:flex-start;background:var(--surface-card);padding:7px 9px;margin:6px 0;border-radius:10px;border:var(--bw) solid var(--ink);border-left:6px solid var(--highlight,var(--accent))}.briefsw{display:inline-flex;margin:0 0 6px}.briefsw button{padding:3px 10px;font-size:12.5px}
+/* W4-3 share card button sits beside "Read the story" after a Check */
+.storylink{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.storylink button{min-height:32px}

@@ -177,7 +177,7 @@ function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='in
   if(!inspectT){b.innerHTML='<p class=mut>Click any component (on the canvas or in the palette) to learn about it.</p>';return}const c=C[inspectT];
   const cc=Concepts.forComponent(inspectT),del=sel&&sel.n&&sel.n.t==inspectT?'<p><button type=button id=insDel class="dng" aria-label="Delete '+esc(nodeLabel(sel.n))+'">'+ui('trash')+'Delete this part</button></p><p class=mut>On a keyboard you can also press Delete. Undo brings it back.</p>':'';
   b.innerHTML=`<div style="text-align:center">${iconSVG(inspectT,64)}</div><h2>${c[1]}</h2><p>${c[2]}</p>`+del+(cc?conceptCard(cc):`<h3>When to use</h3><p>${c[3]}</p><h3>Trade-offs</h3><p>${c[4]}</p>`)+connsHTML();return}
- if(!cur){b.innerHTML=`<h2>Free build</h2><p>Free build: no scenario and no XP. Check design runs 4 basic checks (entry, database, monitoring, everything wired).</p><button class=pri onclick="showCampaign()">${ui('map')}Open the campaign</button> <button onclick="startDaily()">${ui('calendar')}Daily challenge</button>${hintsHTML()}${resultHTML()}`;return}
+ if(!cur){b.innerHTML=`<h2>Free build</h2><p>Free build: no scenario and no XP. Check design runs 4 basic checks (entry, database, monitoring, everything wired).</p><button class=pri onclick="showCampaign()">${ui('map')}Open the campaign</button> <button onclick="startDaily()">${ui('calendar')}Daily challenge</button>${hintsHTML()}${resultHTML()}${lastRes?shareRowHTML(null):''}`;return}
  const s=cur,isD=dailyScenario()&&dailyScenario().id==s.id;
  b.innerHTML=`<div><span class="chip ${TIER_CHIP[s.tier]}">${s.tier}</span>${s.type=='incident'?'<span class="chip chip-ink">'+ui('siren')+'Incident</span>':''}${isD?'<span class="chip chip-sunk">'+ui('calendar')+'Today\'s daily · +75 XP bonus</span>':''}</div>
  <h2>${esc(s.title)}</h2>${castIntroHTML(s)}${briefHTML(s)}
@@ -202,7 +202,7 @@ function checkToast(r){const f=r.rs.filter(x=>!x.ok).length,xp=r.award.total?`+$
 const ruleRow=(x,i,state)=>`<div class="rule${state=='fail'?' f':state=='todo'?' todo':''}"><span aria-hidden="true">${ui(state=='ok'?'checkcircle':state=='fail'?'xcircle':'box')}</span><div><span class=sr>${state=='ok'?'Passing: ':state=='fail'?'Failing: ':'Not checked yet: '}</span>${esc(x.label)}${state=='fail'?(revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:`<div><button onclick="revealHint(lastRes.rs[${i}].label)">${ui('bulb')}Reveal hint</button></div>`):state=='todo'&&revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:''}</div></div>`;
 function checklistHTML(s){const r=lastRes;
  if(!r){const live=grade(s,g).rs;return`<div class=checklist>${live.map((x,i)=>ruleRow(x,i,'todo')).join('')}</div><p class=mut id=chkNote>${plural(live.length,'check')} grade your design. Press <b>Check design</b> to see which pass.</p>`}
- return`<div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>${xpLine(r)}<p class="mut stale" id=stale${r.stale?'':' hidden'}>Edited since your last Check. Press <b>Check design</b> to refresh.</p></div>${storyLinkHTML(s)}<div class=checklist>${r.rs.map((x,i)=>ruleRow(x,i,x.ok?'ok':'fail')).join('')}</div>`}
+ return`<div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>${xpLine(r)}<p class="mut stale" id=stale${r.stale?'':' hidden'}>Edited since your last Check. Press <b>Check design</b> to refresh.</p></div>${shareRowHTML(s)}<div class=checklist>${r.rs.map((x,i)=>ruleRow(x,i,x.ok?'ok':'fail')).join('')}</div>`}
 const xpLine=r=>r.award&&r.award.total?`<div class=xpgain>+${r.award.gained} XP${r.award.bonus?` · +${r.award.bonus} daily bonus`:''}${r.noHints&&r.stars?' · '+ui('brain')+'no-hint bonus':''}</div>`:'';
 // W3-3 story bridge: each scenario names a story (storyId) and carries a one-line cast intro.
 // Stories stay lazy: the link checks the small eager index (Stories.has) and the reader loads data/stories.js when it opens.
@@ -213,6 +213,9 @@ function storyFor(s){if(!s||s.custom)return null;
 const castIntroHTML=s=>s.castIntro?`<p class=castintro>${esc(s.castIntro)}</p>`:'';
 function storyLinkHTML(s){const id=lastRes&&storyFor(s);if(!id)return'';const c=Concepts.get(id);
  return`<p class=storylink><button type=button id=readStory data-story="${esc(id)}" onclick="readScenarioStory('${esc(id)}')">${ui('cup')}<span>Read the story <span aria-hidden=true>→</span></span>${c?'<small>'+esc(c.title)+'</small>':''}</button></p>`}
+// W4-3 share card: after a Check, next to "Read the story" when that link is shown
+function shareRowHTML(s){if(!lastRes)return'';const st=s?storyLinkHTML(s):'';const b=`<button type=button id=shareRes onclick="SysDrawShare.shareCard()">${ui('download')}Share card</button>`;
+ return st?st.replace('</p>',b+'</p>'):`<p class=storylink>${b}</p>`}
 function readScenarioStory(id){if(!Concepts.get(id))return;Reader.fromScenario=true;openReader(id,'story')}
 // below the list: model answer, next scenario, affiliate slot
 function resultTail(){const r=lastRes;if(!r)return'';let h='';
@@ -435,7 +438,7 @@ function saveCustom(){const v=n=>[...document.querySelectorAll(`input[name=${n}]
 // ---------- wiring ----------
 $('#esAdd').onclick=e=>{const n=addFirstPart();if(e.detail===0&&n)focusNode(n.id)};$('#chk').onclick=doCheck;$('#hint').onclick=hintBtn;$('#sim').onclick=toggleSim;$('#btnMap').onclick=showCampaign;$('#btnDaily').onclick=startDaily;$('#btnLearn').onclick=showLearn;$('#chip').onclick=showProfile;$('#chip').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();showProfile()}};$('#goPro').onclick=()=>showPricing();
  document.querySelectorAll('#trackSw [data-track]').forEach(b=>b.onclick=()=>setTrack(b.dataset.track));
-$('#kbh').onclick=showKbHelp;$('#sv').onclick=saveDesign;$('#ld').onclick=loadDesign;$('#exj').onclick=exportJSON;$('#imj').onclick=()=>$('#impFile').click();$('#exp').onclick=exportPNG;$('#rst').onclick=resetDesign;$('#clr').onclick=clearCanvas;$('#cust').onclick=showCustom;$('#tour').onclick=()=>{Onboarding.start(true)};
+$('#kbh').onclick=showKbHelp;$('#sv').onclick=saveDesign;$('#ld').onclick=loadDesign;$('#exj').onclick=exportJSON;$('#imj').onclick=()=>$('#impFile').click();$('#exp').onclick=exportPNG;$('#share').onclick=()=>SysDrawShare.shareCard();$('#rst').onclick=resetDesign;$('#clr').onclick=clearCanvas;$('#cust').onclick=showCustom;$('#tour').onclick=()=>{Onboarding.start(true)};
 document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentNode,was=d.classList.contains('open');document.querySelectorAll('.dd').forEach(x=>x.classList.remove('open'));if(!was)d.classList.add('open');placeMenu(d)});document.addEventListener('click',()=>document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open')));
 addEventListener('resize',()=>document.querySelectorAll('.dd.open').forEach(placeMenu));
 // W: the header wraps on phones and tablets, so a right-aligned menu can fall off the left edge. Nudge it fully on screen and cap its height.
