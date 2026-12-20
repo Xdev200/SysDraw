@@ -296,7 +296,7 @@ const Landing=(()=>{
   // No ebook link for now (the PDF is not deployed). Changelog entries are user-facing, newest first, no internal ids.
   const FEEDBACK_MAILTO='mailto:xdev200200@gmail.com?subject=SysDraw%20feedback';
   const CHANGELOG=[
-    {date:'2026-12-20',label:'20 Dec 2026',items:['Share card: save a 1200 by 630 picture of your design with the scenario title and your stars, from the File menu or the Check result.']},
+    {date:'2026-12-20',label:'20 Dec 2026',items:['Share card: save a 1200 by 630 picture of your design with the scenario title and your stars, from the File menu or the Check result.','Your daily streak now grows on any day you solve a scenario, run a Check or read a story.']},
     {date:'2026-12-18',label:'18 Dec 2026',items:['Hinglish stories are linked to every scenario, with a cast intro and Read the story after a Check.','Scenario briefs can switch between Standard and Hinglish.','Hint shows the scenario tips first, then hints for failing checks.','Scenario and component names no longer use third-party product names.']},
     {date:'2026-12-16',label:'16 Dec 2026',items:['The landing demo describes trade-offs in plain words instead of unmeasured numbers.']},
     {date:'2026-12-15',label:'15 Dec 2026',items:['Interface icons replace emoji across the app.','New flat component icons on the palette and canvas.']}

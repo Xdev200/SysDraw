@@ -136,6 +136,10 @@ function touchStreak(src){if(!STREAK_SOURCES.includes(src))return false;
   const gap=P.lastDay?dayDiff(P.lastDay,d):null;P.streak=gap===1?P.streak+1:(gap!==null&&gap<0?Math.max(1,P.streak):1);// gap<0: a UTC date written by an older build, or the clock moved back: keep the streak
   P.lastDay=d;P.bestStreak=Math.max(P.bestStreak,P.streak);saveP();
   if(typeof updateHeader=='function')updateHeader();checkAch();return true}
+// Day 6: the streak as it stands today, for display only. After a missed day (lastDay older than yesterday) the stored count is
+// stale until the next activity resets it to 1, so show 0. Storage is not touched; bestStreak is kept.
+function currentStreak(){if(!P.lastDay||!P.streak)return P.streak;
+  const gap=dayDiff(P.lastDay,today());return isFinite(gap)&&gap>=2?0:P.streak}
 // --- awarding ---
 function award(s,res,noHints){const prev=P.best[s.id]||{stars:0,xp:0},base=s.custom?80:TIER_XP[s.tier];
   let xp=Math.round(base*res.stars/3)+(res.stars==3?Math.round(base*.25):0)+(noHints&&res.stars>0?30:0);

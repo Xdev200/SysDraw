@@ -276,10 +276,10 @@ function hintsHTML(){const s=cur||{rules:['entry','db','mon','conn'],required:[]
  return`<h3>Hints</h3>`+rs.map(x=>`<div class="rule f"><span>${ui('bulb')}</span><div>${esc(x.label)}<div class=h>${esc(x.hint)}</div></div></div>`).join('')}
 // W4-5: the streak counts a solve, a Check run or a story read on the local day
 const STREAK_NOTE='Your streak grows on any day you solve a scenario, run a Check or read a story.';
-const streakLabel=()=>P.streak+' day streak. '+STREAK_NOTE;
+const streakLabel=()=>currentStreak()+' day streak. '+STREAK_NOTE;
 // ---------- header ----------
 function updateHeader(){const L=levelOf(P.xp);$('#lvlRing').style.setProperty('--p',(L.pct*100)+'%');$('#lvlNum').textContent=L.i+1;$('#lvlTitle').textContent=L.title;
- $('#xpTxt').textContent=`${P.xp} XP`+(L.next?` / ${L.next}`:'');$('#xpFill').style.width=(L.pct*100)+'%';$('#streak').innerHTML=ui('flame')+P.streak;$('#streak').title=streakLabel();
+ $('#xpTxt').textContent=`${P.xp} XP`+(L.next?` / ${L.next}`:'');$('#xpFill').style.width=(L.pct*100)+'%';$('#streak').innerHTML=ui('flame')+currentStreak();$('#streak').title=streakLabel();
  $('#scTitle').innerHTML=cur?`<b>${esc(cur.title)}</b> · ${cur.tier}`:'Free build';
  const hl=hintsLeft();$('#hintLeft').textContent=hl==Infinity?'':hl;$('#hint').setAttribute('aria-label',hl==Infinity?'Hint, unlimited':'Hint, '+hl+' left');$('#goPro').style.display=isPro()?'none':'';$('#proTag').style.display=CONFIG.PRO_ENABLED&&P.pro?'':'none';
  document.querySelectorAll('[data-pro]').forEach(b=>b.querySelector('.lk')&&(b.querySelector('.lk').innerHTML=isPro()?'':ui('lock',null,'Pro feature')))}
@@ -320,7 +320,8 @@ function flushAutosave(){clearTimeout(asTimer);asTimer=null;if(!asKey)return;con
  {const ok=STORE.set(k,JSON.stringify({v:1,at:new Date().toISOString(),graph:{nodes:g.nodes,edges:g.edges}}));setAsv(ok?'Draft saved':'Not saved',ok?'check':'warning')}}
 function dropDraft(){clearTimeout(asTimer);asTimer=null;asKey=null;STORE.del(draftKey());setAsv('')}
 addEventListener('pagehide',flushAutosave);addEventListener('beforeunload',flushAutosave);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flushAutosave()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flushAutosave();else updateHeader()});// back on the tab: redraw the header, so a streak that lapsed overnight shows 0
+addEventListener('pageshow',()=>updateHeader());
 // ---------- save / export ----------
 const slot=()=>'design.'+(cur?cur.id:'free');
 function saveDesign(){if(STORE.set(slot(),JSON.stringify(g)))toast(ui('save')+'Saved','Saved in this browser only. Use Export JSON to keep a copy.');else toast(ui('warning')+'Not saved','This browser blocked or filled its storage. Use File → Export JSON to keep a copy.')}
@@ -426,7 +427,7 @@ function showProfile(){const L=levelOf(P.xp);
  modal(`<h1>${ui('user')}Your profile</h1><p class=mut>${CONFIG.PRO_ENABLED?(P.pro?ui('gem')+'Pro member · ':'Free plan · '):''}Level ${L.i+1}: <b style="color:var(--txt)">${L.title}</b></p>
  <div class=bigxp><i style="width:${L.pct*100}%"></i></div><div class=mut style="font-size:12px">${P.xp} XP${L.next?` · ${L.next-P.xp} XP to ${LEVELS[L.i+1][1]}`:' · max level!'}</div>
  <div class=chips style="margin-top:10px">${LEVELS.map((l,i)=>`<span class="chip${i<=L.i?' chip-ok':''}">${i<=L.i?TIER_ON:TIER_OFF}<span class=sr>${i<=L.i?'Reached:':'Not reached yet:'} </span>${l[1]} <span class=mut>${l[0]}</span></span>`).join('')}</div>
- <div class=pgrid><div class=pstat><b>${P.solves}</b>Scenarios solved</div><div class=pstat><b>${ui('star')}${totalStars()}</b>Stars</div><div class=pstat><b>${ui('flame')}${P.streak}</b>Day streak (best ${P.bestStreak})</div><div class=pstat><b>${visibleAch().filter(a=>P.ach[a[0]]).length}/${visibleAch().length}</b>Badges</div>
+ <div class=pgrid><div class=pstat><b>${P.solves}</b>Scenarios solved</div><div class=pstat><b>${ui('star')}${totalStars()}</b>Stars</div><div class=pstat><b>${ui('flame')}${currentStreak()}</b>Day streak (best ${P.bestStreak})</div><div class=pstat><b>${visibleAch().filter(a=>P.ach[a[0]]).length}/${visibleAch().length}</b>Badges</div>
  <div class=pstat><b>${P.placed}</b>Components placed</div><div class=pstat><b>${P.wires}</b>Connections</div><div class=pstat><b>${P.totalHints}</b>Hints used</div><div class=pstat><b>${P.sims}</b>Simulations</div></div>
  <p class=mut id=streakNote style="font-size:12px;margin:-4px 0 0">${STREAK_NOTE}</p>
  <h3>Achievements</h3><div class=achs>${visibleAch().map(([id,ic,n,d])=>`<div class="ach${P.ach[id]?'':' off'}"><div class=ai>${ui(ic,28)}</div><b>${n}</b><div class=mut>${d}</div></div>`).join('')}</div>

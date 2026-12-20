@@ -24,9 +24,12 @@ const SysDrawShare=(()=>{
   if(lines.length>maxLines){const keep=lines.slice(0,maxLines);keep[maxLines-1]=ellipsise(measure,keep[maxLines-1],maxWidth);return keep}
   return lines}
  // shorten one line so that line + ellipsis fits maxWidth (drops trailing spaces and punctuation before the ellipsis)
- function ellipsise(measure,text,maxWidth){let a=chars(String(text).replace(/\s+$/,''));
+ function ellipsise(measure,text,maxWidth){const full=String(text).replace(/\s+$/,'');let a=chars(full);
   while(a.length>0&&measure(a.join('').replace(/[\s,;:.\-]+$/,'')+ELL)>maxWidth)a=a.slice(0,-1);
-  return a.join('').replace(/[\s,;:.\-]+$/,'')+ELL}
+  let s=a.join('');
+  // Day 6: if the cut fell inside a word and an earlier space is kept, end on that word boundary instead of mid-word
+  if(a.length<chars(full).length&&a.length&&!/\s/.test(a[a.length-1])&&!/\s/.test(chars(full)[a.length]||' ')){const i=s.lastIndexOf(' ');if(i>0)s=s.slice(0,i)}
+  return s.replace(/[\s,;:.\-]+$/,'')+ELL}
  function cardFileName(id){const s=String(id==null?'':id).toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);return s?'sysdraw-card-'+s+'.png':'sysdraw-card.png'}
  const displayHost=()=>{const h=location.host;return h&&!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(h)?h:SITE_HOST};
  // what the card shows: title of the open scenario ("Free build" outside one) and the last Check's stars (null = not checked).
