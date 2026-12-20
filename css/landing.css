@@ -87,7 +87,21 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
 .lmini{background:var(--paper);border:2px solid var(--ink);border-radius:12px;height:92px;display:grid;place-items:center;overflow:hidden}
 .lmini svg{width:100%;height:100%;display:block}
 
-.lfoot{margin-top:auto;padding:16px 28px;border-top:3px solid var(--ink);background:var(--wood);color:var(--ink);font-size:13.5px;font-weight:600}
+.lfoot{margin-top:auto;padding:10px 28px;border-top:3px solid var(--ink);background:var(--wood);color:var(--ink);font-size:13.5px;font-weight:600}
+.lfoot p{margin:0}
+.lfoot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px}
+.lfoot-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
+.lfoot-by{padding:0 10px 0 0}
+.lfoot-link,.lfoot-link:visited{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;background:transparent;border:2px solid transparent;border-radius:var(--r-md);box-shadow:none;cursor:pointer}
+.lfoot-link:hover{background:var(--surface-sunk-2);transform:none}
+.lfoot-link:active{transform:none;box-shadow:none}
+.lfoot-link:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.lfoot-privacy{font-weight:500;line-height:1.45;max-width:80ch}
+.mbox.chg{max-width:560px}
+.lchg section{margin-top:14px}
+.lchg h3{margin:0 0 4px;font-size:14px}
+.lchg ul{margin:0;padding-left:20px}
+.lchg li{margin:3px 0;line-height:1.45}
 
 @keyframes lpop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 /* Edges carry pathLength="1", so the dash is a fraction of each edge: every edge draws fully, however long. */
@@ -130,7 +144,8 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
   .lguide-art{height:112px}
   .lchecks{grid-template-columns:1fr}
   .ldemo-toggle button{padding:6px 8px;font-size:12px}
-  .lfoot{padding:14px}
+  .lfoot{padding:10px 14px}
+  .lfoot-by{width:100%;padding:6px 0 0}
 }
 
 @media (prefers-reduced-motion:reduce){

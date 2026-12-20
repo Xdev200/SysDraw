@@ -377,7 +377,7 @@ function showKbHelp(){const r=(k,d)=>`<tr><th scope=row>${k}</th><td>${d}</td></
  <h2>Arrows</h2><p>Open a part in Inspect. Its Connections list has <b>Add connection</b> and a Remove button on every arrow.</p>`,'kbhelp')}
 // ---------- dialogs (W5-2): role=dialog, a name, focus moves in, the app behind is inert (the focus trap), focus returns to the opener ----------
 let modalOpener=null;
-const setInert=on=>document.querySelectorAll('header,main').forEach(e=>{e.inert=on});
+const setInert=on=>document.querySelectorAll('header,main,#landing').forEach(e=>{e.inert=on});
 function restoreFocus(o){if(!o)return;if(!document.contains(o)){const n=nodeEl(kbId);if(n)n.focus({preventScroll:true});return}
  const t=o.closest&&o.closest('.ddm')?document.querySelector('.dd>button'):o;t.focus({preventScroll:true})}
 function modal(html,cls){const m=$('#mbox'),was=$('#modal').classList.contains('on');if(!was){const a=document.activeElement;modalOpener=a&&a!==document.body?a:null}

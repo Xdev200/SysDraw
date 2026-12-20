@@ -289,7 +289,37 @@ const Landing=(()=>{
         <div class="lguide-grid">${guideCard('backend')}${guideCard('frontend')}</div>
       </section>
     </div>
-    <footer class="lfoot">Built for learning, not for sitting through slides.</footer>`;
+    ${trustHTML()}`;
+  }
+
+  // W4-4 trust block: maker attribution, feedback by email, a changelog dialog, and a local-first privacy note.
+  // No ebook link for now (the PDF is not deployed). Changelog entries are user-facing, newest first, no internal ids.
+  const FEEDBACK_MAILTO='mailto:xdev200200@gmail.com?subject=SysDraw%20feedback';
+  const CHANGELOG=[
+    {date:'2026-12-20',label:'20 Dec 2026',items:['Share card: save a 1200 by 630 picture of your design with the scenario title and your stars, from the File menu or the Check result.']},
+    {date:'2026-12-18',label:'18 Dec 2026',items:['Hinglish stories are linked to every scenario, with a cast intro and Read the story after a Check.','Scenario briefs can switch between Standard and Hinglish.','Hint shows the scenario tips first, then hints for failing checks.','Scenario and component names no longer use third-party product names.']},
+    {date:'2026-12-16',label:'16 Dec 2026',items:['The landing demo describes trade-offs in plain words instead of unmeasured numbers.']},
+    {date:'2026-12-15',label:'15 Dec 2026',items:['Interface icons replace emoji across the app.','New flat component icons on the palette and canvas.']}
+  ];
+  function trustHTML(){
+    return`<footer class="lfoot">
+      <div class="lfoot-top">
+        <p class="lfoot-tag">Built for learning, not for sitting through slides.</p>
+        <nav class="lfoot-links" aria-label="About SysDraw">
+          <span class="lfoot-by">Built by <b>xdev200</b></span>
+          <a class="lfoot-link" id="lFeedback" href="${FEEDBACK_MAILTO}">Send feedback<span class="sr"> by email</span></a>
+          <button type="button" class="lfoot-link" id="lChangelog" data-act="changelog" aria-haspopup="dialog">Changelog</button>
+        </nav>
+      </div>
+      <p class="lfoot-privacy">Your progress and saved designs stay in this browser. No account is needed, and SysDraw does not send them to a server.</p>
+    </footer>`;
+  }
+  function changelogHTML(){
+    return`<h2>What's new</h2><div class="lchg">`+CHANGELOG.map(c=>`<section><h3><time datetime="${c.date}">${c.label}</time></h3><ul>${c.items.map(i=>`<li>${i}</li>`).join('')}</ul></section>`).join('')+`</div>`;
+  }
+  function openChangelog(){
+    if(typeof modal!=='function')return false;
+    modal(changelogHTML(),'chg');return true;
   }
 
   function guideCard(track){
@@ -342,6 +372,7 @@ const Landing=(()=>{
       else if(act==='stories')openStories();
       else if(act==='scenario')enter({scenario:btn.dataset.id});
       else if(act==='learn')openLearn(btn.dataset.track);
+      else if(act==='changelog')openChangelog();
     });
     const demo=document.getElementById('lDemo');
     if(demo){
@@ -450,6 +481,6 @@ const Landing=(()=>{
   }
 
   boot();
-  return{show,hide,enter,home,openStories,openLearn,setState,skip,counts,guideCounts,get state(){return state},get visible(){const el=root();return!!(el&&el.classList.contains('on'))}};
+  return{show,hide,enter,home,openStories,openLearn,setState,skip,counts,guideCounts,get state(){return state},openChangelog,get visible(){const el=root();return!!(el&&el.classList.contains('on'))}};
 })();
 window.Landing=Landing;
