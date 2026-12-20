@@ -1,0 +1,21 @@
+✔ W5-1 palette items are <button>s in a roving-tabindex group (0.918604ms)
+✔ W5-1 canvas parts are focusable, named buttons with arrow-key navigation and Delete (0.148514ms)
+✔ W5-1 Inspect has a Connections list (add / remove arrows without a pointer) (0.131012ms)
+✔ W5-2 modals are labelled dialogs; the app behind is inert; focus returns to the opener (0.176906ms)
+✔ W5-2 toasts and Check results are announced through a role=status region (0.19758ms)
+✔ W5-3 prefers-reduced-motion is honoured in CSS and confetti (0.242642ms)
+✔ W5-4 header and toolbar targets are at least 32 px; ports have a 28 px (44 px touch) hit area (0.117935ms)
+✔ W5-5 every script tag is deferred; stories.js and snippets.js load on first reader open (0.469274ms)
+✔ W5-7 /js, /css and /data send max-age=3600, stale-while-revalidate=86400 (0.332442ms)
+✔ W5-8 storage reads go through STORE.getJSON with quarantine; schema version and migration hook exist (0.250731ms)
+✔ W5-9 slice6 writes its onboarding screenshot outside the repo (1.004023ms)
+✔ W5-11 prep: saved profiles keep pro, plan and license (validateProfile copies known keys through) (0.203946ms)
+✔ W4-6 / W5-11 prep: Pro stays off (0.119675ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14.462273
