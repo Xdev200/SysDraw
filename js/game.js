@@ -127,13 +127,21 @@ function dailyScenario(){const all=typeof campaignScenarios==='function'?campaig
  const loose=[pool.filter(x=>!solved(x)),pool.filter(x=>!(c&&x.id===c.id)),pool].find(a=>a.length)||pool;return loose[h%loose.length]}
 function hintsLeft(){if(isPro())return Infinity;if(P.hintDay!=today()){P.hintDay=today();P.hintsToday=0;saveP()}return Math.max(0,CONFIG.FREE.hintsPerDay-P.hintsToday)}
 function spendHint(){if(isPro()){P.totalHints++;saveP();return true}if(hintsLeft()<=0)return false;P.hintsToday++;P.totalHints++;saveP();return true}
+// --- streak activity (W4-5) ---
+// A solve, a Check run or a story read counts as the day's activity. All three share the one streak step on the existing
+// profile fields (streak, lastDay, bestStreak), so a day counts once however many activities happen, and older builds still read it.
+const STREAK_SOURCES=['solve','check','story'];
+function touchStreak(src){if(!STREAK_SOURCES.includes(src))return false;
+  const d=today();if(P.lastDay==d)return false;// already counted today
+  const gap=P.lastDay?dayDiff(P.lastDay,d):null;P.streak=gap===1?P.streak+1:(gap!==null&&gap<0?Math.max(1,P.streak):1);// gap<0: a UTC date written by an older build, or the clock moved back: keep the streak
+  P.lastDay=d;P.bestStreak=Math.max(P.bestStreak,P.streak);saveP();
+  if(typeof updateHeader=='function')updateHeader();checkAch();return true}
 // --- awarding ---
 function award(s,res,noHints){const prev=P.best[s.id]||{stars:0,xp:0},base=s.custom?80:TIER_XP[s.tier];
   let xp=Math.round(base*res.stars/3)+(res.stars==3?Math.round(base*.25):0)+(noHints&&res.stars>0?30:0);
   const gained=Math.max(0,xp-prev.xp);let bonus=0,isDaily=false;
   if(res.stars>0){if(!prev.stars){P.solves++;if(P.solves==1&&typeof track=='function')track('first_pass',{id:s.id,stars:res.stars})}
-    const d=today();if(P.lastDay!=d){const gap=P.lastDay?dayDiff(P.lastDay,d):null;P.streak=gap===1?P.streak+1:(gap!==null&&gap<0?Math.max(1,P.streak):1);// gap<0: a UTC date written by an older build, or the clock moved back: keep the streak
-    P.lastDay=d;P.bestStreak=Math.max(P.bestStreak,P.streak)}
+    touchStreak('solve');const d=today();
     const ds=dailyScenario();if(ds&&ds.id==s.id&&P.dailyDone!=d){bonus=75;P.dailyDone=d;isDaily=true}}
   const lvBefore=levelOf(P.xp).i;
   P.best[s.id]={stars:Math.max(prev.stars,res.stars),xp:Math.max(prev.xp,xp)};P.xp+=gained+bonus;saveP();
