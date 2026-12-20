@@ -64,6 +64,7 @@ test('share card text has no third-party names and the new buttons have no emoji
   const btn=html.slice(html.indexOf('id="share"'),html.indexOf('</button>',html.indexOf('id="share"')));assert.ok(!emoji.test(btn));
 });
 test('share card download goes through the existing download() and a failure shows a toast',()=>{
-  assert.ok(share.includes('download(card.fileName,await card.blob)'));
+  // Day 3: delivery moved into deliverCard(), which downloads as the fallback when native share is unavailable
+  assert.ok(share.includes('deliverCard(await card.blob,card.fileName)'));assert.ok(share.includes('download(fileName,blob)'));
   assert.ok(share.includes('catch(e){toast('));
 });
