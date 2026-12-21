@@ -507,13 +507,16 @@ function renderScenario(s, camp, ctx, track, lead='') {
   return `<article class="scenario">
     <div class="scenario-open">${lead}
       <header id="scenario-${esc(s.id)}"><div class="kicker">${badges}</div><h3>${esc(s.title)}</h3></header>
+      ${s.castIntro?`<p class="castintro">${esc(s.castIntro)}</p>`:''}
       <p>${esc(s.brief)}</p>
+      ${s.brief_hi?`<p class="brief-hi" lang="hi-Latn"><span class="brief-hi-l">Hinglish brief</span>${esc(s.brief_hi)}</p>`:''}
     </div>
     ${stats}
     ${reqs?`<div class="keep"><p class="sh">Requirements</p><ul class="reqs">${reqs}</ul></div>`:''}
     ${required.length?`<p class="muted"><strong>Required components.</strong> ${esc(required.join(', '))}.</p>`:''}
     ${forbidden.length?`<p class="muted"><strong>Leave out.</strong> ${esc(forbidden.join(', '))}.</p>`:''}
     ${learn.length?`<p class="muted"><strong>Learn first.</strong> ${esc(learn.join(' · '))}.</p>`:''}
+    ${s.storyId&&ctx.storyById&&ctx.storyById.has(s.storyId)?`<p class="muted story-ref"><strong>Read the story.</strong> ${esc(ctx.storyById.get(s.storyId).title)}, ${xref(ctx,'story-'+s.storyId,null)}.</p>`:''}
     ${hints?`<div class="keep"><p class="sh">Hints</p><ul class="hints">${hints}</ul></div>`:''}
     ${startDiag}
     ${s.model||diagram?`<div class="ref-keep">${s.model?`<div class="model"><p class="sh" style="margin-top:0">Reference design</p><p style="margin-bottom:0">${esc(s.model)}</p></div>`:''}${diagram}</div>`:''}
