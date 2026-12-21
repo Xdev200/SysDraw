@@ -44,16 +44,16 @@ const OFL=['OFL-BricolageGrotesque.txt','OFL-IBMPlexSans.txt','OFL-IBMPlexMono.t
  t(st.b&&st.s,'Bricolage Grotesque 700 and IBM Plex Sans 400 and 700 (one variable file) are loaded on the landing page');
  t(/^"IBM Plex Sans"/.test(st.body)&&/^"Bricolage Grotesque"/.test(st.h1),'body uses the Plex Sans stack, the landing h1 the Bricolage stack ('+st.body+' | '+st.h1+')');
  t(st.csp.length==0,'no CSP violation on the landing page '+st.csp.join(' '));
- // 3. the app: no CSP violation, grain only on #pal, brief upright, mono on the licence input
+ // 3. the app: no CSP violation, grain only on #pal, brief upright, mono token stack
  await p.goto(BASE+'?app=1');await p.waitForFunction(()=>typeof SysDraw=='object');await A.ev(()=>document.fonts.ready);await sleep(500);await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true)});
  const g=await A.ev(()=>{const sel=[];for(const s of document.styleSheets)for(const r of s.cssRules){const walk=r=>{if(r.cssRules)[...r.cssRules].forEach(walk);if(r.style&&/var\(--grain\)/.test(r.style.cssText))sel.push(r.selectorText)};walk(r)}return sel});
  t(g.length==1&&g[0]=='#pal','var(--grain) is used by #pal only (W2-3): '+JSON.stringify(g));
  const ui=await A.ev(()=>{const probe=c=>{const e=document.createElement('div');e.className=c;document.body.append(e);const cs=getComputedStyle(e),o={fs:cs.fontStyle,bg:cs.backgroundImage,col:cs.backgroundColor};e.remove();return o};
-  const i=document.createElement('div');i.className='lic';i.innerHTML='<input>';document.body.append(i);const mono=getComputedStyle(i.firstChild).fontFamily;i.remove();
+  const i=document.createElement('div');i.style.fontFamily='var(--font-mono)';document.body.append(i);const mono=getComputedStyle(i).fontFamily;i.remove();
   return{brief:probe('brief'),mn:probe('mn'),pal:getComputedStyle(document.querySelector('#pal')).backgroundImage,mono,logo:getComputedStyle(document.querySelector('.logo')).fontFamily,csp:window.__csp}});
  t(ui.brief.fs=='normal'&&ui.brief.bg=='none'&&ui.brief.col!='rgba(0, 0, 0, 0)','the scenario brief is upright on a flat colour ('+ui.brief.col+')');
  t(ui.mn.bg=='none'&&ui.mn.col!='rgba(0, 0, 0, 0)','campaign tiles keep their flat colour without grain ('+ui.mn.col+')');
  t(/^url\("data:image\/svg\+xml/.test(ui.pal),'#pal keeps the wood grain');
- t(/^"IBM Plex Mono"/.test(ui.mono)&&/^"Bricolage Grotesque"/.test(ui.logo),'licence input uses the mono stack, the logo the display stack');
+ t(/^"IBM Plex Mono"/.test(ui.mono)&&/^"Bricolage Grotesque"/.test(ui.logo),'the mono token resolves to the mono stack, the logo the display stack');
  t(ui.csp.length==0,'no CSP violation in the app '+ui.csp.join(' '));
  t(errs.length==0,'no console/page errors '+errs.join(' | '));await b.close();srv.close()})();

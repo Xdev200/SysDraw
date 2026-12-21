@@ -1,4 +1,4 @@
-// ---- Gamification, profile, achievements, monetization runtime ----
+// ---- Gamification, profile, achievements ----
 // The local calendar date (not UTC): the daily challenge and the streak roll over at the user's own midnight.
 // Dates already stored by older builds were UTC dates; award() tolerates the one-day skew (see the streak line).
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
@@ -151,14 +151,8 @@ function award(s,res,noHints){const prev=P.best[s.id]||{stars:0,xp:0},base=s.cus
   P.best[s.id]={stars:Math.max(prev.stars,res.stars),xp:Math.max(prev.xp,xp)};P.xp+=gained+bonus;saveP();
   const lvAfter=levelOf(P.xp);if(lvAfter.i>lvBefore)setTimeout(()=>{toast(ui('sparkle')+'Level up!',`You are now a <b>${lvAfter.title}</b>`,'lvl');confetti(220)},900);
   checkAch({s,stars:res.stars,noHints});return{gained,bonus,isDaily,total:gained+bonus}}
-// --- license (PLACEHOLDER validation — see MONETIZATION.md) ---
-function licChecksum(body){let h=7;for(const c of body)h=(h*131+c.charCodeAt(0))%1679616;return h.toString(36).toUpperCase().padStart(4,'0')}
-function validLicenseFormat(k){k=(k||'').trim().toUpperCase();const m=k.match(new RegExp('^'+CONFIG.LICENSE.prefix+'-([A-Z0-9]{4})-([A-Z0-9]{4})-([A-Z0-9]{4})$'));return!!m&&licChecksum(m[1]+m[2])==m[3]}
-async function activateLicense(k){if(!CONFIG.PRO_ENABLED)return false;k=(k||'').trim().toUpperCase();
-  if(CONFIG.LICENSE.verifyUrl){try{const r=await fetch(CONFIG.LICENSE.verifyUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k})});const j=await r.json();if(!j.valid)return false;P.plan=j.plan||'pro'}catch(e){return false}}
-  else if(!validLicenseFormat(k))return false;
-  P.pro=true;P.license=k;P.plan=P.plan||'pro';saveP();checkAch();return true}
-function deactivatePro(){P.pro=false;P.license='';P.plan='';saveP()}
+// Pro is off: license activation is a stub kept for the SysDraw export and tests; it never changes the profile.
+async function activateLicense(_k){return false}
 // --- toasts & confetti ---
 function toast(title,body,kind=''){const t=document.createElement('div');t.className='toast '+kind;t.innerHTML=`<div class=tt>${title}</div><div>${body}</div>`;const box=document.getElementById('toasts');t.onclick=()=>t.remove();box.append(t);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>t.classList.add('out'),3800);setTimeout(()=>t.remove(),4400)}
 // canvas needs resolved colours: read the tokens (W2-4)

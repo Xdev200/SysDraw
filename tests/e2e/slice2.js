@@ -1,12 +1,12 @@
 const {launch,api,sleep}=require('./lib');
 (async()=>{const {b,p,errs}=await launch();const A=api(p);const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  await p.keyboard.press('Escape');
- t(await A.ev(()=>!document.querySelector('#goPro').offsetParent),'Go Pro button hidden');
+ t(await A.ev(()=>!document.querySelector('#goPro')&&!document.querySelector('#proTag')),'Go Pro button and Pro tag removed');
  await A.click('.dd>button');const menu=await A.ev(()=>document.querySelector('.ddm').innerText);t(!/🔒/.test(menu),'File menu has no locks: '+menu.replace(/\n/g,' / '));
  await p.keyboard.press('Escape');await A.click('#btnMap');const camp=await A.ev(()=>document.querySelector('#mbox').innerText);t(!/💎|\(Pro\)|\bPro\b/.test(camp),'campaign map has no Pro/💎 markers');
  t(await A.ev(()=>document.querySelectorAll('#mbox .mn.pro').length)==0,'no .pro cards');await p.keyboard.press('Escape');
  await A.ev(()=>showPricing('x'));t(await A.ev(()=>!document.querySelector('#modal.on')),'pricing modal never opens');
- t(await A.ev(()=>activateLicense('SYSD-TEST-0001-'+licChecksum('TEST0001'))).then(v=>!v),'license activation disabled');
+ t(await A.ev(()=>activateLicense('SYSD-TEST-0001-ABCD')).then(v=>!v),'license activation disabled');
  const src=await A.ev(()=>document.documentElement.outerHTML);t(!/money-back|SYSD-DEMO/.test(src),'no money-back / demo key in DOM');
  // model answers free on intermediate: inject solved state & check i1 with fixed design
  await A.ev(()=>{['b1','b2','b3','b4','b5'].forEach(id=>P.best[id]={stars:3,xp:155})});await A.ev(()=>openScenario('i1'));

@@ -1,0 +1,16 @@
+✔ W5-11: no pricing, checkout or license code in the shipped files (4.527968ms)
+✔ W5-11: the custom-scenario form keeps its input styles after the pricing CSS removal (0.662401ms)
+✔ W5-11: showPricing is an empty stub and activateLicense is a stub (0.278947ms)
+✔ W5-11: profile key, schema version and pro/plan/license defaults are unchanged (0.185985ms)
+✔ W5-11: Pro stays off: PRO_ENABLED false, isPro() true for everyone, nothing proLocked, activateLicense false (4.813321ms)
+✔ W5-11: showPricing() is a safe no-op (returns undefined, touches nothing) (0.732215ms)
+✔ W5-11: a saved profile.v1 with pro, plan and license round-trips without data loss (2.708597ms)
+✔ W5-11: a fresh profile still writes pro:false, plan:"" and license:"" (1.552362ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.36628

@@ -281,7 +281,7 @@ const streakLabel=()=>currentStreak()+' day streak. '+STREAK_NOTE;
 function updateHeader(){const L=levelOf(P.xp);$('#lvlRing').style.setProperty('--p',(L.pct*100)+'%');$('#lvlNum').textContent=L.i+1;$('#lvlTitle').textContent=L.title;
  $('#xpTxt').textContent=`${P.xp} XP`+(L.next?` / ${L.next}`:'');$('#xpFill').style.width=(L.pct*100)+'%';$('#streak').innerHTML=ui('flame')+currentStreak();$('#streak').title=streakLabel();
  $('#scTitle').innerHTML=cur?`<b>${esc(cur.title)}</b> · ${cur.tier}`:'Free build';
- const hl=hintsLeft();$('#hintLeft').textContent=hl==Infinity?'':hl;$('#hint').setAttribute('aria-label',hl==Infinity?'Hint, unlimited':'Hint, '+hl+' left');$('#goPro').style.display=isPro()?'none':'';$('#proTag').style.display=CONFIG.PRO_ENABLED&&P.pro?'':'none';
+ const hl=hintsLeft();$('#hintLeft').textContent=hl==Infinity?'':hl;$('#hint').setAttribute('aria-label',hl==Infinity?'Hint, unlimited':'Hint, '+hl+' left');
  document.querySelectorAll('[data-pro]').forEach(b=>b.querySelector('.lk')&&(b.querySelector('.lk').innerHTML=isPro()?'':ui('lock',null,'Pro feature')))}
 // ---------- simulate ----------
 let simT=null;function toggleSim(){if(simT){clearInterval(simT);simT=null;$('#dg').innerHTML='';$('#sim').innerHTML=ui('play')+'Simulate';return}$('#sim').innerHTML=ui('stop')+'Stop';bump('sims');
@@ -407,20 +407,8 @@ function showCampaign(){const d=dailyScenario();const list=typeof campaignScenar
  h+=`<div class=tierRow><h3><span class="chip chip-sunk">Custom</span> <span class=mut>Your own scenarios ${isPro()?'':'(Pro)'}</span></h3><div class=trk>`+customs.map(s=>`<div class="mn${(P.best[s.id]||{}).stars?' done':''}" onclick="openScenario('${s.id}')"><div>${iconSVG('micro',34)}</div><div class=ti>${esc(s.title)}</div><div class=st>${starStr((P.best[s.id]||{}).stars||0)}</div></div><div class=conn></div>`).join('')+`<div class=mn onclick="showCustom()"><div style="font-size:30px">${ui('plus',30)}</div><div class=ti>Create scenario ${isPro()?'':ui('gem',null,'Pro feature')}</div></div></div></div>`;
  h+=`<p><button onclick="freeBuild();closeModal()">${ui('flask')}Free build sandbox</button></p>`;
  modal(h)}
-function showPricing(reason){if(!CONFIG.PRO_ENABLED)return;const C$=CONFIG.CURRENCY;
- let h=`<div style="text-align:center"><h1>${ui('gem')}Upgrade to SysDraw Pro</h1><p class=mut>${reason?`<b class=why>${esc(reason)}</b> · `:''}Master system design interviews with every scenario, unlimited hints and model answers.</p></div>
- <div class=plans>${CONFIG.PRICING.map(p=>`<div class="plan${p.featured?' feat':''}">${p.featured?'<div class="chip chip-hi">BEST VALUE</div>':''}<b>${p.name}</b><div class=price>${C$}${p.price}<small> ${p.per}</small></div><p class=mut style="font-size:12.5px">${p.note}</p>
-  <ul class=req style="font-size:12.5px;margin-bottom:14px">${CONFIG.PRO_FEATURES.slice(0,4).map(f=>`<li>${f}</li>`).join('')}</ul><button class="${p.featured?'pri':''}" onclick="checkout('${p.id}')">Choose ${p.name}</button></div>`).join('')}</div>
- <table class=cmp><tr><th>Feature</th><th>Free</th><th>Pro</th></tr>
- <tr><td>Beginner scenarios + 2 Intermediate</td><td>${ui('checkcircle',null,'Included')}</td><td>${ui('checkcircle',null,'Included')}</td></tr><tr><td>All ${SCENARIOS.length} scenarios incl. Advanced & Expert</td><td>—</td><td>${ui('checkcircle',null,'Included')}</td></tr>
- <tr><td>Hints</td><td>${CONFIG.FREE.hintsPerDay}/day</td><td>Unlimited</td></tr><tr><td>Model answers</td><td>Beginner only</td><td>All</td></tr>
- <tr><td>Export PNG</td><td>—</td><td>${ui('checkcircle',null,'Included')}</td></tr><tr><td>Custom scenarios</td><td>—</td><td>${ui('checkcircle',null,'Included')}</td></tr><tr><td>XP, levels, streaks, badges</td><td>${ui('checkcircle',null,'Included')}</td><td>${ui('checkcircle',null,'Included')}</td></tr></table>
- <h3 style="margin-top:18px">Already purchased? Enter your license key</h3><div class=lic><input id=licIn placeholder="${CONFIG.LICENSE.prefix}-XXXX-XXXX-XXXX" value="${esc(P.license)}"><button class=pri onclick="applyLicense()">Activate</button></div><div id=licMsg class=mut style="margin-top:6px;font-size:12px"></div>
- ${P.pro?`<p>${ui('checkcircle')}Pro is active (${esc(P.plan)}). <button onclick="deactivatePro();updateHeader();showPricing()">Deactivate on this device</button></p>`:''}
- <p class=mut style="font-size:11.5px;margin-top:14px">Secure checkout via ${CONFIG.PAYMENT.provider=='none'?'(payment provider not configured yet)':CONFIG.PAYMENT.provider}. Prices in USD.</p>`;modal(h)}
-function checkout(plan){const url=CONFIG.PAYMENT.links[plan];if(CONFIG.PAYMENT.provider!='none'&&url){window.open(url,'_blank');return}
- $('#licMsg').innerHTML=ui('gear')+'Checkout is not configured yet. Set <code>CONFIG.PAYMENT</code> in <code>js/config.js</code> (see MONETIZATION.md).'}
-async function applyLicense(){const ok=await activateLicense($('#licIn').value);$('#licMsg').innerHTML=ok?ui('checkcircle')+'Pro unlocked! Thank you for supporting SysDraw.':ui('xcircle')+'That key is not valid.';if(ok){confetti();updateHeader();setTimeout(closeModal,1200)}}
+// Pro is off: empty stub kept for the call sites, the #show=pricing route and test hooks.
+function showPricing(){}
 // Tier chip markers (W2 Day 3 fix-up 8.2): ○ and ✔ are in none of the self-hosted subsets, so they are drawn, not typed. The state is also text (.sr in the chip).
 const TIER_OFF='<svg class=tk viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="5.6"/></svg>',TIER_ON='<svg class="tk y" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6.4"/><path d="M4.2 7.3l2 2 3.7-4"/></svg>';
 function showProfile(){const L=levelOf(P.xp);
@@ -442,7 +430,7 @@ function saveCustom(){const v=n=>[...document.querySelectorAll(`input[name=${n}]
  const s={id:'c'+Date.now(),custom:true,track:typeof curTrack!=='undefined'?curTrack:'backend',tier:'Custom',type:'build',title,brief:$('#cBrief').value,reqs:$('#cReqs').value.split('\n').filter(Boolean),required:v('req'),forbidden:v('forb').map(t=>[t,'']),rules:curTrack==='frontend'?['fEntry','conn']:['entry','conn'],stats:{},model:$('#cModel').value};
  P.custom.push(s);saveP();checkAch();openScenario(s.id)}
 // ---------- wiring ----------
-$('#esAdd').onclick=e=>{const n=addFirstPart();if(e.detail===0&&n)focusNode(n.id)};$('#chk').onclick=doCheck;$('#hint').onclick=hintBtn;$('#sim').onclick=toggleSim;$('#btnMap').onclick=showCampaign;$('#btnDaily').onclick=startDaily;$('#btnLearn').onclick=showLearn;$('#chip').onclick=showProfile;$('#chip').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();showProfile()}};$('#goPro').onclick=()=>showPricing();
+$('#esAdd').onclick=e=>{const n=addFirstPart();if(e.detail===0&&n)focusNode(n.id)};$('#chk').onclick=doCheck;$('#hint').onclick=hintBtn;$('#sim').onclick=toggleSim;$('#btnMap').onclick=showCampaign;$('#btnDaily').onclick=startDaily;$('#btnLearn').onclick=showLearn;$('#chip').onclick=showProfile;$('#chip').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();showProfile()}};
  document.querySelectorAll('#trackSw [data-track]').forEach(b=>b.onclick=()=>setTrack(b.dataset.track));
 $('#kbh').onclick=showKbHelp;$('#sv').onclick=saveDesign;$('#ld').onclick=loadDesign;$('#exj').onclick=exportJSON;$('#imj').onclick=()=>$('#impFile').click();$('#exp').onclick=exportPNG;$('#share').onclick=()=>SysDrawShare.shareCard();$('#rst').onclick=resetDesign;$('#clr').onclick=clearCanvas;$('#cust').onclick=showCustom;$('#tour').onclick=()=>{Onboarding.start(true)};
 document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentNode,was=d.classList.contains('open');document.querySelectorAll('.dd').forEach(x=>x.classList.remove('open'));if(!was)d.classList.add('open');placeMenu(d)});document.addEventListener('click',()=>document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open')));
@@ -450,8 +438,6 @@ addEventListener('resize',()=>document.querySelectorAll('.dd.open').forEach(plac
 // W: the header wraps on phones and tablets, so a right-aligned menu can fall off the left edge. Nudge it fully on screen and cap its height.
 function placeMenu(d){const m=d.querySelector('.ddm');if(!m)return;m.style.cssText='';if(!d.classList.contains('open'))return;const pad=8,vw=document.documentElement.clientWidth,r=m.getBoundingClientRect();let dx=0;if(r.left<pad)dx=pad-r.left;else if(r.right>vw-pad)dx=vw-pad-r.right;
  if(dx){m.style.right='auto';m.style.left=(m.offsetLeft+dx)+'px'}const r2=m.getBoundingClientRect(),room=innerHeight-r2.top-pad;if(r2.height>room){m.style.maxHeight=Math.max(120,room)+'px';m.style.overflowY='auto'}}
-// checkout return: ?license=KEY
-const qp=CONFIG.PRO_ENABLED&&new URLSearchParams(location.search).get(CONFIG.PAYMENT.redirectParam);if(qp)activateLicense(qp).then(ok=>{toast(ok?ui('gem')+'Pro unlocked':'License problem',ok?'Thanks for your purchase!':'The license in the link was not valid.');updateHeader()});
 // ---------- boot ----------
 window.SysDraw={get graph(){return g},get pan(){return pan},get profile(){return P},get track(){return curTrack},setTrack,openScenario,addNode,connect,check:doCheck,validateDesign,importText,activateLicense,errors,showLearn,showCampaign};
 applyTrack();updateHeader();
@@ -484,8 +470,8 @@ function runSelfTest(){const out=[],ok=(c,m)=>out.push((c?'PASS ':'FAIL ')+m);
  ok(P.streak==1,'streak started');ok(JSON.parse(STORE.get(PKEY)).xp==P.xp&&STORE.ns=='sysdraw-test.','profile persisted under test namespace');
  ok(!progressUnlocked(findS('i1')),'Intermediate locked until 60% of Beginner solved');['b3','b4','b5'].forEach(id=>P.best[id]={stars:1,xp:10});
  ok(openScenario('i1'),'i1 (free incident) opens');ok(g.nodes.length==6,'incident i1 loads broken start design');ok(grade(cur,g).rs.find(x=>x.label.includes('synchronous')).ok===false,'incident flags sync worker');
- ok(!validLicenseFormat('SYSD-AAAA-BBBB-CCCC'),'bad license rejected');
- Promise.resolve().then(()=>{ok(!CONFIG.PRO_ENABLED,'PRO_ENABLED is false');ok(!document.querySelector('#goPro').offsetParent,'Go Pro button hidden');showPricing('x');ok(!$('#modal').classList.contains('on'),'pricing modal suppressed');ok(hintsLeft()==Infinity,'hints unlimited when Pro disabled');ok(SCENARIOS.length>=15,'scenario count '+SCENARIOS.length);
+ ok(typeof licChecksum=='undefined'&&typeof validLicenseFormat=='undefined'&&typeof deactivatePro=='undefined'&&!CONFIG.PRICING&&!CONFIG.PAYMENT&&!CONFIG.LICENSE,'no pricing, checkout or license code');
+ Promise.resolve().then(()=>{ok(!CONFIG.PRO_ENABLED,'PRO_ENABLED is false');ok(!document.querySelector('#goPro')&&!document.querySelector('#proTag'),'Go Pro button and Pro tag removed');showPricing('x');ok(!$('#modal').classList.contains('on'),'pricing modal suppressed');ok(hintsLeft()==Infinity,'hints unlimited when Pro disabled');ok(SCENARIOS.length>=15,'scenario count '+SCENARIOS.length);
   SCENARIOS.forEach(s=>scenarioRules(s).forEach(x=>{if(!x||!x.test)ok(false,'bad rule in '+s.id)}));
   ok(STORE.getJSON('st.none',x=>x,'fb')==='fb','storage: missing key → fallback');STORE.set('st.bad','{x');ok(STORE.getJSON('st.bad',x=>x,7)===7&&!!STORE.get('corrupt.st.bad.0'),'storage: corrupt JSON → fallback, raw text quarantined');
   ok(migrateStorage().to==SCHEMA_VERSION&&STORE.get('schema')==String(SCHEMA_VERSION),'storage: legacy (unversioned) data migrates to schema '+SCHEMA_VERSION);
