@@ -21,6 +21,7 @@
 <p class="summary">Splitting a large dataset across multiple databases (shards) so each holds only a part of the data and handles a part of the load.</p>
 <section><h2>When to use it</h2><p>When a single (replicated, well-indexed, vertically-scaled) database can no longer handle your write volume or data size. Delay it until you really need it.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Scales writes and storage beyond a single machine</li><li>Smaller indexes per shard → faster queries</li><li>Failure of one shard affects only part of the users</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Much more operational and application complexity</li><li>Cross-shard queries, joins and transactions are expensive</li><li>A bad shard key creates hotspots and painful re-sharding</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/sharding/story/">Read the story for Sharding / Partitioning</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/consistent-hashing/">Consistent Hashing</a></li><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/denormalization/">Denormalization</a></li><li><a href="/learn/sql-vs-nosql/">SQL vs NoSQL</a></li><li><a href="/learn/scalability/">Scalability</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

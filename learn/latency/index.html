@@ -21,6 +21,7 @@
 <p class="summary">The time it takes for a single request to travel through the system and get a response.</p>
 <section><h2>When to use it</h2><p>Treat latency as a key metric for anything user-facing. Set targets per endpoint (e.g. p99 &lt; 200 ms) and design caching and data placement around them.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Low latency directly improves user satisfaction, engagement and revenue</li><li>Tracking percentiles exposes hidden problems that averages hide</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Cutting latency often costs money (more regions, more memory, more caching)</li><li>Caches and replicas used to lower latency can serve slightly stale data</li><li>Physics sets a floor: light can only travel so fast between continents</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/latency/story/">Read the story for Latency</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/caching/">Caching</a></li><li><a href="/learn/availability/">Availability</a></li><li><a href="/learn/cdn/">CDN (Content Delivery Network)</a></li><li><a href="/learn/observability/">Observability (Logs, Metrics, Traces)</a></li><li><a href="/learn/throughput/">Throughput</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

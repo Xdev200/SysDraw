@@ -21,6 +21,7 @@
 <p class="summary">Design a web client for one-to-one and group messaging: conversation list, thread virtualization, send/ack/retry, presence, typing, media upload, and multi-device sync.</p>
 <section><h2>When to use it</h2><p>Practise this prompt for real-time messaging: WebSocket delivery, reconnect and catch-up, local message cache, and read receipts.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>A WebSocket-first client delivers messages with low latency</li><li>A local cache (IndexedDB) opens recent chats instantly</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Reconnect, backlog catch-up and offline sends add real complexity</li><li>Keeping full history in memory does not scale to long threads; paginate and virtualize</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-10-01/story/">Read the story for Design a Web Chat</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/websockets/">WebSockets</a></li><li><a href="/learn/fsd-04-10/">Optimistic Updates</a></li><li><a href="/learn/fsd-01-14/">Lazy Rendering</a></li><li><a href="/learn/fsd-10-09/">Design a Chat Application</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

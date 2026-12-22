@@ -21,6 +21,7 @@
 <p class="summary">CSRF tricks a logged-in browser into sending a state-changing request the user did not intend. SameSite cookies, anti-CSRF tokens, and avoiding cookie auth on over-broad origins are the usual defenses.</p>
 <section><h2>When to use it</h2><p>Protect against CSRF whenever cookies authenticate requests: SameSite cookies, CSRF tokens on state-changing requests, and no side effects on GET.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>SameSite=Lax or Strict blocks most cross-site requests</li><li>Tokens make forged requests fail</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Token plumbing adds work to every form and API call</li><li>Lax cookies still allow top-level GET navigations, so GET must be safe</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-06-04/story/">Read the story for Cross-Site Request Forgery (CSRF)</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-06-11/">Secure Cookie Management</a></li><li><a href="/learn/fsd-06-01/">Same-Origin Policy</a></li><li><a href="/learn/fsd-06-12/">Token Storage Strategies</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

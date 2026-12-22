@@ -21,6 +21,7 @@
 <p class="summary">Timeouts, offline detection, retries with backoff, idempotency, and honest UI (queued, failed, offline) keep the product usable when the network is slow or gone.</p>
 <section><h2>When to use it</h2><p>Plan for failure on every network call: timeouts, retries with backoff, offline detection and a clear UI state.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>The app degrades gracefully instead of hanging</li><li>Users keep working through brief outages</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>More states to design and test (offline, retrying, partial)</li><li>Aggressive retries can overload a struggling server</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-08-15/story/">Read the story for Network Failure Handling</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/retries-exponential-backoff/">Retries with Exponential Backoff</a></li><li><a href="/learn/fsd-05-11/">Error Handling</a></li><li><a href="/learn/circuit-breaker/">Circuit Breaker</a></li><li><a href="/learn/fsd-07-14/">Service Workers</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

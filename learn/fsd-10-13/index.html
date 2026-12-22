@@ -21,6 +21,7 @@
 <p class="summary">Design uploads with chunking, resume, progress, client-side validation, and previews, without blocking the rest of the UI if a large file is in flight.</p>
 <section><h2>When to use it</h2><p>Practise this prompt for uploads: chunked and resumable transfer, direct-to-storage URLs, progress and retries.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Chunked, resumable uploads survive flaky networks</li><li>Direct-to-storage uploads keep large files off your servers</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>More protocol work on client and server</li><li>A single POST is simpler but fragile for large files</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-10-13/story/">Read the story for Design a File Upload System</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/blob-storage/">Blob Storage</a></li><li><a href="/learn/retries-exponential-backoff/">Retries with Exponential Backoff</a></li><li><a href="/learn/fsd-04-15/">State Machines</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

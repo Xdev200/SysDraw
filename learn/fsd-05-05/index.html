@@ -21,6 +21,7 @@
 <p class="summary">Offset pagination is easy to jump through; cursor pagination stays stable when items are inserted or deleted. Choose based on whether the list is shifting and whether deep jumps are required.</p>
 <section><h2>When to use it</h2><p>Paginate every list that can grow; prefer cursor pagination for feeds and offset pagination for small, stable tables with page numbers.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Bounded payloads keep responses and the DOM small</li><li>Cursors stay stable when new items are inserted</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Offset pagination skips or repeats items when data changes</li><li>Cursors cannot jump to page 37 directly</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-05-05/story/">Read the story for Pagination</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-05-06/">Infinite Scrolling</a></li><li><a href="/learn/fsd-10-14/">Design an Infinite Scroll Feed</a></li><li><a href="/learn/database-indexing/">Database Indexing</a></li><li><a href="/learn/fsd-04-12/">URL-Based State</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

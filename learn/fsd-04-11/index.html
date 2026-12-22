@@ -21,6 +21,7 @@
 <p class="summary">Decide what should survive a reload, and where it lives (memory, session, local storage, IndexedDB). Do not persist secrets or large server caches without a freshness plan.</p>
 <section><h2>When to use it</h2><p>Persist state that users would hate to lose: drafts, filters, cart, onboarding progress.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Survives reloads and crashes, so work is not lost</li><li>Faster startup from a local snapshot</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Persisted data needs versioning and migrations</li><li>Never persist secrets or tokens in readable storage</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-04-11/story/">Read the story for State Persistence</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-07-13/">Browser Storage APIs</a></li><li><a href="/learn/fsd-04-12/">URL-Based State</a></li><li><a href="/learn/fsd-06-12/">Token Storage Strategies</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

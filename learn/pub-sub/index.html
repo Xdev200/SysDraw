@@ -21,6 +21,7 @@
 <p class="summary">A messaging pattern where publishers send messages to a topic and every subscriber of that topic gets its own copy.</p>
 <section><h2>When to use it</h2><p>When several services need to react to the same event, for real-time data pipelines, notifications, and building event-driven architectures.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>One event can drive many independent features</li><li>Add new subscribers without touching publishers</li><li>Log-based systems allow replay and very high throughput</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Harder to trace what happens after an event is published</li><li>Ordering and exactly-once processing are tricky</li><li>Schema changes can break many subscribers at once</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/pub-sub/story/">Read the story for Pub/Sub (Publish-Subscribe)</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/batch-vs-stream-processing/">Batch vs Stream Processing</a></li><li><a href="/learn/websockets/">WebSockets</a></li><li><a href="/learn/change-data-capture/">Change Data Capture (CDC)</a></li><li><a href="/learn/event-driven-architecture/">Event-driven Architecture</a></li><li><a href="/learn/message-queue/">Message Queue</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

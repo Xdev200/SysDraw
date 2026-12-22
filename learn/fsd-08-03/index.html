@@ -21,6 +21,7 @@
 <p class="summary">TLS negotiates a secure session before HTTPS bytes flow. Modern protocols and session resumption cut the extra round trips that a full handshake would add.</p>
 <section><h2>When to use it</h2><p>Care about the TLS handshake whenever first-visit latency matters, especially on mobile; use TLS 1.3, session resumption and preconnect.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>TLS 1.3 needs one round trip, resumption can need zero</li><li>Encryption is required for HTTP/2, HTTP/3 and many browser APIs</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Each new origin adds a handshake on cold loads</li><li>0-RTT data can be replayed, so only use it for safe requests</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-08-03/story/">Read the story for TLS Handshake</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/fsd-08-02/">TCP/IP Fundamentals</a></li><li><a href="/learn/fsd-02-11/">Preload, Prefetch &amp; Preconnect</a></li><li><a href="/learn/fsd-08-04/">HTTP/1.1 vs HTTP/2 vs HTTP/3</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

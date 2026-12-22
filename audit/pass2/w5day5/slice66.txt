@@ -1,0 +1,125 @@
+PASS /sitemap.xml returns 200 (200)
+PASS /sitemap.xml served as XML (application/xml)
+PASS /sitemap.xml lists >= 415 URLs (417)
+PASS every <loc> uses the canonical host
+PASS no duplicate <loc>
+PASS every sitemap URL returns 200 (417/417)
+PASS sitemap lists 200 story URLs (200)
+PASS raw story page /learn/caching/story/ has > 300 words (705)
+PASS every raw story page has > 300 words
+PASS concept page /learn/caching/ has its canonical
+PASS concept page /learn/caching/ links to the app (/?app=1)
+PASS concept page /learn/caching/ links to its story
+PASS story page has its canonical and links back to the concept
+PASS 1440: /learn/ returns 200 (200)
+PASS 1440: /learn/ served with script-src 'self'
+PASS 1440: /learn/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/: 0 CSP violations
+PASS 1440: /learn/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque")
+PASS 1440: /learn/: canonical https://sysdraw-pink.vercel.app/learn/
+PASS 1440: /learn/: 0 console/page errors
+PASS 1440: /learn/: axe 0 serious/critical
+PASS 1440: /learn/: axe color-contrast 0
+PASS 1440: /learn/caching/ returns 200 (200)
+PASS 1440: /learn/caching/ served with script-src 'self'
+PASS 1440: /learn/caching/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/caching/: 0 CSP violations
+PASS 1440: /learn/caching/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/caching/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque")
+PASS 1440: /learn/caching/: canonical https://sysdraw-pink.vercel.app/learn/caching/
+PASS 1440: /learn/caching/: links to its story /learn/caching/story/
+PASS 1440: /learn/caching/: 0 console/page errors
+PASS 1440: /learn/caching/: axe 0 serious/critical
+PASS 1440: /learn/caching/: axe color-contrast 0
+PASS 1440: /learn/caching/story/ returns 200 (200)
+PASS 1440: /learn/caching/story/ served with script-src 'self'
+PASS 1440: /learn/caching/story/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/caching/story/: 0 CSP violations
+PASS 1440: /learn/caching/story/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/caching/story/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque")
+PASS 1440: /learn/caching/story/: canonical https://sysdraw-pink.vercel.app/learn/caching/story/
+PASS 1440: /learn/caching/story/: links back to its concept page /learn/caching/
+PASS 1440: /learn/caching/story/: bold terms rendered (12) and quick-check answer shown
+PASS 1440: /learn/caching/story/: breadcrumb links /learn/
+PASS 1440: /learn/caching/story/: 0 console/page errors
+PASS 1440: /learn/caching/story/: axe 0 serious/critical
+PASS 1440: /learn/caching/story/: axe color-contrast 0
+PASS 1440: /learn/fsd-07-01/ returns 200 (200)
+PASS 1440: /learn/fsd-07-01/ served with script-src 'self'
+PASS 1440: /learn/fsd-07-01/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/fsd-07-01/: 0 CSP violations
+PASS 1440: /learn/fsd-07-01/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/fsd-07-01/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque")
+PASS 1440: /learn/fsd-07-01/: canonical https://sysdraw-pink.vercel.app/learn/fsd-07-01/
+PASS 1440: /learn/fsd-07-01/: links to its story /learn/fsd-07-01/story/
+PASS 1440: /learn/fsd-07-01/: 0 console/page errors
+PASS 1440: /learn/fsd-07-01/story/ returns 200 (200)
+PASS 1440: /learn/fsd-07-01/story/ served with script-src 'self'
+PASS 1440: /learn/fsd-07-01/story/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/fsd-07-01/story/: 0 CSP violations
+PASS 1440: /learn/fsd-07-01/story/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/fsd-07-01/story/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque")
+PASS 1440: /learn/fsd-07-01/story/: canonical https://sysdraw-pink.vercel.app/learn/fsd-07-01/story/
+PASS 1440: /learn/fsd-07-01/story/: links back to its concept page /learn/fsd-07-01/
+PASS 1440: /learn/fsd-07-01/story/: bold terms rendered (10) and quick-check answer shown
+PASS 1440: /learn/fsd-07-01/story/: breadcrumb links /learn/
+PASS 1440: /learn/fsd-07-01/story/: 0 console/page errors
+PASS 1440: /learn/fsd-07-01/story/: axe 0 serious/critical
+PASS 1440: /learn/fsd-07-01/story/: axe color-contrast 0
+PASS 375: /learn/ returns 200 (200)
+PASS 375: /learn/ served with script-src 'self'
+PASS 375: /learn/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/: 0 CSP violations
+PASS 375: /learn/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque")
+PASS 375: /learn/: canonical https://sysdraw-pink.vercel.app/learn/
+PASS 375: /learn/: 0 console/page errors
+PASS 375: /learn/: axe 0 serious/critical
+PASS 375: /learn/: axe color-contrast 0
+PASS 375: /learn/caching/ returns 200 (200)
+PASS 375: /learn/caching/ served with script-src 'self'
+PASS 375: /learn/caching/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/caching/: 0 CSP violations
+PASS 375: /learn/caching/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/caching/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque")
+PASS 375: /learn/caching/: canonical https://sysdraw-pink.vercel.app/learn/caching/
+PASS 375: /learn/caching/: links to its story /learn/caching/story/
+PASS 375: /learn/caching/: 0 console/page errors
+PASS 375: /learn/caching/: axe 0 serious/critical
+PASS 375: /learn/caching/: axe color-contrast 0
+PASS 375: /learn/caching/story/ returns 200 (200)
+PASS 375: /learn/caching/story/ served with script-src 'self'
+PASS 375: /learn/caching/story/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/caching/story/: 0 CSP violations
+PASS 375: /learn/caching/story/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/caching/story/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque")
+PASS 375: /learn/caching/story/: canonical https://sysdraw-pink.vercel.app/learn/caching/story/
+PASS 375: /learn/caching/story/: links back to its concept page /learn/caching/
+PASS 375: /learn/caching/story/: bold terms rendered (12) and quick-check answer shown
+PASS 375: /learn/caching/story/: breadcrumb links /learn/
+PASS 375: /learn/caching/story/: 0 console/page errors
+PASS 375: /learn/caching/story/: axe 0 serious/critical
+PASS 375: /learn/caching/story/: axe color-contrast 0
+PASS 375: /learn/fsd-07-01/ returns 200 (200)
+PASS 375: /learn/fsd-07-01/ served with script-src 'self'
+PASS 375: /learn/fsd-07-01/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/fsd-07-01/: 0 CSP violations
+PASS 375: /learn/fsd-07-01/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/fsd-07-01/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque")
+PASS 375: /learn/fsd-07-01/: canonical https://sysdraw-pink.vercel.app/learn/fsd-07-01/
+PASS 375: /learn/fsd-07-01/: links to its story /learn/fsd-07-01/story/
+PASS 375: /learn/fsd-07-01/: 0 console/page errors
+PASS 375: /learn/fsd-07-01/story/ returns 200 (200)
+PASS 375: /learn/fsd-07-01/story/ served with script-src 'self'
+PASS 375: /learn/fsd-07-01/story/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/fsd-07-01/story/: 0 CSP violations
+PASS 375: /learn/fsd-07-01/story/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/fsd-07-01/story/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque")
+PASS 375: /learn/fsd-07-01/story/: canonical https://sysdraw-pink.vercel.app/learn/fsd-07-01/story/
+PASS 375: /learn/fsd-07-01/story/: links back to its concept page /learn/fsd-07-01/
+PASS 375: /learn/fsd-07-01/story/: bold terms rendered (10) and quick-check answer shown
+PASS 375: /learn/fsd-07-01/story/: breadcrumb links /learn/
+PASS 375: /learn/fsd-07-01/story/: 0 console/page errors
+PASS 375: /learn/fsd-07-01/story/: axe 0 serious/critical
+PASS 375: /learn/fsd-07-01/story/: axe color-contrast 0

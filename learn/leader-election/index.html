@@ -21,6 +21,7 @@
 <p class="summary">The process by which a group of nodes picks exactly one node to coordinate work, and picks a new one automatically if the leader fails.</p>
 <section><h2>When to use it</h2><p>Leader-follower databases, schedulers, partition ownership and singleton background jobs. Use a proven coordination service rather than writing your own election algorithm.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Simplifies coordination: one node decides, so there are no conflicts</li><li>Automatic failover keeps the system available</li><li>Makes &#39;exactly one worker&#39; jobs possible</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>The leader can become a throughput bottleneck</li><li>Brief unavailability during elections</li><li>Getting it wrong leads to split brain and data corruption</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/leader-election/story/">Read the story for Leader Election</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/consensus/">Consensus (Paxos / Raft basics)</a></li><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/quorum/">Quorum (Read/Write)</a></li><li><a href="/learn/health-checks/">Health Checks</a></li><li><a href="/learn/cap-theorem/">CAP Theorem</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

@@ -21,6 +21,7 @@
 <p class="summary">Modern browsers split work across a browser process, one renderer process per tab (or site), a GPU process, and a network process so a hung or crashed tab does not take down the whole browser.</p>
 <section><h2>When to use it</h2><p>Reach for this model when you debug a tab that janks or crashes, reason about memory on low-end devices, or explain why cross-site data stays isolated.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>A crashed or hung tab does not take down the rest of the browser</li><li>Site isolation keeps one site&#39;s data out of another site&#39;s renderer</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Every renderer process costs memory, so browsers merge processes under memory pressure</li><li>More processes mean more inter-process messaging and slightly higher RAM use</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-07-01/story/">Read the story for Browser Architecture</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-07-03/">JavaScript Runtime</a></li><li><a href="/learn/fsd-07-05/">Browser Rendering Pipeline</a></li><li><a href="/learn/fsd-06-01/">Same-Origin Policy</a></li><li><a href="/learn/fsd-07-14/">Service Workers</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

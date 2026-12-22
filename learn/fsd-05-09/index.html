@@ -21,6 +21,7 @@
 <p class="summary">Collapse identical in-flight requests so a burst of mounts, strict-mode double effects, or parallel components do not stampede the API for the same key.</p>
 <section><h2>When to use it</h2><p>Deduplicate identical in-flight requests when several components ask for the same data at once.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>One network call serves every caller</li><li>Prevents bursts of duplicate traffic on mount</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Shared promises must handle errors and cancellation for all callers</li><li>Cache keys must include every parameter, or callers get the wrong data</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-05-09/story/">Read the story for Request Deduplication</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-04-07/">Server State vs Client State</a></li><li><a href="/learn/fsd-05-12/">API Caching</a></li><li><a href="/learn/fsd-04-08/">Cache Management</a></li><li><a href="/learn/caching/">Caching</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

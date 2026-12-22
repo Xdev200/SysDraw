@@ -21,6 +21,7 @@
 <p class="summary">Keeping copies of the same data on multiple machines for fault tolerance, higher read capacity, and lower latency.</p>
 <section><h2>When to use it</h2><p>Practically every production database should have at least one replica for durability. Add read replicas for read-heavy workloads; consider multi-leader only for multi-region writes.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>High availability: survives machine or zone failures</li><li>Scales read throughput</li><li>Lower latency by placing replicas near users</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Replication lag means stale reads with async replication</li><li>Does not scale writes in leader-follower setups</li><li>Failover and conflict resolution are tricky to get right</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/replication/story/">Read the story for Replication</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/quorum/">Quorum (Read/Write)</a></li><li><a href="/learn/leader-election/">Leader Election</a></li><li><a href="/learn/eventual-consistency/">Eventual Consistency</a></li><li><a href="/learn/sharding/">Sharding / Partitioning</a></li><li><a href="/learn/write-ahead-log/">Write-Ahead Log (WAL)</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

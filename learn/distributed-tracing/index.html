@@ -21,6 +21,7 @@
 <p class="summary">Following a single request as it hops across many services, recording how long each step took, so you can see where time is spent and where it fails.</p>
 <section><h2>When to use it</h2><p>Once a request routinely crosses more than a few services, or when latency problems cannot be explained from per-service metrics alone.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Pinpoints latency and errors across service boundaries</li><li>Shows the real dependency graph of the system</li><li>Essential for debugging microservices and async flows</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Every service (and library) must propagate context correctly</li><li>Storage cost forces sampling, so rare issues may be missed</li><li>Small runtime overhead and a lot of data to make sense of</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/distributed-tracing/story/">Read the story for Distributed Tracing</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/monolith-vs-microservices/">Monolith vs Microservices</a></li><li><a href="/learn/service-mesh/">Service Mesh</a></li><li><a href="/learn/latency/">Latency</a></li><li><a href="/learn/api-gateway/">API Gateway</a></li><li><a href="/learn/observability/">Observability (Logs, Metrics, Traces)</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

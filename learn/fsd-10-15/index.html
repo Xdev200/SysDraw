@@ -21,6 +21,7 @@
 <p class="summary">Design a shared canvas with operational updates or CRDTs, live cursors, late joiners, and a way to persist or snapshot the board.</p>
 <section><h2>When to use it</h2><p>Practise this prompt for shared canvases: CRDT or operation-log sync, presence cursors, and snapshots for late joiners.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>CRDTs support offline edits and peer-friendly sync</li><li>Snapshots let late joiners load fast</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Full snapshots get expensive as boards grow; combine snapshots with operation logs</li><li>A central operation log is simpler but needs a server in the loop</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-10-15/story/">Read the story for Design a Collaborative Whiteboard</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-10-05/">Design a Collaborative Document</a></li><li><a href="/learn/fsd-04-13/">State Synchronization</a></li><li><a href="/learn/websockets/">WebSockets</a></li><li><a href="/learn/fsd-04-14/">Undo/Redo Architecture</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

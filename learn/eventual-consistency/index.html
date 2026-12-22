@@ -21,6 +21,7 @@
 <p class="summary">A guarantee that if no new updates are made, all copies of the data will become identical — eventually, not instantly.</p>
 <section><h2>When to use it</h2><p>Social feeds, likes, view counts, product catalogues, caches, DNS — anywhere brief staleness is acceptable. Avoid for balances, inventory reservations and unique usernames unless extra safeguards exist.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>High availability and low latency, even across regions</li><li>Keeps working during network partitions</li><li>Scales writes across many replicas</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Users can see stale or temporarily conflicting data</li><li>Application must handle conflicts and anomalies</li><li>Harder to test and reason about</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/eventual-consistency/story/">Read the story for Eventual Consistency</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/strong-vs-weak-consistency/">Strong vs Weak Consistency</a></li><li><a href="/learn/acid-vs-base/">ACID vs BASE</a></li><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/cap-theorem/">CAP Theorem</a></li><li><a href="/learn/gossip-protocol/">Gossip Protocol</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

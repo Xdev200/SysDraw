@@ -21,6 +21,7 @@
 <p class="summary">Cache-Control, ETag, and Last-Modified decide whether the browser reuses a local asset or revalidates it. Hashed filenames plus long max-age are the usual pattern for immutable static files.</p>
 <section><h2>When to use it</h2><p>Set Cache-Control on every response: long immutable caching for hashed assets, no-cache with ETag for HTML and API data.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Repeat visits load assets with zero network</li><li>ETag revalidation saves bandwidth</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>A long max-age on unhashed files pins users on old code</li><li>Private data must be marked private or no-store</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-08-10/story/">Read the story for Browser Caching</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-08-09/">Caching Layers</a></li><li><a href="/learn/fsd-05-12/">API Caching</a></li><li><a href="/learn/fsd-07-14/">Service Workers</a></li><li><a href="/learn/caching/">Caching</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

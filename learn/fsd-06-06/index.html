@@ -21,6 +21,7 @@
 <p class="summary">Clickjacking (UI redressing) overlays or frames your UI so users click something other than what they see. Mitigate with Content-Security-Policy frame-ancestors or X-Frame-Options, and be careful with sensitive actions in embeddable views.</p>
 <section><h2>When to use it</h2><p>Prevent clickjacking on any page with sensitive actions using frame-ancestors (CSP) or X-Frame-Options.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>One header stops other sites from framing your page</li><li>No change to app code</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Breaks legitimate embedding unless you allow specific origins</li><li>Legacy X-Frame-Options has fewer options than frame-ancestors</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-06-06/story/">Read the story for Clickjacking</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-06-05/">Content Security Policy (CSP)</a></li><li><a href="/learn/fsd-06-01/">Same-Origin Policy</a></li><li><a href="/learn/fsd-06-04/">Cross-Site Request Forgery (CSRF)</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

@@ -21,6 +21,7 @@
 <p class="summary">A tiny, very fast data structure that tells you whether an item is definitely NOT in a set, or MAYBE in it, using far less memory than storing the set.</p>
 <section><h2>When to use it</h2><p>When you need a fast pre-check to avoid expensive lookups for items that are usually absent, and an occasional false &#39;maybe&#39; is acceptable.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Extremely memory-efficient compared with storing every key</li><li>Constant-time inserts and lookups</li><li>Cuts expensive disk, network or database lookups for missing items</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>False positives are possible, so a &#39;maybe&#39; needs a real check</li><li>Standard version cannot delete items or list its contents</li><li>Must be sized up front; overfilling raises the false-positive rate</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/bloom-filter/story/">Read the story for Bloom Filter</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/database-indexing/">Database Indexing</a></li><li><a href="/learn/lsm-tree-vs-b-tree/">LSM Tree vs B-Tree</a></li><li><a href="/learn/caching/">Caching</a></li><li><a href="/learn/sql-vs-nosql/">SQL vs NoSQL</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

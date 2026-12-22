@@ -21,6 +21,7 @@
 <p class="summary">An extra data structure that lets the database find rows quickly without scanning the whole table, like a book&#39;s index.</p>
 <section><h2>When to use it</h2><p>Add indexes for frequent, selective queries on large tables. Measure with EXPLAIN and slow-query logs, and remove indexes that are not used.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Reads can become thousands of times faster</li><li>Enables efficient sorting, range queries and uniqueness constraints</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Slower inserts/updates because indexes must be maintained</li><li>Extra disk and memory usage</li><li>Wrong or unused indexes waste resources; too many confuse the query planner</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/database-indexing/story/">Read the story for Database Indexing</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/bloom-filter/">Bloom Filter</a></li><li><a href="/learn/lsm-tree-vs-b-tree/">LSM Tree vs B-Tree</a></li><li><a href="/learn/search-indexing/">Search &amp; Inverted Index</a></li><li><a href="/learn/denormalization/">Denormalization</a></li><li><a href="/learn/sharding/">Sharding / Partitioning</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

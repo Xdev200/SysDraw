@@ -21,6 +21,7 @@
 <p class="summary">Show the expected result immediately, then confirm or roll back when the server responds. You need a clear pending state and a safe rollback path.</p>
 <section><h2>When to use it</h2><p>Update optimistically for fast, likely-to-succeed actions (like, rename, reorder) where a rollback is acceptable.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>The UI responds instantly instead of waiting on the network</li><li>Pairs well with a query cache that can roll back</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Failures need a visible rollback and a clear message</li><li>Concurrent edits and ordering bugs are harder to reason about</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-04-10/story/">Read the story for Optimistic Updates</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-04-09/">Cache Invalidation</a></li><li><a href="/learn/idempotency/">Idempotency</a></li><li><a href="/learn/fsd-04-13/">State Synchronization</a></li><li><a href="/learn/fsd-05-11/">Error Handling</a></li></ul></section>
 <section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-05-15/">Optimistic API Updates</a> (api angle)</li></ul></section>
 </article>

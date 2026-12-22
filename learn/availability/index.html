@@ -21,6 +21,7 @@
 <p class="summary">The percentage of time a system is up and able to serve requests successfully.</p>
 <section><h2>When to use it</h2><p>Pick a target that matches business impact: internal tools may be fine at 99%, while payments or login typically aim for 99.95%+.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Users and customers can rely on the service; protects revenue and reputation</li><li>Redundancy also gives room for maintenance without downtime</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Each extra nine is dramatically more expensive and complex</li><li>Under network partitions, staying available may mean serving stale data (see CAP)</li><li>More replicas mean more things to keep in sync and monitor</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/availability/story/">Read the story for Availability</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/reliability/">Reliability</a></li><li><a href="/learn/health-checks/">Health Checks</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/cap-theorem/">CAP Theorem</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

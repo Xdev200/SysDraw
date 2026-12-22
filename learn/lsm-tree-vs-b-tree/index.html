@@ -21,6 +21,7 @@
 <p class="summary">Two main ways a database lays data out on disk: B-trees update sorted pages in place (great reads), LSM trees buffer writes in memory and merge sorted files later (great writes).</p>
 <section><h2>When to use it</h2><p>Choose B-tree engines for read-heavy, transactional workloads with many range queries; LSM engines for write-heavy workloads such as logs, time series, messaging and metrics.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>B-tree: fast, predictable reads and range scans; mature transaction support</li><li>LSM: very high write throughput, sequential I/O, better compression</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>B-tree: random writes and page fragmentation limit heavy write workloads</li><li>LSM: reads may touch many files; compaction uses background CPU and I/O and can cause latency spikes</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/lsm-tree-vs-b-tree/story/">Read the story for LSM Tree vs B-Tree</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/write-ahead-log/">Write-Ahead Log (WAL)</a></li><li><a href="/learn/database-indexing/">Database Indexing</a></li><li><a href="/learn/sql-vs-nosql/">SQL vs NoSQL</a></li><li><a href="/learn/throughput/">Throughput</a></li><li><a href="/learn/bloom-filter/">Bloom Filter</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

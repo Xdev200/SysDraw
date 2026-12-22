@@ -21,6 +21,7 @@
 <p class="summary">Web Workers run JavaScript off the UI thread for parsing, search, encryption, or image work, then post results back. They cannot touch the DOM directly.</p>
 <section><h2>When to use it</h2><p>Use a Web Worker for CPU-heavy work that does not need the DOM: parsing, diffing, image processing, search indexing.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Heavy compute stops blocking input and paint</li><li>Runs in parallel on multi-core devices</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>No DOM access; data must be serialized or transferred</li><li>Worker startup and messaging add overhead and complexity</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-02-14/story/">Read the story for Web Workers</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-02-13/">Long Tasks &amp; Main Thread Blocking</a></li><li><a href="/learn/fsd-07-03/">JavaScript Runtime</a></li><li><a href="/learn/fsd-02-03/">Interaction to Next Paint (INP)</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

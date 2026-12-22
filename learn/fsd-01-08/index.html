@@ -21,6 +21,7 @@
 <p class="summary">Server Components render on the server, can fetch data without exposing it to the browser bundle, and stream UI to the client. Client components are used only where interactivity is required.</p>
 <section><h2>When to use it</h2><p>Use Server Components for data-heavy, mostly read-only UI where large dependencies and secrets should stay on the server.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Smaller client bundles; heavy libraries never ship to the browser</li><li>Data fetching and secrets stay on the server, close to the data</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Server Components cannot use hooks, effects or browser APIs</li><li>The server/client boundary adds mental overhead and can cause chatty round trips</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-01-08/story/">Read the story for Server Components</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-01-06/">Partial Hydration</a></li><li><a href="/learn/fsd-01-04/">Streaming SSR</a></li><li><a href="/learn/fsd-01-15/">Suspense Boundaries</a></li><li><a href="/learn/fsd-02-12/">Bundle Size Optimization</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

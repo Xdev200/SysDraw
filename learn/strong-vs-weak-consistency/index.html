@@ -21,6 +21,7 @@
 <p class="summary">Strong consistency means every read sees the latest write as if there were one copy of the data; weak consistency allows reads to return older values for a while in exchange for speed and availability.</p>
 <section><h2>When to use it</h2><p>Default to the strongest consistency you can afford for correctness-critical data, and deliberately relax it where staleness is harmless and performance or availability matters more.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Strong: simple to reason about; no stale-read bugs</li><li>Weak: low latency, high availability, scales across regions</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Strong: higher latency, lower throughput, unavailable during partitions</li><li>Weak: apps must handle stale reads, anomalies and conflicts</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/strong-vs-weak-consistency/story/">Read the story for Strong vs Weak Consistency</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/eventual-consistency/">Eventual Consistency</a></li><li><a href="/learn/acid-vs-base/">ACID vs BASE</a></li><li><a href="/learn/consensus/">Consensus (Paxos / Raft basics)</a></li><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/quorum/">Quorum (Read/Write)</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

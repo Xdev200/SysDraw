@@ -1,0 +1,20 @@
+PASS checker catches: wide line
+PASS checker catches: trailing comment
+PASS checker catches: line-count claim
+PASS checker awaits timers and catches changed output
+PASS fsd-05-07 (16 lines, max 54 cols)
+PASS fsd-05-08 (18 lines, max 46 cols)
+PASS rate-limiting (19 lines, max 56 cols)
+PASS retries-exponential-backoff (31 lines, max 60 cols)
+PASS circuit-breaker (22 lines, max 60 cols)
+PASS caching (30 lines, max 52 cols)
+PASS consistent-hashing (31 lines, max 57 cols)
+PASS fsd-07-04 (17 lines, max 58 cols)
+PASS idempotency (16 lines, max 56 cols)
+PASS bloom-filter (22 lines, max 58 cols)
+PASS fsd-05-09 (21 lines, max 60 cols)
+PASS fsd-06-08 (44 lines, max 60 cols)
+PASS fsd-04-10 (26 lines, max 54 cols)
+PASS fsd-07-14 (24 lines, max 57 cols)
+PASS fsd-05-06 (20 lines, max 58 cols)
+all 15 snippets ran in node:vm and matched

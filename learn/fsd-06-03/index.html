@@ -21,6 +21,7 @@
 <p class="summary">XSS happens when untrusted text is executed as script or injected as HTML. Defense in depth is output encoding, sanitization where HTML is required, a tight Content Security Policy, and avoiding dangerous APIs.</p>
 <section><h2>When to use it</h2><p>Defend against XSS on every page that renders user or third-party content: escape by default, sanitize HTML, and add a CSP.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Framework auto-escaping blocks most injection</li><li>CSP limits damage if something slips through</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Raw-HTML escape hatches (innerHTML) reopen the hole</li><li>Sanitizers need updates and careful configuration</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-06-03/story/">Read the story for Cross-Site Scripting (XSS)</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-06-05/">Content Security Policy (CSP)</a></li><li><a href="/learn/fsd-06-14/">Input Validation &amp; Sanitization</a></li><li><a href="/learn/fsd-06-12/">Token Storage Strategies</a></li><li><a href="/learn/fsd-06-11/">Secure Cookie Management</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

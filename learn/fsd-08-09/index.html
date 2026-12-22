@@ -21,6 +21,7 @@
 <p class="summary">Frontend-relevant caches usually live in the browser, the CDN or edge, and at origin. Each layer should own a clear class of responses so you do not double-cache unsafely or never cache at all.</p>
 <section><h2>When to use it</h2><p>Design caching layer by layer (browser, service worker, CDN, origin cache) and decide the TTL and invalidation rule for each.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Each layer removes load from the one behind it</li><li>Most requests never reach the origin</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Stale data can hide in any layer</li><li>Debugging which layer served a response is hard</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-08-09/story/">Read the story for Caching Layers</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/caching/">Caching</a></li><li><a href="/learn/fsd-08-10/">Browser Caching</a></li><li><a href="/learn/fsd-08-05/">CDN Architecture</a></li><li><a href="/learn/fsd-04-09/">Cache Invalidation</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

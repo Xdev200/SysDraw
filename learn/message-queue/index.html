@@ -21,6 +21,7 @@
 <p class="summary">A buffer where producers drop messages and consumers pick them up later, letting parts of a system work independently and at their own pace.</p>
 <section><h2>When to use it</h2><p>Slow, heavy or unreliable work that does not need to finish before responding to the user, and for buffering spikes between services.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Decouples producers and consumers; each scales independently</li><li>Absorbs traffic spikes and keeps user-facing requests fast</li><li>Retries and durability make background work reliable</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Eventual results: work is not done the moment the request returns</li><li>Duplicate deliveries require idempotent consumers</li><li>Another system to operate and monitor; harder end-to-end debugging</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/message-queue/story/">Read the story for Message Queue</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/backpressure/">Backpressure</a></li><li><a href="/learn/idempotency/">Idempotency</a></li><li><a href="/learn/event-driven-architecture/">Event-driven Architecture</a></li><li><a href="/learn/pub-sub/">Pub/Sub (Publish-Subscribe)</a></li><li><a href="/learn/throughput/">Throughput</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

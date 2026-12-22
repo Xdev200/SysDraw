@@ -21,6 +21,7 @@
 <p class="summary">When a network partition splits a distributed system, it must choose between Consistency (everyone sees the latest data) and Availability (every request gets an answer).</p>
 <section><h2>When to use it</h2><p>Use it when picking or configuring a distributed database: decide per feature whether stale data or rejected requests is the lesser evil during failures.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Gives a clear framework for discussing distributed data trade-offs</li><li>Forces explicit decisions about failure behaviour</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Often oversimplified — real systems sit on a spectrum, not in three boxes</li><li>&#39;Consistency&#39; in CAP is a specific, strict definition, different from ACID&#39;s C</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/cap-theorem/story/">Read the story for CAP Theorem</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/availability/">Availability</a></li><li><a href="/learn/quorum/">Quorum (Read/Write)</a></li><li><a href="/learn/strong-vs-weak-consistency/">Strong vs Weak Consistency</a></li><li><a href="/learn/acid-vs-base/">ACID vs BASE</a></li><li><a href="/learn/eventual-consistency/">Eventual Consistency</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

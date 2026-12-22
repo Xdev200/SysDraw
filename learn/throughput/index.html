@@ -21,6 +21,7 @@
 <p class="summary">How much work a system completes per unit of time, such as requests per second or MB per second.</p>
 <section><h2>When to use it</h2><p>Optimise for throughput in background, analytics and data-pipeline workloads; balance it against latency for interactive user requests.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>High throughput lets you serve more users on the same hardware</li><li>Batching and async processing greatly increase efficiency</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Batching and queueing can increase per-request latency</li><li>Pushing near maximum throughput makes latency unpredictable</li><li>Throughput is capped by the slowest component in the chain</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/throughput/story/">Read the story for Throughput</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/latency/">Latency</a></li><li><a href="/learn/rate-limiting/">Rate Limiting</a></li><li><a href="/learn/batch-vs-stream-processing/">Batch vs Stream Processing</a></li><li><a href="/learn/message-queue/">Message Queue</a></li><li><a href="/learn/scalability/">Scalability</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

@@ -21,6 +21,7 @@
 <p class="summary">Client-side rendering builds HTML in the browser after downloading JavaScript; server-side rendering sends HTML on each request so the user can see content sooner. The choice is a trade-off among TTFB, SEO, server cost, and time to interactivity.</p>
 <section><h2>When to use it</h2><p>Use SSR for content that must show fast and be crawled (landing, product, article pages); use CSR for logged-in, app-like screens behind a login.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>SSR shows real content on first paint and is easy to share and index</li><li>CSR keeps servers simple and makes in-app navigation feel instant</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>CSR delays first content and hurts SEO when the bundle is large</li><li>SSR costs server compute, complicates caching and still needs hydration</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-01-01/story/">Read the story for CSR vs SSR</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-01-05/">Hydration</a></li><li><a href="/learn/fsd-01-02/">Static Site Generation (SSG)</a></li><li><a href="/learn/fsd-01-04/">Streaming SSR</a></li><li><a href="/learn/fsd-02-02/">Largest Contentful Paint (LCP)</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

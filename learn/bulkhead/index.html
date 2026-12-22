@@ -21,6 +21,7 @@
 <p class="summary">Splitting resources (thread pools, connections, instances) into isolated compartments, so a failure or overload in one part cannot sink the whole system.</p>
 <section><h2>When to use it</h2><p>Services with several dependencies of different importance, multi-tenant platforms, and any system where one component&#39;s failure must not take everything down.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Limits the blast radius of failures and overloads</li><li>Keeps critical features working when others fail</li><li>Protects against noisy neighbours in multi-tenant systems</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Partitioned resources can sit idle while another partition is starved</li><li>More pools and cells to size, configure and monitor</li><li>Cell architectures add routing and deployment complexity</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/bulkhead/story/">Read the story for Bulkhead Pattern</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/rate-limiting/">Rate Limiting</a></li><li><a href="/learn/availability/">Availability</a></li><li><a href="/learn/circuit-breaker/">Circuit Breaker</a></li><li><a href="/learn/backpressure/">Backpressure</a></li><li><a href="/learn/monolith-vs-microservices/">Monolith vs Microservices</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

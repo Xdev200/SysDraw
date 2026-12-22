@@ -21,6 +21,7 @@
 <p class="summary">A service worker is a background script that can intercept network requests, cache responses, and enable offline or push behavior. It runs off the page thread and has a distinct lifecycle (install, activate, fetch).</p>
 <section><h2>When to use it</h2><p>Add a service worker when repeat visits must be fast, the app must work offline or on flaky networks, or you need background sync or push.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Repeat visits load from cache instantly, even offline</li><li>Per-route strategies: cache-first for assets, network-first for fresh data</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>A buggy cache or update flow can pin users on a stale or broken version</li><li>Cache versioning and eviction need a clear plan from day one</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-07-14/story/">Read the story for Service Workers</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-08-10/">Browser Caching</a></li><li><a href="/learn/fsd-07-13/">Browser Storage APIs</a></li><li><a href="/learn/fsd-08-15/">Network Failure Handling</a></li><li><a href="/learn/fsd-01-03/">Incremental Static Regeneration (ISR)</a></li></ul></section>
 <section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-08-13/">Service Workers &amp; Offline Support</a> (offline angle)</li></ul></section>
 </article>

@@ -21,6 +21,7 @@
 <p class="summary">A way of mapping keys to servers on a &#39;ring&#39; so that adding or removing a server only moves a small fraction of keys.</p>
 <section><h2>When to use it</h2><p>Distributed caches, partitioned databases, and any system where nodes join and leave and you want stable key-to-node mapping.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Minimal data movement when the cluster changes size</li><li>Decentralised: any node can compute where a key lives</li><li>Works well with replication and heterogeneous servers via vnodes</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>More complex than simple modulo hashing</li><li>Without vnodes, load can be uneven</li><li>Hot keys still overload whichever node owns them</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/consistent-hashing/story/">Read the story for Consistent Hashing</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/gossip-protocol/">Gossip Protocol</a></li><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/sharding/">Sharding / Partitioning</a></li><li><a href="/learn/caching/">Caching</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>

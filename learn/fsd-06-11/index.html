@@ -21,6 +21,7 @@
 <p class="summary">Session cookies should be HttpOnly, Secure, and SameSite, with a tight Path and Domain. That combination makes them harder to steal via XSS or send on stray cross-site requests.</p>
 <section><h2>When to use it</h2><p>Use HttpOnly, Secure, SameSite cookies for session or refresh tokens in browser apps.</p></section>
 <section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>HttpOnly hides the token from JavaScript, so XSS cannot read it</li><li>SameSite reduces CSRF</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Cookies are sent automatically, so CSRF defences are still needed</li><li>Cross-site setups (separate API domain) complicate SameSite</li></ul></section>
+<section class="story"><h2>Story</h2><p><a href="/learn/fsd-06-11/story/">Read the story for Secure Cookie Management</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/fsd-06-12/">Token Storage Strategies</a></li><li><a href="/learn/fsd-06-04/">Cross-Site Request Forgery (CSRF)</a></li><li><a href="/learn/fsd-06-08/">JWT Authentication</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/?app=1#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
