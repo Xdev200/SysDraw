@@ -1,0 +1,20 @@
+ℹ tests 431
+ℹ pass 431
+ℹ fail 0
+ALL PASS
+PASS lines: 2365
+{"selftest":{"pass":51,"fail":0},"axe":{"landing":"1v/15n/0serious","appFirst":"1v/1n/0serious","emptyCanvas":"1v/1n/0serious","checkResult":"1v/1n/0serious","campaign":"1v/1n/0serious","learn":"0v/0n/0serious","reader":"0v/0n/0serious","profile":"1v/1n/0serious","inspect":"1v/1n/0serious"},"grading":{"scenarios":39,"ks3":0,"ksLe1":39,"ksMaxStars":1,"b1":[55,0],"refN":24,"ref3":24,"affiliates":0,"placeholderAffiliate":0},"layout":{"375":{"emptyCanvas":{"wrapW":375,"wrapH":600,"vw":375,"docScrollW":375,"headerH":212},"b1Checked":{"wrapW":375,"stars":3,"docScrollW":375}},"768":{"emptyCanvas":{"wrapW":768,"wrapH":910,"vw":768,"docScrollW":768,"headerH":114},"b1Checked":{"wrapW":768,"stars":3,"docScrollW":768}},"1440":{"emptyCanvas":{"wrapW":868,"wrapH":841,"vw":1440,"docScrollW":1440,"headerH":59},"b1Checked":{"wrapW":868,"stars":3,"docScrollW":1440}}},"kb":{"ok":6,"of":6,"stars":3,"mouse":0},"payload":{"compressed":{"landing":"28req/191.2KB/lcp796","app":"28req/191.2KB/lcp792"},"plain":{"landing":"28req/600.7KB/lcp136","app":"28req/600.7KB/lcp80"}},"errors":0}
+TOTAL color-contrast violations 0, incomplete 290 (of which estimated below threshold: 0), screens 96
+72
+button: 2321 instances, 16 distinct visual signatures (bg|fg|border|radius|shadow|weight)
+chip: 509 instances, 11 distinct visual signatures (bg|fg|border|radius|shadow|weight)
+dialog: 39 instances, 3 distinct visual signatures (bg|fg|border|radius|shadow|weight)
+popover: 27 instances, 3 distinct visual signatures (bg|fg|border|radius|shadow|weight)
+card: 84 instances, 2 distinct visual signatures (bg|fg|border|radius|shadow|weight)
+button distinct shapes (border width/style, radius, shadow): 7; radii 10px 0px 12px 50%; shadows 3
+chip distinct shapes (border width/style, radius, shadow): 1; radii 999px; shadows 1
+dialog distinct shapes (border width/style, radius, shadow): 2; radii 20px 0px; shadows 2
+popover distinct shapes (border width/style, radius, shadow): 1; radii 12px; shadows 1
+card distinct shapes (border width/style, radius, shadow): 2; radii 18px 110px; shadows 2
+375: 41 button classes under 44 px (579 button instances in 32 states)
+  ghost                        n=52 min 72x29

@@ -1,0 +1,14 @@
+Fresh build: node scripts/build-pages.js --out /tmp/w5d7-fresh (and a second run to /tmp/w5d7-fresh2)
+wrote 418 files (215 concept pages + index + 200 story pages + learn.css, sitemap.xml), 2645718 bytes, under <outdir>
+learn/: byte-identical to committed (416 HTML + learn.css)
+sitemap.xml: byte-identical to committed
+two fresh runs: identical
+learn files: 417 (HTML 416, story folders 200)
+sitemap <loc>: 417, unique: 417
+Open in SysDraw /#learn=<track> links: 417; ?app=1#learn= links: 0
+TypeScript pages:
+learn/fsd-03-04/story/index.html
+learn/fsd-09-07/index.html
+learn/fsd-09-07/story/index.html
+learn/fsd-09-08/index.html
+6:  "trailingSlash": true,
