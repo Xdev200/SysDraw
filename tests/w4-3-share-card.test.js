@@ -39,7 +39,7 @@ test('index.html loads js/share.js before app.js and adds Share card to the File
 test('app.js wires the File menu button and shows the result-panel button only after a Check',()=>{
   assert.match(app,/\$\('#share'\)\.onclick=\(\)=>SysDrawShare\.shareCard\(\)/);
   assert.match(app,/function shareRowHTML\(s\)\{if\(!lastRes\)return''/);
-  assert.match(app,/id=shareRes onclick="SysDrawShare\.shareCard\(\)"/);
+  assert.match(app,/id=shareRes data-act="shareCard"/);
   assert.match(app,/\$\{shareRowHTML\(s\)\}<div class=checklist>/);
   assert.match(app,/\$\{resultHTML\(\)\}\$\{lastRes\?shareRowHTML\(null\):''\}/,'free build result gets the button too');
 });

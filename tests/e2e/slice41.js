@@ -15,7 +15,7 @@ const {launch,api,sleep}=require('./lib');
  t(await curId()=='b2','reload: the app reopens b2 (the one I was working on), not '+nxt);
  const g=await A.graph();t(g.nodes.length==n2&&g.nodes.some(n=>n.t=='cdn'),'its autosaved draft is restored ('+g.nodes.length+' parts, CDN still there)');
  // switch scenario via the campaign map (real UI path)
- await A.ev(()=>showCampaign());await sleep(300);await A.ev(()=>{const c=document.querySelector('.trk .mn[onclick*="openScenario(\'b3\')"]');c.click()});await sleep(400);
+ await A.ev(()=>showCampaign());await sleep(300);await A.ev(()=>{const c=document.querySelector('.trk .mn[data-act="openScenario"][data-id="b3"]');c.click()});await sleep(400);
  const via=await curId();
  await boot();t(via=='b3'&&await curId()==via,'after picking a scenario from the campaign map ('+via+'), reload reopens it');
  // legacy / bad values fall back to the old behaviour

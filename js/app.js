@@ -147,11 +147,11 @@ function inspect(t,id){inspectT=t;inspectId=id==null?null:id;inspectC=null;setTa
 let inspectC=null;function showConcept(id){if(!Concepts.get(id))return;inspectC=id;if(typeof Viewed!=='undefined')Viewed.add(id);setTab('inspect');const sb=$('#sideBody');if(sb)sb.scrollTop=0}
 function linksHTML(ls){ls=safeLinks(ls);return ls.length?`<h3>Further reading</h3><ul class=req>${ls.map(l=>`<li><a href="${esc(l.url)}" target=_blank rel="noopener noreferrer">${esc(l.label)}</a></li>`).join('')}</ul>`:''}
 function affiliateHTML(ctx){const A=(CONFIG.AFFILIATES||[]).map((a,i)=>({...a,i})).filter(a=>a&&a.name&&typeof a.url=='string'&&/^https:\/\//i.test(a.url));if(!A.length)return'';
- return`<div class=aff data-ctx="${ctx}"><div class=affh>Recommended resources <span class="chip chip-ink">Affiliate link</span></div>${A.map(a=>`<a class=affi href="${esc(a.url)}" target=_blank rel="sponsored noopener noreferrer" onclick="track('affiliate_click',{name:CONFIG.AFFILIATES[${a.i}].name,context:'${ctx}'})"><b>${esc(a.name)}</b>${a.blurb?`<span>${esc(a.blurb)}</span>`:''}<em class="chip chip-ink">Affiliate link</em></a>`).join('')}<div class=affnote>Affiliate links: SysDraw may earn a commission if you buy through them, at no extra cost to you.</div></div>`}
+ return`<div class=aff data-ctx="${ctx}"><div class=affh>Recommended resources <span class="chip chip-ink">Affiliate link</span></div>${A.map(a=>`<a class=affi href="${esc(a.url)}" target=_blank rel="sponsored noopener noreferrer" data-act="affiliate" data-i="${a.i}" data-ctx="${esc(ctx)}"><b>${esc(a.name)}</b>${a.blurb?`<span>${esc(a.blurb)}</span>`:''}<em class="chip chip-ink">Affiliate link</em></a>`).join('')}<div class=affnote>Affiliate links: SysDraw may earn a commission if you buy through them, at no extra cost to you.</div></div>`}
 // the Learn card starts collapsed and keeps the user's last choice
 function setLearnOpen(on){const v=on?'1':'0';if(STORE.get('ui.learnOpen')!==v)STORE.set('ui.learnOpen',v)}
 function learnHTML(s){const L=s.learn||{},cs=(L.concepts||[]).map(id=>Concepts.get(id)).filter(Boolean),links=linksHTML(L.links),aff=affiliateHTML('learn');if(!cs.length&&!links&&!aff)return'';
- return`<details class=learn${STORE.get('ui.learnOpen')=='1'?' open':''} ontoggle="setLearnOpen(this.open)"><summary>${ui('books')}Read first (optional) · <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard onclick="openTopic('${esc(c.id)}')"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
+ return`<details class=learn${STORE.get('ui.learnOpen')=='1'?' open':''} data-toggle="learnOpen"><summary>${ui('books')}Read first (optional) · <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard data-act="openTopic" data-id="${esc(c.id)}"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
 const chip=(t,no)=>`<span class="chip${no?' chip-no':''}">${iconSVG(t,22)}${cname(t)}</span>`;
 // Inspect → Connections: the same list serves keyboard, screen-reader and touch users (no drag needed to add or remove an arrow)
 function connsHTML(){const n=N(inspectId);if(!n)return'';const outs=g.edges.filter(e=>e.a==n.id),ins=g.edges.filter(e=>e.b==n.id);
@@ -173,11 +173,11 @@ function syncDel(){const d=$('#delSel');if(!d)return;const has=!!(sel&&(sel.n||s
 $('#delSel').addEventListener('click',deleteSelection);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#insDel'))deleteSelection()});
 function renderSide(){const b=$('#sideBody');b.classList.toggle('paper',tab=='inspect');
- if(tab=='inspect'){if(inspectC){b.innerHTML=(inspectT?`<p><button onclick="inspectC=null;renderSide()">← ${esc(C[inspectT][1])}</button></p>`:'')+conceptCard(Concepts.get(inspectC));return}
+ if(tab=='inspect'){if(inspectC){b.innerHTML=(inspectT?`<p><button data-act="inspectBack">← ${esc(C[inspectT][1])}</button></p>`:'')+conceptCard(Concepts.get(inspectC));return}
   if(!inspectT){b.innerHTML='<p class=mut>Click any component (on the canvas or in the palette) to learn about it.</p>';return}const c=C[inspectT];
   const cc=Concepts.forComponent(inspectT),del=sel&&sel.n&&sel.n.t==inspectT?'<p><button type=button id=insDel class="dng" aria-label="Delete '+esc(nodeLabel(sel.n))+'">'+ui('trash')+'Delete this part</button></p><p class=mut>On a keyboard you can also press Delete. Undo brings it back.</p>':'';
   b.innerHTML=`<div style="text-align:center">${iconSVG(inspectT,64)}</div><h2>${c[1]}</h2><p>${c[2]}</p>`+del+(cc?conceptCard(cc):`<h3>When to use</h3><p>${c[3]}</p><h3>Trade-offs</h3><p>${c[4]}</p>`)+connsHTML();return}
- if(!cur){b.innerHTML=`<h2>Free build</h2><p>Free build: no scenario and no XP. Check design runs 4 basic checks (entry, database, monitoring, everything wired).</p><button class=pri onclick="showCampaign()">${ui('map')}Open the campaign</button> <button onclick="startDaily()">${ui('calendar')}Daily challenge</button>${hintsHTML()}${resultHTML()}${lastRes?shareRowHTML(null):''}`;return}
+ if(!cur){b.innerHTML=`<h2>Free build</h2><p>Free build: no scenario and no XP. Check design runs 4 basic checks (entry, database, monitoring, everything wired).</p><button class=pri data-act="showCampaign">${ui('map')}Open the campaign</button> <button data-act="startDaily">${ui('calendar')}Daily challenge</button>${hintsHTML()}${resultHTML()}${lastRes?shareRowHTML(null):''}`;return}
  const s=cur,isD=dailyScenario()&&dailyScenario().id==s.id;
  b.innerHTML=`<div><span class="chip ${TIER_CHIP[s.tier]}">${s.tier}</span>${s.type=='incident'?'<span class="chip chip-ink">'+ui('siren')+'Incident</span>':''}${isD?'<span class="chip chip-sunk">'+ui('calendar')+'Today\'s daily · +75 XP bonus</span>':''}</div>
  <h2>${esc(s.title)}</h2>${castIntroHTML(s)}${briefHTML(s)}
@@ -199,7 +199,7 @@ function scoreLine(r){const n=r.rs.length,ok=r.rs.filter(x=>x.ok).length,cap=r.c
 function checkToast(r){const f=r.rs.filter(x=>!x.ok).length,xp=r.award.total?`+${r.award.total} XP`:r.stars==3?'No new XP. You already hold the top score here.':'No new XP. Beat your best score to earn more.';
  return r.stars==3?[ui('trophy')+'Perfect design!',`${starStr(3)} ${xp}`]:[`${r.stars}★ earned`,`${plural(f,'check')} still failing. ${xp}`]}
 // One row per graded rule, in grading order. Before the first Check every row is ☐; after it ✅ / ❌.
-const ruleRow=(x,i,state)=>`<div class="rule${state=='fail'?' f':state=='todo'?' todo':''}"><span aria-hidden="true">${ui(state=='ok'?'checkcircle':state=='fail'?'xcircle':'box')}</span><div><span class=sr>${state=='ok'?'Passing: ':state=='fail'?'Failing: ':'Not checked yet: '}</span>${esc(x.label)}${state=='fail'?(revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:`<div><button onclick="revealHint(lastRes.rs[${i}].label)">${ui('bulb')}Reveal hint</button></div>`):state=='todo'&&revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:''}</div></div>`;
+const ruleRow=(x,i,state)=>`<div class="rule${state=='fail'?' f':state=='todo'?' todo':''}"><span aria-hidden="true">${ui(state=='ok'?'checkcircle':state=='fail'?'xcircle':'box')}</span><div><span class=sr>${state=='ok'?'Passing: ':state=='fail'?'Failing: ':'Not checked yet: '}</span>${esc(x.label)}${state=='fail'?(revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:`<div><button data-act="revealHint" data-i="${i}">${ui('bulb')}Reveal hint</button></div>`):state=='todo'&&revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:''}</div></div>`;
 function checklistHTML(s){const r=lastRes;
  if(!r){const live=grade(s,g).rs;return`<div class=checklist>${live.map((x,i)=>ruleRow(x,i,'todo')).join('')}</div><p class=mut id=chkNote>${plural(live.length,'check')} grade your design. Press <b>Check design</b> to see which pass.</p>`}
  return`<div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>${xpLine(r)}<p class="mut stale" id=stale${r.stale?'':' hidden'}>Edited since your last Check. Press <b>Check design</b> to refresh.</p></div>${shareRowHTML(s)}<div class=checklist>${r.rs.map((x,i)=>ruleRow(x,i,x.ok?'ok':'fail')).join('')}</div>`}
@@ -212,16 +212,16 @@ function storyFor(s){if(!s||s.custom)return null;
  return null}
 const castIntroHTML=s=>s.castIntro?`<p class=castintro>${esc(s.castIntro)}</p>`:'';
 function storyLinkHTML(s){const id=lastRes&&storyFor(s);if(!id)return'';const c=Concepts.get(id);
- return`<p class=storylink><button type=button id=readStory data-story="${esc(id)}" onclick="readScenarioStory('${esc(id)}')">${ui('cup')}<span>Read the story <span aria-hidden=true>→</span></span>${c?'<small>'+esc(c.title)+'</small>':''}</button></p>`}
+ return`<p class=storylink><button type=button id=readStory data-story="${esc(id)}" data-act="readStory" data-id="${esc(id)}">${ui('cup')}<span>Read the story <span aria-hidden=true>→</span></span>${c?'<small>'+esc(c.title)+'</small>':''}</button></p>`}
 // W4-3 share card: after a Check, next to "Read the story" when that link is shown
-function shareRowHTML(s){if(!lastRes)return'';const st=s?storyLinkHTML(s):'';const b=`<button type=button id=shareRes onclick="SysDrawShare.shareCard()">${ui('download')}Share card</button>`;
+function shareRowHTML(s){if(!lastRes)return'';const st=s?storyLinkHTML(s):'';const b=`<button type=button id=shareRes data-act="shareCard">${ui('download')}Share card</button>`;
  return st?st.replace('</p>',b+'</p>'):`<p class=storylink>${b}</p>`}
 function readScenarioStory(id){if(!Concepts.get(id))return;Reader.fromScenario=true;openReader(id,'story')}
 // below the list: model answer, next scenario, affiliate slot
 function resultTail(){const r=lastRes;if(!r)return'';let h='';
  if(cur&&r.stars>0){const canModel=isPro()||cur.custom||CONFIG.FREE.modelAnswerTiers.includes(cur.tier);
-  h+=`<h3>Model answer</h3>`+(canModel?`<div class=model>${esc(cur.model||'—')}</div>`:`<div class=locked>${ui('lock')}Model answers for ${cur.tier} scenarios are a Pro feature.<br><button class=pri style="margin-top:8px" onclick="showPricing('Model answers')">Unlock with Pro</button></div>`);
-  const nx=nextScenario();if(nx)h+=`<p><button class=pri onclick="openScenario('${nx.id}')">Next: ${esc(nx.title)} →</button></p>`}
+  h+=`<h3>Model answer</h3>`+(canModel?`<div class=model>${esc(cur.model||'—')}</div>`:`<div class=locked>${ui('lock')}Model answers for ${cur.tier} scenarios are a Pro feature.<br><button class=pri style="margin-top:8px" data-act="showPricing">Unlock with Pro</button></div>`);
+  const nx=nextScenario();if(nx)h+=`<p><button class=pri data-act="openScenario" data-id="${esc(nx.id)}">Next: ${esc(nx.title)} →</button></p>`}
  if(cur)h+=affiliateHTML('results');return h}
 // free build has no checklist, so it keeps the Review block
 function resultHTML(){if(!lastRes)return'';const r=lastRes;
@@ -267,7 +267,7 @@ function tipsHTML(){const tips=scenarioTips(),n=Math.min(tipsShown,tips.length);
 const briefLang=()=>STORE.get('ui.briefLang')==='hi'?'hi':'standard';
 const hasBriefHi=s=>!!(s&&typeof s.brief_hi==='string'&&s.brief_hi.trim());
 function briefHTML(s){const hi=hasBriefHi(s),show=hi&&briefLang()==='hi',sel=show?'hi':'standard';
- const btn=(k,label)=>`<button type=button data-lang="${k}" aria-pressed="${sel===k}" class="ghost${sel===k?' on':''}" onclick="setBriefLang('${k}')">${label}</button>`;
+ const btn=(k,label)=>`<button type=button data-lang="${k}" aria-pressed="${sel===k}" class="ghost${sel===k?' on':''}" data-act="briefLang">${label}</button>`;
  const sw=hi?`<div class="briefsw rdtabs" role=group aria-label="Brief language">${btn('standard','Standard')}${btn('hi','Hinglish')}</div>`:'';
  return sw+`<div class=brief${show?' lang=hi-Latn':''}>${esc(show?s.brief_hi:s.brief)}</div>`}
 function setBriefLang(k){if(k!=='standard'&&k!=='hi')return;STORE.set('ui.briefLang',k);renderSide();
@@ -386,7 +386,7 @@ const setInert=on=>document.querySelectorAll('header,main,#landing').forEach(e=>
 function restoreFocus(o){if(!o)return;if(!document.contains(o)){const n=nodeEl(kbId);if(n)n.focus({preventScroll:true});return}
  const t=o.closest&&o.closest('.ddm')?document.querySelector('.dd>button'):o;t.focus({preventScroll:true})}
 function modal(html,cls){const m=$('#mbox'),was=$('#modal').classList.contains('on');if(!was){const a=document.activeElement;modalOpener=a&&a!==document.body?a:null}
- m.className='mbox'+(cls?' '+cls:'');m.innerHTML=`<button type=button class=x aria-label="Close dialog" onclick="closeModal()">${ui('close')}</button>`+html;
+ m.className='mbox'+(cls?' '+cls:'');m.innerHTML=`<button type=button class=x aria-label="Close dialog" data-act="closeModal">${ui('close')}</button>`+html;
  const h=m.querySelector('h1,h2');m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
  if(h){h.id=h.id||'mT';h.tabIndex=-1;m.setAttribute('aria-labelledby',h.id);m.removeAttribute('aria-label')}else{m.removeAttribute('aria-labelledby');m.setAttribute('aria-label','Dialog')}
  $('#modal').classList.add('on');setInert(true);m.scrollTop=0;(h||m.querySelector('.x')).focus({preventScroll:true})}
@@ -399,13 +399,13 @@ function trackStars(){return liveScenarios().reduce((a,s)=>a+((P.best[s.id]||{})
 function campaignIcon(s){const t=(s.required&&s.required[0])||(typeof curTrack!=='undefined'&&curTrack==='frontend'?'browser-client':'server');return iconSVG(s.type=='incident'?(ICON['error-tracking']?'error-tracking':'mon'):t,34)}
 function showCampaign(){const d=dailyScenario();const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;let h=`<h1>${ui('map')}Campaign</h1><p class=mut>${trackStars()} / ${liveScenarios().length*3} stars · Solve a scenario to unlock the next one. Today's daily challenge (+75 XP) has an orange outline.</p>`;
  TIERS.forEach(t=>{const ss=list.filter(s=>s.tier==t),done=ss.filter(s=>(P.best[s.id]||{}).stars>0).length;
-  if(!tierLive(t)){h+=`<div class="tierRow soonRow"><h3><span class="chip ${TIER_CHIP[t]}">${t}</span> <span class="chip chip-sunk">${ui('barrier')}Coming soon</span> <span class=mut>${ss.length} scenarios in the works</span></h3><div class=trk>`+ss.map((s,i)=>(i?'<div class=conn></div>':'')+`<div class="mn soon" onclick="soonToast('${t}')"><span class=lk>${ui('barrier',null,'Coming soon')}</span><div>${campaignIcon(s)}</div><div class=ti>${s.type=='incident'?ui('siren'):''}${esc(s.title)}</div><div class="mut" style="font-size:11.5px">Coming soon</div></div>`).join('')+`</div></div>`;return}
+  if(!tierLive(t)){h+=`<div class="tierRow soonRow"><h3><span class="chip ${TIER_CHIP[t]}">${t}</span> <span class="chip chip-sunk">${ui('barrier')}Coming soon</span> <span class=mut>${ss.length} scenarios in the works</span></h3><div class=trk>`+ss.map((s,i)=>(i?'<div class=conn></div>':'')+`<div class="mn soon" data-act="soonToast" data-tier="${esc(t)}"><span class=lk>${ui('barrier',null,'Coming soon')}</span><div>${campaignIcon(s)}</div><div class=ti>${s.type=='incident'?ui('siren'):''}${esc(s.title)}</div><div class="mut" style="font-size:11.5px">Coming soon</div></div>`).join('')+`</div></div>`;return}
   h+=`<div class=tierRow><h3><span class="chip ${TIER_CHIP[t]}">${t}</span> <span class=mut>${done}/${ss.length} solved · ${TIER_XP[t]} XP each</span></h3><div class=trk>`+ss.map((s,i)=>{const b=P.best[s.id]||{},pl=proLocked(s),pu=progressUnlocked(s);
-   return(i?`<div class="conn${(P.best[ss[i-1].id]||{}).stars?' on':''}"></div>`:'')+`<div class="mn${pl?' pro':''}${!pu||pl?' lock':''}${b.stars?' done':''}${d&&d.id==s.id?' daily':''}" onclick="openScenario('${s.id}')"><span class=lk>${pl?ui('gem',null,'Pro scenario'):!pu?ui('lock',null,'Locked'):b.stars?ui('checkcircle',null,'Solved'):''}</span>
+   return(i?`<div class="conn${(P.best[ss[i-1].id]||{}).stars?' on':''}"></div>`:'')+`<div class="mn${pl?' pro':''}${!pu||pl?' lock':''}${b.stars?' done':''}${d&&d.id==s.id?' daily':''}" data-act="openScenario" data-id="${esc(s.id)}"><span class=lk>${pl?ui('gem',null,'Pro scenario'):!pu?ui('lock',null,'Locked'):b.stars?ui('checkcircle',null,'Solved'):''}</span>
    <div>${campaignIcon(s)}</div><div class=ti>${s.type=='incident'?ui('siren'):''}${esc(s.title)}</div><div class=st>${starStr(b.stars||0)}</div></div>`}).join('')+`</div></div>`});
  const customs=P.custom.filter(x=>!x.track||x.track===(typeof curTrack!=='undefined'?curTrack:'backend'));
- h+=`<div class=tierRow><h3><span class="chip chip-sunk">Custom</span> <span class=mut>Your own scenarios ${isPro()?'':'(Pro)'}</span></h3><div class=trk>`+customs.map(s=>`<div class="mn${(P.best[s.id]||{}).stars?' done':''}" onclick="openScenario('${s.id}')"><div>${iconSVG('micro',34)}</div><div class=ti>${esc(s.title)}</div><div class=st>${starStr((P.best[s.id]||{}).stars||0)}</div></div><div class=conn></div>`).join('')+`<div class=mn onclick="showCustom()"><div style="font-size:30px">${ui('plus',30)}</div><div class=ti>Create scenario ${isPro()?'':ui('gem',null,'Pro feature')}</div></div></div></div>`;
- h+=`<p><button onclick="freeBuild();closeModal()">${ui('flask')}Free build sandbox</button></p>`;
+ h+=`<div class=tierRow><h3><span class="chip chip-sunk">Custom</span> <span class=mut>Your own scenarios ${isPro()?'':'(Pro)'}</span></h3><div class=trk>`+customs.map(s=>`<div class="mn${(P.best[s.id]||{}).stars?' done':''}" data-act="openScenario" data-id="${esc(s.id)}"><div>${iconSVG('micro',34)}</div><div class=ti>${esc(s.title)}</div><div class=st>${starStr((P.best[s.id]||{}).stars||0)}</div></div><div class=conn></div>`).join('')+`<div class=mn data-act="showCustom"><div style="font-size:30px">${ui('plus',30)}</div><div class=ti>Create scenario ${isPro()?'':ui('gem',null,'Pro feature')}</div></div></div></div>`;
+ h+=`<p><button data-act="freeBuildClose">${ui('flask')}Free build sandbox</button></p>`;
  modal(h)}
 // Pro is off: empty stub kept for the call sites, the #show=pricing route and test hooks.
 function showPricing(){}
@@ -419,16 +419,61 @@ function showProfile(){const L=levelOf(P.xp);
  <div class=pstat><b>${P.placed}</b>Components placed</div><div class=pstat><b>${P.wires}</b>Connections</div><div class=pstat><b>${P.totalHints}</b>Hints used</div><div class=pstat><b>${P.sims}</b>Simulations</div></div>
  <p class=mut id=streakNote style="font-size:12px;margin:-4px 0 0">${STREAK_NOTE}</p>
  <h3>Achievements</h3><div class=achs>${visibleAch().map(([id,ic,n,d])=>`<div class="ach${P.ach[id]?'':' off'}"><div class=ai>${ui(ic,28)}</div><b>${n}</b><div class=mut>${d}</div></div>`).join('')}</div>
- <p style="margin-top:14px"><button onclick="if(confirm('Delete all XP, stars, streak and badges on this browser? Saved designs stay. This can\\\'t be undone.')){STORE.del(PKEY);location.reload()}">Reset progress</button></p>`)}
+ <p style="margin-top:14px"><button data-act="resetProgress">Reset progress</button></p>`)}
 function showCustom(){if(!isPro()){showPricing('Custom scenarios');return}
  const ck=n=>`<div class=ckgrid>${Object.keys(C).map(k=>`<label style="margin:0;color:var(--txt)"><input type=checkbox name=${n} value=${k}> ${cname(k)}</label>`).join('')}</div>`;
  modal(`<h1>${ui('pencil')}Create a custom scenario</h1><p class=mut>Great for bootcamps, interview prep or teaching your team.</p><div class=form>
  <label>Title</label><input id=cTitle placeholder="e.g. Design a food-delivery app"><label>Narrative brief</label><textarea id=cBrief rows=3></textarea>
  <label>Requirements (one per line)</label><textarea id=cReqs rows=3></textarea><label>Must use</label>${ck('req')}<label>Forbidden</label>${ck('forb')}
- <label>Model answer (shown after solving)</label><textarea id=cModel rows=2></textarea></div><p><button class=pri onclick="saveCustom()">Save scenario</button></p>`)}
+ <label>Model answer (shown after solving)</label><textarea id=cModel rows=2></textarea></div><p><button class=pri data-act="saveCustom">Save scenario</button></p>`)}
 function saveCustom(){const v=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value),title=$('#cTitle').value.trim();if(!title){alert('Title required');return}
  const s={id:'c'+Date.now(),custom:true,track:typeof curTrack!=='undefined'?curTrack:'backend',tier:'Custom',type:'build',title,brief:$('#cBrief').value,reqs:$('#cReqs').value.split('\n').filter(Boolean),required:v('req'),forbidden:v('forb').map(t=>[t,'']),rules:curTrack==='frontend'?['fEntry','conn']:['entry','conn'],stats:{},model:$('#cModel').value};
  P.custom.push(s);saveP();checkAch();openScenario(s.id)}
+// W5-10: delegated actions replace inline on*="..." attributes, so the CSP can use script-src 'self'.
+// Markup carries data-act (click), data-input (input), data-keys (keydown) or data-toggle (details toggle); arguments ride in data-* attributes.
+// Only names listed here run; an unknown name is ignored. Lambdas resolve the globals at event time.
+const ACTIONS={
+ openTopic:el=>openTopic(el.dataset.id),
+ guideAll:()=>{guideMod=null;showLearn()},
+ guideOpen:el=>{guideMod=el.dataset.id;showLearn()},
+ showConcept:el=>showConcept(el.dataset.id),
+ backToGuide:el=>backToGuide(el.dataset.id),
+ openReader:el=>openReader(el.dataset.id),
+ tourSkip:()=>Onboarding.finish(true),
+ tourNext:()=>Onboarding.next(),
+ readerMode:el=>Reader.setMode(el.dataset.mode),
+ readerGo:el=>Reader.go(el.dataset.id),
+ readerBack:()=>Reader.back(),
+ readerClose:()=>Reader.close(),
+ readerAnswer:el=>Reader.answer(+el.dataset.i),
+ readerReveal:()=>Reader.reveal(),
+ affiliate:el=>{const a=(CONFIG.AFFILIATES||[])[+el.dataset.i];if(a)track('affiliate_click',{name:a.name,context:el.dataset.ctx})},
+ inspectBack:()=>{inspectC=null;renderSide()},
+ showCampaign:()=>showCampaign(),
+ startDaily:()=>startDaily(),
+ revealHint:el=>{const x=lastRes&&lastRes.rs[+el.dataset.i];if(x)revealHint(x.label)},
+ readStory:el=>readScenarioStory(el.dataset.id),
+ shareCard:()=>SysDrawShare.shareCard(),
+ showPricing:()=>showPricing(),
+ openScenario:el=>openScenario(el.dataset.id),
+ briefLang:el=>setBriefLang(el.dataset.lang),
+ closeModal:()=>closeModal(),
+ soonToast:el=>soonToast(el.dataset.tier),
+ showCustom:()=>showCustom(),
+ freeBuildClose:()=>{freeBuild();closeModal()},
+ resetProgress:()=>{if(confirm('Delete all XP, stars, streak and badges on this browser? Saved designs stay. This can\'t be undone.')){STORE.del(PKEY);location.reload()}},
+ saveCustom:()=>saveCustom()};
+const INPUTS={learnSearch:()=>showLearn()};
+const KEYS={clickOnEnter:(el,e)=>{if(e.key==='Enter')el.click()}};
+const TOGGLES={learnOpen:el=>setLearnOpen(el.open)};
+const actEl=(e,sel)=>e.target&&e.target.closest?e.target.closest(sel):null;
+document.addEventListener('click',e=>{const el=actEl(e,'[data-act]');if(!el||!Object.hasOwn(ACTIONS,el.dataset.act))return;
+ACTIONS[el.dataset.act](el,e)});
+// capture phase, so a dispatched (non-bubbling) input event still reaches the field's handler, as the old oninput attribute did
+document.addEventListener('input',e=>{const el=e.target;if(el&&el.dataset&&Object.hasOwn(INPUTS,el.dataset.input||''))INPUTS[el.dataset.input](el,e)},true);
+document.addEventListener('keydown',e=>{const el=actEl(e,'[data-keys]');if(el&&Object.hasOwn(KEYS,el.dataset.keys))KEYS[el.dataset.keys](el,e)});
+// toggle does not bubble, so listen in the capture phase
+document.addEventListener('toggle',e=>{const el=e.target;if(el&&el.dataset&&Object.hasOwn(TOGGLES,el.dataset.toggle||''))TOGGLES[el.dataset.toggle](el,e)},true);
 // ---------- wiring ----------
 $('#esAdd').onclick=e=>{const n=addFirstPart();if(e.detail===0&&n)focusNode(n.id)};$('#chk').onclick=doCheck;$('#hint').onclick=hintBtn;$('#sim').onclick=toggleSim;$('#btnMap').onclick=showCampaign;$('#btnDaily').onclick=startDaily;$('#btnLearn').onclick=showLearn;$('#chip').onclick=showProfile;$('#chip').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();showProfile()}};
  document.querySelectorAll('#trackSw [data-track]').forEach(b=>b.onclick=()=>setTrack(b.dataset.track));

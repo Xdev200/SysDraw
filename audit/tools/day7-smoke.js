@@ -53,7 +53,7 @@ for(const [W,H] of VPS){const mobile=W<=768;const touch=W<768;let b,p,errs,A,row
  const onLanding=await A.ev(()=>document.querySelector('#landing').classList.contains('on'));
  if(onLanding){await tapSel('.lcta-pri[data-act="enter"]');await sleep(700)}
  const bootCur=await A.ev(()=>cur&&cur.id);
- if(bootCur!='b1'){await tapSel('#btnMap');await sleep(500);const ok=await A.ev(()=>{const c=[...document.querySelectorAll('#modal .mn')].find(e=>/openScenario\('b1'/.test(e.getAttribute('onclick')));if(c){c.click();return true}return false});await sleep(500);if(!ok){await p.keyboard.press('Escape')}}
+ if(bootCur!='b1'){await tapSel('#btnMap');await sleep(500);const ok=await A.ev(()=>{const c=[...document.querySelectorAll('#modal .mn')].find(e=>(e.dataset.act=='openScenario'&&e.dataset.id=='b1'));if(c){c.click();return true}return false});await sleep(500);if(!ok){await p.keyboard.press('Escape')}}
  t(await A.ev(()=>cur&&cur.id)=='b1'&&await A.ev(()=>JSON.stringify(SysDraw.graph))==before,(onLanding?'reload shows the landing again (URL has no ?app=1), Start Designing reopens the app; ':'reload reopens the app; ')+(bootCur!='b1'?`it opens ${bootCur} (next unsolved) instead of b1, so b1 is reopened from 🗺 Campaign; `:'')+'b1 has the autosaved design restored ('+await shape()+')');await shot('5-after-reload');
  const closeDrawers=async()=>{if(await A.ev(()=>document.body.hasAttribute('data-drawer'))){await p.keyboard.press('Escape');await sleep(350)}};
  await closeDrawers();

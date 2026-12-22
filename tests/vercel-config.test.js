@@ -1,7 +1,7 @@
-// vercel.json guard rails: security headers unchanged (CSP byte-identical to Day 5), long-lived cache only on /js /css /data, plus /fonts (W2-2b: versioned file names, immutable).
+// vercel.json guard rails: security headers unchanged (CSP byte-identical to the expected value; W5-10: script-src 'self'), long-lived cache only on /js /css /data, plus /fonts (W2-2b: versioned file names, immutable).
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path');
 const cfg=JSON.parse(fs.readFileSync(path.join(__dirname,'../vercel.json'),'utf8'));
-const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+const CSP="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 const rule=src=>cfg.headers.find(h=>h.source===src);const val=(r,k)=>(r.headers.find(h=>h.key===k)||{}).value;
 test('security headers are unchanged',()=>{const all=rule('/(.*)');assert.ok(all);assert.strictEqual(val(all,'Content-Security-Policy'),CSP);
  assert.strictEqual(val(all,'X-Content-Type-Options'),'nosniff');assert.strictEqual(val(all,'X-Frame-Options'),'DENY');assert.ok(!val(all,'Cache-Control'),'the catch-all rule must not set Cache-Control (HTML stays must-revalidate)')});

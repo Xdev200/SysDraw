@@ -1,0 +1,14 @@
+✔ no inline on*= handler attributes in index.html or js/*.js (8.510886ms)
+✔ no inline <script>, eval, new Function or javascript: URLs in the shipped app (2.61262ms)
+✔ vercel.json CSP: script-src 'self' without 'unsafe-inline'; other directives unchanged (0.711535ms)
+✔ every data-act / data-input / data-keys / data-toggle name in app markup is in the dispatcher allow-list (1.887359ms)
+✔ the dispatcher uses one delegated listener per event type, and toggle listens in the capture phase (0.854601ms)
+✔ storage keys and schema are unchanged (0.265738ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.620613

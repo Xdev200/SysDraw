@@ -10,7 +10,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');const
  await A.clear();await A.dragPalette('client',450,250);await A.dragPalette('server',750,250);await A.dragPalette('sql',1000,250);
  const [c,s,d]=(await A.graph()).nodes.map(n=>n.id);await A.connectNodes(c,s);await A.connectNodes(s,d);await A.click('#chk');
  t(await A.ev(()=>lastRes.stars)==3,'drag, connect and Check work over http (b1 3★)');
- await A.click('#hint');await A.clickNode(s);t(await A.ev(()=>!!document.querySelector('#sideBody .concept')),'inline onclick handlers + concept card work under CSP');
+ await A.click('#hint');await A.clickNode(s);t(await A.ev(()=>!!document.querySelector('#sideBody .concept')),'delegated click actions + concept card work under CSP');
  await A.ev(()=>exportPNG());await sleep(1500);t(fs.readdirSync(dl).some(f=>f.endsWith('.png')),'Export PNG works under CSP (data: image → canvas → blob download)');
  await p.reload();await sleep(500);t(await A.ev(()=>P.best.b1&&P.best.b1.stars==3),'progress persists across reload on http origin');
  t(!cspErr.length,'no CSP violations '+cspErr.join('|'));t(errs.length==0,'no console/page errors '+errs.join('|'));await b.close();srv.close()})();

@@ -17,8 +17,8 @@ const Onboarding={
   render(){let c=document.getElementById('coach'),r=document.getElementById('coachRing');
     if(!c){c=document.createElement('div');c.id='coach';document.body.append(c);r=document.createElement('div');r.id='coachRing';document.body.append(r)}
     const s=this.step(),n=this.steps.length;
-    c.innerHTML=`<button class="x ghost" title="Skip tour" onclick="Onboarding.finish(true)">${ui('close')}</button><div class=cstep>Step ${this.i+1} of ${n}</div><div class=ctitle>${s.title}</div><div class=cbody>${s.body}</div>
-     <div class=cfoot><div class=cdots>${this.steps.map((_,j)=>`<i class="${j==this.i?'on':j<this.i?'done':''}"></i>`).join('')}</div><button onclick="Onboarding.finish(true)">Skip tour</button><button class=pri onclick="Onboarding.next()">${this.i==n-1?'Finish':'Next →'}</button></div>`;
+    c.innerHTML=`<button class="x ghost" title="Skip tour" data-act="tourSkip">${ui('close')}</button><div class=cstep>Step ${this.i+1} of ${n}</div><div class=ctitle>${s.title}</div><div class=cbody>${s.body}</div>
+     <div class=cfoot><div class=cdots>${this.steps.map((_,j)=>`<i class="${j==this.i?'on':j<this.i?'done':''}"></i>`).join('')}</div><button data-act="tourSkip">Skip tour</button><button class=pri data-act="tourNext">${this.i==n-1?'Finish':'Next →'}</button></div>`;
     this.place()},
   place(){if(!this.active)return;const s=this.step(),a=s.anchor(),c=document.getElementById('coach'),r=document.getElementById('coachRing');if(!a||!c)return;
     const b=a.getBoundingClientRect(),pad=a.classList&&a.classList.contains('port')?10:4;
