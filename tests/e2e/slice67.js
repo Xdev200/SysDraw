@@ -28,19 +28,43 @@ const PAGES=['/learn/','/learn/caching/','/learn/fsd-07-01/','/learn/fsd-01-12/'
    t(!r.over,tag+u+': no horizontal overflow (scrollWidth '+r.sw+')');
    t(r.bg==='rgb(244, 236, 216)'&&/Bricolage/.test(r.font)&&r.sheets.length===2&&r.sheets.every(n=>n>0),tag+u+': styled from tokens (bg '+r.bg+', h1 '+r.font.split(',')[0]+', sheets '+r.sheets.join('/')+')');
    t(r.canon===('https://sysdraw-pink.vercel.app'+u),tag+u+': canonical '+r.canon);
-   t(r.open.length>=1&&r.open.every(x=>/^\/\?app=1#learn=(backend|frontend)$/.test(x))&&r.practise.length>=1&&r.practise.every(x=>x==='/?app=1'),tag+u+': CTAs '+r.open.join(',')+' / '+r.practise.join(','));
+   t(r.open.length>=1&&r.open.every(x=>u==='/learn/'?/^\/#learn=(backend|frontend)$/.test(x):x==='/#learn='+(/^\/learn\/fsd-/.test(u)?'frontend':'backend'))&&r.practise.length>=1&&r.practise.every(x=>x==='/?app=1'),tag+u+': CTAs '+r.open.join(',')+' / '+r.practise.join(','));
    t(errs.length===e0,tag+u+': 0 console/page errors'+(errs.length>e0?' ('+errs.slice(e0).join(' | ')+')':''));
    if(AXE){await p.evaluate(axeSrc);const v=await p.evaluate(async()=>(await axe.run(document,{resultTypes:['violations']})).violations.map(x=>({id:x.id,impact:x.impact,n:x.nodes.length})));
     const serious=v.filter(x=>x.impact==='serious'||x.impact==='critical'),cc=v.filter(x=>x.id==='color-contrast');
     t(serious.length===0,tag+u+': axe 0 serious/critical'+(serious.length?' ('+serious.map(x=>x.id+':'+x.n).join(',')+')':''));
     t(cc.length===0,tag+u+': axe color-contrast 0'+(cc.length?' ('+cc.map(x=>x.n).join(',')+')':'')+(v.length?' [other: '+v.map(x=>x.id+':'+x.impact).join(',')+']':''))}
   }
-  // follow "Open in SysDraw" from a frontend concept page
-  await p.goto(BASE+'/learn/fsd-07-01/',{waitUntil:'networkidle0'});
-  await Promise.all([p.waitForNavigation({waitUntil:'load'}).catch(()=>{}),p.evaluate(()=>{[...document.querySelectorAll('a')].find(a=>a.textContent==='Open in SysDraw').click()})]);await sleep(1200);
-  const d=await A.ev(()=>({url:location.pathname+location.search+location.hash,app:typeof SysDraw==='object',land:!!(document.querySelector('#landing')&&document.querySelector('#landing').classList.contains('on')),
-   modal:!!(document.querySelector('#modal')&&document.querySelector('#modal').classList.contains('on')),track:(document.querySelector('#trackSw .on')||{}).dataset?.track,learn:/learn/i.test((document.querySelector('#modal')||{}).id||'')}));
-  console.log('INFO '+tag+'Open in SysDraw landed on '+JSON.stringify(d));
-  t(d.app&&d.url.startsWith('/?app=1'),tag+'"Open in SysDraw" opens the app ('+d.url+')');
+  // follow "Open in SysDraw" from a backend and a frontend concept page: it must open the study guide for that track
+  const landed=()=>A.ev(()=>({url:location.pathname+location.search+location.hash,app:typeof SysDraw==='object',land:!!document.querySelector('#landing.on'),
+   modal:!!document.querySelector('#modal.on'),title:(document.querySelector('#mbox h1')||{}).textContent||'',track:(document.querySelector('#trackSw .on')||{}).dataset?.track||(typeof curTrack!=='undefined'?curTrack:''),view:(()=>{try{return STORE.get('ui.view')}catch(e){return null}})()}));
+  const follow=async(from,track,label)=>{const e0=errs.length;await p.goto(BASE+from,{waitUntil:'networkidle0'});
+   await Promise.all([p.waitForNavigation({waitUntil:'load'}).catch(()=>{}),p.evaluate(()=>{[...document.querySelectorAll('a')].find(a=>a.textContent==='Open in SysDraw').click()})]);await sleep(1200);
+   const d=await landed();console.log('INFO '+tag+label+' landed on '+JSON.stringify(d));
+   const want=track==='frontend'?'Learn Frontend System Design':'Learn Backend System Design';
+   t(d.app&&d.url==='/#learn='+track,tag+label+': lands on /#learn='+track+' ('+d.url+')');
+   t(d.land&&d.modal&&d.title.includes(want)&&d.track===track,tag+label+': study guide open for the '+track+' track (landing '+d.land+', modal '+d.modal+', "'+d.title+'", track '+d.track+')');
+   t(errs.length===e0,tag+label+': 0 console/page errors'+(errs.length>e0?' ('+errs.slice(e0).join(' | ')+')':''))};
+  await follow('/learn/caching/','backend','"Open in SysDraw" from /learn/caching/');
+  await follow('/learn/fsd-07-01/','frontend','"Open in SysDraw" from /learn/fsd-07-01/');
+  if(w===1440){
+   // a returning user whose stored ui.view is 'app' (plain / goes straight to the canvas) still gets the study guide
+   await p.goto(BASE+'/?app=1',{waitUntil:'load'});await sleep(800);
+   const v=await A.ev(()=>STORE.get('ui.view'));await p.goto(BASE+'/',{waitUntil:'load'});await sleep(800);
+   const plain=await landed();t(v==='app'&&!plain.land,tag+'returning user setup: ui.view='+v+', plain / shows the canvas (landing '+plain.land+')');
+   await follow('/learn/caching/story/','backend','returning user (ui.view app): "Open in SysDraw" from /learn/caching/story/');
+   await p.goto(BASE+'/?app=1',{waitUntil:'load'});await sleep(800);
+   await follow('/learn/fsd-07-01/story/','frontend','returning user (ui.view app): "Open in SysDraw" from /learn/fsd-07-01/story/');
+   // "Practise on the canvas" still goes straight to the canvas
+   await p.goto(BASE+'/learn/caching/',{waitUntil:'networkidle0'});
+   await Promise.all([p.waitForNavigation({waitUntil:'load'}).catch(()=>{}),p.evaluate(()=>{[...document.querySelectorAll('a')].find(a=>a.textContent==='Practise on the canvas').click()})]);await sleep(1000);
+   const pr=await landed();t(pr.url==='/?app=1'&&!pr.land&&!pr.modal,tag+'"Practise on the canvas" opens the canvas ('+pr.url+', landing '+pr.land+')');
+  }
+  if(w===375){
+   await p.goto(BASE+'/learn/',{waitUntil:'networkidle0'});
+   const c=await A.ev(()=>[...document.querySelectorAll('.track h2 .count')].map(e=>{const rg=document.createRange();rg.selectNodeContents(e);const tops=new Set([...rg.getClientRects()].map(r=>Math.round(r.top)));
+    return{text:e.textContent,lines:tops.size,ws:getComputedStyle(e).whiteSpace,over:e.getBoundingClientRect().right>innerWidth}}));
+   t(c.length===2&&c.every(x=>x.lines===1&&!x.over),tag+'index track counts stay on one line ('+c.map(x=>x.text+': '+x.lines+' line, '+x.ws).join('; ')+')');
+  }
   await b.close()}
  srv.close();})().catch(e=>{console.log('FAIL crash '+e.stack);process.exit(1)});

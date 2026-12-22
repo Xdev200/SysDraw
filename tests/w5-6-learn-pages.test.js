@@ -103,18 +103,18 @@ test('stylesheet uses css/tokens.css variables (no hex colours) and self-hosted 
     assert.ok(fs.existsSync(path.join(ROOT,path.dirname(f),up+'css/tokens.css')),f+' tokens path');
     assert.ok(fs.existsSync(path.join(ROOT,path.dirname(f),up+'learn/learn.css')),f+' learn.css path')}
 });
-test('breadcrumb to /learn/ and /, "Open in SysDraw" to /?app=1#learn=<track>, "Practise on the canvas" to /?app=1',()=>{
+test('breadcrumb to /learn/ and /, "Open in SysDraw" to /#learn=<track>, "Practise on the canvas" to /?app=1',()=>{
   assert.match(rd('js/landing.js'),/\^#learn=\(frontend\|backend\)\$/,'existing #learn=<track> route');
   for(const c of all){
     const s=pages.get('learn/'+c.id+'/index.html');
     assert.match(s,/<nav class="crumbs" aria-label="Breadcrumb">[\s\S]*?<a href="\/">SysDraw<\/a>[\s\S]*?<a href="\/learn\/">Learn<\/a>/,c.id+' breadcrumb');
-    assert.ok(s.includes('href="/?app=1#learn='+(c.id.startsWith('fsd-')?'frontend':'backend')+'">Open in SysDraw</a>'),c.id+' open link for '+c.track);
+    assert.ok(s.includes('href="/#learn='+(c.id.startsWith('fsd-')?'frontend':'backend')+'">Open in SysDraw</a>'),c.id+' open link for '+c.track);
     assert.ok(s.includes('href="/?app=1">Practise on the canvas</a>'),c.id+' practise link');
     assert.match(s,/<h2>When to use it<\/h2>/,c.id+' when to use');
     assert.match(s,/<h2>Trade-offs<\/h2>/,c.id+' trade-offs');
   }
   const ix=pages.get('learn/index.html');
-  assert.match(ix,/<a href="\/">SysDraw<\/a>/);assert.ok(ix.includes('href="/?app=1#learn=backend"')&&ix.includes('href="/?app=1#learn=frontend"'));
+  assert.match(ix,/<a href="\/">SysDraw<\/a>/);assert.ok(ix.includes('href="/#learn=backend"')&&ix.includes('href="/#learn=frontend"'));
 });
 test('index lists all 215 topics, grouped by track and category',()=>{
   const ix=pages.get('learn/index.html');
@@ -231,4 +231,13 @@ test('learn/ is deployed: not excluded by .vercelignore (scripts/ stays excluded
 });
 test('storage keys unchanged: PKEY profile.v1, SCHEMA_VERSION 1',()=>{
   assert.match(rd('js/game.js'),/const PKEY='profile\.v1'/);assert.match(rd('js/game.js'),/let SCHEMA_VERSION=1\b/);
+});
+test('story pages: "Open in SysDraw" goes to /#learn=<track>, never /?app=1#learn=',()=>{
+  for(const c of all.filter(c=>fs.existsSync(path.join(ROOT,'learn',c.id,'story','index.html')))){
+    const s=pages.get('learn/'+c.id+'/story/index.html');
+    assert.ok(s.includes('href="/#learn='+(c.track||(c.id.startsWith('fsd-')?'frontend':'backend'))+'">Open in SysDraw</a>'),c.id+' story open link')}
+  for(const [f,s] of pages)assert.ok(!s.includes('?app=1#learn='),f+' still links to /?app=1#learn=');
+});
+test('.count on the index keeps "65 topics" on one line (white-space:nowrap)',()=>{
+  assert.match(rd('learn/learn.css'),/\.count\{[^}]*white-space:nowrap/);
 });

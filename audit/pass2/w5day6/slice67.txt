@@ -1,0 +1,132 @@
+PASS /learn/ returns 200 (200)
+PASS /learn/ served with script-src 'self'
+PASS /learn/ is served as HTML
+PASS /learn/caching/ returns 200 (200)
+PASS /learn/caching/ served with script-src 'self'
+PASS /learn/caching/ is served as HTML
+PASS /learn/fsd-07-01/ returns 200 (200)
+PASS /learn/fsd-07-01/ served with script-src 'self'
+PASS /learn/fsd-07-01/ is served as HTML
+PASS /learn/fsd-01-12/ returns 200 (200)
+PASS /learn/fsd-01-12/ served with script-src 'self'
+PASS /learn/fsd-01-12/ is served as HTML
+PASS /learn/fsd-10-06/ returns 200 (200)
+PASS /learn/fsd-10-06/ served with script-src 'self'
+PASS /learn/fsd-10-06/ is served as HTML
+PASS 1440: /learn/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/: 0 CSP violations
+PASS 1440: /learn/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/68)
+PASS 1440: /learn/: canonical https://sysdraw-pink.vercel.app/learn/
+PASS 1440: /learn/: CTAs /#learn=backend,/#learn=frontend / /?app=1,/?app=1,/?app=1
+PASS 1440: /learn/: 0 console/page errors
+PASS 1440: /learn/: axe 0 serious/critical
+PASS 1440: /learn/: axe color-contrast 0
+PASS 1440: /learn/caching/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/caching/: 0 CSP violations
+PASS 1440: /learn/caching/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/caching/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/68)
+PASS 1440: /learn/caching/: canonical https://sysdraw-pink.vercel.app/learn/caching/
+PASS 1440: /learn/caching/: CTAs /#learn=backend / /?app=1,/?app=1
+PASS 1440: /learn/caching/: 0 console/page errors
+PASS 1440: /learn/caching/: axe 0 serious/critical
+PASS 1440: /learn/caching/: axe color-contrast 0
+PASS 1440: /learn/fsd-07-01/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/fsd-07-01/: 0 CSP violations
+PASS 1440: /learn/fsd-07-01/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/fsd-07-01/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/68)
+PASS 1440: /learn/fsd-07-01/: canonical https://sysdraw-pink.vercel.app/learn/fsd-07-01/
+PASS 1440: /learn/fsd-07-01/: CTAs /#learn=frontend / /?app=1,/?app=1
+PASS 1440: /learn/fsd-07-01/: 0 console/page errors
+PASS 1440: /learn/fsd-07-01/: axe 0 serious/critical
+PASS 1440: /learn/fsd-07-01/: axe color-contrast 0
+PASS 1440: /learn/fsd-01-12/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/fsd-01-12/: 0 CSP violations
+PASS 1440: /learn/fsd-01-12/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/fsd-01-12/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/68)
+PASS 1440: /learn/fsd-01-12/: canonical https://sysdraw-pink.vercel.app/learn/fsd-01-12/
+PASS 1440: /learn/fsd-01-12/: CTAs /#learn=frontend / /?app=1,/?app=1
+PASS 1440: /learn/fsd-01-12/: 0 console/page errors
+PASS 1440: /learn/fsd-01-12/: axe 0 serious/critical
+PASS 1440: /learn/fsd-01-12/: axe color-contrast 0
+PASS 1440: /learn/fsd-10-06/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/fsd-10-06/: 0 CSP violations
+PASS 1440: /learn/fsd-10-06/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/fsd-10-06/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/68)
+PASS 1440: /learn/fsd-10-06/: canonical https://sysdraw-pink.vercel.app/learn/fsd-10-06/
+PASS 1440: /learn/fsd-10-06/: CTAs /#learn=frontend / /?app=1,/?app=1
+PASS 1440: /learn/fsd-10-06/: 0 console/page errors
+PASS 1440: /learn/fsd-10-06/: axe 0 serious/critical
+PASS 1440: /learn/fsd-10-06/: axe color-contrast 0
+INFO 1440: "Open in SysDraw" from /learn/caching/ landed on {"url":"/#learn=backend","app":true,"land":true,"modal":true,"title":"Learn Backend System Design","track":"backend","view":null}
+PASS 1440: "Open in SysDraw" from /learn/caching/: lands on /#learn=backend (/#learn=backend)
+PASS 1440: "Open in SysDraw" from /learn/caching/: study guide open for the backend track (landing true, modal true, "Learn Backend System Design", track backend)
+PASS 1440: "Open in SysDraw" from /learn/caching/: 0 console/page errors
+INFO 1440: "Open in SysDraw" from /learn/fsd-07-01/ landed on {"url":"/#learn=frontend","app":true,"land":true,"modal":true,"title":"Learn Frontend System Design","track":"frontend","view":null}
+PASS 1440: "Open in SysDraw" from /learn/fsd-07-01/: lands on /#learn=frontend (/#learn=frontend)
+PASS 1440: "Open in SysDraw" from /learn/fsd-07-01/: study guide open for the frontend track (landing true, modal true, "Learn Frontend System Design", track frontend)
+PASS 1440: "Open in SysDraw" from /learn/fsd-07-01/: 0 console/page errors
+PASS 1440: returning user setup: ui.view=app, plain / shows the canvas (landing false)
+INFO 1440: returning user (ui.view app): "Open in SysDraw" from /learn/caching/story/ landed on {"url":"/#learn=backend","app":true,"land":true,"modal":true,"title":"Learn Backend System Design","track":"backend","view":"app"}
+PASS 1440: returning user (ui.view app): "Open in SysDraw" from /learn/caching/story/: lands on /#learn=backend (/#learn=backend)
+PASS 1440: returning user (ui.view app): "Open in SysDraw" from /learn/caching/story/: study guide open for the backend track (landing true, modal true, "Learn Backend System Design", track backend)
+PASS 1440: returning user (ui.view app): "Open in SysDraw" from /learn/caching/story/: 0 console/page errors
+INFO 1440: returning user (ui.view app): "Open in SysDraw" from /learn/fsd-07-01/story/ landed on {"url":"/#learn=frontend","app":true,"land":true,"modal":true,"title":"Learn Frontend System Design","track":"frontend","view":"app"}
+PASS 1440: returning user (ui.view app): "Open in SysDraw" from /learn/fsd-07-01/story/: lands on /#learn=frontend (/#learn=frontend)
+PASS 1440: returning user (ui.view app): "Open in SysDraw" from /learn/fsd-07-01/story/: study guide open for the frontend track (landing true, modal true, "Learn Frontend System Design", track frontend)
+PASS 1440: returning user (ui.view app): "Open in SysDraw" from /learn/fsd-07-01/story/: 0 console/page errors
+PASS 1440: "Practise on the canvas" opens the canvas (/?app=1, landing false)
+PASS 375: /learn/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/: 0 CSP violations
+PASS 375: /learn/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/68)
+PASS 375: /learn/: canonical https://sysdraw-pink.vercel.app/learn/
+PASS 375: /learn/: CTAs /#learn=backend,/#learn=frontend / /?app=1,/?app=1,/?app=1
+PASS 375: /learn/: 0 console/page errors
+PASS 375: /learn/: axe 0 serious/critical
+PASS 375: /learn/: axe color-contrast 0
+PASS 375: /learn/caching/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/caching/: 0 CSP violations
+PASS 375: /learn/caching/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/caching/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/68)
+PASS 375: /learn/caching/: canonical https://sysdraw-pink.vercel.app/learn/caching/
+PASS 375: /learn/caching/: CTAs /#learn=backend / /?app=1,/?app=1
+PASS 375: /learn/caching/: 0 console/page errors
+PASS 375: /learn/caching/: axe 0 serious/critical
+PASS 375: /learn/caching/: axe color-contrast 0
+PASS 375: /learn/fsd-07-01/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/fsd-07-01/: 0 CSP violations
+PASS 375: /learn/fsd-07-01/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/fsd-07-01/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/68)
+PASS 375: /learn/fsd-07-01/: canonical https://sysdraw-pink.vercel.app/learn/fsd-07-01/
+PASS 375: /learn/fsd-07-01/: CTAs /#learn=frontend / /?app=1,/?app=1
+PASS 375: /learn/fsd-07-01/: 0 console/page errors
+PASS 375: /learn/fsd-07-01/: axe 0 serious/critical
+PASS 375: /learn/fsd-07-01/: axe color-contrast 0
+PASS 375: /learn/fsd-01-12/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/fsd-01-12/: 0 CSP violations
+PASS 375: /learn/fsd-01-12/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/fsd-01-12/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/68)
+PASS 375: /learn/fsd-01-12/: canonical https://sysdraw-pink.vercel.app/learn/fsd-01-12/
+PASS 375: /learn/fsd-01-12/: CTAs /#learn=frontend / /?app=1,/?app=1
+PASS 375: /learn/fsd-01-12/: 0 console/page errors
+PASS 375: /learn/fsd-01-12/: axe 0 serious/critical
+PASS 375: /learn/fsd-01-12/: axe color-contrast 0
+PASS 375: /learn/fsd-10-06/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/fsd-10-06/: 0 CSP violations
+PASS 375: /learn/fsd-10-06/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/fsd-10-06/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/68)
+PASS 375: /learn/fsd-10-06/: canonical https://sysdraw-pink.vercel.app/learn/fsd-10-06/
+PASS 375: /learn/fsd-10-06/: CTAs /#learn=frontend / /?app=1,/?app=1
+PASS 375: /learn/fsd-10-06/: 0 console/page errors
+PASS 375: /learn/fsd-10-06/: axe 0 serious/critical
+PASS 375: /learn/fsd-10-06/: axe color-contrast 0
+INFO 375: "Open in SysDraw" from /learn/caching/ landed on {"url":"/#learn=backend","app":true,"land":true,"modal":true,"title":"Learn Backend System Design","track":"backend","view":null}
+PASS 375: "Open in SysDraw" from /learn/caching/: lands on /#learn=backend (/#learn=backend)
+PASS 375: "Open in SysDraw" from /learn/caching/: study guide open for the backend track (landing true, modal true, "Learn Backend System Design", track backend)
+PASS 375: "Open in SysDraw" from /learn/caching/: 0 console/page errors
+INFO 375: "Open in SysDraw" from /learn/fsd-07-01/ landed on {"url":"/#learn=frontend","app":true,"land":true,"modal":true,"title":"Learn Frontend System Design","track":"frontend","view":null}
+PASS 375: "Open in SysDraw" from /learn/fsd-07-01/: lands on /#learn=frontend (/#learn=frontend)
+PASS 375: "Open in SysDraw" from /learn/fsd-07-01/: study guide open for the frontend track (landing true, modal true, "Learn Frontend System Design", track frontend)
+PASS 375: "Open in SysDraw" from /learn/fsd-07-01/: 0 console/page errors
+PASS 375: index track counts stay on one line (65 topics: 1 line, nowrap; 150 topics: 1 line, nowrap)

@@ -38,7 +38,7 @@ ul.related li a{display:inline-block;padding:var(--s-1) var(--s-3);background:va
 .tracks{display:flex;flex-wrap:wrap;gap:var(--s-3);margin:var(--s-4) 0}
 .tracks a{font-weight:700}
 .track{margin-top:var(--s-6)}
-.count{font:600 var(--fs-sm)/1 var(--font-body);color:var(--text-mut);margin-left:var(--s-2)}
+.count{font:600 var(--fs-sm)/1 var(--font-body);color:var(--text-mut);margin-left:var(--s-2);white-space:nowrap}
 .cat{margin:var(--s-4) 0;background:var(--surface-raised);border:var(--bw) solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);padding:var(--s-3) var(--s-5) var(--s-4)}
 .cat h3{margin-top:var(--s-2)}
 ul.topics{list-style:none;margin:0;padding:0}

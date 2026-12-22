@@ -185,7 +185,7 @@ function head({title,desc,url,depth}){
 function topbar(){return '<a class="skip" href="#main">Skip to content</a>\n<header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a></nav></header>\n'}
 function crumbs(items){return '<nav class="crumbs" aria-label="Breadcrumb"><ol>'+items.map((it,i)=>i===items.length-1?'<li aria-current="page">'+esc(it[0])+'</li>':'<li><a href="'+it[1]+'">'+esc(it[0])+'</a></li>').join('')+'</ol></nav>\n'}
 function footer(){return '<footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>\n</body></html>\n'}
-function ctas(track){return '<p class="cta"><a class="btn pri" href="/?app=1#learn='+track+'">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>\n'}
+function ctas(track){return '<p class="cta"><a class="btn pri" href="/#learn='+track+'">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>\n'}
 
 // ---------- concept page ----------
 function tradeoffList(items){
@@ -267,7 +267,7 @@ function renderStory(s,c,ctx){
     b+='<section class="teaser"><h2>Agla episode</h2><p>'+inline(s.teaser.text)+'</p><p><a href="'+(hasStory?storyUrl(nx):conceptUrl(nx))+'">'+(hasStory?'Agli kahani: ':'Agla topic: ')+esc(displayTitle(nc))+' →</a></p></section>\n';
   }
   b+='</article>\n';
-  b+='<p class="cta"><a class="btn" href="'+conceptUrl(c.id)+'">← '+esc(title)+': concept page</a> <a class="btn pri" href="/?app=1#learn='+c.track+'">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>\n';
+  b+='<p class="cta"><a class="btn" href="'+conceptUrl(c.id)+'">← '+esc(title)+': concept page</a> <a class="btn pri" href="/#learn='+c.track+'">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>\n';
   b+='</main>\n'+footer();
   return {path:storyFile(c.id),html:b};
 }
@@ -375,7 +375,7 @@ const CSS='/* '+MARK+'. Do not edit by hand. Static /learn/ pages; colours, type
 '.tracks{display:flex;flex-wrap:wrap;gap:var(--s-3);margin:var(--s-4) 0}\n'+
 '.tracks a{font-weight:700}\n'+
 '.track{margin-top:var(--s-6)}\n'+
-'.count{font:600 var(--fs-sm)/1 var(--font-body);color:var(--text-mut);margin-left:var(--s-2)}\n'+
+'.count{font:600 var(--fs-sm)/1 var(--font-body);color:var(--text-mut);margin-left:var(--s-2);white-space:nowrap}\n'+
 '.cat{margin:var(--s-4) 0;background:var(--surface-raised);border:var(--bw) solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);padding:var(--s-3) var(--s-5) var(--s-4)}\n'+
 '.cat h3{margin-top:var(--s-2)}\n'+
 'ul.topics{list-style:none;margin:0;padding:0}\n'+
