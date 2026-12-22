@@ -1,0 +1,109 @@
+PASS /learn/ returns 200 (200)
+PASS /learn/ served with script-src 'self'
+PASS /learn/ is served as HTML
+PASS /learn/caching/ returns 200 (200)
+PASS /learn/caching/ served with script-src 'self'
+PASS /learn/caching/ is served as HTML
+PASS /learn/fsd-07-01/ returns 200 (200)
+PASS /learn/fsd-07-01/ served with script-src 'self'
+PASS /learn/fsd-07-01/ is served as HTML
+PASS /learn/fsd-01-12/ returns 200 (200)
+PASS /learn/fsd-01-12/ served with script-src 'self'
+PASS /learn/fsd-01-12/ is served as HTML
+PASS /learn/fsd-10-06/ returns 200 (200)
+PASS /learn/fsd-10-06/ served with script-src 'self'
+PASS /learn/fsd-10-06/ is served as HTML
+PASS 1440: /learn/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/: 0 CSP violations
+PASS 1440: /learn/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/51)
+PASS 1440: /learn/: canonical https://sysdraw-pink.vercel.app/learn/
+PASS 1440: /learn/: CTAs /?app=1#learn=backend,/?app=1#learn=frontend / /?app=1,/?app=1,/?app=1
+PASS 1440: /learn/: 0 console/page errors
+PASS 1440: /learn/: axe 0 serious/critical
+PASS 1440: /learn/: axe color-contrast 0
+PASS 1440: /learn/caching/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/caching/: 0 CSP violations
+PASS 1440: /learn/caching/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/caching/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/51)
+PASS 1440: /learn/caching/: canonical https://sysdraw-pink.vercel.app/learn/caching/
+PASS 1440: /learn/caching/: CTAs /?app=1#learn=backend / /?app=1,/?app=1
+PASS 1440: /learn/caching/: 0 console/page errors
+PASS 1440: /learn/caching/: axe 0 serious/critical
+PASS 1440: /learn/caching/: axe color-contrast 0
+PASS 1440: /learn/fsd-07-01/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/fsd-07-01/: 0 CSP violations
+PASS 1440: /learn/fsd-07-01/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/fsd-07-01/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/51)
+PASS 1440: /learn/fsd-07-01/: canonical https://sysdraw-pink.vercel.app/learn/fsd-07-01/
+PASS 1440: /learn/fsd-07-01/: CTAs /?app=1#learn=frontend / /?app=1,/?app=1
+PASS 1440: /learn/fsd-07-01/: 0 console/page errors
+PASS 1440: /learn/fsd-07-01/: axe 0 serious/critical
+PASS 1440: /learn/fsd-07-01/: axe color-contrast 0
+PASS 1440: /learn/fsd-01-12/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/fsd-01-12/: 0 CSP violations
+PASS 1440: /learn/fsd-01-12/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/fsd-01-12/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/51)
+PASS 1440: /learn/fsd-01-12/: canonical https://sysdraw-pink.vercel.app/learn/fsd-01-12/
+PASS 1440: /learn/fsd-01-12/: CTAs /?app=1#learn=frontend / /?app=1,/?app=1
+PASS 1440: /learn/fsd-01-12/: 0 console/page errors
+PASS 1440: /learn/fsd-01-12/: axe 0 serious/critical
+PASS 1440: /learn/fsd-01-12/: axe color-contrast 0
+PASS 1440: /learn/fsd-10-06/: no scripts, no inline handlers (0, 0)
+PASS 1440: /learn/fsd-10-06/: 0 CSP violations
+PASS 1440: /learn/fsd-10-06/: no horizontal overflow (scrollWidth 1440)
+PASS 1440: /learn/fsd-10-06/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/51)
+PASS 1440: /learn/fsd-10-06/: canonical https://sysdraw-pink.vercel.app/learn/fsd-10-06/
+PASS 1440: /learn/fsd-10-06/: CTAs /?app=1#learn=frontend / /?app=1,/?app=1
+PASS 1440: /learn/fsd-10-06/: 0 console/page errors
+PASS 1440: /learn/fsd-10-06/: axe 0 serious/critical
+PASS 1440: /learn/fsd-10-06/: axe color-contrast 0
+INFO 1440: Open in SysDraw landed on {"url":"/?app=1#learn=frontend","app":true,"land":false,"modal":false,"track":"backend","learn":false}
+PASS 1440: "Open in SysDraw" opens the app (/?app=1#learn=frontend)
+PASS 375: /learn/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/: 0 CSP violations
+PASS 375: /learn/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/51)
+PASS 375: /learn/: canonical https://sysdraw-pink.vercel.app/learn/
+PASS 375: /learn/: CTAs /?app=1#learn=backend,/?app=1#learn=frontend / /?app=1,/?app=1,/?app=1
+PASS 375: /learn/: 0 console/page errors
+PASS 375: /learn/: axe 0 serious/critical
+PASS 375: /learn/: axe color-contrast 0
+PASS 375: /learn/caching/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/caching/: 0 CSP violations
+PASS 375: /learn/caching/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/caching/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/51)
+PASS 375: /learn/caching/: canonical https://sysdraw-pink.vercel.app/learn/caching/
+PASS 375: /learn/caching/: CTAs /?app=1#learn=backend / /?app=1,/?app=1
+PASS 375: /learn/caching/: 0 console/page errors
+PASS 375: /learn/caching/: axe 0 serious/critical
+PASS 375: /learn/caching/: axe color-contrast 0
+PASS 375: /learn/fsd-07-01/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/fsd-07-01/: 0 CSP violations
+PASS 375: /learn/fsd-07-01/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/fsd-07-01/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/51)
+PASS 375: /learn/fsd-07-01/: canonical https://sysdraw-pink.vercel.app/learn/fsd-07-01/
+PASS 375: /learn/fsd-07-01/: CTAs /?app=1#learn=frontend / /?app=1,/?app=1
+PASS 375: /learn/fsd-07-01/: 0 console/page errors
+PASS 375: /learn/fsd-07-01/: axe 0 serious/critical
+PASS 375: /learn/fsd-07-01/: axe color-contrast 0
+PASS 375: /learn/fsd-01-12/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/fsd-01-12/: 0 CSP violations
+PASS 375: /learn/fsd-01-12/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/fsd-01-12/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/51)
+PASS 375: /learn/fsd-01-12/: canonical https://sysdraw-pink.vercel.app/learn/fsd-01-12/
+PASS 375: /learn/fsd-01-12/: CTAs /?app=1#learn=frontend / /?app=1,/?app=1
+PASS 375: /learn/fsd-01-12/: 0 console/page errors
+PASS 375: /learn/fsd-01-12/: axe 0 serious/critical
+PASS 375: /learn/fsd-01-12/: axe color-contrast 0
+PASS 375: /learn/fsd-10-06/: no scripts, no inline handlers (0, 0)
+PASS 375: /learn/fsd-10-06/: 0 CSP violations
+PASS 375: /learn/fsd-10-06/: no horizontal overflow (scrollWidth 375)
+PASS 375: /learn/fsd-10-06/: styled from tokens (bg rgb(244, 236, 216), h1 "Bricolage Grotesque", sheets 10/51)
+PASS 375: /learn/fsd-10-06/: canonical https://sysdraw-pink.vercel.app/learn/fsd-10-06/
+PASS 375: /learn/fsd-10-06/: CTAs /?app=1#learn=frontend / /?app=1,/?app=1
+PASS 375: /learn/fsd-10-06/: 0 console/page errors
+PASS 375: /learn/fsd-10-06/: axe 0 serious/critical
+PASS 375: /learn/fsd-10-06/: axe color-contrast 0
+INFO 375: Open in SysDraw landed on {"url":"/?app=1#learn=frontend","app":true,"land":false,"modal":false,"track":"backend","learn":false}
+PASS 375: "Open in SysDraw" opens the app (/?app=1#learn=frontend)

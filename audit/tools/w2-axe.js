@@ -46,7 +46,7 @@ const ALL={...SCREENS,...EXTRA};module.exports={ALL,EXTRA,WIDTHS};
 if(require.main===module)(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});const rows={};let total=0,inc=0,lowTotal=0;const lines=[];
 for(const [name,fn] of Object.entries(ALL))for(const [w,h] of WIDTHS){const key=`${name}-${w}`;
  const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce'});const p=await ctx.newPage();
- try{await fn(p);await sl(1000);if(process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await p.screenshot({path:path.join(process.env.SHOTS,key+'.png')})}await p.addScriptTag({content:axeSrc});
+ try{await fn(p);await sl(1000);if(process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await p.screenshot({path:path.join(process.env.SHOTS,key+'.png')})}await p.evaluate(axeSrc);
   const r=await p.evaluate(async()=>{const res=await axe.run(document,{runOnly:{type:'rule',values:['color-contrast']},resultTypes:['violations','incomplete']});
    const f=n=>{const d=(n.any[0]||{}).data||{};return{target:n.target.join(' '),fg:d.fgColor,bg:d.bgColor,ratio:d.contrastRatio,size:d.fontSize,weight:d.fontWeight,html:n.html.slice(0,110)}};
    return{v:(res.violations[0]?res.violations[0].nodes:[]).map(f),inc:(res.incomplete[0]?res.incomplete[0].nodes:[]).map(f)}});

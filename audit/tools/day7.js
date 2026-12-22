@@ -11,7 +11,7 @@ const ready=p=>p.waitForFunction(()=>typeof SysDraw=='object');
 const VP={'1440':[1440,900],'768':[768,1024],'375':[375,812]};
 async function ctx(b,w=1440,h=900,o={}){return b.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,...o})}
 async function app(p,url=BASE){await p.goto(url+'?app=1');await ready(p);await p.evaluate(()=>localStorage.clear());await p.goto(url+'?app=1');await ready(p);await sl(500);await p.evaluate(()=>{if(typeof Onboarding!='undefined'&&Onboarding.active)Onboarding.finish(true);document.body.classList.add('nofx')});await sl(200)}
-async function axe(p){await p.addScriptTag({content:axeSrc});return p.evaluate(async()=>(await axe.run(document,{resultTypes:['violations']})).violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})))}
+async function axe(p){await p.evaluate(axeSrc);return p.evaluate(async()=>(await axe.run(document,{resultTypes:['violations']})).violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})))}
 const shot=async(p,name)=>p.screenshot({path:path.join(OUT,`${LABEL}-${name}.png`)});
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});const errs=[];
 // ---- selftest + axe on all screens (1440) ----
