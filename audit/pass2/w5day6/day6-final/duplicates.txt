@@ -1,0 +1,16 @@
+fsd-01-12 -> fsd-07-10 back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-01-12/
+fsd-05-01 -> rest-vs-graphql back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-05-01/
+fsd-05-10 -> retries-exponential-backoff back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-05-10/
+fsd-05-13 -> websockets back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-05-13/
+fsd-05-14 -> long-polling-vs-sse back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-05-14/
+fsd-05-15 -> fsd-04-10 back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-05-15/
+fsd-06-07 -> authentication-authorization back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-06-07/
+fsd-06-13 -> http-https back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-06-13/
+fsd-08-01 -> dns back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-08-01/
+fsd-08-05 -> cdn back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-08-05/
+fsd-08-07 -> reverse-proxy back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-08-07/
+fsd-08-08 -> load-balancer back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-08-08/
+fsd-08-13 -> fsd-07-14 back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-08-13/
+fsd-08-14 -> websockets back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-08-14/
+fsd-09-14 -> observability back=true dupStory=false canonStory=true canonIsDup=false index=true https://sysdraw-pink.vercel.app/learn/fsd-09-14/
+dups 15 bad 0

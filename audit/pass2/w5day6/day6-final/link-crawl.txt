@@ -1,0 +1,528 @@
+pages 416 sitemap 417
+pages not in sitemap 0 []
+sitemap urls not pages []
+targets 844 status {"200":424}
+bad []
+HASH /learn/#main [ '/learn/' ] 1
+HASH /learn/#backend [ '/learn/' ] 1
+HASH /learn/#frontend [ '/learn/' ] 1
+HASH /#learn=backend [ '/learn/', '/learn/acid-vs-base/', '/learn/acid-vs-base/story/' ] 131
+HASH /#learn=frontend [ '/learn/', '/learn/fsd-01-01/', '/learn/fsd-01-01/story/' ] 286
+HASH /learn/acid-vs-base/#main [ '/learn/acid-vs-base/' ] 1
+HASH /learn/acid-vs-base/story/#main [ '/learn/acid-vs-base/story/' ] 1
+HASH /learn/api-gateway/#main [ '/learn/api-gateway/' ] 1
+HASH /learn/api-gateway/story/#main [ '/learn/api-gateway/story/' ] 1
+HASH /learn/authentication-authorization/#main [ '/learn/authentication-authorization/' ] 1
+HASH /learn/authentication-authorization/story/#main [ '/learn/authentication-authorization/story/' ] 1
+HASH /learn/auto-scaling/#main [ '/learn/auto-scaling/' ] 1
+HASH /learn/auto-scaling/story/#main [ '/learn/auto-scaling/story/' ] 1
+HASH /learn/availability/#main [ '/learn/availability/' ] 1
+HASH /learn/availability/story/#main [ '/learn/availability/story/' ] 1
+HASH /learn/backpressure/#main [ '/learn/backpressure/' ] 1
+HASH /learn/backpressure/story/#main [ '/learn/backpressure/story/' ] 1
+HASH /learn/batch-vs-stream-processing/#main [ '/learn/batch-vs-stream-processing/' ] 1
+HASH /learn/batch-vs-stream-processing/story/#main [ '/learn/batch-vs-stream-processing/story/' ] 1
+HASH /learn/blob-storage/#main [ '/learn/blob-storage/' ] 1
+HASH /learn/blob-storage/story/#main [ '/learn/blob-storage/story/' ] 1
+HASH /learn/bloom-filter/#main [ '/learn/bloom-filter/' ] 1
+HASH /learn/bloom-filter/story/#main [ '/learn/bloom-filter/story/' ] 1
+HASH /learn/bulkhead/#main [ '/learn/bulkhead/' ] 1
+HASH /learn/bulkhead/story/#main [ '/learn/bulkhead/story/' ] 1
+HASH /learn/caching/#main [ '/learn/caching/' ] 1
+HASH /learn/caching/story/#main [ '/learn/caching/story/' ] 1
+HASH /learn/cap-theorem/#main [ '/learn/cap-theorem/' ] 1
+HASH /learn/cap-theorem/story/#main [ '/learn/cap-theorem/story/' ] 1
+HASH /learn/cdn/#main [ '/learn/cdn/' ] 1
+HASH /learn/cdn/story/#main [ '/learn/cdn/story/' ] 1
+HASH /learn/change-data-capture/#main [ '/learn/change-data-capture/' ] 1
+HASH /learn/change-data-capture/story/#main [ '/learn/change-data-capture/story/' ] 1
+HASH /learn/circuit-breaker/#main [ '/learn/circuit-breaker/' ] 1
+HASH /learn/circuit-breaker/story/#main [ '/learn/circuit-breaker/story/' ] 1
+HASH /learn/client-server-model/#main [ '/learn/client-server-model/' ] 1
+HASH /learn/client-server-model/story/#main [ '/learn/client-server-model/story/' ] 1
+HASH /learn/connection-pooling/#main [ '/learn/connection-pooling/' ] 1
+HASH /learn/connection-pooling/story/#main [ '/learn/connection-pooling/story/' ] 1
+HASH /learn/consensus/#main [ '/learn/consensus/' ] 1
+HASH /learn/consensus/story/#main [ '/learn/consensus/story/' ] 1
+HASH /learn/consistent-hashing/#main [ '/learn/consistent-hashing/' ] 1
+HASH /learn/consistent-hashing/story/#main [ '/learn/consistent-hashing/story/' ] 1
+HASH /learn/cqrs/#main [ '/learn/cqrs/' ] 1
+HASH /learn/cqrs/story/#main [ '/learn/cqrs/story/' ] 1
+HASH /learn/database-indexing/#main [ '/learn/database-indexing/' ] 1
+HASH /learn/database-indexing/story/#main [ '/learn/database-indexing/story/' ] 1
+HASH /learn/denormalization/#main [ '/learn/denormalization/' ] 1
+HASH /learn/denormalization/story/#main [ '/learn/denormalization/story/' ] 1
+HASH /learn/distributed-tracing/#main [ '/learn/distributed-tracing/' ] 1
+HASH /learn/distributed-tracing/story/#main [ '/learn/distributed-tracing/story/' ] 1
+HASH /learn/dns/#main [ '/learn/dns/' ] 1
+HASH /learn/dns/story/#main [ '/learn/dns/story/' ] 1
+HASH /learn/event-driven-architecture/#main [ '/learn/event-driven-architecture/' ] 1
+HASH /learn/event-driven-architecture/story/#main [ '/learn/event-driven-architecture/story/' ] 1
+HASH /learn/event-sourcing/#main [ '/learn/event-sourcing/' ] 1
+HASH /learn/event-sourcing/story/#main [ '/learn/event-sourcing/story/' ] 1
+HASH /learn/eventual-consistency/#main [ '/learn/eventual-consistency/' ] 1
+HASH /learn/eventual-consistency/story/#main [ '/learn/eventual-consistency/story/' ] 1
+HASH /learn/fsd-01-01/#main [ '/learn/fsd-01-01/' ] 1
+HASH /learn/fsd-01-01/story/#main [ '/learn/fsd-01-01/story/' ] 1
+HASH /learn/fsd-01-02/#main [ '/learn/fsd-01-02/' ] 1
+HASH /learn/fsd-01-02/story/#main [ '/learn/fsd-01-02/story/' ] 1
+HASH /learn/fsd-01-03/#main [ '/learn/fsd-01-03/' ] 1
+HASH /learn/fsd-01-03/story/#main [ '/learn/fsd-01-03/story/' ] 1
+HASH /learn/fsd-01-04/#main [ '/learn/fsd-01-04/' ] 1
+HASH /learn/fsd-01-04/story/#main [ '/learn/fsd-01-04/story/' ] 1
+HASH /learn/fsd-01-05/#main [ '/learn/fsd-01-05/' ] 1
+HASH /learn/fsd-01-05/story/#main [ '/learn/fsd-01-05/story/' ] 1
+HASH /learn/fsd-01-06/#main [ '/learn/fsd-01-06/' ] 1
+HASH /learn/fsd-01-06/story/#main [ '/learn/fsd-01-06/story/' ] 1
+HASH /learn/fsd-01-07/#main [ '/learn/fsd-01-07/' ] 1
+HASH /learn/fsd-01-07/story/#main [ '/learn/fsd-01-07/story/' ] 1
+HASH /learn/fsd-01-08/#main [ '/learn/fsd-01-08/' ] 1
+HASH /learn/fsd-01-08/story/#main [ '/learn/fsd-01-08/story/' ] 1
+HASH /learn/fsd-01-09/#main [ '/learn/fsd-01-09/' ] 1
+HASH /learn/fsd-01-09/story/#main [ '/learn/fsd-01-09/story/' ] 1
+HASH /learn/fsd-01-10/#main [ '/learn/fsd-01-10/' ] 1
+HASH /learn/fsd-01-10/story/#main [ '/learn/fsd-01-10/story/' ] 1
+HASH /learn/fsd-01-11/#main [ '/learn/fsd-01-11/' ] 1
+HASH /learn/fsd-01-11/story/#main [ '/learn/fsd-01-11/story/' ] 1
+HASH /learn/fsd-01-12/#main [ '/learn/fsd-01-12/' ] 1
+HASH /learn/fsd-01-13/#main [ '/learn/fsd-01-13/' ] 1
+HASH /learn/fsd-01-13/story/#main [ '/learn/fsd-01-13/story/' ] 1
+HASH /learn/fsd-01-14/#main [ '/learn/fsd-01-14/' ] 1
+HASH /learn/fsd-01-14/story/#main [ '/learn/fsd-01-14/story/' ] 1
+HASH /learn/fsd-01-15/#main [ '/learn/fsd-01-15/' ] 1
+HASH /learn/fsd-01-15/story/#main [ '/learn/fsd-01-15/story/' ] 1
+HASH /learn/fsd-02-01/#main [ '/learn/fsd-02-01/' ] 1
+HASH /learn/fsd-02-01/story/#main [ '/learn/fsd-02-01/story/' ] 1
+HASH /learn/fsd-02-02/#main [ '/learn/fsd-02-02/' ] 1
+HASH /learn/fsd-02-02/story/#main [ '/learn/fsd-02-02/story/' ] 1
+HASH /learn/fsd-02-03/#main [ '/learn/fsd-02-03/' ] 1
+HASH /learn/fsd-02-03/story/#main [ '/learn/fsd-02-03/story/' ] 1
+HASH /learn/fsd-02-04/#main [ '/learn/fsd-02-04/' ] 1
+HASH /learn/fsd-02-04/story/#main [ '/learn/fsd-02-04/story/' ] 1
+HASH /learn/fsd-02-05/#main [ '/learn/fsd-02-05/' ] 1
+HASH /learn/fsd-02-05/story/#main [ '/learn/fsd-02-05/story/' ] 1
+HASH /learn/fsd-02-06/#main [ '/learn/fsd-02-06/' ] 1
+HASH /learn/fsd-02-06/story/#main [ '/learn/fsd-02-06/story/' ] 1
+HASH /learn/fsd-02-07/#main [ '/learn/fsd-02-07/' ] 1
+HASH /learn/fsd-02-07/story/#main [ '/learn/fsd-02-07/story/' ] 1
+HASH /learn/fsd-02-08/#main [ '/learn/fsd-02-08/' ] 1
+HASH /learn/fsd-02-08/story/#main [ '/learn/fsd-02-08/story/' ] 1
+HASH /learn/fsd-02-09/#main [ '/learn/fsd-02-09/' ] 1
+HASH /learn/fsd-02-09/story/#main [ '/learn/fsd-02-09/story/' ] 1
+HASH /learn/fsd-02-10/#main [ '/learn/fsd-02-10/' ] 1
+HASH /learn/fsd-02-10/story/#main [ '/learn/fsd-02-10/story/' ] 1
+HASH /learn/fsd-02-11/#main [ '/learn/fsd-02-11/' ] 1
+HASH /learn/fsd-02-11/story/#main [ '/learn/fsd-02-11/story/' ] 1
+HASH /learn/fsd-02-12/#main [ '/learn/fsd-02-12/' ] 1
+HASH /learn/fsd-02-12/story/#main [ '/learn/fsd-02-12/story/' ] 1
+HASH /learn/fsd-02-13/#main [ '/learn/fsd-02-13/' ] 1
+HASH /learn/fsd-02-13/story/#main [ '/learn/fsd-02-13/story/' ] 1
+HASH /learn/fsd-02-14/#main [ '/learn/fsd-02-14/' ] 1
+HASH /learn/fsd-02-14/story/#main [ '/learn/fsd-02-14/story/' ] 1
+HASH /learn/fsd-02-15/#main [ '/learn/fsd-02-15/' ] 1
+HASH /learn/fsd-02-15/story/#main [ '/learn/fsd-02-15/story/' ] 1
+HASH /learn/fsd-03-01/#main [ '/learn/fsd-03-01/' ] 1
+HASH /learn/fsd-03-01/story/#main [ '/learn/fsd-03-01/story/' ] 1
+HASH /learn/fsd-03-02/#main [ '/learn/fsd-03-02/' ] 1
+HASH /learn/fsd-03-02/story/#main [ '/learn/fsd-03-02/story/' ] 1
+HASH /learn/fsd-03-03/#main [ '/learn/fsd-03-03/' ] 1
+HASH /learn/fsd-03-03/story/#main [ '/learn/fsd-03-03/story/' ] 1
+HASH /learn/fsd-03-04/#main [ '/learn/fsd-03-04/' ] 1
+HASH /learn/fsd-03-04/story/#main [ '/learn/fsd-03-04/story/' ] 1
+HASH /learn/fsd-03-05/#main [ '/learn/fsd-03-05/' ] 1
+HASH /learn/fsd-03-05/story/#main [ '/learn/fsd-03-05/story/' ] 1
+HASH /learn/fsd-03-06/#main [ '/learn/fsd-03-06/' ] 1
+HASH /learn/fsd-03-06/story/#main [ '/learn/fsd-03-06/story/' ] 1
+HASH /learn/fsd-03-07/#main [ '/learn/fsd-03-07/' ] 1
+HASH /learn/fsd-03-07/story/#main [ '/learn/fsd-03-07/story/' ] 1
+HASH /learn/fsd-03-08/#main [ '/learn/fsd-03-08/' ] 1
+HASH /learn/fsd-03-08/story/#main [ '/learn/fsd-03-08/story/' ] 1
+HASH /learn/fsd-03-09/#main [ '/learn/fsd-03-09/' ] 1
+HASH /learn/fsd-03-09/story/#main [ '/learn/fsd-03-09/story/' ] 1
+HASH /learn/fsd-03-10/#main [ '/learn/fsd-03-10/' ] 1
+HASH /learn/fsd-03-10/story/#main [ '/learn/fsd-03-10/story/' ] 1
+HASH /learn/fsd-03-11/#main [ '/learn/fsd-03-11/' ] 1
+HASH /learn/fsd-03-11/story/#main [ '/learn/fsd-03-11/story/' ] 1
+HASH /learn/fsd-03-12/#main [ '/learn/fsd-03-12/' ] 1
+HASH /learn/fsd-03-12/story/#main [ '/learn/fsd-03-12/story/' ] 1
+HASH /learn/fsd-03-13/#main [ '/learn/fsd-03-13/' ] 1
+HASH /learn/fsd-03-13/story/#main [ '/learn/fsd-03-13/story/' ] 1
+HASH /learn/fsd-03-14/#main [ '/learn/fsd-03-14/' ] 1
+HASH /learn/fsd-03-14/story/#main [ '/learn/fsd-03-14/story/' ] 1
+HASH /learn/fsd-03-15/#main [ '/learn/fsd-03-15/' ] 1
+HASH /learn/fsd-03-15/story/#main [ '/learn/fsd-03-15/story/' ] 1
+HASH /learn/fsd-04-01/#main [ '/learn/fsd-04-01/' ] 1
+HASH /learn/fsd-04-01/story/#main [ '/learn/fsd-04-01/story/' ] 1
+HASH /learn/fsd-04-02/#main [ '/learn/fsd-04-02/' ] 1
+HASH /learn/fsd-04-02/story/#main [ '/learn/fsd-04-02/story/' ] 1
+HASH /learn/fsd-04-03/#main [ '/learn/fsd-04-03/' ] 1
+HASH /learn/fsd-04-03/story/#main [ '/learn/fsd-04-03/story/' ] 1
+HASH /learn/fsd-04-04/#main [ '/learn/fsd-04-04/' ] 1
+HASH /learn/fsd-04-04/story/#main [ '/learn/fsd-04-04/story/' ] 1
+HASH /learn/fsd-04-05/#main [ '/learn/fsd-04-05/' ] 1
+HASH /learn/fsd-04-05/story/#main [ '/learn/fsd-04-05/story/' ] 1
+HASH /learn/fsd-04-06/#main [ '/learn/fsd-04-06/' ] 1
+HASH /learn/fsd-04-06/story/#main [ '/learn/fsd-04-06/story/' ] 1
+HASH /learn/fsd-04-07/#main [ '/learn/fsd-04-07/' ] 1
+HASH /learn/fsd-04-07/story/#main [ '/learn/fsd-04-07/story/' ] 1
+HASH /learn/fsd-04-08/#main [ '/learn/fsd-04-08/' ] 1
+HASH /learn/fsd-04-08/story/#main [ '/learn/fsd-04-08/story/' ] 1
+HASH /learn/fsd-04-09/#main [ '/learn/fsd-04-09/' ] 1
+HASH /learn/fsd-04-09/story/#main [ '/learn/fsd-04-09/story/' ] 1
+HASH /learn/fsd-04-10/#main [ '/learn/fsd-04-10/' ] 1
+HASH /learn/fsd-04-10/story/#main [ '/learn/fsd-04-10/story/' ] 1
+HASH /learn/fsd-04-11/#main [ '/learn/fsd-04-11/' ] 1
+HASH /learn/fsd-04-11/story/#main [ '/learn/fsd-04-11/story/' ] 1
+HASH /learn/fsd-04-12/#main [ '/learn/fsd-04-12/' ] 1
+HASH /learn/fsd-04-12/story/#main [ '/learn/fsd-04-12/story/' ] 1
+HASH /learn/fsd-04-13/#main [ '/learn/fsd-04-13/' ] 1
+HASH /learn/fsd-04-13/story/#main [ '/learn/fsd-04-13/story/' ] 1
+HASH /learn/fsd-04-14/#main [ '/learn/fsd-04-14/' ] 1
+HASH /learn/fsd-04-14/story/#main [ '/learn/fsd-04-14/story/' ] 1
+HASH /learn/fsd-04-15/#main [ '/learn/fsd-04-15/' ] 1
+HASH /learn/fsd-04-15/story/#main [ '/learn/fsd-04-15/story/' ] 1
+HASH /learn/fsd-05-01/#main [ '/learn/fsd-05-01/' ] 1
+HASH /learn/fsd-05-02/#main [ '/learn/fsd-05-02/' ] 1
+HASH /learn/fsd-05-02/story/#main [ '/learn/fsd-05-02/story/' ] 1
+HASH /learn/fsd-05-03/#main [ '/learn/fsd-05-03/' ] 1
+HASH /learn/fsd-05-03/story/#main [ '/learn/fsd-05-03/story/' ] 1
+HASH /learn/fsd-05-04/#main [ '/learn/fsd-05-04/' ] 1
+HASH /learn/fsd-05-04/story/#main [ '/learn/fsd-05-04/story/' ] 1
+HASH /learn/fsd-05-05/#main [ '/learn/fsd-05-05/' ] 1
+HASH /learn/fsd-05-05/story/#main [ '/learn/fsd-05-05/story/' ] 1
+HASH /learn/fsd-05-06/#main [ '/learn/fsd-05-06/' ] 1
+HASH /learn/fsd-05-06/story/#main [ '/learn/fsd-05-06/story/' ] 1
+HASH /learn/fsd-05-07/#main [ '/learn/fsd-05-07/' ] 1
+HASH /learn/fsd-05-07/story/#main [ '/learn/fsd-05-07/story/' ] 1
+HASH /learn/fsd-05-08/#main [ '/learn/fsd-05-08/' ] 1
+HASH /learn/fsd-05-08/story/#main [ '/learn/fsd-05-08/story/' ] 1
+HASH /learn/fsd-05-09/#main [ '/learn/fsd-05-09/' ] 1
+HASH /learn/fsd-05-09/story/#main [ '/learn/fsd-05-09/story/' ] 1
+HASH /learn/fsd-05-10/#main [ '/learn/fsd-05-10/' ] 1
+HASH /learn/fsd-05-11/#main [ '/learn/fsd-05-11/' ] 1
+HASH /learn/fsd-05-11/story/#main [ '/learn/fsd-05-11/story/' ] 1
+HASH /learn/fsd-05-12/#main [ '/learn/fsd-05-12/' ] 1
+HASH /learn/fsd-05-12/story/#main [ '/learn/fsd-05-12/story/' ] 1
+HASH /learn/fsd-05-13/#main [ '/learn/fsd-05-13/' ] 1
+HASH /learn/fsd-05-14/#main [ '/learn/fsd-05-14/' ] 1
+HASH /learn/fsd-05-15/#main [ '/learn/fsd-05-15/' ] 1
+HASH /learn/fsd-06-01/#main [ '/learn/fsd-06-01/' ] 1
+HASH /learn/fsd-06-01/story/#main [ '/learn/fsd-06-01/story/' ] 1
+HASH /learn/fsd-06-02/#main [ '/learn/fsd-06-02/' ] 1
+HASH /learn/fsd-06-02/story/#main [ '/learn/fsd-06-02/story/' ] 1
+HASH /learn/fsd-06-03/#main [ '/learn/fsd-06-03/' ] 1
+HASH /learn/fsd-06-03/story/#main [ '/learn/fsd-06-03/story/' ] 1
+HASH /learn/fsd-06-04/#main [ '/learn/fsd-06-04/' ] 1
+HASH /learn/fsd-06-04/story/#main [ '/learn/fsd-06-04/story/' ] 1
+HASH /learn/fsd-06-05/#main [ '/learn/fsd-06-05/' ] 1
+HASH /learn/fsd-06-05/story/#main [ '/learn/fsd-06-05/story/' ] 1
+HASH /learn/fsd-06-06/#main [ '/learn/fsd-06-06/' ] 1
+HASH /learn/fsd-06-06/story/#main [ '/learn/fsd-06-06/story/' ] 1
+HASH /learn/fsd-06-07/#main [ '/learn/fsd-06-07/' ] 1
+HASH /learn/fsd-06-08/#main [ '/learn/fsd-06-08/' ] 1
+HASH /learn/fsd-06-08/story/#main [ '/learn/fsd-06-08/story/' ] 1
+HASH /learn/fsd-06-09/#main [ '/learn/fsd-06-09/' ] 1
+HASH /learn/fsd-06-09/story/#main [ '/learn/fsd-06-09/story/' ] 1
+HASH /learn/fsd-06-10/#main [ '/learn/fsd-06-10/' ] 1
+HASH /learn/fsd-06-10/story/#main [ '/learn/fsd-06-10/story/' ] 1
+HASH /learn/fsd-06-11/#main [ '/learn/fsd-06-11/' ] 1
+HASH /learn/fsd-06-11/story/#main [ '/learn/fsd-06-11/story/' ] 1
+HASH /learn/fsd-06-12/#main [ '/learn/fsd-06-12/' ] 1
+HASH /learn/fsd-06-12/story/#main [ '/learn/fsd-06-12/story/' ] 1
+HASH /learn/fsd-06-13/#main [ '/learn/fsd-06-13/' ] 1
+HASH /learn/fsd-06-14/#main [ '/learn/fsd-06-14/' ] 1
+HASH /learn/fsd-06-14/story/#main [ '/learn/fsd-06-14/story/' ] 1
+HASH /learn/fsd-06-15/#main [ '/learn/fsd-06-15/' ] 1
+HASH /learn/fsd-06-15/story/#main [ '/learn/fsd-06-15/story/' ] 1
+HASH /learn/fsd-07-01/#main [ '/learn/fsd-07-01/' ] 1
+HASH /learn/fsd-07-01/story/#main [ '/learn/fsd-07-01/story/' ] 1
+HASH /learn/fsd-07-02/#main [ '/learn/fsd-07-02/' ] 1
+HASH /learn/fsd-07-02/story/#main [ '/learn/fsd-07-02/story/' ] 1
+HASH /learn/fsd-07-03/#main [ '/learn/fsd-07-03/' ] 1
+HASH /learn/fsd-07-03/story/#main [ '/learn/fsd-07-03/story/' ] 1
+HASH /learn/fsd-07-04/#main [ '/learn/fsd-07-04/' ] 1
+HASH /learn/fsd-07-04/story/#main [ '/learn/fsd-07-04/story/' ] 1
+HASH /learn/fsd-07-05/#main [ '/learn/fsd-07-05/' ] 1
+HASH /learn/fsd-07-05/story/#main [ '/learn/fsd-07-05/story/' ] 1
+HASH /learn/fsd-07-06/#main [ '/learn/fsd-07-06/' ] 1
+HASH /learn/fsd-07-06/story/#main [ '/learn/fsd-07-06/story/' ] 1
+HASH /learn/fsd-07-07/#main [ '/learn/fsd-07-07/' ] 1
+HASH /learn/fsd-07-07/story/#main [ '/learn/fsd-07-07/story/' ] 1
+HASH /learn/fsd-07-08/#main [ '/learn/fsd-07-08/' ] 1
+HASH /learn/fsd-07-08/story/#main [ '/learn/fsd-07-08/story/' ] 1
+HASH /learn/fsd-07-09/#main [ '/learn/fsd-07-09/' ] 1
+HASH /learn/fsd-07-09/story/#main [ '/learn/fsd-07-09/story/' ] 1
+HASH /learn/fsd-07-10/#main [ '/learn/fsd-07-10/' ] 1
+HASH /learn/fsd-07-10/story/#main [ '/learn/fsd-07-10/story/' ] 1
+HASH /learn/fsd-07-11/#main [ '/learn/fsd-07-11/' ] 1
+HASH /learn/fsd-07-11/story/#main [ '/learn/fsd-07-11/story/' ] 1
+HASH /learn/fsd-07-12/#main [ '/learn/fsd-07-12/' ] 1
+HASH /learn/fsd-07-12/story/#main [ '/learn/fsd-07-12/story/' ] 1
+HASH /learn/fsd-07-13/#main [ '/learn/fsd-07-13/' ] 1
+HASH /learn/fsd-07-13/story/#main [ '/learn/fsd-07-13/story/' ] 1
+HASH /learn/fsd-07-14/#main [ '/learn/fsd-07-14/' ] 1
+HASH /learn/fsd-07-14/story/#main [ '/learn/fsd-07-14/story/' ] 1
+HASH /learn/fsd-07-15/#main [ '/learn/fsd-07-15/' ] 1
+HASH /learn/fsd-07-15/story/#main [ '/learn/fsd-07-15/story/' ] 1
+HASH /learn/fsd-08-01/#main [ '/learn/fsd-08-01/' ] 1
+HASH /learn/fsd-08-02/#main [ '/learn/fsd-08-02/' ] 1
+HASH /learn/fsd-08-02/story/#main [ '/learn/fsd-08-02/story/' ] 1
+HASH /learn/fsd-08-03/#main [ '/learn/fsd-08-03/' ] 1
+HASH /learn/fsd-08-03/story/#main [ '/learn/fsd-08-03/story/' ] 1
+HASH /learn/fsd-08-04/#main [ '/learn/fsd-08-04/' ] 1
+HASH /learn/fsd-08-04/story/#main [ '/learn/fsd-08-04/story/' ] 1
+HASH /learn/fsd-08-05/#main [ '/learn/fsd-08-05/' ] 1
+HASH /learn/fsd-08-06/#main [ '/learn/fsd-08-06/' ] 1
+HASH /learn/fsd-08-06/story/#main [ '/learn/fsd-08-06/story/' ] 1
+HASH /learn/fsd-08-07/#main [ '/learn/fsd-08-07/' ] 1
+HASH /learn/fsd-08-08/#main [ '/learn/fsd-08-08/' ] 1
+HASH /learn/fsd-08-09/#main [ '/learn/fsd-08-09/' ] 1
+HASH /learn/fsd-08-09/story/#main [ '/learn/fsd-08-09/story/' ] 1
+HASH /learn/fsd-08-10/#main [ '/learn/fsd-08-10/' ] 1
+HASH /learn/fsd-08-10/story/#main [ '/learn/fsd-08-10/story/' ] 1
+HASH /learn/fsd-08-11/#main [ '/learn/fsd-08-11/' ] 1
+HASH /learn/fsd-08-11/story/#main [ '/learn/fsd-08-11/story/' ] 1
+HASH /learn/fsd-08-12/#main [ '/learn/fsd-08-12/' ] 1
+HASH /learn/fsd-08-12/story/#main [ '/learn/fsd-08-12/story/' ] 1
+HASH /learn/fsd-08-13/#main [ '/learn/fsd-08-13/' ] 1
+HASH /learn/fsd-08-14/#main [ '/learn/fsd-08-14/' ] 1
+HASH /learn/fsd-08-15/#main [ '/learn/fsd-08-15/' ] 1
+HASH /learn/fsd-08-15/story/#main [ '/learn/fsd-08-15/story/' ] 1
+HASH /learn/fsd-09-01/#main [ '/learn/fsd-09-01/' ] 1
+HASH /learn/fsd-09-01/story/#main [ '/learn/fsd-09-01/story/' ] 1
+HASH /learn/fsd-09-02/#main [ '/learn/fsd-09-02/' ] 1
+HASH /learn/fsd-09-02/story/#main [ '/learn/fsd-09-02/story/' ] 1
+HASH /learn/fsd-09-03/#main [ '/learn/fsd-09-03/' ] 1
+HASH /learn/fsd-09-03/story/#main [ '/learn/fsd-09-03/story/' ] 1
+HASH /learn/fsd-09-04/#main [ '/learn/fsd-09-04/' ] 1
+HASH /learn/fsd-09-04/story/#main [ '/learn/fsd-09-04/story/' ] 1
+HASH /learn/fsd-09-05/#main [ '/learn/fsd-09-05/' ] 1
+HASH /learn/fsd-09-05/story/#main [ '/learn/fsd-09-05/story/' ] 1
+HASH /learn/fsd-09-06/#main [ '/learn/fsd-09-06/' ] 1
+HASH /learn/fsd-09-06/story/#main [ '/learn/fsd-09-06/story/' ] 1
+HASH /learn/fsd-09-07/#main [ '/learn/fsd-09-07/' ] 1
+HASH /learn/fsd-09-07/story/#main [ '/learn/fsd-09-07/story/' ] 1
+HASH /learn/fsd-09-08/#main [ '/learn/fsd-09-08/' ] 1
+HASH /learn/fsd-09-08/story/#main [ '/learn/fsd-09-08/story/' ] 1
+HASH /learn/fsd-09-09/#main [ '/learn/fsd-09-09/' ] 1
+HASH /learn/fsd-09-09/story/#main [ '/learn/fsd-09-09/story/' ] 1
+HASH /learn/fsd-09-10/#main [ '/learn/fsd-09-10/' ] 1
+HASH /learn/fsd-09-10/story/#main [ '/learn/fsd-09-10/story/' ] 1
+HASH /learn/fsd-09-11/#main [ '/learn/fsd-09-11/' ] 1
+HASH /learn/fsd-09-11/story/#main [ '/learn/fsd-09-11/story/' ] 1
+HASH /learn/fsd-09-12/#main [ '/learn/fsd-09-12/' ] 1
+HASH /learn/fsd-09-12/story/#main [ '/learn/fsd-09-12/story/' ] 1
+HASH /learn/fsd-09-13/#main [ '/learn/fsd-09-13/' ] 1
+HASH /learn/fsd-09-13/story/#main [ '/learn/fsd-09-13/story/' ] 1
+HASH /learn/fsd-09-14/#main [ '/learn/fsd-09-14/' ] 1
+HASH /learn/fsd-09-15/#main [ '/learn/fsd-09-15/' ] 1
+HASH /learn/fsd-09-15/story/#main [ '/learn/fsd-09-15/story/' ] 1
+HASH /learn/fsd-10-01/#main [ '/learn/fsd-10-01/' ] 1
+HASH /learn/fsd-10-01/story/#main [ '/learn/fsd-10-01/story/' ] 1
+HASH /learn/fsd-10-02/#main [ '/learn/fsd-10-02/' ] 1
+HASH /learn/fsd-10-02/story/#main [ '/learn/fsd-10-02/story/' ] 1
+HASH /learn/fsd-10-03/#main [ '/learn/fsd-10-03/' ] 1
+HASH /learn/fsd-10-03/story/#main [ '/learn/fsd-10-03/story/' ] 1
+HASH /learn/fsd-10-04/#main [ '/learn/fsd-10-04/' ] 1
+HASH /learn/fsd-10-04/story/#main [ '/learn/fsd-10-04/story/' ] 1
+HASH /learn/fsd-10-05/#main [ '/learn/fsd-10-05/' ] 1
+HASH /learn/fsd-10-05/story/#main [ '/learn/fsd-10-05/story/' ] 1
+HASH /learn/fsd-10-06/#main [ '/learn/fsd-10-06/' ] 1
+HASH /learn/fsd-10-06/story/#main [ '/learn/fsd-10-06/story/' ] 1
+HASH /learn/fsd-10-07/#main [ '/learn/fsd-10-07/' ] 1
+HASH /learn/fsd-10-07/story/#main [ '/learn/fsd-10-07/story/' ] 1
+HASH /learn/fsd-10-08/#main [ '/learn/fsd-10-08/' ] 1
+HASH /learn/fsd-10-08/story/#main [ '/learn/fsd-10-08/story/' ] 1
+HASH /learn/fsd-10-09/#main [ '/learn/fsd-10-09/' ] 1
+HASH /learn/fsd-10-09/story/#main [ '/learn/fsd-10-09/story/' ] 1
+HASH /learn/fsd-10-10/#main [ '/learn/fsd-10-10/' ] 1
+HASH /learn/fsd-10-10/story/#main [ '/learn/fsd-10-10/story/' ] 1
+HASH /learn/fsd-10-11/#main [ '/learn/fsd-10-11/' ] 1
+HASH /learn/fsd-10-11/story/#main [ '/learn/fsd-10-11/story/' ] 1
+HASH /learn/fsd-10-12/#main [ '/learn/fsd-10-12/' ] 1
+HASH /learn/fsd-10-12/story/#main [ '/learn/fsd-10-12/story/' ] 1
+HASH /learn/fsd-10-13/#main [ '/learn/fsd-10-13/' ] 1
+HASH /learn/fsd-10-13/story/#main [ '/learn/fsd-10-13/story/' ] 1
+HASH /learn/fsd-10-14/#main [ '/learn/fsd-10-14/' ] 1
+HASH /learn/fsd-10-14/story/#main [ '/learn/fsd-10-14/story/' ] 1
+HASH /learn/fsd-10-15/#main [ '/learn/fsd-10-15/' ] 1
+HASH /learn/fsd-10-15/story/#main [ '/learn/fsd-10-15/story/' ] 1
+HASH /learn/geohashing/#main [ '/learn/geohashing/' ] 1
+HASH /learn/geohashing/story/#main [ '/learn/geohashing/story/' ] 1
+HASH /learn/gossip-protocol/#main [ '/learn/gossip-protocol/' ] 1
+HASH /learn/gossip-protocol/story/#main [ '/learn/gossip-protocol/story/' ] 1
+HASH /learn/grpc/#main [ '/learn/grpc/' ] 1
+HASH /learn/grpc/story/#main [ '/learn/grpc/story/' ] 1
+HASH /learn/health-checks/#main [ '/learn/health-checks/' ] 1
+HASH /learn/health-checks/story/#main [ '/learn/health-checks/story/' ] 1
+HASH /learn/http-https/#main [ '/learn/http-https/' ] 1
+HASH /learn/http-https/story/#main [ '/learn/http-https/story/' ] 1
+HASH /learn/idempotency/#main [ '/learn/idempotency/' ] 1
+HASH /learn/idempotency/story/#main [ '/learn/idempotency/story/' ] 1
+HASH /learn/latency/#main [ '/learn/latency/' ] 1
+HASH /learn/latency/story/#main [ '/learn/latency/story/' ] 1
+HASH /learn/leader-election/#main [ '/learn/leader-election/' ] 1
+HASH /learn/leader-election/story/#main [ '/learn/leader-election/story/' ] 1
+HASH /learn/load-balancer/#main [ '/learn/load-balancer/' ] 1
+HASH /learn/load-balancer/story/#main [ '/learn/load-balancer/story/' ] 1
+HASH /learn/long-polling-vs-sse/#main [ '/learn/long-polling-vs-sse/' ] 1
+HASH /learn/long-polling-vs-sse/story/#main [ '/learn/long-polling-vs-sse/story/' ] 1
+HASH /learn/lsm-tree-vs-b-tree/#main [ '/learn/lsm-tree-vs-b-tree/' ] 1
+HASH /learn/lsm-tree-vs-b-tree/story/#main [ '/learn/lsm-tree-vs-b-tree/story/' ] 1
+HASH /learn/message-queue/#main [ '/learn/message-queue/' ] 1
+HASH /learn/message-queue/story/#main [ '/learn/message-queue/story/' ] 1
+HASH /learn/monolith-vs-microservices/#main [ '/learn/monolith-vs-microservices/' ] 1
+HASH /learn/monolith-vs-microservices/story/#main [ '/learn/monolith-vs-microservices/story/' ] 1
+HASH /learn/observability/#main [ '/learn/observability/' ] 1
+HASH /learn/observability/story/#main [ '/learn/observability/story/' ] 1
+HASH /learn/pub-sub/#main [ '/learn/pub-sub/' ] 1
+HASH /learn/pub-sub/story/#main [ '/learn/pub-sub/story/' ] 1
+HASH /learn/quorum/#main [ '/learn/quorum/' ] 1
+HASH /learn/quorum/story/#main [ '/learn/quorum/story/' ] 1
+HASH /learn/rate-limiting/#main [ '/learn/rate-limiting/' ] 1
+HASH /learn/rate-limiting/story/#main [ '/learn/rate-limiting/story/' ] 1
+HASH /learn/reliability/#main [ '/learn/reliability/' ] 1
+HASH /learn/reliability/story/#main [ '/learn/reliability/story/' ] 1
+HASH /learn/replication/#main [ '/learn/replication/' ] 1
+HASH /learn/replication/story/#main [ '/learn/replication/story/' ] 1
+HASH /learn/rest-vs-graphql/#main [ '/learn/rest-vs-graphql/' ] 1
+HASH /learn/rest-vs-graphql/story/#main [ '/learn/rest-vs-graphql/story/' ] 1
+HASH /learn/retries-exponential-backoff/#main [ '/learn/retries-exponential-backoff/' ] 1
+HASH /learn/retries-exponential-backoff/story/#main [ '/learn/retries-exponential-backoff/story/' ] 1
+HASH /learn/reverse-proxy/#main [ '/learn/reverse-proxy/' ] 1
+HASH /learn/reverse-proxy/story/#main [ '/learn/reverse-proxy/story/' ] 1
+HASH /learn/saga-pattern/#main [ '/learn/saga-pattern/' ] 1
+HASH /learn/saga-pattern/story/#main [ '/learn/saga-pattern/story/' ] 1
+HASH /learn/scalability/#main [ '/learn/scalability/' ] 1
+HASH /learn/scalability/story/#main [ '/learn/scalability/story/' ] 1
+HASH /learn/search-indexing/#main [ '/learn/search-indexing/' ] 1
+HASH /learn/search-indexing/story/#main [ '/learn/search-indexing/story/' ] 1
+HASH /learn/serverless/#main [ '/learn/serverless/' ] 1
+HASH /learn/serverless/story/#main [ '/learn/serverless/story/' ] 1
+HASH /learn/service-discovery/#main [ '/learn/service-discovery/' ] 1
+HASH /learn/service-discovery/story/#main [ '/learn/service-discovery/story/' ] 1
+HASH /learn/service-mesh/#main [ '/learn/service-mesh/' ] 1
+HASH /learn/service-mesh/story/#main [ '/learn/service-mesh/story/' ] 1
+HASH /learn/sharding/#main [ '/learn/sharding/' ] 1
+HASH /learn/sharding/story/#main [ '/learn/sharding/story/' ] 1
+HASH /learn/sql-vs-nosql/#main [ '/learn/sql-vs-nosql/' ] 1
+HASH /learn/sql-vs-nosql/story/#main [ '/learn/sql-vs-nosql/story/' ] 1
+HASH /learn/stateless-vs-stateful/#main [ '/learn/stateless-vs-stateful/' ] 1
+HASH /learn/stateless-vs-stateful/story/#main [ '/learn/stateless-vs-stateful/story/' ] 1
+HASH /learn/strong-vs-weak-consistency/#main [ '/learn/strong-vs-weak-consistency/' ] 1
+HASH /learn/strong-vs-weak-consistency/story/#main [ '/learn/strong-vs-weak-consistency/story/' ] 1
+HASH /learn/throughput/#main [ '/learn/throughput/' ] 1
+HASH /learn/throughput/story/#main [ '/learn/throughput/story/' ] 1
+HASH /learn/two-phase-commit/#main [ '/learn/two-phase-commit/' ] 1
+HASH /learn/two-phase-commit/story/#main [ '/learn/two-phase-commit/story/' ] 1
+HASH /learn/vector-clocks/#main [ '/learn/vector-clocks/' ] 1
+HASH /learn/vector-clocks/story/#main [ '/learn/vector-clocks/story/' ] 1
+HASH /learn/vertical-vs-horizontal-scaling/#main [ '/learn/vertical-vs-horizontal-scaling/' ] 1
+HASH /learn/vertical-vs-horizontal-scaling/story/#main [ '/learn/vertical-vs-horizontal-scaling/story/' ] 1
+HASH /learn/websockets/#main [ '/learn/websockets/' ] 1
+HASH /learn/websockets/story/#main [ '/learn/websockets/story/' ] 1
+HASH /learn/write-ahead-log/#main [ '/learn/write-ahead-log/' ] 1
+HASH /learn/write-ahead-log/story/#main [ '/learn/write-ahead-log/story/' ] 1
+non-learn targets [
+  '/css/tokens.css',
+  '/og.png',
+  'HASH /learn/#main',
+  '/',
+  '/?app=1',
+  'HASH /learn/#backend',
+  'HASH /learn/#frontend',
+  'HASH /#learn=backend',
+  'HASH /#learn=frontend',
+  'HASH /learn/acid-vs-base/#main',
+  'HASH /learn/acid-vs-base/story/#main',
+  'HASH /learn/api-gateway/#main',
+  'HASH /learn/api-gateway/story/#main',
+  'HASH /learn/authentication-authorization/#main',
+  'HASH /learn/authentication-authorization/story/#main',
+  'HASH /learn/auto-scaling/#main',
+  'HASH /learn/auto-scaling/story/#main',
+  'HASH /learn/availability/#main',
+  'HASH /learn/availability/story/#main',
+  'HASH /learn/backpressure/#main',
+  'HASH /learn/backpressure/story/#main',
+  'HASH /learn/batch-vs-stream-processing/#main',
+  'HASH /learn/batch-vs-stream-processing/story/#main',
+  'HASH /learn/blob-storage/#main',
+  'HASH /learn/blob-storage/story/#main',
+  'HASH /learn/bloom-filter/#main',
+  'HASH /learn/bloom-filter/story/#main',
+  'HASH /learn/bulkhead/#main',
+  'HASH /learn/bulkhead/story/#main',
+  'HASH /learn/caching/#main',
+  'HASH /learn/caching/story/#main',
+  'HASH /learn/cap-theorem/#main',
+  'HASH /learn/cap-theorem/story/#main',
+  'HASH /learn/cdn/#main',
+  'HASH /learn/cdn/story/#main',
+  'HASH /learn/change-data-capture/#main',
+  'HASH /learn/change-data-capture/story/#main',
+  'HASH /learn/circuit-breaker/#main',
+  'HASH /learn/circuit-breaker/story/#main',
+  'HASH /learn/client-server-model/#main',
+  'HASH /learn/client-server-model/story/#main',
+  'HASH /learn/connection-pooling/#main',
+  'HASH /learn/connection-pooling/story/#main',
+  'HASH /learn/consensus/#main',
+  'HASH /learn/consensus/story/#main',
+  'HASH /learn/consistent-hashing/#main',
+  'HASH /learn/consistent-hashing/story/#main',
+  'HASH /learn/cqrs/#main',
+  'HASH /learn/cqrs/story/#main',
+  'HASH /learn/database-indexing/#main',
+  'HASH /learn/database-indexing/story/#main',
+  'HASH /learn/denormalization/#main',
+  'HASH /learn/denormalization/story/#main',
+  'HASH /learn/distributed-tracing/#main',
+  'HASH /learn/distributed-tracing/story/#main',
+  'HASH /learn/dns/#main',
+  'HASH /learn/dns/story/#main',
+  'HASH /learn/event-driven-architecture/#main',
+  'HASH /learn/event-driven-architecture/story/#main',
+  'HASH /learn/event-sourcing/#main',
+  'HASH /learn/event-sourcing/story/#main',
+  'HASH /learn/eventual-consistency/#main',
+  'HASH /learn/eventual-consistency/story/#main',
+  'HASH /learn/fsd-01-01/#main',
+  'HASH /learn/fsd-01-01/story/#main',
+  'HASH /learn/fsd-01-02/#main',
+  'HASH /learn/fsd-01-02/story/#main',
+  'HASH /learn/fsd-01-03/#main',
+  'HASH /learn/fsd-01-03/story/#main',
+  'HASH /learn/fsd-01-04/#main',
+  'HASH /learn/fsd-01-04/story/#main',
+  'HASH /learn/fsd-01-05/#main',
+  'HASH /learn/fsd-01-05/story/#main',
+  'HASH /learn/fsd-01-06/#main',
+  'HASH /learn/fsd-01-06/story/#main',
+  'HASH /learn/fsd-01-07/#main',
+  'HASH /learn/fsd-01-07/story/#main',
+  'HASH /learn/fsd-01-08/#main',
+  'HASH /learn/fsd-01-08/story/#main',
+  'HASH /learn/fsd-01-09/#main',
+  'HASH /learn/fsd-01-09/story/#main',
+  'HASH /learn/fsd-01-10/#main',
+  'HASH /learn/fsd-01-10/story/#main',
+  'HASH /learn/fsd-01-11/#main',
+  'HASH /learn/fsd-01-11/story/#main',
+  'HASH /learn/fsd-01-12/#main',
+  'HASH /learn/fsd-01-13/#main',
+  'HASH /learn/fsd-01-13/story/#main',
+  'HASH /learn/fsd-01-14/#main',
+  'HASH /learn/fsd-01-14/story/#main',
+  'HASH /learn/fsd-01-15/#main',
+  'HASH /learn/fsd-01-15/story/#main',
+  'HASH /learn/fsd-02-01/#main',
+  'HASH /learn/fsd-02-01/story/#main',
+  'HASH /learn/fsd-02-02/#main',
+  'HASH /learn/fsd-02-02/story/#main',
+  'HASH /learn/fsd-02-03/#main',
+  'HASH /learn/fsd-02-03/story/#main',
+  'HASH /learn/fsd-02-04/#main',
+  'HASH /learn/fsd-02-04/story/#main',
+  ... 327 more items
+]
