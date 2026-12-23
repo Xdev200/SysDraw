@@ -42,9 +42,10 @@ function nodeText(t,name){const sp=[...name.matchAll(/ /g)].map(m=>m.index);if(n
  const k=sp.reduce((a,b)=>Math.abs(b-name.length/2)<Math.abs(a-name.length/2)?b:a);
  [name.slice(0,k+1),name.slice(k+1)].forEach((part,i)=>{const ts=el('tspan',{x:68,y:i?47:30});ts.textContent=part;t.append(ts)})}
 let armed=null,ptr=null; // armed: node id waiting for a second tap (tap port, tap target). ptr: the one active pointer gesture
-function draw(){const fa=document.activeElement,fn=fa&&fa.closest&&fa.closest('#ng g.node'),fid=fn?+fn.dataset.id:null;$('#vp').setAttribute('transform',`translate(${pan.x},${pan.y})`);const eg=$('#eg'),ng=$('#ng');eg.innerHTML='';ng.innerHTML='';
- g.edges.forEach(ed=>{const a=N(ed.a),b=N(ed.b);if(!a||!b)return;const d=ep(a,b),hit=el('path',{class:'ehit',d,'data-a':ed.a,'data-b':ed.b}),p=el('path',{class:'edge'+(sel&&sel.e==ed?' sel':'')+(fbEdge(ed)?' fb':'')+(fbPulse&&fbEdge(ed)?' pulse':''),d});
-  hit.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();armed=null;sel={e:ed};draw()};eg.append(hit,p)});
+function draw(){const fa=document.activeElement,fn=fa&&fa.closest&&fa.closest('#ng g.node'),fid=fn?+fn.dataset.id:null,fe=fa&&fa.classList&&fa.classList.contains('ehit')?fa.dataset.a+'>'+fa.dataset.b:null;$('#vp').setAttribute('transform',`translate(${pan.x},${pan.y})`);const eg=$('#eg'),ng=$('#ng');eg.innerHTML='';ng.innerHTML='';
+ g.edges.forEach(ed=>{const a=N(ed.a),b=N(ed.b);if(!a||!b)return;const d=ep(a,b),hit=el('path',{class:'ehit',d,'data-a':ed.a,'data-b':ed.b,role:'button',tabindex:-1,'aria-label':edgeAria(ed),'aria-pressed':String(!!(sel&&sel.e==ed))}),p=el('path',{class:'edge'+(sel&&sel.e==ed?' sel':'')+(fbEdge(ed)?' fb':'')+(fbPulse&&fbEdge(ed)?' pulse':''),d});
+  hit.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();armed=null;sel={e:ed};draw()};hit.onfocus=()=>{kbEdge=ed.a+'>'+ed.b;eg.querySelectorAll('.ehit').forEach(x=>x.setAttribute('tabindex',x===hit?'0':'-1'))};hit.onkeydown=ev=>edgeKey(ev,ed);eg.append(hit,p)});
+  syncEdgeTab();
  if(armed&&!N(armed))armed=null;
  if(!armed)armedBy='ptr';const rid=N(kbId)?kbId:(g.nodes[0]&&g.nodes[0].id);
  g.nodes.forEach(n=>{const gr=el('g',{class:'node'+(sel&&sel.n==n?' sel':'')+(armed==n.id?' armed':'')+fbNode(n.id),transform:`translate(${n.x},${n.y})`,'data-id':n.id,tabindex:n.id==rid?0:-1,role:'button','aria-label':nodeAria(n)});gr.onfocus=()=>{kbId=n.id;ng.querySelectorAll('g.node').forEach(x=>x.setAttribute('tabindex',x===gr?'0':'-1'))};gr.onkeydown=e=>nodeKey(e,n);gr.append(el('rect',{width:W,height:H,rx:12}));
@@ -53,6 +54,7 @@ function draw(){const fa=document.activeElement,fn=fa&&fa.closest&&fa.closest('#
   gr.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();sel={n};drag(n,ev);draw()};ng.append(gr)});
  $('#armNote').hidden=!armed;if(armed)$('#armNote').textContent=armedBy=='key'?`Connecting from ${nodeLabel(N(armed))}: arrow keys choose a part, Enter connects, Escape cancels`:'Tap another part to connect';
  if(fid!=null){const e=nodeEl(fid);if(e)e.focus({preventScroll:true})}
+ else if(fe){const e=edgeEl(fe);if(e)e.focus({preventScroll:true})}
  syncDel();syncEmpty();if(typeof Onboarding!='undefined')Onboarding.tick()}
 // ---------- W1-8 canvas feedback after Check ----------
 // fb: the last Check's rules, while its outlines are shown. View-only state: never saved, never in undo history.
@@ -101,7 +103,27 @@ const ctr=n=>({x:n.x+W/2,y:n.y+H/2});
 // announce(): one visually hidden role=status region (#sr) for everything the pointer shows visually
 function announce(m){const e=$('#sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=m},30)}
 const nodeEl=id=>document.querySelector('#ng g.node[data-id="'+id+'"]');
-function dropKbFocus(){const a=document.activeElement;if(a&&a.closest&&a.closest('#ng'))a.blur()}
+function dropKbFocus(){const a=document.activeElement;if(a&&a.closest&&a.closest('#ng,#eg'))a.blur()}
+// Week 1 carry-over: arrows are keyboard-focusable too. One Tab stop for all arrows (roving tabindex), placed before the parts.
+// ←/→ move between arrows, ↓/↑ go to the arrow's target/source part, Enter selects the arrow (Delete removes it), Escape leaves.
+let kbEdge=null;
+const edgeKeyOf=e=>e.a+'>'+e.b;
+const edgeEl=k=>[...document.querySelectorAll('#eg .ehit')].find(x=>x.dataset.a+'>'+x.dataset.b==k)||null;
+function edgeAria(e){const a=N(e.a),b=N(e.b);return'Connection '+(a?nodeLabel(a):'?')+' to '+(b?nodeLabel(b):'?')}
+function syncEdgeTab(){const hs=[...document.querySelectorAll('#eg .ehit')];if(!hs.length){kbEdge=null;return}
+  if(!hs.some(x=>x.dataset.a+'>'+x.dataset.b==kbEdge))kbEdge=hs[0].dataset.a+'>'+hs[0].dataset.b;hs.forEach(x=>x.setAttribute('tabindex',x.dataset.a+'>'+x.dataset.b==kbEdge?'0':'-1'))}
+function focusEdge(k){const e=edgeEl(k);if(!e)return;kbEdge=k;e.focus({preventScroll:true})}
+function edgeKey(ev,ed){if(ev.ctrlKey||ev.metaKey||ev.altKey)return;const k=ev.key,stop=()=>{ev.preventDefault();ev.stopPropagation()};
+  const hs=[...document.querySelectorAll('#eg .ehit')],i=hs.findIndex(x=>x.dataset.a==ed.a&&x.dataset.b==ed.b),A=N(ed.a),B=N(ed.b),lab=A&&B?nodeLabel(A)+' to '+nodeLabel(B):'';
+  if(k=='ArrowRight'||k=='ArrowLeft'||k=='ArrowDown'||k=='ArrowUp'){stop();
+    if(k=='ArrowRight'||k=='ArrowLeft'){const n=hs[(i+(k=='ArrowRight'?1:-1)+hs.length)%hs.length];if(n){focusEdge(n.dataset.a+'>'+n.dataset.b);announce(n.getAttribute('aria-label')+'.')}return}
+    const t=k=='ArrowDown'?B:A;if(t){focusNode(t.id);announce(nodeAria(t)+'.')}return}
+  if(k=='Enter'||k==' '){stop();sel={e:ed};draw();focusEdge(edgeKeyOf(ed));announce('Selected connection '+lab+'. Delete removes it.');return}
+  if(k=='Delete'||k=='Backspace'){stop();g.edges=g.edges.filter(z=>z!=ed);if(sel&&sel.e==ed)sel=null;draw();renderSide();touch();
+    const hs2=[...document.querySelectorAll('#eg .ehit')];if(hs2.length){const n=hs2[Math.min(i,hs2.length-1)];focusEdge(n.dataset.a+'>'+n.dataset.b);announce('Connection removed: '+lab+'. Focus is on '+n.getAttribute('aria-label')+'.')}
+    else{const f=g.nodes[0];if(f)focusNode(f.id);announce('Connection removed: '+lab+'. No connections left.')}return}
+  if(k=='Escape'){stop();sel=null;draw();focusEdge(edgeKeyOf(ed))}}
+
 function nodeLabel(n){const same=g.nodes.filter(m=>m.t==n.t);return cname(n.t)+(same.length>1?' '+(same.indexOf(n)+1):'')}
 function nodeAria(n){const o=g.edges.filter(e=>e.a==n.id).length,i=g.edges.filter(e=>e.b==n.id).length;return`${nodeLabel(n)}, ${o} outgoing, ${i} incoming connections`+(armed==n.id?', connecting from here':'')}
 // nearest part in an arrow direction: distance along the arrow plus twice the sideways offset
@@ -178,7 +200,7 @@ function affiliateHTML(ctx){const A=(CONFIG.AFFILIATES||[]).map((a,i)=>({...a,i}
 // the Learn card starts collapsed and keeps the user's last choice
 function setLearnOpen(on){const v=on?'1':'0';if(STORE.get('ui.learnOpen')!==v)STORE.set('ui.learnOpen',v)}
 function learnHTML(s){const L=s.learn||{},cs=(L.concepts||[]).map(id=>Concepts.get(id)).filter(Boolean),links=linksHTML(L.links),aff=affiliateHTML('learn');if(!cs.length&&!links&&!aff)return'';
- return`<details class=learn${STORE.get('ui.learnOpen')=='1'?' open':''} data-toggle="learnOpen"><summary>${ui('books')}Read first (optional) · <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard data-act="openTopic" data-id="${esc(c.id)}"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
+ return`<details class=learn${STORE.get('ui.learnOpen')=='1'?' open':''} data-toggle="learnOpen"><summary>${ui('books')}Read first (optional) · <span class=mut>${cs.length?cs.length+' concept'+(cs.length>1?'s':''):''}</span></summary>${cs.map(c=>`<div class=lcard role=button tabindex=0 data-keys=clickOnKey data-act="openTopic" data-id="${esc(c.id)}"><b>${esc(c.title)}</b><span>${esc(c.summary)}</span></div>`).join('')}${links}${aff}</details>`}
 const chip=(t,no)=>`<span class="chip${no?' chip-no':''}">${iconSVG(t,22)}${cname(t)}</span>`;
 // Inspect → Connections: the same list serves keyboard, screen-reader and touch users (no drag needed to add or remove an arrow)
 function connsHTML(){const n=N(inspectId);if(!n)return'';const outs=g.edges.filter(e=>e.a==n.id),ins=g.edges.filter(e=>e.b==n.id);
@@ -360,6 +382,41 @@ function resetDesign(){const base=cur&&cur.start?{nodes:cur.start.nodes,edges:cu
  if(!dirty&&!saved){go();return}
  askConfirm({title:'Reset this scenario?',body:`The canvas goes back to ${cur&&cur.start?'the starting design':'empty'}, discarding your ${plural(g.nodes.length,'component')}${saved?' and your saved copy of this scenario':''}. You can undo the canvas change with ${MOD}Z.`,ok:'Reset scenario'},go)}
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+// ---------- Week 1 carry-over: recover backups ----------
+// Lists the copies the app keeps on its own: backup.reset.<slot> (the saved design a Reset replaced), corrupt.<key>.<n>
+// (payloads that could not be read and were quarantined) and backup.<v>.<key> (copies taken before a storage migration).
+// Read-only listing: nothing here deletes a backup. Restore asks first, copies what it replaces to backup.before-restore.<key>.<n>,
+// and writes through the normal stored formats, so saved-design compatibility is unchanged.
+const backupSid=t=>{const m=t.match(/^(?:design|draft)\.(.+)$/);return m&&m[1]};
+function backupList(){return STORE.keys().filter(k=>/^(backup\.reset\.|corrupt\.|backup\.\d+\.|backup\.before-restore\.)/.test(k)).sort().map(k=>{
+  const raw=STORE.get(k);let kind,target,at=null,body=raw;
+  if(k.startsWith('corrupt.')){kind='Unreadable data';target=k.slice(8).replace(/\.\d+$/,'');try{const q=JSON.parse(raw);if(q&&typeof q.raw=='string'){body=q.raw;at=q.at||null}}catch(e){}}
+  else if(k.startsWith('backup.reset.')){kind='Replaced by Reset';target=k.slice(13)}
+  else if(k.startsWith('backup.before-restore.')){kind='Replaced by a restore';target=k.slice(22).replace(/\.\d+$/,'')}
+  else{kind='Before an update';target=k.replace(/^backup\.\d+\./,'')}
+  let parsed=null;try{parsed=JSON.parse(body)}catch(e){}
+  if(!at&&parsed&&typeof parsed.at=='string')at=parsed.at;
+  const graph=parsed?cleanGraph(isObj(parsed)&&!('nodes' in parsed)&&isObj(parsed.graph)?parsed.graph:parsed):undefined;
+  const isDesign=/^(design|draft)\./.test(target)&&(!backupSid(target)||!!findS(backupSid(target))||backupSid(target)=='free'),isProfile=target==PKEY;
+  let what=target;const m=target.match(/^(design|draft)\.(.+)$/);
+  if(m){const s=m[2]=='free'?null:findS(m[2]);what=(m[1]=='draft'?'Autosaved draft':'Saved design')+(m[2]=='free'?' of Free build':s?' of “'+s.title+'”':' of '+m[2])}
+  else if(isProfile)what='Profile (XP, stars, streak, badges)';
+  return{k,kind,target,what,at,body,graph:graph?pureGraph(graph):null,canRestore:!!parsed&&((isDesign&&!!graph)||(isProfile&&isObj(parsed)))}})}
+function backupWhen(at){if(!at)return'';const d=new Date(at);return isNaN(d)?'':' · '+d.toLocaleString()}
+function showBackups(){const L=backupList();
+  modal(`<h1 id=bkT>${ui('folder')}Recover backups</h1><p class=mut>SysDraw keeps copies of saved designs that Reset replaced, data it could not read, and data from before an update. Nothing here is deleted automatically. Download a copy to keep it as a file, or restore it.</p>`+
+  (L.length?`<ul class=bklist>${L.map((b,i)=>`<li class=bkrow><div><b>${esc(b.what)}</b><div class=mut>${esc(b.kind)}${esc(backupWhen(b.at))}${b.graph?` · ${plural(b.graph.nodes.length,'part')}, ${plural(b.graph.edges.length,'connection')}`:''}</div></div><div class=bkact><button type=button data-act="backupDownload" data-i="${i}" aria-label="Download ${esc(b.what)}">${ui('download')}Download</button>${b.canRestore?`<button type=button data-act="backupRestore" data-i="${i}" aria-label="Restore ${esc(b.what)}">Restore…</button>`:'<span class=mut>Cannot be restored: download it to inspect</span>'}</div></li>`).join('')}</ul>`:'<p>No backups on this browser yet.</p>'),'backups');
+  const m=$('#mbox');m.setAttribute('aria-labelledby','bkT')}
+function backupFileName(b){return 'sysdraw-backup-'+b.k.replace(/[^a-z0-9.-]+/gi,'-')+'.json'}
+function keepBeforeRestore(target){const cur=STORE.get(target);if(cur==null)return;for(let n=0;n<20;n++){const k='backup.before-restore.'+target+'.'+n;if(STORE.get(k)==null){STORE.set(k,cur);return}}}
+function restoreBackup(i){const b=backupList()[i];if(!b||!b.canRestore)return;
+  askConfirm({title:'Restore this backup?',body:`${esc(b.what)} will be replaced by this backup. What is there now is kept as another backup first, and no backup is deleted.`,ok:'Restore backup'},()=>{
+    keepBeforeRestore(b.target);
+    if(b.target==PKEY){STORE.set(PKEY,b.body);location.reload();return}
+    STORE.set(b.target,b.body);const m=b.target.match(/^(design|draft)\.(.+)$/),sid=m[2]=='free'?null:m[2];
+    if((sid||null)==(cur?cur.id:null)){flushAutosave();replaceGraph(b.graph)}
+    closeModal();toast(ui('folder')+'Backup restored',esc(b.what)+(sid&&sid!=(cur?cur.id:null)?' Open that scenario to see it.':''))})}
+function downloadBackup(i){const b=backupList()[i];if(!b)return;download(backupFileName(b),new Blob([b.body],{type:'application/json'}))}
 // ---------- import (counterpart of exportJSON) ----------
 const IMPORT_LIMITS={bytes:1e6,nodes:300,edges:1000,coord:1e5};
 function validateDesign(o){const E=[],warn=[];
@@ -428,12 +485,12 @@ function trackStars(){return liveScenarios().reduce((a,s)=>a+((P.best[s.id]||{})
 function campaignIcon(s){const t=(s.required&&s.required[0])||(typeof curTrack!=='undefined'&&curTrack==='frontend'?'browser-client':'server');return iconSVG(s.type=='incident'?(ICON['error-tracking']?'error-tracking':'mon'):t,34)}
 function showCampaign(){const d=dailyScenario();const list=typeof campaignScenarios==='function'?campaignScenarios():SCENARIOS;let h=`<h1>${ui('map')}Campaign</h1><p class=mut>${trackStars()} / ${liveScenarios().length*3} stars · Solve a scenario to unlock the next one. Today's daily challenge (+75 XP) has an orange outline.</p>`;
  TIERS.forEach(t=>{const ss=list.filter(s=>s.tier==t),done=ss.filter(s=>(P.best[s.id]||{}).stars>0).length;
-  if(!tierLive(t)){h+=`<div class="tierRow soonRow"><h3><span class="chip ${TIER_CHIP[t]}">${t}</span> <span class="chip chip-sunk">${ui('barrier')}Coming soon</span> <span class=mut>${ss.length} scenarios in the works</span></h3><div class=trk>`+ss.map((s,i)=>(i?'<div class=conn></div>':'')+`<div class="mn soon" data-act="soonToast" data-tier="${esc(t)}"><span class=lk>${ui('barrier',null,'Coming soon')}</span><div>${campaignIcon(s)}</div><div class=ti>${s.type=='incident'?ui('siren'):''}${esc(s.title)}</div><div class="mut" style="font-size:11.5px">Coming soon</div></div>`).join('')+`</div></div>`;return}
+  if(!tierLive(t)){h+=`<div class="tierRow soonRow"><h3><span class="chip ${TIER_CHIP[t]}">${t}</span> <span class="chip chip-sunk">${ui('barrier')}Coming soon</span> <span class=mut>${ss.length} scenarios in the works</span></h3><div class=trk>`+ss.map((s,i)=>(i?'<div class=conn></div>':'')+`<div class="mn soon" role=button tabindex=0 data-keys=clickOnKey data-act="soonToast" data-tier="${esc(t)}"><span class=lk>${ui('barrier',null,'Coming soon')}</span><div>${campaignIcon(s)}</div><div class=ti>${s.type=='incident'?ui('siren'):''}${esc(s.title)}</div><div class="mut" style="font-size:11.5px">Coming soon</div></div>`).join('')+`</div></div>`;return}
   h+=`<div class=tierRow><h3><span class="chip ${TIER_CHIP[t]}">${t}</span> <span class=mut>${done}/${ss.length} solved · ${TIER_XP[t]} XP each</span></h3><div class=trk>`+ss.map((s,i)=>{const b=P.best[s.id]||{},pl=proLocked(s),pu=progressUnlocked(s);
-   return(i?`<div class="conn${(P.best[ss[i-1].id]||{}).stars?' on':''}"></div>`:'')+`<div class="mn${pl?' pro':''}${!pu||pl?' lock':''}${b.stars?' done':''}${d&&d.id==s.id?' daily':''}" data-act="openScenario" data-id="${esc(s.id)}"><span class=lk>${pl?ui('gem',null,'Pro scenario'):!pu?ui('lock',null,'Locked'):b.stars?ui('checkcircle',null,'Solved'):''}</span>
+   return(i?`<div class="conn${(P.best[ss[i-1].id]||{}).stars?' on':''}"></div>`:'')+`<div class="mn${pl?' pro':''}${!pu||pl?' lock':''}${b.stars?' done':''}${d&&d.id==s.id?' daily':''}" role=button tabindex=0 data-keys=clickOnKey data-act="openScenario" data-id="${esc(s.id)}"><span class=lk>${pl?ui('gem',null,'Pro scenario'):!pu?ui('lock',null,'Locked'):b.stars?ui('checkcircle',null,'Solved'):''}</span>
    <div>${campaignIcon(s)}</div><div class=ti>${s.type=='incident'?ui('siren'):''}${esc(s.title)}</div><div class=st>${starStr(b.stars||0)}</div></div>`}).join('')+`</div></div>`});
  const customs=P.custom.filter(x=>!x.track||x.track===(typeof curTrack!=='undefined'?curTrack:'backend'));
- h+=`<div class=tierRow><h3><span class="chip chip-sunk">Custom</span> <span class=mut>Your own scenarios ${isPro()?'':'(Pro)'}</span></h3><div class=trk>`+customs.map(s=>`<div class="mn${(P.best[s.id]||{}).stars?' done':''}" data-act="openScenario" data-id="${esc(s.id)}"><div>${iconSVG('micro',34)}</div><div class=ti>${esc(s.title)}</div><div class=st>${starStr((P.best[s.id]||{}).stars||0)}</div></div><div class=conn></div>`).join('')+`<div class=mn data-act="showCustom"><div style="font-size:30px">${ui('plus',30)}</div><div class=ti>Create scenario ${isPro()?'':ui('gem',null,'Pro feature')}</div></div></div></div>`;
+ h+=`<div class=tierRow><h3><span class="chip chip-sunk">Custom</span> <span class=mut>Your own scenarios ${isPro()?'':'(Pro)'}</span></h3><div class=trk>`+customs.map(s=>`<div class="mn${(P.best[s.id]||{}).stars?' done':''}" role=button tabindex=0 data-keys=clickOnKey data-act="openScenario" data-id="${esc(s.id)}"><div>${iconSVG('micro',34)}</div><div class=ti>${esc(s.title)}</div><div class=st>${starStr((P.best[s.id]||{}).stars||0)}</div></div><div class=conn></div>`).join('')+`<div class=mn role=button tabindex=0 data-keys=clickOnKey data-act="showCustom"><div style="font-size:30px">${ui('plus',30)}</div><div class=ti>Create scenario ${isPro()?'':ui('gem',null,'Pro feature')}</div></div></div></div>`;
  h+=`<p><button data-act="freeBuildClose">${ui('flask')}Free build sandbox</button></p>`;
  modal(h)}
 // Pro is off: empty stub kept for the call sites, the #show=pricing route and test hooks.
@@ -492,9 +549,14 @@ const ACTIONS={
  showCustom:()=>showCustom(),
  freeBuildClose:()=>{freeBuild();closeModal()},
  resetProgress:()=>{if(confirm('Delete all XP, stars, streak and badges on this browser? Saved designs stay. This can\'t be undone.')){STORE.del(PKEY);location.reload()}},
- saveCustom:()=>saveCustom()};
+ saveCustom:()=>saveCustom(),
+ showBackups:()=>showBackups(),
+ backupDownload:el=>downloadBackup(+el.dataset.i),
+ backupRestore:el=>restoreBackup(+el.dataset.i)};
 const INPUTS={learnSearch:()=>showLearn()};
-const KEYS={clickOnEnter:(el,e)=>{if(e.key==='Enter')el.click()}};
+const KEYS={clickOnEnter:(el,e)=>{if(e.key==='Enter')el.click()},
+ // divs that act as buttons (campaign cards, Read first cards): Enter or Space activates them
+ clickOnKey:(el,e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}};
 const TOGGLES={learnOpen:el=>setLearnOpen(el.open)};
 const actEl=(e,sel)=>e.target&&e.target.closest?e.target.closest(sel):null;
 document.addEventListener('click',e=>{const el=actEl(e,'[data-act]');if(!el||!Object.hasOwn(ACTIONS,el.dataset.act))return;
