@@ -99,7 +99,7 @@ test('ellipsised lines still fit maxWidth and drop trailing punctuation before t
 // ---- changelog ----
 test('changelog 20 Dec 2026 mentions the streak activity; no internal ids or emoji',()=>{
   const chg=(LAND.match(/const CHANGELOG=\[[\s\S]*?\n  \];/)||[''])[0];
-  assert.match(chg,/date:'2026-12-20'[^\n]*streak now grows on any day you solve a scenario, run a Check or read a story/);
+  assert.match(chg,/date:'2026-12-20'[^\n]*streak now grows on any day you solve a scenario, run a Check or read a story in Story mode/);
   assert.doesNotMatch(chg,/W4-\d|\p{Extended_Pictographic}/u);
   assert.ok(LAND.includes('mailto:xdev200200@gmail.com?subject=SysDraw%20feedback'));
 });

@@ -86,7 +86,7 @@ test('call sites: Check runs and reader opens record activity; award uses touchS
 });
 test('streak copy says solves, Checks and story reads count; no emoji',()=>{
   const m=/const STREAK_NOTE='([^']+)'/.exec(APP);assert.ok(m);
-  assert.match(m[1],/solve a scenario/);assert.match(m[1],/run a Check/);assert.match(m[1],/read a story/);
+  assert.match(m[1],/solve a scenario/);assert.match(m[1],/run a Check/);assert.match(m[1],/read a story in Story mode/);
   assert.doesNotMatch(m[1],/\p{Extended_Pictographic}/u);
   assert.ok(APP.includes('id=streakNote'));assert.ok(APP.includes("$('#streak').title=streakLabel()"));
 });

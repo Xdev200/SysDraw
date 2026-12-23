@@ -79,7 +79,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
   const chg=await lp.evaluate(async()=>{const btn=document.getElementById('lChangelog');if(!btn)return 'nobtn';btn.click();await new Promise(r=>setTimeout(r,300));const m=document.getElementById('modal');return m?m.textContent:null});
   const lov=await lp.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
   t(!lov,tag+'changelog landing no horizontal overflow');t(lerrs.length==0,tag+'landing zero console/page errors '+lerrs.join('|'));await lb.close();
-  t(!!chg&&/streak now grows on any day you solve a scenario, run a Check or read a story/.test(chg),tag+'changelog lists the streak activity change');
+  t(!!chg&&/streak now grows on any day you solve a scenario, run a Check or read a story in Story mode/.test(chg),tag+'changelog lists the streak activity change');
   t(!await ov(),tag+'landing no horizontal overflow');
   t(errs.length==0,tag+'zero console/page errors '+errs.join('|'));
   await b.close()}

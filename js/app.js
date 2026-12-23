@@ -326,7 +326,7 @@ function setBriefLang(k){if(k!=='standard'&&k!=='hi')return;STORE.set('ui.briefL
 function hintsHTML(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const rs=scenarioRules(s).filter(x=>revealed.has(x.label));if(!rs.length||lastRes)return'';
  return`<h3>Hints</h3>`+rs.map(x=>`<div class="rule f"><span>${ui('bulb')}</span><div>${esc(x.label)}<div class=h>${esc(x.hint)}</div></div></div>`).join('')}
 // W4-5: the streak counts a solve, a Check run or a story read on the local day
-const STREAK_NOTE='Your streak grows on any day you solve a scenario, run a Check or read a story.';
+const STREAK_NOTE='Your streak grows on any day you solve a scenario, run a Check or read a story in Story mode.';
 const streakLabel=()=>currentStreak()+' day streak. '+STREAK_NOTE;
 // ---------- header ----------
 function updateHeader(){const L=levelOf(P.xp);$('#lvlRing').style.setProperty('--p',(L.pct*100)+'%');$('#lvlNum').textContent=L.i+1;$('#lvlTitle').textContent=L.title;

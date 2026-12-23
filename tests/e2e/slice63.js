@@ -41,7 +41,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
   t(stars==3,tag+'b1 solved with 3 stars');
   t(s.streak==3&&s.lastDay=='2026-12-12'&&s.stored.streak==3,tag+'a solve on the third day extends the streak to 3');
   t(s.hdr=='3',tag+'header streak shows 3 after the solve ('+s.hdr+')');
-  t(/solve a scenario/.test(s.title)&&/run a Check/.test(s.title)&&/read a story/.test(s.title),tag+'header streak title says what counts ("'+s.title+'")');
+  t(/solve a scenario/.test(s.title)&&/run a Check/.test(s.title)&&/read a story in Story mode/.test(s.title),tag+'header streak title says what counts ("'+s.title+'")');
 
   // ---- missed day resets ----
   await at('2026-12-14T06:30:00Z');await p.click('#chk');await sleep(300);
@@ -51,7 +51,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
   await A.ev(()=>document.getElementById('chip').click());await sleep(300);
   const pn=await A.ev(()=>{const n=document.getElementById('streakNote');if(!n)return null;const r=n.getBoundingClientRect(),cs=getComputedStyle(n);
    return{text:n.textContent,vis:r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth+1,color:cs.color,cls:n.className}});
-  t(!!pn&&pn.vis&&/solve a scenario/.test(pn.text)&&/run a Check/.test(pn.text)&&/read a story/.test(pn.text),tag+'profile explains the streak: "'+(pn&&pn.text)+'"');
+  t(!!pn&&pn.vis&&/solve a scenario/.test(pn.text)&&/run a Check/.test(pn.text)&&/read a story in Story mode/.test(pn.text),tag+'profile explains the streak: "'+(pn&&pn.text)+'"');
   t(!await ov(),tag+'profile no horizontal overflow');
   await p.keyboard.press('Escape');await sleep(200);
 
