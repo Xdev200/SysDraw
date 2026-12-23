@@ -145,6 +145,14 @@ const WORDS=[
   [/\bMySQL\b/g,'a relational database'],
   [/\bCassandra\b/g,'a wide-column database'],
   [/\bDynamoDB\b/g,'a managed key-value database'],
+  // TypeScript (user decision): generic wording, phrases first so the sentences stay natural
+  [/\bmodern ESM\/TypeScript\b/g,'modern ESM or typed JavaScript'],
+  [/\bESM and modern TypeScript\b/g,'ESM and modern typed JavaScript'],
+  [/\bTypeScript transform\b/g,'typed-JavaScript transform'],
+  [/\bTypeScript error\b/g,'type error'],
+  [/\bESM aur TypeScript\b/g,'ESM aur typed JavaScript'],
+  [/\bTypeScript ke saath\b/g,'typed JavaScript ke saath'],
+  [/\bTypeScript\b/g,'typed JavaScript'],
   [/\bKubernetes\b/g,'a container platform'],
 ];
 function generic(s){

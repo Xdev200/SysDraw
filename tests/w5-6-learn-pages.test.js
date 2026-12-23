@@ -250,3 +250,12 @@ test('Also covered as angle labels are wrapped in a nowrap span',()=>{
   assert.match(fs.readFileSync(path.join(root,'learn/learn.css'),'utf8'),/\.nowrap\{white-space:nowrap\}/);
   assert.match(fs.readFileSync(path.join(root,'scripts/build-pages.js'),'utf8'),/class="nowrap"/);
 });
+
+// User decision: TypeScript is mapped to generic wording at render time (scripts/build-pages.js); topic ids and URLs are unchanged.
+test('generated /learn/ pages contain no "TypeScript"',()=>{
+  const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..','learn');
+  const bad=[];const walk=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(/\.(html|css|xml)$/.test(e.name)&&/TypeScript/i.test(fs.readFileSync(p,'utf8')))bad.push(path.relative(root,p))}};
+  walk(root);assert.deepEqual(bad,[]);
+  for(const f of ['fsd-09-07/index.html','fsd-09-08/index.html','fsd-03-04/story/index.html','fsd-09-07/story/index.html'])assert.ok(fs.existsSync(path.join(root,f)),f+' still exists');
+  assert.match(fs.readFileSync(path.join(root,'fsd-09-08/index.html'),'utf8'),/modern ESM or typed JavaScript/);
+});

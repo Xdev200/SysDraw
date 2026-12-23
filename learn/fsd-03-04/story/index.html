@@ -33,7 +33,7 @@
 <section class="limits"><h2>Analogy kahan tootti hai</h2><p>Board badalne se kisi dukaan ka kaam nahi tootta; runtime pe aaya module host se mismatch kare toh app production mein toot sakta hai.</p></section>
 <section class="take"><h2>Takeaway</h2><p>Module Federation apps ko runtime pe code share karne deta hai: alag deploy, kam duplicate bundles, par version mismatch runtime pe dikhta hai.</p></section>
 <section class="check"><h2>Quick check</h2><p class="q">Federated header naye shared library version pe bana, host purane pe hai. Yeh galti kab pakdi jaati hai?</p>
-<ol class="opts" type="A"><li>Host ke build ke waqt, TypeScript error ke saath</li><li class="ans">Runtime pe, jab browser remote load karta hai <span class="tag">Sahi jawab</span></li><li>Kabhi nahi, kyunki federation versions khud milata hai</li></ol>
+<ol class="opts" type="A"><li>Host ke build ke waqt, type error ke saath</li><li class="ans">Runtime pe, jab browser remote load karta hai <span class="tag">Sahi jawab</span></li><li>Kabhi nahi, kyunki federation versions khud milata hai</li></ol>
 <p class="answer"><strong>Answer: B.</strong> Runtime pe, jab browser remote load karta hai</p>
 <p class="why">Remote alag build hota hai; host ko uska code runtime pe hi milta hai, isliye mismatch wahin dikhta hai.</p>
 <ul class="whynot"><li><strong>A:</strong> Host remote ka code compile nahi karta, toh build pass ho jaata hai.</li><li><strong>C:</strong> Shared config madad karta hai, par galat version range apne aap theek nahi hoti.</li></ul>
