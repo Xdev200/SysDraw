@@ -21,7 +21,7 @@ const Reader={open:false,id:null,mode:'standard',
     this.id=id;this.mode=mode||this.modeFor(id);if(!this.open){const x=this._po||document.activeElement;this._po=null;this.opener=x&&x!==document.body?x:null}this.open=true;if(typeof setInert=='function')setInert(true);Viewed.add(id);
     let r=$('#reader');if(!r){r=document.createElement('div');r.id='reader';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');r.tabIndex=-1;document.body.append(r)}
     r.innerHTML=this.html(c);r.classList.add('on');r.setAttribute('aria-label',c.title);document.body.classList.add('reading');
-    if(typeof touchStreak=='function')touchStreak('story');// W4-5: opening a topic in the reader (story or Standard) counts for the streak
+    if(this.mode==='story'&&Stories.get(id)&&typeof touchStreak=='function')touchStreak('story');// W4-5: only a story read in Story mode counts (a Standard open does not; switching to Story re-runs show and counts then)
     const b=$('#readerBody');b.scrollTop=0;b.onscroll=()=>this.progress();this.progress();r.focus({preventScroll:true});return true},
   close(){const r=$('#reader'),was=this.open;this.fromScenario=false;if(r)r.classList.remove('on');this.open=false;document.body.classList.remove('reading');if(was&&typeof setInert=='function'){if(!$('#modal').classList.contains('on'))setInert(false);const o=this.opener;this.opener=null;if(typeof restoreFocus=='function')restoreFocus(o)}},
   setMode(m){if(m!=='story'&&m!=='standard')return;STORE.set('readMode',m);this.show(this.id,m)},
