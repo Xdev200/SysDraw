@@ -13,7 +13,7 @@ const {launch,api,sleep}=require('./lib');
   await A.ev(()=>localStorage.clear());await p.reload();await p.waitForFunction(()=>typeof SysDraw=='object');await sleep(400);
   await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true);openScenario('b1',{quiet:true});setGraph({nodes:[{id:1,t:'client',x:20,y:90},{id:2,t:'server',x:20,y:260}],edges:[{a:1,b:2}]})});await sleep(300);
   await tap('.dd>button');t(await open(),`${w}: tapping File opens the menu`);
-  const f=await fits();t(f.inside&&f.bad.length==0&&f.n==11,`${w}: the whole menu is inside the viewport and every one of its ${f.n} items can be tapped (off: ${f.bad.join(',')||'none'})`);
+  const f=await fits();t(f.inside&&f.bad.length==0&&f.n==12,`${w}: the whole menu is inside the viewport and every one of its ${f.n} items can be tapped (off: ${f.bad.join(',')||'none'})`);
   t(f.minH>=31.5,`${w}: items are ≥32 px tall (${Math.round(f.minH)})`);
   await tap('#sv');t(!(await open())&&await A.ev(()=>/Saved/.test(document.querySelector('#toasts').innerText)),`${w}: tapping Save saves and closes the menu`);
   await A.ev(()=>setGraph({nodes:[{id:1,t:'client',x:20,y:90}],edges:[]}));await sleep(200);

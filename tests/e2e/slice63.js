@@ -59,7 +59,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
   await boot({xp:640,best:{b1:{stars:3,xp:155}},streak:4,bestStreak:6,lastDay:'2026-12-14',solves:4});
   await at('2026-12-15T06:30:00Z');
   s=await ui();t(s.streak==4&&s.hdr=='4',tag+'existing stored streak 4 loads unchanged');
-  await A.ev(()=>{openReader('caching','standard')});await p.waitForFunction(()=>Reader.open&&document.querySelector('#reader.on'),{timeout:8000}).catch(()=>{});await sleep(500);
+  await A.ev(()=>{openReader('caching','story')});await p.waitForFunction(()=>Reader.open&&document.querySelector('#reader.on'),{timeout:8000}).catch(()=>{});await sleep(500);
   s=await ui();t(s.streak==5&&s.stored.streak==5&&s.hdr=='5'&&await A.ev(()=>P.bestStreak)==6,tag+'a story read the next day extends the existing streak 4 to 5 (best stays 6)');
   await A.ev(()=>Reader.close());await sleep(200);
   t(!await ov(),tag+'no horizontal overflow');
