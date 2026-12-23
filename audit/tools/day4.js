@@ -42,7 +42,7 @@ const tctx=await mobile(b),tp=await tctx.newPage();const nav=[];tp.on('framenavi
 await fresh(tp);await tp.evaluate(()=>{openScenario('b1',{quiet:true});build([['client',16,120],['server',16,300]],[])});await sl(300);
 const cdp=await tctx.newCDPSession(tp);const T=(type,pt)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pt?[{x:pt.x,y:pt.y}]:[]});
 const ctr=sel=>tp.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}},sel);
-const nodeC=i=>tp.evaluate(i=>{const r=document.querySelectorAll('#ng .node rect')[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}},i);
+const nodeC=i=>tp.evaluate(i=>{const r=document.querySelectorAll('#ng .node>rect')[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}},i);
 const edges=()=>tp.evaluate(()=>SysDraw.graph.edges.length);const pan=()=>tp.evaluate(()=>({...SysDraw.pan}));const nodes=()=>tp.evaluate(()=>SysDraw.graph.nodes.map(n=>[n.x,n.y]));
 R.touch={};
 const port=await ctr('#ng .port');const n2=await nodeC(1);

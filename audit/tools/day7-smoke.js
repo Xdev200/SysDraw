@@ -39,7 +39,7 @@ for(const [W,H] of VPS){const mobile=W<=768;const touch=W<768;let b,p,errs,A,row
  const ids=(await A.graph()).nodes.map(n=>n.id);
  t(await shape()=='3n0e',`three parts added (${mobile?'Parts drawer, tap to add':'mouse drag from palette'}): `+await shape());
  const portOf=i=>A.ev(i=>{const n=document.querySelectorAll('#ng .node')[i];const pt=(n.closest('g')||n).querySelector('.port')||n.querySelector('.port');const r=pt.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}},i);
- const nodeC=i=>A.ev(i=>{const r=document.querySelectorAll('#ng .node rect')[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}},i);
+ const nodeC=i=>A.ev(i=>{const r=document.querySelectorAll('#ng .node>rect')[i].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}},i);
  for(const [a,c] of [[0,1],[1,2]]){
   if(mobile){await tapAt(...Object.values(await portOf(a)));await tapAt(...Object.values(await nodeC(c)))}
   else{await A.connectNodes(ids[a],ids[c])}}
