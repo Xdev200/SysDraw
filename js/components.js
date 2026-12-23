@@ -17,6 +17,6 @@ search:['','Search Index','Inverted-index full-text search engine.','Text search
 worker:['','Worker','Background process consuming jobs from a queue.','Transcoding, emails, fan-out, heavy compute.','Needs retries, idempotency, dead-letter queues.'],
 rl:['','Rate Limiter','Caps requests per client (token bucket / sliding window).','Public APIs, abuse protection.','Distributed counting needs a shared in-memory store; false positives.'],
 auth:['','Auth Service','Issues/validates identities and tokens (OAuth, JWT).','Any system with user accounts.','Central point of failure; token revocation trade-offs.'],
-mon:['','Monitoring','Metrics, logs, traces, alerting (Prometheus/Grafana).','Every production system.','Cardinality costs; alert fatigue.']};
+mon:['','Monitoring','Metrics, logs, traces, alerting (metrics and dashboards tools).','Every production system.','Cardinality costs; alert fatigue.']};
 
 let C=BACKEND_C;
