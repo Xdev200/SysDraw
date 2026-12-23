@@ -25,14 +25,14 @@
     const s=Math.min(dx?NW/2/Math.abs(dx):1e9,dy?NH/2/Math.abs(dy):1e9);return{x:cx+dx*s,y:cy+dy*s}}
   function panel(g,ox,oy,title,uid){
     const {pos,W,H}=layout(g),kind=new Map(g.nodes.map(n=>[n[0],n]));let s='';
-    s+=`<text x="${ox}" y="${oy-8}" font-family="Source Sans Pro, sans-serif" font-size="8" font-weight="700" letter-spacing="1.2" fill="${title==='BEFORE'?'#A8431F':'#24613D'}">${title}</text>`;
+    s+=`<text x="${ox}" y="${oy-8}" font-family="IBM Plex Sans, sans-serif" font-size="8" font-weight="700" letter-spacing="1.2" fill="${title==='BEFORE'?'#A8431F':'#24613D'}">${title}</text>`;
     s+=`<g stroke="#111" stroke-width="1.3" fill="none" marker-end="url(#sdarr${uid})">`;
     for(const [a,b] of g.edges){const pa=pos.get(a),pb=pos.get(b);if(!pa||!pb)continue;const p1=edgePt(pa,pb),p2=edgePt(pb,pa);
       s+=`<line x1="${(ox+p1.x).toFixed(1)}" y1="${(oy+p1.y).toFixed(1)}" x2="${(ox+p2.x).toFixed(1)}" y2="${(oy+p2.y).toFixed(1)}"/>`}
     s+='</g>';
     for(const [id,p] of pos){const n=kind.get(id),[fill,ink]=FILL[n[2]]||FILL.compute,x=ox+p.x,y=oy+p.y,lines=wrap(n[1]);
       s+=`<rect x="${x+2}" y="${y+2}" width="${NW}" height="${NH}" rx="9" fill="#111"/><rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="9" fill="${fill}" stroke="#111" stroke-width="1.4"${n[2]==='warn'?' stroke-dasharray="3 2"':''}/>`;
-      lines.forEach((l,i)=>{s+=`<text x="${x+NW/2}" y="${y+NH/2+3-(lines.length-1)*4.5+i*9}" text-anchor="middle" font-family="Source Sans Pro, sans-serif" font-size="${lines.length>1?7:7.6}" font-weight="600" fill="${ink}">${esc(l)}</text>`})}
+      lines.forEach((l,i)=>{s+=`<text x="${x+NW/2}" y="${y+NH/2+3-(lines.length-1)*4.5+i*9}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="${lines.length>1?7:7.6}" font-weight="600" fill="${ink}">${esc(l)}</text>`})}
     return{svg:s,W,H}}
   let seq=0;
   function storyDiagramSVG(d,opts){if(!d||!d.before||!d.after)return'';const uid=(opts&&opts.uid)||('s'+(++seq));
