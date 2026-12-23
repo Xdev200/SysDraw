@@ -241,3 +241,12 @@ test('story pages: "Open in SysDraw" goes to /#learn=<track>, never /?app=1#lear
 test('.count on the index keeps "65 topics" on one line (white-space:nowrap)',()=>{
   assert.match(rd('learn/learn.css'),/\.count\{[^}]*white-space:nowrap/);
 });
+
+// Remaining Weeks 1-5 fixes: the "(network angle)" label after an "Also covered as" link stays on one line at 375 px.
+test('Also covered as angle labels are wrapped in a nowrap span',()=>{
+  const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
+  const html=fs.readFileSync(path.join(root,'learn/websockets/index.html'),'utf8');
+  assert.match(html,/WebSockets Networking<\/a> <span class="nowrap">\(network angle\)<\/span>/);
+  assert.match(fs.readFileSync(path.join(root,'learn/learn.css'),'utf8'),/\.nowrap\{white-space:nowrap\}/);
+  assert.match(fs.readFileSync(path.join(root,'scripts/build-pages.js'),'utf8'),/class="nowrap"/);
+});

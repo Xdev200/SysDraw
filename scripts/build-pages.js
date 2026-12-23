@@ -215,7 +215,7 @@ function renderConcept(c,ctx){
   const rel=(c.related||[]).filter(id=>id!==c.id&&ctx.byId.has(id));
   if(rel.length)b+='<section><h2>Related topics</h2><ul class="related">'+rel.map(id=>'<li><a href="'+conceptUrl(id)+'">'+esc(displayTitle(ctx.byId.get(id)))+'</a></li>').join('')+'</ul></section>\n';
   const dups=ctx.dupsOf.get(c.id)||[];
-  if(dups.length)b+='<section><h2>Also covered as</h2><ul class="related">'+dups.map(d=>'<li><a href="'+conceptUrl(d.dup)+'">'+esc(displayTitle(ctx.byId.get(d.dup)))+'</a> ('+esc(generic(d.label).toLowerCase())+')</li>').join('')+'</ul></section>\n';
+  if(dups.length)b+='<section><h2>Also covered as</h2><ul class="related">'+dups.map(d=>'<li><a href="'+conceptUrl(d.dup)+'">'+esc(displayTitle(ctx.byId.get(d.dup)))+'</a> <span class="nowrap">('+esc(generic(d.label).toLowerCase())+')</span></li>').join('')+'</ul></section>\n';
   b+='</article>\n'+ctas(c.track);
   const nav=[];if(ctx.prev.get(c.id))nav.push('<a rel="prev" href="'+conceptUrl(ctx.prev.get(c.id))+'">← '+esc(displayTitle(ctx.byId.get(ctx.prev.get(c.id))))+'</a>');
   if(ctx.next.get(c.id))nav.push('<a rel="next" href="'+conceptUrl(ctx.next.get(c.id))+'">'+esc(displayTitle(ctx.byId.get(ctx.next.get(c.id))))+' →</a>');
@@ -365,6 +365,7 @@ const CSS='/* '+MARK+'. Do not edit by hand. Static /learn/ pages; colours, type
 '.angle-x{margin-bottom:0}\n'+
 'h3.pro{color:var(--ok)}h3.con{color:var(--bad)}\n'+
 'ul.pros,ul.cons{margin:0 0 var(--s-2);padding-left:var(--s-5)}\n'+
+'.nowrap{white-space:nowrap}\n'+
 'ul.related{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:var(--s-2)}\n'+
 'ul.related li a{display:inline-block;padding:var(--s-1) var(--s-3);background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-pill);text-decoration:none;font-weight:600}\n'+
 '.cta{display:flex;flex-wrap:wrap;gap:var(--s-3);background:none;border:0;box-shadow:none;padding:0}\n'+
