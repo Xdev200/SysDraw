@@ -31,7 +31,7 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');
  await sleep(4600);let side=await A.ev(()=>document.querySelector('#sideBody').innerText);t(/Hints/i.test(side)||await A.ev(()=>!!document.querySelector('#sideBody .rule .h')),'💡 Hint persists in the Scenario panel after the toast fades');
  const h1=await A.ev(()=>[...revealed]);await A.click('#hint');const h2=await A.ev(()=>[...revealed]);t(h2.length==h1.length+1,'second 💡 Hint reveals a different failing check ('+h2.length+')');
  await A.click('#chk');t(await A.ev(()=>document.querySelectorAll('#sideBody .rule .h').length)>=2,'revealed hints survive a re-Check');
- const rv=await p.$('#sideBody .rule button');if(rv){const n0=await A.ev(()=>revealed.size);await rv.click();await sleep(80);t(await A.ev(()=>revealed.size)==n0+1,'Reveal hint button on a failed check works')}
+ const rv=await p.$('#sideBody .rule button[data-act="revealHint"]');if(rv){const n0=await A.ev(()=>revealed.size);await rv.click();await sleep(80);t(await A.ev(()=>revealed.size)==n0+1,'Reveal hint button on a failed check works')}
  await A.ev(()=>{P.pro=true});await A.ev(()=>exportPNG());await sleep(1500);const files=fs.readdirSync(dl);t(files.some(f=>f.endsWith('.png')&&fs.statSync(dl+'/'+f).size>5000),'Export PNG downloads a file '+files.join(','));
  if(files[0])fs.copyFileSync(dl+'/'+files[0],'/tmp/export-test.png');
  t(errs.length==0,'no console/page errors '+errs.join(' | '));console.log(R.join('\n'));await b.close()})();

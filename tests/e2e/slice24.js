@@ -31,11 +31,11 @@ const {launch,api,sleep}=require('./lib');
  // build a partial design with the mouse, Check
  await A.dragPalette('client',450,250);await A.dragPalette('server',750,250);let g=await A.graph();await A.connectNodes(g.nodes[0].id,g.nodes[1].id);
  await A.click('#chk');await sleep(200);
- const after=await A.ev(()=>{const sb=document.querySelector('#sideBody'),rs=[...sb.querySelectorAll('.rule')];return{n:rs.length,ok:rs.filter(r=>!r.classList.contains('f')).length,fail:rs.filter(r=>r.classList.contains('f')).length,res:!!sb.querySelector('.res'),resBeforeList:sb.querySelector('.res').compareDocumentPosition(sb.querySelector('.checklist'))&Node.DOCUMENT_POSITION_FOLLOWING,todo:sb.querySelectorAll('.rule.todo').length,expOk:lastRes.rs.filter(r=>r.ok).length,btn:sb.querySelectorAll('.rule button').length,revealed:sb.querySelectorAll('.rule .h').length}});
+ const after=await A.ev(()=>{const sb=document.querySelector('#sideBody'),rs=[...sb.querySelectorAll('.rule')];return{n:rs.length,ok:rs.filter(r=>!r.classList.contains('f')).length,fail:rs.filter(r=>r.classList.contains('f')).length,res:!!sb.querySelector('.res'),resBeforeList:sb.querySelector('.res').compareDocumentPosition(sb.querySelector('.checklist'))&Node.DOCUMENT_POSITION_FOLLOWING,todo:sb.querySelectorAll('.rule.todo').length,expOk:lastRes.rs.filter(r=>r.ok).length,btn:sb.querySelectorAll('.rule button[data-act="revealHint"]').length,revealed:sb.querySelectorAll('.rule .h').length}});
  t(after.n==11&&after.ok==after.expOk&&after.todo==0&&after.fail==11-after.expOk,'after Check each row is ✅ or ❌ '+JSON.stringify(after));
  t(after.res&&after.resBeforeList,'stars and score sit directly above the list');
  t(after.btn==after.fail-after.revealed,'every failing row without a revealed hint offers "Reveal hint"');
- const before=await A.ev(()=>revealed.size);await A.click('#sideBody .rule button');t(await A.ev(()=>revealed.size)==before+1,'Reveal hint on a ❌ row reveals that row');
+ const before=await A.ev(()=>revealed.size);await A.click('#sideBody .rule button[data-act="revealHint"]');t(await A.ev(()=>revealed.size)==before+1,'Reveal hint on a ❌ row reveals that row');
  // stale note
  t(await A.ev(()=>document.getElementById('stale').hidden),'no stale note right after a Check');
  await A.dragPalette('sql',1000,420);await sleep(100);

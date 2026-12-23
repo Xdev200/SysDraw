@@ -43,17 +43,44 @@ function nodeText(t,name){const sp=[...name.matchAll(/ /g)].map(m=>m.index);if(n
  [name.slice(0,k+1),name.slice(k+1)].forEach((part,i)=>{const ts=el('tspan',{x:68,y:i?47:30});ts.textContent=part;t.append(ts)})}
 let armed=null,ptr=null; // armed: node id waiting for a second tap (tap port, tap target). ptr: the one active pointer gesture
 function draw(){const fa=document.activeElement,fn=fa&&fa.closest&&fa.closest('#ng g.node'),fid=fn?+fn.dataset.id:null;$('#vp').setAttribute('transform',`translate(${pan.x},${pan.y})`);const eg=$('#eg'),ng=$('#ng');eg.innerHTML='';ng.innerHTML='';
- g.edges.forEach(ed=>{const a=N(ed.a),b=N(ed.b);if(!a||!b)return;const d=ep(a,b),hit=el('path',{class:'ehit',d,'data-a':ed.a,'data-b':ed.b}),p=el('path',{class:'edge'+(sel&&sel.e==ed?' sel':''),d});
+ g.edges.forEach(ed=>{const a=N(ed.a),b=N(ed.b);if(!a||!b)return;const d=ep(a,b),hit=el('path',{class:'ehit',d,'data-a':ed.a,'data-b':ed.b}),p=el('path',{class:'edge'+(sel&&sel.e==ed?' sel':'')+(fbEdge(ed)?' fb':'')+(fbPulse&&fbEdge(ed)?' pulse':''),d});
   hit.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();armed=null;sel={e:ed};draw()};eg.append(hit,p)});
  if(armed&&!N(armed))armed=null;
  if(!armed)armedBy='ptr';const rid=N(kbId)?kbId:(g.nodes[0]&&g.nodes[0].id);
- g.nodes.forEach(n=>{const gr=el('g',{class:'node'+(sel&&sel.n==n?' sel':'')+(armed==n.id?' armed':''),transform:`translate(${n.x},${n.y})`,'data-id':n.id,tabindex:n.id==rid?0:-1,role:'button','aria-label':nodeAria(n)});gr.onfocus=()=>{kbId=n.id;ng.querySelectorAll('g.node').forEach(x=>x.setAttribute('tabindex',x===gr?'0':'-1'))};gr.onkeydown=e=>nodeKey(e,n);gr.append(el('rect',{width:W,height:H,rx:12}));
+ g.nodes.forEach(n=>{const gr=el('g',{class:'node'+(sel&&sel.n==n?' sel':'')+(armed==n.id?' armed':'')+fbNode(n.id),transform:`translate(${n.x},${n.y})`,'data-id':n.id,tabindex:n.id==rid?0:-1,role:'button','aria-label':nodeAria(n)});gr.onfocus=()=>{kbId=n.id;ng.querySelectorAll('g.node').forEach(x=>x.setAttribute('tabindex',x===gr?'0':'-1'))};gr.onkeydown=e=>nodeKey(e,n);gr.append(el('rect',{width:W,height:H,rx:12}));
   const ic=el('svg',{x:14,y:14,width:40,height:40,viewBox:ICON_VB,'aria-hidden':'true'});ic.innerHTML=(ICON[n.t]||ICON.client)();const t2=el('text',{x:68,y:39});nodeText(t2,cname(n.t));gr.append(ic,t2);
   const ph=el('circle',{class:'porthit',cx:W,cy:H/2,r:14}),pt=el('circle',{class:'port',cx:W,cy:H/2,r:6});ph.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();startLink(n,ev)};gr.append(ph,pt);
   gr.onpointerdown=ev=>{if(!ev.isPrimary||ev.button)return;ev.stopPropagation();dropKbFocus();sel={n};drag(n,ev);draw()};ng.append(gr)});
  $('#armNote').hidden=!armed;if(armed)$('#armNote').textContent=armedBy=='key'?`Connecting from ${nodeLabel(N(armed))}: arrow keys choose a part, Enter connects, Escape cancels`:'Tap another part to connect';
  if(fid!=null){const e=nodeEl(fid);if(e)e.focus({preventScroll:true})}
  syncDel();syncEmpty();if(typeof Onboarding!='undefined')Onboarding.tick()}
+// ---------- W1-8 canvas feedback after Check ----------
+// fb: the last Check's rules, while its outlines are shown. View-only state: never saved, never in undo history.
+// pick: the row whose button was activated (only that rule's targets are outlined), or null (every failing rule).
+let fb=null,fbPulse=false,fbTimer=0;
+function fbShown(){if(!fb||!lastRes||lastRes.stale)return null;const s=fb.s;
+  if(fb.pick!=null){const r=fb.rs[fb.pick];return r&&!r.ok?ruleTargets(r,g,s):null}
+  return failingTargets(fb.rs,g,s)}
+function fbNode(id){const t=fbShown();if(!t||!t.nodes.includes(id))return'';return' fb'+(t.need.includes(id)?' need-edge':'')+(fbPulse?' pulse':'')}
+function fbEdge(e){const t=fbShown();return !!t&&t.edges.some(z=>z.a==e.a&&z.b==e.b)}
+function clearFeedback(){if(!fb)return;fb=null;fbPulse=false;clearTimeout(fbTimer);draw();
+  // the ❌ row buttons only make sense while the outlines can be shown; unwrap them without rebuilding the panel
+  document.querySelectorAll('#sideBody button.rulego').forEach(b=>{const sp=b.querySelector('.sr:last-child');if(sp&&/Show on canvas/.test(sp.textContent))sp.remove();b.replaceWith(...b.childNodes)});document.querySelectorAll('#sideBody .rule.picked').forEach(r=>r.classList.remove('picked'))}
+function focusRule(i){if(!fb||!lastRes||lastRes.stale){announce('Press Check design to see which parts a failing check refers to.');return}
+  const r=fb.rs[i];if(!r||r.ok)return;fb.pick=i;const t=ruleTargets(r,g,fb.s);
+  const first=t.nodes.map(N).find(Boolean);if(first)reveal(first);
+  fbPulse=true;draw();clearTimeout(fbTimer);fbTimer=setTimeout(()=>{fbPulse=false;draw()},1600);
+  const closedDrawer=narrow()&&document.body.getAttribute('data-drawer')=='side';if(closedDrawer)setDrawer('');
+  document.querySelectorAll('#sideBody .rulego').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.i==i)));document.querySelectorAll('#sideBody .rule').forEach(x=>x.classList.toggle('picked',!!x.querySelector('.rulego[data-i="'+i+'"]')));
+  // on phones the Panel drawer closes so the canvas shows: focus goes to the highlighted part (or the Panel button if nothing is highlighted)
+  if(closedDrawer){if(first&&nodeEl(first.id))focusNode(first.id);else $('#btnPanel').focus({preventScroll:true})}
+  else{const b=document.querySelector('#sideBody .rulego[data-i="'+i+'"]');if(b)b.focus({preventScroll:true})}
+  const names=t.nodes.map(N).filter(Boolean).map(nodeLabel),en=t.edges.length;
+  let m=`${r.label}: `;
+  m+=names.length?`highlighted ${names.join(', ')}`:'nothing on the canvas matches yet';
+  if(en)m+=`${names.length?', and ':''}${plural(en,'arrow')}`;
+  if(t.missing.length)m+=`. Missing: ${t.missing.join(', ')}`;
+  announce(m+'.')}
 // ---------- empty canvas + progressive tip (W1-10) ----------
 // card: no nodes yet (and the tour is not talking). pill: step 1 until the first arrow, then the pan / Delete tips for 8 s, then gone for good (ui.tipDone).
 const TIP_A='Drag a part onto the canvas, then drag from its orange dot to another part to connect them.',TIP_B='Click a part to learn about it. Delete removes the selection (on touch, tap the Delete button). Drag the background to pan.';
@@ -139,7 +166,7 @@ onkeydown=e=>{if(typeof Reader!='undefined'&&Reader.open){Reader.key(e);return}i
  if((e.key=='Delete'||e.key=='Backspace')&&sel&&!(e.target.closest&&e.target.closest('button,a,summary'))){e.preventDefault();deleteSelection()}};
 // replaceGraph: the user replaced the canvas (Clear, Reset, Load, Import). setGraph: the app swapped it (open scenario, test hook).
 function replaceGraph(x){setGraph(x,true);touch()}
-function setGraph(x,keepHist){armed=null;kbId=null;const hadI=inspectId!=null;inspectId=null;g=JSON.parse(JSON.stringify(x||{nodes:[],edges:[]}));nid=Math.max(0,...g.nodes.map(n=>n.id))+1;sel=null;pan={x:0,y:0};if(!keepHist)Hist.reset();draw();if(hadI&&tab=='inspect'&&!inspectC)renderSide()}
+function setGraph(x,keepHist){fb=null;fbPulse=false;armed=null;kbId=null;const hadI=inspectId!=null;inspectId=null;g=JSON.parse(JSON.stringify(x||{nodes:[],edges:[]}));nid=Math.max(0,...g.nodes.map(n=>n.id))+1;sel=null;pan={x:0,y:0};if(!keepHist)Hist.reset();draw();if(hadI&&tab=='inspect'&&!inspectC)renderSide()}
 // ---------- side panel ----------
 function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));renderSide()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
@@ -199,7 +226,9 @@ function scoreLine(r){const n=r.rs.length,ok=r.rs.filter(x=>x.ok).length,cap=r.c
 function checkToast(r){const f=r.rs.filter(x=>!x.ok).length,xp=r.award.total?`+${r.award.total} XP`:r.stars==3?'No new XP. You already hold the top score here.':'No new XP. Beat your best score to earn more.';
  return r.stars==3?[ui('trophy')+'Perfect design!',`${starStr(3)} ${xp}`]:[`${r.stars}★ earned`,`${plural(f,'check')} still failing. ${xp}`]}
 // One row per graded rule, in grading order. Before the first Check every row is ☐; after it ✅ / ❌.
-const ruleRow=(x,i,state)=>`<div class="rule${state=='fail'?' f':state=='todo'?' todo':''}"><span aria-hidden="true">${ui(state=='ok'?'checkcircle':state=='fail'?'xcircle':'box')}</span><div><span class=sr>${state=='ok'?'Passing: ':state=='fail'?'Failing: ':'Not checked yet: '}</span>${esc(x.label)}${state=='fail'?(revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:`<div><button data-act="revealHint" data-i="${i}">${ui('bulb')}Reveal hint</button></div>`):state=='todo'&&revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:''}</div></div>`;
+// W1-8: after a Check, a failing row's label is a button that shows the row's parts on the canvas
+const ruleRow=(x,i,state)=>{const show=state=='fail'&&!!fb,lab=`<span class=sr>${state=='ok'?'Passing: ':state=='fail'?'Failing: ':'Not checked yet: '}</span>${esc(x.label)}`;
+ return`<div class="rule${state=='fail'?' f':state=='todo'?' todo':''}${show&&fb.pick==i?' picked':''}"><span aria-hidden="true">${ui(state=='ok'?'checkcircle':state=='fail'?'xcircle':'box')}</span><div>${show?`<button type=button class="ghost rulego" data-act="focusRule" data-i="${i}" aria-pressed="${fb.pick==i}">${lab}<span class=sr>. Show on canvas</span></button>`:lab}${state=='fail'?(revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:`<div><button data-act="revealHint" data-i="${i}">${ui('bulb')}Reveal hint</button></div>`):state=='todo'&&revealed.has(x.label)?`<div class=h>${ui('bulb')}${esc(x.hint)}</div>`:''}</div></div>`};
 function checklistHTML(s){const r=lastRes;
  if(!r){const live=grade(s,g).rs;return`<div class=checklist>${live.map((x,i)=>ruleRow(x,i,'todo')).join('')}</div><p class=mut id=chkNote>${plural(live.length,'check')} grade your design. Press <b>Check design</b> to see which pass.</p>`}
  return`<div class=res><div class=stars>${starStr(r.stars)}</div><div class=score>${scoreLine(r)}</div>${xpLine(r)}<p class="mut stale" id=stale${r.stale?'':' hidden'}>Edited since your last Check. Press <b>Check design</b> to refresh.</p></div>${shareRowHTML(s)}<div class=checklist>${r.rs.map((x,i)=>ruleRow(x,i,x.ok?'ok':'fail')).join('')}</div>`}
@@ -250,7 +279,7 @@ function doCheck(){const s=cur||{rules:['entry','db','mon','conn'],required:[],f
  touchStreak('check');// W4-5: every Check run counts, also in free build and with 0 stars
  trackOnce('firstCheck','first_check',{id:cur?cur.id:null,stars:r.stars});
  if(cur){r.award=award(cur,r,r.noHints);if(r.stars>0){track('scenario_complete',{id:cur.id,tier:cur.tier,stars:r.stars,pct:r.pct,xp:r.award.total,noHints:r.noHints});if(r.stars==3)confetti(220);toast(...checkToast(r))}}
- lastRes=r;announceCheck(r);updateHeader();setTab('brief');if(narrow()){setDrawer('side');const sb=$('#sideBody'),rs=$('#sideBody .res');if(rs)sb.scrollTop+=rs.getBoundingClientRect().top-sb.getBoundingClientRect().top-6}Onboarding.onCheck();return r}
+ lastRes=r;fb={rs:r.rs,s,pick:null};fbPulse=false;draw();announceCheck(r);updateHeader();setTab('brief');if(narrow()){setDrawer('side');const sb=$('#sideBody'),rs=$('#sideBody .res');if(rs)sb.scrollTop+=rs.getBoundingClientRect().top-sb.getBoundingClientRect().top-6}Onboarding.onCheck();return r}
 function revealHint(label){if(revealed.has(label))return;if(!spendHint()){showPricing(`You've used today's ${CONFIG.FREE.hintsPerDay} free hints`);return}attemptHints++;revealed.add(label);updateHeader();renderSide()}
 function hintBtn(){const s=cur||{rules:['entry','db','mon','conn'],required:[],forbidden:[]};const r=grade(s,g);const fail=r.rs.filter(x=>!x.ok);
  if(!fail.length){toast(ui('check')+'All checks pass','Press Check design to collect your stars.');return}
@@ -315,7 +344,7 @@ function clearCanvas(){if(!g.nodes.length&&!g.edges.length)return;
 const AUTOSAVE_MS=400;let asTimer=null,asKey=null;
 const draftKey=()=>'draft.'+(cur?cur.id:'free');
 const setAsv=(t,ic)=>{const e=$('#asv');if(e)e.innerHTML=(ic?ui(ic):'')+t};
-function touch(){Hist.push();if(lastRes&&!lastRes.stale){lastRes.stale=true;const e=document.getElementById('stale');if(e)e.hidden=false}asKey=draftKey();clearTimeout(asTimer);asTimer=setTimeout(flushAutosave,AUTOSAVE_MS);setAsv('Saving…');if(tab=='inspect'&&inspectId!=null&&!inspectC)renderSide()}
+function touch(){clearFeedback();Hist.push();if(lastRes&&!lastRes.stale){lastRes.stale=true;const e=document.getElementById('stale');if(e)e.hidden=false}asKey=draftKey();clearTimeout(asTimer);asTimer=setTimeout(flushAutosave,AUTOSAVE_MS);setAsv('Saving…');if(tab=='inspect'&&inspectId!=null&&!inspectC)renderSide()}
 function flushAutosave(){clearTimeout(asTimer);asTimer=null;if(!asKey)return;const k=asKey;asKey=null;
  {const ok=STORE.set(k,JSON.stringify({v:1,at:new Date().toISOString(),graph:{nodes:g.nodes,edges:g.edges}}));setAsv(ok?'Draft saved':'Not saved',ok?'check':'warning')}}
 function dropDraft(){clearTimeout(asTimer);asTimer=null;asKey=null;STORE.del(draftKey());setAsv('')}
@@ -454,6 +483,7 @@ const ACTIONS={
  revealHint:el=>{const x=lastRes&&lastRes.rs[+el.dataset.i];if(x)revealHint(x.label)},
  readStory:el=>readScenarioStory(el.dataset.id),
  shareCard:()=>SysDrawShare.shareCard(),
+ focusRule:el=>focusRule(+el.dataset.i),
  showPricing:()=>showPricing(),
  openScenario:el=>openScenario(el.dataset.id),
  briefLang:el=>setBriefLang(el.dataset.lang),

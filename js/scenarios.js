@@ -50,8 +50,8 @@ const RL={
   tokenCache:rule('Token validation results cached',g=>Gx.edge(g,['gw','auth'],'cache'),'Introspecting every token against the Auth Service adds latency. Cache validation results/JWKS keys in the cache: connect Gateway or Auth Service → Cache.'),
   mobileClient:rule('Mobile clients supported',g=>Gx.reach(g,'mobile',[...SRV,'gw','lb']),'Riders and drivers are on phones: add a Mobile App client and connect it to your entry point.')
 };
-const needRule=(t,n=1)=>({cap:0,...rule(`Uses ${n>1?n+'× ':''}${cname(t)}`,g=>Gx.cnt(g,t)>=n,`This scenario requires ${n>1?n+' ':'a '}${cname(t)}. ${((typeof comp==='function'&&comp(t))||C[t]||BACKEND_C[t]||FRONTEND_C[t]||[])[3]||''}`)});
-const forbidRule=(t,why)=>rule(`No ${cname(t)}`,g=>!Gx.has(g,t),why||`${cname(t)} is not allowed in this scenario.`);
+const needRule=(t,n=1)=>({cap:0,key:'need:'+t,...rule(`Uses ${n>1?n+'× ':''}${cname(t)}`,g=>Gx.cnt(g,t)>=n,`This scenario requires ${n>1?n+' ':'a '}${cname(t)}. ${((typeof comp==='function'&&comp(t))||C[t]||BACKEND_C[t]||FRONTEND_C[t]||[])[3]||''}`)});
+const forbidRule=(t,why)=>({key:'forbid:'+t,...rule(`No ${cname(t)}`,g=>!Gx.has(g,t),why||`${cname(t)} is not allowed in this scenario.`)})
 // Sanity rules. A failed rule with cap:n limits the result to n stars whatever the pass rate:
 // a missing required component caps at 0, unrelated components or backwards arrows cap at 1.
 // s.allow = required ∪ reference-solution types ∪ starting-design types; ANY_OK is never "unrelated".
@@ -59,11 +59,11 @@ const ANY_OK={backend:['dns','mon'],frontend:['dns','cdn','error-tracking']};
 const ALL_CLI=[...CLI,'browser-client'],IN_BROWSER=['service-worker','state-store','client-cache','web-worker','design-system'],STORES=['sql','nosql','replica','s3','object-storage'];
 function allowSet(s){const a=new Set([...(s.allow||[]),...(s.required||[]),...ANY_OK[s.track=='frontend'?'frontend':'backend']]);if(CLI.some(t=>a.has(t)))CLI.forEach(t=>a.add(t));return a}
 function allowRule(s){const a=allowSet(s),extra=g=>[...new Set(g.nodes.map(n=>n.t).filter(t=>!a.has(t)))];
-  return{cap:1,...rule('Only components this brief needs',g=>!extra(g).length,'Some components on the canvas are not needed for this brief. Remove anything the requirements do not call for.'),
+  return{cap:1,key:'allow',...rule('Only components this brief needs',g=>!extra(g).length,'Some components on the canvas are not needed for this brief. Remove anything the requirements do not call for.'),
     why:g=>{const x=extra(g);return'Not needed here: '+x.map(cname).join(', ')+(x.length>1?'. Remove them.':'. Remove it.')}}}
 // arrows run caller → callee: nothing calls into a client (except in-browser pieces), and data stores only replicate to other stores or report to monitoring
 const backwards=g=>g.edges.filter(e=>{const a=tp(g,e.a),b=tp(g,e.b);return(ALL_CLI.includes(b)&&!IN_BROWSER.includes(a))||(STORES.includes(a)&&!STORES.includes(b)&&b!='mon')});
-const flowRule={cap:1,...rule('Arrows point downstream (caller → callee)',g=>!backwards(g).length,'Arrows show who calls whom: clients start requests and data stores answer them. Reverse any arrow that points into a client or out of a database / object store.'),
+const flowRule={cap:1,key:'flow',...rule('Arrows point downstream (caller → callee)',g=>!backwards(g).length,'Arrows show who calls whom: clients start requests and data stores answer them. Reverse any arrow that points into a client or out of a database / object store.'),
   why:g=>'Reverse: '+backwards(g).slice(0,3).map(e=>cname(tp(g,e.a))+' → '+cname(tp(g,e.b))).join(', ')+(backwards(g).length>3?' …':'')+'.'};
 // layout helper for incident starting designs: [type,x,y] nodes, [i,j] edges (1-based)
 const layout=(ns,es)=>({nodes:ns.map(([t,x,y],i)=>({id:i+1,t,x,y})),edges:es.map(([a,b])=>({a,b}))});
@@ -253,7 +253,93 @@ const BACKEND_SCENARIOS=[
  model:'Clone the stack into a second region (LB + servers + cache), and point DNS → both LBs with health checks. Replicate SQL cross-region and automate promotion. Put a CDN in front, and monitor per region. Run regular region-evacuation drills.'}
 ];
 const SCENARIOS=BACKEND_SCENARIOS;
-function scenarioRules(s){return[...(s.required||[]).map(t=>needRule(t)),...(s.forbidden||[]).map(([t,w])=>forbidRule(t,w)),...(s.rules||[]).map(k=>{if(!RL[k])throw new Error('unknown rule '+k+' in '+(s.id||'?'));return RL[k]}),...(s.allow?[allowRule(s)]:[]),flowRule]}
+function scenarioRules(s){for(const k in RL)if(!RL[k].key)RL[k].key=k;return[...(s.required||[]).map(t=>needRule(t)),...(s.forbidden||[]).map(([t,w])=>forbidRule(t,w)),...(s.rules||[]).map(k=>{if(!RL[k])throw new Error('unknown rule '+k+' in '+(s.id||'?'));return RL[k]}),...(s.allow?[allowRule(s)]:[]),flowRule]}
 function grade(s,g){const rs=scenarioRules(s).map(r=>{const ok=!!r.test(g);return{...r,ok,hint:!ok&&r.why?r.why(g):r.hint}}),ok=rs.filter(r=>r.ok).length,pct=Math.round(100*ok/rs.length);
   const raw=pct>=100?3:pct>=80?2:pct>=60?1:0,caps=rs.filter(r=>!r.ok&&r.cap!=null),cap=caps.length?Math.min(...caps.map(r=>r.cap)):3;
   return{rs,pct,stars:Math.min(raw,cap),capped:raw>cap?caps.find(r=>r.cap==cap).label:null}}
+// ---------- W1-8: canvas feedback after Check ----------
+// ruleTargets(rule,g,s) says what a failing graded rule points at on the canvas:
+//   nodes: ids to outline, need: ids drawn with a dashed outline (.need-edge), the spot where a missing part or arrow belongs,
+//   edges: [{a,b}] to outline, missing: names of component types the rule wants that are not on the canvas.
+// A rule that wants a part which is absent outlines the parts it should connect to (dashed); a part that is present but not wired
+// is outlined together with the parts it should be wired to.
+const RT_STORES=[...STORES];
+function ruleTargets(r,g,s){
+  const fe=!!(s&&s.track=='frontend'),out={nodes:[],need:[],edges:[],missing:[]};
+  const ids=t=>g.nodes.filter(n=>A(t).includes(n.t)).map(n=>n.id);
+  const add=(list,xs)=>xs.forEach(x=>{if(!list.includes(x))list.push(x)});
+  const names=t=>A(t).map(cname).join(' / ');
+  const E=(a,b)=>g.edges.filter(e=>(a==null||A(a).includes(tp(g,e.a)))&&(b==null||A(b).includes(tp(g,e.b)))).map(e=>({a:e.a,b:e.b}));
+  const linked=(id,types)=>g.edges.some(e=>(e.a==id&&A(types).includes(tp(g,e.b)))||(e.b==id&&A(types).includes(tp(g,e.a))));
+  // want: the canvas needs a part of type t. Present → outline it; absent → dash the anchors it should attach to.
+  const want=(t,anchors)=>{const have=ids(t);if(have.length){add(out.nodes,have);return have}out.missing.push(names(t));const an=ids(anchors);add(out.nodes,an);add(out.need,an);return[]};
+  // link: an arrow between a and b is needed. Both present → outline them (and dash them if the arrow is missing); one absent → want it.
+  const link=(a,b)=>{const ia=ids(a),ib=ids(b);if(!ia.length){want(a,b);if(!ib.length)out.missing.push(names(b));return}
+    if(!ib.length){want(b,a);return}add(out.nodes,ia);add(out.nodes,ib);if(!E(a,b).length){add(out.need,ia);add(out.need,ib)}};
+  const k=r.key||'';
+  const CLIX=fe?['browser-client']:CLI,SRVFE=['rest-api','graphql-layer','bff','api-gateway'];
+  if(k.startsWith('need:')){const t=k.slice(5);if(!ids(t).length){out.missing.push(cname(t));const an=g.nodes.filter(n=>!n.t||true).map(n=>n.id);add(out.need,[])}}
+  else if(k.startsWith('forbid:')){add(out.nodes,ids(k.slice(7)))}
+  else switch(k){
+    case 'entry':{const c=ids(CLI);add(out.nodes,c);const sv=want(SRV,CLI);add(out.nodes,sv);if(sv.length&&c.length)add(out.need,[...c,...sv]);break}
+    case 'db':link(SRV,DBS);break;
+    case 'scale':{want(['lb','gw'],SRV);const sv=ids(SRV);add(out.nodes,sv);break}
+    case 'cache':link(SRV,'cache');break;
+    case 'replica':link(DBS,'replica');break;
+    case 'queue':link([...SRV,'gw'],'queue');link('queue','worker');break;
+    case 'cdn':link([...CLI,'dns'],'cdn');break;
+    case 'cdnOrigin':link('cdn','s3');break;
+    case 's3':{const b=want('s3',[...SRV,'worker']);break}
+    case 'rl':{const x=want('rl',[...CLI,...SRV]);break}
+    case 'rlstore':link('rl','cache');break;
+    case 'nosql':{want('nosql',[...SRV,'worker','queue']);break}
+    case 'sqlStore':{want('sql',[...SRV,'worker']);break}
+    case 'mon':{const m=ids('mon');if(m.length){add(out.nodes,m);add(out.need,m)}else want('mon',[...SRV,...DBS]);break}
+    case 'auth':link([...SRV,'gw'],'auth');break;
+    case 'dns':link(CLI,'dns');break;
+    case 'gw':{want('gw',[...CLI,...SRV]);add(out.nodes,ids(SRV));break}
+    case 'micro':{add(out.nodes,ids('micro'));add(out.nodes,ids(['gw','lb']));if(ids('micro').length<3)out.missing.push('Microservice');break}
+    case 'search':{want('search',[...SRV,'worker','queue']);break}
+    case 'searchAsync':link('queue','search');break;
+    case 'conn':{const lone=g.nodes.filter(n=>!g.edges.some(e=>e.a==n.id||e.b==n.id)).map(n=>n.id);add(out.nodes,lone);add(out.need,lone);if(g.nodes.length<2)add(out.nodes,g.nodes.map(n=>n.id));break}
+    case 'noDirectDB':{const es=E(CLI,[...DBS,'cache','replica']);out.edges.push(...es);es.forEach(e=>add(out.nodes,[e.a,e.b]));break}
+    case 'noSyncWorker':{const es=E(SRV,'worker');out.edges.push(...es);es.forEach(e=>add(out.nodes,[e.a,e.b]));break}
+    case 'multiregion':{add(out.nodes,ids(['lb','gw','dns']));if(ids(['lb','gw']).length<2)out.missing.push('Load Balancer');break}
+    case 'regionDB':link(DBS,['replica',...DBS]);break;
+    case 'authStore':link('auth',DBS);break;
+    case 'sessionCache':{want('cache',['auth',...SRV]);break}
+    case 'loginRL':{want('rl',CLI);want('auth','rl');break}
+    case 'searchRead':link(SRV,'search');break;
+    case 'gwAuth':link('gw','auth');break;
+    case 'tokenCache':{want('cache',['gw','auth']);break}
+    case 'mobileClient':{want('mobile',[...SRV,'gw','lb']);break}
+    case 'allow':{const a=allowSet(s);add(out.nodes,g.nodes.filter(n=>!a.has(n.t)).map(n=>n.id));break}
+    case 'flow':{const es=backwards(g).map(e=>({a:e.a,b:e.b}));out.edges.push(...es);es.forEach(e=>add(out.nodes,[e.a,e.b]));break}
+    // frontend
+    case 'fEntry':{const c=ids('browser-client');add(out.nodes,c);if(!c.length)out.missing.push(cname('browser-client'));break}
+    case 'fAssets':{const d=ids(['cdn','image-cdn']);if(d.length){add(out.nodes,d);add(out.nodes,ids(['browser-client','dns','service-worker']));add(out.need,d)}else want(['cdn','image-cdn'],['browser-client','dns','service-worker']);break}
+    case 'fCdnOrigin':link(['cdn','image-cdn'],['object-storage','origin-cache','image-cdn','video-streaming']);break;
+    case 'fSW':{want('service-worker','browser-client');link('service-worker','client-cache');break}
+    case 'fBff':case 'fBffMulti':{want(['bff','api-gateway'],'browser-client');add(out.nodes,ids(FSVC_T));break}
+    case 'fState':{want('state-store','browser-client');break}
+    case 'fCache':{const c=ids(['client-cache','origin-cache']);if(c.length){add(out.nodes,c);add(out.need,c)}else want(['client-cache','origin-cache'],['browser-client','bff','service-worker']);break}
+    case 'fSearch':{want('search-service',['browser-client','bff']);if(!ids(['client-cache','origin-cache']).length)want(['client-cache','origin-cache'],['browser-client','search-service']);break}
+    case 'fWS':{want('websocket-server',['browser-client','bff','api-gateway','load-balancer']);break}
+    case 'fSSE':{want('sse-endpoint',['browser-client','bff','api-gateway']);break}
+    case 'fLive':{if(!ids(['websocket-server','sse-endpoint']).length)want(['websocket-server','sse-endpoint'],['browser-client','bff','api-gateway']);break}
+    case 'fPresence':{want('presence-service',['websocket-server','browser-client']);break}
+    case 'fAuth':{want('auth-service',['browser-client','bff','api-gateway','edge-functions','websocket-server']);break}
+    case 'fIdp':link(['auth-service','browser-client'],'identity-provider');break;
+    case 'fUpload':{want('upload-service','browser-client');link('upload-service','object-storage');break}
+    case 'fVideo':{want('cdn','browser-client');want('video-streaming','cdn');break}
+    case 'fWorker':link('browser-client','web-worker');break;
+  }
+  // need:<type>: the required part is missing → dash the parts it would connect to is not knowable, so dash nothing and
+  // outline every part; if the part exists but too few copies, outline the copies.
+  if(k.startsWith('need:')){const t=k.slice(5),have=ids(t);if(have.length)add(out.nodes,have);else{add(out.nodes,g.nodes.map(n=>n.id));add(out.need,g.nodes.filter(n=>CLIX.includes(n.t)||SRV.includes(n.t)||n.t=='browser-client'||n.t=='bff').map(n=>n.id))}}
+  out.need=out.need.filter(id=>out.nodes.includes(id));
+  return out}
+const FSVC_T=['rest-api','graphql-layer','search-service','auth-service','notification-service','upload-service','origin-cache','image-cdn','object-storage','video-streaming','presence-service','identity-provider'];
+// union of the targets of every failing rule (drawn right after a Check)
+function failingTargets(rs,g,s){const out={nodes:[],need:[],edges:[],missing:[]};rs.filter(r=>!r.ok).forEach(r=>{const t=ruleTargets(r,g,s);
+  t.nodes.forEach(x=>{if(!out.nodes.includes(x))out.nodes.push(x)});t.need.forEach(x=>{if(!out.need.includes(x))out.need.push(x)});t.edges.forEach(e=>{if(!out.edges.some(z=>z.a==e.a&&z.b==e.b))out.edges.push(e)})});return out}

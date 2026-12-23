@@ -286,3 +286,13 @@ body.rdload,body.rdload *{cursor:progress}
 
 /* Week 4 Day 6: the profile stats grid (4 columns) was clipped at the right edge of the modal on narrow phones */
 @media (max-width:480px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+
+/* W1-8 canvas feedback after Check: parts and arrows named by a failing check are outlined; .need-edge marks the spot where a missing part or arrow belongs */
+.node.fb>rect{stroke:var(--terra);stroke-width:4;stroke-dasharray:none}
+.node.need-edge>rect{stroke-dasharray:8 5}
+.edge.fb{stroke:var(--terra);stroke-width:5}
+.node.fb.pulse>rect,.edge.fb.pulse{animation:fbpulse .5s ease-in-out 3}
+@keyframes fbpulse{50%{stroke-width:8;opacity:.55}}
+button.rulego{display:inline;padding:0;margin:0;font:inherit;font-weight:600;text-align:left;white-space:normal;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+button.rulego:hover{text-decoration-style:solid}
+.rule.picked{background:var(--highlight-tint,var(--surface-sunk))}
