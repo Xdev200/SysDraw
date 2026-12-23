@@ -60,7 +60,8 @@ const SysDrawShare=(()=>{
  // Two card layouts. 'split' (Day 2): text column on the left, tall diagram panel on the right.
  // 'wide': a text band under the header and a full-width, short diagram panel below it, for wide horizontal diagrams.
  const DM=14; // margin around the diagram bounds inside the exported SVG (straight edges never leave the node bounds)
- const PANELS={split:{x:548,y:156,w:588,h:430,pad:16},wide:{x:64,y:312,w:1072,h:274,pad:16}};
+ // 'tall' (remaining-fixes): the right panel uses the full card height, header included; the tagline moves under the wordmark on the left.
+ const PANELS={split:{x:548,y:156,w:588,h:430,pad:16},wide:{x:64,y:312,w:1072,h:274,pad:16},tall:{x:548,y:44,w:588,h:542,pad:16}};
  const WIDE_ASPECT=2.6;
  // fit a dw x dh diagram inside a panel with padding: contain, centred, never larger than MAX_SCALE of its own size
  const MAX_SCALE=1.6;
@@ -69,8 +70,9 @@ const SysDrawShare=(()=>{
   return{k,x:panel.x+(panel.w-w)/2,y:panel.y+(panel.h-h)/2,w,h}}
  // pick the layout that draws the diagram larger (ties keep 'split'); empty canvas keeps 'split'
  function cardLayout(dw,dh){if(!(dw>0&&dh>0))return'split';
-  const a=fitDiagram(dw,dh,PANELS.split).k,b=fitDiagram(dw,dh,PANELS.wide).k;
-  return dw/dh>=WIDE_ASPECT&&b>a*1.05?'wide':'split'}
+  const a=fitDiagram(dw,dh,PANELS.split).k,b=fitDiagram(dw,dh,PANELS.wide).k,c=fitDiagram(dw,dh,PANELS.tall).k;
+  if(dw/dh>=WIDE_ASPECT&&b>a*1.05)return'wide';
+  return c>a*1.05?'tall':'split'}
  // fit a title into a box: try sizes from max down to min, with up to maxLines lines; if it still overflows at min,
  // wrap to maxLines with an ellipsis. measureAt(size) returns a measure function for that font size.
  function fitTitle(measureAt,text,maxWidth,maxLines,maxSize,minSize){const t=cleanTitle(text)||'Free build';let size=maxSize;
@@ -100,11 +102,11 @@ const SysDrawShare=(()=>{
   c.lineWidth=6;c.strokeStyle=col.ink;roundRect(c,20,20,CARD_W-40,CARD_H-40,28);c.stroke();
   // header: mark + wordmark, hairline under it
   logoMark(c,64,56,60,col.accent,col.paper,col.ink);c.fillStyle=col.ink;c.font='800 44px '+font('--font-display');c.textBaseline='middle';c.textAlign='left';c.fillText('SysDraw',140,88);
-  c.fillStyle=col.mut;c.font='600 24px '+font('--font-body');c.textAlign='right';c.fillText('Learn system design by building',CARD_W-64,90);c.textAlign='left';
+  c.fillStyle=col.mut;c.font='600 24px '+font('--font-body');if(layout==='tall'){c.textAlign='left';c.fillText('Learn system design by building',140,124)}else{c.textAlign='right';c.fillText('Learn system design by building',CARD_W-64,90)}c.textAlign='left';
   c.fillStyle=col.rule;c.fillRect(64,140,CARD_W-128,3);
   const disp=n=>'800 '+n+'px '+font('--font-display'),measureAt=n=>{c.font=disp(n);return s=>c.measureText(s).width};
   let title;
-  if(layout==='split'){
+  if(layout==='split'||layout==='tall'){
    // left column: label, title (top-anchored, up to 3 lines), status row at a fixed height, footer
    const LX=64,LW=440,TOP=204,BOTTOM=424; // title glyphs stay between TOP and BOTTOM; the status row is centred at 470
    c.fillStyle=col.mut;c.font='700 22px '+font('--font-body');c.fillText(kindLabel(inp),LX,186);

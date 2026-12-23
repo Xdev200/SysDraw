@@ -57,10 +57,10 @@ test('cardLayout picks the wide layout for wide horizontal diagrams and split fo
   const b1w=3*180+2*80+28,rowH=68+28;
   assert.equal(S.cardLayout(b1w,rowH),'wide','b1 three parts in a row');
   assert.equal(S.cardLayout(5*240+180+28,rowH),'wide','6-part pipeline');
-  assert.equal(S.cardLayout(180+28,5*120+68+28),'split','6-part vertical stack');
+  assert.equal(S.cardLayout(180+28,5*120+68+28),'tall','6-part vertical stack uses the full-height tall panel');
   assert.equal(S.cardLayout(600,450),'split','4:3 diagram');
   assert.equal(S.cardLayout(0,0),'split','empty canvas');
-  assert.equal(S.cardLayout(300,300),'split');
+  assert.equal(S.cardLayout(300,300),'tall','a square diagram is drawn larger in the full-height panel');
 });
 test('fitDiagram contains the diagram inside the panel padding, centred, and never above 1.6x',()=>{
   for(const name of ['split','wide']){const P=S.PANELS[name];
@@ -72,7 +72,7 @@ test('fitDiagram contains the diagram inside the panel padding, centred, and nev
     assert.ok(Math.abs(f.w/f.h-dw/dh)<1e-9,name+' keeps aspect ratio');
     assert.ok(f.k<=1.6+1e-9,name+' scale capped');
    }}
-  for(const P of Object.values(S.PANELS)){assert.ok(P.x>=40&&P.y>=143,'panel below the header rule and inside the border');assert.ok(P.x+P.w+8<=1180&&P.y+P.h+8<=610,'panel and its shadow inside the border')}
+  for(const P of Object.values(S.PANELS)){assert.ok(P.x>=40&&(P.y>=143||P===S.PANELS.tall&&P.y>=36),'panel below the header rule (tall: inside the border) and inside the border');assert.ok(P.x+P.w+8<=1180&&P.y+P.h+8<=610,'panel and its shadow inside the border')}
 });
 test('wide layout draws a 6-part pipeline at least 1.8x larger than the Day 2 split panel would',()=>{
   const dw=5*240+180+28,dh=96;

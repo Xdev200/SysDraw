@@ -22,11 +22,11 @@ function pngInfo(buf){return{sig:buf.slice(0,8).toString('hex')=='89504e470d0a1a
    const lay=cd.layout,P=S.PANELS[lay];
    // text area for the title, and the boxes it must not reach
    let area,forbid;
-   if(lay==='split'){area={x:64,w:440,top:204,bottom:424};forbid=[{name:'status',x:40,y:436,w:500,h:68},{name:'panel',x:P.x-6,y:P.y-6,w:P.w+20,h:P.h+20}]}
+   if(lay!=='wide'){area={x:64,w:440,top:204,bottom:424};forbid=[{name:'status',x:40,y:436,w:500,h:68},{name:'panel',x:P.x-6,y:P.y-6,w:P.w+20,h:P.h+20}]}
    else{area={x:64,w:null,top:192,bottom:P.y-8};forbid=[{name:'panel',x:P.x-6,y:P.y-6,w:P.w+20,h:P.h+20}]}
    const size=cd.title.size;c.font='800 '+size+'px '+getComputedStyle(document.documentElement).getPropertyValue('--font-display');
    const widths=cd.title.lines.map(l=>c.measureText(l).width);
-   let lh=size*(lay==='split'?1.12:1.1);if(lay==='split'&&cd.title.lines.length>1)lh=Math.min(lh,(424-204-size)/(cd.title.lines.length-1));
+   let lh=size*(lay!=='wide'?1.12:1.1);if(lay!=='wide'&&cd.title.lines.length>1)lh=Math.min(lh,(424-204-size)/(cd.title.lines.length-1));
    const boxes=cd.title.lines.map((l,i)=>({x:64,y:area.top+i*lh,w:widths[i],h:size}));
    const ink=(X,Y,Wd,Ht)=>{const d=c.getImageData(Math.round(X),Math.round(Y),Math.round(Wd),Math.round(Ht)).data;let dark=0;for(let i=0;i<d.length;i+=4)if(d[i]+d[i+1]+d[i+2]<330)dark++;return dark};
    const bl=await cd.blob;
@@ -36,12 +36,12 @@ function pngInfo(buf){return{sig:buf.slice(0,8).toString('hex')=='89504e470d0a1a
   // ---- long and custom titles (tall diagram keeps the split layout) ----
   await A.ev(sp=>{openScenario('b1',{quiet:true});build(...sp)},TALL);await sleep(200);
   let r=await card({title:LONG,stars:2});
-  t(r.layout=='split'&&r.lines.length<=3&&inside(r),tag+'split: long title fits in at most 3 lines inside the text area ('+r.size+'px, '+JSON.stringify(r.lines)+')');
+  t((r.layout=='split'||r.layout=='tall')&&r.lines.length<=3&&inside(r),tag+'split/tall: long title fits in at most 3 lines inside the text area ('+r.size+'px, '+JSON.stringify(r.lines)+')');
   t(r.lines.every(l=>l.length>0)&&(!r.truncated||r.lines[r.lines.length-1].endsWith('\u2026')),tag+'split: truncated long title ends with an ellipsis');
   r=await card({title:LONGWORD,kind:'custom',stars:3});
-  t(r.layout=='split'&&r.lines.length<=3&&inside(r),tag+'split: very long unbroken word is split and stays inside the text area ('+JSON.stringify(r.lines)+')');
+  t((r.layout=='split'||r.layout=='tall')&&r.lines.length<=3&&inside(r),tag+'split/tall: very long unbroken word is split and stays inside the text area ('+JSON.stringify(r.lines)+')');
   r=await card({title:'Kulhad Feed: Home Timeline (Frontend)\n  with   extra   spacing',stars:null});
-  t(r.lines.join(' ').indexOf('  ')<0&&inside(r),tag+'split: line breaks and repeated spaces are collapsed ('+JSON.stringify(r.lines)+')');
+  t(r.lines.join(' ').indexOf('  ')<0&&inside(r),tag+'split/tall: line breaks and repeated spaces are collapsed ('+JSON.stringify(r.lines)+')');
   // ---- wide diagrams ----
   await A.ev(sp=>build(...sp),B1);await sleep(150);
   r=await card();
@@ -58,10 +58,10 @@ function pngInfo(buf){return{sig:buf.slice(0,8).toString('hex')=='89504e470d0a1a
   t(r.input.title=='Free build'&&r.input.kind=='free'&&r.input.stars===null&&r.fileName=='sysdraw-card.png',tag+'free build card: title Free build, not checked, sysdraw-card.png');
   await A.ev(()=>{g.nodes.length=0;g.edges.length=0;draw()});await sleep(100);
   r=await card();
-  t(r.layout=='split'&&r.panelInk>20&&r.bytes>5000,tag+'empty canvas card renders the empty panel message ('+r.panelInk+' ink px)');
+  t((r.layout=='split'||r.layout=='tall')&&r.panelInk>20&&r.bytes>5000,tag+'empty canvas card renders the empty panel message ('+r.panelInk+' ink px)');
   await A.ev(sp=>{openScenario('b1',{quiet:true});build(...sp)},TALL);await sleep(150);
-  const st=[];for(const s of [null,0,1,2,3]){const q=await card({stars:s});st.push(q.statusInk>50&&q.layout=='split')}
-  t(st.every(Boolean),tag+'split: not checked and 0, 1, 2, 3 star status rows are drawn ('+st.join(',')+')');
+  const st=[];for(const s of [null,0,1,2,3]){const q=await card({stars:s});st.push(q.statusInk>50&&(q.layout=='split'||q.layout=='tall'))}
+  t(st.every(Boolean),tag+'split/tall: not checked and 0, 1, 2, 3 star status rows are drawn ('+st.join(',')+')');
   const inp=await A.ev(()=>SysDrawShare.cardInput());
   t(inp.stars===null&&inp.title&&inp.url,tag+'scenario before a Check reports not checked ('+JSON.stringify(inp)+')');
   // ---- native share ----
