@@ -18,9 +18,63 @@
 <article>
 <p class="kicker">Backend · Foundations</p>
 <h1>Vertical vs Horizontal Scaling</h1>
-<p class="summary">Vertical scaling makes one machine bigger; horizontal scaling adds more machines that share the work.</p>
-<section><h2>When to use it</h2><p>Scale up first when it is cheap and fast (especially databases early on). Scale out when you need high availability, have outgrown one machine, or traffic is spiky.</p></section>
-<section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Vertical: simple, no code changes, strong consistency is easy on one box</li><li>Horizontal: near-unlimited capacity, fault tolerant, fits elastic cloud pricing</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Vertical: hard upper limit, expensive at the high end, single point of failure</li><li>Horizontal: needs stateless design, load balancing and handling of partial failures</li></ul></section>
+<div class=lesson><p>Let&#39;s understand Vertical vs Horizontal Scaling using the same learning approach: Mental Model → Why → What → How → Examples → Pros &amp; Cons → Trade-offs → Practical Exercises.</p>
+<p>You have already learned:</p>
+<ul class=lsl><li>Scalability — Can my system handle more work?</li></ul>
+<h2 class=lsh>1. What are vertical and horizontal scaling?</h2>
+<p>Simple definition:</p>
+<ul class=lsl><li>Vertical scaling (scaling up) makes one machine bigger: more CPU, memory or disk.</li><li>Horizontal scaling (scaling out) adds more machines that share the work.</li></ul>
+<p><b>Mental model: A bigger kitchen or more kitchens</b><br>Imagine a restaurant whose kitchen cannot keep up with orders.<br>Option A: Make the one kitchen bigger. Buy larger ovens and hire more cooks in the same kitchen.<br>Option B: Open more kitchens that share the orders.</p>
+<p>Option A is vertical scaling. Option B is horizontal scaling.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Kitchen = Server.</li><li>Bigger kitchen = More CPU, memory or disk on the same server.</li><li>More kitchens = More servers behind a load balancer.</li></ul>
+<h2 class=lsh>2. Why do we need to choose?</h2>
+<p>Imagine you build a CRM application.<br>Initially: 100 users. 50 API requests per second. Everything works fine.<br>After six months: 10,000 users. 2,000 API requests per second.</p>
+<p>The CRM is slowing down under load, and you need to add capacity.<br>The first decision is how: make the current machines bigger, or add more machines.<br>The two options have very different limits, costs and effects on availability.</p>
+<h2 class=lsh>3. Vertical scaling (scaling up)</h2>
+<p>Example: Your database server has 4 CPU cores and 16 GB memory. You upgrade it to 16 CPU cores and 64 GB memory.</p>
+<p>How it works:</p>
+<ul class=lsl><li>Replace the machine, or resize it in the cloud.</li><li>The application usually needs no code changes.</li><li>All data stays on one machine, so strong consistency is easy.</li></ul>
+<p>Limits:</p>
+<ul class=lsl><li>There is a largest machine you can buy.</li><li>Large machines become expensive quickly.</li><li>The one machine is a single point of failure. If it goes down, everything goes down.</li><li>Upgrading often needs a restart, which can cause downtime.</li></ul>
+<h2 class=lsh>4. Horizontal scaling (scaling out)</h2>
+<p>Example: Your CRM runs on 1 application server. You add 2 more servers and put a load balancer in front of them.</p>
+<p>How it works:</p>
+<ul class=lsl><li>Add more servers of the same kind.</li><li>A load balancer distributes requests across them.</li><li>Servers should be stateless, so any server can handle any request.</li><li>If one server fails, the others keep serving.</li></ul>
+<p>What it needs:</p>
+<ul class=lsl><li>Stateless servers. Store sessions in a shared store, not in one server&#39;s memory.</li><li>A load balancer with health checks.</li><li>A plan for shared resources, such as the database, which can become the bottleneck.</li></ul>
+<p>Important: Adding servers does not guarantee proportional improvement. If the database cannot keep up, more application servers will not help much.</p>
+<h2 class=lsh>5. Vertical vs horizontal scaling</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Vertical scaling</th><th scope=col>Horizontal scaling</th></tr></thead><tbody><tr><td>How</td><td>Bigger machine</td><td>More machines</td></tr><tr><td>Code changes</td><td>Usually none</td><td>Often needed (stateless servers, load balancing)</td></tr><tr><td>Capacity limit</td><td>Largest machine available</td><td>Many machines, but shared resources can limit it</td></tr><tr><td>Failure</td><td>One machine is a single point of failure</td><td>Other machines can keep serving</td></tr><tr><td>Cost</td><td>Cheap at first, expensive at the high end</td><td>Fits elastic cloud pricing</td></tr><tr><td>Downtime when scaling</td><td>Often needs a restart</td><td>Servers can be added while running</td></tr></tbody></table></div>
+<h2 class=lsh>6. When to use which?</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Situation</th><th scope=col>Usual choice</th><th scope=col>Why</th></tr></thead><tbody><tr><td>Database running out of CPU, early on</td><td>Vertical</td><td>Quick, and no code changes</td></tr><tr><td>Need high availability</td><td>Horizontal</td><td>Other servers keep serving if one fails</td></tr><tr><td>Traffic is spiky</td><td>Horizontal</td><td>Add and remove servers as traffic changes</td></tr><tr><td>Already on the largest machine</td><td>Horizontal</td><td>Vertical scaling has reached its limit</td></tr><tr><td>Application servers under load</td><td>Horizontal</td><td>Easy to copy stateless servers</td></tr></tbody></table></div>
+<p>Many systems use both: scale up first because it is simple, then scale out when one machine is not enough or availability matters.</p>
+<h2 class=lsh>7. Real-world use case: CRM growth</h2>
+<p>One CRM server handles 100 requests per second.<br>Traffic grows to 300 requests per second.</p>
+<p>Option A: Upgrade the server to a bigger machine. It might handle 300 requests per second. Simple, but still one machine.<br>Option B: Add two more similar servers behind a load balancer. They might handle about 300 requests per second too, if the shared database can keep up.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>One server at its CPU limit, quick fix needed</td><td>Vertical scaling</td></tr><tr><td>Server failure takes the CRM down</td><td>Horizontal scaling behind a load balancer</td></tr><tr><td>Sessions stored in one server&#39;s memory</td><td>Move sessions to a shared store, then scale out</td></tr><tr><td>Database is the bottleneck</td><td>Scale the database: caching, read replicas or sharding</td></tr></tbody></table></div>
+<h2 class=lsh>8. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Vertical: simple, no code changes, and strong consistency is easy on one machine.</li><li>Horizontal: near-unlimited capacity, fault tolerant, and fits elastic cloud pricing.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Vertical: a hard upper limit, expensive at the high end, and a single point of failure.</li><li>Horizontal: needs stateless design, load balancing and handling of partial failures.</li></ul>
+<h2 class=lsh>9. Trade-offs</h2>
+<p>Vertical scaling is simpler but runs out of room. Horizontal scaling grows further but adds distributed-system complexity.</p>
+<p>Scale up first when it is cheap and fast, especially for databases early on. Scale out when you need high availability, have outgrown one machine, or traffic is spiky.</p>
+<h2 class=lsh>10. Practical exercises</h2>
+<p>Exercise 1: Your database is on one server and is running out of CPU. Which option is usually the quickest first step?</p>
+<p>Exercise 2: Why is one very large server still a risk even if it is fast enough?</p>
+<p>Exercise 3: You add 2 application servers, but users keep getting logged out at random. Sessions are stored in each server&#39;s memory. What is the problem?</p>
+<p>Exercise 4: Your CRM must stay available when one server fails. Which type of scaling helps, and why?</p>
+<p><b>Vertical vs Horizontal Scaling assessment</b></p>
+<ul class=lsl><li>Q1. Upgrading one server from 16 GB to 64 GB memory is which type of scaling? Options: Horizontal / Vertical / Sharding / Replication. Correct answer: Vertical scaling.</li><li>Q2. Adding 3 servers behind a load balancer is which type of scaling? Options: Horizontal / Vertical / Caching / Indexing. Correct answer: Horizontal scaling.</li><li>Q3. Which is a main drawback of vertical scaling? Options: Needs a load balancer / Hard upper limit and a single point of failure / Needs stateless servers / Needs sharding. Correct answer: Hard upper limit and a single point of failure.</li><li>Q4. What should be true of servers before scaling out? Options: Each keeps sessions in its own memory / They are stateless / Each has a different database / They run different code. Correct answer: They are stateless.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>Vertical scaling, because it needs no code changes.</li><li>It is a single point of failure: if it goes down, everything goes down.</li><li>The servers are stateful. A user&#39;s next request can go to a different server that does not have their session. Store sessions in a shared store.</li><li>Horizontal scaling. With several servers behind a load balancer, the others keep serving if one fails.</li></ol>
+<h2 class=lsh>11. Final revision</h2>
+<p>Vertical vs Horizontal Scaling in one minute</p>
+<ul class=lsl><li>Vertical: Make one machine bigger. Simple, but limited and a single point of failure.</li><li>Horizontal: Add more machines. Grows further and tolerates failures, but needs stateless servers and a load balancer.</li><li>Choose: Scale up when it is cheap and fast. Scale out for availability, spiky traffic, or when one machine is not enough.</li><li>Watch: Shared resources, such as the database, can limit horizontal scaling.</li><li>Trade-off: Simplicity now versus room to grow and availability later.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Vertical scaling = Make the kitchen bigger.</li><li>Horizontal scaling = Open more kitchens.</li></ul></div>
 <section class="story"><h2>Story</h2><p><a href="/learn/vertical-vs-horizontal-scaling/story/">Read the story for Vertical vs Horizontal Scaling</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/scalability/">Scalability</a></li><li><a href="/learn/stateless-vs-stateful/">Stateless vs Stateful</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/auto-scaling/">Auto-scaling</a></li><li><a href="/learn/sharding/">Sharding / Partitioning</a></li></ul></section>
 </article>

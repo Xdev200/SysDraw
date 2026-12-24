@@ -18,9 +18,52 @@
 <article>
 <p class="kicker">Backend · Foundations</p>
 <h1>Distributed Tracing</h1>
-<p class="summary">Following a single request as it hops across many services, recording how long each step took, so you can see where time is spent and where it fails.</p>
-<section><h2>When to use it</h2><p>Once a request routinely crosses more than a few services, or when latency problems cannot be explained from per-service metrics alone.</p></section>
-<section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Pinpoints latency and errors across service boundaries</li><li>Shows the real dependency graph of the system</li><li>Essential for debugging microservices and async flows</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Every service (and library) must propagate context correctly</li><li>Storage cost forces sampling, so rare issues may be missed</li><li>Small runtime overhead and a lot of data to make sense of</li></ul></section>
+<div class=lesson><p>Let&#39;s understand Distributed Tracing using the same learning approach: Mental Model → Why → What → How → Examples → Pros &amp; Cons → Trade-offs → Practical Exercises.</p>
+<p>You have already learned:</p>
+<ul class=lsl><li>Observability — Logs, metrics and traces.</li></ul>
+<h2 class=lsh>1. What is distributed tracing?</h2>
+<p>Simple definition: Distributed tracing follows a single request as it hops across many services, showing where time is spent and where errors happen.</p>
+<p><b>Mental model: A parcel tracking number</b><br>Imagine you send a parcel.<br>The parcel gets one tracking number.<br>At every sorting centre, the parcel is scanned with that same number.<br>Later, you can see every stop the parcel made and how long it stayed at each one.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Parcel = Request.</li><li>Tracking number = Trace ID.</li><li>Each sorting centre stop = Span.</li><li>Full tracking history = Trace.</li></ul>
+<h2 class=lsh>2. Why do we need distributed tracing?</h2>
+<p>Imagine you build a CRM application.<br>The CRM is split into several services: an API gateway, a customer service, a deals service and a notification service.<br>A user says that saving a deal is slow.</p>
+<p>Each service has its own logs, but nothing connects them for one request.<br>Distributed tracing connects the steps of one request, so you can see which service or call caused the delay.</p>
+<h2 class=lsh>3. Traces, spans and trace IDs</h2>
+<ul class=lsl><li>Trace: The whole journey of one request.</li><li>Span: One step in that journey, such as a service call or a database query. A span records its start time, duration, and whether it failed.</li><li>Trace ID: An identifier given to the request when it enters the system. Every span of that request carries the same trace ID.</li><li>Parent span: The span that started another span. This shows which call caused which.</li></ul>
+<h2 class=lsh>4. How does distributed tracing work?</h2>
+<ol class=lsl><li>A request enters the system, for example at the API gateway.</li><li>The gateway creates a trace ID, or keeps the one it received.</li><li>The trace ID is passed along with every call to the next service. This is called context propagation.</li><li>Each service records spans for its work.</li><li>A tracing backend collects the spans and joins them by trace ID into one trace.</li></ol>
+<p>Example trace for saving a deal:</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Span</th><th scope=col>Service</th><th scope=col>Duration</th></tr></thead><tbody><tr><td>Save deal request</td><td>API gateway</td><td>1,200 ms</td></tr><tr><td>Update deal</td><td>Deals service</td><td>1,100 ms</td></tr><tr><td>Update deal in database</td><td>Database</td><td>1,000 ms</td></tr><tr><td>Send notification</td><td>Notification service</td><td>50 ms</td></tr></tbody></table></div>
+<p>What do you notice?<br>The database update takes 1,000 ms of the 1,200 ms total.<br>The notification service is not the problem.<br>The trace points you to the database query.</p>
+<h2 class=lsh>5. Tracing vs logs vs metrics</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Logs</th><th scope=col>Metrics</th><th scope=col>Distributed tracing</th></tr></thead><tbody><tr><td>Scope</td><td>One event</td><td>Whole system over time</td><td>One request across services</td></tr><tr><td>Question</td><td>What happened here?</td><td>Is the system healthy?</td><td>Where did this request spend its time?</td></tr><tr><td>Connects services?</td><td>Not by itself</td><td>No</td><td>Yes, through the trace ID</td></tr></tbody></table></div>
+<h2 class=lsh>6. Sampling</h2>
+<p>Recording every trace for every request can be expensive.<br>Sampling records only some traces, for example 1% of requests.<br>You can also keep traces that were slow or failed, because they are the most useful for debugging.</p>
+<h2 class=lsh>7. Real-world use case: Slow CRM deal save</h2>
+<p>Users report that saving a deal sometimes takes several seconds.<br>Metrics show P95 latency rising. Logs in each service look normal on their own.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Step</th><th scope=col>What tracing shows</th></tr></thead><tbody><tr><td>Find slow requests</td><td>Traces with long total duration</td></tr><tr><td>Find the slow step</td><td>The span with the longest duration</td></tr><tr><td>Check for errors</td><td>Spans marked as failed</td></tr><tr><td>Fix</td><td>Optimise the slow query, add an index, or fix the failing service</td></tr></tbody></table></div>
+<h2 class=lsh>8. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Shows where time is spent across many services.</li><li>Connects related logs and errors for one request.</li><li>Makes failures in distributed systems easier to find.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Every service must pass the trace ID along.</li><li>Storing traces costs money, so sampling is often needed.</li><li>Adds some overhead to requests.</li></ul>
+<h2 class=lsh>9. Trade-offs</h2>
+<p>More traces give more detail but cost more to store and process.<br>Use sampling to control cost, and keep slow or failed traces for debugging.</p>
+<h2 class=lsh>10. Practical exercises</h2>
+<p>Exercise 1: What connects all the spans of one request?</p>
+<p>Exercise 2: A trace has spans of 100 ms, 800 ms and 50 ms. Which span would you investigate first?</p>
+<p>Exercise 3: One service does not pass the trace ID to the next service. What happens to the trace?</p>
+<p>Exercise 4: Storing all traces is too expensive. What can you do?</p>
+<p><b>Distributed Tracing assessment</b></p>
+<ul class=lsl><li>Q1. What is a span? Options: A whole request / One step in a trace / A log line / A server. Correct answer: One step in a trace.</li><li>Q2. What is passed between services to connect spans? Options: Trace ID / Password / Cache key / Port number. Correct answer: Trace ID.</li><li>Q3. Why use sampling? Options: To make requests faster / To reduce the cost of storing traces / To increase availability / To remove logs. Correct answer: To reduce the cost of storing traces.</li><li>Q4. Which tool best shows where one request spent its time across services? Options: Metrics / Distributed tracing / Backups / Load balancer. Correct answer: Distributed tracing.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>The trace ID.</li><li>The 800 ms span, because it takes most of the time.</li><li>The trace breaks. The later spans are not linked to the original request.</li><li>Use sampling, and keep slow or failed traces.</li></ol>
+<h2 class=lsh>11. Final revision</h2>
+<p>Distributed Tracing in one minute</p>
+<ul class=lsl><li>What: Follows one request across many services.</li><li>Trace: The whole journey. Span: One step. Trace ID: Connects them.</li><li>How: Create a trace ID, pass it along with each call, collect spans, join by trace ID.</li><li>Use: Find which service or query made a request slow or failed.</li><li>Sampling: Record some traces to control cost.</li><li>Trade-off: More detail costs more storage and needs every service to propagate context.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Trace ID = Parcel tracking number.</li><li>Span = One stop on the parcel&#39;s journey.</li><li>Trace = The full tracking history.</li></ul></div>
 <section class="story"><h2>Story</h2><p><a href="/learn/distributed-tracing/story/">Read the story for Distributed Tracing</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/monolith-vs-microservices/">Monolith vs Microservices</a></li><li><a href="/learn/service-mesh/">Service Mesh</a></li><li><a href="/learn/latency/">Latency</a></li><li><a href="/learn/api-gateway/">API Gateway</a></li><li><a href="/learn/observability/">Observability (Logs, Metrics, Traces)</a></li></ul></section>
 </article>

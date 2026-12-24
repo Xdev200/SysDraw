@@ -18,9 +18,64 @@
 <article>
 <p class="kicker">Backend · Foundations</p>
 <h1>Observability (Logs, Metrics, Traces)</h1>
-<p class="summary">How well you can understand what is happening inside a running system from the data it emits: logs, metrics and traces.</p>
-<section><h2>When to use it</h2><p>From day one for any production system. Start with RED metrics, structured logs and a request ID, then add tracing as the number of services grows.</p></section>
-<section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Faster detection and diagnosis of incidents (lower MTTR)</li><li>Lets you debug problems you did not predict in advance</li><li>Data-driven capacity planning and performance tuning</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Telemetry storage and tooling can be very expensive at scale</li><li>Too many dashboards and noisy alerts hide the real signal</li><li>Instrumentation adds a little overhead and needs ongoing care; logs can leak sensitive data</li></ul></section>
+<div class=lesson><p>Let&#39;s understand Observability using the same learning approach: Mental Model → Why → What → How → Examples → Pros &amp; Cons → Trade-offs → Practical Exercises.</p>
+<p>You have already learned:</p>
+<ul class=lsl><li>Reliability — Does the system keep working correctly?</li></ul>
+<h2 class=lsh>1. What is observability?</h2>
+<p>Simple definition: Observability is the ability to understand what is happening inside a system by looking at the data it produces.</p>
+<p>The three main kinds of data are:</p>
+<ul class=lsl><li>Logs: Records of individual events.</li><li>Metrics: Numbers measured over time.</li><li>Traces: The path of one request across services.</li></ul>
+<p><b>Mental model: A car dashboard</b><br>Imagine driving a car.<br>The dashboard shows your speed, fuel level and warning lights.<br>If a warning light turns on, you know something is wrong without opening the engine.<br>A mechanic can then read the car&#39;s error codes to find the exact problem.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Dashboard numbers = Metrics.</li><li>Warning lights = Alerts based on metrics.</li><li>Error codes and event records = Logs.</li><li>Following one trip from start to finish = Traces.</li></ul>
+<h2 class=lsh>2. Why do we need observability?</h2>
+<p>Imagine you build a CRM application.<br>Users report that the CRM is slow, and some requests fail.<br>The CRM now runs on several servers and calls other services.</p>
+<p>You cannot log in to every server and guess.<br>Without observability, finding the cause takes a long time.<br>With observability, you can see what changed, where it happened, and why.</p>
+<h2 class=lsh>3. Logs</h2>
+<p>A log is a record of an event, usually with a timestamp.<br>Example: `2026-12-24 10:15:02 ERROR Failed to save deal 4821: database timeout`</p>
+<p>Logs are good for:</p>
+<ul class=lsl><li>Seeing exactly what happened for one event.</li><li>Reading error details and stack traces.</li><li>Investigating a specific user, request or record.</li></ul>
+<p>Logs are less good for seeing trends across many requests, because there can be millions of them.</p>
+<h2 class=lsh>4. Metrics</h2>
+<p>A metric is a number measured over time.<br>Examples: requests per second, error rate, P95 latency, CPU usage, memory usage.</p>
+<p>Metrics are good for:</p>
+<ul class=lsl><li>Dashboards that show system health at a glance.</li><li>Alerts, for example when the error rate goes above 5%.</li><li>Spotting trends, such as latency rising over a week.</li></ul>
+<p>Metrics are less good for explaining why one specific request failed.</p>
+<h2 class=lsh>5. Traces</h2>
+<p>A trace follows one request as it moves through the system.<br>It is made of spans, where each span is one step, such as a call to a service or a database query, with its duration.</p>
+<p>Traces are good for:</p>
+<ul class=lsl><li>Finding which service or query made a request slow.</li><li>Seeing how services call each other.</li></ul>
+<h2 class=lsh>6. Logs vs metrics vs traces</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Logs</th><th scope=col>Metrics</th><th scope=col>Traces</th></tr></thead><tbody><tr><td>What</td><td>Individual events</td><td>Numbers over time</td><td>Path of one request</td></tr><tr><td>Best for</td><td>Details of what happened</td><td>Health, trends and alerts</td><td>Finding where time is spent</td></tr><tr><td>Example question</td><td>Why did this request fail?</td><td>Is the error rate rising?</td><td>Which service made this request slow?</td></tr><tr><td>Weakness</td><td>Hard to see trends</td><td>Little detail about one event</td><td>Does not show every event detail</td></tr></tbody></table></div>
+<p>They work best together: metrics tell you something is wrong, traces show where, and logs explain why.</p>
+<h2 class=lsh>7. How to use observability in practice</h2>
+<p>Imagine the CRM&#39;s P95 latency suddenly rises from 200 ms to 2 seconds.</p>
+<ol class=lsl><li>Metrics: The dashboard shows P95 latency rising at 10:10, and CPU is normal.</li><li>Traces: Slow traces show most of the time is spent in one database query.</li><li>Logs: Database logs show the query started doing a full table scan after a deployment.</li></ol>
+<p>Now you know the cause and can fix it, for example by restoring an index or rolling back the deployment.</p>
+<h2 class=lsh>8. Real-world use case: CRM errors after a release</h2>
+<p>After a new release, some CRM users see errors when saving deals.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Question</th><th scope=col>Use</th></tr></thead><tbody><tr><td>When did errors start, and how many?</td><td>Metrics: error rate over time</td></tr><tr><td>Which service returns the error?</td><td>Traces of failed requests</td></tr><tr><td>What exactly failed?</td><td>Logs with error details</td></tr><tr><td>Should someone be woken up?</td><td>Alerts on the error rate</td></tr></tbody></table></div>
+<h2 class=lsh>9. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Faster detection and diagnosis of problems.</li><li>Dashboards and alerts show issues before many users report them.</li><li>Traces make distributed systems easier to understand.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Collecting, storing and searching telemetry costs money.</li><li>Too much data creates noise and makes problems harder to find.</li><li>Instrumentation adds some work to the application.</li></ul>
+<h2 class=lsh>10. Trade-offs</h2>
+<p>More telemetry gives more insight but costs more to store and process.<br>Collect enough detail to answer your important questions, and keep or sample data based on how useful it is.</p>
+<h2 class=lsh>11. Practical exercises</h2>
+<p>Exercise 1: You want an alert when the error rate goes above 5%. Which kind of data do you use?</p>
+<p>Exercise 2: You want to know why one specific request failed. Which kind of data do you use?</p>
+<p>Exercise 3: A request is slow, and you want to know which service caused the delay. Which kind of data do you use?</p>
+<p>Exercise 4: Metrics show latency rising, but you do not know where. What would you look at next?</p>
+<p><b>Observability assessment</b></p>
+<ul class=lsl><li>Q1. Which data is best for dashboards and alerts? Options: Logs / Metrics / Traces / Backups. Correct answer: Metrics.</li><li>Q2. Which data records individual events with details? Options: Logs / Metrics / Traces / Indexes. Correct answer: Logs.</li><li>Q3. Which data shows the path of one request across services? Options: Logs / Metrics / Traces / Caches. Correct answer: Traces.</li><li>Q4. What is a span? Options: A server / One step in a trace / A log file / A metric alert. Correct answer: One step in a trace.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>Metrics.</li><li>Logs.</li><li>Traces.</li><li>Traces of slow requests, to see which service or query takes the time. Then logs for details.</li></ol>
+<h2 class=lsh>12. Final revision</h2>
+<p>Observability in one minute</p>
+<ul class=lsl><li>What: Understanding what happens inside a system from the data it produces.</li><li>Logs: Individual events and error details. Why did it fail?</li><li>Metrics: Numbers over time. Is something wrong?</li><li>Traces: Path of one request. Where is the time spent?</li><li>Together: Metrics detect, traces locate, logs explain.</li><li>Trade-off: More telemetry means more insight but more cost.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Metrics = The car dashboard.</li><li>Logs = The error codes the mechanic reads.</li><li>Traces = Following one trip from start to finish.</li></ul></div>
 <section class="story"><h2>Story</h2><p><a href="/learn/observability/story/">Read the story for Observability (Logs, Metrics, Traces)</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/latency/">Latency</a></li><li><a href="/learn/distributed-tracing/">Distributed Tracing</a></li><li><a href="/learn/monolith-vs-microservices/">Monolith vs Microservices</a></li><li><a href="/learn/reliability/">Reliability</a></li><li><a href="/learn/health-checks/">Health Checks</a></li></ul></section>
 <section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-09-14/">Logging &amp; Monitoring</a> <span class="nowrap">(frontend angle)</span></li></ul></section>

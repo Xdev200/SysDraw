@@ -206,7 +206,15 @@ test('no emoji on any generated page',()=>{
 test('content is escaped: source "<" stays text, no raw markup from JSON',()=>{
   const lat=pages.get('learn/latency/index.html');
   const src=all.find(c=>c.id==='latency');
-  if(/</.test(JSON.stringify(src)))assert.ok(lat.includes('&lt;'),'latency page escapes <');
+  if(/</.test(JSON.stringify(src))){
+    if(lat.includes('<div class=lesson>')){
+      // The latency lesson replaced the summary that held the source "<", so check the lesson renderer escapes "<" instead.
+      const vm=require('node:vm');const ctx={window:{},esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+      vm.createContext(ctx);vm.runInContext(rd('js/lesson.js')+'\nwindow.__inline=lessonInline;',ctx);
+      const out=ctx.window.__inline('p99 < 200 ms & <script>');
+      assert.ok(out.includes('&lt;')&&!/<script/.test(out),'lesson renderer escapes <');
+    }else assert.ok(lat.includes('&lt;'),'latency page escapes <');
+  }
   for(const [f,s] of pages)assert.ok(!/<script|<iframe|<object/i.test(s),f);
 });
 test('internal links between learn pages resolve to existing files; app links point at / or /?app=1',()=>{
