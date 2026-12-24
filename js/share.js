@@ -95,9 +95,11 @@ const SysDrawShare=(()=>{
  async function renderShareCard(input){const inp=Object.assign(cardInput(),input||{});
   inp.title=cleanTitle(inp.title)||'Free build';if(inp.stars!=null)inp.stars=typeof inp.stars==='number'&&isFinite(inp.stars)?Math.max(0,Math.min(3,Math.round(inp.stars))):null;
   if(document.fonts&&document.fonts.ready){try{await Promise.all([document.fonts.load('800 60px "Bricolage Grotesque"'),document.fonts.load('600 28px "IBM Plex Sans"')]);await document.fonts.ready}catch(e){}}
-  const col={paper:token('--c-paper'),raised:token('--c-paper-2'),ink:token('--c-ink'),mut:token('--c-mut'),gold:token('--c-turmeric'),accent:token('--c-terra-ink'),rule:token('--c-rule')};
+  // the card is always drawn with the light tokens, even when the app is in dark theme
+  const light=typeof SysDrawTheme!=='undefined'&&SysDrawTheme.withLightTokens?SysDrawTheme.withLightTokens:fn=>fn();
+  const {col,d}=light(()=>({col:{paper:token('--c-paper'),raised:token('--c-paper-2'),ink:token('--c-ink'),mut:token('--c-mut'),gold:token('--c-turmeric'),accent:token('--c-terra-ink'),rule:token('--c-rule')},d:diagramSVG()}));
   const cv=document.createElement('canvas');cv.width=CARD_W;cv.height=CARD_H;const c=cv.getContext('2d');
-  const d=diagramSVG(),layout=d?cardLayout(d.w,d.h):'split',panel=PANELS[layout];
+  const layout=d?cardLayout(d.w,d.h):'split',panel=PANELS[layout];
   c.fillStyle=col.paper;c.fillRect(0,0,CARD_W,CARD_H);
   c.lineWidth=6;c.strokeStyle=col.ink;roundRect(c,20,20,CARD_W-40,CARD_H-40,28);c.stroke();
   // header: mark + wordmark, hairline under it

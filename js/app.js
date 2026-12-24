@@ -456,7 +456,8 @@ function exportPNG(){if(!isPro()){showPricing('Export PNG');return}if(!g.nodes.l
  const st=document.createElementNS(NS,'style');st.textContent='.node>rect{fill:#fff;stroke:#111;stroke-width:2.5}.node text{fill:#111;font:700 13px system-ui,sans-serif}.port,.ehit{display:none}.edge{stroke:#111;stroke-width:2.5;fill:none;marker-end:url(#ar)}#ar path{fill:#111}';
  cl.prepend(st);
  // icons are currentColor with the colour set by CSS, which a standalone SVG does not have: inline the resolved category colour (W2-6)
- const probe=document.createElementNS(NS,'g');svg.append(probe);cl.querySelectorAll('.ico').forEach(e=>{probe.setAttribute('class',e.getAttribute('class'));e.setAttribute('color',getComputedStyle(probe).color)});probe.remove();
+ const light=typeof SysDrawTheme!=='undefined'&&SysDrawTheme.withLightTokens?SysDrawTheme.withLightTokens:f=>f(); // icon colours from the light tokens, even in dark theme
+ light(()=>{const probe=document.createElementNS(NS,'g');svg.append(probe);cl.querySelectorAll('.ico').forEach(e=>{probe.setAttribute('class',e.getAttribute('class'));e.setAttribute('color',getComputedStyle(probe).color)});probe.remove()});
  cl.querySelector('defs').insertAdjacentHTML('beforeend',$('#gdefs').innerHTML);cl.insertAdjacentHTML('afterbegin',`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#FFFDF7"/>`);
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>download('sysdraw-design.png',b))};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl))}

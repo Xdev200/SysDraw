@@ -187,10 +187,10 @@ function head({title,desc,url,depth}){
   '<meta property="og:type" content="article"><meta property="og:site_name" content="SysDraw"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+HOST+url+'">\n'+
   '<meta property="og:image" content="'+HOST+'/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">\n'+
   '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(desc)+'"><meta name="twitter:image" content="'+HOST+'/og.png">\n'+
-  '<link rel="stylesheet" href="'+up+'css/tokens.css"><link rel="stylesheet" href="'+up+'learn/learn.css">\n'+
+  '<script src="'+up+'js/theme.js"></script><link rel="stylesheet" href="'+up+'css/tokens.css"><link rel="stylesheet" href="'+up+'learn/learn.css">\n'+
   '<link rel="icon" href="'+up+'og.png" type="image/png">\n</head>\n';
 }
-function topbar(){return '<a class="skip" href="#main">Skip to content</a>\n<header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a></nav></header>\n'}
+function topbar(){return '<a class="skip" href="#main">Skip to content</a>\n<header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>\n'}
 function crumbs(items){return '<nav class="crumbs" aria-label="Breadcrumb"><ol>'+items.map((it,i)=>i===items.length-1?'<li aria-current="page">'+esc(it[0])+'</li>':'<li><a href="'+it[1]+'">'+esc(it[0])+'</a></li>').join('')+'</ol></nav>\n'}
 function footer(){return '<footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>\n</body></html>\n'}
 function ctas(track){return '<p class="cta"><a class="btn pri" href="/#learn='+track+'">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>\n'}
@@ -415,6 +415,15 @@ const CSS='/* '+MARK+'. Do not edit by hand. Static /learn/ pages; colours, type
 '.foot p{max-width:820px;margin:0 auto}\n'+
 LESSON_CSS+
 STORY_CSS+
+'/* Theme toggle (js/theme.js sets <html data-theme>). Shows a moon in light mode and a sun in dark mode. */\n'+
+'.top nav{align-items:center}\n'+
+'.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:-6px 0;padding:0;cursor:pointer;background:var(--surface-raised);color:var(--text);border:var(--bw) solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-0)}\n'+
+'.theme-toggle:focus-visible{outline:3px solid var(--highlight);outline-offset:2px}\n'+
+'.theme-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}\n'+
+'.theme-toggle .th-sun{display:none}\n'+
+'html[data-theme="dark"] .theme-toggle .th-sun{display:block}\n'+
+'html[data-theme="dark"] .theme-toggle .th-moon{display:none}\n'+
+'html[data-theme="dark"] .btn.pri{color:var(--on-bright)}\n'+
 '@media (max-width:600px){.top{padding:var(--s-3) var(--s-4)}.wrap{padding:var(--s-4)}h1{font-size:28px}article section,.angle{padding:var(--s-3) var(--s-4)}.cat{padding:var(--s-2) var(--s-4) var(--s-3)}}\n';
 
 // ---------- build ----------

@@ -63,6 +63,8 @@ const UI={
  brick:'<rect x="3" y="5" width="18" height="14" rx="1.5"{T}/><path d="M3 12h18M10 5v7M16 12v7M7 12v7"/>',
  plug:'<path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0z"{T}/><path d="M12 17v4"/>',
  wave:'<path d="M2.5 9c2.2-2.5 4.3-2.5 6.5 0s4.3 2.5 6.5 0 4.3-2.5 6 0M2.5 15c2.2-2.5 4.3-2.5 6.5 0s4.3 2.5 6.5 0 4.3-2.5 6 0"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"{T}/>',
+ sun:'<circle cx="12" cy="12" r="4"{T}/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>',
  rocket:'<path d="M12 2.5c3.5 2.5 5 6 5 10l-2 3.5H9l-2-3.5c0-4 1.5-7.5 5-10z"{T}/><circle cx="12" cy="9.5" r="1.75"/><path d="M7 14l-3 3.5 3.5-.5M17 14l3 3.5-3.5-.5M10.5 19.5L12 22l1.5-2.5"/>',
 };
 const UI_ATTR={T:' fill="currentColor" fill-opacity=".14"',S:' fill="currentColor" stroke="none"'};

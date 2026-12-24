@@ -42,6 +42,7 @@ const Reader={open:false,id:null,mode:'standard',
     return`<div class=rdtop><button class="gback rdback" data-act="readerBack">${this.fromScenario?'← Back to scenario':'← Back to guide'}</button>
       <div class=rdcrumb>${g?`<span class="chip chip-caps chip-ok chip-lead">${esc(g.badge)}</span><span class=rdmod>${esc(g.title)}</span><span class=rdpos>${i+1} / ${g.ids.length}</span>`:''}</div>
       <div class=rdtabs id=rdTabs role=tablist aria-label="How do you want to learn?">${tabBtn('standard',ui('doc')+'Standard')}${tabBtn('story',ui('cup')+'Hinglish Story'+(s?'':' <em class="chip chip-sunk">soon</em>'))}</div>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-moon"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-sun"/></svg></button>
       <button class="x rdx" data-act="readerClose" aria-label="Close reader (Esc)">${ui('close')}</button></div>
      <div class=rdprog role=progressbar aria-label="Reading progress" aria-valuemin=0 aria-valuemax=100><i id=rdBar></i></div>
      <div id=readerBody><article class="rdcol ${m}"${m==='story'?' lang=hi-Latn':''}>${m==='story'?this.storyHTML(c,s):this.standardHTML(c)}${pager}</article></div>`},

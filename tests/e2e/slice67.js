@@ -18,12 +18,12 @@ const PAGES=['/learn/','/learn/caching/','/learn/fsd-07-01/','/learn/fsd-01-12/'
   for(const u of PAGES){const e0=errs.length;await p.goto(BASE+u,{waitUntil:'networkidle0'});await sleep(300);
    const r=await A.ev(()=>{const bad=[];for(const e of document.querySelectorAll('*'))for(const a of e.attributes)if(/^on/i.test(a.name))bad.push(a.name);
     const h1=document.querySelector('h1'),cs=getComputedStyle(document.body);
-    return{scripts:document.scripts.length,bad,csp:window.__csp||[],over:document.documentElement.scrollWidth>innerWidth+1,sw:document.documentElement.scrollWidth,
+    return{scripts:[...document.scripts].filter(s=>!(s.getAttribute('src')||'').endsWith('/js/theme.js')).length,bad,csp:window.__csp||[],over:document.documentElement.scrollWidth>innerWidth+1,sw:document.documentElement.scrollWidth,
      bg:cs.backgroundColor,font:h1?getComputedStyle(h1).fontFamily:'',h1:h1?h1.textContent:'',canon:(document.querySelector('link[rel=canonical]')||{}).href,
      open:[...document.querySelectorAll('a')].filter(a=>a.textContent==='Open in SysDraw').map(a=>a.getAttribute('href')),
      practise:[...document.querySelectorAll('a')].filter(a=>a.textContent==='Practise on the canvas').map(a=>a.getAttribute('href')),
      sheets:[...document.styleSheets].map(s=>{try{return s.cssRules.length}catch(e){return -1}})}});
-   t(r.scripts===0&&r.bad.length===0,tag+u+': no scripts, no inline handlers ('+r.scripts+', '+r.bad.length+')');
+   t(r.scripts===0&&r.bad.length===0,tag+u+': no scripts except the theme bootstrap, no inline handlers ('+r.scripts+', '+r.bad.length+')');
    t(r.csp.length===0,tag+u+': 0 CSP violations'+(r.csp.length?' ('+r.csp.join(' | ')+')':''));
    t(!r.over,tag+u+': no horizontal overflow (scrollWidth '+r.sw+')');
    t(r.bg==='rgb(244, 236, 216)'&&/Bricolage/.test(r.font)&&r.sheets.length===2&&r.sheets.every(n=>n>0),tag+u+': styled from tokens (bg '+r.bg+', h1 '+r.font.split(',')[0]+', sheets '+r.sheets.join('/')+')');

@@ -13,7 +13,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
   t(has(reqs,/stories\.js/)==0&&has(reqs,/snippets\.js/)==0,'?app=1 does not request stories.js or snippets.js');
   t(has(reqs,/story-index\.js/)==1,'the small story index is the only story file requested');
   t(await A.ev(()=>window.SYSDRAW_STORIES===undefined&&window.SYSDRAW_SNIPPETS===undefined&&Stories.loaded===false),'no story data is in memory yet');
-  t(await A.ev(()=>[...document.scripts].filter(s=>s.src).every(s=>s.defer))&&await A.ev(()=>document.scripts.length)>15,'every script tag in index.html is deferred');
+  t(await A.ev(()=>[...document.scripts].filter(s=>s.src&&!/\/js\/theme\.js$/.test(s.src)).every(s=>s.defer))&&await A.ev(()=>document.scripts.length)>15,'every script tag in index.html is deferred (except js/theme.js, which runs in <head> before first paint)');
   t(await A.ev(()=>typeof SysDraw=='object'&&document.querySelector('#chk')!=null)&&cs.length==0,'the app boots normally with deferred scripts');
   // the Learn card marks stories without loading them
   await A.ev(()=>showLearn());await sleep(300);await A.ev(()=>showConcept('load-balancer'));await sleep(200);

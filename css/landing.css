@@ -159,3 +159,8 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
   #landing[data-demo="fix"] .e-fix{opacity:1}
   .ldemo-live i{animation:none}
 }
+
+/* Dark theme: light fills that carry ink text in the light theme keep dark text. */
+html[data-theme="dark"] .lkicker,html[data-theme="dark"] .ldemo-live{color:var(--on-bright)}
+html[data-theme="dark"] .lstep-num,html[data-theme="dark"] .lcheck.off i,html[data-theme="dark"] .lbadge-txt{color:var(--on-bright)}
+.lhead .theme-toggle{background:var(--surface-card)}

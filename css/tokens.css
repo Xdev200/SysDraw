@@ -44,7 +44,7 @@
 /* 2. Semantic layer: components should use ONLY these (or the aliases below until W2-4). */
 :root{
   --surface:var(--c-paper); --surface-raised:var(--c-paper-2); --surface-sunk:var(--c-wood); --surface-sunk-2:var(--c-wood-2); --surface-card:#fff;
-  --text:var(--c-text); --text-mut:var(--c-mut); --text-on-accent:#fff; --text-hint:var(--c-hint);
+  --text:var(--c-text); --text-mut:var(--c-mut); --text-on-accent:#fff; --text-on-pri:var(--text-on-accent); --text-hint:var(--c-hint);
   --accent:var(--c-terra-ink); --accent-fill:var(--c-terra); --accent-tint:#F6E0D5;
   --accent-warm:var(--c-terra); --accent-warm-ink:var(--c-terra-ink);
   --highlight:var(--c-turmeric); --highlight-tint:#FBEFD0;
@@ -105,4 +105,33 @@
   --bg:var(--surface); --panel:var(--surface); --card:var(--surface-card);
   --acc:var(--accent); --gold:var(--highlight); --hint:var(--text-hint);
   /* --ok, --bad, --rule, --line, --bw, --grain, --waves, --grid keep their names (defined above). */
+}
+
+/* 4. Dark theme. js/theme.js (in <head>) sets <html data-theme="light|dark"> before first paint: the saved choice
+   (localStorage 'sysdraw-theme'), else prefers-color-scheme. Only token values change here, so the light theme is untouched.
+   Warm dark "chai at night" surfaces; --ink/--line turn light because they draw text, borders and hard shadows.
+   Light fills that carry ink text in the light theme (highlight, ok-fill, mint) stay light, so that text flips dark in app.css. */
+:root{color-scheme:light; --on-bright:#1E1916; --diagram-bg:#F4ECD8} /* dark-only text/panel colours, declared here so every var() resolves in light too */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --c-paper:#1E1916; --c-paper-2:#28211C; --c-ink:#F1E7D3; --c-chai:#3A261A;
+  --c-terra:#E0805A; --c-terra-ink:#F2A27F; --c-turmeric:#E9A820;
+  --c-pass:#6FC08C; --c-pass-ink:#86D3A1; --c-pass-fill:#94CDA5; --c-fail:#FF9B90;
+  --c-mut:#C9BBA6; --c-rule:#4A3F35;
+  --c-text:#F1E7D3; --c-wood:#2A231E; --c-wood-2:#332B24; --c-hint:#E3C39A; --c-indigo:#9DB5F0;
+
+  --surface-card:#2E2722;
+  --text-on-header:#F4ECD8;
+  --accent-tint:#4A2E22; --highlight-tint:#3B3119; --ok-tint:#1F3326; --bad-tint:#43241F;
+  --accent-hover:#F6B898; --on-bright:#1E1916; --text-on-pri:var(--on-bright); --diagram-bg:#F4ECD8;
+
+  --scrim:#00000080; --scrim-strong:#000000B3;
+  --shade-1:#0006; --shade-2:#0008; --shade-3:#000A; --dot:#F1E7D32E;
+  --cat-measure:#9CC3CB; --cat-cause:#E4A3B8; --cat-analogy:#E2C36A;
+  --ic-client:#D9A878; --ic-edge:#9CC3CB; --ic-compute:#F1E7D3; --ic-data:#9DB5F0;
+  --ic-realtime:#E4A3B8; --ic-security:#F2A27F; --ic-observe:#E2C36A;
+
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%234A3F35' stroke-width='1.2' opacity='.55'%3E%3Cpath d='M0 14C60 6 90 26 150 16S220 8 240 14'/%3E%3Cpath d='M0 40C40 32 100 50 160 40S210 30 240 40'/%3E%3Cpath d='M0 66C70 58 110 78 170 66S220 60 240 66'/%3E%3Cpath d='M0 92C50 86 90 102 150 92S215 84 240 92'/%3E%3Cpath d='M0 112C60 106 120 118 180 110S228 108 240 112'/%3E%3Cellipse cx='186' cy='52' rx='14' ry='4'/%3E%3Cellipse cx='186' cy='52' rx='7' ry='2'/%3E%3C/g%3E%3C/svg%3E");
+  --waves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M0 30C20 10 40 50 60 30S100 10 120 30' fill='none' stroke='%23F1E7D3' stroke-width='2.5' opacity='.22'/%3E%3C/svg%3E");
+  --grid:linear-gradient(#F1E7D3 1.5px,transparent 1.5px) 0 0/18px 18px,linear-gradient(90deg,#F1E7D3 1.5px,transparent 1.5px) 0 0/18px 18px;
 }

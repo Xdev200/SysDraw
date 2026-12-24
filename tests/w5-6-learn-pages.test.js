@@ -83,8 +83,9 @@ test('every page: title, meta description, canonical, OG and Twitter tags pointi
   const titles=html.map(f=>/<title>([^<]+)<\/title>/.exec(pages.get(f))[1]);
   assert.strictEqual(new Set(titles).size,titles.length,'titles are unique');
 });
-test('plain HTML: no <script>, no inline on* attributes, no javascript: URLs, no inline style attributes',()=>{
-  for(const [f,s] of pages){
+test('plain HTML: no <script> except the theme bootstrap (js/theme.js), no inline on* attributes, no javascript: URLs, no inline style attributes',()=>{
+  for(const [f,s0] of pages){
+    const s=s0.replace(/<script src="(?:\.\.\/)+js\/theme\.js"><\/script>/g,'');
     assert.ok(!/<script/i.test(s),f+' has <script');
     // only inside tags: story text may quote markup such as <img src=x onerror=...> as escaped text
     for(const tag of s.match(/<[^>]*>/g)||[])assert.ok(!/\son[a-z]+\s*=/i.test(tag),f+' has an inline on* attribute: '+tag);
@@ -173,7 +174,7 @@ test('story pages: quick check shows question, options, the answer and its expla
 });
 test('story pages: markup from the story text is escaped (e.g. <script>, <img src=x onerror=...>)',()=>{
   assert.ok(JSON.stringify(storyList).includes('<script>'),'source stories contain literal <script> text');
-  const all=storyList.map(st=>pages.get('learn/'+st.id+'/story/index.html')).join('\n');
+  const all=storyList.map(st=>pages.get('learn/'+st.id+'/story/index.html').replace(/<script src="(?:\.\.\/)+js\/theme\.js"><\/script>/g,'')).join('\n');
   assert.ok(all.includes('&lt;script&gt;'),'escaped <script> in output');
   assert.ok(!/<script/i.test(all));
   assert.ok(!/<img/i.test(all));
@@ -215,7 +216,7 @@ test('content is escaped: source "<" stays text, no raw markup from JSON',()=>{
       assert.ok(out.includes('&lt;')&&!/<script/.test(out),'lesson renderer escapes <');
     }else assert.ok(lat.includes('&lt;'),'latency page escapes <');
   }
-  for(const [f,s] of pages)assert.ok(!/<script|<iframe|<object/i.test(s),f);
+  for(const [f,s] of pages)assert.ok(!/<script|<iframe|<object/i.test(s.replace(/<script src="(?:\.\.\/)+js\/theme\.js"><\/script>/g,'')),f);
 });
 test('internal links between learn pages resolve to existing files; app links point at / or /?app=1',()=>{
   const bad=[];

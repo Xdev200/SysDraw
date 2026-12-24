@@ -35,7 +35,8 @@ test('W5-4 header and toolbar targets are at least 32 px; ports have a 28 px (44
  assert.match(css,/@media \(pointer:coarse\)\{\.porthit\{r:22px\}/)});
 test('W5-5 every script tag is deferred; stories.js and snippets.js load on first reader open',()=>{
  const tags=html.match(/<script\b[^>]*>/g)||[];assert.ok(tags.length>=20);
- for(const t of tags)assert.match(t,/\bdefer\b/,t);
+ for(const t of tags)if(!/src="js\/theme\.js"/.test(t))assert.match(t,/\bdefer\b/,t); // js/theme.js runs in <head> before first paint on purpose
+ assert.ok(html.indexOf('js/theme.js')<html.indexOf('css/tokens.css'),'theme.js loads before the stylesheets');
  assert.doesNotMatch(html,/<script[^>]*src="data\/(stories|snippets)\.js"/);
  const rd=R('js/reader.js');assert.match(rd,/add\('stories\.js'\),add\('snippets\.js'\)/)});
 test('W5-7 /js, /css and /data send max-age=3600, stale-while-revalidate=86400',()=>{

@@ -226,6 +226,7 @@ const Landing=(()=>{
     return`<header class="lhead">
       <div class="logo"><span class="hex">${ui('logo')}</span> SysDraw</div>
       <div class="lhead-sp"></div>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-moon"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-sun"/></svg></button>
       <button class="lskip" type="button" data-act="enter">Open canvas</button>
     </header>
     <div class="lmain">

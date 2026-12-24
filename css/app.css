@@ -7,7 +7,7 @@ header{display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(-
 button,select,input,textarea{font:inherit}h1,h2,.logo,.pstat b{font-family:var(--font-display)}.rddiag text{font-family:var(--font-body)}
 button,#chip{background:var(--surface-card);color:var(--text);border:var(--bw) solid var(--line);border-radius:var(--r-md);padding:5px 11px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap;transition:transform .12s,box-shadow .12s,background .12s;box-shadow:var(--sh-0)}
 button:hover,#chip:hover{background:var(--surface-sunk)}button:active,#chip:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--line)}button:focus-visible,#chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-button.pri{background:var(--accent);color:var(--text-on-accent)}button.pri:hover{background:var(--accent-hover)}
+button.pri{background:var(--accent);color:var(--text-on-pri)}button.pri:hover{background:var(--accent-hover)}
 button.ghost{background:transparent;border-color:transparent;box-shadow:none}button.ghost:hover{background:var(--surface-sunk)}button.ghost:active{transform:none}button.ghost.on,button.ghost[aria-selected="true"]{background:var(--accent-tint);box-shadow:inset 0 -3px 0 var(--accent)}
 button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}.sp{flex:1;min-width:0}
 #scTitle{font-size:13px;color:var(--text-on-header);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}#scTitle b{color:var(--text-on-accent)}
@@ -311,3 +311,26 @@ button.rulego:hover{text-decoration-style:solid}
 .lesson th,.lesson td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}.lesson th{background:var(--surface-sunk);color:var(--ink)}
 .rdcol .lesson{font-size:17px;margin-top:22px}.rdcol .lesson h2.lsh{font-size:22px;margin:34px 0 12px}.rdcol .lesson table{font-size:15.5px}.rdcol .lesson th,.rdcol .lesson td{padding:8px 10px}
 .lesson a.lstopic{color:var(--cobalt);font-weight:700;text-decoration:underline;text-underline-offset:2px}.lesson a.lstopic:hover{text-decoration-thickness:2px}
+
+/* Dark theme: the toggle, and the few places where a light fill carries text that the tokens turn light. Colours are tokens (css/tokens.css section 4). */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;flex:none}
+.theme-toggle .ui{margin:0;width:18px;height:18px}
+.theme-toggle .th-sun{display:none}
+html[data-theme="dark"] .theme-toggle .th-sun{display:block}
+html[data-theme="dark"] .theme-toggle .th-moon{display:none}
+html[data-theme="dark"] .chip-acc,html[data-theme="dark"] .chip-ink,html[data-theme="dark"] .xpgain,
+html[data-theme="dark"] .rdteaser,html[data-theme="dark"] .rdteaser p,html[data-theme="dark"] #armNote,
+html[data-theme="dark"] .banner,html[data-theme="dark"] .cstep,html[data-theme="dark"] .gkick,html[data-theme="dark"] .chip-ok,html[data-theme="dark"] .chip-hi,
+html[data-theme="dark"] .lcard.seen .gnum,html[data-theme="dark"] .rdopt.right,html[data-theme="dark"] .paper ul.pc li::before,html[data-theme="dark"] .rdcol ul.pc li::before,
+html[data-theme="dark"] .b-measure .chip,html[data-theme="dark"] .b-cause .chip,html[data-theme="dark"] .b-analogy .chip,html[data-theme="dark"] .b-fix .chip,html[data-theme="dark"] .b-tradeoff .chip{color:var(--on-bright)}
+/* the story scoreboard header is --ink, which turns light in dark theme: use a dark band with light text, as in the light theme */
+/* Hinglish story diagrams draw dark arrows and light tiles with fixed colours (shared with the ebook): keep their panel light. */
+html[data-theme="dark"] .rdscore th{background:var(--c-chai);color:var(--text)}
+/* the "Code mein dekho" block is --line (dark) with --surface text in light theme; both flip in dark theme, so keep it a dark block with light code */
+html[data-theme="dark"] .rdsnip pre{background:var(--c-chai);color:var(--text)}
+html[data-theme="dark"] .rddiag{background:var(--diagram-bg);border-color:var(--diagram-bg)}
+html[data-theme="dark"] .rddiag figcaption{color:var(--on-bright)}
+/* the study-guide search icon is a dark stroke baked into a background image */
+html[data-theme="dark"] .mbox.guide #learnQ{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='white' stroke-width='2.5'/%3E%3Cpath d='M12.5 12.5L18 18' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* Dark theme toggle: the header gets one more control, so between 1025 and 1320 px tighten the header gaps and paddings to keep one row without overflow. */
+@media (min-width:1025px) and (max-width:1320px){header{gap:5px;padding-left:8px;padding-right:8px}header button{padding-left:8px;padding-right:8px}header .theme-toggle{padding-left:7px;padding-right:7px}#chip{gap:6px;padding-right:8px}}
