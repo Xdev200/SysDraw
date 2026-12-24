@@ -1,10 +1,12 @@
 // Renders a rewritten concept lesson (js/lessons.js) as HTML. Used by the study-guide card (guide.js) and the
 // full-screen Standard reader (reader.js). Concepts without a lesson keep the original card.
 // Markdown subset: # title (skipped: the page already shows the concept title), ## section, paragraphs,
-// "- " lists, "1. " lists, "| a | b |" tables, **bold**. All text is escaped.
+// "- " lists, "1. " lists, "| a | b |" tables, **bold**, [topic](concept-id) links. All text is escaped.
 function lessonSource(id){const L=window.SYSDRAW_LESSONS;return L&&typeof L[id]==='string'?L[id]:''}
 function hasLesson(id){return !!lessonSource(id)}
-function lessonInline(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+// Inline: escape, **bold**, and topic links written as [Topic name](concept-id). A link opens that topic's /learn/ page;
+// in the app a plain click opens the topic in the Standard reader instead (see js/app.js). Only slug ids become links.
+function lessonInline(t){return esc(t).replace(/\[([^\]\n]+)\]\(([a-z0-9-]+)\)/g,'<a class=lstopic href="/learn/$2/" data-topic="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
 function lessonHTML(id){
   const src=lessonSource(id);if(!src)return'';
   const lines=src.split('\n'),out=[];let i=0;

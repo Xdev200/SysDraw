@@ -360,7 +360,8 @@ const LESSON_CSS='.lesson{margin:var(--s-4) 0}\n'+
 '.lesson .lstable{overflow-x:auto;margin:var(--s-3) 0 var(--s-4)}\n'+
 '.lesson table{border-collapse:collapse;width:100%;font-size:var(--fs-sm)}\n'+
 '.lesson th,.lesson td{border:var(--bw) solid var(--line);padding:var(--s-2) var(--s-3);text-align:left;vertical-align:top}\n'+
-'.lesson th{background:var(--surface-sunk)}\n';
+'.lesson th{background:var(--surface-sunk)}\n'+
+'.lesson a.lstopic{font-weight:700;text-decoration:underline;text-underline-offset:2px}\n';
 const CSS='/* '+MARK+'. Do not edit by hand. Static /learn/ pages; colours, type and spacing come from css/tokens.css. */\n'+
 '*{box-sizing:border-box}\n'+
 'html{-webkit-text-size-adjust:100%}\n'+

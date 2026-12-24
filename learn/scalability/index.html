@@ -45,7 +45,7 @@
 <p><b>A. Vertical scaling (scaling up)</b> — Make one machine bigger: more CPU, memory or disk.<br>Example: Your database server has 4 CPU cores and 16 GB memory. You upgrade it to 16 CPU cores and 64 GB memory.</p>
 <p><b>B. Horizontal scaling (scaling out)</b> — Add more machines that share the work.<br>Example: Your CRM runs on 1 application server. You add 2 more servers and put a load balancer in front of them.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Vertical scaling</th><th scope=col>Horizontal scaling</th></tr></thead><tbody><tr><td>How</td><td>Bigger machine</td><td>More machines</td></tr><tr><td>Code changes</td><td>Usually none</td><td>Often needed (stateless servers, load balancing)</td></tr><tr><td>Limit</td><td>Largest machine available</td><td>Many machines, but shared resources can limit it</td></tr><tr><td>Failure</td><td>One machine is a single point of failure</td><td>Other machines can keep serving</td></tr></tbody></table></div>
-<p>The next topic, Vertical vs Horizontal Scaling, compares these two in detail.</p>
+<p>The next topic, <a class=lstopic href="/learn/vertical-vs-horizontal-scaling/" data-topic="vertical-vs-horizontal-scaling">Vertical vs Horizontal Scaling</a>, compares these two in detail.</p>
 <h2 class=lsh>5. What limits scalability?</h2>
 <p>Adding resources helps only if the part that is overloaded gets more capacity. The component that runs out first is the bottleneck.</p>
 <p><b>A. Database</b> — Every CRM request reads or writes the same database. You add application servers, but the database still handles every query alone.<br>Solutions: Caching. Query optimisation and indexing. Read replicas. Sharding when needed.</p>

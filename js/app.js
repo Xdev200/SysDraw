@@ -559,6 +559,11 @@ const KEYS={clickOnEnter:(el,e)=>{if(e.key==='Enter')el.click()},
  clickOnKey:(el,e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}};
 const TOGGLES={learnOpen:el=>setLearnOpen(el.open)};
 const actEl=(e,sel)=>e.target&&e.target.closest?e.target.closest(sel):null;
+// Lesson topic links ([topic](id) in js/lessons.js): a plain click in the app opens that topic in the Standard reader,
+// so the reader stays open. Modified clicks, and ids the app does not know, follow the normal /learn/<id>/ link.
+document.addEventListener('click',e=>{const a=actEl(e,'a.lstopic');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const id=a.dataset.topic;if(!id||typeof Concepts==='undefined'||!Concepts.get(id)||typeof Reader==='undefined')return;
+ e.preventDefault();Reader.show(id,'standard')});
 document.addEventListener('click',e=>{const el=actEl(e,'[data-act]');if(!el||!Object.hasOwn(ACTIONS,el.dataset.act))return;
 ACTIONS[el.dataset.act](el,e)});
 // capture phase, so a dispatched (non-bubbling) input event still reaches the field's handler, as the old oninput attribute did
