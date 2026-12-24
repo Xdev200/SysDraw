@@ -215,10 +215,12 @@ function renderConcept(c,ctx){
   b+='<body class="concept">\n'+topbar()+'<main id="main" class="wrap">\n';
   b+=crumbs([['SysDraw','/'],['Learn','/learn/'],[title]]);
   b+='<article>\n<p class="kicker">'+trackName+' · '+esc(generic(catLabel(c)))+'</p>\n<h1>'+esc(title)+'</h1>\n';
-  b+='<p class="summary">'+inline(c.summary)+'</p>\n';
+  const lesson=LESSONS(c.id);
+  if(lesson)b+=lesson+'\n';
+  else b+='<p class="summary">'+inline(c.summary)+'</p>\n';
   if(dup&&canon)b+='<aside class="angle"><p class="angle-h">'+esc(generic(dup.label||c.angleLabel||'Another angle'))+'</p><p>'+inline(dup.angle||c.angle||'')+'</p><p class="angle-x">Same topic as <a href="'+conceptUrl(canon.id)+'">'+esc(displayTitle(canon))+'</a>, which has the full definition'+(ctx.withStories&&ctx.storyIds.has(canon.id)?' and the story':'')+'.</p></aside>\n';
-  if(c.whenToUse)b+='<section><h2>When to use it</h2><p>'+inline(c.whenToUse)+'</p></section>\n';
-  if((c.tradeoffs||[]).length)b+='<section><h2>Trade-offs</h2>'+tradeoffList(c.tradeoffs)+'</section>\n';
+  if(!lesson&&c.whenToUse)b+='<section><h2>When to use it</h2><p>'+inline(c.whenToUse)+'</p></section>\n';
+  if(!lesson&&(c.tradeoffs||[]).length)b+='<section><h2>Trade-offs</h2>'+tradeoffList(c.tradeoffs)+'</section>\n';
   if(ctx.withStories&&story)b+='<section class="story"><h2>Story</h2><p><a href="'+storyUrl(c.id)+'">Read the story for '+esc(title)+'</a></p></section>\n';
   const rel=(c.related||[]).filter(id=>id!==c.id&&ctx.byId.has(id));
   if(rel.length)b+='<section><h2>Related topics</h2><ul class="related">'+rel.map(id=>'<li><a href="'+conceptUrl(id)+'">'+esc(displayTitle(ctx.byId.get(id)))+'</a></li>').join('')+'</ul></section>\n';
@@ -231,6 +233,13 @@ function renderConcept(c,ctx){
   b+='</main>\n'+footer();
   return {path:conceptFile(c.id),html:b};
 }
+
+// ---------- rewritten lessons (Part 1 Foundations preview) ----------
+// A concept with a lesson in js/lessons.js shows the lesson instead of summary / When to use / Trade-offs.
+// The renderer is the same js/lesson.js the app uses, run here with the page escaper.
+const LESSONS=(()=>{const vm=require('vm');const ctx={window:{},esc};
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT,'js/lessons.js'),'utf8')+'\n'+fs.readFileSync(path.join(ROOT,'js/lesson.js'),'utf8')+'\nthis.__lesson=id=>hasLesson(id)?lessonHTML(id):\'\';',ctx);
+  return ctx.__lesson})();
 
 // ---------- story page (Day 5) ----------
 // Full Hinglish story, all of it visible (no reveal step, unlike the in-app reader): problem, hook, symptom, measure, pause,
@@ -343,6 +352,15 @@ const STORY_CSS='.sub{margin:-var(--s-2) 0 var(--s-3);color:var(--text-mut)}\n'+
 '.answer{background:var(--ok-tint);border-left:6px solid var(--ok);padding:var(--s-2) var(--s-4)}\n'+
 'ul.whynot{margin:0;padding-left:var(--s-5);color:var(--text)}\n'+
 '@media (max-width:600px){article .pause{padding:var(--s-3) var(--s-4)}}\n';
+const LESSON_CSS='.lesson{margin:var(--s-4) 0}\n'+
+'.lesson h2.lsh{font-size:var(--fs-xl);margin:var(--s-6) 0 var(--s-3);padding-top:var(--s-3);border-top:var(--bw) solid var(--line)}\n'+
+'.lesson p{margin:0 0 var(--s-3)}\n'+
+'.lesson ul.lsl,.lesson ol.lsl{margin:0 0 var(--s-3);padding-left:1.4em}\n'+
+'.lesson ul.lsl li,.lesson ol.lsl li{margin:var(--s-1) 0}\n'+
+'.lesson .lstable{overflow-x:auto;margin:var(--s-3) 0 var(--s-4)}\n'+
+'.lesson table{border-collapse:collapse;width:100%;font-size:var(--fs-sm)}\n'+
+'.lesson th,.lesson td{border:var(--bw) solid var(--line);padding:var(--s-2) var(--s-3);text-align:left;vertical-align:top}\n'+
+'.lesson th{background:var(--surface-sunk)}\n';
 const CSS='/* '+MARK+'. Do not edit by hand. Static /learn/ pages; colours, type and spacing come from css/tokens.css. */\n'+
 '*{box-sizing:border-box}\n'+
 'html{-webkit-text-size-adjust:100%}\n'+
@@ -394,6 +412,7 @@ const CSS='/* '+MARK+'. Do not edit by hand. Static /learn/ pages; colours, type
 '.dup{font-size:var(--fs-sm);color:var(--text-mut);margin-left:var(--s-2)}\n'+
 '.foot{border-top:var(--bw-strong) solid var(--line);background:var(--surface-sunk);padding:var(--s-4) var(--s-5);font-size:var(--fs-sm)}\n'+
 '.foot p{max-width:820px;margin:0 auto}\n'+
+LESSON_CSS+
 STORY_CSS+
 '@media (max-width:600px){.top{padding:var(--s-3) var(--s-4)}.wrap{padding:var(--s-4)}h1{font-size:28px}article section,.angle{padding:var(--s-3) var(--s-4)}.cat{padding:var(--s-2) var(--s-4) var(--s-3)}}\n';
 

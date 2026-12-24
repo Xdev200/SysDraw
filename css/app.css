@@ -303,3 +303,10 @@ button.rulego:hover{text-decoration-style:solid}
 .ehit:focus{outline:none}.ehit:focus-visible+.edge{stroke:var(--cobalt);stroke-width:5;stroke-dasharray:9 5}
 /* Week 1 carry-over: Recover backups dialog */
 .bklist{list-style:none;margin:10px 0 0;padding:0}.bkrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 10px;margin:6px 0;border:var(--bw) solid var(--ink);border-radius:10px;background:var(--surface-card)}.bkact{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+/* Rewritten concept lessons (Part 1 Foundations preview): js/lesson.js output in the study-guide card and the Standard reader. */
+.lesson{margin-top:14px}.lesson h2.lsh{font-size:17px;line-height:1.3;margin:26px 0 8px;padding-top:12px;border-top:2px solid var(--ink);color:var(--ink)}
+.lesson p{margin:0 0 10px}.lesson ul.lsl,.lesson ol.lsl{margin:0 0 10px;padding-left:1.3em}.lesson ul.lsl li,.lesson ol.lsl li{margin:3px 0}
+.lesson .lstable{overflow-x:auto;margin:8px 0 14px}.lesson table{border-collapse:collapse;width:100%;font-size:13.5px}
+.lesson th,.lesson td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}.lesson th{background:var(--surface-sunk);color:var(--ink)}
+.rdcol .lesson{font-size:17px;margin-top:22px}.rdcol .lesson h2.lsh{font-size:22px;margin:34px 0 12px}.rdcol .lesson table{font-size:15.5px}.rdcol .lesson th,.rdcol .lesson td{padding:8px 10px}

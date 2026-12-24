@@ -110,6 +110,7 @@ test('breadcrumb to /learn/ and /, "Open in SysDraw" to /#learn=<track>, "Practi
     assert.match(s,/<nav class="crumbs" aria-label="Breadcrumb">[\s\S]*?<a href="\/">SysDraw<\/a>[\s\S]*?<a href="\/learn\/">Learn<\/a>/,c.id+' breadcrumb');
     assert.ok(s.includes('href="/#learn='+(c.id.startsWith('fsd-')?'frontend':'backend')+'">Open in SysDraw</a>'),c.id+' open link for '+c.track);
     assert.ok(s.includes('href="/?app=1">Practise on the canvas</a>'),c.id+' practise link');
+    if(s.includes('<div class=lesson>')){assert.match(s,/<h2 class=lsh>\d+\. /,'lesson sections for '+c.id);continue}
     assert.match(s,/<h2>When to use it<\/h2>/,c.id+' when to use');
     assert.match(s,/<h2>Trade-offs<\/h2>/,c.id+' trade-offs');
   }
