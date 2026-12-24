@@ -3246,30 +3246,35 @@
     {
       "id": "scalability",
       "format": 3,
-      "title": "College fest aur 10 guna orders",
+      "title": "Ganpati visarjan aur 40,000 log",
       "frame": {
-        "problem": "Bheed kai guna hone wali hai: sab tod ke naya banana zaroori hai kya?"
+        "problem": "Bheed kai guna badhne wali ho, toh pehle se sab badalna zaroori hai kya?"
       },
-      "hook": "Agle mahine teen college fests ka official chai partner banne ka bada deal mila. Orders 500 per ghante se 5,000 per ghante hone wale the. Riya ne kaha, 'Poora system microservices mein rewrite karte hain!' Kya sach mein rewrite zaroori tha?",
+      "hook": "Kulhad Labs ko Ganpati visarjan route pe 40,000 logon ko chai aur paani dene ka contract mila. Pichhle saal app ne 600 orders per ghanta sambhale the. Is baar umeed 6,000 ki thi. Riya ne raat bhar socha: 'Poora app naye sire se likhna padega.' Kya sach mein?",
       "beats": {
-        "symptom": "Abhi ek app server tha aur ek database, aur kisi ko pata nahi tha ki system kahan tootega. Riya ka plan tha baarah microservices, sharding aur ek naya message system. Teen hafte ka kaam, aur fest chaar hafte mein.",
-        "measure": "Naina di ne kaha: guess mat karo, naapo. Riya ne staging pe **load test** chalaya, 500 se 6,000 orders per ghanta tak badhate hue. 1,200 pe p95 latency 8 second, aur har aathvi request fail.",
-        "cause": "Profiler ne do asli wajah dikhayi. Orders table pe ek query bina **index** ke thi, toh har order poori table scan karta. Aur login session app server ki memory mein tha, isliye doosra server add karte hi users logout ho jaate. Problem architecture nahi, do bottlenecks the.",
-        "analogy": "Bablu bhaiya Ganpati ke dino mein yahi karte hain. Bheed 10 guna, toh woh do aur stove lagaate hain, do helper bulaate hain. Tapri todke naya restaurant nahi banaate. Par ek baar ek hi galla tha jahan sab paise dete, aur wahi line ka bottleneck ban gaya. Doosra galla lagaya, line chal padi. Naina di boli: 'Yeh hai **scalability**: system ki woh khoobi ki zyada users, data ya traffic aaye toh tum **resources add** karke sambhal lo, bina redesign ke. Pehle **measure** karo, phir optimise. Aur utne scale ke liye design karo jo agle 1-2 saal mein sach mein aayega.'",
-        "fix": "Riya ne rewrite chhoda. Query pe index lagaya, sessions ek shared store mein daale, aur doosra app server **load balancer** ke peeche lagaya. Wahi test dobara: 6,000 orders per ghanta, aaram se. Teen hafte ka plan do din mein ho gaya.",
-        "tradeoff": "Microservices ka plan ruk gaya. Naina di ne samjhaaya: 'Scale ka fayda hai, par har naya hissa debugging aur complexity badhata hai. Jo scale kabhi aaya hi nahi, uske liye bana system paisa aur time khaata hai.' Fest mein peak 4,800 orders per ghanta aaya, aur system 55% CPU pe tha."
+        "symptom": "Riya ne ek lamba plan banaya: app ko chhe tukdon mein todo, database badlo, naya queue system lagao. Estimate aaya paanch hafte. Visarjan teen hafte door tha. Manager ne poocha, 'Pakka hai ki yahi cheezein tootengi?' Riya ke paas jawab nahi tha.",
+        "measure": "Naina di ne kaha, 'Pehle system ko bheed mein daal ke dekho.' Staging pe **load test** chala: 600 se shuru karke dheere-dheere badhaya. 1,500 orders per ghante pe menu page 7 second lene laga, aur database ka disk poora busy dikha.",
+        "cause": "Do cheezein mili. Menu page har request pe saare cafes aur unke items database se padhta tha, jabki menu din mein ek-do baar hi badalta hai. Aur search query har baar poori menu table scan karti thi. App ka dhaancha theek tha; do jagah kaam baar-baar ho raha tha.",
+        "analogy": "Bablu bhaiya ne visarjan wale din ki taiyaari dikhayi. Unhone tapri nahi todhi. Bas do bade patile pehle se bhar ke rakhe, aur ek helper ko sirf paani ki bottles dene pe lagaya. 'Jo cheez baar-baar chahiye, woh pehle se ready rakho,' woh bole. Naina di ne joda: 'Yeh hai **scalability**: load badhe toh system resources add karke ya kaam ghata ke sambhal le, bina redesign ke. Pehle **measure** karo ki kahan atkega, phir usi jagah ko theek karo.'",
+        "fix": "Riya ne rewrite ka plan side mein rakha. Menu ka jawab **cache** mein rakha, search pe **index** lagaya, aur ek aur app server joda. Wahi load test dobara chalaya: 7,000 orders per ghanta tak sab theek. Kaam teen din mein ho gaya.",
+        "tradeoff": "Cache ki wajah se menu mein badlaav kabhi-kabhi ek minute baad dikhta tha. Riya ne menu update hote hi cache clear karne ka rule lagaya. Naina di boli: 'Har fix ki keemat hoti hai. Cache tez hai, par purana data dikha sakta hai.' Visarjan ke din peak 5,400 orders per ghanta aaya, aur app ek baar bhi nahi atka."
       },
-      "pause": "Load test ne limit dikha di, par yeh nahi bataya ki andar kya atak raha hai. Fest se pehle aap agla kadam kya uthaoge?",
+      "pause": "Test ne dikhaya ki system 1,500 pe atak jaata hai, par kyun, yeh abhi pata nahi. Visarjan se pehle aap kya karoge?",
       "scoreboard": [
         [
           "Max orders/hr",
-          "1,200",
-          "6,000"
+          "1,500",
+          "7,000"
         ],
         [
           "Work needed",
-          "3 weeks rewrite",
-          "2 days fixes"
+          "5 weeks rewrite",
+          "3 days fixes"
+        ],
+        [
+          "Peak on the day",
+          "—",
+          "5,400 orders/hr"
         ]
       ],
       "diagram": {
@@ -3282,12 +3287,590 @@
             ],
             [
               "app",
-              "App (sessions in RAM)",
+              "App server",
+              "compute"
+            ],
+            [
+              "db",
+              "DB (menu every time)",
+              "warn"
+            ]
+          ],
+          "edges": [
+            [
+              "u",
+              "app"
+            ],
+            [
+              "app",
+              "db"
+            ]
+          ]
+        },
+        "after": {
+          "nodes": [
+            [
+              "u",
+              "Users",
+              "client"
+            ],
+            [
+              "app",
+              "2 app servers",
+              "compute"
+            ],
+            [
+              "c",
+              "Menu cache",
+              "data"
+            ],
+            [
+              "db",
+              "DB (indexed)",
+              "data"
+            ]
+          ],
+          "edges": [
+            [
+              "u",
+              "app"
+            ],
+            [
+              "app",
+              "c"
+            ],
+            [
+              "app",
+              "db"
+            ]
+          ]
+        }
+      },
+      "kyaSeekha": [
+        [
+          "Tapri tode bina taiyaari",
+          "Scalability",
+          "Load badhe toh sambhal lena, bina redesign ke"
+        ],
+        [
+          "Bhar ke rakhe patile",
+          "Cache",
+          "Baar-baar chahiye cheez pehle se ready"
+        ],
+        [
+          "Bheed se pehle trial",
+          "Load testing",
+          "Pehle naapo, phir theek karo"
+        ],
+        [
+          "Menu har baar database se",
+          "Bottleneck",
+          "Woh jagah jahan kaam atakta hai"
+        ]
+      ],
+      "limits": "Patile bhar ke rakhna aasaan hai; software mein cache purana data dikha sakta hai, isliye use sahi waqt pe clear karna padta hai.",
+      "takeaway": "Scalability matlab load badhne pe system sambhal jaaye, bina redesign ke; pehle load test se bottleneck dhoondho, phir usi ko theek karo.",
+      "check": {
+        "q": "Load 10 guna badhne wala hai. Sabse samajhdaari wala pehla kadam kya hai?",
+        "options": [
+          "Load test chala ke dekhna ki system kahan atakta hai",
+          "Poora app naye sire se likhna, taaki future safe rahe",
+          "Sabse bada server kharid lena, bina kuch naape"
+        ],
+        "answer": 0,
+        "why": "Load test batata hai ki asli bottleneck kahan hai, toh mehnat sahi jagah lagti hai.",
+        "whyNot": [
+          "",
+          "Bina naape rewrite mein hafte lagte hain aur asli bottleneck phir bhi reh sakta hai.",
+          "Bada server mehenga hai aur ho sakta hai dikkat database ya query mein ho."
+        ]
+      },
+      "teaser": {
+        "text": "Visarjan ke baad database server garam rehne laga. Ek aur bada machine lein, ya do chhote? Agla faisla yahi hai.",
+        "next": "vertical-vs-horizontal-scaling"
+      }
+    },
+    {
+      "id": "vertical-vs-horizontal-scaling",
+      "format": 3,
+      "title": "Ek haathi jaisa generator",
+      "frame": {
+        "problem": "Machine badi karte jaana kab tak samajhdaari hai, aur kab raasta badalna padta hai?"
+      },
+      "hook": "Kulhad Labs ka database server roz shaam 7 baje 95% CPU pe pahunch jaata tha. Riya ne pichhle chhe mahine mein use do baar upgrade kiya tha. Ab cloud company ne kaha: 'Agla size milega, par uska kiraya chaar guna.' Kya database ko bada karte rehna hi ek raasta tha?",
+      "beats": {
+        "symptom": "Roz shaam ko purane orders ki list aur mahine ka hisaab dheeme khulte. Har upgrade ke baad kuch hafte aaram milta, phir wahi bheed wapas. Riya ne teesra upgrade plan kiya, aur finance team ne bill dekh ke bhaunhein chadha li.",
+        "measure": "Riya ne database ke queries gin ke dekhe: 100 mein se 85 queries sirf padhne ki thi, jaise cafes ki list aur purane orders. Likhne wali queries sirf 15 thi. Matlab zyada tar bojh padhne ka tha.",
+        "cause": "Saari queries, padhne wali bhi aur likhne wali bhi, ek hi database server pe jaati thi. Server bada karne se capacity badhti thi, par ek limit ke baad har extra core ka daam tezi se badhta hai. Aur ek hi server hone se uske maintenance ya crash pe poora app ruk jaata.",
+        "analogy": "Mohalle mein ek shaadi ka pandal laga. Pehle ek hi bada generator tha. Jab woh band hua, poori shaadi andhere mein. Agli baar organisers ne do chhote generator lagaye, aur ek band hua toh doosra chalta raha. Naina di boli: 'Ek machine ko bada karna **vertical scaling** hai. Zyada machines lagana **horizontal scaling** hai. Database mein padhne ka bojh **read replicas** pe baanta ja sakta hai: asli database ki copies jo sirf padhne ki queries sambhalti hain.'",
+        "fix": "Riya ne database server ko ek size aur upgrade kiya, aur uske saath do read replicas jode. Menu, order history aur reports ki queries replicas pe bheji gayi, aur naye orders likhna asli database pe hi raha. Shaam ke peak pe asli database ka CPU 95% se 45% aa gaya.",
+        "tradeoff": "Ek dikkat aayi: order dene ke turant baad kuch users ko apna order history mein nahi dikhta tha, kyunki replica tak data pahunchne mein ek-do second lagte the. Isko **replication lag** kehte hain. Fix: user ka apna naya order asli database se padha jaaye, baaki history replica se. Naina di boli: 'Scale out capacity deta hai, par copies ke beech data thoda peeche reh sakta hai.'"
+      },
+      "pause": "Database pe zyada tar kaam sirf padhne ka hai. Agla upgrade chaar guna mehenga hai. Aap capacity kaise badhaoge?",
+      "scoreboard": [
+        [
+          "Primary DB CPU at peak",
+          "95%",
+          "45%"
+        ],
+        [
+          "Read copies",
+          "0",
+          "2 replicas"
+        ],
+        [
+          "Next upgrade cost",
+          "4x rent",
+          "Avoided"
+        ]
+      ],
+      "diagram": {
+        "before": {
+          "nodes": [
+            [
+              "app",
+              "App servers",
+              "compute"
+            ],
+            [
+              "db",
+              "Single DB",
+              "warn"
+            ]
+          ],
+          "edges": [
+            [
+              "app",
+              "db"
+            ]
+          ]
+        },
+        "after": {
+          "nodes": [
+            [
+              "app",
+              "App servers",
+              "compute"
+            ],
+            [
+              "db",
+              "Primary DB (writes)",
+              "data"
+            ],
+            [
+              "r1",
+              "Read replica 1",
+              "data"
+            ],
+            [
+              "r2",
+              "Read replica 2",
+              "data"
+            ]
+          ],
+          "edges": [
+            [
+              "app",
+              "db"
+            ],
+            [
+              "app",
+              "r1"
+            ],
+            [
+              "app",
+              "r2"
+            ],
+            [
+              "db",
+              "r1"
+            ],
+            [
+              "db",
+              "r2"
+            ]
+          ]
+        }
+      },
+      "kyaSeekha": [
+        [
+          "Ek bada generator",
+          "Vertical scaling",
+          "Ek machine ko bada karna"
+        ],
+        [
+          "Do chhote generator",
+          "Horizontal scaling",
+          "Zyada machines mein kaam baantna"
+        ],
+        [
+          "Generator band, andhera",
+          "Single point of failure",
+          "Ek machine gayi toh sab ruka"
+        ],
+        [
+          "Generator ki copies",
+          "Read replicas",
+          "Padhne ki queries ke liye copies"
+        ]
+      ],
+      "limits": "Generator ki copies ek jaisi bijli deti hain; database replicas tak likha hua data thodi der baad pahunchta hai, isliye woh thoda purana ho sakta hai.",
+      "takeaway": "Vertical scaling simple hai par mehenga; padhne ka bojh zyada ho toh read replicas se horizontal scaling karo.",
+      "check": {
+        "q": "Database pe 85% queries padhne ki hain. Bojh baantne ka achha tareeka kya hai?",
+        "options": [
+          "Saari queries ek aur bade server pe bhejna",
+          "Likhne wali queries band kar dena",
+          "Read replicas jodkar padhne ki queries unpe bhejna"
+        ],
+        "answer": 2,
+        "why": "Read replicas padhne ka bojh baant lete hain, aur asli database likhne ke liye halka rehta hai.",
+        "whyNot": [
+          "Bada server vertical scaling hai, jo ek limit ke baad bahut mehenga hota hai aur ek hi machine pe tika rehta hai.",
+          "Orders likhna app ka zaroori kaam hai; use band nahi kiya ja sakta.",
+          ""
+        ]
+      },
+      "teaser": {
+        "text": "Database halka ho gaya. Par kuch users bolte hain, 'Order karne mein bahut der lagti hai.' Dashboard toh sab theek dikhata hai. Kya gadbad hai?",
+        "next": "latency"
+      }
+    },
+    {
+      "id": "latency",
+      "format": 3,
+      "title": "Toll plaza ki ek slow lane",
+      "frame": {
+        "problem": "Sab theek dikhane wala number kuch logon ki lambi pratiksha kaise chhupa deta hai?"
+      },
+      "hook": "Kulhad Labs ne naya 'Order again' button launch kiya. Dashboard pe average response 150ms tha, bilkul green. Phir bhi app store pe reviews aane lage: 'Purana order dobara karne mein phone atak jaata hai.' Average achha tha, toh reviews mein gussa kyun tha?",
+      "beats": {
+        "symptom": "Riya ne average roz dekha, aur woh 140 se 160ms ke beech hi ghoomta raha. Reviews mein shikayat karne wale zyada tar woh log the jo mahino se app use kar rahe the aur jinke sau se zyada orders the.",
+        "measure": "Naina di ne bola, 'Average ko side mein rakho, **percentiles** nikalo.' **p50** 80ms nikla, **p95** 400ms, aur **p99** 3.2 second. Matlab har sau mein se ek request 3 second se zyada leti thi.",
+        "cause": "Slow requests ke logs mein ek hi pattern tha: 'Order again' button user ke saare purane orders padhta tha, taaki unka aakhri order dhoondh sake. Jinke orders kam the, unke liye yeh tez tha. Jinke sau se zyada orders the, unke liye yeh query dheemi thi. Average mein yeh kuch slow requests hazaron tez requests ke beech chhup jaati thi.",
+        "analogy": "Bablu bhaiya ne highway ke toll plaza ki baat sunayi. 'Das lane hain. Nau lane tez chalti hain, ek lane mein cash ginne wala aadmi baitha hai. Zyada tar gaadiyan jaldi nikal jaati hain, par us ek lane wale ghanton phaste hain. Plaza ka average time achha dikhta hai, par phansi hui gaadiyan hi horn bajaati hain.' Naina di boli: 'Yeh hai **latency**: ek request ko jawab milne mein lagne wala time. Ise average se nahi, percentiles se naapo. **p99** sabse slow 1% requests dikhata hai, jise **tail latency** kehte hain.'",
+        "fix": "Riya ne query badli: saare purane orders padhne ke bajaye sirf user ka sabse naya order, ek **index** ki madad se. Saath mein dashboard pe average ke neeche p99 bhi dikhne laga. p99 3.2 second se 250ms aa gaya, aur 'atak jaata hai' wale reviews aane band ho gaye.",
+        "tradeoff": "Khush hoke Riya ne har page ka data cache karna chaaha, taaki p99 aur gire. Naina di ne roka: 'Cache latency kam karta hai, par kabhi purana data dikha sakta hai. Delivery status jaise badalte data pe soch ke lagao.' Index ka bhi kharcha tha: har naya order likhte waqt index bhi update hota hai, toh writes thode dheeme hue."
+      },
+      "pause": "Average achha hai, par har sau mein se ek request 3 second se zyada leti hai. In slow requests ko kaise pakdoge aur theek karoge?",
+      "scoreboard": [
+        [
+          "p99 'Order again'",
+          "3.2 s",
+          "250 ms"
+        ],
+        [
+          "p50",
+          "80 ms",
+          "75 ms"
+        ],
+        [
+          "'App atak gaya' reviews",
+          "Weekly",
+          "None"
+        ]
+      ],
+      "diagram": {
+        "before": {
+          "nodes": [
+            [
+              "u",
+              "User",
+              "client"
+            ],
+            [
+              "app",
+              "Order again",
+              "compute"
+            ],
+            [
+              "db",
+              "Scan all past orders",
+              "warn"
+            ]
+          ],
+          "edges": [
+            [
+              "u",
+              "app"
+            ],
+            [
+              "app",
+              "db"
+            ]
+          ]
+        },
+        "after": {
+          "nodes": [
+            [
+              "u",
+              "User",
+              "client"
+            ],
+            [
+              "app",
+              "Order again",
+              "compute"
+            ],
+            [
+              "db",
+              "Latest order via index",
+              "data"
+            ]
+          ],
+          "edges": [
+            [
+              "u",
+              "app"
+            ],
+            [
+              "app",
+              "db"
+            ]
+          ]
+        }
+      },
+      "kyaSeekha": [
+        [
+          "Ek gaadi ka toll time",
+          "Latency",
+          "Ek request ka response time"
+        ],
+        [
+          "Plaza ka average time",
+          "Average latency",
+          "Kuch slow requests chhupa deta hai"
+        ],
+        [
+          "Cash wali slow lane",
+          "Tail latency (p99)",
+          "Sabse slow 1% requests"
+        ],
+        [
+          "Horn bajaati gaadiyan",
+          "Unhappy users",
+          "Jo slow tail mein aate hain"
+        ]
+      ],
+      "limits": "Toll pe slow lane sabko dikh jaati hai; software mein slow requests average ke peeche chhupi rehti hain, isliye percentiles nikaalne padte hain.",
+      "takeaway": "Latency ko average se nahi, percentiles se naapo; p99 woh slow requests dikhata hai jo users sach mein mehsoos karte hain.",
+      "check": {
+        "q": "Average 150ms hai, par p99 3.2 second hai. Iska sahi matlab kya hai?",
+        "options": [
+          "Har request lagbhag 150ms leti hai",
+          "System har second 99 requests sambhalta hai",
+          "1% requests 3.2 second se zyada leti hain"
+        ],
+        "answer": 2,
+        "why": "p99 batata hai ki sabse slow 1% requests kitni der leti hain; average unhe chhupa deta hai.",
+        "whyNot": [
+          "Average 150ms hai, par kuch requests bahut slow hain, isliye p99 3.2 second hai.",
+          "p99 requests per second nahi batata; woh response time ka percentile hai.",
+          ""
+        ]
+      },
+      "teaser": {
+        "text": "Ek request tez ho gayi. Par mahine ke aakhir mein 5 lakh bills banane hain, aur subah tak time hai. Ab sawaal hai: ek ghante mein kitna kaam?",
+        "next": "throughput"
+      }
+    },
+    {
+      "id": "throughput",
+      "format": 3,
+      "title": "Subah 6 baje tak 5 lakh bills",
+      "frame": {
+        "problem": "Ek akela kaam tez ho, phir bhi dher saara kaam dheema kyun padta hai?"
+      },
+      "hook": "Mahine ki aakhri raat, Kulhad Labs ko partner cafes ke 5 lakh bills banane the, subah 6 baje tak. Pichhle mahine yeh kaam subah 8 baje khatam hua tha, aur do cafes ne gusse mein phone kiya. Har bill banne mein bas kuch millisecond lagte the. Phir poora kaam itna lamba kyun chala?",
+      "beats": {
+        "symptom": "Bill banane wala job raat 11 baje shuru hota aur subah der tak chalta. Finance team ko reports late milti, aur cafes ko bills dopahar tak. Riya ne server dekha: CPU aadha khaali pada tha.",
+        "measure": "Riya ne job ka time toda. Ek bill banane mein 15ms lagte the, par job ek second mein sirf 40 bills bana pa raha tha. Har bill ke baad job jawab ka intezaar karta, aur agli request tabhi bhejta.",
+        "cause": "Job ek waqt mein ek hi bill banata tha: request bhejo, jawab ka wait karo, phir agla. Har request ka network round trip aur database commit ka time har bill pe alag se lagta tha. Ek bill jaldi banta tha, par ek waqt mein sirf ek kaam chal raha tha, isliye per second kaam kam tha.",
+        "analogy": "Subah Bablu bhaiya ki tapri pe office ke liye 50 cup chai ka order aaya. Raju ek-ek cup leke jaata, toh das chakkar lagte. Bablu bhaiya ne use ek badi tray di: ek chakkar mein bees cup. Chakkar thoda dheema hua, par poora order jaldi pahuncha. Naina di boli: 'Yeh hai **throughput**: system ek second mein kitna kaam poora karta hai, jaise **requests per second**. Latency ek kaam ka time hai, throughput kul kaam ki raftaar. **Batching** aur ek saath kai kaam chalana throughput badhate hain.'",
+        "fix": "Riya ne job ko badla: ek request mein 200 bills ka **batch**, aur 6 batches ek saath. Bills per second 40 se badhkar 900 ho gaye. Poora kaam 8 baje ki jagah raat 1:30 baje khatam ho gaya.",
+        "tradeoff": "Ek dikkat baaki thi: PDF banane wala step sirf 900 bills per second kar paata tha, jabki database 3,000. Throughput hamesha chain ke sabse slow hisse se tay hota hai. Riya ne PDF ke liye do aur workers lagaye. Par jab usne yahi batching user ke 'Download bill' button pe lagayi, toh users ko intezaar karna pada. Naina di boli: 'Batching background kaam ke liye hai. User ke saamne wali request mein latency pehle aati hai.'"
+      },
+      "pause": "Har bill jaldi banta hai, par job ek waqt mein ek hi bill karta hai. Subah 6 baje se pehle kaam khatam karne ke liye aap kya badloge?",
+      "scoreboard": [
+        [
+          "Bills per second",
+          "40",
+          "900"
+        ],
+        [
+          "Job finished",
+          "8:00 AM",
+          "1:30 AM"
+        ],
+        [
+          "Bills per request",
+          "1",
+          "200"
+        ]
+      ],
+      "diagram": {
+        "before": {
+          "nodes": [
+            [
+              "j",
+              "Job (one by one)",
+              "warn"
+            ],
+            [
+              "api",
+              "Bill service",
+              "compute"
+            ],
+            [
+              "db",
+              "Database",
+              "data"
+            ]
+          ],
+          "edges": [
+            [
+              "j",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ]
+          ]
+        },
+        "after": {
+          "nodes": [
+            [
+              "j",
+              "Job (6 parallel batches)",
+              "compute"
+            ],
+            [
+              "api",
+              "Bill service",
+              "compute"
+            ],
+            [
+              "pdf",
+              "PDF workers",
+              "compute"
+            ],
+            [
+              "db",
+              "Database",
+              "data"
+            ]
+          ],
+          "edges": [
+            [
+              "j",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "pdf"
+            ]
+          ]
+        }
+      },
+      "kyaSeekha": [
+        [
+          "Ek-ek cup le jaana",
+          "One request per item",
+          "Har kaam pe round trip ka kharcha"
+        ],
+        [
+          "Bees cup ki tray",
+          "Batching",
+          "Ek request mein kai kaam"
+        ],
+        [
+          "Kai chakkar ek saath",
+          "Parallel processing",
+          "Ek waqt mein zyada kaam"
+        ],
+        [
+          "Sabse dheema helper",
+          "Bottleneck",
+          "Poori chain ki raftaar tay karta hai"
+        ]
+      ],
+      "limits": "Tray se pehla cup thoda der se pahunchta hai; batching bhi har item ka intezaar badha sakti hai, isliye user ke saamne wali requests pe dhyan se lagao.",
+      "takeaway": "Throughput ek second mein poora hua kaam hai; batching aur parallel kaam se badhta hai, par sabse slow hissa limit tay karta hai.",
+      "check": {
+        "q": "Pipeline mein database 3,000 bills/s aur PDF step 900 bills/s kar sakta hai. Poori pipeline ka throughput kitna hoga?",
+        "options": [
+          "Lagbhag 900 bills/s",
+          "Lagbhag 3,000 bills/s",
+          "Lagbhag 3,900 bills/s"
+        ],
+        "answer": 0,
+        "why": "Throughput chain ke sabse slow hisse se tay hota hai, yahan PDF step.",
+        "whyNot": [
+          "",
+          "Database tez hai, par PDF step 900 bills/s pe rok deta hai.",
+          "Throughput juda nahi jaata; sabse slow hissa limit tay karta hai."
+        ]
+      },
+      "teaser": {
+        "text": "Bills time pe ban gaye. Par pichhle mahine app do baar band hua, aur ek bade cafe ne contract mein uptime ka pakka vaada maanga. Woh vaada kitna bhaari hai?",
+        "next": "availability"
+      }
+    },
+    {
+      "id": "availability",
+      "format": 3,
+      "title": "Baarish wali raat ka ATM",
+      "frame": {
+        "problem": "Seva kabhi band na ho, iska vaada kitna bhaari hai aur kaise nibhe?"
+      },
+      "hook": "Pichhle mahine Kulhad Labs ka app teen baar band hua, kul 6 ghante. Ab ek badi office canteen chain ne contract mein likhwaaya: '99.9% uptime chahiye.' Riya ne kaha, '99% se bas thoda zyada hai.' Kya sach mein thoda hi farak tha?",
+      "beats": {
+        "symptom": "Teeno baar poora app band hua. Ek baar server ka restart, ek baar raat ka deploy, aur ek baar database ka disk error. Har baar canteen ke lunch orders ruk gaye, aur chain ne agli meeting mein yahi shikayat dohrayi.",
+        "measure": "Naina di ne hisaab likha: ek mahine mein lagbhag 43,200 minute hote hain. 99% ka matlab 7.2 ghante tak band rehna chalega. 99.9% ka matlab sirf 43 minute. Pichhle mahine ke 6 ghante 99% se bhi zyada the.",
+        "cause": "App ka har zaroori hissa ek hi copy mein tha: ek app server, ek database, aur deploy bhi usi server pe hota tha. Koi ek cheez ruki, toh traffic ke paas jaane ki koi doosri jagah nahi thi. Isi ko **single point of failure** kehte hain.",
+        "analogy": "Baarish wali raat mohalle ka ek ATM band mila, kyunki uski ek hi bijli line thi. Saamne wale bank ke ATM pe generator laga tha, aur woh chalta raha. Bablu bhaiya bole, 'Jahan logon ko zaroorat pakki hai, wahan backup zaroor rakho.' Naina di boli: 'Yeh hai **availability**: kitne percent time system up hai aur requests sahi se serve karta hai. Ise **nines** mein ginte hain. Iska tareeka hai **redundancy**: har zaroori hisse ki ek extra copy.'",
+        "fix": "Riya ne do app servers lagaye, **load balancer** ke peeche, aur deploy ek-ek server karke karna shuru kiya. Database ke liye ek **standby replica** joda, jo asli database fail ho toh apne aap kaam sambhal le, yaani **failover**. Load balancer **health checks** se kharab server ko traffic dena band karta hai. Agle do mahine downtime 6 ghante se ghatkar 30 minute per mahina reh gaya.",
+        "tradeoff": "Riya ne phir 99.99% ka plan banaya: doosra region, aur bhi replicas. Naina di ne kharcha dikhaya: har extra nine kaafi mehenga aur complex hota hai. Canteen chain ko 99.9% hi chahiye tha, toh contract mein wahi gaya. 'Uptime ka target business ki zaroorat se chuno, shauk se nahi.'"
+      },
+      "pause": "Sirf 43 minute ka downtime allowed hai, aur app ka har hissa ek hi copy mein hai. Aap kya badloge?",
+      "scoreboard": [
+        [
+          "Downtime per month",
+          "6 h",
+          "30 min"
+        ],
+        [
+          "App servers",
+          "1",
+          "2"
+        ],
+        [
+          "Database copies",
+          "1",
+          "Primary + standby"
+        ]
+      ],
+      "diagram": {
+        "before": {
+          "nodes": [
+            [
+              "u",
+              "Users",
+              "client"
+            ],
+            [
+              "app",
+              "Single app server",
               "warn"
             ],
             [
               "db",
-              "DB (no index)",
+              "Single DB",
               "warn"
             ]
           ],
@@ -3316,17 +3899,22 @@
             ],
             [
               "a1",
-              "App 1",
+              "App server 1",
               "compute"
             ],
             [
               "a2",
-              "App 2",
+              "App server 2",
               "compute"
             ],
             [
-              "ss",
-              "Shared session store",
+              "db",
+              "Primary DB",
+              "data"
+            ],
+            [
+              "sb",
+              "Standby DB",
               "data"
             ]
           ],
@@ -3345,655 +3933,95 @@
             ],
             [
               "a1",
-              "ss"
+              "db"
+            ],
+            [
+              "a2",
+              "db"
+            ],
+            [
+              "db",
+              "sb"
             ]
           ]
         }
       },
       "kyaSeekha": [
         [
-          "Do aur stove, do helper",
-          "Adding resources",
-          "Load ke saath capacity badhana"
+          "ATM chalu rehna",
+          "Availability",
+          "Kitne time system requests serve karta hai"
         ],
         [
-          "Ek galla, lambi line",
-          "Bottleneck",
-          "Ek hissa sab rokta hai"
-        ],
-        [
-          "Tapri todke restaurant nahi",
-          "No redesign",
-          "Growth bina rewrite ke"
-        ],
-        [
-          "Ganpati se pehle trial",
-          "Load testing",
-          "Measure before optimise"
-        ]
-      ],
-      "limits": "Tapri mein helper badhane se kaam seedha badhta hai; software mein zyada servers aksar database ya shared state pe naye bottleneck dikhate hain.",
-      "takeaway": "Scalability matlab resources add karke growth sambhalna bina redesign ke; pehle measure karo, over-engineering mat karo.",
-      "check": {
-        "q": "Traffic 10 guna hone wala hai. Sabse pehla kadam?",
-        "options": [
-          "Turant microservices mein rewrite",
-          "Load test karke asli bottleneck dhoondho",
-          "Kuch mat karo, abhi system theek chal raha hai"
-        ],
-        "answer": 1,
-        "why": "Measure karne se pata chalta hai kya tootega; bina data ke bada redesign aksar galat jagah mehnat hai.",
-        "whyNot": [
-          "Rewrite teen hafte leta aur asli bottleneck (missing index) phir bhi reh sakta tha.",
-          "",
-          "Kuch na karne pe system 1,200 orders per ghante pe toot jaayega."
-        ]
-      },
-      "teaser": {
-        "text": "Database ab bhi 80% CPU pe hai. Ek bada machine kharidein, ya chaar chhote? Bablu bhaiya ke paas bhi yahi sawaal tha: badi kettle ya zyada stove?",
-        "next": "vertical-vs-horizontal-scaling"
-      }
-    },
-    {
-      "id": "vertical-vs-horizontal-scaling",
-      "format": 3,
-      "title": "Badi kettle ya zyada stove?",
-      "frame": {
-        "problem": "Har baar badi machine lena kab tak chalega?"
-      },
-      "hook": "App server 90% CPU pe tha. Riya ne har mahine bada machine liya: 4 core, phir 8, phir 16. Is baar agla size 32 core tha, kharcha 8 guna, aur upgrade ke liye 20 minute downtime. Kya yahi raasta aage bhi chalega?",
-      "beats": {
-        "symptom": "Har upgrade simple tha: code mein koi badlaav nahi, bas bada machine. Par har upgrade pe customers ko 'maintenance' screen dikhti, orders ruk jaate, aur finance wale har mahine bill dekh ke chaunk jaate.",
-        "measure": "Riya ne cloud bill aur benchmarks milaye: 16 se 32 core pe kharcha 8 guna, throughput sirf 2 guna. Har upgrade pe 20 minute downtime.",
-        "cause": "Poora app ek hi machine pe chalta tha, aur design bhi yahi maanta tha: sessions usi server ki memory mein. Isliye growth ka ek hi rasta tha, bada machine, jiska daam core ke saath tezi se badhta. Aur ek hi server tha, toh har upgrade ya crash poora app band karta.",
-        "analogy": "Bablu bhaiya ne bhi ek baar ek giant kettle khareedi thi. Shuru mein mazaa aaya. Phir ek din uska handle toota aur poora kitchen do ghante band. Ab unke paas chaar normal stove hain, aur ek kharab ho toh baaki teen chalte rehte hain. Naina di boli: 'Badi kettle hai **vertical scaling**, yaani **scale up**: ek machine ko bada karo. Simple hai, code nahi badalta, ek box pe **consistency** aasaan. Par upar ek **hard limit** hai, high end pe bahut mehenga, aur woh **single point of failure** hai. Chaar stove hai **horizontal scaling**, yaani **scale out**: zyada machines jo kaam baant lein.'",
-        "fix": "Riya ne app server ko teen medium machines mein baanta, **load balancer** ke peeche, aur sessions shared store mein daale. Throughput 16-core wale server ka 2 guna, utna hi jitna 32-core deta, par kharcha 32-core plan ka ek tihaai. Deploy ab ek-ek server karke, bina downtime ke. Ek server crash hua, users ko pata bhi nahi chala.",
-        "tradeoff": "Pehli koshish mein carts gayab hone lage, kyunki session ek server ki memory mein tha. Horizontal ke liye **stateless** design chahiye, toh sessions shared store mein gaye. Database ke liye Naina di ne ulta kaha: 'Abhi database ko scale up hi karo. Sasta, fast, aur sharding ka jhanjhat baad mein.'"
-      },
-      "pause": "Agli badi machine 8 guna mehengi hai aur har upgrade pe app 20 minute band hota hai. Capacity badhane ka aur kaunsa raasta hai?",
-      "scoreboard": [
-        [
-          "Throughput (vs 16-core)",
-          "2x for 8x cost",
-          "2x for 1/3 of that"
-        ],
-        [
-          "Monthly cost",
-          "32-core plan",
-          "One third"
-        ],
-        [
-          "Deploy downtime",
-          "20 min",
-          "0"
-        ]
-      ],
-      "diagram": {
-        "before": {
-          "nodes": [
-            [
-              "u",
-              "Users",
-              "client"
-            ],
-            [
-              "big",
-              "One big server",
-              "warn"
-            ]
-          ],
-          "edges": [
-            [
-              "u",
-              "big"
-            ]
-          ]
-        },
-        "after": {
-          "nodes": [
-            [
-              "u",
-              "Users",
-              "client"
-            ],
-            [
-              "lb",
-              "Load balancer",
-              "edge"
-            ],
-            [
-              "s1",
-              "Server 1",
-              "compute"
-            ],
-            [
-              "s2",
-              "Server 2",
-              "compute"
-            ],
-            [
-              "s3",
-              "Server 3",
-              "compute"
-            ]
-          ],
-          "edges": [
-            [
-              "u",
-              "lb"
-            ],
-            [
-              "lb",
-              "s1"
-            ],
-            [
-              "lb",
-              "s2"
-            ],
-            [
-              "lb",
-              "s3"
-            ]
-          ]
-        }
-      },
-      "kyaSeekha": [
-        [
-          "Giant kettle",
-          "Vertical scaling (scale up)",
-          "Ek machine bada karo"
-        ],
-        [
-          "Chaar normal stove",
-          "Horizontal scaling (scale out)",
-          "Zyada machines, kaam baanto"
-        ],
-        [
-          "Kettle ka handle toota",
-          "Single point of failure",
-          "Ek box gaya toh sab gaya"
-        ],
-        [
-          "Order baantne wala Raju",
-          "Load balancer",
-          "Traffic machines mein baantna"
-        ]
-      ],
-      "limits": "Stove ko yaad nahi rakhna ki kaunsa order kiska; servers ko state share karni padti hai, isliye horizontal ke liye stateless design zaroori hai.",
-      "takeaway": "Pehle sasta ho toh scale up; capacity, availability ya spiky traffic ke liye stateless servers ke saath scale out.",
-      "check": {
-        "q": "Horizontal scaling ke liye app ko kya chahiye?",
-        "options": [
-          "Har server apni memory mein user session rakhe",
-          "Stateless design aur load balancer",
-          "Ek bada CPU aur zyada RAM wala server"
-        ],
-        "answer": 1,
-        "why": "Koi bhi server koi bhi request le sake, iske liye state bahar shared store mein honi chahiye aur traffic baantna padta hai.",
-        "whyNot": [
-          "Session ek server ki memory mein ho toh doosre server pe user ka cart gayab ho jaata hai.",
-          "",
-          "Bada CPU vertical scaling hai; horizontal ke liye stateless app aur load balancer chahiye."
-        ]
-      },
-      "teaser": {
-        "text": "Servers badh gaye. Par checkout ka average 120ms hai aur users phir bhi slow bol rahe hain. Average jhooth bol raha hai kya?",
-        "next": "latency"
-      }
-    },
-    {
-      "id": "latency",
-      "format": 3,
-      "title": "14th floor ki chai",
-      "frame": {
-        "problem": "Sab theek dikhne wala number log ki asli takleef chhupa sakta hai kya?"
-      },
-      "hook": "Checkout dashboard pe average response time 120ms tha, sab green. Phir bhi har hafte 30-40 complaints: 'Pay pe click kiya, app atak gaya.' Agar average itna achha hai, toh log kis cheez ka intezaar kar rahe the?",
-      "beats": {
-        "symptom": "Riya ne sirf average dekha tha, aur woh green tha. Par complaints har hafte aati, aur sab ek hi pattern ki: 'Pay pe click kiya, kuch der kuch nahi hua.' Support ne bataya ki zyada tar complaints purane, regular customers ki thi.",
-        "measure": "Naina di ne usi data ke **percentiles** nikalwaye: **p50** 90ms, **p95** 300ms, **p99** 2.5 second. Roz 50,000 checkouts mein yeh 500 log the. Complaints wahi users the jo p99 mein aate the.",
-        "cause": "Slow requests ke logs mein pattern mila: sab un users ke the jinke 500 se zyada purane orders the. Checkout har baar poori order history bina **index** ke scan karta, aur discount rules bhi har request pe dobara bante. Average in slow requests ko hazaron fast requests ke peeche chhupa raha tha.",
-        "analogy": "Raju office buildings mein chai deliver karta hai. Average delivery 6 minute. Par 14th floor wale office ka lift aksar band, toh unki chai 25 minute mein, thandi. Average mein woh chhup jaate hain, par woh office roz shikayat karta hai. Naina di boli: 'Yeh hai **latency**: ek request ko system se guzar ke jawab milne mein lagne wala time. Average nahi, **percentiles** dekho. **Tail latency**, yaani p99, wahi chhupi dikkat dikhata hai jo average chhupa deta hai. Har endpoint ka target rakho, jaise p99 200ms se kam.'",
-        "fix": "Riya ne order history query pe index lagaya aur discount rules cache kiye. Ab dashboard pe average ke saath p99 bhi dikhta hai, apne alert ke saath. p99 2.5 second se 300ms, aur complaints lagbhag zero.",
-        "tradeoff": "Phir Riya ne socha har cheez cache kar do. Naina di ne roka: 'Cache aur replicas latency kam karte hain, par data thoda **stale** ho sakta hai. Price aur stock jaise data pe dhyan se. Aur physics ki ek floor hai: Pune se door shehar tak signal ka time code se kam nahi hota.'"
-      },
-      "pause": "Har 100 mein se ek checkout 2.5 second se zyada leta hai. Average ko chhod ke yeh slow requests kaise pakdoge?",
-      "scoreboard": [
-        [
-          "p99 checkout",
-          "2.5 s",
-          "300 ms"
-        ],
-        [
-          "Weekly complaints",
-          "30-40",
-          "~0"
-        ]
-      ],
-      "diagram": {
-        "before": {
-          "nodes": [
-            [
-              "u",
-              "User",
-              "client"
-            ],
-            [
-              "api",
-              "Checkout API",
-              "compute"
-            ],
-            [
-              "db",
-              "Full history scan",
-              "warn"
-            ]
-          ],
-          "edges": [
-            [
-              "u",
-              "api"
-            ],
-            [
-              "api",
-              "db"
-            ]
-          ]
-        },
-        "after": {
-          "nodes": [
-            [
-              "u",
-              "User",
-              "client"
-            ],
-            [
-              "api",
-              "Checkout API",
-              "compute"
-            ],
-            [
-              "c",
-              "Rules cache",
-              "data"
-            ],
-            [
-              "db",
-              "Indexed query",
-              "data"
-            ]
-          ],
-          "edges": [
-            [
-              "u",
-              "api"
-            ],
-            [
-              "api",
-              "c"
-            ],
-            [
-              "api",
-              "db"
-            ]
-          ]
-        }
-      },
-      "kyaSeekha": [
-        [
-          "Ek chai pahunchne ka time",
-          "Latency",
-          "Ek request ka response time"
-        ],
-        [
-          "Average 6 minute",
-          "Mean latency",
-          "Outliers chhupa deta hai"
-        ],
-        [
-          "14th floor, 25 minute",
-          "Tail latency (p99)",
-          "Sabse slow 1% requests"
-        ],
-        [
-          "Lift ka bottleneck",
-          "Slow query",
-          "Tail ka asli kaaran"
-        ]
-      ],
-      "limits": "Lift ek building ki dikkat hai; software mein ek user ki request kai services chhooti hai, toh har service ka tail milke overall p99 aur bura karta hai.",
-      "takeaway": "Latency average se nahi, percentiles se naapo; p99 chhupi dikkat dikhata hai jo users sach mein mehsoos karte hain.",
-      "check": {
-        "q": "Average 120ms, p99 2.5 second. Kya matlab?",
-        "options": [
-          "Sab users ko lagbhag 120ms milta hai, kuch ko thoda zyada",
-          "Har 100 mein se ek request 2.5 s se zyada leti hai",
-          "System theek hai, p99 sirf outliers dikhata hai"
-        ],
-        "answer": 1,
-        "why": "p99 batata hai ki 1% requests kitni slow hain; average unhe chhupa deta hai.",
-        "whyNot": [
-          "Average chhupa deta hai ki kuch users ko 2.5 second lag rahe hain.",
-          "",
-          "Outliers bhi asli users hain; p99 2.5 second matlab roz sainkdon log atak rahe hain."
-        ]
-      },
-      "teaser": {
-        "text": "Ek request tez ho gayi. Par raat ko 2 lakh invoices banane hain aur subah 6 baje tak time hai. Ab sawaal speed ka nahi, 'kitna kaam per second' ka hai.",
-        "next": "throughput"
-      }
-    },
-    {
-      "id": "throughput",
-      "format": 3,
-      "title": "Ek cup ya poori tray?",
-      "frame": {
-        "problem": "Ek request ki speed aur poore batch ka time alag kyun hote hain?"
-      },
-      "hook": "Har raat partner cafes ke 2 lakh invoices banane the. Job ek invoice per API call bhejta, 50 per second. Poora kaam 66 minute, aur kabhi kabhi subah ki reporting tak khatam nahi hota. Har call tez thi. Phir bhi kaam itna dheema kyun?",
-      "beats": {
-        "symptom": "Raat ka invoice job har hafte late hota. Subah finance team ki reporting khaali aati, aur cafes ko unke bills dopahar tak milte. Servers ka CPU bhi kam tha, matlab machines thaki nahi thi, phir bhi kaam dheere chal raha tha.",
-        "measure": "Riya ne job ka profile dekha: har call 20ms, par 50 calls per second hi, kyunki ek ke baad ek. Time ka 90% network aur commit ke wait mein ja raha tha, kaam mein nahi.",
-        "cause": "Job **serial** tha: ek invoice, ek call, jawab ka wait, phir agla. Har call ke fixed kharche, yaani network round trip, connection aur database commit, har invoice pe alag se lag rahe the. Latency kam thi, par ek waqt mein sirf ek kaam chal raha tha.",
-        "analogy": "Raju pehle office mein ek-ek cup leke jaata. Ek trip 3 minute, toh ghante mein 20 cup. Phir Bablu bhaiya ne usse tray di: ek trip mein 20 cup. Ab ghante mein 400. Har trip thoda lamba, par kaam kai guna. Naina di boli: 'Yeh hai **throughput**: system per unit time kitna kaam poora karta hai, jaise **requests per second** ya MB per second. Latency ek request ka time hai, throughput kul kaam. **Batching** aur **async processing** throughput kai guna badhate hain.'",
-        "fix": "Riya ne 500 invoices ka batch banaya aur 4 batches parallel chalaye. Database 2,000 invoices per second le raha tha, par PDF generator sirf 800 per second. Throughput hamesha **chain ke sabse slow hisse** se capped hota hai. PDF ke workers do se paanch kiye. Job 66 minute se 3 minute.",
-        "tradeoff": "Phir galti: Riya ne live order API pe bhi batching laga di, 'throughput badhega'. Ab har order tab tak rukta jab tak batch na bhare, aur lunch ke baad wale shant time mein 2 second tak. Naina di boli: 'Tray bharne tak pehla cup thanda hota hai. Batching background jobs ke liye; user ke saamne wali request ke liye latency pehle.' Live orders turant bheje jaane lage."
-      },
-      "pause": "Har call tez hai par ek ke baad ek chal rahi hai, aur har call ka fixed kharcha hai. Per second zyada kaam kaise karoge?",
-      "scoreboard": [
-        [
-          "Job time",
-          "66 min",
-          "3 min"
-        ],
-        [
-          "Invoices/s",
-          "50",
-          "~1,100"
-        ]
-      ],
-      "diagram": {
-        "before": {
-          "nodes": [
-            [
-              "j",
-              "Job",
-              "compute"
-            ],
-            [
-              "api",
-              "1 invoice per call",
-              "warn"
-            ],
-            [
-              "db",
-              "Database",
-              "data"
-            ]
-          ],
-          "edges": [
-            [
-              "j",
-              "api"
-            ],
-            [
-              "api",
-              "db"
-            ]
-          ]
-        },
-        "after": {
-          "nodes": [
-            [
-              "j",
-              "Job (4 parallel batches)",
-              "compute"
-            ],
-            [
-              "db",
-              "Database 2,000/s",
-              "data"
-            ],
-            [
-              "pdf",
-              "PDF workers x5",
-              "compute"
-            ]
-          ],
-          "edges": [
-            [
-              "j",
-              "db"
-            ],
-            [
-              "db",
-              "pdf"
-            ]
-          ]
-        }
-      },
-      "kyaSeekha": [
-        [
-          "Ek cup per trip",
-          "Unbatched calls",
-          "Har kaam ka fixed overhead"
-        ],
-        [
-          "Tray mein 20 cup",
-          "Batching",
-          "Throughput badhta hai"
-        ],
-        [
-          "Tray bharne tak pehla cup thanda",
-          "Batching adds latency",
-          "Har item ka wait badhta hai"
-        ],
-        [
-          "Sabse slow pair wala helper",
-          "Bottleneck component",
-          "Poori chain ki speed capped"
-        ]
-      ],
-      "limits": "Raju ki tray ki ek seedhi limit hai; system ko maximum throughput ke paas chalaoge toh queues bante hain aur latency unpredictable ho jaata hai.",
-      "takeaway": "Throughput kul kaam per second hai; batching se badhta hai, par latency badh sakti hai aur sabse slow hissa limit tay karta hai.",
-      "check": {
-        "q": "Pipeline mein database 2,000/s aur PDF step 800/s karta hai. Pipeline ka throughput?",
-        "options": [
-          "2,000 per second, database ki speed",
-          "Lagbhag 800 per second, PDF step ki speed",
-          "2,800 per second, dono ka jod"
-        ],
-        "answer": 1,
-        "why": "Throughput chain ke sabse slow component se capped hota hai.",
-        "whyNot": [
-          "Database tez hai par PDF step 800 per second pe rokta hai.",
-          "",
-          "Throughput jodta nahi; chain ka sabse slow hissa limit tay karta hai."
-        ]
-      },
-      "teaser": {
-        "text": "Kaam tez ho gaya. Phir pichhle mahine app 9 ghante band raha, aur partner cafes ne poocha: 'Aap 99.9% uptime promise kar sakte ho?' Woh .9 kitna bhaari hai?",
-        "next": "availability"
-      }
-    },
-    {
-      "id": "availability",
-      "format": 3,
-      "title": "Teen nau ka wada",
-      "frame": {
-        "problem": "Kitni der band rehna 'theek hai' maana jaaye, aur vaada kaise nibhe?"
-      },
-      "hook": "Pichhle mahine Kulhad Labs ka app 9 ghante band raha. Ab 40 partner cafes contract mein '99.9% uptime' maang rahe the. Riya ne socha 99% aur 99.9% mein kya farak, bas ek point. Woh ek point kitne ghante ka tha?",
-      "beats": {
-        "symptom": "Pichhle mahine ke outage log mein teen lambe gaps the: ek deploy, ek server crash, ek database restart. Har baar poora app band hua. Cafes ke orders ruk gaye aur do partners ne contract pe sawaal uthaya.",
-        "measure": "Naina di ne whiteboard pe likha: 99% matlab mahine mein lagbhag 7.2 ghante down. 99.9% matlab sirf 43 minute. 99.99% matlab 4.3 minute. Pichhle mahine ke 9 ghante toh 99% bhi nahi the. Ek point ka farak, ghanton ka farak.",
-        "cause": "Har hissa ek hi copy mein tha: ek app server, ek database, aur deploy bhi usi server pe. Koi bhi ek cheez ruki, deploy, crash ya restart, toh poora app band, kyunki traffic ko bhejne ke liye koi doosri jagah thi hi nahi.",
-        "analogy": "Bablu bhaiya ki tapri pehle tab band hoti thi jab woh beemar hote. Phir unhone Raju ko poori chai banana sikhaaya, aur ek extra gas cylinder rakha. Ab ek aadmi ya ek cylinder jaaye, tapri khuli rehti hai. Naina di boli: 'Yeh hai **availability**: kitne percent time system up hai aur requests successfully serve kar raha hai. Ise **nines** mein bolte hain. Iska raaz hai **redundancy**: har zaroori hisse ki ek extra copy, taaki koi **single point of failure** na rahe. Target business impact se chuno: internal tool ke liye 99% chal sakta hai, payments ke liye 99.95% se upar.'",
-        "fix": "Riya ne doosra app server load balancer ke peeche lagaya aur khush ho gayi. Agle hafte database ki disk bhar gayi, aur dono servers ek saath bekaar. Database hi single point of failure tha. Fix: database ki **replica** with automatic **failover**, aur **health checks** jo kharab node ko hata dein. Agle teen mahine downtime 9 ghante se 25 minute per mahina.",
-        "tradeoff": "Phir Riya ne 99.99% ka plan banaya. Naina di ne kharcha dikhaya: har extra nine dramatically mehenga aur complex, multiple regions, zyada replicas sync karna aur monitor karna. Contract mein 99.9% hi gaya, jo business ko chahiye tha."
-      },
-      "pause": "Sirf 43 minute ka downtime allowed hai aur har hissa ek hi copy mein hai. Pehle kis cheez ki doosri copy banaoge?",
-      "scoreboard": [
-        [
-          "Downtime per month",
-          "9 h",
-          "25 min"
-        ],
-        [
-          "Single points of failure",
-          "App + DB",
-          "None known"
-        ]
-      ],
-      "diagram": {
-        "before": {
-          "nodes": [
-            [
-              "u",
-              "Users",
-              "client"
-            ],
-            [
-              "app",
-              "App server",
-              "warn"
-            ],
-            [
-              "db",
-              "Database",
-              "warn"
-            ]
-          ],
-          "edges": [
-            [
-              "u",
-              "app"
-            ],
-            [
-              "app",
-              "db"
-            ]
-          ]
-        },
-        "after": {
-          "nodes": [
-            [
-              "u",
-              "Users",
-              "client"
-            ],
-            [
-              "lb",
-              "Load balancer",
-              "edge"
-            ],
-            [
-              "a",
-              "App x2",
-              "compute"
-            ],
-            [
-              "db",
-              "Primary DB",
-              "data"
-            ],
-            [
-              "r",
-              "Replica (failover)",
-              "data"
-            ]
-          ],
-          "edges": [
-            [
-              "u",
-              "lb"
-            ],
-            [
-              "lb",
-              "a"
-            ],
-            [
-              "a",
-              "db"
-            ],
-            [
-              "db",
-              "r"
-            ]
-          ]
-        }
-      },
-      "kyaSeekha": [
-        [
-          "Tapri khuli rehna",
-          "Availability (uptime %)",
-          "Kitne time requests serve hoti hain"
-        ],
-        [
-          "Raju bhi chai bana sakta hai",
+          "Generator wala ATM",
           "Redundancy",
           "Har zaroori hisse ki extra copy"
         ],
         [
-          "Ek hi gas cylinder",
+          "Ek hi bijli line",
           "Single point of failure",
           "Ek cheez gayi toh sab band"
         ],
         [
-          "Extra cylinder turant lagana",
+          "Bijli jaate hi generator chalna",
           "Failover",
-          "Backup automatically kaam sambhale"
+          "Backup apne aap kaam sambhalta hai"
         ]
       ],
-      "limits": "Tapri khuli hai toh chai milti hai; software mein system 'up' hokar bhi galat ya purana data de sakta hai, jo availability nahi pakadti.",
-      "takeaway": "Availability up-time ka percent hai; redundancy se single points of failure hatao, aur har extra nine bahut mehenga hai.",
+      "limits": "ATM chalu hai toh paisa sahi milta hai; software mein system up hokar bhi galat jawab de sakta hai, aur availability yeh nahi pakadti.",
+      "takeaway": "Availability uptime ka percent hai; redundancy aur failover se single points of failure hatao, aur yaad rakho ki har extra nine bahut mehenga hai.",
       "check": {
-        "q": "99.9% availability mein mahine mein lagbhag kitna downtime allowed hai?",
+        "q": "99.9% availability ka matlab ek mahine mein lagbhag kitna downtime allowed hai?",
         "options": [
           "Lagbhag 7 ghante",
-          "43 minute",
-          "4 minute"
+          "Lagbhag 4 minute",
+          "Lagbhag 43 minute"
         ],
-        "answer": 1,
-        "why": "Mahine ke ~43,200 minute ka 0.1% lagbhag 43 minute hai.",
+        "answer": 2,
+        "why": "Mahine ke lagbhag 43,200 minute ka 0.1% lagbhag 43 minute hota hai.",
         "whyNot": [
-          "7 ghante 99% ka budget hai, 99.9% ka nahi.",
-          "",
-          "4 minute 99.99% ka budget hai, jo aur mehenga target hai."
+          "7.2 ghante 99% ka budget hai, 99.9% ka nahi.",
+          "Lagbhag 4.4 minute 99.99% ka budget hai, jo aur mehenga target hai.",
+          ""
         ]
       },
       "teaser": {
-        "text": "App ab up rehta hai. Par ek raat kuch users se paise kat gaye aur order bana hi nahi. App up tha, phir bhi galat. Isse kya kehte hain?",
+        "text": "App ab lagbhag kabhi band nahi hota. Par ek raat kuch users ke paise kat gaye aur unka order kahin dikha hi nahi. App chalu tha, phir bhi galat. Yeh kya hai?",
         "next": "reliability"
       }
     },
     {
       "id": "reliability",
       "format": 3,
-      "title": "Tapri khuli, chai mein namak",
+      "title": "Do baar kata kiraya",
       "frame": {
-        "problem": "System chal raha ho, par galat kaam kare, toh use theek kahenge?"
+        "problem": "Seva chalu ho par kaam galat ho jaaye, toh use bharose layak kahenge?"
       },
-      "hook": "Us raat Kulhad Labs ka dashboard 100% uptime dikha raha tha. Phir bhi subah 37 users ki shikayat: 'Paise kat gaye, order nahi aaya.' App kabhi down hua hi nahi tha. Jab system up ho, toh galti kahan chhupi thi?",
+      "hook": "Somvaar subah Kulhad Labs ke support pe 22 messages aaye: 'Mere paise do baar kat gaye!' Dashboard pe uptime 100% tha, ek bhi error alert nahi. App poori raat chalta raha tha. Phir bhi kuch users se double paise kaise kat gaye?",
       "beats": {
-        "symptom": "Support pe subah se shikayatein: 'Paise kat gaye, order nahi aaya.' Dashboard pe koi error spike nahi, uptime poora. App ne har request ka jawab diya tha, par kuch users ko galat jawab mila.",
-        "measure": "Riya ne payment gateway ki report aur orders table milayi: 37 payments jinka koi order nahi. Sab 2:14 aur 2:15 ke beech, theek usi 40 second mein jab database failover hua aur writes fail hue.",
-        "cause": "Flow mein pehle paise kat-te, phir order database mein likha jaata. Failover ke 40 second mein writes fail hue, par payment pehle hi ho chuka tha, aur fail hue write ko kisi ne dobara try ya match nahi kiya. Do systems ke beech ka gap kabhi check hi nahi hota tha.",
-        "analogy": "Bablu bhaiya ne apni ek buri subah sunayi: 'Ek din counter time pe khula, line lambi, sab mast. Par Raju ne cheeni ke dabbe mein namak bhar diya tha. Counter khula tha, par chai pee nahi sakte the.' Naina di boli: 'Tapri ka khula rehna **availability** hai. Yeh hai **reliability**: system ki woh khoobi ki parts fail hon tab bhi woh sahi kaam kare, sahi result de. Available matlab jawab milta hai; reliable matlab sahi jawab milta hai. Sabse zyada investment wahan jahan galti mehengi ya irreversible ho, jaise payments.'",
-        "fix": "Riya ne flow ulta kiya: pehle order 'pending' state mein likho, phir payment, phir 'paid'. Har payment pe ek **idempotency key**, taaki retry se double charge na ho. Ek **reconciliation job** har 10 minute gateway aur database ko milata. Orders table ke liye **sync replication**, taaki failover pe koi write na khoye. Mismatched orders 37 per hafte se zero.",
-        "tradeoff": "Trade-off bhi aaya: sync replication se har order write 5ms dheema. Riya ne socha har table pe laga do. Naina di ne kaha: 'Sirf jahan nuksaan irreversible hai. Menu views ke liye yeh extra latency aur kharcha bekaar.' Redundancy, testing aur monitoring sab engineering time maangte hain."
+        "symptom": "Jin users ke paise do baar kate, unke orders bhi app mein do baar dikh rahe the. Support ne refund shuru kiya, par har refund mein time aur bharosa dono ja rahe the. Dashboard pe sab kuch normal dikh raha tha.",
+        "measure": "Riya ne payment records aur orders table ko order ID se milaya. 22 payments aise mile jinke do charges the. Sab un requests ke the jahan pehli koshish ka jawab network pe kho gaya tha, aur app ne request dobara bhej di thi.",
+        "cause": "Payment ke jawab ka intezaar karte waqt network slow hua, aur app ne timeout ke baad request **retry** ki. Server ko pehli request mil chuki thi aur payment ho chuka tha, par jawab user tak nahi pahuncha. Doosri request ko server ne bilkul nayi request samjha, aur dobara charge kar diya. Retry ko pehchaanne ka koi tareeka nahi tha.",
+        "analogy": "Bablu bhaiya ne ek din ki baat sunayi: 'Tapri subah time pe khuli thi, sab theek chal raha tha. Par ek office ne phone pe do baar order de diya, aur Raju ne dono baar chai bana di. Office bola, humne toh ek hi baar maanga tha!' Naina di boli: 'Tapri ka khula rehna availability hai. Yeh hai **reliability**: system ke hisse fail hon ya gadbad ho, tab bhi sahi result dena. Retry ko safe banane ka tareeka hai **idempotency**: ek hi request do baar aaye, toh asar ek hi baar ho.'",
+        "fix": "Riya ne har payment request ke saath ek **idempotency key** bhejni shuru ki, jo retry pe wahi rehti hai. Server yeh key yaad rakhta hai. Wahi key dobara aaye, toh woh dobara charge nahi karta, balki pehli baar ka jawab hi lauta deta hai. Agle hafte double charges 22 se ghatkar zero ho gaye.",
+        "tradeoff": "Keys ko kitni der yaad rakhna hai, yeh tay karna pada. Riya ne pehle socha hamesha rakho, par isse storage badhta. Naina di boli: '24 ghante kaafi hain, kyunki retry kuch minute mein hi hota hai.' Ek aur seekh: network fail ho toh retry zaroori hai, par retry ke saath idempotency bhi zaroori hai."
       },
-      "pause": "App up tha par payment aur order save ke beech gap mein data kho gaya. Steps ka order kaise badloge taaki koi paisa bina order ke na kate?",
+      "pause": "Timeout ke baad app dobara koshish karta hai. Aisa kya joda jaaye ki dohra asar na ho?",
       "scoreboard": [
         [
-          "Mismatched orders/week",
-          "37",
+          "Double charges/week",
+          "22",
           "0"
         ],
         [
-          "Order write latency",
-          "Baseline",
-          "+5 ms"
+          "Duplicate orders/week",
+          "22",
+          "0"
+        ],
+        [
+          "Refund tickets/week",
+          "22",
+          "0"
         ]
       ],
       "diagram": {
@@ -4001,27 +4029,27 @@
           "nodes": [
             [
               "u",
-              "User",
+              "App (retry)",
               "client"
             ],
             [
-              "pay",
-              "Charge payment",
-              "compute"
+              "p",
+              "Payment service",
+              "warn"
             ],
             [
               "db",
-              "Save order (fails)",
+              "Two charges",
               "warn"
             ]
           ],
           "edges": [
             [
               "u",
-              "pay"
+              "p"
             ],
             [
-              "pay",
+              "p",
               "db"
             ]
           ]
@@ -4030,140 +4058,145 @@
           "nodes": [
             [
               "u",
-              "User",
+              "App (retry + key)",
               "client"
             ],
             [
-              "db",
-              "Save pending order",
-              "data"
-            ],
-            [
-              "pay",
-              "Charge (idempotent)",
+              "p",
+              "Payment service",
               "compute"
             ],
             [
-              "rec",
-              "Reconciliation job",
-              "queue"
+              "k",
+              "Idempotency keys",
+              "data"
+            ],
+            [
+              "db",
+              "One charge",
+              "data"
             ]
           ],
           "edges": [
             [
               "u",
+              "p"
+            ],
+            [
+              "p",
+              "k"
+            ],
+            [
+              "p",
               "db"
-            ],
-            [
-              "db",
-              "pay"
-            ],
-            [
-              "rec",
-              "pay"
             ]
           ]
         }
       },
       "kyaSeekha": [
         [
-          "Tapri khuli",
+          "Tapri time pe khuli",
           "Availability",
           "System jawab de raha hai"
         ],
         [
-          "Chai mein namak",
-          "Incorrect result",
-          "Up hai par galat"
+          "Ek order, do baar chai",
+          "Duplicate result",
+          "Up hai par galat kaam"
         ],
         [
-          "Cheeni ka dabba do baar check",
-          "Safety checks / reconciliation",
-          "Galti pakadna aur theek karna"
+          "'Yeh order pehle aa chuka hai'",
+          "Idempotency",
+          "Retry ka asar ek hi baar"
         ],
         [
-          "Har dabbe pe label",
-          "Idempotency / pending state",
-          "Retry aur failure pe sahi result"
+          "Phone pe dobara order",
+          "Retry",
+          "Fail hone pe request dobara bhejna"
         ]
       ],
-      "limits": "Namak chakhte hi pata chal jaata hai; software ki galtiyan aksar chupchaap hoti hain aur sirf reconciliation ya monitoring se pakad mein aati hain.",
-      "takeaway": "Reliability matlab parts fail hon tab bhi sahi result; available system bhi unreliable ho sakta hai.",
+      "limits": "Office phone karke bata sakta hai ki order ek hi tha; server ko yeh pehchaanne ke liye client ko har retry pe wahi idempotency key bhejni padti hai.",
+      "takeaway": "Reliability matlab gadbad hone pe bhi sahi result; retries zaroori hain, par idempotency ke bina woh double charge jaise duplicate kaam kar sakte hain.",
       "check": {
-        "q": "App 100% up hai par kuch orders galat save hote hain. Kis property ki dikkat?",
+        "q": "Payment request timeout ke baad retry hoti hai. Double charge rokne ka sahi tareeka kya hai?",
         "options": [
-          "Availability",
-          "Reliability",
-          "Throughput"
+          "Retry bilkul band kar dena",
+          "Har retry pe wahi idempotency key bhejna",
+          "Payment ka timeout kam kar dena"
         ],
         "answer": 1,
-        "why": "System jawab de raha hai (available), par sahi result nahi de raha, jo reliability hai.",
+        "why": "Wahi key dobara aane pe server pehchaan leta hai ki yeh retry hai, aur dobara charge nahi karta.",
         "whyNot": [
-          "App 100% up tha, toh availability theek thi; jawab galat the.",
+          "Retry band karne se temporary network fail pe payment bekaar hi fail ho jaayegi.",
           "",
-          "Throughput speed ki baat hai; yahan problem galat data ki hai."
+          "Timeout kam karne se retries aur badh sakte hain; duplicate pehchaanne ka tareeka phir bhi chahiye."
         ]
       },
       "teaser": {
-        "text": "Galti pakdi, par 3 ghante baad, user ki shikayat se. Kya system khud bata sakta hai ki andar kya chal raha hai?",
+        "text": "Double charges ruke. Par agli baar jab kuch galat hua, team ko pata hi nahi chala ki andar kya ho raha hai. System khud kaise bataye?",
         "next": "observability"
       }
     },
     {
       "id": "observability",
       "format": 3,
-      "title": "Diary, counter aur token slip",
+      "title": "Andheri raat mein building ke meter",
       "frame": {
-        "problem": "Sab hara dikhe par andar kuch atka ho, toh pata kaise chale?"
+        "problem": "Bahar se sab shaant dikhe aur andar kuch bigda ho, toh kaise pakdein?"
       },
-      "hook": "Raat 3 baje alert aaya: 'Orders atak rahe hain.' Kulhad Labs ke dashboard pe CPU 30%, memory theek, sab green. Riya ne logs khole: lakhon lines, bina kisi order id ke. Teen ghante baad wajah mili. System ne pehle hi kyun nahi bataya?",
+      "hook": "Shanivaar shaam 8 baje Kulhad Labs ke app pe kuch users ke orders 'Payment pending' pe atak gaye. Riya ko pata tab chala jab ek cafe owner ne phone kiya. Dashboard pe CPU 35% tha, sab shaant. Andar kya chal raha tha, yeh kaise pata karein?",
       "beats": {
-        "symptom": "Problem ka pata ek cafe owner ki call se chala, system se nahi. Dashboards green the, toh on-call engineer ko samajh hi nahi aaya ki dekhna kahan hai. Riya log files mein grep karti rahi, andaaze lagaati rahi.",
-        "measure": "Riya ne apna debugging time likha: 2 ghante grep mein, 40 minute services ke logs milane mein, 20 minute fix mein. Kisi dashboard pe error rate ya checkout latency tha hi nahi, sirf CPU aur memory.",
-        "cause": "Monitoring sirf machine ke signals naapti thi, CPU aur memory, user ke nahi. Logs plain text the, har service ka alag format, aur kisi mein order ya request ID nahi thi, toh ek order ka safar services ke beech joda hi nahi ja sakta tha. Asal wajah ek payment timeout tha jo kahin dikh hi nahi raha tha.",
-        "analogy": "Bablu bhaiya teen cheezein rakhte hain. Ek **diary** jismein har ajeeb baat likhi jaati hai. Ek **counter** ki ghante mein kitne cup gaye aur kitne wapas aaye. Aur har order pe ek token slip jo counter se stove se delivery tak chalti hai. Kuch gadbad ho, toh pata chal jaata hai kahan. Naina di boli: 'Yeh hai **observability**: system ke emit kiye data se andar ki halat samajhna. Teen pillar: **logs** (events), **metrics** (numbers over time) aur **traces** (ek request ka safar). Shuru karo **RED metrics** se, yaani rate, errors, duration, saath mein **structured logs** aur har request pe ek **request ID**.'",
-        "fix": "Riya ne har service mein JSON logs aur request ID daali, aur checkout pe RED metrics. Agli baar error rate 2% se upar gaya toh 2 minute mein alert, aur request ID se seedha woh payment timeout dikh gaya. **MTTR** 3 ghante se 20 minute.",
-        "tradeoff": "Phir Riya ne sab log karna shuru kiya: poore request body, phone numbers, aur 200 alerts per din. Bill teen guna, aur team ne alerts ignore karna shuru kar diya. Fix: sensitive fields mask, log levels, aur alert sirf user-facing symptoms pe, jaise error rate aur p99 latency. Kam par sahi signal."
+        "symptom": "Cafe owner ne bataya ki uske paanch customers ka payment atka hua hai. Riya ne server pe login kiya aur log files kholi. Wahan lakhon lines thi, aur har line mein bas time aur ek message, bina kisi order ki pehchaan ke.",
+        "measure": "Riya ne ginti ki: wajah dhoondhne mein 2 ghante 40 minute lage. Usme se zyada tar time alag-alag servers ki files padhne mein gaya. Poore time mein kisi screen pe yeh nahi dikha ki kitne orders fail ho rahe hain.",
+        "cause": "Dashboard sirf machine ki sehat dikhata tha, jaise CPU aur memory, users ke orders ki nahi. Logs plain text the aur unmein koi order ID ya request ID nahi thi, toh ek order ka safar jodna mushkil tha. Asli wajah payment service ka ek timeout tha, jo kahin record hi nahi ho raha tha.",
+        "analogy": "Bablu bhaiya ne ek badi building ke watchman ki baat sunayi. 'Watchman ke paas teen cheezein hain. Ek register, jismein har ajeeb ghatna likhi jaati hai. Ek meter board, jo bijli aur paani ka istemaal dikhata hai. Aur har visitor ka pass, jispe likha hota hai ki woh kis floor pe gaya.' Naina di boli: 'Yeh hai **observability**: system jo data bahar bhejta hai, usse andar ki haalat samajhna. Iske teen hisse hain: **logs** yaani events, **metrics** yaani time ke saath numbers, aur **traces** yaani ek request ka safar.'",
+        "fix": "Riya ne har service mein **structured logs** daale, JSON format mein, har line pe ek **request ID** ke saath. Checkout pe **RED metrics** lagaye: rate, errors aur duration. Agli baar error rate 2% se upar gaya toh 3 minute mein alert aaya, aur request ID se seedha payment timeout mil gaya. Wajah dhoondhne ka time 2 ghante 40 minute se ghatkar 15 minute reh gaya.",
+        "tradeoff": "Phir Riya ne sab kuch log karna shuru kiya: poora request body, phone numbers, aur din mein 150 alerts. Storage ka bill badh gaya, aur team alerts ko ignore karne lagi. Fix: phone jaise sensitive fields mask kiye, log levels lagaye, aur alert sirf users ko dikhne wali dikkat pe rakhe, jaise error rate aur p99 latency."
       },
-      "pause": "Machines theek dikh rahi hain par users atke hain, aur logs jode nahi ja sakte. System se kaunse teen signal chahiye taaki agli baar minute mein pata chale?",
+      "pause": "Machines theek dikh rahi hain, par kuch orders atke hain, aur logs mein order ki pehchaan nahi hai. Agli baar minute mein pata karne ke liye system se kya chahiye?",
       "scoreboard": [
         [
-          "Time to find cause (MTTR)",
-          "3 h",
-          "20 min"
+          "Time to find cause",
+          "2 h 40 min",
+          "15 min"
         ],
         [
-          "Alert on errors",
+          "Alert on error spike",
           "None",
-          "2 min"
+          "3 min"
+        ],
+        [
+          "Logs with request ID",
+          "No",
+          "Yes"
         ]
       ],
       "diagram": {
         "before": {
           "nodes": [
             [
-              "s",
+              "app",
               "Services",
               "compute"
             ],
             [
-              "l",
+              "log",
               "Plain text logs",
               "warn"
             ],
             [
               "d",
-              "CPU-only dashboard",
+              "CPU dashboard",
               "warn"
             ]
           ],
           "edges": [
             [
-              "s",
-              "l"
+              "app",
+              "log"
             ],
             [
-              "s",
+              "app",
               "d"
             ]
           ]
@@ -4171,19 +4204,19 @@
         "after": {
           "nodes": [
             [
-              "s",
-              "Services + request ID",
+              "app",
+              "Services",
               "compute"
             ],
             [
-              "l",
-              "JSON logs",
+              "log",
+              "Structured logs",
               "data"
             ],
             [
               "m",
               "RED metrics + alerts",
-              "edge"
+              "data"
             ],
             [
               "t",
@@ -4193,15 +4226,15 @@
           ],
           "edges": [
             [
-              "s",
-              "l"
+              "app",
+              "log"
             ],
             [
-              "s",
+              "app",
               "m"
             ],
             [
-              "s",
+              "app",
               "t"
             ]
           ]
@@ -4209,75 +4242,80 @@
       },
       "kyaSeekha": [
         [
-          "Diary",
+          "Watchman ka register",
           "Logs",
-          "Events ka record"
+          "Har event ka record"
         ],
         [
-          "Ghante ke cup ka counter",
+          "Meter board",
           "Metrics",
           "Time ke saath numbers"
         ],
         [
-          "Token slip ka safar",
+          "Visitor ka pass",
           "Traces / request ID",
           "Ek request ko services ke paar jodna"
         ],
         [
-          "Har cheez likhna",
-          "Telemetry noise and cost",
-          "Zyada data signal chhupata hai"
+          "Har chhoti baat pe ghanti",
+          "Alert fatigue",
+          "Zyada alerts ignore hone lagte hain"
         ]
       ],
-      "limits": "Bablu bhaiya sab apni aankh se dekh lete hain; software mein sirf wahi dikhta hai jo instrument kiya ho, aur instrumentation ko lagatar care chahiye.",
-      "takeaway": "Observability logs, metrics aur traces se andar ki halat dikhati hai; RED metrics, structured logs aur request ID se shuru karo.",
+      "limits": "Watchman building mein ghoomkar khud dekh sakta hai; software mein sirf wahi dikhta hai jo pehle se record karne ke liye joda gaya ho.",
+      "takeaway": "Observability logs, metrics aur traces se system ke andar ki haalat dikhati hai; RED metrics, structured logs aur request ID se shuruaat karo.",
       "check": {
-        "q": "Teen pillars of observability kaunse hain?",
+        "q": "Observability ke teen main signals kaunse hain?",
         "options": [
-          "CPU, memory, disk",
-          "Logs, metrics, traces",
-          "Servers, databases, caches"
+          "Logs, metrics aur traces",
+          "CPU, memory aur disk",
+          "Servers, databases aur caches"
         ],
-        "answer": 1,
-        "why": "Logs events batate hain, metrics trends aur traces ek request ka poora safar.",
+        "answer": 0,
+        "why": "Logs events batate hain, metrics time ke saath numbers, aur traces ek request ka safar.",
         "whyNot": [
-          "CPU, memory, disk sirf machine ki sehat batate hain, request ki kahani nahi.",
           "",
-          "Servers aur databases components hain, observability ke signals nahi."
+          "CPU, memory aur disk machine ki sehat batate hain, requests ki kahani nahi.",
+          "Yeh system ke hisse hain, observability ke signals nahi."
         ]
       },
       "teaser": {
-        "text": "Ab app chhe services mein bant gaya. Checkout 3 second leta hai aur har team kehti hai 'mera service fast hai'. Ek request ka poora safar kaise dekhein?",
+        "text": "Ab dikkat minute mein pakdi jaati hai. Par checkout saat services se guzarta hai, aur har team kehti hai 'hamara service tez hai.' Ek request ka poora safar kaun dikhayega?",
         "next": "distributed-tracing"
       }
     },
     {
       "id": "distributed-tracing",
       "format": 3,
-      "title": "Parcel pe har station ki mohar",
+      "title": "Saat counters wali tiranga yatra",
       "frame": {
         "problem": "Har hissa kehta hai main tez hoon; phir der kahan ho rahi hai?"
       },
-      "hook": "Checkout ab chhe services se guzarta tha: gateway, order, menu, pricing, payment aur notification. p99 3 second. Har team ka dashboard green, har team boli: 'Mera service toh 100ms mein jawab deta hai.' Phir baaki time kahan gaya?",
+      "hook": "Kulhad Labs ka checkout ab saat services se guzarta tha: gateway, cart, menu, offers, payment, delivery aur notification. Kuch users ka checkout 4 second le raha tha. Har team ne apna dashboard dikhaya: 'Hamara service 80ms mein jawab deta hai.' Toh baaki time kahan ja raha tha?",
       "beats": {
-        "symptom": "Har service ke metrics apne andar ka time dikhate the, par ek request kitni baar kis service ko call kar rahi hai, yeh kisi ko nahi dikhta tha. Per-service numbers jod ke bhi user wala time nahi banta tha.",
-        "measure": "Riya ne har team ke numbers jode: gateway 20ms, order 100ms, menu 60ms, pricing 90ms, payment 300ms. Kul 570ms. Par user ko 3 second lag rahe the. 2.4 second ka hisaab kisi dashboard mein nahi tha.",
-        "cause": "Pricing service har cart item ke liye coupon service ko alag call karti, ek ke baad ek. 12 items matlab 12 calls aur 1.8 second. Har call chhoti thi, toh kisi dashboard pe nahi dikhti; time services ke beech ke calls mein ja raha tha, kisi service ke andar nahi.",
-        "analogy": "Naina di ne railway parcel ka example diya: 'Parcel pe ek tracking slip hoti hai. Har station pe mohar lagti hai, time ke saath. Parcel late ho, toh slip dekh ke pata chal jaata hai ki Itarsi pe 6 ghante pada raha. Kisi station master se poochhna nahi padta.' 'Yeh hai **distributed tracing**. Har request ko ek **trace ID** milta hai. Har service apne kaam ka ek **span** banati hai: start time, duration, parent. Trace ID har call ke headers mein aage jaata hai; isse **context propagation** kehte hain. Saare spans milke ek timeline banate hain.'",
-        "fix": "Riya ne tracing lagayi, aur pehle hi trace mein coupon calls ki lambi seedhi line dikh gayi. Unhe ek batch call banaya. p99 3 second se 900ms, aur ab har slow request ka trace ek click pe.",
-        "tradeoff": "Par notification wala hissa trace mein dikhta hi nahi tha. Queue mein message daalte waqt trace ID header mein jaata hi nahi tha, toh trace wahin toot jaata. Fix: message headers mein context propagate karo. Ek aur seekh: saare traces store karna mehenga tha, toh 10% **sampling** lagi. Rare errors chhoot na jaayein, isliye error wale traces hamesha rakhe."
+        "symptom": "Users ne likha ki checkout kabhi turant hota hai, kabhi kai second leta hai. Har team ne apne logs dekhe, par har service ke logs alag the, aur ek user ki request ko unke beech jodne ka koi tareeka nahi tha.",
+        "measure": "Riya ne har service ka apna average time joda: gateway 15ms, cart 70ms, menu 50ms, offers 60ms, payment 250ms, delivery 40ms. Kul lagbhag 485ms. Par slow users 4 second intezaar kar rahe the. Lagbhag 3.5 second ka hisaab kisi dashboard mein nahi tha.",
+        "cause": "Offers service cart ke har item ke liye menu service ko alag call karti thi, ek ke baad ek, yeh dekhne ke liye ki item pe offer hai ya nahi. 15 items matlab 15 calls. Har call chhoti thi, isliye kisi ek service ke dashboard pe nahi dikhi. Time services ke beech ke calls mein ja raha tha.",
+        "analogy": "Naina di ne tiranga yatra ka example diya: 'Maan lo ek yatra saat counters se guzarti hai. Har vyakti ko ek hi parcha milta hai, ek number ke saath. Har counter us parche pe apna time likh deta hai. Yatra late ho, toh parcha dekhkar pata chal jaata hai ki kaunse counter pe sabse zyada der lagi.' 'Yeh hai **distributed tracing**. Har request ko ek **trace ID** milta hai. Har service apne kaam ka ek **span** banati hai, jismein start time aur duration hota hai. Trace ID har call ke saath aage jaata hai; ise **context propagation** kehte hain.'",
+        "fix": "Riya ne tracing lagayi. Pehle hi slow trace mein offers service se menu service tak calls ki ek lambi line dikh gayi. Un 15 calls ko ek **batch call** mein badla. Slow checkouts ka time 4 second se ghatkar 800ms reh gaya, aur ab har slow request ka trace ek click pe khulta hai.",
+        "tradeoff": "Ek hissa trace mein dikhta hi nahi tha: notification. Queue mein message daalte waqt trace ID aage nahi jaata tha, toh trace wahin toot jaata. Fix: message ke saath trace context bhi bhejo. Aur saare traces rakhna mehenga tha, toh sirf 10% traces rakhe gaye, jise **sampling** kehte hain. Error wale traces hamesha rakhe gaye."
       },
-      "pause": "Har service apna time sahi bata rahi hai par jod 3 second nahi banta. Ek request ka poora safar ek jagah kaise dekhoge?",
+      "pause": "Har team apna time sahi bata rahi hai, par jod user ke intezaar tak nahi pahunchta. Poora safar ek jagah kaise dekhoge?",
       "scoreboard": [
         [
-          "Checkout p99",
-          "3 s",
-          "900 ms"
+          "Slow checkout time",
+          "4 s",
+          "800 ms"
         ],
         [
-          "Coupon calls per cart",
-          "12",
+          "Menu calls per cart",
+          "15",
           "1"
+        ],
+        [
+          "Time missing from dashboards",
+          "~3.5 s",
+          "Visible in trace"
         ]
       ],
       "diagram": {
@@ -4289,24 +4327,24 @@
               "edge"
             ],
             [
-              "pr",
-              "Pricing",
+              "o",
+              "Offers service",
               "compute"
             ],
             [
-              "c",
-              "Coupon x12 calls",
+              "m",
+              "Menu service (15 calls)",
               "warn"
             ]
           ],
           "edges": [
             [
               "g",
-              "pr"
+              "o"
             ],
             [
-              "pr",
-              "c"
+              "o",
+              "m"
             ]
           ]
         },
@@ -4314,36 +4352,40 @@
           "nodes": [
             [
               "g",
-              "Gateway",
+              "Gateway (trace ID)",
               "edge"
             ],
             [
-              "pr",
-              "Pricing",
+              "o",
+              "Offers service",
               "compute"
             ],
             [
-              "c",
-              "Coupon (1 batch)",
-              "compute"
+              "m",
+              "Menu (1 batch call)",
+              "data"
             ],
             [
               "tr",
-              "Trace viewer",
+              "Trace backend",
               "data"
             ]
           ],
           "edges": [
             [
               "g",
-              "pr"
+              "o"
             ],
             [
-              "pr",
-              "c"
+              "o",
+              "m"
             ],
             [
-              "pr",
+              "o",
+              "tr"
+            ],
+            [
+              "m",
               "tr"
             ]
           ]
@@ -4351,45 +4393,45 @@
       },
       "kyaSeekha": [
         [
-          "Parcel ki tracking slip",
-          "Trace (trace ID)",
-          "Ek request ki poori kahani"
+          "Yatra ka parcha aur number",
+          "Trace ID",
+          "Ek request ki pehchaan"
         ],
         [
-          "Har station ki mohar",
+          "Har counter ka likha time",
           "Span",
-          "Ek service ka kaam aur time"
+          "Ek service ka kaam aur duration"
         ],
         [
-          "Slip parcel ke saath chalti hai",
+          "Parcha saath le jaana",
           "Context propagation",
-          "Trace ID headers mein aage"
+          "Trace ID har call ke saath aage"
         ],
         [
-          "Har parcel ki slip nahi rakhna",
+          "Kuch hi parche sambhalna",
           "Sampling",
           "Storage cost ke liye kuch traces"
         ]
       ],
-      "limits": "Mohar har station khud laga deta hai; tracing mein har service aur library ko context sahi propagate karna padta hai, ek bhi chhoota toh trace toot jaata hai.",
-      "takeaway": "Distributed tracing ek request ko services ke paar trace ID aur spans se follow karta hai, taaki time aur failure ki jagah dikhe.",
+      "limits": "Yatra mein parcha haath se aage badhta hai; tracing mein har service aur queue ko trace context sahi aage bhejna padta hai, warna trace toot jaata hai.",
+      "takeaway": "Distributed tracing ek request ko trace ID aur spans se services ke paar follow karta hai, taaki dikhe time kahan laga.",
       "check": {
-        "q": "Trace queue ke baad toot jaata hai. Sabse likely wajah?",
+        "q": "Queue ke baad trace toot jaata hai. Sabse sambhavit wajah kya hai?",
         "options": [
-          "Queue slow hai, toh span timeout hoke drop ho jaata hai",
-          "Message mein trace context propagate nahi hua",
-          "Sampling 100% hai, toh collector beech ke spans gira deta hai"
+          "Queue bahut slow hai, isliye span delete ho gaya",
+          "Sampling har doosra span hata deti hai",
+          "Message ke saath trace context aage nahi gaya"
         ],
-        "answer": 1,
-        "why": "Agar trace ID message headers mein nahi jaata, toh consumer naya trace shuru karta hai aur chain toot jaati hai.",
+        "answer": 2,
+        "why": "Agar trace ID message ke saath nahi jaata, toh aage wali service naya trace shuru karti hai aur chain toot jaati hai.",
         "whyNot": [
-          "Slow queue span ko lamba dikhata hai, drop nahi karta; trace tootna context ki kami hai.",
-          "",
-          "100% sampling se zyada spans aate hain; collector beech ke spans nahi girata."
+          "Slow queue span ko lamba dikhati hai, delete nahi karti.",
+          "Sampling poore traces chunti hai, ek trace ke beech ke spans nahi hatati.",
+          ""
         ]
       },
       "teaser": {
-        "text": "Servers badhaaye toh users randomly logout hone lage aur cart khaali. Server ne kya yaad rakha tha jo doosre server ko nahi pata?",
+        "text": "Checkout tez ho gaya. Par servers badhane ke baad kuch users baar-baar logout hone lage. Ek server ne kya yaad rakha tha jo doosre ko nahi pata?",
         "next": "stateless-vs-stateful"
       }
     },
