@@ -18,9 +18,61 @@
 <article>
 <p class="kicker">Backend · Networking</p>
 <h1>DNS (Domain Name System)</h1>
-<p class="summary">The internet&#39;s phone book: it translates human-friendly names like example.com into IP addresses computers can connect to.</p>
-<section><h2>When to use it</h2><p>Every internet service relies on it. Use managed DNS with health checks for multi-region setups, and lower TTLs ahead of planned migrations.</p></section>
-<section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Hierarchical and heavily cached, so it scales to the entire internet</li><li>Enables cheap global traffic steering and failover</li><li>Decouples names from changing IP addresses</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Caching means changes propagate slowly (up to the TTL, sometimes longer)</li><li>DNS outages or misconfigurations can take down whole sites</li><li>DNS-based load balancing is coarse and cannot see server load</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>Client-Server Model — Clients send requests, servers send responses.</li><li>HTTP / HTTPS — The request-response language of the web.</li></ul>
+<h2 class=lsh>1. What is DNS?</h2>
+<p>Simple definition: DNS (Domain Name System) translates human-friendly names, such as crm.example.com, into IP addresses, such as 203.0.113.10, that computers use to connect to each other.</p>
+<p><b>Mental model: Saving contacts by name</b><br>Imagine you want to call a friend.<br>You do not memorise their phone number. You look up their name in your contacts, and the phone dials the number saved there.<br>If your friend changes their number, you update the contact. You still tap the same name.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Contact name = Domain name.</li><li>Phone number = IP address.</li><li>Contacts list = DNS.</li><li>Updating the number = Changing the DNS record.</li></ul>
+<h2 class=lsh>2. Why do we need DNS?</h2>
+<p>Imagine you build a CRM application.<br>Users open crm.example.com in their browsers.</p>
+<p>Computers connect using IP addresses, but people cannot easily remember numbers like 203.0.113.10.<br>Also, servers move. The CRM might move to a new server with a new IP address.<br>With DNS, users keep using the same name, and you change only the DNS record.</p>
+<p>Without DNS:</p>
+<ul class=lsl><li>Users would need to remember IP addresses.</li><li>Every server move would break saved links and bookmarks.</li><li>Sending users to different servers in different regions would be hard.</li></ul>
+<h2 class=lsh>3. Domain names and records</h2>
+<p>A domain name is read from right to left in levels:</p>
+<ul class=lsl><li>Top-level domain (TLD): .com, .org, .in.</li><li>Domain: example.com.</li><li>Subdomain: crm.example.com.</li></ul>
+<p>DNS stores records for a domain. Common record types:</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Record</th><th scope=col>Meaning</th><th scope=col>Example use</th></tr></thead><tbody><tr><td>A</td><td>Maps a name to an IPv4 address</td><td>crm.example.com → 203.0.113.10</td></tr><tr><td>AAAA</td><td>Maps a name to an IPv6 address</td><td>crm.example.com → an IPv6 address</td></tr><tr><td>CNAME</td><td>Points a name to another name</td><td>www.example.com → example.com</td></tr><tr><td>MX</td><td>Mail server for the domain</td><td>Delivering email</td></tr><tr><td>NS</td><td>Name servers responsible for the domain</td><td>Finding the authoritative servers</td></tr><tr><td>TXT</td><td>Text information</td><td>Proving domain ownership</td></tr></tbody></table></div>
+<h2 class=lsh>4. How does DNS resolution work?</h2>
+<p>Suppose the browser needs the IP address of crm.example.com.</p>
+<ol class=lsl><li>Browser cache: The browser checks whether it already knows the address.</li><li>Operating system cache: If not, it checks the computer&#39;s cache.</li><li>Recursive resolver: If still unknown, the computer asks a resolver, often run by the internet provider or a public DNS service. The resolver does the lookup on the client&#39;s behalf.</li><li>Root servers: The resolver asks a root server, which points to the servers for .com.</li><li>TLD servers: The .com servers point to the authoritative name servers for example.com.</li><li>Authoritative name server: It holds the records for example.com and returns the IP address for crm.example.com.</li><li>The resolver returns the address to the client, and the client connects to the server.</li></ol>
+<p>Usually this takes only a few milliseconds, because most answers come from a cache.</p>
+<h2 class=lsh>5. Caching and TTL</h2>
+<p>DNS answers are cached at many levels: the browser, the operating system, and the resolver.<br>Each record has a TTL (time to live), which says how long a cached answer may be reused.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>TTL</th><th scope=col>Effect</th></tr></thead><tbody><tr><td>Long, such as 1 day</td><td>Fewer lookups, faster for users, but changes spread slowly</td></tr><tr><td>Short, such as 60 seconds</td><td>Changes spread quickly, but more lookups</td></tr></tbody></table></div>
+<p>Example: You move the CRM to a new server and change the A record.<br>Users whose resolver still has the old answer keep going to the old server until the cached answer expires.<br>If you plan a move, lower the TTL a day or so before the change, so old answers expire quickly.</p>
+<h2 class=lsh>6. DNS for traffic steering and failover</h2>
+<p>DNS can return different answers to different users:</p>
+<ul class=lsl><li>Geo-routing: Users get the address of a server or CDN location near them.</li><li>Health checks: If one region fails, DNS stops returning its address and returns a healthy region&#39;s address.</li><li>Multiple addresses: A name can return several IP addresses, and clients pick one.</li></ul>
+<p>Limits: DNS-based routing is coarse. It cannot see how busy each server is, and cached answers mean failover is not instant, because clients may keep using an old address until the TTL expires.</p>
+<h2 class=lsh>7. Real-world use case: Moving the CRM to a new region</h2>
+<p>The CRM must move from one data centre to another, with a new IP address.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Step</th><th scope=col>What you do</th></tr></thead><tbody><tr><td>Before the move</td><td>Lower the TTL, for example from 1 day to 60 seconds</td></tr><tr><td>Move</td><td>Set up the new servers and copy the data</td></tr><tr><td>Switch</td><td>Change the A record to the new IP address</td></tr><tr><td>After the switch</td><td>Keep the old servers running for a while, for clients with cached old answers</td></tr><tr><td>Later</td><td>Raise the TTL again to reduce lookups</td></tr></tbody></table></div>
+<p>If DNS itself is down or misconfigured, users cannot find the CRM even if the servers are healthy. Use reliable, redundant DNS and test record changes.</p>
+<h2 class=lsh>8. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>People use easy names instead of IP addresses.</li><li>Names stay the same when servers and IP addresses change.</li><li>Hierarchical and heavily cached, so it scales to the whole internet.</li><li>Enables global traffic steering and failover.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Caching means changes spread slowly, up to the TTL or sometimes longer.</li><li>DNS outages or mistakes can take down whole sites.</li><li>DNS-based load balancing is coarse and cannot see server load.</li></ul>
+<h2 class=lsh>9. Trade-offs</h2>
+<p>Long TTLs make lookups faster and reduce load on DNS, but they slow down changes and failover.<br>Short TTLs make changes faster, but cause more lookups.<br>Choose a TTL that fits how often the record changes, and lower it before planned changes.</p>
+<h2 class=lsh>10. Practical exercises</h2>
+<p>Exercise 1: A user types crm.example.com. What does DNS return?</p>
+<p>Exercise 2: You change a DNS record with a TTL of 1 day. Why do some users still reach the old server hours later?</p>
+<p>Exercise 3: Which record type points one name to another name?</p>
+<p>Exercise 4: Why is DNS-based failover not instant?</p>
+<p><b>DNS assessment</b></p>
+<ul class=lsl><li>Q1. What is the main job of DNS? Options: Encrypt web traffic / Translate domain names into IP addresses / Balance load by server CPU / Store web pages. Correct answer: Translate domain names into IP addresses.</li><li>Q2. What does TTL control? Options: How long a cached DNS answer may be reused / How long a request may take / The size of a response / The number of servers. Correct answer: How long a cached DNS answer may be reused.</li><li>Q3. Which record maps a name to an IPv4 address? Options: CNAME / MX / A / TXT. Correct answer: A.</li><li>Q4. Which server holds the actual records for a domain? Options: The browser / The authoritative name server / The client / The load balancer. Correct answer: The authoritative name server.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>The IP address of the CRM server, such as 203.0.113.10.</li><li>Their resolver or browser still has the old answer cached, and it stays valid until the TTL expires.</li><li>CNAME.</li><li>Clients and resolvers may keep using the cached old address until the TTL expires, and DNS cannot see server load.</li></ol>
+<h2 class=lsh>11. Final revision</h2>
+<p>DNS in one minute</p>
+<ul class=lsl><li>What: Translates domain names into IP addresses.</li><li>Why: People remember names, and names stay the same when servers move.</li><li>Lookup: Cache, resolver, root, TLD, authoritative name server.</li><li>Records: A, AAAA, CNAME, MX, NS, TXT.</li><li>TTL: How long a cached answer may be reused.</li><li>Uses: Geo-routing and failover, but coarse and not instant.</li><li>Trade-off: Long TTL means fewer lookups but slower changes.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Domain name = Contact name.</li><li>IP address = Phone number.</li><li>DNS = Your contacts list.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/load-balancer/" data-topic="load-balancer">Load Balancer</a>, explains how traffic is spread across many servers once the client has found the system.</p></div>
 <section class="story"><h2>Story</h2><p><a href="/learn/dns/story/">Read the story for DNS (Domain Name System)</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/service-discovery/">Service Discovery</a></li><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/client-server-model/">Client-Server Model</a></li><li><a href="/learn/cdn/">CDN (Content Delivery Network)</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li></ul></section>
 <section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-08-01/">DNS Resolution</a> <span class="nowrap">(frontend angle)</span></li></ul></section>

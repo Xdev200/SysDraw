@@ -16,7 +16,7 @@ const PILOTS=['load-balancer','caching','cdn','sharding','message-queue','fsd-01
  const wrong=await A.ev(()=>Stories.get('load-balancer').check.answer==0?1:0);await A.ev(i=>document.querySelectorAll('.rdopt')[i].click(),wrong);await sleep(80);
  t(await A.ev(()=>!document.querySelector('#rdWhy').hidden&&!!document.querySelector('.rdopt.right')&&!!document.querySelector('.rdopt.wrong')&&[...document.querySelectorAll('.rdopt')].every(b=>b.disabled)),'quick check reveals the right answer and the why');
  await p.click('#rdTabs [data-mode=standard]');await sleep(100);
- t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead')&&STORE.get('readMode')=='standard'),'switching to Standard shows the definition and saves the choice');
+ t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead, #readerBody .lesson')&&STORE.get('readMode')=='standard'),'switching to Standard shows the definition and saves the choice');
  await p.keyboard.press('Escape');await sleep(80);t(await A.ev(()=>!Reader.open&&!document.querySelector('#reader.on')),'Esc closes the reader');
  await p.reload();await sleep(600);await A.ev(()=>openReader('caching'));await sleep(100);
  t(await A.ev(()=>Reader.mode=='standard'&&document.querySelector('#rdTabs [aria-selected=true]').dataset.mode=='standard'),'saved Standard preference survives a reload');

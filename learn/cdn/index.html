@@ -18,9 +18,58 @@
 <article>
 <p class="kicker">Backend · Networking</p>
 <h1>CDN (Content Delivery Network)</h1>
-<p class="summary">A worldwide network of servers that keep copies of your content close to users so it loads fast from nearby.</p>
-<section><h2>When to use it</h2><p>Any site with users in more than one region or with significant static assets or video. It is usually one of the cheapest, biggest performance wins.</p></section>
-<section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Much lower latency for users far from your servers</li><li>Offloads the majority of traffic from your origin, saving cost</li><li>Absorbs traffic spikes and DDoS attacks</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Stale content if cache invalidation is not handled well</li><li>Extra cost and vendor dependency</li><li>Personalised or rapidly changing content is hard to cache</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>Latency — Users far from the server wait longer.</li><li>DNS — Names can send users to different locations.</li><li>Reverse Proxy / Proxy — A middleman that can cache responses.</li></ul>
+<h2 class=lsh>1. What is a CDN?</h2>
+<p>Simple definition: A CDN (Content Delivery Network) is a worldwide network of servers that keep copies of your content close to users, so it loads quickly from a nearby location.</p>
+<p>The main parts:</p>
+<ul class=lsl><li>Origin: Your own server or storage, where the original content lives.</li><li>Edge servers: CDN servers in many locations around the world.</li><li>Point of presence (PoP): A CDN location with edge servers.</li></ul>
+<p><b>Mental model: Local branches of a warehouse</b><br>Imagine a company that sells spare parts from one central warehouse.<br>Customers far away wait days for delivery.<br>So the company opens local branches in many cities and stocks copies of popular parts there.<br>Customers get parts from the nearest branch. Only when a branch does not have a part does it ask the central warehouse.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Central warehouse = Origin server.</li><li>Local branches = Edge servers.</li><li>Stocked copies = Cached content.</li><li>Asking the warehouse = Fetching from the origin on a cache miss.</li></ul>
+<h2 class=lsh>2. Why do we need a CDN?</h2>
+<p>Imagine you build a CRM application.<br>The CRM servers are in one region. The app loads images, scripts, styles and exported reports.</p>
+<p>Users in the same region get these files quickly.<br>Users on another continent wait much longer, because every file travels a long distance, as you saw in <a class=lstopic href="/learn/latency/" data-topic="latency">Latency</a>.<br>During a busy period, thousands of users download the same files from the origin, which adds load and cost.</p>
+<p>A CDN keeps copies of these files near users, so they load faster and the origin does less work.</p>
+<h2 class=lsh>3. How does a CDN work?</h2>
+<ol class=lsl><li>The user requests a file, such as logo.png.</li><li>DNS or routing sends the request to a nearby edge server.</li><li>If the edge server has a fresh copy, it returns it. This is a cache hit.</li><li>If not, the edge server fetches the file from the origin. This is a cache miss.</li><li>The edge server stores a copy, following the caching rules, and returns the file.</li><li>Later requests for the same file from nearby users are served from the edge.</li></ol>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Result</th><th scope=col>What happens</th><th scope=col>Speed</th></tr></thead><tbody><tr><td>Cache hit</td><td>Edge server already has a fresh copy</td><td>Fast</td></tr><tr><td>Cache miss</td><td>Edge server fetches from the origin, then caches it</td><td>Slower for this request</td></tr></tbody></table></div>
+<p>The share of requests served from cache is the cache hit ratio. A higher hit ratio means faster responses and less load on the origin.</p>
+<h2 class=lsh>4. What can a CDN cache?</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Content</th><th scope=col>CDN fit</th><th scope=col>Why</th></tr></thead><tbody><tr><td>Images, scripts, styles, fonts</td><td>Very good</td><td>Same for all users, changes rarely</td></tr><tr><td>Videos and downloads</td><td>Very good</td><td>Large files, heavy on bandwidth</td></tr><tr><td>Public pages that change rarely</td><td>Good</td><td>Can be cached for a while</td></tr><tr><td>Personalised data, such as a user&#39;s deals</td><td>Poor</td><td>Different for each user</td></tr><tr><td>Rapidly changing data</td><td>Poor</td><td>Cached copies become stale quickly</td></tr></tbody></table></div>
+<p>Some CDNs can also cache certain API responses for a short time, using caching headers.</p>
+<h2 class=lsh>5. Cache freshness and invalidation</h2>
+<p>A cached copy can become old when the original changes. This is called stale content.</p>
+<p>Ways to control freshness:</p>
+<ul class=lsl><li>TTL and caching headers: For example, Cache-Control: max-age=86400 lets a copy be reused for one day.</li><li>Versioned file names: logo.v2.png or app.3f9a1c.js. When the file changes, its name changes, so users fetch the new file.</li><li>Invalidation (purge): Tell the CDN to remove cached copies, so the next request fetches the new version from the origin.</li></ul>
+<p>Versioned file names work well for static files, because old copies can be cached for a long time without risk.</p>
+<h2 class=lsh>6. Other benefits of a CDN</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Benefit</th><th scope=col>How</th></tr></thead><tbody><tr><td>Lower latency</td><td>Content is served from nearby edge servers</td></tr><tr><td>Less origin load</td><td>Most requests are served by the CDN</td></tr><tr><td>Handles spikes</td><td>Edge servers absorb sudden traffic</td></tr><tr><td>Protection</td><td>Many CDNs absorb large traffic floods (DDoS attacks)</td></tr><tr><td>Lower origin bandwidth cost</td><td>Less data leaves the origin</td></tr></tbody></table></div>
+<h2 class=lsh>7. Real-world use case: CRM users across continents</h2>
+<p>The CRM has users in several continents. The app&#39;s images and scripts load slowly for distant users, and the origin serves every file.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Distant users wait long for static files</td><td>Serve them from nearby edge servers</td></tr><tr><td>Origin serves the same files again and again</td><td>Cache them at the CDN</td></tr><tr><td>Updated script still shows the old version</td><td>Versioned file names or invalidation</td></tr><tr><td>Traffic spike during a big event</td><td>CDN absorbs most static traffic</td></tr><tr><td>Personalised deal data</td><td>Serve from the origin or cache only briefly</td></tr></tbody></table></div>
+<h2 class=lsh>8. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Much lower latency for users far from your servers.</li><li>Takes most traffic away from the origin, saving cost.</li><li>Absorbs traffic spikes and large attacks.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Stale content if cache invalidation is not handled well.</li><li>Extra cost and dependency on a CDN provider.</li><li>Personalised or rapidly changing content is hard to cache.</li></ul>
+<h2 class=lsh>9. Trade-offs</h2>
+<p>Longer caching improves speed and reduces origin load, but increases the chance of serving stale content.<br>Cache static files for a long time with versioned names. Use short TTLs or no caching for content that changes often or is personal.</p>
+<h2 class=lsh>10. Practical exercises</h2>
+<p>Exercise 1: A user requests an image, and the edge server already has a fresh copy. Is this a cache hit or a cache miss?</p>
+<p>Exercise 2: After a release, some users still see the old stylesheet. Name two ways to fix this.</p>
+<p>Exercise 3: Which is a better fit for a CDN: the company logo or a user&#39;s personal deal list? Why?</p>
+<p>Exercise 4: Why does a CDN reduce load on the origin server?</p>
+<p><b>CDN assessment</b></p>
+<ul class=lsl><li>Q1. What is the main purpose of a CDN? Options: Store the main database / Serve content from locations close to users / Balance database writes / Encrypt passwords. Correct answer: Serve content from locations close to users.</li><li>Q2. What is the origin? Options: A nearby edge server / The source server where the original content lives / The user&#39;s browser / A DNS resolver. Correct answer: The source server where the original content lives.</li><li>Q3. What is a cache miss? Options: The edge server has a fresh copy / The edge server must fetch the content from the origin / The file is deleted / The user is offline. Correct answer: The edge server must fetch the content from the origin.</li><li>Q4. Which content is hardest to cache on a CDN? Options: Logo images / Font files / Each user&#39;s personalised data / Video files. Correct answer: Each user&#39;s personalised data.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>A cache hit.</li><li>Use versioned file names, or invalidate (purge) the cached copies on the CDN.</li><li>The company logo, because it is the same for all users and changes rarely. A personal deal list is different for each user.</li><li>Most requests are served from edge servers, so fewer requests reach the origin.</li></ol>
+<h2 class=lsh>11. Final revision</h2>
+<p>CDN in one minute</p>
+<ul class=lsl><li>What: A network of edge servers that keep copies of content close to users.</li><li>Parts: Origin, edge servers, points of presence.</li><li>Hit or miss: A hit is served from the edge; a miss fetches from the origin.</li><li>Best for: Static files, videos and downloads.</li><li>Freshness: TTLs, versioned file names and invalidation.</li><li>Trade-off: Longer caching is faster but risks stale content.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>CDN = Local branches that stock copies of popular parts.</li><li>Origin = The central warehouse.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/api-gateway/" data-topic="api-gateway">API Gateway</a>, explains how one front door can manage API requests to many backend services.</p></div>
 <section class="story"><h2>Story</h2><p><a href="/learn/cdn/story/">Read the story for CDN (Content Delivery Network)</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/caching/">Caching</a></li><li><a href="/learn/latency/">Latency</a></li><li><a href="/learn/blob-storage/">Blob Storage</a></li><li><a href="/learn/dns/">DNS (Domain Name System)</a></li><li><a href="/learn/reverse-proxy/">Reverse Proxy / Proxy</a></li></ul></section>
 <section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-08-05/">CDN Architecture</a> <span class="nowrap">(frontend angle)</span></li></ul></section>

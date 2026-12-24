@@ -18,9 +18,64 @@
 <article>
 <p class="kicker">Backend · Networking</p>
 <h1>REST vs GraphQL</h1>
-<p class="summary">REST exposes fixed resources at URLs; GraphQL exposes one endpoint where the client asks for exactly the fields it needs.</p>
-<section><h2>When to use it</h2><p>Use REST for public, resource-oriented, cache-friendly APIs. Use GraphQL when many clients need different data shapes from many sources (mobile apps, rich dashboards). Use gRPC between internal services.</p></section>
-<section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>REST: simple, cacheable, well-understood, great tooling</li><li>GraphQL: no over/under-fetching, one round trip, strongly typed and self-documenting</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>REST: chatty for complex screens; versioning endpoints can sprawl</li><li>GraphQL: harder caching, query-cost control and monitoring; more server complexity</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>Client-Server Model — Clients send requests, servers send responses.</li><li>HTTP / HTTPS — Methods, status codes and caching.</li><li>API Gateway — One front door for API calls.</li></ul>
+<h2 class=lsh>1. What are REST and GraphQL?</h2>
+<p>Simple definition:</p>
+<ul class=lsl><li>REST (Representational State Transfer) is an API style that exposes resources, such as customers and deals, at URLs, and uses HTTP methods to work with them.</li><li>GraphQL is a query language and API style with usually one endpoint, where the client asks for exactly the fields it needs.</li></ul>
+<p><b>Mental model: A fixed thali or ordering à la carte</b><br>Imagine two restaurants.<br>In the first, you order a fixed thali. It comes with a set of dishes, whether you want all of them or not.<br>In the second, you order à la carte. You choose exactly the dishes you want, and nothing extra arrives.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Fixed thali = REST response with a fixed set of fields.</li><li>À la carte order = GraphQL query that names the fields.</li><li>Dishes you did not want = Extra data (over-fetching).</li></ul>
+<h2 class=lsh>2. Why does the choice matter?</h2>
+<p>Imagine you build a CRM application.<br>The mobile app shows a customer list with only names and phone numbers.<br>The web dashboard shows each customer with deals, notes and billing details.</p>
+<p>With a REST endpoint that returns the full customer, the mobile app receives many fields it does not use.<br>To show a customer with their deals, the app may need one call for the customer and another for the deals.</p>
+<p>GraphQL lets each client ask for exactly what it needs, often in one request.<br>But it adds complexity on the server. The choice depends on the clients and the data.</p>
+<h2 class=lsh>3. How REST works</h2>
+<p>In REST, each resource has a URL, and HTTP methods describe the action.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Request</th><th scope=col>Meaning</th></tr></thead><tbody><tr><td>GET /customers</td><td>List customers</td></tr><tr><td>GET /customers/42</td><td>Get customer 42</td></tr><tr><td>POST /customers</td><td>Create a customer</td></tr><tr><td>PATCH /customers/42</td><td>Update part of customer 42</td></tr><tr><td>DELETE /customers/42</td><td>Delete customer 42</td></tr><tr><td>GET /customers/42/deals</td><td>Get the deals of customer 42</td></tr></tbody></table></div>
+<p>The server decides the shape of each response. REST responses can be cached by browsers, CDNs and proxies using normal HTTP caching, especially GET requests.</p>
+<h2 class=lsh>4. How GraphQL works</h2>
+<p>GraphQL usually has one endpoint, such as POST /graphql.<br>The client sends a query that describes the data it wants.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Example</th></tr></thead><tbody><tr><td>Query</td><td>query { customer(id: 42) { name phone deals { title amount } } }</td></tr><tr><td>Response</td><td>{&quot;data&quot;: {&quot;customer&quot;: {&quot;name&quot;: &quot;Example Traders&quot;, &quot;phone&quot;: &quot;555-0100&quot;, &quot;deals&quot;: [{&quot;title&quot;: &quot;Renewal&quot;, &quot;amount&quot;: 5000}]}}}</td></tr></tbody></table></div>
+<p>The response has the same shape as the query.<br>GraphQL operations:</p>
+<ul class=lsl><li>Query: Read data.</li><li>Mutation: Change data, such as create or update.</li><li>Subscription: Receive updates over time, usually over a WebSocket.</li></ul>
+<p>The server has a schema that defines the types and fields clients can ask for. This makes the API strongly typed and self-documenting.</p>
+<h2 class=lsh>5. Over-fetching and under-fetching</h2>
+<ul class=lsl><li>Over-fetching: The response contains more data than the client needs.</li><li>Under-fetching: One response does not contain all the data the client needs, so the client makes more requests.</li></ul>
+<p>Example: The mobile customer list needs only name and phone.</p>
+<ul class=lsl><li>REST: GET /customers/42 returns the full customer, including address, notes and billing. This is over-fetching.</li><li>REST: To also get deals, the app calls GET /customers/42/deals. This is under-fetching.</li><li>GraphQL: One query asks for name, phone and deal titles.</li></ul>
+<h2 class=lsh>6. REST vs GraphQL</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>REST</th><th scope=col>GraphQL</th></tr></thead><tbody><tr><td>Endpoints</td><td>Many, one per resource</td><td>Usually one</td></tr><tr><td>Response shape</td><td>Fixed by the server</td><td>Chosen by the client</td></tr><tr><td>Over-fetching and under-fetching</td><td>Common for complex screens</td><td>Avoided</td></tr><tr><td>Caching</td><td>Easy with HTTP caching</td><td>Harder, because requests usually use POST to one endpoint</td></tr><tr><td>Errors</td><td>HTTP status codes</td><td>Often 200 OK with an errors field</td></tr><tr><td>Typing</td><td>Optional, through separate API descriptions</td><td>Built in through the schema</td></tr><tr><td>Server complexity</td><td>Lower</td><td>Higher: resolvers, query cost limits</td></tr><tr><td>Best for</td><td>Public, resource-based, cache-friendly APIs</td><td>Many clients needing different data shapes</td></tr></tbody></table></div>
+<h2 class=lsh>7. Challenges with GraphQL</h2>
+<p><b>Query cost</b> — A client can ask for deeply nested data, such as customers, their deals, each deal&#39;s owner, and so on. One query can cause a lot of server and database work.<br>Solutions: Limit query depth and complexity, and set timeouts.</p>
+<p><b>The N+1 problem</b> — Loading 100 customers and then their deals can run 1 query for customers and 100 queries for deals.<br>Solution: Batch and cache lookups within one request, for example with a batching helper.</p>
+<p><b>Caching</b> — Because queries usually go to one endpoint with POST, normal HTTP caching does not apply easily. Clients and servers often use their own caching.</p>
+<p><b>Monitoring</b> — All queries share one endpoint, so metrics per URL are less useful. Track operations by name instead.</p>
+<h2 class=lsh>8. Real-world use case: CRM mobile app and public API</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Need</th><th scope=col>Usual choice</th><th scope=col>Why</th></tr></thead><tbody><tr><td>Public API for partner integrations</td><td>REST</td><td>Simple, cacheable, well understood</td></tr><tr><td>Mobile app with many different screens</td><td>GraphQL</td><td>Each screen asks for exactly its fields in one request</td></tr><tr><td>Simple CRUD for a few resources</td><td>REST</td><td>Less server complexity</td></tr><tr><td>Internal service-to-service calls</td><td>Often gRPC</td><td>Fast and strongly typed; see <a class=lstopic href="/learn/grpc/" data-topic="grpc">gRPC / RPC</a></td></tr></tbody></table></div>
+<p>Many systems use both: REST for public APIs, and GraphQL for rich client apps.</p>
+<h2 class=lsh>9. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>REST: Simple, cacheable, well understood, and great tooling.</li><li>GraphQL: No over-fetching or under-fetching, one round trip, strongly typed and self-documenting.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>REST: Chatty for complex screens, and versioned endpoints can multiply.</li><li>GraphQL: Harder caching, query cost control and monitoring, and more server complexity.</li></ul>
+<h2 class=lsh>10. Trade-offs</h2>
+<p>REST is simpler and easier to cache. GraphQL gives clients flexibility but moves complexity to the server.<br>Use REST for public, resource-oriented, cache-friendly APIs. Use GraphQL when many clients need different data shapes from many sources.</p>
+<h2 class=lsh>11. Practical exercises</h2>
+<p>Exercise 1: A mobile app needs only the name and phone of each customer, but the REST endpoint returns 20 fields. What is this problem called?</p>
+<p>Exercise 2: Write the REST requests to get customer 42 and then the deals of customer 42.</p>
+<p>Exercise 3: A GraphQL query asks for deeply nested data and slows the database. What can you do?</p>
+<p>Exercise 4: Why is caching usually easier with REST than with GraphQL?</p>
+<p><b>REST vs GraphQL assessment</b></p>
+<ul class=lsl><li>Q1. How many endpoints does GraphQL usually have? Options: One per resource / One / One per field / None. Correct answer: One.</li><li>Q2. Which GraphQL operation changes data? Options: Query / Mutation / Subscription / GET. Correct answer: Mutation.</li><li>Q3. Receiving more data than the client needs is called? Options: Under-fetching / Over-fetching / Caching / Pagination. Correct answer: Over-fetching.</li><li>Q4. Which style is usually easier to cache with HTTP caching? Options: REST / GraphQL / Both equally / Neither. Correct answer: REST.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>Over-fetching.</li><li>GET /customers/42 and GET /customers/42/deals.</li><li>Limit query depth and complexity, and set timeouts.</li><li>REST uses GET requests on separate resource URLs, which browsers, CDNs and proxies can cache. GraphQL usually sends POST requests to one endpoint.</li></ol>
+<h2 class=lsh>12. Final revision</h2>
+<p>REST vs GraphQL in one minute</p>
+<ul class=lsl><li>REST: Resources at URLs, HTTP methods, fixed response shapes.</li><li>GraphQL: One endpoint, client asks for exactly the fields it needs, schema defines types.</li><li>Problems solved by GraphQL: Over-fetching and under-fetching.</li><li>GraphQL challenges: Query cost, N+1 queries, caching, monitoring.</li><li>Choose: REST for public, cache-friendly APIs. GraphQL for many clients with different data needs.</li><li>Trade-off: REST simplicity and caching versus GraphQL flexibility.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>REST = A fixed thali with a set of dishes.</li><li>GraphQL = Ordering à la carte, exactly what you want.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/websockets/" data-topic="websockets">WebSockets</a>, explains how servers can send updates to clients instantly, instead of waiting for the client to ask.</p></div>
 <section class="story"><h2>Story</h2><p><a href="/learn/rest-vs-graphql/story/">Read the story for REST vs GraphQL</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/grpc/">gRPC / RPC</a></li><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/api-gateway/">API Gateway</a></li><li><a href="/learn/client-server-model/">Client-Server Model</a></li><li><a href="/learn/websockets/">WebSockets</a></li></ul></section>
 <section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-05-01/">REST vs GraphQL</a> <span class="nowrap">(frontend angle)</span></li></ul></section>

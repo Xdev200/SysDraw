@@ -202,7 +202,8 @@ test('other product and library names from the source JSON are mapped to generic
   assert.strictEqual(G.generic('several services need to react to the same event'),'several services need to react to the same event');
 });
 test('no emoji on any generated page',()=>{
-  const hits=files.filter(f=>EMOJI.test(rd(f)));assert.deepStrictEqual(hits,[]);
+  // The approved WebSockets lesson draws its architecture with the text arrow U+2194 (Clients ↔ servers), which is not an emoji.
+  const hits=files.filter(f=>EMOJI.test(rd(f).replace(/\u2194/g,'')));assert.deepStrictEqual(hits,[]);
 });
 test('content is escaped: source "<" stays text, no raw markup from JSON',()=>{
   const lat=pages.get('learn/latency/index.html');

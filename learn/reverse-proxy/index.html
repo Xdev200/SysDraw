@@ -18,9 +18,60 @@
 <article>
 <p class="kicker">Backend · Networking</p>
 <h1>Reverse Proxy / Proxy</h1>
-<p class="summary">A middleman server: a forward proxy acts on behalf of clients, a reverse proxy sits in front of servers and handles requests for them.</p>
-<section><h2>When to use it</h2><p>Put a reverse proxy (a dedicated proxy server, a cloud load balancer, or a CDN) in front of virtually any production web app. Use forward proxies for controlling or anonymising outbound traffic.</p></section>
-<section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Hides and protects backend servers</li><li>Offloads TLS, compression and caching from app servers</li><li>Single place to change routing without touching clients</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Another component to run, configure and keep highly available</li><li>Adds a network hop and can obscure the real client IP (use X-Forwarded-For)</li><li>Misconfiguration can expose or break everything behind it</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>HTTP / HTTPS — Requests, responses and TLS.</li><li>Load Balancer — Spreads requests across many servers.</li></ul>
+<h2 class=lsh>1. What is a proxy?</h2>
+<p>Simple definition: A proxy is a middleman server that receives requests and forwards them to another server.</p>
+<p>There are two main kinds:</p>
+<ul class=lsl><li>Forward proxy: Sits in front of clients and sends requests on their behalf. The servers see the proxy, not the client.</li><li>Reverse proxy: Sits in front of servers and receives requests for them. The clients see the proxy, not the servers.</li></ul>
+<p><b>Mental model: The building receptionist</b><br>Imagine an office building.<br>Visitors arrive at the front desk. The receptionist checks who they are, gives directions, and passes messages to the right office.<br>Visitors never walk straight into the offices, and the offices are protected from random visitors.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Visitors = Clients.</li><li>Receptionist = Reverse proxy.</li><li>Offices = Backend servers.</li></ul>
+<p>A forward proxy is different. It is like a personal assistant who makes calls for you, so the people you call hear from the assistant, not from you.</p>
+<h2 class=lsh>2. Why do we need a reverse proxy?</h2>
+<p>Imagine you build a CRM application.<br>The application servers are reachable directly from the internet.</p>
+<p>Problems:</p>
+<ul class=lsl><li>Every server must handle TLS, compression and other shared work.</li><li>The servers&#39; addresses and details are exposed to the internet.</li><li>Changing how requests are routed means changing clients or every server.</li><li>Static files, such as images and scripts, use up application server capacity.</li></ul>
+<p>A reverse proxy gives one controlled entry point in front of the servers, and handles shared work in one place.</p>
+<h2 class=lsh>3. Forward proxy vs reverse proxy</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Forward proxy</th><th scope=col>Reverse proxy</th></tr></thead><tbody><tr><td>Acts on behalf of</td><td>Clients</td><td>Servers</td></tr><tr><td>Who knows about it</td><td>The client, which is configured to use it</td><td>The servers; clients usually do not know</td></tr><tr><td>Typical uses</td><td>Control or filter outbound traffic, hide client identity, cache for a group of users</td><td>Protect servers, TLS termination, caching, compression, load balancing</td></tr><tr><td>Example</td><td>An office network that sends all employee traffic through one proxy</td><td>A proxy in front of the CRM servers</td></tr></tbody></table></div>
+<p>Remember: A forward proxy hides clients. A reverse proxy hides servers.</p>
+<h2 class=lsh>4. What does a reverse proxy do?</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Job</th><th scope=col>How it helps</th></tr></thead><tbody><tr><td>TLS termination</td><td>Decrypts HTTPS once at the proxy, so application servers do less work</td></tr><tr><td>Load balancing</td><td>Spreads requests across several servers</td></tr><tr><td>Caching</td><td>Serves repeated responses, such as static files, without asking the servers</td></tr><tr><td>Compression</td><td>Compresses responses to save bandwidth</td></tr><tr><td>Routing</td><td>Sends requests to different services by path or host name</td></tr><tr><td>Security</td><td>Hides backend servers and can block unwanted traffic</td></tr><tr><td>Serving static files</td><td>Serves images, scripts and styles directly</td></tr></tbody></table></div>
+<p>A load balancer is often a reverse proxy that focuses on spreading traffic. Many reverse proxies can also load balance.</p>
+<h2 class=lsh>5. How does a request flow through a reverse proxy?</h2>
+<ol class=lsl><li>The client sends an HTTPS request to crm.example.com. DNS points the name to the reverse proxy.</li><li>The reverse proxy accepts the connection and decrypts TLS.</li><li>It checks its rules: serve from cache, block, or forward.</li><li>It forwards the request to a backend server, often over the internal network.</li><li>The backend server responds to the proxy.</li><li>The proxy may compress or cache the response, then sends it to the client.</li></ol>
+<h2 class=lsh>6. The real client IP address</h2>
+<p>Because the proxy forwards requests, the backend server sees the proxy&#39;s IP address, not the client&#39;s.<br>This matters for logs, rate limiting and security checks.</p>
+<p>Solution: The proxy adds a header, commonly X-Forwarded-For, that contains the original client IP address.<br>Important: A backend should trust this header only when the request comes from its own proxy, because a client could send a fake header directly.</p>
+<h2 class=lsh>7. Reverse proxy, load balancer and API gateway</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Reverse proxy</th><th scope=col>Load balancer</th><th scope=col>API gateway</th></tr></thead><tbody><tr><td>Main job</td><td>Handle requests on behalf of servers</td><td>Spread requests across servers</td><td>Manage API traffic to many services</td></tr><tr><td>Typical extras</td><td>TLS, caching, compression, static files</td><td>Health checks, balancing algorithms</td><td>Authentication, rate limiting, API routing</td></tr><tr><td>Used for</td><td>Almost any web app</td><td>More than one instance of a service</td><td>Many backend services behind one API</td></tr></tbody></table></div>
+<p>They overlap. One product can act as all three. Later topics cover the <a class=lstopic href="/learn/api-gateway/" data-topic="api-gateway">API Gateway</a> in detail.</p>
+<h2 class=lsh>8. Real-world use case: CRM production setup</h2>
+<p>The CRM runs on three application servers and serves many static files.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Application servers spend CPU on TLS</td><td>TLS termination at the reverse proxy</td></tr><tr><td>Static files use application capacity</td><td>Serve static files and cached responses from the proxy</td></tr><tr><td>Backend servers exposed to the internet</td><td>Only the reverse proxy is public</td></tr><tr><td>Responses are large</td><td>Compression at the proxy</td></tr><tr><td>Logs show the proxy&#39;s IP instead of the client&#39;s</td><td>X-Forwarded-For header</td></tr><tr><td>The proxy itself fails</td><td>Run more than one proxy</td></tr></tbody></table></div>
+<h2 class=lsh>9. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Hides and protects backend servers.</li><li>Offloads TLS, compression and caching from application servers.</li><li>One place to change routing without touching clients.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Another component to run, configure and keep highly available.</li><li>Adds a network hop and can hide the real client IP.</li><li>A misconfiguration can expose or break everything behind it.</li></ul>
+<h2 class=lsh>10. Trade-offs</h2>
+<p>A reverse proxy adds a component and a hop, but it centralises shared work and protection.<br>Put a reverse proxy in front of almost any production web app, run it redundantly, and keep its configuration simple and reviewed.</p>
+<h2 class=lsh>11. Practical exercises</h2>
+<p>Exercise 1: An office sends all employee web traffic through one proxy that filters sites. Is this a forward proxy or a reverse proxy?</p>
+<p>Exercise 2: The CRM servers see only the proxy&#39;s IP address in their logs. How can they learn the real client IP?</p>
+<p>Exercise 3: Name three jobs a reverse proxy can take away from application servers.</p>
+<p>Exercise 4: Why should a backend trust X-Forwarded-For only from its own proxy?</p>
+<p><b>Reverse Proxy / Proxy assessment</b></p>
+<ul class=lsl><li>Q1. A reverse proxy acts on behalf of which side? Options: Clients / Servers / Databases / DNS. Correct answer: Servers.</li><li>Q2. What is TLS termination? Options: Ending a user session / Decrypting HTTPS at the proxy / Deleting certificates / Closing idle servers. Correct answer: Decrypting HTTPS at the proxy.</li><li>Q3. Which header commonly carries the original client IP address? Options: X-Forwarded-For / Content-Type / Cache-Control / Host. Correct answer: X-Forwarded-For.</li><li>Q4. Which proxy hides the client&#39;s identity from servers? Options: Reverse proxy / Forward proxy / Load balancer / CDN origin. Correct answer: Forward proxy.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>A forward proxy. It acts on behalf of the clients.</li><li>The proxy adds the X-Forwarded-For header with the original client IP address.</li><li>For example TLS termination, compression and caching or serving static files.</li><li>A client could send a fake X-Forwarded-For header directly, so only the proxy&#39;s value should be trusted.</li></ol>
+<h2 class=lsh>12. Final revision</h2>
+<p>Reverse Proxy / Proxy in one minute</p>
+<ul class=lsl><li>Proxy: A middleman that forwards requests.</li><li>Forward proxy: Acts for clients and hides them.</li><li>Reverse proxy: Acts for servers and hides them.</li><li>Jobs: TLS termination, load balancing, caching, compression, routing, security, static files.</li><li>Client IP: Use X-Forwarded-For, and trust it only from your own proxy.</li><li>Trade-off: One more component and hop, in exchange for protection and central control.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Reverse proxy = The building receptionist who deals with visitors for the offices.</li><li>Forward proxy = A personal assistant who makes calls for you.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/cdn/" data-topic="cdn">CDN (Content Delivery Network)</a>, explains how copies of content are served from locations close to users.</p></div>
 <section class="story"><h2>Story</h2><p><a href="/learn/reverse-proxy/story/">Read the story for Reverse Proxy / Proxy</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/api-gateway/">API Gateway</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/service-mesh/">Service Mesh</a></li><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/cdn/">CDN (Content Delivery Network)</a></li></ul></section>
 <section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-08-07/">Reverse Proxy</a> <span class="nowrap">(frontend angle)</span></li></ul></section>

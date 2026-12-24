@@ -18,9 +18,62 @@
 <article>
 <p class="kicker">Backend · Networking</p>
 <h1>Service Discovery</h1>
-<p class="summary">How services find the current network addresses of other services when instances are constantly starting, stopping and moving.</p>
-<section><h2>When to use it</h2><p>Any dynamic environment with many services or auto-scaled instances: microservices and containers. Prefer your platform&#39;s built-in mechanism before adding a separate registry.</p></section>
-<section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Lets services scale and move freely without config changes</li><li>Automatically routes around failed instances</li><li>Enables zero-downtime deploys and auto-scaling</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>The registry is critical infrastructure; if it fails, nothing can find anything</li><li>Stale entries can briefly send traffic to dead instances</li><li>Client-side discovery adds logic to every service</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>DNS — Translates names into IP addresses.</li><li>Load Balancer — Spreads requests across healthy servers.</li><li>gRPC / RPC — How backend services call each other.</li></ul>
+<h2 class=lsh>1. What is service discovery?</h2>
+<p>Simple definition: Service discovery is how services find the current network addresses of other services, when instances are constantly starting, stopping and moving.</p>
+<p>The main parts:</p>
+<ul class=lsl><li>Service registry: A store that lists the available instances of each service and their addresses.</li><li>Registration: An instance adds itself to the registry when it starts.</li><li>Discovery: A caller asks for the instances of a service and gets their current addresses.</li><li>Health checks: The registry keeps track of which instances are healthy.</li></ul>
+<p><b>Mental model: Today&#39;s list of open counters</b><br>Imagine a large market where stalls open and close during the day, and sometimes move to another spot.<br>Shoppers do not memorise stall positions. They check a board at the entrance that lists which stalls are open and where.<br>When a stall closes, it is removed from the board.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Stalls = Service instances.</li><li>Board at the entrance = Service registry.</li><li>Checking the board = Service discovery.</li><li>Removing a closed stall = Health checks removing an unhealthy instance.</li></ul>
+<h2 class=lsh>2. Why do we need service discovery?</h2>
+<p>Imagine you build a CRM application.<br>The CRM has several services, and each service runs several instances.<br>Auto-scaling adds instances when traffic grows and removes them when traffic falls.<br>Deployments and failures replace instances, often with new IP addresses.</p>
+<p>If each service keeps a fixed list of addresses for the services it calls:</p>
+<ul class=lsl><li>New instances receive no traffic until someone updates the list.</li><li>Calls go to instances that no longer exist.</li><li>Every change needs a manual configuration update.</li></ul>
+<p>Service discovery keeps the list of addresses up to date automatically.</p>
+<h2 class=lsh>3. How does service discovery work?</h2>
+<ol class=lsl><li>An instance starts, for example a new deals service instance.</li><li>It registers with the service registry, giving its name and address.</li><li>The registry checks its health regularly, or the instance sends regular heartbeats.</li><li>A caller, such as the customer service, asks the registry for healthy deals service instances.</li><li>The caller picks one instance and sends the request.</li><li>When an instance stops or fails health checks, it is removed from the registry.</li></ol>
+<h2 class=lsh>4. Client-side vs server-side discovery</h2>
+<p><b>Client-side discovery</b> — The caller asks the registry for the list of instances, picks one, and calls it directly.</p>
+<p><b>Server-side discovery</b> — The caller sends the request to a load balancer or router. The router asks the registry and forwards the request to an instance.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Client-side discovery</th><th scope=col>Server-side discovery</th></tr></thead><tbody><tr><td>Who picks the instance</td><td>The calling service</td><td>A load balancer or router</td></tr><tr><td>Extra logic in each service</td><td>Yes</td><td>No</td></tr><tr><td>Extra hop</td><td>No</td><td>Yes, through the router</td></tr><tr><td>Works across languages</td><td>Each language needs discovery logic</td><td>Yes, callers just use the router&#39;s address</td></tr><tr><td>Example</td><td>A service library that reads the registry</td><td>An internal load balancer, or platform DNS that points to healthy instances</td></tr></tbody></table></div>
+<p>Many platforms provide discovery through DNS. A service name resolves to the addresses of its healthy instances, which is similar to how public <a class=lstopic href="/learn/dns/" data-topic="dns">DNS</a> works.</p>
+<h2 class=lsh>5. Health checks and stale entries</h2>
+<p>The registry is only useful if it is accurate.</p>
+<ul class=lsl><li>Heartbeats: Instances regularly tell the registry they are alive.</li><li>Health checks: The registry or platform checks instances.</li><li>Expiry: If an instance stops sending heartbeats, its entry expires.</li></ul>
+<p>Even so, there can be a short delay before a failed instance is removed. During that time, some calls may go to a dead instance.<br>Callers should use timeouts and retries on another instance, and retries should be safe, as you saw in <a class=lstopic href="/learn/reliability/" data-topic="reliability">Reliability</a>.</p>
+<h2 class=lsh>6. The registry is critical</h2>
+<p>If the registry is down, services may not find each other.<br>Ways to reduce the risk:</p>
+<ul class=lsl><li>Run the registry as a cluster of several nodes.</li><li>Let callers cache the last known list of instances, so they can keep working for a short time if the registry is unavailable.</li><li>Prefer the discovery built into your platform before adding a separate registry.</li></ul>
+<h2 class=lsh>7. Service discovery vs load balancing</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Service discovery</th><th scope=col>Load balancing</th></tr></thead><tbody><tr><td>Main question</td><td>Which instances exist right now?</td><td>Which instance should get this request?</td></tr><tr><td>Keeps</td><td>A list of healthy instances</td><td>Balancing rules and health state</td></tr><tr><td>Works together</td><td>Provides the list</td><td>Chooses from the list</td></tr></tbody></table></div>
+<p>They work together: discovery finds the available instances, and load balancing decides which one receives each request.</p>
+<h2 class=lsh>8. Real-world use case: CRM auto-scaling</h2>
+<p>The CRM&#39;s deals service scales from 2 to 6 instances during busy hours, and one instance crashes.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>New instances get no traffic</td><td>Instances register when they start</td></tr><tr><td>Calls go to a crashed instance</td><td>Health checks remove it from the registry</td></tr><tr><td>Fixed address lists need manual updates</td><td>Callers discover instances by service name</td></tr><tr><td>Services written in different languages</td><td>Server-side discovery through a router or platform DNS</td></tr><tr><td>Registry outage</td><td>Registry cluster and cached instance lists</td></tr></tbody></table></div>
+<h2 class=lsh>9. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Services can scale and move freely without configuration changes.</li><li>Traffic is routed around failed instances automatically.</li><li>Enables zero-downtime deployments and auto-scaling.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>The registry is critical infrastructure. If it fails, services may not find each other.</li><li>Stale entries can briefly send traffic to dead instances.</li><li>Client-side discovery adds logic to every service.</li></ul>
+<h2 class=lsh>10. Trade-offs</h2>
+<p>Service discovery adds a critical component, but removes manual address management in dynamic systems.<br>Use it in environments where instances start, stop and move often. Prefer the platform&#39;s built-in discovery before adding a separate registry.</p>
+<h2 class=lsh>11. Practical exercises</h2>
+<p>Exercise 1: A new instance of the deals service starts. What must happen before it receives traffic through discovery?</p>
+<p>Exercise 2: What is the difference between client-side and server-side discovery?</p>
+<p>Exercise 3: Why can a caller still reach a dead instance shortly after it fails?</p>
+<p>Exercise 4: Why should callers cache the last known list of instances?</p>
+<p><b>Service Discovery assessment</b></p>
+<ul class=lsl><li>Q1. What does a service registry store? Options: User passwords / Available service instances and their addresses / Web pages / Log files. Correct answer: Available service instances and their addresses.</li><li>Q2. In client-side discovery, who chooses the instance? Options: The calling service / A router / The registry / DNS only. Correct answer: The calling service.</li><li>Q3. What removes a failed instance from the registry? Options: Health checks or expired heartbeats / Caching / Compression / Sharding. Correct answer: Health checks or expired heartbeats.</li><li>Q4. Why is the registry critical? Options: It stores all business data / If it fails, services may not find each other / It encrypts traffic / It renders pages. Correct answer: If it fails, services may not find each other.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>It must register with the service registry and pass health checks.</li><li>In client-side discovery, the caller asks the registry and picks an instance. In server-side discovery, the caller sends the request to a router or load balancer, which picks the instance.</li><li>There is a short delay before health checks or heartbeat expiry remove the failed instance, so the registry can briefly have a stale entry.</li><li>So they can keep working for a short time if the registry is unavailable.</li></ol>
+<h2 class=lsh>12. Final revision</h2>
+<p>Service Discovery in one minute</p>
+<ul class=lsl><li>What: Finds the current addresses of service instances.</li><li>Registry: Lists services and their healthy instances.</li><li>Steps: Register, health check, discover, call, remove failed instances.</li><li>Types: Client-side (caller picks) and server-side (router picks).</li><li>Watch: Stale entries and registry outages.</li><li>Trade-off: Automatic, dynamic addressing, but a critical component to run.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Service registry = Today&#39;s list of open counters.</li><li>Service instances = The counters that open, close and move.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/service-mesh/" data-topic="service-mesh">Service Mesh</a>, explains how a layer of proxies can manage service-to-service traffic, security and telemetry.</p></div>
 <section class="story"><h2>Story</h2><p><a href="/learn/service-discovery/story/">Read the story for Service Discovery</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/health-checks/">Health Checks</a></li><li><a href="/learn/service-mesh/">Service Mesh</a></li><li><a href="/learn/dns/">DNS (Domain Name System)</a></li><li><a href="/learn/monolith-vs-microservices/">Monolith vs Microservices</a></li></ul></section>
 </article>

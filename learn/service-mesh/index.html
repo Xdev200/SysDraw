@@ -18,9 +18,61 @@
 <article>
 <p class="kicker">Backend · Networking</p>
 <h1>Service Mesh</h1>
-<p class="summary">An infrastructure layer of small proxies next to every service that handles service-to-service traffic: routing, retries, encryption and telemetry, without changing app code.</p>
-<section><h2>When to use it</h2><p>Large microservice platforms (dozens to thousands of services) needing zero-trust security and uniform traffic control. Overkill for a handful of services.</p></section>
-<section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>Consistent security, reliability and telemetry across all services and languages</li><li>Policy changes without redeploying applications</li><li>Fine-grained traffic shifting for safe releases</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Significant operational complexity and a learning curve</li><li>Extra latency and CPU or memory for every hop through the proxies</li><li>Debugging gets harder when the network layer is doing a lot of magic</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>Reverse Proxy / Proxy — A middleman that handles requests for servers.</li><li>Service Discovery — Finding the current addresses of service instances.</li><li>Distributed Tracing — Following one request across services.</li><li>Observability — Logs, metrics and traces.</li></ul>
+<h2 class=lsh>1. What is a service mesh?</h2>
+<p>Simple definition: A service mesh is an infrastructure layer that handles service-to-service traffic: routing, retries, encryption and telemetry, without changing application code. It often does this with a small proxy next to every service.</p>
+<p>The main parts:</p>
+<ul class=lsl><li>Sidecar proxy: A small proxy that runs next to each service instance. All traffic into and out of the service passes through it.</li><li>Data plane: All the sidecar proxies, which carry the actual traffic.</li><li>Control plane: The part that configures the proxies and distributes rules and certificates.</li></ul>
+<p><b>Mental model: An assistant assigned to every office</b><br>Imagine a large company with many offices.<br>Each office gets an assistant who handles all incoming and outgoing messages.<br>The assistant checks who sent a message, seals outgoing messages, records delivery times, and retries if a message is lost.<br>The office staff just do their own work.<br>A central manager gives all assistants the same rules, so every office follows the same process.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Offices = Services.</li><li>Assistant = Sidecar proxy.</li><li>All assistants = Data plane.</li><li>Central manager = Control plane.</li></ul>
+<h2 class=lsh>2. Why do we need a service mesh?</h2>
+<p>Imagine you build a CRM application.<br>The CRM grows to dozens of services, written in different languages.</p>
+<p>Each service needs the same network features:</p>
+<ul class=lsl><li>Retry failed calls, but not too often.</li><li>Encrypt traffic between services.</li><li>Record metrics and traces for every call.</li><li>Send a small share of traffic to a new version during a release.</li></ul>
+<p>If each team writes these features into each service:</p>
+<ul class=lsl><li>The same logic is repeated in many languages.</li><li>Behaviour differs between services.</li><li>Changing a retry rule means changing and redeploying code.</li></ul>
+<p>A service mesh moves these features into the proxies, so they work the same for every service and can be changed without redeploying applications.</p>
+<h2 class=lsh>3. How does a service mesh work?</h2>
+<ol class=lsl><li>Each service instance runs with a sidecar proxy.</li><li>When the deals service calls the customer service, the call first goes to the deals service&#39;s sidecar.</li><li>The sidecar applies rules: choose an instance, encrypt the connection, set timeouts, retry if allowed.</li><li>The call reaches the customer service&#39;s sidecar, which checks and decrypts it, and passes it to the service.</li><li>Both sidecars record metrics and tracing data.</li><li>The control plane updates proxy rules and certificates when operators change configuration.</li></ol>
+<p>The services themselves only send and receive normal calls. They do not need to know about the proxies.</p>
+<h2 class=lsh>4. What does a service mesh provide?</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Feature</th><th scope=col>How it helps</th></tr></thead><tbody><tr><td>Mutual TLS (mTLS)</td><td>Encrypts service-to-service traffic and lets both sides prove their identity</td></tr><tr><td>Traffic routing</td><td>Sends traffic by rules, such as 95% to version 1 and 5% to version 2</td></tr><tr><td>Retries and timeouts</td><td>Retries temporary failures and stops waiting for slow services</td></tr><tr><td>Circuit breaking</td><td>Stops sending calls to a failing service for a while</td></tr><tr><td>Load balancing</td><td>Spreads calls across healthy instances</td></tr><tr><td>Telemetry</td><td>Collects metrics and traces for service-to-service calls</td></tr><tr><td>Access policies</td><td>Controls which services may call which</td></tr></tbody></table></div>
+<h2 class=lsh>5. Mutual TLS (mTLS)</h2>
+<p>With normal TLS, as in <a class=lstopic href="/learn/http-https/" data-topic="http-https">HTTP / HTTPS</a>, the client checks the server&#39;s identity.<br>With mutual TLS, both sides present certificates and check each other&#39;s identity.</p>
+<p>In a mesh, the control plane gives each sidecar its own certificate.<br>When two services talk, their sidecars set up an encrypted connection and verify each other.<br>This supports zero-trust security: no call is trusted just because it comes from inside the network.</p>
+<h2 class=lsh>6. Safe releases with traffic shifting</h2>
+<p>A mesh can split traffic between versions.<br>Example: Send 5% of traffic to a new version of the deals service, watch errors and latency, then increase slowly.<br>If the new version has problems, send all traffic back to the old version.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Release style</th><th scope=col>How the mesh helps</th></tr></thead><tbody><tr><td>Canary release</td><td>Sends a small percentage of traffic to the new version</td></tr><tr><td>Blue-green release</td><td>Switches traffic from the old version to the new one at once</td></tr><tr><td>Rollback</td><td>Sends traffic back to the old version by changing routing rules</td></tr></tbody></table></div>
+<h2 class=lsh>7. Service mesh vs API gateway</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>API gateway</th><th scope=col>Service mesh</th></tr></thead><tbody><tr><td>Traffic</td><td>North-south: from external clients into the system</td><td>East-west: between services inside the system</td></tr><tr><td>Position</td><td>At the edge, one front door</td><td>Next to each service</td></tr><tr><td>Main jobs</td><td>Authentication of clients, rate limiting, API routing</td><td>mTLS, retries, traffic shifting, telemetry between services</td></tr></tbody></table></div>
+<p>They are often used together: a gateway at the edge, and a mesh inside.</p>
+<h2 class=lsh>8. Real-world use case: CRM with dozens of services</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Traffic between services is not encrypted</td><td>mTLS between sidecars</td></tr><tr><td>Retry logic differs between services</td><td>Retry and timeout rules in the mesh</td></tr><tr><td>Hard to see which service calls fail</td><td>Telemetry from sidecars, including traces</td></tr><tr><td>New release causes errors for all users</td><td>Canary release with traffic shifting</td></tr><tr><td>Changing a policy needs redeployment</td><td>Change rules in the control plane</td></tr></tbody></table></div>
+<p>If the CRM has only a few services, a mesh may add more complexity than it removes.</p>
+<h2 class=lsh>9. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Consistent security, reliability and telemetry across all services and languages.</li><li>Policy changes without redeploying applications.</li><li>Fine-grained traffic shifting for safe releases.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Significant operational complexity and a learning curve.</li><li>Extra latency and CPU or memory for every hop through the proxies.</li><li>Debugging gets harder when the network layer does a lot behind the scenes.</li></ul>
+<h2 class=lsh>10. Trade-offs</h2>
+<p>A service mesh gives consistent control and security, but adds proxies, latency and operational work.<br>Use a mesh for large microservice platforms that need zero-trust security and uniform traffic control. For a handful of services, shared libraries or a simpler setup may be enough.</p>
+<h2 class=lsh>11. Practical exercises</h2>
+<p>Exercise 1: What is a sidecar proxy?</p>
+<p>Exercise 2: How is mutual TLS different from normal TLS?</p>
+<p>Exercise 3: You want to send 5% of traffic to a new version and watch it before a full release. How can a mesh help?</p>
+<p>Exercise 4: A system has three services. Should it add a service mesh right away? Why or why not?</p>
+<p><b>Service Mesh assessment</b></p>
+<ul class=lsl><li>Q1. What does a service mesh mainly manage? Options: Database schemas / Service-to-service traffic / Browser rendering / DNS registration of domains. Correct answer: Service-to-service traffic.</li><li>Q2. What is the control plane? Options: The proxies that carry traffic / The part that configures the proxies / A database / A client app. Correct answer: The part that configures the proxies.</li><li>Q3. What does mTLS add compared with normal TLS? Options: Faster responses / Both sides verify each other&#39;s identity / Caching / Compression. Correct answer: Both sides verify each other&#39;s identity.</li><li>Q4. Which kind of traffic does a service mesh mainly handle? Options: East-west traffic between services / Only browser traffic / Email / Database backups. Correct answer: East-west traffic between services.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>A small proxy that runs next to a service instance and handles its incoming and outgoing traffic.</li><li>With normal TLS, the client checks the server&#39;s identity. With mutual TLS, both sides present certificates and check each other.</li><li>Use traffic shifting for a canary release: send 5% to the new version, watch errors and latency, then increase or roll back.</li><li>Probably not. A mesh adds operational complexity, and three services may not need it.</li></ol>
+<h2 class=lsh>12. Final revision</h2>
+<p>Service Mesh in one minute</p>
+<ul class=lsl><li>What: An infrastructure layer for service-to-service traffic.</li><li>Parts: Sidecar proxies (data plane) and control plane.</li><li>Features: mTLS, routing, retries, timeouts, circuit breaking, load balancing, telemetry, policies.</li><li>Releases: Canary and blue-green through traffic shifting.</li><li>Compared with a gateway: A gateway handles traffic from outside; a mesh handles traffic between services.</li><li>Trade-off: Consistent control and security versus complexity, latency and resource cost.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Sidecar proxy = An assistant assigned to every office.</li><li>Control plane = The central manager who gives all assistants the same rules.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/authentication-authorization/" data-topic="authentication-authorization">Authentication &amp; Authorization</a>, explains how a system checks who a user is and what they are allowed to do.</p></div>
 <section class="story"><h2>Story</h2><p><a href="/learn/service-mesh/story/">Read the story for Service Mesh</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/distributed-tracing/">Distributed Tracing</a></li><li><a href="/learn/reverse-proxy/">Reverse Proxy / Proxy</a></li><li><a href="/learn/service-discovery/">Service Discovery</a></li><li><a href="/learn/monolith-vs-microservices/">Monolith vs Microservices</a></li><li><a href="/learn/circuit-breaker/">Circuit Breaker</a></li></ul></section>
 </article>

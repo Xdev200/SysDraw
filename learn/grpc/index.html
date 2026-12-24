@@ -18,9 +18,62 @@
 <article>
 <p class="kicker">Backend · Networking</p>
 <h1>gRPC / RPC</h1>
-<p class="summary">RPC lets one program call a function on another machine as if it were local; gRPC is a fast, strongly typed RPC framework using Protocol Buffers over HTTP/2.</p>
-<section><h2>When to use it</h2><p>Internal microservice communication, low-latency or high-volume calls, streaming between services, and polyglot environments. Keep REST or GraphQL at the public edge.</p></section>
-<section><h2>Trade-offs</h2><h3 class="pro">Pros</h3><ul class="pros"><li>High performance: compact binary payloads and multiplexed HTTP/2</li><li>Strong typing and generated clients catch mistakes at compile time</li><li>Streaming, deadlines and multi-language support built in</li></ul><h3 class="con">Cons</h3><ul class="cons"><li>Binary payloads are harder to inspect and debug by hand</li><li>Limited native browser support; less cache-friendly than REST</li><li>Contracts must be shared and versioned carefully across teams</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>Client-Server Model — Clients send requests, servers send responses.</li><li>HTTP / HTTPS — Text-based requests and responses, and HTTP/2.</li><li>REST vs GraphQL — Two API styles often used by external clients.</li></ul>
+<h2 class=lsh>1. What are RPC and gRPC?</h2>
+<p>Simple definition:</p>
+<ul class=lsl><li>RPC (Remote Procedure Call) lets one program call a function on another machine as if it were a local function.</li><li>gRPC is a fast, strongly typed RPC framework that uses Protocol Buffers over HTTP/2.</li></ul>
+<p><b>Mental model: A printed order slip in the kitchen</b><br>Imagine a busy restaurant kitchen.<br>Waiters could shout long descriptions of each order, which is slow and easy to mishear.<br>Instead, they fill in a printed order slip with fixed boxes: table number, dish number, quantity.<br>The kitchen reads the slip quickly and knows exactly what each box means, because everyone uses the same slip.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Printed slip = Protocol Buffers message with fixed fields.</li><li>Agreed slip format = The service definition (contract).</li><li>Passing the slip to the kitchen = A remote procedure call.</li></ul>
+<h2 class=lsh>2. Why do we need gRPC?</h2>
+<p>Imagine you build a CRM application.<br>The CRM is split into services: a customer service, a deals service and a billing service.<br>These services call each other thousands of times per second.</p>
+<p>With REST and JSON:</p>
+<ul class=lsl><li>Each call carries text field names, which makes messages larger.</li><li>Each service parses JSON text, which costs CPU.</li><li>Each team writes its own client code, and a renamed field can break callers without warning.</li></ul>
+<p>gRPC makes internal calls smaller, faster and type-safe, because both sides share one contract and use a compact binary format.</p>
+<h2 class=lsh>3. How does RPC work?</h2>
+<ol class=lsl><li>The client calls a function, such as getCustomer(42), in its own code.</li><li>A client stub turns the call and its arguments into a message. This is called marshalling or serialization.</li><li>The message travels over the network to the server.</li><li>The server unpacks the message and runs the real function.</li><li>The server packs the result and sends it back.</li><li>The client stub unpacks the result and returns it to the calling code.</li></ol>
+<p>The calling code looks like a normal function call, but the work happens on another machine.</p>
+<p>Important: A remote call can fail in ways a local call cannot. The network can be slow, the server can be down, or the response can be lost. Always use timeouts or deadlines.</p>
+<h2 class=lsh>4. Protocol Buffers</h2>
+<p>Protocol Buffers (protobuf) is the message format and contract language used by gRPC.<br>You define messages and services in a .proto file.</p>
+<p><b>Example .proto definition</b></p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Definition</th><th scope=col>Meaning</th></tr></thead><tbody><tr><td>message CustomerRequest { int32 id = 1; }</td><td>The request carries one number, id, with field number 1</td></tr><tr><td>message Customer { int32 id = 1; string name = 2; string phone = 3; }</td><td>A customer has an id, a name and a phone, with field numbers 1, 2 and 3</td></tr><tr><td>service CustomerService { rpc GetCustomer (CustomerRequest) returns (Customer); }</td><td>The service offers GetCustomer, which takes a CustomerRequest and returns a Customer</td></tr></tbody></table></div>
+<ul class=lsl><li>Each field has a name, a type and a field number, such as = 1.</li><li>The numbers identify fields in the binary format. Keep them stable when the contract changes.</li><li>Tools generate client and server code from the .proto file in many languages.</li></ul>
+<p>Protobuf messages are binary, so they are smaller and faster to parse than JSON, but harder to read by hand.</p>
+<h2 class=lsh>5. Types of gRPC calls</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Type</th><th scope=col>How it works</th><th scope=col>Example</th></tr></thead><tbody><tr><td>Unary</td><td>One request, one response</td><td>Get one customer</td></tr><tr><td>Server streaming</td><td>One request, many responses</td><td>Stream all deals of a customer</td></tr><tr><td>Client streaming</td><td>Many requests, one response</td><td>Upload many records</td></tr><tr><td>Bidirectional streaming</td><td>Both sides send streams of messages</td><td>Live updates in both directions</td></tr></tbody></table></div>
+<p>Streaming works because gRPC runs over HTTP/2, which can carry many streams on one connection.</p>
+<h2 class=lsh>6. Deadlines</h2>
+<p>A deadline tells the server how long the client is willing to wait.<br>If the deadline passes, the call fails instead of waiting forever.<br>Deadlines can be passed along to later services, so a whole chain of calls stops when time runs out.</p>
+<p>Without deadlines, slow services can hold resources and cause delays to spread.</p>
+<h2 class=lsh>7. gRPC vs REST</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>REST with JSON</th><th scope=col>gRPC</th></tr></thead><tbody><tr><td>Format</td><td>Text (JSON)</td><td>Binary (Protocol Buffers)</td></tr><tr><td>Protocol</td><td>HTTP/1.1 or HTTP/2</td><td>HTTP/2</td></tr><tr><td>Contract</td><td>Optional</td><td>Required .proto contract</td></tr><tr><td>Client code</td><td>Often written by hand</td><td>Generated from the contract</td></tr><tr><td>Streaming</td><td>Limited</td><td>Built in</td></tr><tr><td>Browser support</td><td>Native</td><td>Limited, often needs a proxy</td></tr><tr><td>Debugging</td><td>Easy to read</td><td>Needs tools to decode</td></tr><tr><td>Caching</td><td>HTTP caching</td><td>Not designed for HTTP caching</td></tr><tr><td>Best for</td><td>Public APIs and browsers</td><td>Internal service-to-service calls</td></tr></tbody></table></div>
+<h2 class=lsh>8. Real-world use case: CRM internal services</h2>
+<p>The deals service needs customer details from the customer service for every deal view.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Many internal calls per second</td><td>gRPC with compact binary messages</td></tr><tr><td>A renamed field breaks callers</td><td>Shared .proto contract and generated code</td></tr><tr><td>Slow customer service holds up deals</td><td>Deadlines on each call</td></tr><tr><td>Billing needs a stream of deal updates</td><td>Server streaming</td></tr><tr><td>Browser clients need the API</td><td>Keep REST or GraphQL at the public edge, and translate at the gateway</td></tr></tbody></table></div>
+<h2 class=lsh>9. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>High performance: compact binary messages and multiplexed HTTP/2.</li><li>Strong typing and generated clients catch mistakes at compile time.</li><li>Streaming, deadlines and support for many languages are built in.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Binary messages are harder to inspect and debug by hand.</li><li>Limited native browser support, and less cache-friendly than REST.</li><li>Contracts must be shared and versioned carefully across teams.</li></ul>
+<h2 class=lsh>10. Trade-offs</h2>
+<p>gRPC is fast and type-safe, but less readable and less convenient for browsers and public APIs.<br>Use gRPC between internal services, especially for low-latency or high-volume calls. Keep REST or GraphQL for public clients.</p>
+<h2 class=lsh>11. Practical exercises</h2>
+<p>Exercise 1: What does a client stub do in an RPC call?</p>
+<p>Exercise 2: Why are Protocol Buffers messages usually smaller than JSON messages?</p>
+<p>Exercise 3: A service calls another service, which stops responding. What prevents the caller from waiting forever?</p>
+<p>Exercise 4: Why is gRPC usually not used directly by browser clients?</p>
+<p><b>gRPC / RPC assessment</b></p>
+<ul class=lsl><li>Q1. What does RPC let a program do? Options: Store data locally / Call a function on another machine as if it were local / Cache web pages / Translate domain names. Correct answer: Call a function on another machine as if it were local.</li><li>Q2. Which message format does gRPC use? Options: JSON / XML / Protocol Buffers / CSV. Correct answer: Protocol Buffers.</li><li>Q3. Which protocol does gRPC run over? Options: HTTP/1.0 / HTTP/2 / FTP / SMTP. Correct answer: HTTP/2.</li><li>Q4. What is a deadline in gRPC? Options: A cache expiry / How long the client is willing to wait for a call / A database timeout only / A retry count. Correct answer: How long the client is willing to wait for a call.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>It turns the call and its arguments into a message, sends it, and unpacks the result.</li><li>They are binary and use field numbers instead of repeating text field names.</li><li>A timeout or deadline on the call.</li><li>Browsers have limited native support for gRPC, so browser clients usually call REST or GraphQL, sometimes through a proxy.</li></ol>
+<h2 class=lsh>12. Final revision</h2>
+<p>gRPC / RPC in one minute</p>
+<ul class=lsl><li>RPC: Call a function on another machine as if it were local.</li><li>gRPC: RPC with Protocol Buffers over HTTP/2.</li><li>Contract: A .proto file defines messages and services; code is generated from it.</li><li>Call types: Unary, server streaming, client streaming, bidirectional streaming.</li><li>Deadlines: Limit how long a call may wait.</li><li>Choose: gRPC for internal services; REST or GraphQL for public clients.</li><li>Trade-off: Speed and type safety versus readability and browser support.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>RPC = Asking another kitchen to do a task for you.</li><li>Protocol Buffers = A printed order slip with fixed boxes.</li><li>.proto contract = The agreed slip format everyone uses.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/service-discovery/" data-topic="service-discovery">Service Discovery</a>, explains how a service finds the current addresses of the other services it needs to call.</p></div>
 <section class="story"><h2>Story</h2><p><a href="/learn/grpc/story/">Read the story for gRPC / RPC</a></p></section>
 <section><h2>Related topics</h2><ul class="related"><li><a href="/learn/rest-vs-graphql/">REST vs GraphQL</a></li><li><a href="/learn/monolith-vs-microservices/">Monolith vs Microservices</a></li><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/service-mesh/">Service Mesh</a></li><li><a href="/learn/client-server-model/">Client-Server Model</a></li></ul></section>
 </article>
