@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="REST vs GraphQL · Backend system design · SysDraw"><meta name="twitter:description" content="REST exposes fixed resources at URLs; GraphQL exposes one endpoint where the client asks for exactly the fields it needs."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Networking</span><span class="lpcount">0/14</span></div>
+<progress class="lpbar" max="14" value="0" aria-label="0 of 14 topics read"></progress>
+<ol class="lplist"><li data-topic="client-server-model"><a href="/learn/client-server-model/"><i class="lpdot" aria-hidden="true"></i><span>Client-Server Model</span><span class="lsr">, not read yet</span></a></li><li data-topic="http-https"><a href="/learn/http-https/"><i class="lpdot" aria-hidden="true"></i><span>HTTP / HTTPS</span><span class="lsr">, not read yet</span></a></li><li data-topic="dns"><a href="/learn/dns/"><i class="lpdot" aria-hidden="true"></i><span>DNS (Domain Name System)</span><span class="lsr">, not read yet</span></a></li><li data-topic="load-balancer"><a href="/learn/load-balancer/"><i class="lpdot" aria-hidden="true"></i><span>Load Balancer</span><span class="lsr">, not read yet</span></a></li><li data-topic="reverse-proxy"><a href="/learn/reverse-proxy/"><i class="lpdot" aria-hidden="true"></i><span>Reverse Proxy / Proxy</span><span class="lsr">, not read yet</span></a></li><li data-topic="cdn"><a href="/learn/cdn/"><i class="lpdot" aria-hidden="true"></i><span>CDN (Content Delivery Network)</span><span class="lsr">, not read yet</span></a></li><li data-topic="api-gateway"><a href="/learn/api-gateway/"><i class="lpdot" aria-hidden="true"></i><span>API Gateway</span><span class="lsr">, not read yet</span></a></li><li data-topic="rest-vs-graphql" class="on"><a href="/learn/rest-vs-graphql/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>REST vs GraphQL</span><span class="lsr">, not read yet</span></a></li><li data-topic="websockets"><a href="/learn/websockets/"><i class="lpdot" aria-hidden="true"></i><span>WebSockets</span><span class="lsr">, not read yet</span></a></li><li data-topic="long-polling-vs-sse"><a href="/learn/long-polling-vs-sse/"><i class="lpdot" aria-hidden="true"></i><span>Long Polling vs SSE</span><span class="lsr">, not read yet</span></a></li><li data-topic="grpc"><a href="/learn/grpc/"><i class="lpdot" aria-hidden="true"></i><span>gRPC / RPC</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-discovery"><a href="/learn/service-discovery/"><i class="lpdot" aria-hidden="true"></i><span>Service Discovery</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-mesh"><a href="/learn/service-mesh/"><i class="lpdot" aria-hidden="true"></i><span>Service Mesh</span><span class="lsr">, not read yet</span></a></li><li data-topic="authentication-authorization"><a href="/learn/authentication-authorization/"><i class="lpdot" aria-hidden="true"></i><span>Authentication &amp; Authorization</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">REST vs GraphQL</li></ol></nav>
 <article>
@@ -20,48 +27,48 @@
 <h1>REST vs GraphQL</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>Client-Server Model — Clients send requests, servers send responses.</li><li>HTTP / HTTPS — Methods, status codes and caching.</li><li>API Gateway — One front door for API calls.</li></ul>
-<h2 class=lsh>1. What are REST and GraphQL?</h2>
+<h2 class=lsh id="sec-1-what-are-rest-and-graphql">1. What are REST and GraphQL?</h2>
 <p>Simple definition:</p>
 <ul class=lsl><li>REST (Representational State Transfer) is an API style that exposes resources, such as customers and deals, at URLs, and uses HTTP methods to work with them.</li><li>GraphQL is a query language and API style with usually one endpoint, where the client asks for exactly the fields it needs.</li></ul>
 <p><b>Mental model: A fixed thali or ordering à la carte</b><br>Imagine two restaurants.<br>In the first, you order a fixed thali. It comes with a set of dishes, whether you want all of them or not.<br>In the second, you order à la carte. You choose exactly the dishes you want, and nothing extra arrives.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Fixed thali = REST response with a fixed set of fields.</li><li>À la carte order = GraphQL query that names the fields.</li><li>Dishes you did not want = Extra data (over-fetching).</li></ul>
-<h2 class=lsh>2. Why does the choice matter?</h2>
+<h2 class=lsh id="sec-2-why-does-the-choice-matter">2. Why does the choice matter?</h2>
 <p>Imagine you build a CRM application.<br>The mobile app shows a customer list with only names and phone numbers.<br>The web dashboard shows each customer with deals, notes and billing details.</p>
 <p>With a REST endpoint that returns the full customer, the mobile app receives many fields it does not use.<br>To show a customer with their deals, the app may need one call for the customer and another for the deals.</p>
 <p>GraphQL lets each client ask for exactly what it needs, often in one request.<br>But it adds complexity on the server. The choice depends on the clients and the data.</p>
-<h2 class=lsh>3. How REST works</h2>
+<h2 class=lsh id="sec-3-how-rest-works">3. How REST works</h2>
 <p>In REST, each resource has a URL, and HTTP methods describe the action.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Request</th><th scope=col>Meaning</th></tr></thead><tbody><tr><td>GET /customers</td><td>List customers</td></tr><tr><td>GET /customers/42</td><td>Get customer 42</td></tr><tr><td>POST /customers</td><td>Create a customer</td></tr><tr><td>PATCH /customers/42</td><td>Update part of customer 42</td></tr><tr><td>DELETE /customers/42</td><td>Delete customer 42</td></tr><tr><td>GET /customers/42/deals</td><td>Get the deals of customer 42</td></tr></tbody></table></div>
 <p>The server decides the shape of each response. REST responses can be cached by browsers, CDNs and proxies using normal HTTP caching, especially GET requests.</p>
-<h2 class=lsh>4. How GraphQL works</h2>
+<h2 class=lsh id="sec-4-how-graphql-works">4. How GraphQL works</h2>
 <p>GraphQL usually has one endpoint, such as POST /graphql.<br>The client sends a query that describes the data it wants.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Example</th></tr></thead><tbody><tr><td>Query</td><td>query { customer(id: 42) { name phone deals { title amount } } }</td></tr><tr><td>Response</td><td>{&quot;data&quot;: {&quot;customer&quot;: {&quot;name&quot;: &quot;Example Traders&quot;, &quot;phone&quot;: &quot;555-0100&quot;, &quot;deals&quot;: [{&quot;title&quot;: &quot;Renewal&quot;, &quot;amount&quot;: 5000}]}}}</td></tr></tbody></table></div>
 <p>The response has the same shape as the query.<br>GraphQL operations:</p>
 <ul class=lsl><li>Query: Read data.</li><li>Mutation: Change data, such as create or update.</li><li>Subscription: Receive updates over time, usually over a WebSocket.</li></ul>
 <p>The server has a schema that defines the types and fields clients can ask for. This makes the API strongly typed and self-documenting.</p>
-<h2 class=lsh>5. Over-fetching and under-fetching</h2>
+<h2 class=lsh id="sec-5-over-fetching-and-under-fetching">5. Over-fetching and under-fetching</h2>
 <ul class=lsl><li>Over-fetching: The response contains more data than the client needs.</li><li>Under-fetching: One response does not contain all the data the client needs, so the client makes more requests.</li></ul>
 <p>Example: The mobile customer list needs only name and phone.</p>
 <ul class=lsl><li>REST: GET /customers/42 returns the full customer, including address, notes and billing. This is over-fetching.</li><li>REST: To also get deals, the app calls GET /customers/42/deals. This is under-fetching.</li><li>GraphQL: One query asks for name, phone and deal titles.</li></ul>
-<h2 class=lsh>6. REST vs GraphQL</h2>
+<h2 class=lsh id="sec-6-rest-vs-graphql">6. REST vs GraphQL</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>REST</th><th scope=col>GraphQL</th></tr></thead><tbody><tr><td>Endpoints</td><td>Many, one per resource</td><td>Usually one</td></tr><tr><td>Response shape</td><td>Fixed by the server</td><td>Chosen by the client</td></tr><tr><td>Over-fetching and under-fetching</td><td>Common for complex screens</td><td>Avoided</td></tr><tr><td>Caching</td><td>Easy with HTTP caching</td><td>Harder, because requests usually use POST to one endpoint</td></tr><tr><td>Errors</td><td>HTTP status codes</td><td>Often 200 OK with an errors field</td></tr><tr><td>Typing</td><td>Optional, through separate API descriptions</td><td>Built in through the schema</td></tr><tr><td>Server complexity</td><td>Lower</td><td>Higher: resolvers, query cost limits</td></tr><tr><td>Best for</td><td>Public, resource-based, cache-friendly APIs</td><td>Many clients needing different data shapes</td></tr></tbody></table></div>
-<h2 class=lsh>7. Challenges with GraphQL</h2>
+<h2 class=lsh id="sec-7-challenges-with-graphql">7. Challenges with GraphQL</h2>
 <p><b>Query cost</b> — A client can ask for deeply nested data, such as customers, their deals, each deal&#39;s owner, and so on. One query can cause a lot of server and database work.<br>Solutions: Limit query depth and complexity, and set timeouts.</p>
 <p><b>The N+1 problem</b> — Loading 100 customers and then their deals can run 1 query for customers and 100 queries for deals.<br>Solution: Batch and cache lookups within one request, for example with a batching helper.</p>
 <p><b>Caching</b> — Because queries usually go to one endpoint with POST, normal HTTP caching does not apply easily. Clients and servers often use their own caching.</p>
 <p><b>Monitoring</b> — All queries share one endpoint, so metrics per URL are less useful. Track operations by name instead.</p>
-<h2 class=lsh>8. Real-world use case: CRM mobile app and public API</h2>
+<h2 class=lsh id="sec-8-real-world-use-case-crm-mobile-app-and-public-api">8. Real-world use case: CRM mobile app and public API</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Need</th><th scope=col>Usual choice</th><th scope=col>Why</th></tr></thead><tbody><tr><td>Public API for partner integrations</td><td>REST</td><td>Simple, cacheable, well understood</td></tr><tr><td>Mobile app with many different screens</td><td>GraphQL</td><td>Each screen asks for exactly its fields in one request</td></tr><tr><td>Simple CRUD for a few resources</td><td>REST</td><td>Less server complexity</td></tr><tr><td>Internal service-to-service calls</td><td>Often gRPC</td><td>Fast and strongly typed; see <a class=lstopic href="/learn/grpc/" data-topic="grpc">gRPC / RPC</a></td></tr></tbody></table></div>
 <p>Many systems use both: REST for public APIs, and GraphQL for rich client apps.</p>
-<h2 class=lsh>9. Pros and cons</h2>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>REST: Simple, cacheable, well understood, and great tooling.</li><li>GraphQL: No over-fetching or under-fetching, one round trip, strongly typed and self-documenting.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>REST: Chatty for complex screens, and versioned endpoints can multiply.</li><li>GraphQL: Harder caching, query cost control and monitoring, and more server complexity.</li></ul>
-<h2 class=lsh>10. Trade-offs</h2>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
 <p>REST is simpler and easier to cache. GraphQL gives clients flexibility but moves complexity to the server.<br>Use REST for public, resource-oriented, cache-friendly APIs. Use GraphQL when many clients need different data shapes from many sources.</p>
-<h2 class=lsh>11. Practical exercises</h2>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
 <p>Exercise 1: A mobile app needs only the name and phone of each customer, but the REST endpoint returns 20 fields. What is this problem called?</p>
 <p>Exercise 2: Write the REST requests to get customer 42 and then the deals of customer 42.</p>
 <p>Exercise 3: A GraphQL query asks for deeply nested data and slows the database. What can you do?</p>
@@ -70,18 +77,21 @@
 <ul class=lsl><li>Q1. How many endpoints does GraphQL usually have? Options: One per resource / One / One per field / None. Correct answer: One.</li><li>Q2. Which GraphQL operation changes data? Options: Query / Mutation / Subscription / GET. Correct answer: Mutation.</li><li>Q3. Receiving more data than the client needs is called? Options: Under-fetching / Over-fetching / Caching / Pagination. Correct answer: Over-fetching.</li><li>Q4. Which style is usually easier to cache with HTTP caching? Options: REST / GraphQL / Both equally / Neither. Correct answer: REST.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>Over-fetching.</li><li>GET /customers/42 and GET /customers/42/deals.</li><li>Limit query depth and complexity, and set timeouts.</li><li>REST uses GET requests on separate resource URLs, which browsers, CDNs and proxies can cache. GraphQL usually sends POST requests to one endpoint.</li></ol>
-<h2 class=lsh>12. Final revision</h2>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
 <p>REST vs GraphQL in one minute</p>
 <ul class=lsl><li>REST: Resources at URLs, HTTP methods, fixed response shapes.</li><li>GraphQL: One endpoint, client asks for exactly the fields it needs, schema defines types.</li><li>Problems solved by GraphQL: Over-fetching and under-fetching.</li><li>GraphQL challenges: Query cost, N+1 queries, caching, monitoring.</li><li>Choose: REST for public, cache-friendly APIs. GraphQL for many clients with different data needs.</li><li>Trade-off: REST simplicity and caching versus GraphQL flexibility.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>REST = A fixed thali with a set of dishes.</li><li>GraphQL = Ordering à la carte, exactly what you want.</li></ul>
 <p>The next topic, <a class=lstopic href="/learn/websockets/" data-topic="websockets">WebSockets</a>, explains how servers can send updates to clients instantly, instead of waiting for the client to ask.</p></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/rest-vs-graphql/story/">Read the story for REST vs GraphQL</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/grpc/">gRPC / RPC</a></li><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/api-gateway/">API Gateway</a></li><li><a href="/learn/client-server-model/">Client-Server Model</a></li><li><a href="/learn/websockets/">WebSockets</a></li></ul></section>
-<section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-05-01/">REST vs GraphQL</a> <span class="nowrap">(frontend angle)</span></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/rest-vs-graphql/story/">Read the story for REST vs GraphQL</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/grpc/">gRPC / RPC</a></li><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/api-gateway/">API Gateway</a></li><li><a href="/learn/client-server-model/">Client-Server Model</a></li><li><a href="/learn/websockets/">WebSockets</a></li></ul></section>
+<section><h2 id="sec-also-covered-as">Also covered as</h2><ul class="related"><li><a href="/learn/fsd-05-01/">REST vs GraphQL</a> <span class="nowrap">(frontend angle)</span></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/api-gateway/">← API Gateway</a><a rel="next" href="/learn/websockets/">WebSockets →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-are-rest-and-graphql" data-toc="sec-1-what-are-rest-and-graphql">1. What are REST and GraphQL?</a></li><li><a href="#sec-2-why-does-the-choice-matter" data-toc="sec-2-why-does-the-choice-matter">2. Why does the choice matter?</a></li><li><a href="#sec-3-how-rest-works" data-toc="sec-3-how-rest-works">3. How REST works</a></li><li><a href="#sec-4-how-graphql-works" data-toc="sec-4-how-graphql-works">4. How GraphQL works</a></li><li><a href="#sec-5-over-fetching-and-under-fetching" data-toc="sec-5-over-fetching-and-under-fetching">5. Over-fetching and under-fetching</a></li><li><a href="#sec-6-rest-vs-graphql" data-toc="sec-6-rest-vs-graphql">6. REST vs GraphQL</a></li><li><a href="#sec-7-challenges-with-graphql" data-toc="sec-7-challenges-with-graphql">7. Challenges with GraphQL</a></li><li><a href="#sec-8-real-world-use-case-crm-mobile-app-and-public-api" data-toc="sec-8-real-world-use-case-crm-mobile-app-and-public-api">8. Real-world use case: CRM mobile app and public API</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li><li><a href="#sec-also-covered-as" data-toc="sec-also-covered-as">Also covered as</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

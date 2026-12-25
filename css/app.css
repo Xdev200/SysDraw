@@ -334,3 +334,54 @@ html[data-theme="dark"] .rddiag figcaption{color:var(--on-bright)}
 html[data-theme="dark"] .mbox.guide #learnQ{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='white' stroke-width='2.5'/%3E%3Cpath d='M12.5 12.5L18 18' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E")}
 /* Dark theme toggle: the header gets one more control, so between 1025 and 1320 px tighten the header gaps and paddings to keep one row without overflow. */
 @media (min-width:1025px) and (max-width:1320px){header{gap:5px;padding-left:8px;padding-right:8px}header button{padding-left:8px;padding-right:8px}header .theme-toggle{padding-left:7px;padding-right:7px}#chip{gap:6px;padding-right:8px}}
+/* Reader sidebars: left Phase overview (the part/module and its topics) and right Contents (the article's sections). */
+.rdstage{flex:1;min-height:0;display:grid;grid-template-columns:280px minmax(0,1fr) 250px}
+.rddock{display:none}
+.rdscrim{display:none}
+.rdphase,.rdtoc{overflow-y:auto;min-height:0;background:var(--surface-raised);padding:22px 16px 32px}
+.rdphase{border-right:2px solid var(--rule)}
+.rdtoc{border-left:2px solid var(--rule)}
+.rdphback{display:inline-flex;text-decoration:none;cursor:pointer;align-items:center;background:transparent;border-color:transparent;box-shadow:none;padding:4px 6px;margin:0 0 22px -6px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
+.rdphback:hover{background:var(--accent-tint);color:var(--accent)}
+.rdphback:focus-visible,.rdph-item:focus-visible{outline:3px solid var(--accent);outline-offset:-2px}
+.rdphhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 6px}
+.rdphtitle{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--text-mut)}
+.rdphcount{font-size:12.5px;font-weight:700;color:var(--text-mut);font-variant-numeric:tabular-nums}
+.rdphbar{display:block;width:calc(100% - 12px);height:5px;margin:8px 6px 16px;border:0;border-radius:var(--r-pill);background:var(--rule);overflow:hidden;appearance:none;-webkit-appearance:none}
+.rdphbar::-webkit-progress-bar{background:var(--rule);border-radius:var(--r-pill)}
+.rdphbar::-webkit-progress-value{background:var(--accent);border-radius:var(--r-pill)}
+.rdphbar::-moz-progress-bar{background:var(--accent);border-radius:var(--r-pill)}
+.rdphlist{list-style:none;margin:0;padding:0}
+.rdphlist li{margin:2px 0}
+.rdph-item{display:flex;text-decoration:none;cursor:pointer;align-items:flex-start;gap:12px;width:100%;text-align:left;white-space:normal;background:transparent;border:0;border-left:3px solid transparent;border-radius:var(--r-md);box-shadow:none;padding:9px 10px 9px 12px;font-size:14.5px;font-weight:500;line-height:1.35;color:var(--text-mut)}
+.rdph-item:hover{background:var(--surface-sunk);transform:none}
+.rdph-item:active{transform:none}
+.rdph-item.done{color:var(--text)}
+.rdph-item.on,.rdph-item.on:hover{background:var(--accent-tint);border-left-color:var(--accent);color:var(--accent);font-weight:700}
+.rdph-dot{flex:none;width:11px;height:11px;margin-top:4px;border-radius:50%;border:1.5px dashed var(--text-mut);background:transparent}
+.rdph-item.done .rdph-dot,.rdph-item.on .rdph-dot{border:0;background:var(--accent)}
+.rdtoclab{margin:0 0 14px;font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent)}
+.rdtocrail{border-left:1.5px solid var(--rule);padding-left:0}
+.rdtoclist,.rdtoclist ol{list-style:none;margin:0;padding:0}
+.rdtoclist a{display:block;padding:7px 10px 7px 14px;margin-left:-1.5px;border-left:2px solid transparent;color:var(--text-mut);text-decoration:none;font-size:14.5px;line-height:1.35;border-radius:0 var(--r-sm) var(--r-sm) 0}
+.rdtoclist a:hover{color:var(--text);background:var(--surface-sunk)}
+.rdtoclist a:focus-visible{outline:3px solid var(--accent);outline-offset:-2px}
+.rdtoclist a.on{color:var(--accent);font-weight:700;border-left-color:var(--accent)}
+.rdtoclist ol a{padding-left:30px;font-size:14px}
+.rdtoc.empty .rdtocrail{border-left-color:transparent}
+#readerBody .rdcol [id^="sec-"]{scroll-margin-top:16px}
+/* Narrow screens: the sidebars become drawers opened from a dock under the top bar, so the reading column stays clear. */
+@media (max-width:1099px){
+ .rdstage{display:block;position:relative}
+ .rdstage #readerBody{height:100%}
+ .rddock{display:flex;gap:8px;padding:8px 12px;background:var(--surface);border-bottom:2px solid var(--rule)}
+ .rddockbtn{font-size:12.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:6px 12px;box-shadow:var(--sh-0)}
+ .rddockbtn[aria-expanded="true"]{background:var(--accent-tint)}
+ .rdphase,.rdtoc{position:absolute;top:0;bottom:0;z-index:3;width:min(320px,86vw);transition:transform var(--dur-med);box-shadow:var(--sh-2)}
+ .rdphase{left:0;transform:translateX(-105%);visibility:hidden;border-right:2px solid var(--line)}
+ .rdtoc{right:0;transform:translateX(105%);visibility:hidden;border-left:2px solid var(--line)}
+ .rdstage[data-panel] .rdphase,.rdstage[data-panel] .rdtoc{visibility:visible}
+ .rdstage[data-panel="phase"] .rdphase,.rdstage[data-panel="toc"] .rdtoc{transform:none}
+ .rdscrim{display:none;position:absolute;inset:0;z-index:2;background:var(--scrim);border:0;border-radius:0;box-shadow:none;padding:0}
+ .rdstage[data-panel] .rdscrim{display:block}
+}

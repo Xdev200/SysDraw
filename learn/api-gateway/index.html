@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="API Gateway · Backend system design · SysDraw"><meta name="twitter:description" content="A single front door for all API calls that handles routing, authentication, rate limiting and other shared concerns before requests reach services."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Networking</span><span class="lpcount">0/14</span></div>
+<progress class="lpbar" max="14" value="0" aria-label="0 of 14 topics read"></progress>
+<ol class="lplist"><li data-topic="client-server-model"><a href="/learn/client-server-model/"><i class="lpdot" aria-hidden="true"></i><span>Client-Server Model</span><span class="lsr">, not read yet</span></a></li><li data-topic="http-https"><a href="/learn/http-https/"><i class="lpdot" aria-hidden="true"></i><span>HTTP / HTTPS</span><span class="lsr">, not read yet</span></a></li><li data-topic="dns"><a href="/learn/dns/"><i class="lpdot" aria-hidden="true"></i><span>DNS (Domain Name System)</span><span class="lsr">, not read yet</span></a></li><li data-topic="load-balancer"><a href="/learn/load-balancer/"><i class="lpdot" aria-hidden="true"></i><span>Load Balancer</span><span class="lsr">, not read yet</span></a></li><li data-topic="reverse-proxy"><a href="/learn/reverse-proxy/"><i class="lpdot" aria-hidden="true"></i><span>Reverse Proxy / Proxy</span><span class="lsr">, not read yet</span></a></li><li data-topic="cdn"><a href="/learn/cdn/"><i class="lpdot" aria-hidden="true"></i><span>CDN (Content Delivery Network)</span><span class="lsr">, not read yet</span></a></li><li data-topic="api-gateway" class="on"><a href="/learn/api-gateway/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>API Gateway</span><span class="lsr">, not read yet</span></a></li><li data-topic="rest-vs-graphql"><a href="/learn/rest-vs-graphql/"><i class="lpdot" aria-hidden="true"></i><span>REST vs GraphQL</span><span class="lsr">, not read yet</span></a></li><li data-topic="websockets"><a href="/learn/websockets/"><i class="lpdot" aria-hidden="true"></i><span>WebSockets</span><span class="lsr">, not read yet</span></a></li><li data-topic="long-polling-vs-sse"><a href="/learn/long-polling-vs-sse/"><i class="lpdot" aria-hidden="true"></i><span>Long Polling vs SSE</span><span class="lsr">, not read yet</span></a></li><li data-topic="grpc"><a href="/learn/grpc/"><i class="lpdot" aria-hidden="true"></i><span>gRPC / RPC</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-discovery"><a href="/learn/service-discovery/"><i class="lpdot" aria-hidden="true"></i><span>Service Discovery</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-mesh"><a href="/learn/service-mesh/"><i class="lpdot" aria-hidden="true"></i><span>Service Mesh</span><span class="lsr">, not read yet</span></a></li><li data-topic="authentication-authorization"><a href="/learn/authentication-authorization/"><i class="lpdot" aria-hidden="true"></i><span>Authentication &amp; Authorization</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">API Gateway</li></ol></nav>
 <article>
@@ -20,42 +27,42 @@
 <h1>API Gateway</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>Load Balancer — Spreads requests across servers.</li><li>Reverse Proxy / Proxy — A middleman that handles requests for servers.</li></ul>
-<h2 class=lsh>1. What is an API gateway?</h2>
+<h2 class=lsh id="sec-1-what-is-an-api-gateway">1. What is an API gateway?</h2>
 <p>Simple definition: An API gateway is a single front door for all API calls. It handles routing, authentication, rate limiting and other shared concerns before requests reach the backend services.</p>
 <p><b>Mental model: A hotel front desk</b><br>Imagine a large hotel with many departments: rooms, restaurant, spa and billing.<br>Guests do not wander into each department. They go to the front desk.<br>The front desk checks their booking, answers simple questions, and sends each request to the right department.<br>The departments can be rearranged without guests needing to know.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Guests = Clients, such as web and mobile apps.</li><li>Front desk = API gateway.</li><li>Departments = Backend services.</li><li>Checking the booking = Authentication.</li></ul>
-<h2 class=lsh>2. Why do we need an API gateway?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-an-api-gateway">2. Why do we need an API gateway?</h2>
 <p>Imagine you build a CRM application.<br>As it grows, the CRM is split into several services: a customer service, a deals service, a billing service and a notification service.</p>
 <p>Without a gateway:</p>
 <ul class=lsl><li>Clients must know the address of every service.</li><li>Each service must implement login checks, rate limiting and logging itself.</li><li>A mobile screen that needs customers and deals must call two services separately.</li><li>Changing or splitting a service can break clients.</li></ul>
 <p>An API gateway gives clients one address and one stable API, and handles shared concerns once.</p>
-<h2 class=lsh>3. What does an API gateway do?</h2>
+<h2 class=lsh id="sec-3-what-does-an-api-gateway-do">3. What does an API gateway do?</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Job</th><th scope=col>How it helps</th></tr></thead><tbody><tr><td>Routing</td><td>Sends each request to the right service, for example /customers to the customer service</td></tr><tr><td>Authentication</td><td>Checks tokens or sessions before requests reach services</td></tr><tr><td>Rate limiting</td><td>Limits how many requests a client can send, and returns 429 Too Many Requests when exceeded</td></tr><tr><td>Load balancing</td><td>Spreads requests across instances of a service</td></tr><tr><td>Request aggregation</td><td>Combines data from several services into one response</td></tr><tr><td>Response shaping</td><td>Returns only what a client needs, or changes formats</td></tr><tr><td>Logging and metrics</td><td>Records API traffic in one place</td></tr><tr><td>TLS termination</td><td>Handles HTTPS at the edge</td></tr></tbody></table></div>
 <p>Important: Keep business logic out of the gateway. The gateway should handle shared concerns, and the services should own the business rules.</p>
-<h2 class=lsh>4. How does a request flow through an API gateway?</h2>
+<h2 class=lsh id="sec-4-how-does-a-request-flow-through-an-api-gateway">4. How does a request flow through an API gateway?</h2>
 <ol class=lsl><li>The client sends a request to the gateway, for example GET /customers/42.</li><li>The gateway checks authentication. If the token is missing or invalid, it returns 401.</li><li>The gateway checks rate limits. If the client sent too many requests, it returns 429.</li><li>The gateway routes the request to the customer service.</li><li>The service processes the request and responds.</li><li>The gateway returns the response to the client and records metrics.</li></ol>
 <p>If the screen needs data from several services, the gateway can call them in parallel and combine the results.</p>
-<h2 class=lsh>5. API gateway vs reverse proxy vs load balancer</h2>
+<h2 class=lsh id="sec-5-api-gateway-vs-reverse-proxy-vs-load-balancer">5. API gateway vs reverse proxy vs load balancer</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Load balancer</th><th scope=col>Reverse proxy</th><th scope=col>API gateway</th></tr></thead><tbody><tr><td>Main job</td><td>Spread traffic across servers</td><td>Handle requests for servers</td><td>Manage API traffic for many services</td></tr><tr><td>Understands APIs</td><td>Usually not</td><td>Sometimes</td><td>Yes, routes and policies per API</td></tr><tr><td>Authentication and rate limiting</td><td>Rarely</td><td>Sometimes</td><td>Common</td></tr><tr><td>Best for</td><td>Several instances of one service</td><td>Almost any web app</td><td>Several services exposed to clients</td></tr></tbody></table></div>
 <p>They overlap, and one product can do all three. A single application often needs only a reverse proxy or load balancer. A gateway becomes useful when many services are exposed to external clients.</p>
-<h2 class=lsh>6. Backend for frontend (BFF)</h2>
+<h2 class=lsh id="sec-6-backend-for-frontend-bff">6. Backend for frontend (BFF)</h2>
 <p>Different clients often need different data.<br>A mobile app may need a small summary, while a web dashboard needs many details.</p>
 <p>A backend for frontend (BFF) is a gateway designed for one type of client, such as a mobile BFF and a web BFF.<br>Each BFF shapes responses for its client, so the client makes fewer calls and receives less unused data.</p>
-<h2 class=lsh>7. Risks of an API gateway</h2>
+<h2 class=lsh id="sec-7-risks-of-an-api-gateway">7. Risks of an API gateway</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Risk</th><th scope=col>What to do</th></tr></thead><tbody><tr><td>Single point of failure</td><td>Run several gateway instances behind a load balancer</td></tr><tr><td>Extra latency from the hop</td><td>Keep gateway work light and fast</td></tr><tr><td>Business logic creeps in</td><td>Keep the gateway focused on shared concerns</td></tr><tr><td>Team bottleneck</td><td>Let service teams own their routes through clear configuration</td></tr></tbody></table></div>
-<h2 class=lsh>8. Real-world use case: CRM with several services</h2>
+<h2 class=lsh id="sec-8-real-world-use-case-crm-with-several-services">8. Real-world use case: CRM with several services</h2>
 <p>The CRM has web and mobile clients and four backend services.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Clients know every service address</td><td>One gateway address</td></tr><tr><td>Each service repeats login checks</td><td>Authentication at the gateway</td></tr><tr><td>One client sends too many requests</td><td>Rate limiting at the gateway</td></tr><tr><td>Mobile screen needs customers and deals</td><td>Request aggregation</td></tr><tr><td>Hard to see API traffic</td><td>Logging and metrics at the gateway</td></tr><tr><td>Gateway fails</td><td>Several gateway instances</td></tr></tbody></table></div>
 <p>Note: Even with authentication at the gateway, services should still check permissions for sensitive actions, because internal calls may not pass through the gateway.</p>
-<h2 class=lsh>9. Pros and cons</h2>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>Clients see one simple, stable API while internal services can change.</li><li>Shared concerns are implemented once instead of in every service.</li><li>Aggregation reduces round trips for clients.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>An extra hop adds latency.</li><li>Can become a single point of failure or a team bottleneck.</li><li>Business logic can creep in and couple everything.</li></ul>
-<h2 class=lsh>10. Trade-offs</h2>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
 <p>A gateway simplifies clients and centralises shared concerns, but adds a hop and a critical component.<br>Use a gateway when several services are exposed to external clients. For a single application, a reverse proxy is often enough.</p>
-<h2 class=lsh>11. Practical exercises</h2>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
 <p>Exercise 1: A mobile app must call three CRM services to show one screen. How can an API gateway help?</p>
 <p>Exercise 2: A client sends 1,000 requests in a second, far above its limit. What should the gateway return?</p>
 <p>Exercise 3: Why should the gateway run as several instances?</p>
@@ -64,17 +71,20 @@
 <ul class=lsl><li>Q1. What is an API gateway? Options: A database / A single front door for API calls / A CDN edge server / A message queue. Correct answer: A single front door for API calls.</li><li>Q2. Which status code means too many requests? Options: 401 / 404 / 429 / 503. Correct answer: 429.</li><li>Q3. What is request aggregation? Options: Storing requests in a database / Combining data from several services into one response / Compressing responses / Caching static files. Correct answer: Combining data from several services into one response.</li><li>Q4. What is a BFF? Options: A gateway designed for one type of client / A backup database / A load balancing algorithm / A DNS record. Correct answer: A gateway designed for one type of client.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>It can call the three services, often in parallel, and combine the results into one response.</li><li>429 Too Many Requests.</li><li>So the gateway is not a single point of failure.</li><li>Usually not. A reverse proxy or load balancer is often enough.</li></ol>
-<h2 class=lsh>12. Final revision</h2>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
 <p>API Gateway in one minute</p>
 <ul class=lsl><li>What: A single front door for API calls to many services.</li><li>Jobs: Routing, authentication, rate limiting, load balancing, aggregation, logging, TLS.</li><li>Flow: Check identity, check limits, route, respond.</li><li>BFF: A gateway shaped for one type of client.</li><li>Watch: Single point of failure, extra latency, business logic creeping in.</li><li>Trade-off: Simpler clients and central control, but one more hop and critical component.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>API gateway = The hotel front desk.</li><li>Backend services = The hotel departments.</li></ul>
 <p>The next topic, <a class=lstopic href="/learn/rest-vs-graphql/" data-topic="rest-vs-graphql">REST vs GraphQL</a>, compares two ways to design the APIs that clients call through the gateway.</p></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/api-gateway/story/">Read the story for API Gateway</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/rate-limiting/">Rate Limiting</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/reverse-proxy/">Reverse Proxy / Proxy</a></li><li><a href="/learn/service-mesh/">Service Mesh</a></li><li><a href="/learn/monolith-vs-microservices/">Monolith vs Microservices</a></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/api-gateway/story/">Read the story for API Gateway</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/rate-limiting/">Rate Limiting</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/reverse-proxy/">Reverse Proxy / Proxy</a></li><li><a href="/learn/service-mesh/">Service Mesh</a></li><li><a href="/learn/monolith-vs-microservices/">Monolith vs Microservices</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/cdn/">← CDN (Content Delivery Network)</a><a rel="next" href="/learn/rest-vs-graphql/">REST vs GraphQL →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-an-api-gateway" data-toc="sec-1-what-is-an-api-gateway">1. What is an API gateway?</a></li><li><a href="#sec-2-why-do-we-need-an-api-gateway" data-toc="sec-2-why-do-we-need-an-api-gateway">2. Why do we need an API gateway?</a></li><li><a href="#sec-3-what-does-an-api-gateway-do" data-toc="sec-3-what-does-an-api-gateway-do">3. What does an API gateway do?</a></li><li><a href="#sec-4-how-does-a-request-flow-through-an-api-gateway" data-toc="sec-4-how-does-a-request-flow-through-an-api-gateway">4. How does a request flow through an API gateway?</a></li><li><a href="#sec-5-api-gateway-vs-reverse-proxy-vs-load-balancer" data-toc="sec-5-api-gateway-vs-reverse-proxy-vs-load-balancer">5. API gateway vs reverse proxy vs load balancer</a></li><li><a href="#sec-6-backend-for-frontend-bff" data-toc="sec-6-backend-for-frontend-bff">6. Backend for frontend (BFF)</a></li><li><a href="#sec-7-risks-of-an-api-gateway" data-toc="sec-7-risks-of-an-api-gateway">7. Risks of an API gateway</a></li><li><a href="#sec-8-real-world-use-case-crm-with-several-services" data-toc="sec-8-real-world-use-case-crm-with-several-services">8. Real-world use case: CRM with several services</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

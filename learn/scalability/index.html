@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Scalability · Backend system design · SysDraw"><meta name="twitter:description" content="A system&#39;s ability to handle more users, data or traffic by adding resources, without being redesigned."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Foundations</span><span class="lpcount">0/8</span></div>
+<progress class="lpbar" max="8" value="0" aria-label="0 of 8 topics read"></progress>
+<ol class="lplist"><li data-topic="scalability" class="on"><a href="/learn/scalability/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>Scalability</span><span class="lsr">, not read yet</span></a></li><li data-topic="vertical-vs-horizontal-scaling"><a href="/learn/vertical-vs-horizontal-scaling/"><i class="lpdot" aria-hidden="true"></i><span>Vertical vs Horizontal Scaling</span><span class="lsr">, not read yet</span></a></li><li data-topic="latency"><a href="/learn/latency/"><i class="lpdot" aria-hidden="true"></i><span>Latency</span><span class="lsr">, not read yet</span></a></li><li data-topic="throughput"><a href="/learn/throughput/"><i class="lpdot" aria-hidden="true"></i><span>Throughput</span><span class="lsr">, not read yet</span></a></li><li data-topic="availability"><a href="/learn/availability/"><i class="lpdot" aria-hidden="true"></i><span>Availability</span><span class="lsr">, not read yet</span></a></li><li data-topic="reliability"><a href="/learn/reliability/"><i class="lpdot" aria-hidden="true"></i><span>Reliability</span><span class="lsr">, not read yet</span></a></li><li data-topic="observability"><a href="/learn/observability/"><i class="lpdot" aria-hidden="true"></i><span>Observability (Logs, Metrics, Traces)</span><span class="lsr">, not read yet</span></a></li><li data-topic="distributed-tracing"><a href="/learn/distributed-tracing/"><i class="lpdot" aria-hidden="true"></i><span>Distributed Tracing</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">Scalability</li></ol></nav>
 <article>
@@ -20,7 +27,7 @@
 <h1>Scalability</h1>
 <div class=lesson><p>Three questions to keep in mind:</p>
 <ul class=lsl><li>Scalability — Can my system handle more work?</li><li>Latency — How long does one request take?</li><li>Throughput — How much work can my system complete in a given time?</li></ul>
-<h2 class=lsh>1. What is scalability?</h2>
+<h2 class=lsh id="sec-1-what-is-scalability">1. What is scalability?</h2>
 <p>Simple definition: Scalability is a system&#39;s ability to handle more users, data or traffic by adding resources, without being redesigned.</p>
 <p>In backend engineering, &quot;more work&quot; can mean:</p>
 <ul class=lsl><li>More users.</li><li>More requests or transactions per second.</li><li>More stored data.</li><li>More data read or written per second.</li></ul>
@@ -29,47 +36,47 @@
 <p>Restaurant B has no room to add tables and only one kitchen that cannot grow. It has to turn people away, or close and rebuild. Restaurant B is not scalable.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Customer = User or API request.</li><li>Tables and cooks = Servers, database capacity and other resources.</li><li>Adding tables or a branch = Adding resources to handle more load.</li></ul>
-<h2 class=lsh>2. Why do we need scalability?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-scalability">2. Why do we need scalability?</h2>
 <p>Imagine you build a CRM application.<br>Initially: 100 users. 50 API requests per second. Everything works fine.<br>After six months: 10,000 users. 2,000 API requests per second.</p>
 <p>If the system was not designed to grow, possible problems:</p>
 <ul class=lsl><li>Response times increase.</li><li>Requests start accumulating.</li><li>Requests time out.</li><li>Server or database resources become exhausted.</li><li>Fixing it means a rewrite while customers are waiting.</li></ul>
 <p>Scalability helps us design a system that can grow with its users instead of breaking under them.</p>
-<h2 class=lsh>3. Scalability vs performance</h2>
+<h2 class=lsh id="sec-3-scalability-vs-performance">3. Scalability vs performance</h2>
 <p>These two are often confused.</p>
 <ul class=lsl><li>Performance: How fast does the system handle the current load?</li><li>Scalability: How well does the system keep its performance when the load grows?</li></ul>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>System</th><th scope=col>Latency at 50 RPS</th><th scope=col>Latency at 500 RPS</th></tr></thead><tbody><tr><td>A</td><td>100 ms</td><td>120 ms</td></tr><tr><td>B</td><td>100 ms</td><td>2,000 ms</td></tr></tbody></table></div>
 <p>Both systems perform well at 50 requests per second.<br>At 500 requests per second, System A stays fast, but System B becomes 20 times slower.<br>System A scales better, even though both had the same performance at low load.</p>
 <p>Remember: A fast system is not always a scalable system.</p>
-<h2 class=lsh>4. Two ways to scale</h2>
+<h2 class=lsh id="sec-4-two-ways-to-scale">4. Two ways to scale</h2>
 <p><b>A. Vertical scaling (scaling up)</b> — Make one machine bigger: more CPU, memory or disk.<br>Example: Your database server has 4 CPU cores and 16 GB memory. You upgrade it to 16 CPU cores and 64 GB memory.</p>
 <p><b>B. Horizontal scaling (scaling out)</b> — Add more machines that share the work.<br>Example: Your CRM runs on 1 application server. You add 2 more servers and put a load balancer in front of them.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Vertical scaling</th><th scope=col>Horizontal scaling</th></tr></thead><tbody><tr><td>How</td><td>Bigger machine</td><td>More machines</td></tr><tr><td>Code changes</td><td>Usually none</td><td>Often needed (stateless servers, load balancing)</td></tr><tr><td>Limit</td><td>Largest machine available</td><td>Many machines, but shared resources can limit it</td></tr><tr><td>Failure</td><td>One machine is a single point of failure</td><td>Other machines can keep serving</td></tr></tbody></table></div>
 <p>The next topic, <a class=lstopic href="/learn/vertical-vs-horizontal-scaling/" data-topic="vertical-vs-horizontal-scaling">Vertical vs Horizontal Scaling</a>, compares these two in detail.</p>
-<h2 class=lsh>5. What limits scalability?</h2>
+<h2 class=lsh id="sec-5-what-limits-scalability">5. What limits scalability?</h2>
 <p>Adding resources helps only if the part that is overloaded gets more capacity. The component that runs out first is the bottleneck.</p>
 <p><b>A. Database</b> — Every CRM request reads or writes the same database. You add application servers, but the database still handles every query alone.<br>Solutions: Caching. Query optimisation and indexing. Read replicas. Sharding when needed.</p>
 <p><b>B. State stored on one server</b> — A server keeps user sessions in its own memory. The next request from that user must go to the same server, so requests cannot be spread freely.<br>Solution: Keep servers stateless. Store sessions in a shared store, so any server can handle any request.</p>
 <p><b>C. Tightly coupled components</b> — One part cannot be changed or scaled without changing the others.<br>Solution: Keep components loosely coupled, so one part can grow without changing the others.</p>
 <p><b>D. Network</b> — Large responses can use up network bandwidth before CPU runs out.<br>Solutions: Reduce response size. Enable compression. Use pagination.</p>
 <p>Important: Measure first. Find out which resource is saturated (CPU, database, network or memory) before adding capacity.</p>
-<h2 class=lsh>6. How do we know if a system is scalable?</h2>
+<h2 class=lsh id="sec-6-how-do-we-know-if-a-system-is-scalable">6. How do we know if a system is scalable?</h2>
 <p>Run a load test: send increasing amounts of traffic and record latency, throughput and error rate.</p>
 <p><b>Example: Load test of the CRM</b></p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Incoming requests/sec</th><th scope=col>P95 latency</th><th scope=col>Error rate</th></tr></thead><tbody><tr><td>100</td><td>120 ms</td><td>0%</td></tr><tr><td>200</td><td>130 ms</td><td>0%</td></tr><tr><td>400</td><td>160 ms</td><td>0%</td></tr><tr><td>800</td><td>1,800 ms</td><td>4%</td></tr></tbody></table></div>
 <p>What do you notice?<br>Up to 400 requests per second, latency stays low and there are no errors.<br>At 800 requests per second, latency jumps and errors appear.<br>The system handles 400 RPS well, but it does not scale to 800 RPS in its current form. The next step is to find the bottleneck at 800 RPS.</p>
-<h2 class=lsh>7. Real-world use case: CRM growth</h2>
+<h2 class=lsh id="sec-7-real-world-use-case-crm-growth">7. Real-world use case: CRM growth</h2>
 <p>Your CRM grows from 50 to 2,000 requests per second.<br>The application servers can be copied, but every request reads the same database, and the database is the part that runs out first.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Application servers overloaded</td><td>More servers behind a load balancer</td></tr><tr><td>Repeated database reads</td><td>Caching</td></tr><tr><td>Database read load</td><td>Read replicas</td></tr><tr><td>Database too large for one machine</td><td>Sharding</td></tr><tr><td>Sudden traffic spikes</td><td>Auto-scaling</td></tr></tbody></table></div>
 <p>Adding application servers alone will not fix a database bottleneck. Scale the part that is actually the bottleneck.</p>
-<h2 class=lsh>8. Pros and cons</h2>
+<h2 class=lsh id="sec-8-pros-and-cons">8. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>Handles growth and traffic spikes without a rewrite.</li><li>Often improves availability, because more machines means fewer single points of failure.</li><li>With cloud auto-scaling, cost can follow actual usage.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>Distributed designs add complexity: more moving parts and harder debugging.</li><li>Some problems get harder at scale, such as strong consistency and joins across shards.</li><li>Building for scale you never reach wastes time and money.</li></ul>
-<h2 class=lsh>9. Trade-offs</h2>
+<h2 class=lsh id="sec-9-trade-offs">9. Trade-offs</h2>
 <p>More capacity usually means more machines, more coordination and more cost.</p>
 <p>Design for the scale you expect in the next 1–2 years, not for traffic you may never get. Keep servers stateless and components loosely coupled, so you can scale out later when you need to.</p>
-<h2 class=lsh>10. Practical exercises</h2>
+<h2 class=lsh id="sec-10-practical-exercises">10. Practical exercises</h2>
 <p>Exercise 1: Your app handles 100 requests per second on one server. Traffic grows 10×. What do you measure before adding servers?</p>
 <p>Exercise 2: System A has 80 ms latency at 100 RPS and 90 ms at 1,000 RPS. System B has 80 ms at 100 RPS and 1,500 ms at 1,000 RPS. Which system scales better, and why?</p>
 <p>Exercise 3: You add 3 application servers to your CRM, but response times stay high. Every request reads the same database. What is the likely bottleneck?</p>
@@ -78,16 +85,19 @@
 <ul class=lsl><li>Q1. Which statement describes scalability? Options: The system responds quickly today / The system keeps working well as load grows / The system never fails / The system uses less memory. Correct answer: The system keeps working well as load grows.</li><li>Q2. Upgrading one server from 4 to 16 CPU cores is which type of scaling? Options: Horizontal / Vertical / Sharding / Caching. Correct answer: Vertical scaling.</li><li>Q3. Adding more servers behind a load balancer is which type of scaling? Options: Horizontal / Vertical / Compression / Indexing. Correct answer: Horizontal scaling.</li><li>Q4. You add application servers, but the database is overloaded. What should you do? Options: Add more application servers / Scale the database with caching, read replicas or sharding / Increase response size / Store sessions in server memory. Correct answer: Scale the database with caching, read replicas or sharding.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>Which resource is saturated (CPU, database, network or memory), and the current latency and error rate.</li><li>System A. Its latency barely changes when load grows 10×, while System B becomes much slower.</li><li>The database.</li><li>Any server can handle any request, so requests can be spread across servers without losing session data.</li></ol>
-<h2 class=lsh>11. Final revision</h2>
+<h2 class=lsh id="sec-11-final-revision">11. Final revision</h2>
 <p>Scalability in one minute</p>
 <ul class=lsl><li>What: Ability to handle more users, data or traffic by adding resources, without a redesign.</li><li>Why: Grow with users instead of rewriting under load.</li><li>How: Vertical scaling (bigger machine) or horizontal scaling (more machines).</li><li>Check: Increase load and watch latency, throughput and error rate.</li><li>Bottleneck: The component that runs out first. Scale that part.</li><li>Trade-off: More capacity usually means more machines, complexity and cost.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>Scalability = Can the restaurant expand?</li><li>Latency = How long does one customer wait?</li><li>Throughput = How many customers can the restaurant serve per hour?</li></ul></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/scalability/story/">Read the story for Scalability</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/auto-scaling/">Auto-scaling</a></li><li><a href="/learn/sharding/">Sharding / Partitioning</a></li><li><a href="/learn/vertical-vs-horizontal-scaling/">Vertical vs Horizontal Scaling</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/caching/">Caching</a></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/scalability/story/">Read the story for Scalability</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/auto-scaling/">Auto-scaling</a></li><li><a href="/learn/sharding/">Sharding / Partitioning</a></li><li><a href="/learn/vertical-vs-horizontal-scaling/">Vertical vs Horizontal Scaling</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/caching/">Caching</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="next" href="/learn/vertical-vs-horizontal-scaling/">Vertical vs Horizontal Scaling →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-scalability" data-toc="sec-1-what-is-scalability">1. What is scalability?</a></li><li><a href="#sec-2-why-do-we-need-scalability" data-toc="sec-2-why-do-we-need-scalability">2. Why do we need scalability?</a></li><li><a href="#sec-3-scalability-vs-performance" data-toc="sec-3-scalability-vs-performance">3. Scalability vs performance</a></li><li><a href="#sec-4-two-ways-to-scale" data-toc="sec-4-two-ways-to-scale">4. Two ways to scale</a></li><li><a href="#sec-5-what-limits-scalability" data-toc="sec-5-what-limits-scalability">5. What limits scalability?</a></li><li><a href="#sec-6-how-do-we-know-if-a-system-is-scalable" data-toc="sec-6-how-do-we-know-if-a-system-is-scalable">6. How do we know if a system is scalable?</a></li><li><a href="#sec-7-real-world-use-case-crm-growth" data-toc="sec-7-real-world-use-case-crm-growth">7. Real-world use case: CRM growth</a></li><li><a href="#sec-8-pros-and-cons" data-toc="sec-8-pros-and-cons">8. Pros and cons</a></li><li><a href="#sec-9-trade-offs" data-toc="sec-9-trade-offs">9. Trade-offs</a></li><li><a href="#sec-10-practical-exercises" data-toc="sec-10-practical-exercises">10. Practical exercises</a></li><li><a href="#sec-11-final-revision" data-toc="sec-11-final-revision">11. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

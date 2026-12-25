@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Latency · Backend system design · SysDraw"><meta name="twitter:description" content="The time it takes for a single request to travel through the system and get a response."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Foundations</span><span class="lpcount">0/8</span></div>
+<progress class="lpbar" max="8" value="0" aria-label="0 of 8 topics read"></progress>
+<ol class="lplist"><li data-topic="scalability"><a href="/learn/scalability/"><i class="lpdot" aria-hidden="true"></i><span>Scalability</span><span class="lsr">, not read yet</span></a></li><li data-topic="vertical-vs-horizontal-scaling"><a href="/learn/vertical-vs-horizontal-scaling/"><i class="lpdot" aria-hidden="true"></i><span>Vertical vs Horizontal Scaling</span><span class="lsr">, not read yet</span></a></li><li data-topic="latency" class="on"><a href="/learn/latency/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>Latency</span><span class="lsr">, not read yet</span></a></li><li data-topic="throughput"><a href="/learn/throughput/"><i class="lpdot" aria-hidden="true"></i><span>Throughput</span><span class="lsr">, not read yet</span></a></li><li data-topic="availability"><a href="/learn/availability/"><i class="lpdot" aria-hidden="true"></i><span>Availability</span><span class="lsr">, not read yet</span></a></li><li data-topic="reliability"><a href="/learn/reliability/"><i class="lpdot" aria-hidden="true"></i><span>Reliability</span><span class="lsr">, not read yet</span></a></li><li data-topic="observability"><a href="/learn/observability/"><i class="lpdot" aria-hidden="true"></i><span>Observability (Logs, Metrics, Traces)</span><span class="lsr">, not read yet</span></a></li><li data-topic="distributed-tracing"><a href="/learn/distributed-tracing/"><i class="lpdot" aria-hidden="true"></i><span>Distributed Tracing</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">Latency</li></ol></nav>
 <article>
@@ -20,28 +27,28 @@
 <h1>Latency</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>Scalability — Can my system handle more work?</li></ul>
-<h2 class=lsh>1. What is latency?</h2>
+<h2 class=lsh id="sec-1-what-is-latency">1. What is latency?</h2>
 <p>Simple definition: Latency is the time it takes for a single request to travel through the system and get a response. It is measured in milliseconds (ms) or seconds.</p>
 <p><b>Mental model: How long does one customer wait?</b><br>Imagine you order food at a restaurant.<br>You place the order at 7:00 and receive your food at 7:05.<br>You waited 5 minutes. That waiting time is the latency.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Customer places an order = Client sends a request.</li><li>Food arrives = Client receives the response.</li><li>Waiting time = Latency.</li></ul>
-<h2 class=lsh>2. Why do we need latency?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-latency">2. Why do we need latency?</h2>
 <p>Imagine you build a CRM application.<br>The CRM handles the traffic, but opening a customer record takes 4 seconds.<br>Sales staff wait on every click, and some give up and reload the page.</p>
 <p>A system can handle plenty of traffic overall and still feel slow to each user.<br>Latency tells us how the system feels for one request.</p>
-<h2 class=lsh>3. Where does latency come from?</h2>
+<h2 class=lsh id="sec-3-where-does-latency-come-from">3. Where does latency come from?</h2>
 <p>A request spends time in several places:</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Part</th><th scope=col>Example</th></tr></thead><tbody><tr><td>Network</td><td>Time for the request to reach the server and the response to come back</td></tr><tr><td>Application</td><td>Time to run the application logic</td></tr><tr><td>Database</td><td>Time to run queries</td></tr><tr><td>Waiting in line</td><td>Time spent waiting for a free server, connection or thread</td></tr><tr><td>External services</td><td>Time spent calling another service</td></tr></tbody></table></div>
 <p>The total latency is the sum of these parts. To reduce latency, find which part takes the most time.</p>
-<h2 class=lsh>4. Why averages are not enough</h2>
+<h2 class=lsh id="sec-4-why-averages-are-not-enough">4. Why averages are not enough</h2>
 <p>Suppose most requests take about 100 ms, but a few take several seconds.<br>The average can still look good, because the slow requests are hidden by the many fast ones.<br>The users who hit the slow requests still have a bad experience.</p>
 <p>That is why latency is reported as percentiles:</p>
 <ul class=lsl><li>P50 (median): How fast is the typical request?</li><li>P95: How fast are almost all requests?</li><li>P99: How fast are nearly all requests, including most of the slow tail?</li></ul>
-<h2 class=lsh>5. Mental model: 100 customers waiting at a restaurant</h2>
+<h2 class=lsh id="sec-5-mental-model-100-customers-waiting-at-a-restaurant">5. Mental model: 100 customers waiting at a restaurant</h2>
 <p>Imagine 100 customers visit a restaurant.<br>Each customer takes a different amount of time to receive their food.<br>Some receive it in 2 minutes, others in 5 minutes, and a few wait 20 minutes.<br>You record the waiting time of all 100 customers and arrange the times from smallest to largest.</p>
 <p>Now you ask:</p>
 <ul class=lsl><li>P50: Within what time did 50% of customers receive their food?</li><li>P95: Within what time did 95% receive their food?</li><li>P99: Within what time did 99% receive their food?</li></ul>
 <p>That&#39;s exactly how API latency percentiles work.</p>
-<h2 class=lsh>6. Let&#39;s calculate using 20 API requests</h2>
+<h2 class=lsh id="sec-6-let-s-calculate-using-20-api-requests">6. Let&#39;s calculate using 20 API requests</h2>
 <p>Suppose your API receives 20 requests, and these are their response times.</p>
 <p><b>Original response times (milliseconds):</b><br>120, 50, 200, 80, 150, 300, 90, 110, 400, 70, 180, 250, 100, 600, 130, 350, 160, 500, 220, 900</p>
 <p>First, arrange them in ascending order.</p>
@@ -51,29 +58,29 @@
 <p><b>Calculate P95</b><br>P95 means 95th percentile.<br>Using the nearest-rank method: Position = ⌈0.95 × N⌉<br>Where N = total observations = 20, and ⌈⌉ means round up to the next integer.<br>Position = ⌈0.95 × 20⌉ = ⌈19⌉ = 19<br>Position 19 has a latency of 600 ms.<br><b>P95 = 600 ms</b><br>Interpretation: 95% of requests completed within 600 ms. Only approximately 5% took longer.</p>
 <p><b>Calculate P99</b><br>Position = ⌈0.99 × 20⌉ = ⌈19.8⌉ = 20<br>Position 20 has a latency of 900 ms.<br><b>P99 = 900 ms</b><br>Interpretation: 99% of requests completed within 900 ms.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Percentile</th><th scope=col>Latency</th></tr></thead><tbody><tr><td>P50</td><td>170 ms</td></tr><tr><td>P95</td><td>600 ms</td></tr><tr><td>P99</td><td>900 ms</td></tr></tbody></table></div>
-<h2 class=lsh>7. Important: There is more than one percentile calculation method</h2>
+<h2 class=lsh id="sec-7-important-there-is-more-than-one-percentile-calculation-me">7. Important: There is more than one percentile calculation method</h2>
 <p>Different monitoring tools may report slightly different percentile values.<br>Two common approaches are:</p>
 <p><b>Method A: Nearest rank</b> — Rank = ⌈P × N⌉. This is the method we used above.</p>
 <p><b>Method B: Interpolation</b> — A common convention uses Position = 1 + (N − 1) × P.<br>If the calculated position is between two observations, interpolate between them.<br>For example, P95: 1 + 19 × 0.95 = 19.05. The 19th value is 600 and the 20th is 900.<br>P95 = 600 + (0.05 × 300) = 615 ms</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Percentile</th><th scope=col>Nearest rank</th><th scope=col>Interpolation</th></tr></thead><tbody><tr><td>P50</td><td>170 ms</td><td>170 ms</td></tr><tr><td>P95</td><td>600 ms</td><td>615 ms</td></tr><tr><td>P99</td><td>900 ms</td><td>843 ms</td></tr></tbody></table></div>
 <p>Both are valid under their respective conventions. Always understand which method your monitoring tool uses.</p>
-<h2 class=lsh>8. Example: A long tail</h2>
+<h2 class=lsh id="sec-8-example-a-long-tail">8. Example: A long tail</h2>
 <p>You have 10 API requests with these latency values (in seconds):<br>0.3, 0.4, 0.5, 0.5, 0.6, 0.7, 0.9, 2, 6, 9</p>
 <p>The data is already sorted.</p>
 <ul class=lsl><li>P50 = (x5 + x6) / 2 = (0.6 + 0.7) / 2 = <b>0.65 seconds</b></li><li>P95: Position = ⌈0.95 × 10⌉ = ⌈9.5⌉ = 10, so <b>9 seconds</b></li><li>P99: Position = ⌈0.99 × 10⌉ = ⌈9.9⌉ = 10, so <b>9 seconds</b></li></ul>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Metric</th><th scope=col>Latency</th></tr></thead><tbody><tr><td>P50</td><td>0.65 sec</td></tr><tr><td>P95</td><td>9 sec</td></tr><tr><td>P99</td><td>9 sec</td></tr></tbody></table></div>
 <p>What do you notice?<br>The last two requests (6 and 9 seconds) are extremely slow compared with the first eight.<br>This is a classic example of a long-tail latency problem.<br>The API looks reasonably fast for most requests, but a few slow requests significantly affect the higher percentiles.</p>
 <p>Important: With only 10 observations, P95 and P99 are not very informative. Both land on the maximum value using nearest rank. In production, calculate percentiles across hundreds, thousands or more requests.</p>
-<h2 class=lsh>9. How to reduce latency</h2>
+<h2 class=lsh id="sec-9-how-to-reduce-latency">9. How to reduce latency</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Cause</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Repeated database reads</td><td>Cache data that is read often</td></tr><tr><td>Users far from the server</td><td>Put content closer to users with a CDN</td></tr><tr><td>Slow database queries</td><td>Optimise queries and add indexes</td></tr><tr><td>Heavy work in the request path</td><td>Move heavy work to the background</td></tr><tr><td>Large responses</td><td>Reduce response size, enable compression, use pagination</td></tr></tbody></table></div>
-<h2 class=lsh>10. Pros and cons</h2>
+<h2 class=lsh id="sec-10-pros-and-cons">10. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>Low latency directly improves user satisfaction, engagement and revenue.</li><li>Tracking percentiles exposes problems that averages hide.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>Cutting latency often costs money: more regions, more memory, more caching.</li><li>Caches and replicas used to lower latency can serve slightly stale data.</li><li>Physics sets a floor, because data takes time to travel between continents.</li></ul>
-<h2 class=lsh>11. Trade-offs</h2>
+<h2 class=lsh id="sec-11-trade-offs">11. Trade-offs</h2>
 <p>Lower latency usually costs more infrastructure.<br>Treat latency as a key metric for anything user-facing. Set a target per endpoint, for example P99 under 200 ms, and design caching and data placement around it.</p>
-<h2 class=lsh>12. Practical exercises</h2>
+<h2 class=lsh id="sec-12-practical-exercises">12. Practical exercises</h2>
 <p>Exercise 1: Your API&#39;s P95 latency is 800 ms. What does this mean?</p>
 <p>Exercise 2: Sorted response times in ms: 100, 120, 150, 200, 900. Using nearest rank, what is P95?</p>
 <p>Exercise 3: An API has an average latency of 120 ms, but its P99 is 3,000 ms. What does this tell you?</p>
@@ -82,16 +89,19 @@
 <ul class=lsl><li>Q1. Your API receives 100 requests. Its P95 latency is 800 ms. What does this mean? Options: Every request takes 800 ms / 95% of requests complete within 800 ms / The average response time is 800 ms / The API handles 95 requests per second. Correct answer: 95% of requests complete within 800 ms.</li><li>Q2. Which percentile shows the typical request? Options: P50 / P95 / P99 / Average of the slowest 1%. Correct answer: P50.</li><li>Q3. Sorted response times in ms: 100, 120, 150, 200, 900. Nearest-rank P95? Options: 150 ms / 200 ms / 900 ms / 294 ms. Correct answer: 900 ms. Position = ⌈0.95 × 5⌉ = 5.</li><li>Q4. Why monitor P95 and P99 instead of only the average? Options: They are easier to calculate / A few slow requests can hide behind a good average / They measure throughput / They measure uptime. Correct answer: A few slow requests can hide behind a good average.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>95% of requests complete within 800 ms.</li><li>Position = ⌈0.95 × 5⌉ = 5, so P95 = 900 ms.</li><li>Most requests are fast, but a small share of requests is very slow: a long tail.</li><li>Check whether the query uses an index, and whether the result could be cached.</li></ol>
-<h2 class=lsh>13. Final revision</h2>
+<h2 class=lsh id="sec-13-final-revision">13. Final revision</h2>
 <p>Latency in one minute</p>
 <ul class=lsl><li>What: Time for one request to get a response.</li><li>Why: It is how fast the system feels to each user.</li><li>Measure: Use percentiles (P50, P95, P99), not only the average.</li><li>Tail: A few slow requests raise P95 and P99.</li><li>Reduce: Caching, CDN, query optimisation, background work, smaller responses.</li><li>Trade-off: Lower latency usually costs more infrastructure.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>Scalability = Can the restaurant expand?</li><li>Latency = How long does one customer wait?</li><li>Throughput = How many customers can the restaurant serve per hour?</li></ul></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/latency/story/">Read the story for Latency</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/caching/">Caching</a></li><li><a href="/learn/availability/">Availability</a></li><li><a href="/learn/cdn/">CDN (Content Delivery Network)</a></li><li><a href="/learn/observability/">Observability (Logs, Metrics, Traces)</a></li><li><a href="/learn/throughput/">Throughput</a></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/latency/story/">Read the story for Latency</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/caching/">Caching</a></li><li><a href="/learn/availability/">Availability</a></li><li><a href="/learn/cdn/">CDN (Content Delivery Network)</a></li><li><a href="/learn/observability/">Observability (Logs, Metrics, Traces)</a></li><li><a href="/learn/throughput/">Throughput</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/vertical-vs-horizontal-scaling/">← Vertical vs Horizontal Scaling</a><a rel="next" href="/learn/throughput/">Throughput →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-latency" data-toc="sec-1-what-is-latency">1. What is latency?</a></li><li><a href="#sec-2-why-do-we-need-latency" data-toc="sec-2-why-do-we-need-latency">2. Why do we need latency?</a></li><li><a href="#sec-3-where-does-latency-come-from" data-toc="sec-3-where-does-latency-come-from">3. Where does latency come from?</a></li><li><a href="#sec-4-why-averages-are-not-enough" data-toc="sec-4-why-averages-are-not-enough">4. Why averages are not enough</a></li><li><a href="#sec-5-mental-model-100-customers-waiting-at-a-restaurant" data-toc="sec-5-mental-model-100-customers-waiting-at-a-restaurant">5. Mental model: 100 customers waiting at a restaurant</a></li><li><a href="#sec-6-let-s-calculate-using-20-api-requests" data-toc="sec-6-let-s-calculate-using-20-api-requests">6. Let&#39;s calculate using 20 API requests</a></li><li><a href="#sec-7-important-there-is-more-than-one-percentile-calculation-me" data-toc="sec-7-important-there-is-more-than-one-percentile-calculation-me">7. Important: There is more than one percentile calculation method</a></li><li><a href="#sec-8-example-a-long-tail" data-toc="sec-8-example-a-long-tail">8. Example: A long tail</a></li><li><a href="#sec-9-how-to-reduce-latency" data-toc="sec-9-how-to-reduce-latency">9. How to reduce latency</a></li><li><a href="#sec-10-pros-and-cons" data-toc="sec-10-pros-and-cons">10. Pros and cons</a></li><li><a href="#sec-11-trade-offs" data-toc="sec-11-trade-offs">11. Trade-offs</a></li><li><a href="#sec-12-practical-exercises" data-toc="sec-12-practical-exercises">12. Practical exercises</a></li><li><a href="#sec-13-final-revision" data-toc="sec-13-final-revision">13. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

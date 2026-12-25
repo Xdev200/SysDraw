@@ -22,7 +22,7 @@ const Reader={open:false,id:null,mode:'standard',
     let r=$('#reader');if(!r){r=document.createElement('div');r.id='reader';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');r.tabIndex=-1;document.body.append(r)}
     r.innerHTML=this.html(c);r.classList.add('on');r.setAttribute('aria-label',c.title);document.body.classList.add('reading');
     if(this.mode==='story'&&Stories.get(id)&&typeof touchStreak=='function')touchStreak('story');// W4-5: only a story read in Story mode counts (a Standard open does not; switching to Story re-runs show and counts then)
-    const b=$('#readerBody');b.scrollTop=0;b.onscroll=()=>this.progress();this.progress();r.focus({preventScroll:true});return true},
+    const b=$('#readerBody');b.scrollTop=0;b.onscroll=()=>{this.progress();this.spy()};this.progress();this.buildToc();r.focus({preventScroll:true});return true},
   close(){const r=$('#reader'),was=this.open;this.fromScenario=false;if(r)r.classList.remove('on');this.open=false;document.body.classList.remove('reading');if(was&&typeof setInert=='function'){if(!$('#modal').classList.contains('on'))setInert(false);const o=this.opener;this.opener=null;if(typeof restoreFocus=='function')restoreFocus(o)}},
   setMode(m){if(m!=='story'&&m!=='standard')return;STORE.set('readMode',m);this.show(this.id,m)},
   go(id){if(Concepts.get(id)){if(typeof inspectC!=='undefined'){inspectC=id;if(typeof renderSide==='function'&&tab==='inspect')renderSide()}this.show(id)}},
@@ -32,10 +32,52 @@ const Reader={open:false,id:null,mode:'standard',
     box.querySelectorAll('.rdopt').forEach((b,j)=>{b.disabled=true;b.classList.toggle('right',j===s.check.answer);b.classList.toggle('wrong',j===i&&i!==s.check.answer)});
     const wn=s.check.whyNot||[],L=k=>String.fromCharCode(65+k);
     const w=$('#rdWhy');w.hidden=false;w.innerHTML=`<b>${i===s.check.answer?ui('checkcircle')+'Sahi jawab!':ui('xcircle')+'Nahi, sahi jawab '+L(s.check.answer)+' hai.'}</b> ${esc(s.check.why)}${wn.some(Boolean)?`<span class=rdwhynot>${wn.map((t,k)=>t?`<span><b>${L(k)} kyun nahi:</b> ${esc(t)}</span>`:'').join('')}</span>`:''}`},
-  reveal(){const f=$('#rdFix'),b=$('#rdReveal');if(!f||!f.hidden)return;f.hidden=false;if(b){b.disabled=true;b.textContent='Fix neeche hai ↓'}f.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},
-  key(e){if(e.key==='Escape'){e.preventDefault();this.close();return}
+  reveal(){const f=$('#rdFix'),b=$('#rdReveal');if(!f||!f.hidden)return;f.hidden=false;this.buildToc();if(b){b.disabled=true;b.textContent='Fix neeche hai ↓'}f.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},
+  key(e){if(e.key==='Escape'){e.preventDefault();const st=$('#rdStage');if(st&&st.dataset.panel){this.panel('');return}this.close();return}
     if(e.target&&['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const g=groupOf(this.id);if(!g)return;const i=g.ids.indexOf(this.id),j=i+(e.key==='ArrowRight'?1:-1);if(j>=0&&j<g.ids.length){e.preventDefault();this.go(g.ids[j])}}},
+// ← Phase overview: close the reader and show this topic's part/module in the study guide.
+  // Sidebar topic click: open that topic in the mode the learner is reading in.
+  pick(id){if(Concepts.get(id)){if(typeof inspectC!=='undefined'){inspectC=id;if(typeof renderSide==='function'&&tab==='inspect')renderSide()}this.show(id,this.mode)}},
+  phase(){const id=this.id;this.close();backToGuide(id)},
+  // Left sidebar: the current part/module, its read count and progress bar, and its topics in order.
+  // A topic counts as read once it has been opened (the study guide's "read" marks, STORE 'viewed').
+  phaseHTML(c){const g=groupOf(c.id);
+    const back='<a class=rdphback href="#" data-act="readerPhase">← Phase overview</a>';
+    if(!g)return '<aside class=rdphase id=rdPhase aria-label="Phase overview">'+back+'</aside>';
+    const done=g.ids.filter(id=>Viewed.has(id)).length,n=g.ids.length;
+    const items=g.ids.map(id=>{const t=Concepts.get(id),on=id===c.id,seen=Viewed.has(id);
+      return '<li><a class="rdph-item'+(on?' on':'')+(seen?' done':'')+'" data-act="readerPick" data-id="'+esc(id)+'"'+' href="#"'+(on?' aria-current="page"':'')+'><i class=rdph-dot aria-hidden="true"></i><span>'+esc(t.title)+'</span><span class=sr>'+(seen?', read':', not read yet')+'</span></a></li>'}).join('');
+    return '<aside class=rdphase id=rdPhase aria-label="Phase overview">'+back+
+      '<div class=rdphhead><span class=rdphtitle><span class=sr>'+esc(g.badge)+' · </span>'+esc(g.title)+'</span><span class=rdphcount>'+done+'/'+n+'</span></div>'+
+      '<progress class=rdphbar max="'+n+'" value="'+done+'" aria-label="'+done+' of '+n+' topics read"></progress>'+
+      '<ol class=rdphlist>'+items+'</ol></aside>'},
+  tocShell(){return '<nav class=rdtoc id=rdToc aria-label="Contents"><p class=rdtoclab id=rdTocLab>Contents</p><div class=rdtocrail><ol class=rdtoclist id=rdTocList aria-labelledby=rdTocLab></ol></div></nav>'},
+  // Right sidebar: rebuilt from the headings of the current article (topic switch, Standard/Story switch, story reveal).
+  toc:[],
+  buildToc(){const art=document.querySelector('#readerBody .rdcol'),list=$('#rdTocList'),nav=$('#rdToc');if(!art||!list)return;
+    const secs=ReaderNav.assignIds(ReaderNav.sections(art),document);
+    this.toc=secs.map(x=>({id:x.el.id,el:x.el}));
+    list.innerHTML=ReaderNav.tocHTML(ReaderNav.tree(secs),esc,'readerToc');
+    nav.classList.toggle('empty',!secs.length);this.spy();
+    const act=$('#rdPhase .rdph-item.on');if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest'})},
+  spy(){const b=$('#readerBody'),list=$('#rdTocList');if(!b||!list||!this.toc.length)return;
+    const base=b.getBoundingClientRect().top,tops=this.toc.map(t=>t.el.getBoundingClientRect().top-base);
+    const atBottom=b.scrollTop+b.clientHeight>=b.scrollHeight-4&&b.scrollHeight>b.clientHeight;
+    const i=ReaderNav.activeIndex(tops,Math.min(96,b.clientHeight*0.25),atBottom),id=this.toc[i]&&this.toc[i].id;
+    list.querySelectorAll('a[data-toc]').forEach(a=>{const on=a.dataset.toc===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})},
+  // Contents click: scroll the reading column so the section sits near the top.
+  jump(id){const b=$('#readerBody'),el=document.getElementById(id);if(!b||!el||!b.contains(el))return;
+    const top=b.scrollTop+el.getBoundingClientRect().top-b.getBoundingClientRect().top-16;
+    b.scrollTo({top:Math.max(0,top),behavior:ReaderNav.reduceMotion()?'auto':'smooth'});
+    const list=$('#rdTocList');if(list)list.querySelectorAll('a[data-toc]').forEach(a=>{const on=a.dataset.toc===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+    this.panel('')},
+  // Narrow screens: the sidebars are drawers opened from the dock under the top bar.
+  panel(which){const st=$('#rdStage');if(!st)return;const open=which&&st.dataset.panel!==which?which:'';
+    if(open)st.dataset.panel=open;else delete st.dataset.panel;
+    document.querySelectorAll('.rddockbtn').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.panel===open)));
+    if(open){const f=$('#'+(open==='phase'?'rdPhase':'rdToc')+' button, #'+(open==='phase'?'rdPhase':'rdToc')+' a');if(f)f.focus({preventScroll:true})}
+    else if(which===''){const d=document.querySelector('.rddockbtn[aria-expanded=false]');}},
   html(c){const g=groupOf(c.id),i=g?g.ids.indexOf(c.id):-1,prev=i>0?Concepts.get(g.ids[i-1]):null,next=g&&i<g.ids.length-1?Concepts.get(g.ids[i+1]):null,s=Stories.get(c.id),m=this.mode;
     const tabBtn=(k,label)=>`<button role=tab data-mode="${k}" aria-selected="${m===k}" class="ghost${m===k?' on':''}" data-act="readerMode">${label}</button>`;
     const pager=`<nav class=rdpager aria-label="Topic navigation">${prev?`<button class=rdprev data-act="readerGo" data-id="${esc(prev.id)}"><small>← Previous</small><b>${esc(prev.title)}</b></button>`:'<span></span>'}${next?`<button class=rdnext data-act="readerGo" data-id="${esc(next.id)}"><small>Next →</small><b>${esc(next.title)}</b></button>`:''}</nav>`;
@@ -45,7 +87,8 @@ const Reader={open:false,id:null,mode:'standard',
       <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-moon"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-sun"/></svg></button>
       <button class="x rdx" data-act="readerClose" aria-label="Close reader (Esc)">${ui('close')}</button></div>
      <div class=rdprog role=progressbar aria-label="Reading progress" aria-valuemin=0 aria-valuemax=100><i id=rdBar></i></div>
-     <div id=readerBody><article class="rdcol ${m}"${m==='story'?' lang=hi-Latn':''}>${m==='story'?this.storyHTML(c,s):this.standardHTML(c)}${pager}</article></div>`},
+     <div class=rddock><button type="button" class=rddockbtn data-act="readerPanel" data-panel="phase" aria-controls=rdPhase aria-expanded=false>← Phase overview</button><button type="button" class=rddockbtn data-act="readerPanel" data-panel="toc" aria-controls=rdToc aria-expanded=false>Contents</button></div>
+     <div class=rdstage id=rdStage>${this.phaseHTML(c)}<div id=readerBody><article class="rdcol ${m}"${m==='story'?' lang=hi-Latn':''}>${m==='story'?this.storyHTML(c,s):this.standardHTML(c)}${pager}</article></div>${this.tocShell()}<button type=button class=rdscrim data-act="readerPanel" data-panel="" aria-label="Close sidebar" tabindex=-1></button></div>`},
   standardHTML(c){const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join(''),rel=c.related.filter(r=>Concepts.get(r)&&r!==c.id),s=Stories.get(c.id);
     const canon=c.canonical&&Concepts.get(c.canonical),dups=Object.values(Concepts.byId).filter(x=>x.canonical===c.id);
     const angle=canon?`<div class=rdangle><b>${esc(c.angleLabel||'Frontend angle')}</b><p>${esc(c.angle)}</p><button class=rel data-act="readerGo" data-id="${esc(canon.id)}">Full card: ${esc(canon.title)} →</button></div>`:'';

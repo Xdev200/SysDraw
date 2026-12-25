@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Authentication &amp; Authorization · Backend system design · SysDraw"><meta name="twitter:description" content="Authentication proves who a user or service is; authorization decides what they are allowed to do — usually via sessions or signed tokens checked on…"><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Networking</span><span class="lpcount">0/14</span></div>
+<progress class="lpbar" max="14" value="0" aria-label="0 of 14 topics read"></progress>
+<ol class="lplist"><li data-topic="client-server-model"><a href="/learn/client-server-model/"><i class="lpdot" aria-hidden="true"></i><span>Client-Server Model</span><span class="lsr">, not read yet</span></a></li><li data-topic="http-https"><a href="/learn/http-https/"><i class="lpdot" aria-hidden="true"></i><span>HTTP / HTTPS</span><span class="lsr">, not read yet</span></a></li><li data-topic="dns"><a href="/learn/dns/"><i class="lpdot" aria-hidden="true"></i><span>DNS (Domain Name System)</span><span class="lsr">, not read yet</span></a></li><li data-topic="load-balancer"><a href="/learn/load-balancer/"><i class="lpdot" aria-hidden="true"></i><span>Load Balancer</span><span class="lsr">, not read yet</span></a></li><li data-topic="reverse-proxy"><a href="/learn/reverse-proxy/"><i class="lpdot" aria-hidden="true"></i><span>Reverse Proxy / Proxy</span><span class="lsr">, not read yet</span></a></li><li data-topic="cdn"><a href="/learn/cdn/"><i class="lpdot" aria-hidden="true"></i><span>CDN (Content Delivery Network)</span><span class="lsr">, not read yet</span></a></li><li data-topic="api-gateway"><a href="/learn/api-gateway/"><i class="lpdot" aria-hidden="true"></i><span>API Gateway</span><span class="lsr">, not read yet</span></a></li><li data-topic="rest-vs-graphql"><a href="/learn/rest-vs-graphql/"><i class="lpdot" aria-hidden="true"></i><span>REST vs GraphQL</span><span class="lsr">, not read yet</span></a></li><li data-topic="websockets"><a href="/learn/websockets/"><i class="lpdot" aria-hidden="true"></i><span>WebSockets</span><span class="lsr">, not read yet</span></a></li><li data-topic="long-polling-vs-sse"><a href="/learn/long-polling-vs-sse/"><i class="lpdot" aria-hidden="true"></i><span>Long Polling vs SSE</span><span class="lsr">, not read yet</span></a></li><li data-topic="grpc"><a href="/learn/grpc/"><i class="lpdot" aria-hidden="true"></i><span>gRPC / RPC</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-discovery"><a href="/learn/service-discovery/"><i class="lpdot" aria-hidden="true"></i><span>Service Discovery</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-mesh"><a href="/learn/service-mesh/"><i class="lpdot" aria-hidden="true"></i><span>Service Mesh</span><span class="lsr">, not read yet</span></a></li><li data-topic="authentication-authorization" class="on"><a href="/learn/authentication-authorization/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>Authentication &amp; Authorization</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">Authentication &amp; Authorization</li></ol></nav>
 <article>
@@ -20,55 +27,55 @@
 <h1>Authentication &amp; Authorization</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>HTTP / HTTPS — Stateless requests, status codes 401 and 403, and HTTPS.</li><li>API Gateway — Can check authentication before requests reach services.</li><li>Service Mesh — Can use mTLS so services prove their identity to each other.</li></ul>
-<h2 class=lsh>1. What are authentication and authorization?</h2>
+<h2 class=lsh id="sec-1-what-are-authentication-and-authorization">1. What are authentication and authorization?</h2>
 <p>Simple definition:</p>
 <ul class=lsl><li>Authentication (AuthN) proves who a user or service is.</li><li>Authorization (AuthZ) decides what that user or service is allowed to do.</li></ul>
 <p><b>Mental model: A wedding invitation and the kitchen door</b><br>Imagine a wedding.<br>At the entrance, a guard checks your invitation card. This proves you are an invited guest.<br>Inside, you can sit and eat with the guests. But only the catering staff may enter the kitchen, even though you are a guest.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Checking the invitation = Authentication: Who are you?</li><li>Being allowed into the kitchen = Authorization: What may you do?</li><li>Guest = Logged-in user.</li><li>Catering staff = Users with a special role, such as admin.</li></ul>
-<h2 class=lsh>2. Why do we need them?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-them">2. Why do we need them?</h2>
 <p>Imagine you build a CRM application.<br>Salespeople, managers and billing staff all use the CRM.</p>
 <p>Without authentication, anyone could open customer data.<br>Without authorization, any logged-in salesperson could delete customers, change prices or see billing details.</p>
 <p>Authentication without authorization is not enough. Knowing who someone is does not mean they may do everything.</p>
-<h2 class=lsh>3. Authentication: proving identity</h2>
+<h2 class=lsh id="sec-3-authentication-proving-identity">3. Authentication: proving identity</h2>
 <p>Common ways to prove identity:</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Factor</th><th scope=col>Example</th></tr></thead><tbody><tr><td>Something you know</td><td>Password, PIN</td></tr><tr><td>Something you have</td><td>Phone, hardware security key, one-time code</td></tr><tr><td>Something you are</td><td>Fingerprint, face</td></tr></tbody></table></div>
 <p>Multi-factor authentication (MFA) uses two or more different factors, such as a password and a one-time code. It protects accounts even if a password is stolen.</p>
 <p>Passwords must never be stored as plain text. Store a salted password hash, so a leaked database does not reveal the passwords.</p>
-<h2 class=lsh>4. Sessions</h2>
+<h2 class=lsh id="sec-4-sessions">4. Sessions</h2>
 <p>With server-side sessions:</p>
 <ol class=lsl><li>The user logs in with their credentials.</li><li>The server creates a session and stores it, for example in a shared session store.</li><li>The server sends the browser a session ID in a cookie.</li><li>The browser sends the cookie with each later request.</li><li>The server looks up the session to know who the user is.</li><li>On logout, the server deletes the session.</li></ol>
 <p>Sessions are easy to revoke: delete the session, and the user is logged out.<br>But every request needs a session lookup, and the session store must be shared and highly available if there are several servers.</p>
 <p>Cookie safety: Use HTTPS, and set cookies as HttpOnly (scripts cannot read them) and Secure (sent only over HTTPS).</p>
-<h2 class=lsh>5. Tokens and JWTs</h2>
+<h2 class=lsh id="sec-5-tokens-and-jwts">5. Tokens and JWTs</h2>
 <p>A token is a signed piece of data that proves identity.<br>A JWT (JSON Web Token) has three parts: a header, a payload and a signature.</p>
 <ul class=lsl><li>The payload contains claims, such as the user ID, roles and expiry time.</li><li>The signature lets a server check that the token was not changed.</li><li>The payload is encoded, not encrypted. Anyone who has the token can read it, so never put secrets in it.</li></ul>
 <p>With tokens:</p>
 <ol class=lsl><li>The user logs in.</li><li>The server returns a short-lived access token, and often a longer-lived refresh token.</li><li>The client sends the access token with each request, usually in the Authorization header.</li><li>Any service can verify the signature without a session lookup.</li><li>When the access token expires, the client uses the refresh token to get a new one.</li></ol>
 <p>Tokens fit APIs, mobile apps and microservices, because services can verify them without a shared session store.<br>But a token is hard to revoke before it expires. Short lifetimes and revoking refresh tokens reduce the risk.</p>
-<h2 class=lsh>6. Sessions vs tokens</h2>
+<h2 class=lsh id="sec-6-sessions-vs-tokens">6. Sessions vs tokens</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Sessions</th><th scope=col>Tokens (JWT)</th></tr></thead><tbody><tr><td>Where state lives</td><td>On the server</td><td>In the token held by the client</td></tr><tr><td>Check on each request</td><td>Look up the session</td><td>Verify the signature</td></tr><tr><td>Revocation</td><td>Easy: delete the session</td><td>Hard before expiry</td></tr><tr><td>Scaling</td><td>Needs a shared session store</td><td>Any service can verify</td></tr><tr><td>Common use</td><td>Classic web apps</td><td>APIs, mobile apps, microservices</td></tr></tbody></table></div>
-<h2 class=lsh>7. Authorization: deciding what is allowed</h2>
+<h2 class=lsh id="sec-7-authorization-deciding-what-is-allowed">7. Authorization: deciding what is allowed</h2>
 <p>After authentication, the system checks permissions.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Model</th><th scope=col>How it works</th><th scope=col>Example</th></tr></thead><tbody><tr><td>Role-based access control (RBAC)</td><td>Permissions are given to roles, and users get roles</td><td>Salesperson can edit deals; admin can delete customers</td></tr><tr><td>Attribute-based access control (ABAC)</td><td>Rules use attributes of the user, resource and context</td><td>A manager can edit deals only for their own region</td></tr><tr><td>Ownership checks</td><td>Users can act only on their own data</td><td>A user can edit only their own profile</td></tr></tbody></table></div>
 <p>Always check authorization on the server. Hiding a button in the user interface does not stop someone from sending the request directly.</p>
 <p>Status codes, as in <a class=lstopic href="/learn/http-https/" data-topic="http-https">HTTP / HTTPS</a>:</p>
 <ul class=lsl><li>401 Unauthorized: Not authenticated.</li><li>403 Forbidden: Authenticated, but not allowed.</li></ul>
-<h2 class=lsh>8. OAuth 2.0, OpenID Connect and SSO</h2>
+<h2 class=lsh id="sec-8-oauth-2-0-openid-connect-and-sso">8. OAuth 2.0, OpenID Connect and SSO</h2>
 <p><b>OAuth 2.0</b> lets a user grant an application limited access to their data without sharing their password.<br>Example: A user lets the CRM read their calendar. The user approves access on the calendar provider&#39;s page, and the CRM receives an access token with limited scope.</p>
 <p><b>OpenID Connect (OIDC)</b> is a layer on top of OAuth 2.0 for login. It adds an ID token that tells the application who the user is.</p>
 <p><b>Single sign-on (SSO)</b> lets a user log in once and use several applications without logging in again.</p>
 <p>These flows are easy to get subtly wrong, for example with redirect URLs, token storage or missing PKCE (a protection for public clients such as mobile and browser apps). Prefer a proven identity provider over building your own.</p>
-<h2 class=lsh>9. Real-world use case: CRM access control</h2>
+<h2 class=lsh id="sec-9-real-world-use-case-crm-access-control">9. Real-world use case: CRM access control</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Anyone can open customer data</td><td>Authentication on every request</td></tr><tr><td>Salespeople can delete customers</td><td>RBAC: only admins can delete</td></tr><tr><td>Stolen passwords</td><td>MFA and salted password hashes</td></tr><tr><td>User leaves the company</td><td>Revoke sessions or refresh tokens, and disable the account</td></tr><tr><td>Several apps need one login</td><td>SSO with OIDC</td></tr><tr><td>A partner app needs limited access</td><td>OAuth 2.0 with limited scopes</td></tr></tbody></table></div>
-<h2 class=lsh>10. Pros and cons</h2>
+<h2 class=lsh id="sec-10-pros-and-cons">10. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>Central identity gives one place to enforce MFA, password policy and offboarding.</li><li>Stateless JWTs let any service verify requests without a shared session lookup.</li><li>OAuth 2.0, OIDC and SSO let users log in once and grant limited access without sharing passwords.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>JWTs are hard to revoke before they expire. Sessions need a shared, highly available store.</li><li>The authentication service is critical. If it is down, users may not be able to log in.</li><li>OAuth 2.0 and OIDC flows are easy to get subtly wrong.</li></ul>
-<h2 class=lsh>11. Trade-offs</h2>
+<h2 class=lsh id="sec-11-trade-offs">11. Trade-offs</h2>
 <p>Sessions make revocation easy but need shared server-side state. Tokens scale well across services but are harder to revoke.<br>Use server-side sessions for a classic web app. Use short-lived JWTs with refresh tokens for APIs, mobile apps and microservices. Use OAuth 2.0 and OIDC with an identity provider for SSO or third-party login.</p>
-<h2 class=lsh>12. Practical exercises</h2>
+<h2 class=lsh id="sec-12-practical-exercises">12. Practical exercises</h2>
 <p>Exercise 1: A user logs in successfully, then tries to delete a customer but is not allowed. Is this an authentication or an authorization failure, and which status code fits?</p>
 <p>Exercise 2: Why should passwords be stored as salted hashes instead of plain text?</p>
 <p>Exercise 3: Why should you never put secrets in a JWT payload?</p>
@@ -77,17 +84,20 @@
 <ul class=lsl><li>Q1. What does authentication do? Options: Decides what a user may do / Proves who a user is / Encrypts the database / Balances traffic. Correct answer: Proves who a user is.</li><li>Q2. Which status code means authenticated but not allowed? Options: 401 / 403 / 404 / 429. Correct answer: 403.</li><li>Q3. What does RBAC stand for? Options: Role-based access control / Request-based API caching / Remote backup and copy / Rule-based account creation. Correct answer: Role-based access control.</li><li>Q4. Which standard adds login identity on top of OAuth 2.0? Options: OpenID Connect / SSE / gRPC / mTLS. Correct answer: OpenID Connect.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>An authorization failure. The user is authenticated but not allowed, so 403 Forbidden.</li><li>If the database leaks, plain-text passwords are exposed directly. Salted hashes are hard to reverse, and the salt stops identical passwords from having the same hash.</li><li>The payload is encoded, not encrypted, so anyone with the token can read it.</li><li>The server can delete the session immediately. A JWT stays valid until it expires, unless extra revocation checks are added.</li></ol>
-<h2 class=lsh>13. Final revision</h2>
+<h2 class=lsh id="sec-13-final-revision">13. Final revision</h2>
 <p>Authentication &amp; Authorization in one minute</p>
 <ul class=lsl><li>Authentication: Proves who you are.</li><li>Authorization: Decides what you may do.</li><li>MFA: Two or more factors. Passwords: Store salted hashes.</li><li>Sessions: Server stores state; easy to revoke.</li><li>Tokens: Signed JWTs verified by any service; hard to revoke before expiry.</li><li>Authorization models: RBAC, ABAC and ownership checks, always enforced on the server.</li><li>OAuth 2.0 and OIDC: Limited access and login through an identity provider; SSO.</li><li>Status codes: 401 not authenticated, 403 not allowed.</li><li>Trade-off: Easy revocation with sessions versus easy scaling with tokens.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>Authentication = Checking the wedding invitation at the entrance.</li><li>Authorization = Deciding who may enter the kitchen.</li></ul></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/authentication-authorization/story/">Read the story for Authentication &amp; Authorization</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/stateless-vs-stateful/">Stateless vs Stateful</a></li><li><a href="/learn/api-gateway/">API Gateway</a></li><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/service-mesh/">Service Mesh</a></li><li><a href="/learn/rate-limiting/">Rate Limiting</a></li></ul></section>
-<section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-06-07/">Authentication vs Authorization</a> <span class="nowrap">(frontend angle)</span></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/authentication-authorization/story/">Read the story for Authentication &amp; Authorization</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/stateless-vs-stateful/">Stateless vs Stateful</a></li><li><a href="/learn/api-gateway/">API Gateway</a></li><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/service-mesh/">Service Mesh</a></li><li><a href="/learn/rate-limiting/">Rate Limiting</a></li></ul></section>
+<section><h2 id="sec-also-covered-as">Also covered as</h2><ul class="related"><li><a href="/learn/fsd-06-07/">Authentication vs Authorization</a> <span class="nowrap">(frontend angle)</span></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/service-mesh/">← Service Mesh</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-are-authentication-and-authorization" data-toc="sec-1-what-are-authentication-and-authorization">1. What are authentication and authorization?</a></li><li><a href="#sec-2-why-do-we-need-them" data-toc="sec-2-why-do-we-need-them">2. Why do we need them?</a></li><li><a href="#sec-3-authentication-proving-identity" data-toc="sec-3-authentication-proving-identity">3. Authentication: proving identity</a></li><li><a href="#sec-4-sessions" data-toc="sec-4-sessions">4. Sessions</a></li><li><a href="#sec-5-tokens-and-jwts" data-toc="sec-5-tokens-and-jwts">5. Tokens and JWTs</a></li><li><a href="#sec-6-sessions-vs-tokens" data-toc="sec-6-sessions-vs-tokens">6. Sessions vs tokens</a></li><li><a href="#sec-7-authorization-deciding-what-is-allowed" data-toc="sec-7-authorization-deciding-what-is-allowed">7. Authorization: deciding what is allowed</a></li><li><a href="#sec-8-oauth-2-0-openid-connect-and-sso" data-toc="sec-8-oauth-2-0-openid-connect-and-sso">8. OAuth 2.0, OpenID Connect and SSO</a></li><li><a href="#sec-9-real-world-use-case-crm-access-control" data-toc="sec-9-real-world-use-case-crm-access-control">9. Real-world use case: CRM access control</a></li><li><a href="#sec-10-pros-and-cons" data-toc="sec-10-pros-and-cons">10. Pros and cons</a></li><li><a href="#sec-11-trade-offs" data-toc="sec-11-trade-offs">11. Trade-offs</a></li><li><a href="#sec-12-practical-exercises" data-toc="sec-12-practical-exercises">12. Practical exercises</a></li><li><a href="#sec-13-final-revision" data-toc="sec-13-final-revision">13. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li><li><a href="#sec-also-covered-as" data-toc="sec-also-covered-as">Also covered as</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

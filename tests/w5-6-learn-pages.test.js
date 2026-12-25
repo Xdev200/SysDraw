@@ -83,9 +83,9 @@ test('every page: title, meta description, canonical, OG and Twitter tags pointi
   const titles=html.map(f=>/<title>([^<]+)<\/title>/.exec(pages.get(f))[1]);
   assert.strictEqual(new Set(titles).size,titles.length,'titles are unique');
 });
-test('plain HTML: no <script> except the theme bootstrap (js/theme.js), no inline on* attributes, no javascript: URLs, no inline style attributes',()=>{
+test('plain HTML: no <script> except the theme bootstrap (js/theme.js) and the sidebar scripts (js/reader-nav.js, js/learn-nav.js), no inline on* attributes, no javascript: URLs, no inline style attributes',()=>{
   for(const [f,s0] of pages){
-    const s=s0.replace(/<script src="(?:\.\.\/)+js\/theme\.js"><\/script>/g,'');
+    const s=s0.replace(/<script src="(?:\.\.\/)+js\/(?:theme|reader-nav|learn-nav)\.js"(?: defer)?><\/script>/g,'');
     assert.ok(!/<script/i.test(s),f+' has <script');
     // only inside tags: story text may quote markup such as <img src=x onerror=...> as escaped text
     for(const tag of s.match(/<[^>]*>/g)||[])assert.ok(!/\son[a-z]+\s*=/i.test(tag),f+' has an inline on* attribute: '+tag);
@@ -111,9 +111,9 @@ test('breadcrumb to /learn/ and /, "Open in SysDraw" to /#learn=<track>, "Practi
     assert.match(s,/<nav class="crumbs" aria-label="Breadcrumb">[\s\S]*?<a href="\/">SysDraw<\/a>[\s\S]*?<a href="\/learn\/">Learn<\/a>/,c.id+' breadcrumb');
     assert.ok(s.includes('href="/#learn='+(c.id.startsWith('fsd-')?'frontend':'backend')+'">Open in SysDraw</a>'),c.id+' open link for '+c.track);
     assert.ok(s.includes('href="/?app=1">Practise on the canvas</a>'),c.id+' practise link');
-    if(s.includes('<div class=lesson>')){assert.match(s,/<h2 class=lsh>\d+\. /,'lesson sections for '+c.id);continue}
-    assert.match(s,/<h2>When to use it<\/h2>/,c.id+' when to use');
-    assert.match(s,/<h2>Trade-offs<\/h2>/,c.id+' trade-offs');
+    if(s.includes('<div class=lesson>')){assert.match(s,/<h2 class=lsh(?: id="[^"]+")?>\d+\. /,'lesson sections for '+c.id);continue}
+    assert.match(s,/<h2(?: id="[^"]+")?>When to use it<\/h2>/,c.id+' when to use');
+    assert.match(s,/<h2(?: id="[^"]+")?>Trade-offs<\/h2>/,c.id+' trade-offs');
   }
   const ix=pages.get('learn/index.html');
   assert.match(ix,/<a href="\/">SysDraw<\/a>/);assert.ok(ix.includes('href="/#learn=backend"')&&ix.includes('href="/#learn=frontend"'));
@@ -174,7 +174,7 @@ test('story pages: quick check shows question, options, the answer and its expla
 });
 test('story pages: markup from the story text is escaped (e.g. <script>, <img src=x onerror=...>)',()=>{
   assert.ok(JSON.stringify(storyList).includes('<script>'),'source stories contain literal <script> text');
-  const all=storyList.map(st=>pages.get('learn/'+st.id+'/story/index.html').replace(/<script src="(?:\.\.\/)+js\/theme\.js"><\/script>/g,'')).join('\n');
+  const all=storyList.map(st=>pages.get('learn/'+st.id+'/story/index.html').replace(/<script src="(?:\.\.\/)+js\/(?:theme|reader-nav|learn-nav)\.js"(?: defer)?><\/script>/g,'')).join('\n');
   assert.ok(all.includes('&lt;script&gt;'),'escaped <script> in output');
   assert.ok(!/<script/i.test(all));
   assert.ok(!/<img/i.test(all));
@@ -217,7 +217,7 @@ test('content is escaped: source "<" stays text, no raw markup from JSON',()=>{
       assert.ok(out.includes('&lt;')&&!/<script/.test(out),'lesson renderer escapes <');
     }else assert.ok(lat.includes('&lt;'),'latency page escapes <');
   }
-  for(const [f,s] of pages)assert.ok(!/<script|<iframe|<object/i.test(s.replace(/<script src="(?:\.\.\/)+js\/theme\.js"><\/script>/g,'')),f);
+  for(const [f,s] of pages)assert.ok(!/<script|<iframe|<object/i.test(s.replace(/<script src="(?:\.\.\/)+js\/(?:theme|reader-nav|learn-nav)\.js"(?: defer)?><\/script>/g,'')),f);
 });
 test('internal links between learn pages resolve to existing files; app links point at / or /?app=1',()=>{
   const bad=[];

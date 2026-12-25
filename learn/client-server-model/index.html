@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Client-Server Model · Backend system design · SysDraw"><meta name="twitter:description" content="A design where clients (browsers, apps) send requests and centralised servers process them and send back responses."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Networking</span><span class="lpcount">0/14</span></div>
+<progress class="lpbar" max="14" value="0" aria-label="0 of 14 topics read"></progress>
+<ol class="lplist"><li data-topic="client-server-model" class="on"><a href="/learn/client-server-model/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>Client-Server Model</span><span class="lsr">, not read yet</span></a></li><li data-topic="http-https"><a href="/learn/http-https/"><i class="lpdot" aria-hidden="true"></i><span>HTTP / HTTPS</span><span class="lsr">, not read yet</span></a></li><li data-topic="dns"><a href="/learn/dns/"><i class="lpdot" aria-hidden="true"></i><span>DNS (Domain Name System)</span><span class="lsr">, not read yet</span></a></li><li data-topic="load-balancer"><a href="/learn/load-balancer/"><i class="lpdot" aria-hidden="true"></i><span>Load Balancer</span><span class="lsr">, not read yet</span></a></li><li data-topic="reverse-proxy"><a href="/learn/reverse-proxy/"><i class="lpdot" aria-hidden="true"></i><span>Reverse Proxy / Proxy</span><span class="lsr">, not read yet</span></a></li><li data-topic="cdn"><a href="/learn/cdn/"><i class="lpdot" aria-hidden="true"></i><span>CDN (Content Delivery Network)</span><span class="lsr">, not read yet</span></a></li><li data-topic="api-gateway"><a href="/learn/api-gateway/"><i class="lpdot" aria-hidden="true"></i><span>API Gateway</span><span class="lsr">, not read yet</span></a></li><li data-topic="rest-vs-graphql"><a href="/learn/rest-vs-graphql/"><i class="lpdot" aria-hidden="true"></i><span>REST vs GraphQL</span><span class="lsr">, not read yet</span></a></li><li data-topic="websockets"><a href="/learn/websockets/"><i class="lpdot" aria-hidden="true"></i><span>WebSockets</span><span class="lsr">, not read yet</span></a></li><li data-topic="long-polling-vs-sse"><a href="/learn/long-polling-vs-sse/"><i class="lpdot" aria-hidden="true"></i><span>Long Polling vs SSE</span><span class="lsr">, not read yet</span></a></li><li data-topic="grpc"><a href="/learn/grpc/"><i class="lpdot" aria-hidden="true"></i><span>gRPC / RPC</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-discovery"><a href="/learn/service-discovery/"><i class="lpdot" aria-hidden="true"></i><span>Service Discovery</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-mesh"><a href="/learn/service-mesh/"><i class="lpdot" aria-hidden="true"></i><span>Service Mesh</span><span class="lsr">, not read yet</span></a></li><li data-topic="authentication-authorization"><a href="/learn/authentication-authorization/"><i class="lpdot" aria-hidden="true"></i><span>Authentication &amp; Authorization</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">Client-Server Model</li></ol></nav>
 <article>
@@ -20,49 +27,49 @@
 <h1>Client-Server Model</h1>
 <div class=lesson><p>You have already learned in Part 1 Foundations:</p>
 <ul class=lsl><li>Scalability — Can my system handle more work?</li><li>Latency — How long does one request take?</li><li>Throughput — How many requests can the system complete per second?</li><li>Availability — Is the system up and able to serve requests?</li><li>Reliability — Does the system keep working correctly?</li></ul>
-<h2 class=lsh>1. What is the client-server model?</h2>
+<h2 class=lsh id="sec-1-what-is-the-client-server-model">1. What is the client-server model?</h2>
 <p>Simple definition: The client-server model is a design where clients (browsers, mobile apps, other programs) send requests, and servers process those requests and send back responses.</p>
 <ul class=lsl><li>Client: The program that asks for something. It starts the conversation.</li><li>Server: The program that waits for requests, does the work, and answers.</li><li>Request: The message from the client, such as &quot;give me customer 42&quot;.</li><li>Response: The message from the server, with the data or an error.</li></ul>
 <p><b>Mental model: A restaurant order</b><br>Imagine you sit at a table in a restaurant.<br>You tell the waiter what you want. The kitchen prepares it, and the waiter brings it to you.<br>You do not walk into the kitchen and cook. You ask, and the kitchen serves.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Customer = Client.</li><li>Kitchen = Server.</li><li>Order = Request.</li><li>Food brought to the table = Response.</li></ul>
 <p>The roles depend on the conversation, not on the machine. When the CRM server asks the database for a customer record, the CRM server acts as a client of the database.</p>
-<h2 class=lsh>2. Why do we need the client-server model?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-the-client-server-model">2. Why do we need the client-server model?</h2>
 <p>Imagine you build a CRM application.<br>Each salesperson installs the app on their laptop, and each laptop keeps its own copy of the customer data.</p>
 <p>Soon, problems appear:</p>
 <ul class=lsl><li>One salesperson updates a phone number, but the others still see the old one.</li><li>Nobody knows which copy is correct.</li><li>Customer data sits on many laptops, which is hard to protect.</li><li>A new rule, such as &quot;only managers can delete customers&quot;, must be added to every laptop.</li></ul>
 <p>If all the data and rules live in one central place, and every laptop asks that place, the data stays consistent and easier to protect.<br>That central place is the server.</p>
-<h2 class=lsh>3. Clients and servers</h2>
+<h2 class=lsh id="sec-3-clients-and-servers">3. Clients and servers</h2>
 <p><b>Clients</b></p>
 <ul class=lsl><li>Web browsers, mobile apps, desktop apps, smart devices, or other servers.</li><li>Show the user interface and collect input.</li><li>Send requests and display the responses.</li><li>Usually do not store the main copy of the data.</li></ul>
 <p><b>Servers</b></p>
 <ul class=lsl><li>Run on machines that are always on and reachable over the network.</li><li>Hold the data, or talk to a database that holds it.</li><li>Apply business rules, such as who may change what.</li><li>Serve many clients at the same time.</li></ul>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Client</th><th scope=col>Server</th></tr></thead><tbody><tr><td>Starts the conversation</td><td>Yes</td><td>No, it waits for requests</td></tr><tr><td>Main job</td><td>Show information and collect input</td><td>Store data, apply rules, answer requests</td></tr><tr><td>Serves</td><td>One user</td><td>Many clients at the same time</td></tr><tr><td>Example in the CRM</td><td>Salesperson&#39;s browser</td><td>CRM application server</td></tr></tbody></table></div>
-<h2 class=lsh>4. How does a request work?</h2>
+<h2 class=lsh id="sec-4-how-does-a-request-work">4. How does a request work?</h2>
 <ol class=lsl><li>The user does something, such as clicking &quot;Open customer 42&quot;.</li><li>The client creates a request and sends it over the network.</li><li>The server receives the request and checks it, for example whether the user is logged in.</li><li>The server does the work, such as reading the customer from the database.</li><li>The server sends a response.</li><li>The client shows the result to the user.</li></ol>
 <p>This pattern is called request-response. Most web and mobile apps are built on it.</p>
 <p>Important: The client and server must agree on the format of requests and responses. On the web, that shared language is usually HTTP, which the next topic, <a class=lstopic href="/learn/http-https/" data-topic="http-https">HTTP / HTTPS</a>, explains.</p>
-<h2 class=lsh>5. Tiers: two-tier and three-tier</h2>
+<h2 class=lsh id="sec-5-tiers-two-tier-and-three-tier">5. Tiers: two-tier and three-tier</h2>
 <p>A tier is a layer of the system with its own job.</p>
 <p><b>Two-tier</b> — The client talks directly to a server that also holds the data, such as a database server.<br>Example: A desktop CRM connects straight to the database.</p>
 <p><b>Three-tier</b> — The client talks to an application server, and the application server talks to the database.<br>Example: Browser → CRM application server → Database.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Two-tier</th><th scope=col>Three-tier</th></tr></thead><tbody><tr><td>Layers</td><td>Client and database</td><td>Client, application server and database</td></tr><tr><td>Business rules</td><td>Often in the client or the database</td><td>In the application server</td></tr><tr><td>Security</td><td>The client may need direct database access</td><td>The database is hidden behind the application server</td></tr><tr><td>Scaling</td><td>Harder, because clients are tied to the database</td><td>Each tier can be scaled separately</td></tr></tbody></table></div>
 <p>Most web applications today are three-tier or more. Splitting the system into tiers makes it easier to change, secure and scale each part.</p>
-<h2 class=lsh>6. Client-server vs peer-to-peer</h2>
+<h2 class=lsh id="sec-6-client-server-vs-peer-to-peer">6. Client-server vs peer-to-peer</h2>
 <p>In a peer-to-peer (P2P) system, every machine can act as both client and server, and machines share data directly with each other.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Client-server</th><th scope=col>Peer-to-peer</th></tr></thead><tbody><tr><td>Where data lives</td><td>Mainly on servers</td><td>Spread across many peers</td></tr><tr><td>Control</td><td>Central, easy to manage</td><td>Distributed, harder to manage</td></tr><tr><td>Single point of failure</td><td>The server can be one</td><td>No central server</td></tr><tr><td>Best for</td><td>Most web and mobile apps</td><td>Some file sharing and device-to-device cases</td></tr></tbody></table></div>
 <p>The client-server model is the default for almost every web and mobile app, because central control makes data consistent and easier to secure.</p>
-<h2 class=lsh>7. Real-world use case: CRM for 500 salespeople</h2>
+<h2 class=lsh id="sec-7-real-world-use-case-crm-for-500-salespeople">7. Real-world use case: CRM for 500 salespeople</h2>
 <p>The CRM has 500 salespeople using browsers and a mobile app.<br>All of them need the same, up-to-date customer data.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Every laptop has a different copy of the data</td><td>Keep one main copy on the server and database</td></tr><tr><td>Rules must be updated on every device</td><td>Put business rules on the application server</td></tr><tr><td>Database exposed to every client</td><td>Three-tier design: clients talk only to the application server</td></tr><tr><td>One server slows down as users grow</td><td>Add more application servers behind a load balancer</td></tr><tr><td>One server is a single point of failure</td><td>Run more than one server, as in <a class=lstopic href="/learn/availability/" data-topic="availability">Availability</a></td></tr></tbody></table></div>
-<h2 class=lsh>8. Pros and cons</h2>
+<h2 class=lsh id="sec-8-pros-and-cons">8. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>Central data and logic: easier to keep consistent, secure and update.</li><li>Clients can be thin, so devices do not need much power.</li><li>Clear separation between the user interface and the business logic.</li><li>Tiers can be scaled separately.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>The server can become a bottleneck or a single point of failure.</li><li>Clients depend on the network. Without a connection, they usually cannot work.</li><li>Server costs grow as the number of clients grows.</li></ul>
-<h2 class=lsh>9. Trade-offs</h2>
+<h2 class=lsh id="sec-9-trade-offs">9. Trade-offs</h2>
 <p>Centralising data and logic makes the system easier to control, but it puts more responsibility on the servers.<br>Use the client-server model by default. Plan for server capacity and redundancy early, so the central servers do not become the bottleneck or a single point of failure.</p>
-<h2 class=lsh>10. Practical exercises</h2>
+<h2 class=lsh id="sec-10-practical-exercises">10. Practical exercises</h2>
 <p>Exercise 1: In the CRM, the application server asks the database for a list of customers. In this conversation, which one is the client?</p>
 <p>Exercise 2: A company keeps customer data on each salesperson&#39;s laptop. Name two problems this can cause.</p>
 <p>Exercise 3: What is the difference between a two-tier and a three-tier design?</p>
@@ -71,17 +78,20 @@
 <ul class=lsl><li>Q1. Who starts the conversation in the client-server model? Options: The server / The client / The database / The network. Correct answer: The client.</li><li>Q2. In a three-tier design, which layer sits between the client and the database? Options: The application server / Another client / A peer / The browser cache. Correct answer: The application server.</li><li>Q3. Which is a drawback of the client-server model? Options: Data is hard to keep consistent / The server can become a bottleneck or single point of failure / Clients need powerful hardware / Rules must be updated on every device. Correct answer: The server can become a bottleneck or single point of failure.</li><li>Q4. A server asks another server for data. What role does the first server play? Options: Server only / Client / Peer only / Database. Correct answer: Client.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>The application server. It sends the request, and the database answers.</li><li>Copies become inconsistent, and the data is harder to protect. Updating rules on every laptop is also hard.</li><li>Two-tier: the client talks directly to the database. Three-tier: the client talks to an application server, which talks to the database.</li><li>The one server can become a bottleneck or fail and take the CRM down. Consider adding more servers behind a load balancer.</li></ol>
-<h2 class=lsh>11. Final revision</h2>
+<h2 class=lsh id="sec-11-final-revision">11. Final revision</h2>
 <p>Client-Server Model in one minute</p>
 <ul class=lsl><li>What: Clients send requests, servers process them and send responses.</li><li>Why: One central place keeps data consistent, secure and easy to update.</li><li>Pattern: Request-response.</li><li>Tiers: Two-tier (client and database) or three-tier (client, application server, database).</li><li>Roles: A server can be a client of another server.</li><li>Trade-off: Central control is simple, but servers can become bottlenecks or single points of failure.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>Client = The customer who places the order.</li><li>Server = The kitchen that prepares it.</li><li>Request and response = The order and the food brought to the table.</li></ul>
 <p>The next topic, <a class=lstopic href="/learn/http-https/" data-topic="http-https">HTTP / HTTPS</a>, explains the language clients and servers use to talk on the web.</p></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/client-server-model/story/">Read the story for Client-Server Model</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/dns/">DNS (Domain Name System)</a></li><li><a href="/learn/stateless-vs-stateful/">Stateless vs Stateful</a></li><li><a href="/learn/rest-vs-graphql/">REST vs GraphQL</a></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/client-server-model/story/">Read the story for Client-Server Model</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/dns/">DNS (Domain Name System)</a></li><li><a href="/learn/stateless-vs-stateful/">Stateless vs Stateful</a></li><li><a href="/learn/rest-vs-graphql/">REST vs GraphQL</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="next" href="/learn/http-https/">HTTP / HTTPS →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-the-client-server-model" data-toc="sec-1-what-is-the-client-server-model">1. What is the client-server model?</a></li><li><a href="#sec-2-why-do-we-need-the-client-server-model" data-toc="sec-2-why-do-we-need-the-client-server-model">2. Why do we need the client-server model?</a></li><li><a href="#sec-3-clients-and-servers" data-toc="sec-3-clients-and-servers">3. Clients and servers</a></li><li><a href="#sec-4-how-does-a-request-work" data-toc="sec-4-how-does-a-request-work">4. How does a request work?</a></li><li><a href="#sec-5-tiers-two-tier-and-three-tier" data-toc="sec-5-tiers-two-tier-and-three-tier">5. Tiers: two-tier and three-tier</a></li><li><a href="#sec-6-client-server-vs-peer-to-peer" data-toc="sec-6-client-server-vs-peer-to-peer">6. Client-server vs peer-to-peer</a></li><li><a href="#sec-7-real-world-use-case-crm-for-500-salespeople" data-toc="sec-7-real-world-use-case-crm-for-500-salespeople">7. Real-world use case: CRM for 500 salespeople</a></li><li><a href="#sec-8-pros-and-cons" data-toc="sec-8-pros-and-cons">8. Pros and cons</a></li><li><a href="#sec-9-trade-offs" data-toc="sec-9-trade-offs">9. Trade-offs</a></li><li><a href="#sec-10-practical-exercises" data-toc="sec-10-practical-exercises">10. Practical exercises</a></li><li><a href="#sec-11-final-revision" data-toc="sec-11-final-revision">11. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

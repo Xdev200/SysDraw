@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Distributed Tracing · Backend system design · SysDraw"><meta name="twitter:description" content="Following a single request as it hops across many services, recording how long each step took, so you can see where time is spent and where it fails."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Foundations</span><span class="lpcount">0/8</span></div>
+<progress class="lpbar" max="8" value="0" aria-label="0 of 8 topics read"></progress>
+<ol class="lplist"><li data-topic="scalability"><a href="/learn/scalability/"><i class="lpdot" aria-hidden="true"></i><span>Scalability</span><span class="lsr">, not read yet</span></a></li><li data-topic="vertical-vs-horizontal-scaling"><a href="/learn/vertical-vs-horizontal-scaling/"><i class="lpdot" aria-hidden="true"></i><span>Vertical vs Horizontal Scaling</span><span class="lsr">, not read yet</span></a></li><li data-topic="latency"><a href="/learn/latency/"><i class="lpdot" aria-hidden="true"></i><span>Latency</span><span class="lsr">, not read yet</span></a></li><li data-topic="throughput"><a href="/learn/throughput/"><i class="lpdot" aria-hidden="true"></i><span>Throughput</span><span class="lsr">, not read yet</span></a></li><li data-topic="availability"><a href="/learn/availability/"><i class="lpdot" aria-hidden="true"></i><span>Availability</span><span class="lsr">, not read yet</span></a></li><li data-topic="reliability"><a href="/learn/reliability/"><i class="lpdot" aria-hidden="true"></i><span>Reliability</span><span class="lsr">, not read yet</span></a></li><li data-topic="observability"><a href="/learn/observability/"><i class="lpdot" aria-hidden="true"></i><span>Observability (Logs, Metrics, Traces)</span><span class="lsr">, not read yet</span></a></li><li data-topic="distributed-tracing" class="on"><a href="/learn/distributed-tracing/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>Distributed Tracing</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">Distributed Tracing</li></ol></nav>
 <article>
@@ -20,36 +27,36 @@
 <h1>Distributed Tracing</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>Observability — Logs, metrics and traces.</li></ul>
-<h2 class=lsh>1. What is distributed tracing?</h2>
+<h2 class=lsh id="sec-1-what-is-distributed-tracing">1. What is distributed tracing?</h2>
 <p>Simple definition: Distributed tracing follows a single request as it hops across many services, showing where time is spent and where errors happen.</p>
 <p><b>Mental model: A parcel tracking number</b><br>Imagine you send a parcel.<br>The parcel gets one tracking number.<br>At every sorting centre, the parcel is scanned with that same number.<br>Later, you can see every stop the parcel made and how long it stayed at each one.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Parcel = Request.</li><li>Tracking number = Trace ID.</li><li>Each sorting centre stop = Span.</li><li>Full tracking history = Trace.</li></ul>
-<h2 class=lsh>2. Why do we need distributed tracing?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-distributed-tracing">2. Why do we need distributed tracing?</h2>
 <p>Imagine you build a CRM application.<br>The CRM is split into several services: an API gateway, a customer service, a deals service and a notification service.<br>A user says that saving a deal is slow.</p>
 <p>Each service has its own logs, but nothing connects them for one request.<br>Distributed tracing connects the steps of one request, so you can see which service or call caused the delay.</p>
-<h2 class=lsh>3. Traces, spans and trace IDs</h2>
+<h2 class=lsh id="sec-3-traces-spans-and-trace-ids">3. Traces, spans and trace IDs</h2>
 <ul class=lsl><li>Trace: The whole journey of one request.</li><li>Span: One step in that journey, such as a service call or a database query. A span records its start time, duration, and whether it failed.</li><li>Trace ID: An identifier given to the request when it enters the system. Every span of that request carries the same trace ID.</li><li>Parent span: The span that started another span. This shows which call caused which.</li></ul>
-<h2 class=lsh>4. How does distributed tracing work?</h2>
+<h2 class=lsh id="sec-4-how-does-distributed-tracing-work">4. How does distributed tracing work?</h2>
 <ol class=lsl><li>A request enters the system, for example at the API gateway.</li><li>The gateway creates a trace ID, or keeps the one it received.</li><li>The trace ID is passed along with every call to the next service. This is called context propagation.</li><li>Each service records spans for its work.</li><li>A tracing backend collects the spans and joins them by trace ID into one trace.</li></ol>
 <p>Example trace for saving a deal:</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Span</th><th scope=col>Service</th><th scope=col>Duration</th></tr></thead><tbody><tr><td>Save deal request</td><td>API gateway</td><td>1,200 ms</td></tr><tr><td>Update deal</td><td>Deals service</td><td>1,100 ms</td></tr><tr><td>Update deal in database</td><td>Database</td><td>1,000 ms</td></tr><tr><td>Send notification</td><td>Notification service</td><td>50 ms</td></tr></tbody></table></div>
 <p>What do you notice?<br>The database update takes 1,000 ms of the 1,200 ms total.<br>The notification service is not the problem.<br>The trace points you to the database query.</p>
-<h2 class=lsh>5. Tracing vs logs vs metrics</h2>
+<h2 class=lsh id="sec-5-tracing-vs-logs-vs-metrics">5. Tracing vs logs vs metrics</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Logs</th><th scope=col>Metrics</th><th scope=col>Distributed tracing</th></tr></thead><tbody><tr><td>Scope</td><td>One event</td><td>Whole system over time</td><td>One request across services</td></tr><tr><td>Question</td><td>What happened here?</td><td>Is the system healthy?</td><td>Where did this request spend its time?</td></tr><tr><td>Connects services?</td><td>Not by itself</td><td>No</td><td>Yes, through the trace ID</td></tr></tbody></table></div>
-<h2 class=lsh>6. Sampling</h2>
+<h2 class=lsh id="sec-6-sampling">6. Sampling</h2>
 <p>Recording every trace for every request can be expensive.<br>Sampling records only some traces, for example 1% of requests.<br>You can also keep traces that were slow or failed, because they are the most useful for debugging.</p>
-<h2 class=lsh>7. Real-world use case: Slow CRM deal save</h2>
+<h2 class=lsh id="sec-7-real-world-use-case-slow-crm-deal-save">7. Real-world use case: Slow CRM deal save</h2>
 <p>Users report that saving a deal sometimes takes several seconds.<br>Metrics show P95 latency rising. Logs in each service look normal on their own.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Step</th><th scope=col>What tracing shows</th></tr></thead><tbody><tr><td>Find slow requests</td><td>Traces with long total duration</td></tr><tr><td>Find the slow step</td><td>The span with the longest duration</td></tr><tr><td>Check for errors</td><td>Spans marked as failed</td></tr><tr><td>Fix</td><td>Optimise the slow query, add an index, or fix the failing service</td></tr></tbody></table></div>
-<h2 class=lsh>8. Pros and cons</h2>
+<h2 class=lsh id="sec-8-pros-and-cons">8. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>Shows where time is spent across many services.</li><li>Connects related logs and errors for one request.</li><li>Makes failures in distributed systems easier to find.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>Every service must pass the trace ID along.</li><li>Storing traces costs money, so sampling is often needed.</li><li>Adds some overhead to requests.</li></ul>
-<h2 class=lsh>9. Trade-offs</h2>
+<h2 class=lsh id="sec-9-trade-offs">9. Trade-offs</h2>
 <p>More traces give more detail but cost more to store and process.<br>Use sampling to control cost, and keep slow or failed traces for debugging.</p>
-<h2 class=lsh>10. Practical exercises</h2>
+<h2 class=lsh id="sec-10-practical-exercises">10. Practical exercises</h2>
 <p>Exercise 1: What connects all the spans of one request?</p>
 <p>Exercise 2: A trace has spans of 100 ms, 800 ms and 50 ms. Which span would you investigate first?</p>
 <p>Exercise 3: One service does not pass the trace ID to the next service. What happens to the trace?</p>
@@ -58,16 +65,19 @@
 <ul class=lsl><li>Q1. What is a span? Options: A whole request / One step in a trace / A log line / A server. Correct answer: One step in a trace.</li><li>Q2. What is passed between services to connect spans? Options: Trace ID / Password / Cache key / Port number. Correct answer: Trace ID.</li><li>Q3. Why use sampling? Options: To make requests faster / To reduce the cost of storing traces / To increase availability / To remove logs. Correct answer: To reduce the cost of storing traces.</li><li>Q4. Which tool best shows where one request spent its time across services? Options: Metrics / Distributed tracing / Backups / Load balancer. Correct answer: Distributed tracing.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>The trace ID.</li><li>The 800 ms span, because it takes most of the time.</li><li>The trace breaks. The later spans are not linked to the original request.</li><li>Use sampling, and keep slow or failed traces.</li></ol>
-<h2 class=lsh>11. Final revision</h2>
+<h2 class=lsh id="sec-11-final-revision">11. Final revision</h2>
 <p>Distributed Tracing in one minute</p>
 <ul class=lsl><li>What: Follows one request across many services.</li><li>Trace: The whole journey. Span: One step. Trace ID: Connects them.</li><li>How: Create a trace ID, pass it along with each call, collect spans, join by trace ID.</li><li>Use: Find which service or query made a request slow or failed.</li><li>Sampling: Record some traces to control cost.</li><li>Trade-off: More detail costs more storage and needs every service to propagate context.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>Trace ID = Parcel tracking number.</li><li>Span = One stop on the parcel&#39;s journey.</li><li>Trace = The full tracking history.</li></ul></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/distributed-tracing/story/">Read the story for Distributed Tracing</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/monolith-vs-microservices/">Monolith vs Microservices</a></li><li><a href="/learn/service-mesh/">Service Mesh</a></li><li><a href="/learn/latency/">Latency</a></li><li><a href="/learn/api-gateway/">API Gateway</a></li><li><a href="/learn/observability/">Observability (Logs, Metrics, Traces)</a></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/distributed-tracing/story/">Read the story for Distributed Tracing</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/monolith-vs-microservices/">Monolith vs Microservices</a></li><li><a href="/learn/service-mesh/">Service Mesh</a></li><li><a href="/learn/latency/">Latency</a></li><li><a href="/learn/api-gateway/">API Gateway</a></li><li><a href="/learn/observability/">Observability (Logs, Metrics, Traces)</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/observability/">← Observability (Logs, Metrics, Traces)</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-distributed-tracing" data-toc="sec-1-what-is-distributed-tracing">1. What is distributed tracing?</a></li><li><a href="#sec-2-why-do-we-need-distributed-tracing" data-toc="sec-2-why-do-we-need-distributed-tracing">2. Why do we need distributed tracing?</a></li><li><a href="#sec-3-traces-spans-and-trace-ids" data-toc="sec-3-traces-spans-and-trace-ids">3. Traces, spans and trace IDs</a></li><li><a href="#sec-4-how-does-distributed-tracing-work" data-toc="sec-4-how-does-distributed-tracing-work">4. How does distributed tracing work?</a></li><li><a href="#sec-5-tracing-vs-logs-vs-metrics" data-toc="sec-5-tracing-vs-logs-vs-metrics">5. Tracing vs logs vs metrics</a></li><li><a href="#sec-6-sampling" data-toc="sec-6-sampling">6. Sampling</a></li><li><a href="#sec-7-real-world-use-case-slow-crm-deal-save" data-toc="sec-7-real-world-use-case-slow-crm-deal-save">7. Real-world use case: Slow CRM deal save</a></li><li><a href="#sec-8-pros-and-cons" data-toc="sec-8-pros-and-cons">8. Pros and cons</a></li><li><a href="#sec-9-trade-offs" data-toc="sec-9-trade-offs">9. Trade-offs</a></li><li><a href="#sec-10-practical-exercises" data-toc="sec-10-practical-exercises">10. Practical exercises</a></li><li><a href="#sec-11-final-revision" data-toc="sec-11-final-revision">11. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

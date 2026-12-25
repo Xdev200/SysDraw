@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="WebSockets · Backend system design · SysDraw"><meta name="twitter:description" content="A persistent, two-way connection between client and server so either side can send messages instantly, without new requests."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Networking</span><span class="lpcount">0/14</span></div>
+<progress class="lpbar" max="14" value="0" aria-label="0 of 14 topics read"></progress>
+<ol class="lplist"><li data-topic="client-server-model"><a href="/learn/client-server-model/"><i class="lpdot" aria-hidden="true"></i><span>Client-Server Model</span><span class="lsr">, not read yet</span></a></li><li data-topic="http-https"><a href="/learn/http-https/"><i class="lpdot" aria-hidden="true"></i><span>HTTP / HTTPS</span><span class="lsr">, not read yet</span></a></li><li data-topic="dns"><a href="/learn/dns/"><i class="lpdot" aria-hidden="true"></i><span>DNS (Domain Name System)</span><span class="lsr">, not read yet</span></a></li><li data-topic="load-balancer"><a href="/learn/load-balancer/"><i class="lpdot" aria-hidden="true"></i><span>Load Balancer</span><span class="lsr">, not read yet</span></a></li><li data-topic="reverse-proxy"><a href="/learn/reverse-proxy/"><i class="lpdot" aria-hidden="true"></i><span>Reverse Proxy / Proxy</span><span class="lsr">, not read yet</span></a></li><li data-topic="cdn"><a href="/learn/cdn/"><i class="lpdot" aria-hidden="true"></i><span>CDN (Content Delivery Network)</span><span class="lsr">, not read yet</span></a></li><li data-topic="api-gateway"><a href="/learn/api-gateway/"><i class="lpdot" aria-hidden="true"></i><span>API Gateway</span><span class="lsr">, not read yet</span></a></li><li data-topic="rest-vs-graphql"><a href="/learn/rest-vs-graphql/"><i class="lpdot" aria-hidden="true"></i><span>REST vs GraphQL</span><span class="lsr">, not read yet</span></a></li><li data-topic="websockets" class="on"><a href="/learn/websockets/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>WebSockets</span><span class="lsr">, not read yet</span></a></li><li data-topic="long-polling-vs-sse"><a href="/learn/long-polling-vs-sse/"><i class="lpdot" aria-hidden="true"></i><span>Long Polling vs SSE</span><span class="lsr">, not read yet</span></a></li><li data-topic="grpc"><a href="/learn/grpc/"><i class="lpdot" aria-hidden="true"></i><span>gRPC / RPC</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-discovery"><a href="/learn/service-discovery/"><i class="lpdot" aria-hidden="true"></i><span>Service Discovery</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-mesh"><a href="/learn/service-mesh/"><i class="lpdot" aria-hidden="true"></i><span>Service Mesh</span><span class="lsr">, not read yet</span></a></li><li data-topic="authentication-authorization"><a href="/learn/authentication-authorization/"><i class="lpdot" aria-hidden="true"></i><span>Authentication &amp; Authorization</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">WebSockets</li></ol></nav>
 <article>
@@ -20,49 +27,49 @@
 <h1>WebSockets</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>HTTP / HTTPS — Request-response only: the server cannot start sending data to the client.</li><li>Latency — How long one request or message takes.</li><li>Load Balancer — Spreads requests across servers.</li></ul>
-<h2 class=lsh>1. What are WebSockets?</h2>
+<h2 class=lsh id="sec-1-what-are-websockets">1. What are WebSockets?</h2>
 <p>Simple definition: A WebSocket is a persistent, two-way connection between a client and a server. After it is opened, either side can send messages at any time, without starting a new request.</p>
 <p><b>Mental model: A phone call instead of letters</b><br>Imagine two people who need to share news.<br>With letters, one person writes, waits for a reply, and writes again. Each letter is a separate trip.<br>With a phone call, the line stays open. Either person can speak at any moment, and the other hears it right away.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Letters = HTTP requests and responses.</li><li>Phone call = WebSocket connection.</li><li>Speaking at any moment = Either side sending a message.</li></ul>
-<h2 class=lsh>2. Why do we need WebSockets?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-websockets">2. Why do we need WebSockets?</h2>
 <p>Imagine you build a CRM application with a team chat.<br>When one salesperson sends a message, the others should see it immediately.</p>
 <p>With normal HTTP, the client must ask the server for new messages.<br>A common approach is polling: the client asks every few seconds, &quot;Any new messages?&quot;</p>
 <p>Problems with polling:</p>
 <ul class=lsl><li>Most answers are &quot;nothing new&quot;, which wastes requests and server work.</li><li>A message can wait until the next poll, which adds delay.</li><li>Asking more often reduces delay but increases load.</li></ul>
 <p>WebSockets keep one connection open, so the server can push a new message the moment it arrives.</p>
-<h2 class=lsh>3. How does a WebSocket connection work?</h2>
+<h2 class=lsh id="sec-3-how-does-a-websocket-connection-work">3. How does a WebSocket connection work?</h2>
 <ol class=lsl><li>The client sends an HTTP request asking to upgrade the connection to a WebSocket.</li><li>The server agrees with the status 101 Switching Protocols.</li><li>The connection stays open as a WebSocket. Secure WebSockets use wss://, which runs over TLS, like HTTPS.</li><li>Either side sends messages over the open connection.</li><li>Either side can close the connection when it is no longer needed.</li></ol>
 <p><b>Example upgrade request</b><br>GET /chat HTTP/1.1<br>Host: crm.example.com<br>Upgrade: websocket<br>Connection: Upgrade</p>
 <p><b>Example upgrade response</b><br>HTTP/1.1 101 Switching Protocols<br>Upgrade: websocket<br>Connection: Upgrade</p>
 <p>After this, messages are small frames, with much less overhead than a full HTTP request each time.</p>
-<h2 class=lsh>4. Polling vs WebSockets</h2>
+<h2 class=lsh id="sec-4-polling-vs-websockets">4. Polling vs WebSockets</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Short polling</th><th scope=col>WebSockets</th></tr></thead><tbody><tr><td>Connection</td><td>New request each time</td><td>One connection stays open</td></tr><tr><td>Direction</td><td>Client asks, server answers</td><td>Both sides can send at any time</td></tr><tr><td>Delay for new data</td><td>Up to the polling interval</td><td>Very small</td></tr><tr><td>Overhead</td><td>Headers on every request</td><td>Small per message after the handshake</td></tr><tr><td>Wasted work</td><td>Many &quot;nothing new&quot; responses</td><td>Only real messages are sent</td></tr></tbody></table></div>
 <p>Other ways to push updates over HTTP, long polling and SSE, are covered in the next topic, <a class=lstopic href="/learn/long-polling-vs-sse/" data-topic="long-polling-vs-sse">Long Polling vs SSE</a>.</p>
-<h2 class=lsh>5. Keeping connections healthy</h2>
+<h2 class=lsh id="sec-5-keeping-connections-healthy">5. Keeping connections healthy</h2>
 <p>Connections can break, especially on mobile networks.<br>A reliable WebSocket client and server handle:</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Need</th><th scope=col>How</th></tr></thead><tbody><tr><td>Detect a dead connection</td><td>Heartbeats: small ping and pong messages sent regularly</td></tr><tr><td>Recover after a break</td><td>Reconnect automatically, often waiting longer between attempts</td></tr><tr><td>Avoid losing messages</td><td>Track the last received message and fetch missed ones after reconnecting</td></tr><tr><td>Free unused connections</td><td>Close idle connections and clean up on the server</td></tr></tbody></table></div>
-<h2 class=lsh>6. Scaling WebSockets</h2>
+<h2 class=lsh id="sec-6-scaling-websockets">6. Scaling WebSockets</h2>
 <p>A WebSocket connection is stateful: it stays open on one server.<br>This makes scaling harder than stateless HTTP requests.</p>
 <p>Problems:</p>
 <ul class=lsl><li>Each server can hold only a limited number of open connections.</li><li>Two users in the same chat may be connected to different servers. When one sends a message, the other server must learn about it.</li><li>A server restart closes its connections, and clients must reconnect.</li></ul>
 <p>Solutions:</p>
 <ul class=lsl><li>Run several WebSocket servers, and use a load balancer that supports WebSockets.</li><li>Use a shared message broker or pub/sub system, so a message received by one server reaches users connected to other servers.</li><li>Plan for reconnects and deploy carefully, because many clients may reconnect at the same time.</li></ul>
 <p>Example architecture: Clients ↔ WebSocket servers ↔ Pub/Sub broker ↔ Other WebSocket servers</p>
-<h2 class=lsh>7. When to use WebSockets</h2>
+<h2 class=lsh id="sec-7-when-to-use-websockets">7. When to use WebSockets</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Use case</th><th scope=col>Why WebSockets fit</th></tr></thead><tbody><tr><td>Chat</td><td>Messages go both ways and must arrive instantly</td></tr><tr><td>Multiplayer games</td><td>Frequent updates in both directions</td></tr><tr><td>Live collaboration, such as editing together</td><td>Each user&#39;s changes must reach others quickly</td></tr><tr><td>Trading or live dashboards</td><td>Frequent updates from the server</td></tr></tbody></table></div>
 <p>If updates go only from server to client, SSE is often simpler. If updates are rare, polling may be enough.</p>
-<h2 class=lsh>8. Real-world use case: CRM team chat</h2>
+<h2 class=lsh id="sec-8-real-world-use-case-crm-team-chat">8. Real-world use case: CRM team chat</h2>
 <p>The CRM team chat must deliver messages instantly to all members.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Polling wastes requests</td><td>WebSocket connection per client</td></tr><tr><td>Messages delayed until next poll</td><td>Server pushes messages immediately</td></tr><tr><td>Mobile network drops the connection</td><td>Heartbeats and automatic reconnect</td></tr><tr><td>Users connected to different servers</td><td>Shared pub/sub broker between servers</td></tr><tr><td>Too many connections for one server</td><td>More WebSocket servers behind a suitable load balancer</td></tr></tbody></table></div>
-<h2 class=lsh>9. Pros and cons</h2>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>Real-time, two-way communication with low latency.</li><li>Very small overhead per message after the handshake.</li><li>The server can push data without the client asking.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>Stateful connections are harder to load balance and scale.</li><li>Needs heartbeats, reconnect logic and handling of unstable mobile networks.</li><li>Some proxies and firewalls handle WebSockets poorly, and there is no built-in HTTP caching.</li></ul>
-<h2 class=lsh>10. Trade-offs</h2>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
 <p>WebSockets give true real-time, two-way messaging, but add connection state and operational complexity.<br>Use WebSockets when both sides send frequent messages. For one-way updates, consider SSE. For occasional updates, polling may be simpler.</p>
-<h2 class=lsh>11. Practical exercises</h2>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
 <p>Exercise 1: Why does polling waste server work in a chat app?</p>
 <p>Exercise 2: Which HTTP status code does the server return when it agrees to upgrade to a WebSocket?</p>
 <p>Exercise 3: Two chat users are connected to different WebSocket servers. How can a message from one reach the other?</p>
@@ -71,18 +78,21 @@
 <ul class=lsl><li>Q1. What is a WebSocket? Options: A one-time HTTP request / A persistent two-way connection / A DNS record / A database connection pool. Correct answer: A persistent two-way connection.</li><li>Q2. What keeps a WebSocket connection checked for failures? Options: Heartbeats / Caching / Compression / Sharding. Correct answer: Heartbeats.</li><li>Q3. Why are WebSockets harder to scale? Options: They use too much disk / Connections are stateful and stay on one server / They cannot be encrypted / They need DNS. Correct answer: Connections are stateful and stay on one server.</li><li>Q4. Which scheme is used for secure WebSockets? Options: ws:// / wss:// / ftp:// / dns://. Correct answer: wss://.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>Most polling requests get &quot;nothing new&quot;, so the server handles many requests that return no data.</li><li>101 Switching Protocols.</li><li>Through a shared message broker or pub/sub system that passes messages between the servers.</li><li>No. SSE, which sends updates from server to client, is often simpler.</li></ol>
-<h2 class=lsh>12. Final revision</h2>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
 <p>WebSockets in one minute</p>
 <ul class=lsl><li>What: A persistent, two-way connection between client and server.</li><li>Why: Push updates instantly, without repeated polling.</li><li>Start: HTTP upgrade request, then 101 Switching Protocols.</li><li>Keep alive: Heartbeats, reconnects and fetching missed messages.</li><li>Scale: Several servers, a load balancer that supports WebSockets, and a shared pub/sub broker.</li><li>Trade-off: Real-time two-way messaging, but stateful connections are harder to scale.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>HTTP = Letters sent back and forth.</li><li>WebSocket = A phone call where either side can speak at any time.</li></ul>
 <p>The next topic, <a class=lstopic href="/learn/long-polling-vs-sse/" data-topic="long-polling-vs-sse">Long Polling vs SSE</a>, compares two lighter ways to send updates from server to client over plain HTTP.</p></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/websockets/story/">Read the story for WebSockets</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/long-polling-vs-sse/">Long Polling vs SSE</a></li><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/stateless-vs-stateful/">Stateless vs Stateful</a></li><li><a href="/learn/pub-sub/">Pub/Sub (Publish-Subscribe)</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li></ul></section>
-<section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-05-13/">WebSockets</a> <span class="nowrap">(frontend angle)</span></li><li><a href="/learn/fsd-08-14/">WebSockets Networking</a> <span class="nowrap">(network angle)</span></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/websockets/story/">Read the story for WebSockets</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/long-polling-vs-sse/">Long Polling vs SSE</a></li><li><a href="/learn/http-https/">HTTP / HTTPS</a></li><li><a href="/learn/stateless-vs-stateful/">Stateless vs Stateful</a></li><li><a href="/learn/pub-sub/">Pub/Sub (Publish-Subscribe)</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li></ul></section>
+<section><h2 id="sec-also-covered-as">Also covered as</h2><ul class="related"><li><a href="/learn/fsd-05-13/">WebSockets</a> <span class="nowrap">(frontend angle)</span></li><li><a href="/learn/fsd-08-14/">WebSockets Networking</a> <span class="nowrap">(network angle)</span></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/rest-vs-graphql/">← REST vs GraphQL</a><a rel="next" href="/learn/long-polling-vs-sse/">Long Polling vs SSE →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-are-websockets" data-toc="sec-1-what-are-websockets">1. What are WebSockets?</a></li><li><a href="#sec-2-why-do-we-need-websockets" data-toc="sec-2-why-do-we-need-websockets">2. Why do we need WebSockets?</a></li><li><a href="#sec-3-how-does-a-websocket-connection-work" data-toc="sec-3-how-does-a-websocket-connection-work">3. How does a WebSocket connection work?</a></li><li><a href="#sec-4-polling-vs-websockets" data-toc="sec-4-polling-vs-websockets">4. Polling vs WebSockets</a></li><li><a href="#sec-5-keeping-connections-healthy" data-toc="sec-5-keeping-connections-healthy">5. Keeping connections healthy</a></li><li><a href="#sec-6-scaling-websockets" data-toc="sec-6-scaling-websockets">6. Scaling WebSockets</a></li><li><a href="#sec-7-when-to-use-websockets" data-toc="sec-7-when-to-use-websockets">7. When to use WebSockets</a></li><li><a href="#sec-8-real-world-use-case-crm-team-chat" data-toc="sec-8-real-world-use-case-crm-team-chat">8. Real-world use case: CRM team chat</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li><li><a href="#sec-also-covered-as" data-toc="sec-also-covered-as">Also covered as</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

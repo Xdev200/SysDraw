@@ -415,6 +415,45 @@ const CSS='/* '+MARK+'. Do not edit by hand. Static /learn/ pages; colours, type
 '.foot p{max-width:820px;margin:0 auto}\n'+
 LESSON_CSS+
 STORY_CSS+
+
+'/* Reader sidebars on topic and story pages: Phase overview (left) and Contents (right). */\n'+
+'body.rails .lread{display:grid;grid-template-columns:280px minmax(0,1fr) 250px;align-items:start}\n'+
+'body.rails .wrap{width:100%;max-width:820px}\n'+
+'.ldock{display:none}\n'+
+'.lphase,.ltoc{position:sticky;top:0;height:calc(100vh - 61px);max-height:calc(100vh - 61px);overflow-y:auto;background:var(--surface-raised);padding:var(--s-5) var(--s-4) var(--s-6)}\n'+
+'.lphase{border-right:2px solid var(--rule)}.ltoc{border-left:2px solid var(--rule)}\n'+
+'.lpback{display:inline-block;margin:0 0 var(--s-5);padding:var(--s-1) var(--s-2);font-size:var(--fs-xs);font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--accent)}\n'+
+'.lphead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-2);padding:0 var(--s-2)}\n'+
+'.lptitle,.lpcount{font-size:var(--fs-xs);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-mut)}\n'+
+'.lpcount{letter-spacing:0;font-variant-numeric:tabular-nums}\n'+
+'.lpbar{display:block;width:calc(100% - 2 * var(--s-2));height:5px;margin:var(--s-2) var(--s-2) var(--s-4);border:0;border-radius:var(--r-pill);background:var(--rule);overflow:hidden;appearance:none;-webkit-appearance:none}\n'+
+'.lpbar::-webkit-progress-bar{background:var(--rule)}.lpbar::-webkit-progress-value{background:var(--accent)}.lpbar::-moz-progress-bar{background:var(--accent)}\n'+
+'.lplist{list-style:none;margin:0;padding:0}.lplist li{margin:2px 0}\n'+
+'.lplist a{display:flex;align-items:flex-start;gap:var(--s-3);padding:9px 10px 9px 12px;border-left:3px solid transparent;border-radius:var(--r-md);color:var(--text-mut);text-decoration:none;font-size:var(--fs-md);line-height:1.35}\n'+
+'.lplist a:hover{background:var(--surface-sunk);color:var(--text)}\n'+
+'.lplist li.done a{color:var(--text)}\n'+
+'.lplist li.on a,.lplist li.on a:hover{background:var(--accent-tint);border-left-color:var(--accent);color:var(--accent);font-weight:700}\n'+
+'.lpdot{flex:none;width:11px;height:11px;margin-top:5px;border-radius:50%;border:1.5px dashed var(--text-mut)}\n'+
+'.lplist li.done .lpdot,.lplist li.on .lpdot{border:0;background:var(--accent)}\n'+
+'.lsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n'+
+'.ltoclab{margin:0 0 var(--s-3);font-size:var(--fs-xs);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}\n'+
+'.ltocrail{border-left:1.5px solid var(--rule)}\n'+
+'.ltoclist,.ltoclist ol{list-style:none;margin:0;padding:0}\n'+
+'.ltoclist a{display:block;padding:7px 10px 7px 14px;margin-left:-1.5px;border-left:2px solid transparent;border-radius:0 var(--r-sm) var(--r-sm) 0;color:var(--text-mut);text-decoration:none;font-size:var(--fs-md);line-height:1.35}\n'+
+'.ltoclist a:hover{background:var(--surface-sunk);color:var(--text)}\n'+
+'.ltoclist a.on{color:var(--accent);font-weight:700;border-left-color:var(--accent)}\n'+
+'.ltoclist ol a{padding-left:30px;font-size:var(--fs-sm)}\n'+
+'body.rails article [id^="sec-"]{scroll-margin-top:var(--s-4)}\n'+
+'@media (max-width:1099px){\n'+
+' body.rails .lread{display:flex;flex-direction:column}\n .lphase{order:-2}.ltoc{order:-1}\n'+
+' .ldock{display:flex;gap:var(--s-2);padding:var(--s-2) var(--s-4);border-bottom:2px solid var(--rule);background:var(--surface)}\n'+
+' .ldockbtn{position:relative;display:inline-flex;align-items:center;padding:6px 12px;font-size:var(--fs-xs);font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--surface-raised);border:var(--bw) solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-0);cursor:pointer}\n'+
+' .lchk{position:absolute;opacity:0;width:1px;height:1px;margin:0}\n'+
+' .ldockbtn:has(.lchk:focus-visible){outline:3px solid var(--accent);outline-offset:2px}\n'+
+' .ldockbtn:has(.lchk:checked){background:var(--accent-tint)}\n'+
+' .lphase,.ltoc{display:none;position:static;height:auto;max-height:60vh;border:0;border-bottom:2px solid var(--line)}\n'+
+' body.rails:has(#lphOpen:checked) .lphase,body.rails:has(#ltocOpen:checked) .ltoc{display:block}\n'+
+'}\n'+
 '/* Theme toggle (js/theme.js sets <html data-theme>). Shows a moon in light mode and a sun in dark mode. */\n'+
 '.top nav{align-items:center}\n'+
 '.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:-6px 0;padding:0;cursor:pointer;background:var(--surface-raised);color:var(--text);border:var(--bw) solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-0)}\n'+
@@ -426,6 +465,55 @@ STORY_CSS+
 'html[data-theme="dark"] .btn.pri{color:var(--on-bright)}\n'+
 '@media (max-width:600px){.top{padding:var(--s-3) var(--s-4)}.wrap{padding:var(--s-4)}h1{font-size:28px}article section,.angle{padding:var(--s-3) var(--s-4)}.cat{padding:var(--s-2) var(--s-4) var(--s-3)}}\n';
 
+
+// ---------- reader sidebars (Phase overview left, Contents right) ----------
+// Topic and story pages get the same two sidebars as the in-app reader. Both are static HTML: the Contents is built from the
+// page's own h2/h3 headings, which get stable ids ("sec-<slug>", -2, -3 for repeats). js/learn-nav.js only adds the read marks
+// (from localStorage 'sysdraw.viewed') and the scrollspy, so the pages still work without it.
+const lslug=t=>String(t).replace(/&[a-z#0-9]+;/g,' ').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'section';
+function withHeadingIds(html){
+  const used=new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])),heads=[];
+  const out=html.replace(/<(h[23])(\s[^>]*)?>([\s\S]*?)<\/\1>/g,(m,tag,attrs,inner)=>{
+    attrs=attrs||'';
+    const label=inner.replace(/<[^>]+>/g,'').trim();
+    let id=(/\sid="([^"]+)"/.exec(attrs)||[])[1];
+    if(!id){const base='sec-'+lslug(label);id=base;let n=2;while(used.has(id))id=base+'-'+(n++);attrs+=' id="'+id+'"'}
+    used.add(id);heads.push({id,label,level:tag==='h3'?3:2});
+    return '<'+tag+attrs+'>'+inner+'</'+tag+'>'});
+  return {html:out,heads};
+}
+function tocList(heads){
+  const top=[];let seen=false;
+  heads.forEach(h=>{const it={...h,children:[]};if(h.level===3&&seen&&top.length)top[top.length-1].children.push(it);else{top.push(it);if(h.level===2)seen=true}});
+  const li=it=>'<li><a href="#'+it.id+'" data-toc="'+it.id+'">'+it.label+'</a>'+(it.children.length?'<ol>'+it.children.map(li).join('')+'</ol>':'')+'</li>';
+  return top.map(li).join('');
+}
+function phaseAside(c,ctx){
+  const g=ctx.groups.find(g=>g.items.some(x=>x.id===c.id));
+  const back='<a class="lpback" href="/learn/#'+(c.track==='frontend'?'frontend':'backend')+'">← Phase overview</a>\n';
+  if(!g)return '<aside class="lphase" aria-label="Phase overview">'+back+'</aside>\n';
+  const items=g.items.map(x=>'<li data-topic="'+x.id+'"'+(x.id===c.id?' class="on"':'')+'><a href="'+conceptUrl(x.id)+'"'+(x.id===c.id?' aria-current="page"':'')+'><i class="lpdot" aria-hidden="true"></i><span>'+esc(displayTitle(x))+'</span><span class="lsr">, not read yet</span></a></li>').join('');
+  return '<aside class="lphase" aria-label="Phase overview">'+back+
+    '<div class="lphead"><span class="lptitle">'+esc(generic(g.label))+'</span><span class="lpcount">0/'+g.items.length+'</span></div>\n'+
+    '<progress class="lpbar" max="'+g.items.length+'" value="0" aria-label="0 of '+g.items.length+' topics read"></progress>\n'+
+    '<ol class="lplist">'+items+'</ol></aside>\n';
+}
+function addRails(page,c,ctx,depth){
+  let h=page.html;
+  const a=h.indexOf('<main id="main" class="wrap">'),z=h.indexOf('</main>');
+  if(a<0||z<a)throw new Error('no main in '+page.path);
+  const art0=h.indexOf('<article',a),art1=h.indexOf('</article>',a);
+  const r=withHeadingIds(h.slice(art0,art1));
+  h=h.slice(0,art0)+r.html+h.slice(art1);
+  const z2=h.indexOf('</main>');
+  const dock='<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>\n';
+  const toc='<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist">'+tocList(r.heads)+'</ol></div></nav>\n';
+  h=h.slice(0,a)+dock+'<div class="lread">\n'+phaseAside(c,ctx)+h.slice(a,z2)+'</main>\n'+toc+'</div>\n'+h.slice(z2+7);
+  const up='../'.repeat(depth);
+  h=h.replace('<link rel="icon"','<script src="'+up+'js/reader-nav.js" defer></script><script src="'+up+'js/learn-nav.js" defer></script>\n<link rel="icon"');
+  h=h.replace('<body class="','<body class="rails ');
+  return {...page,html:h};
+}
 // ---------- build ----------
 function buildPages(opts={}){
   const withStories=opts.stories===undefined?STORY_PAGES:!!opts.stories;
@@ -437,9 +525,9 @@ function buildPages(opts={}){
   const ctx={concepts,byId,dupById,dupsOf,storyIds,modules:loadFrontendModules(),withStories,prev:new Map(),next:new Map()};
   ctx.groups=groupsOf(ctx);
   for(const g of ctx.groups)g.items.forEach((c,i)=>{if(i>0)ctx.prev.set(c.id,g.items[i-1].id);if(i<g.items.length-1)ctx.next.set(c.id,g.items[i+1].id)});
-  const pages=[renderIndex(ctx),...concepts.map(c=>renderConcept(c,ctx))];
+  const pages=[renderIndex(ctx),...concepts.map(c=>addRails(renderConcept(c,ctx),c,ctx,2))];
   if(withStories){
-    for(const st of stories){const c=byId.get(st.id);if(!c)throw new Error('story without concept '+st.id);if(dupById.has(st.id))throw new Error('story on a duplicate topic '+st.id);pages.push(renderStory(st,c,ctx))}
+    for(const st of stories){const c=byId.get(st.id);if(!c)throw new Error('story without concept '+st.id);if(dupById.has(st.id))throw new Error('story on a duplicate topic '+st.id);pages.push(addRails(renderStory(st,c,ctx),c,ctx,3))}
     pages.push({path:'sitemap.xml',html:renderSitemap(sitemapPaths(ctx))});
   }
   pages.push({path:'learn/learn.css',html:CSS});

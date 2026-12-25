@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CDN (Content Delivery Network) · Backend system design · SysDraw"><meta name="twitter:description" content="A worldwide network of servers that keep copies of your content close to users so it loads fast from nearby."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Networking</span><span class="lpcount">0/14</span></div>
+<progress class="lpbar" max="14" value="0" aria-label="0 of 14 topics read"></progress>
+<ol class="lplist"><li data-topic="client-server-model"><a href="/learn/client-server-model/"><i class="lpdot" aria-hidden="true"></i><span>Client-Server Model</span><span class="lsr">, not read yet</span></a></li><li data-topic="http-https"><a href="/learn/http-https/"><i class="lpdot" aria-hidden="true"></i><span>HTTP / HTTPS</span><span class="lsr">, not read yet</span></a></li><li data-topic="dns"><a href="/learn/dns/"><i class="lpdot" aria-hidden="true"></i><span>DNS (Domain Name System)</span><span class="lsr">, not read yet</span></a></li><li data-topic="load-balancer"><a href="/learn/load-balancer/"><i class="lpdot" aria-hidden="true"></i><span>Load Balancer</span><span class="lsr">, not read yet</span></a></li><li data-topic="reverse-proxy"><a href="/learn/reverse-proxy/"><i class="lpdot" aria-hidden="true"></i><span>Reverse Proxy / Proxy</span><span class="lsr">, not read yet</span></a></li><li data-topic="cdn" class="on"><a href="/learn/cdn/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>CDN (Content Delivery Network)</span><span class="lsr">, not read yet</span></a></li><li data-topic="api-gateway"><a href="/learn/api-gateway/"><i class="lpdot" aria-hidden="true"></i><span>API Gateway</span><span class="lsr">, not read yet</span></a></li><li data-topic="rest-vs-graphql"><a href="/learn/rest-vs-graphql/"><i class="lpdot" aria-hidden="true"></i><span>REST vs GraphQL</span><span class="lsr">, not read yet</span></a></li><li data-topic="websockets"><a href="/learn/websockets/"><i class="lpdot" aria-hidden="true"></i><span>WebSockets</span><span class="lsr">, not read yet</span></a></li><li data-topic="long-polling-vs-sse"><a href="/learn/long-polling-vs-sse/"><i class="lpdot" aria-hidden="true"></i><span>Long Polling vs SSE</span><span class="lsr">, not read yet</span></a></li><li data-topic="grpc"><a href="/learn/grpc/"><i class="lpdot" aria-hidden="true"></i><span>gRPC / RPC</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-discovery"><a href="/learn/service-discovery/"><i class="lpdot" aria-hidden="true"></i><span>Service Discovery</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-mesh"><a href="/learn/service-mesh/"><i class="lpdot" aria-hidden="true"></i><span>Service Mesh</span><span class="lsr">, not read yet</span></a></li><li data-topic="authentication-authorization"><a href="/learn/authentication-authorization/"><i class="lpdot" aria-hidden="true"></i><span>Authentication &amp; Authorization</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">CDN (Content Delivery Network)</li></ol></nav>
 <article>
@@ -20,42 +27,42 @@
 <h1>CDN (Content Delivery Network)</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>Latency — Users far from the server wait longer.</li><li>DNS — Names can send users to different locations.</li><li>Reverse Proxy / Proxy — A middleman that can cache responses.</li></ul>
-<h2 class=lsh>1. What is a CDN?</h2>
+<h2 class=lsh id="sec-1-what-is-a-cdn">1. What is a CDN?</h2>
 <p>Simple definition: A CDN (Content Delivery Network) is a worldwide network of servers that keep copies of your content close to users, so it loads quickly from a nearby location.</p>
 <p>The main parts:</p>
 <ul class=lsl><li>Origin: Your own server or storage, where the original content lives.</li><li>Edge servers: CDN servers in many locations around the world.</li><li>Point of presence (PoP): A CDN location with edge servers.</li></ul>
 <p><b>Mental model: Local branches of a warehouse</b><br>Imagine a company that sells spare parts from one central warehouse.<br>Customers far away wait days for delivery.<br>So the company opens local branches in many cities and stocks copies of popular parts there.<br>Customers get parts from the nearest branch. Only when a branch does not have a part does it ask the central warehouse.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Central warehouse = Origin server.</li><li>Local branches = Edge servers.</li><li>Stocked copies = Cached content.</li><li>Asking the warehouse = Fetching from the origin on a cache miss.</li></ul>
-<h2 class=lsh>2. Why do we need a CDN?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-a-cdn">2. Why do we need a CDN?</h2>
 <p>Imagine you build a CRM application.<br>The CRM servers are in one region. The app loads images, scripts, styles and exported reports.</p>
 <p>Users in the same region get these files quickly.<br>Users on another continent wait much longer, because every file travels a long distance, as you saw in <a class=lstopic href="/learn/latency/" data-topic="latency">Latency</a>.<br>During a busy period, thousands of users download the same files from the origin, which adds load and cost.</p>
 <p>A CDN keeps copies of these files near users, so they load faster and the origin does less work.</p>
-<h2 class=lsh>3. How does a CDN work?</h2>
+<h2 class=lsh id="sec-3-how-does-a-cdn-work">3. How does a CDN work?</h2>
 <ol class=lsl><li>The user requests a file, such as logo.png.</li><li>DNS or routing sends the request to a nearby edge server.</li><li>If the edge server has a fresh copy, it returns it. This is a cache hit.</li><li>If not, the edge server fetches the file from the origin. This is a cache miss.</li><li>The edge server stores a copy, following the caching rules, and returns the file.</li><li>Later requests for the same file from nearby users are served from the edge.</li></ol>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Result</th><th scope=col>What happens</th><th scope=col>Speed</th></tr></thead><tbody><tr><td>Cache hit</td><td>Edge server already has a fresh copy</td><td>Fast</td></tr><tr><td>Cache miss</td><td>Edge server fetches from the origin, then caches it</td><td>Slower for this request</td></tr></tbody></table></div>
 <p>The share of requests served from cache is the cache hit ratio. A higher hit ratio means faster responses and less load on the origin.</p>
-<h2 class=lsh>4. What can a CDN cache?</h2>
+<h2 class=lsh id="sec-4-what-can-a-cdn-cache">4. What can a CDN cache?</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Content</th><th scope=col>CDN fit</th><th scope=col>Why</th></tr></thead><tbody><tr><td>Images, scripts, styles, fonts</td><td>Very good</td><td>Same for all users, changes rarely</td></tr><tr><td>Videos and downloads</td><td>Very good</td><td>Large files, heavy on bandwidth</td></tr><tr><td>Public pages that change rarely</td><td>Good</td><td>Can be cached for a while</td></tr><tr><td>Personalised data, such as a user&#39;s deals</td><td>Poor</td><td>Different for each user</td></tr><tr><td>Rapidly changing data</td><td>Poor</td><td>Cached copies become stale quickly</td></tr></tbody></table></div>
 <p>Some CDNs can also cache certain API responses for a short time, using caching headers.</p>
-<h2 class=lsh>5. Cache freshness and invalidation</h2>
+<h2 class=lsh id="sec-5-cache-freshness-and-invalidation">5. Cache freshness and invalidation</h2>
 <p>A cached copy can become old when the original changes. This is called stale content.</p>
 <p>Ways to control freshness:</p>
 <ul class=lsl><li>TTL and caching headers: For example, Cache-Control: max-age=86400 lets a copy be reused for one day.</li><li>Versioned file names: logo.v2.png or app.3f9a1c.js. When the file changes, its name changes, so users fetch the new file.</li><li>Invalidation (purge): Tell the CDN to remove cached copies, so the next request fetches the new version from the origin.</li></ul>
 <p>Versioned file names work well for static files, because old copies can be cached for a long time without risk.</p>
-<h2 class=lsh>6. Other benefits of a CDN</h2>
+<h2 class=lsh id="sec-6-other-benefits-of-a-cdn">6. Other benefits of a CDN</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Benefit</th><th scope=col>How</th></tr></thead><tbody><tr><td>Lower latency</td><td>Content is served from nearby edge servers</td></tr><tr><td>Less origin load</td><td>Most requests are served by the CDN</td></tr><tr><td>Handles spikes</td><td>Edge servers absorb sudden traffic</td></tr><tr><td>Protection</td><td>Many CDNs absorb large traffic floods (DDoS attacks)</td></tr><tr><td>Lower origin bandwidth cost</td><td>Less data leaves the origin</td></tr></tbody></table></div>
-<h2 class=lsh>7. Real-world use case: CRM users across continents</h2>
+<h2 class=lsh id="sec-7-real-world-use-case-crm-users-across-continents">7. Real-world use case: CRM users across continents</h2>
 <p>The CRM has users in several continents. The app&#39;s images and scripts load slowly for distant users, and the origin serves every file.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Distant users wait long for static files</td><td>Serve them from nearby edge servers</td></tr><tr><td>Origin serves the same files again and again</td><td>Cache them at the CDN</td></tr><tr><td>Updated script still shows the old version</td><td>Versioned file names or invalidation</td></tr><tr><td>Traffic spike during a big event</td><td>CDN absorbs most static traffic</td></tr><tr><td>Personalised deal data</td><td>Serve from the origin or cache only briefly</td></tr></tbody></table></div>
-<h2 class=lsh>8. Pros and cons</h2>
+<h2 class=lsh id="sec-8-pros-and-cons">8. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>Much lower latency for users far from your servers.</li><li>Takes most traffic away from the origin, saving cost.</li><li>Absorbs traffic spikes and large attacks.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>Stale content if cache invalidation is not handled well.</li><li>Extra cost and dependency on a CDN provider.</li><li>Personalised or rapidly changing content is hard to cache.</li></ul>
-<h2 class=lsh>9. Trade-offs</h2>
+<h2 class=lsh id="sec-9-trade-offs">9. Trade-offs</h2>
 <p>Longer caching improves speed and reduces origin load, but increases the chance of serving stale content.<br>Cache static files for a long time with versioned names. Use short TTLs or no caching for content that changes often or is personal.</p>
-<h2 class=lsh>10. Practical exercises</h2>
+<h2 class=lsh id="sec-10-practical-exercises">10. Practical exercises</h2>
 <p>Exercise 1: A user requests an image, and the edge server already has a fresh copy. Is this a cache hit or a cache miss?</p>
 <p>Exercise 2: After a release, some users still see the old stylesheet. Name two ways to fix this.</p>
 <p>Exercise 3: Which is a better fit for a CDN: the company logo or a user&#39;s personal deal list? Why?</p>
@@ -64,18 +71,21 @@
 <ul class=lsl><li>Q1. What is the main purpose of a CDN? Options: Store the main database / Serve content from locations close to users / Balance database writes / Encrypt passwords. Correct answer: Serve content from locations close to users.</li><li>Q2. What is the origin? Options: A nearby edge server / The source server where the original content lives / The user&#39;s browser / A DNS resolver. Correct answer: The source server where the original content lives.</li><li>Q3. What is a cache miss? Options: The edge server has a fresh copy / The edge server must fetch the content from the origin / The file is deleted / The user is offline. Correct answer: The edge server must fetch the content from the origin.</li><li>Q4. Which content is hardest to cache on a CDN? Options: Logo images / Font files / Each user&#39;s personalised data / Video files. Correct answer: Each user&#39;s personalised data.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>A cache hit.</li><li>Use versioned file names, or invalidate (purge) the cached copies on the CDN.</li><li>The company logo, because it is the same for all users and changes rarely. A personal deal list is different for each user.</li><li>Most requests are served from edge servers, so fewer requests reach the origin.</li></ol>
-<h2 class=lsh>11. Final revision</h2>
+<h2 class=lsh id="sec-11-final-revision">11. Final revision</h2>
 <p>CDN in one minute</p>
 <ul class=lsl><li>What: A network of edge servers that keep copies of content close to users.</li><li>Parts: Origin, edge servers, points of presence.</li><li>Hit or miss: A hit is served from the edge; a miss fetches from the origin.</li><li>Best for: Static files, videos and downloads.</li><li>Freshness: TTLs, versioned file names and invalidation.</li><li>Trade-off: Longer caching is faster but risks stale content.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>CDN = Local branches that stock copies of popular parts.</li><li>Origin = The central warehouse.</li></ul>
 <p>The next topic, <a class=lstopic href="/learn/api-gateway/" data-topic="api-gateway">API Gateway</a>, explains how one front door can manage API requests to many backend services.</p></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/cdn/story/">Read the story for CDN (Content Delivery Network)</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/caching/">Caching</a></li><li><a href="/learn/latency/">Latency</a></li><li><a href="/learn/blob-storage/">Blob Storage</a></li><li><a href="/learn/dns/">DNS (Domain Name System)</a></li><li><a href="/learn/reverse-proxy/">Reverse Proxy / Proxy</a></li></ul></section>
-<section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-08-05/">CDN Architecture</a> <span class="nowrap">(frontend angle)</span></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/cdn/story/">Read the story for CDN (Content Delivery Network)</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/caching/">Caching</a></li><li><a href="/learn/latency/">Latency</a></li><li><a href="/learn/blob-storage/">Blob Storage</a></li><li><a href="/learn/dns/">DNS (Domain Name System)</a></li><li><a href="/learn/reverse-proxy/">Reverse Proxy / Proxy</a></li></ul></section>
+<section><h2 id="sec-also-covered-as">Also covered as</h2><ul class="related"><li><a href="/learn/fsd-08-05/">CDN Architecture</a> <span class="nowrap">(frontend angle)</span></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/reverse-proxy/">← Reverse Proxy / Proxy</a><a rel="next" href="/learn/api-gateway/">API Gateway →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-a-cdn" data-toc="sec-1-what-is-a-cdn">1. What is a CDN?</a></li><li><a href="#sec-2-why-do-we-need-a-cdn" data-toc="sec-2-why-do-we-need-a-cdn">2. Why do we need a CDN?</a></li><li><a href="#sec-3-how-does-a-cdn-work" data-toc="sec-3-how-does-a-cdn-work">3. How does a CDN work?</a></li><li><a href="#sec-4-what-can-a-cdn-cache" data-toc="sec-4-what-can-a-cdn-cache">4. What can a CDN cache?</a></li><li><a href="#sec-5-cache-freshness-and-invalidation" data-toc="sec-5-cache-freshness-and-invalidation">5. Cache freshness and invalidation</a></li><li><a href="#sec-6-other-benefits-of-a-cdn" data-toc="sec-6-other-benefits-of-a-cdn">6. Other benefits of a CDN</a></li><li><a href="#sec-7-real-world-use-case-crm-users-across-continents" data-toc="sec-7-real-world-use-case-crm-users-across-continents">7. Real-world use case: CRM users across continents</a></li><li><a href="#sec-8-pros-and-cons" data-toc="sec-8-pros-and-cons">8. Pros and cons</a></li><li><a href="#sec-9-trade-offs" data-toc="sec-9-trade-offs">9. Trade-offs</a></li><li><a href="#sec-10-practical-exercises" data-toc="sec-10-practical-exercises">10. Practical exercises</a></li><li><a href="#sec-11-final-revision" data-toc="sec-11-final-revision">11. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li><li><a href="#sec-also-covered-as" data-toc="sec-also-covered-as">Also covered as</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

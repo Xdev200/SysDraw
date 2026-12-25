@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Vertical vs Horizontal Scaling · Backend system design · SysDraw"><meta name="twitter:description" content="Vertical scaling makes one machine bigger; horizontal scaling adds more machines that share the work."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Foundations</span><span class="lpcount">0/8</span></div>
+<progress class="lpbar" max="8" value="0" aria-label="0 of 8 topics read"></progress>
+<ol class="lplist"><li data-topic="scalability"><a href="/learn/scalability/"><i class="lpdot" aria-hidden="true"></i><span>Scalability</span><span class="lsr">, not read yet</span></a></li><li data-topic="vertical-vs-horizontal-scaling" class="on"><a href="/learn/vertical-vs-horizontal-scaling/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>Vertical vs Horizontal Scaling</span><span class="lsr">, not read yet</span></a></li><li data-topic="latency"><a href="/learn/latency/"><i class="lpdot" aria-hidden="true"></i><span>Latency</span><span class="lsr">, not read yet</span></a></li><li data-topic="throughput"><a href="/learn/throughput/"><i class="lpdot" aria-hidden="true"></i><span>Throughput</span><span class="lsr">, not read yet</span></a></li><li data-topic="availability"><a href="/learn/availability/"><i class="lpdot" aria-hidden="true"></i><span>Availability</span><span class="lsr">, not read yet</span></a></li><li data-topic="reliability"><a href="/learn/reliability/"><i class="lpdot" aria-hidden="true"></i><span>Reliability</span><span class="lsr">, not read yet</span></a></li><li data-topic="observability"><a href="/learn/observability/"><i class="lpdot" aria-hidden="true"></i><span>Observability (Logs, Metrics, Traces)</span><span class="lsr">, not read yet</span></a></li><li data-topic="distributed-tracing"><a href="/learn/distributed-tracing/"><i class="lpdot" aria-hidden="true"></i><span>Distributed Tracing</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">Vertical vs Horizontal Scaling</li></ol></nav>
 <article>
@@ -20,47 +27,47 @@
 <h1>Vertical vs Horizontal Scaling</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>Scalability — Can my system handle more work?</li></ul>
-<h2 class=lsh>1. What are vertical and horizontal scaling?</h2>
+<h2 class=lsh id="sec-1-what-are-vertical-and-horizontal-scaling">1. What are vertical and horizontal scaling?</h2>
 <p>Simple definition:</p>
 <ul class=lsl><li>Vertical scaling (scaling up) makes one machine bigger: more CPU, memory or disk.</li><li>Horizontal scaling (scaling out) adds more machines that share the work.</li></ul>
 <p><b>Mental model: A bigger kitchen or more kitchens</b><br>Imagine a restaurant whose kitchen cannot keep up with orders.<br>Option A: Make the one kitchen bigger. Buy larger ovens and hire more cooks in the same kitchen.<br>Option B: Open more kitchens that share the orders.</p>
 <p>Option A is vertical scaling. Option B is horizontal scaling.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Kitchen = Server.</li><li>Bigger kitchen = More CPU, memory or disk on the same server.</li><li>More kitchens = More servers behind a load balancer.</li></ul>
-<h2 class=lsh>2. Why do we need to choose?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-to-choose">2. Why do we need to choose?</h2>
 <p>Imagine you build a CRM application.<br>Initially: 100 users. 50 API requests per second. Everything works fine.<br>After six months: 10,000 users. 2,000 API requests per second.</p>
 <p>The CRM is slowing down under load, and you need to add capacity.<br>The first decision is how: make the current machines bigger, or add more machines.<br>The two options have very different limits, costs and effects on availability.</p>
-<h2 class=lsh>3. Vertical scaling (scaling up)</h2>
+<h2 class=lsh id="sec-3-vertical-scaling-scaling-up">3. Vertical scaling (scaling up)</h2>
 <p>Example: Your database server has 4 CPU cores and 16 GB memory. You upgrade it to 16 CPU cores and 64 GB memory.</p>
 <p>How it works:</p>
 <ul class=lsl><li>Replace the machine, or resize it in the cloud.</li><li>The application usually needs no code changes.</li><li>All data stays on one machine, so strong consistency is easy.</li></ul>
 <p>Limits:</p>
 <ul class=lsl><li>There is a largest machine you can buy.</li><li>Large machines become expensive quickly.</li><li>The one machine is a single point of failure. If it goes down, everything goes down.</li><li>Upgrading often needs a restart, which can cause downtime.</li></ul>
-<h2 class=lsh>4. Horizontal scaling (scaling out)</h2>
+<h2 class=lsh id="sec-4-horizontal-scaling-scaling-out">4. Horizontal scaling (scaling out)</h2>
 <p>Example: Your CRM runs on 1 application server. You add 2 more servers and put a load balancer in front of them.</p>
 <p>How it works:</p>
 <ul class=lsl><li>Add more servers of the same kind.</li><li>A load balancer distributes requests across them.</li><li>Servers should be stateless, so any server can handle any request.</li><li>If one server fails, the others keep serving.</li></ul>
 <p>What it needs:</p>
 <ul class=lsl><li>Stateless servers. Store sessions in a shared store, not in one server&#39;s memory.</li><li>A load balancer with health checks.</li><li>A plan for shared resources, such as the database, which can become the bottleneck.</li></ul>
 <p>Important: Adding servers does not guarantee proportional improvement. If the database cannot keep up, more application servers will not help much.</p>
-<h2 class=lsh>5. Vertical vs horizontal scaling</h2>
+<h2 class=lsh id="sec-5-vertical-vs-horizontal-scaling">5. Vertical vs horizontal scaling</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Vertical scaling</th><th scope=col>Horizontal scaling</th></tr></thead><tbody><tr><td>How</td><td>Bigger machine</td><td>More machines</td></tr><tr><td>Code changes</td><td>Usually none</td><td>Often needed (stateless servers, load balancing)</td></tr><tr><td>Capacity limit</td><td>Largest machine available</td><td>Many machines, but shared resources can limit it</td></tr><tr><td>Failure</td><td>One machine is a single point of failure</td><td>Other machines can keep serving</td></tr><tr><td>Cost</td><td>Cheap at first, expensive at the high end</td><td>Fits elastic cloud pricing</td></tr><tr><td>Downtime when scaling</td><td>Often needs a restart</td><td>Servers can be added while running</td></tr></tbody></table></div>
-<h2 class=lsh>6. When to use which?</h2>
+<h2 class=lsh id="sec-6-when-to-use-which">6. When to use which?</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Situation</th><th scope=col>Usual choice</th><th scope=col>Why</th></tr></thead><tbody><tr><td>Database running out of CPU, early on</td><td>Vertical</td><td>Quick, and no code changes</td></tr><tr><td>Need high availability</td><td>Horizontal</td><td>Other servers keep serving if one fails</td></tr><tr><td>Traffic is spiky</td><td>Horizontal</td><td>Add and remove servers as traffic changes</td></tr><tr><td>Already on the largest machine</td><td>Horizontal</td><td>Vertical scaling has reached its limit</td></tr><tr><td>Application servers under load</td><td>Horizontal</td><td>Easy to copy stateless servers</td></tr></tbody></table></div>
 <p>Many systems use both: scale up first because it is simple, then scale out when one machine is not enough or availability matters.</p>
-<h2 class=lsh>7. Real-world use case: CRM growth</h2>
+<h2 class=lsh id="sec-7-real-world-use-case-crm-growth">7. Real-world use case: CRM growth</h2>
 <p>One CRM server handles 100 requests per second.<br>Traffic grows to 300 requests per second.</p>
 <p>Option A: Upgrade the server to a bigger machine. It might handle 300 requests per second. Simple, but still one machine.<br>Option B: Add two more similar servers behind a load balancer. They might handle about 300 requests per second too, if the shared database can keep up.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>One server at its CPU limit, quick fix needed</td><td>Vertical scaling</td></tr><tr><td>Server failure takes the CRM down</td><td>Horizontal scaling behind a load balancer</td></tr><tr><td>Sessions stored in one server&#39;s memory</td><td>Move sessions to a shared store, then scale out</td></tr><tr><td>Database is the bottleneck</td><td>Scale the database: caching, read replicas or sharding</td></tr></tbody></table></div>
-<h2 class=lsh>8. Pros and cons</h2>
+<h2 class=lsh id="sec-8-pros-and-cons">8. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>Vertical: simple, no code changes, and strong consistency is easy on one machine.</li><li>Horizontal: near-unlimited capacity, fault tolerant, and fits elastic cloud pricing.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>Vertical: a hard upper limit, expensive at the high end, and a single point of failure.</li><li>Horizontal: needs stateless design, load balancing and handling of partial failures.</li></ul>
-<h2 class=lsh>9. Trade-offs</h2>
+<h2 class=lsh id="sec-9-trade-offs">9. Trade-offs</h2>
 <p>Vertical scaling is simpler but runs out of room. Horizontal scaling grows further but adds distributed-system complexity.</p>
 <p>Scale up first when it is cheap and fast, especially for databases early on. Scale out when you need high availability, have outgrown one machine, or traffic is spiky.</p>
-<h2 class=lsh>10. Practical exercises</h2>
+<h2 class=lsh id="sec-10-practical-exercises">10. Practical exercises</h2>
 <p>Exercise 1: Your database is on one server and is running out of CPU. Which option is usually the quickest first step?</p>
 <p>Exercise 2: Why is one very large server still a risk even if it is fast enough?</p>
 <p>Exercise 3: You add 2 application servers, but users keep getting logged out at random. Sessions are stored in each server&#39;s memory. What is the problem?</p>
@@ -69,16 +76,19 @@
 <ul class=lsl><li>Q1. Upgrading one server from 16 GB to 64 GB memory is which type of scaling? Options: Horizontal / Vertical / Sharding / Replication. Correct answer: Vertical scaling.</li><li>Q2. Adding 3 servers behind a load balancer is which type of scaling? Options: Horizontal / Vertical / Caching / Indexing. Correct answer: Horizontal scaling.</li><li>Q3. Which is a main drawback of vertical scaling? Options: Needs a load balancer / Hard upper limit and a single point of failure / Needs stateless servers / Needs sharding. Correct answer: Hard upper limit and a single point of failure.</li><li>Q4. What should be true of servers before scaling out? Options: Each keeps sessions in its own memory / They are stateless / Each has a different database / They run different code. Correct answer: They are stateless.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>Vertical scaling, because it needs no code changes.</li><li>It is a single point of failure: if it goes down, everything goes down.</li><li>The servers are stateful. A user&#39;s next request can go to a different server that does not have their session. Store sessions in a shared store.</li><li>Horizontal scaling. With several servers behind a load balancer, the others keep serving if one fails.</li></ol>
-<h2 class=lsh>11. Final revision</h2>
+<h2 class=lsh id="sec-11-final-revision">11. Final revision</h2>
 <p>Vertical vs Horizontal Scaling in one minute</p>
 <ul class=lsl><li>Vertical: Make one machine bigger. Simple, but limited and a single point of failure.</li><li>Horizontal: Add more machines. Grows further and tolerates failures, but needs stateless servers and a load balancer.</li><li>Choose: Scale up when it is cheap and fast. Scale out for availability, spiky traffic, or when one machine is not enough.</li><li>Watch: Shared resources, such as the database, can limit horizontal scaling.</li><li>Trade-off: Simplicity now versus room to grow and availability later.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>Vertical scaling = Make the kitchen bigger.</li><li>Horizontal scaling = Open more kitchens.</li></ul></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/vertical-vs-horizontal-scaling/story/">Read the story for Vertical vs Horizontal Scaling</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/scalability/">Scalability</a></li><li><a href="/learn/stateless-vs-stateful/">Stateless vs Stateful</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/auto-scaling/">Auto-scaling</a></li><li><a href="/learn/sharding/">Sharding / Partitioning</a></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/vertical-vs-horizontal-scaling/story/">Read the story for Vertical vs Horizontal Scaling</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/scalability/">Scalability</a></li><li><a href="/learn/stateless-vs-stateful/">Stateless vs Stateful</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/auto-scaling/">Auto-scaling</a></li><li><a href="/learn/sharding/">Sharding / Partitioning</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/scalability/">← Scalability</a><a rel="next" href="/learn/latency/">Latency →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-are-vertical-and-horizontal-scaling" data-toc="sec-1-what-are-vertical-and-horizontal-scaling">1. What are vertical and horizontal scaling?</a></li><li><a href="#sec-2-why-do-we-need-to-choose" data-toc="sec-2-why-do-we-need-to-choose">2. Why do we need to choose?</a></li><li><a href="#sec-3-vertical-scaling-scaling-up" data-toc="sec-3-vertical-scaling-scaling-up">3. Vertical scaling (scaling up)</a></li><li><a href="#sec-4-horizontal-scaling-scaling-out" data-toc="sec-4-horizontal-scaling-scaling-out">4. Horizontal scaling (scaling out)</a></li><li><a href="#sec-5-vertical-vs-horizontal-scaling" data-toc="sec-5-vertical-vs-horizontal-scaling">5. Vertical vs horizontal scaling</a></li><li><a href="#sec-6-when-to-use-which" data-toc="sec-6-when-to-use-which">6. When to use which?</a></li><li><a href="#sec-7-real-world-use-case-crm-growth" data-toc="sec-7-real-world-use-case-crm-growth">7. Real-world use case: CRM growth</a></li><li><a href="#sec-8-pros-and-cons" data-toc="sec-8-pros-and-cons">8. Pros and cons</a></li><li><a href="#sec-9-trade-offs" data-toc="sec-9-trade-offs">9. Trade-offs</a></li><li><a href="#sec-10-practical-exercises" data-toc="sec-10-practical-exercises">10. Practical exercises</a></li><li><a href="#sec-11-final-revision" data-toc="sec-11-final-revision">11. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

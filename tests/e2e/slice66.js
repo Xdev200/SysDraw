@@ -44,11 +44,11 @@ const words=html=>html.replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ').spli
    t(/script-src 'self'(;|$)/.test(rr.headers()['content-security-policy']||''),tag+u+" served with script-src 'self'");
    const r=await A.ev(()=>{const bad=[];for(const e of document.querySelectorAll('*'))for(const a of e.attributes)if(/^on/i.test(a.name))bad.push(a.name);
     const h1=document.querySelector('h1'),cs=getComputedStyle(document.body);
-    return{scripts:[...document.scripts].filter(s=>!(s.getAttribute('src')||'').endsWith('/js/theme.js')).length,bad,csp:window.__csp||[],over:document.documentElement.scrollWidth>innerWidth+1,sw:document.documentElement.scrollWidth,
+    return{scripts:[...document.scripts].filter(s=>!/\/js\/(theme|reader-nav|learn-nav)\.js$/.test(s.getAttribute('src')||'')).length,bad,csp:window.__csp||[],over:document.documentElement.scrollWidth>innerWidth+1,sw:document.documentElement.scrollWidth,
      bg:cs.backgroundColor,font:h1?getComputedStyle(h1).fontFamily:'',canon:(document.querySelector('link[rel=canonical]')||{}).href,
      links:[...document.querySelectorAll('a')].map(a=>a.getAttribute('href')),strong:document.querySelectorAll('article strong').length,
      answer:(document.querySelector('.answer')||{}).textContent||''}});
-   t(r.scripts===0&&r.bad.length===0,tag+u+': no scripts except the theme bootstrap, no inline handlers ('+r.scripts+', '+r.bad.length+')');
+   t(r.scripts===0&&r.bad.length===0,tag+u+': no scripts except the theme bootstrap and the sidebar scripts, no inline handlers ('+r.scripts+', '+r.bad.length+')');
    t(r.csp.length===0,tag+u+': 0 CSP violations'+(r.csp.length?' ('+r.csp.join(' | ')+')':''));
    t(!r.over,tag+u+': no horizontal overflow (scrollWidth '+r.sw+')');
    t(r.bg==='rgb(244, 236, 216)'&&/Bricolage/.test(r.font),tag+u+': styled from tokens (bg '+r.bg+', h1 '+r.font.split(',')[0]+')');

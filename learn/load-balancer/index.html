@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Load Balancer · Backend system design · SysDraw"><meta name="twitter:description" content="A traffic director that spreads incoming requests across many servers so none is overloaded and failed servers are skipped."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Networking</span><span class="lpcount">0/14</span></div>
+<progress class="lpbar" max="14" value="0" aria-label="0 of 14 topics read"></progress>
+<ol class="lplist"><li data-topic="client-server-model"><a href="/learn/client-server-model/"><i class="lpdot" aria-hidden="true"></i><span>Client-Server Model</span><span class="lsr">, not read yet</span></a></li><li data-topic="http-https"><a href="/learn/http-https/"><i class="lpdot" aria-hidden="true"></i><span>HTTP / HTTPS</span><span class="lsr">, not read yet</span></a></li><li data-topic="dns"><a href="/learn/dns/"><i class="lpdot" aria-hidden="true"></i><span>DNS (Domain Name System)</span><span class="lsr">, not read yet</span></a></li><li data-topic="load-balancer" class="on"><a href="/learn/load-balancer/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>Load Balancer</span><span class="lsr">, not read yet</span></a></li><li data-topic="reverse-proxy"><a href="/learn/reverse-proxy/"><i class="lpdot" aria-hidden="true"></i><span>Reverse Proxy / Proxy</span><span class="lsr">, not read yet</span></a></li><li data-topic="cdn"><a href="/learn/cdn/"><i class="lpdot" aria-hidden="true"></i><span>CDN (Content Delivery Network)</span><span class="lsr">, not read yet</span></a></li><li data-topic="api-gateway"><a href="/learn/api-gateway/"><i class="lpdot" aria-hidden="true"></i><span>API Gateway</span><span class="lsr">, not read yet</span></a></li><li data-topic="rest-vs-graphql"><a href="/learn/rest-vs-graphql/"><i class="lpdot" aria-hidden="true"></i><span>REST vs GraphQL</span><span class="lsr">, not read yet</span></a></li><li data-topic="websockets"><a href="/learn/websockets/"><i class="lpdot" aria-hidden="true"></i><span>WebSockets</span><span class="lsr">, not read yet</span></a></li><li data-topic="long-polling-vs-sse"><a href="/learn/long-polling-vs-sse/"><i class="lpdot" aria-hidden="true"></i><span>Long Polling vs SSE</span><span class="lsr">, not read yet</span></a></li><li data-topic="grpc"><a href="/learn/grpc/"><i class="lpdot" aria-hidden="true"></i><span>gRPC / RPC</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-discovery"><a href="/learn/service-discovery/"><i class="lpdot" aria-hidden="true"></i><span>Service Discovery</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-mesh"><a href="/learn/service-mesh/"><i class="lpdot" aria-hidden="true"></i><span>Service Mesh</span><span class="lsr">, not read yet</span></a></li><li data-topic="authentication-authorization"><a href="/learn/authentication-authorization/"><i class="lpdot" aria-hidden="true"></i><span>Authentication &amp; Authorization</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">Load Balancer</li></ol></nav>
 <article>
@@ -20,45 +27,45 @@
 <h1>Load Balancer</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>Vertical vs Horizontal Scaling — More machines that share the work.</li><li>Availability — Redundancy removes single points of failure.</li><li>Client-Server Model — Clients send requests, servers send responses.</li></ul>
-<h2 class=lsh>1. What is a load balancer?</h2>
+<h2 class=lsh id="sec-1-what-is-a-load-balancer">1. What is a load balancer?</h2>
 <p>Simple definition: A load balancer is a traffic director that spreads incoming requests across many servers, so no single server is overloaded and failed servers are skipped.</p>
 <p><b>Mental model: A bank with many counters</b><br>Imagine a busy bank.<br>Customers arrive and join different counters.<br>If there is no one to guide them, many customers join one counter while other counters are free.<br>A floor manager at the entrance sends each customer to a counter that is free or has the shortest line.<br>If one counter closes, the manager stops sending customers there.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Customers = Requests.</li><li>Counters = Servers.</li><li>Floor manager = Load balancer.</li><li>Closed counter = Failed server.</li></ul>
-<h2 class=lsh>2. Why do we need a load balancer?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-a-load-balancer">2. Why do we need a load balancer?</h2>
 <p>Imagine you build a CRM application.<br>It runs on one server. Traffic grows, and you add two more servers, as in horizontal scaling.</p>
 <p>But the DNS name still points to the first server.<br>All requests keep going to that one server, while the two new servers sit idle.<br>And if the first server crashes, the CRM is down, even though two healthy servers are available.</p>
 <p>A load balancer sits in front of the servers. Clients send requests to the load balancer, and it forwards each request to one of the servers.</p>
-<h2 class=lsh>3. How does a load balancer work?</h2>
+<h2 class=lsh id="sec-3-how-does-a-load-balancer-work">3. How does a load balancer work?</h2>
 <ol class=lsl><li>The client sends a request to the load balancer&#39;s address.</li><li>The load balancer picks a healthy server using a balancing algorithm.</li><li>It forwards the request to that server.</li><li>The server processes the request and sends the response back, usually through the load balancer.</li><li>The load balancer checks server health regularly and stops sending traffic to failed servers.</li></ol>
 <p>Real-world architecture: Clients → Load Balancer → Server 1 / Server 2 / Server 3 → Database</p>
-<h2 class=lsh>4. Load balancing algorithms</h2>
+<h2 class=lsh id="sec-4-load-balancing-algorithms">4. Load balancing algorithms</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Algorithm</th><th scope=col>How it works</th><th scope=col>Good when</th></tr></thead><tbody><tr><td>Round robin</td><td>Sends requests to servers in turn: 1, 2, 3, 1, 2, 3</td><td>Servers are similar and requests cost about the same</td></tr><tr><td>Weighted round robin</td><td>Gives more requests to stronger servers</td><td>Servers have different capacities</td></tr><tr><td>Least connections</td><td>Sends the request to the server with the fewest open connections</td><td>Requests take very different amounts of time</td></tr><tr><td>Least response time</td><td>Picks the server that responds fastest and has few connections</td><td>Latency matters and servers vary</td></tr><tr><td>IP hash</td><td>Uses the client&#39;s IP address to pick a server</td><td>The same client should usually reach the same server</td></tr></tbody></table></div>
-<h2 class=lsh>5. Layer 4 vs Layer 7 load balancing</h2>
+<h2 class=lsh id="sec-5-layer-4-vs-layer-7-load-balancing">5. Layer 4 vs Layer 7 load balancing</h2>
 <ul class=lsl><li>Layer 4 (L4): Works at the transport level. It forwards connections based on IP addresses and ports, without reading the HTTP content.</li><li>Layer 7 (L7): Works at the application level. It reads HTTP details, such as the path, headers or cookies, and can route by them.</li></ul>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Layer 4</th><th scope=col>Layer 7</th></tr></thead><tbody><tr><td>Sees</td><td>IP addresses, ports, connections</td><td>HTTP paths, headers, cookies</td></tr><tr><td>Routing</td><td>By connection</td><td>By content, such as /api to API servers and /images to image servers</td></tr><tr><td>Speed</td><td>Very fast, low overhead</td><td>Slightly more work per request</td></tr><tr><td>Use</td><td>Raw speed, non-HTTP traffic</td><td>Web apps and APIs that need smart routing</td></tr></tbody></table></div>
-<h2 class=lsh>6. Health checks</h2>
+<h2 class=lsh id="sec-6-health-checks">6. Health checks</h2>
 <p>A health check is a regular test that asks each server whether it is working.<br>For example, the load balancer sends GET /health to each server every few seconds.<br>If a server fails several checks in a row, the load balancer marks it unhealthy and stops sending it traffic.<br>When the server passes checks again, it receives traffic again.</p>
 <p>Health checks also help with zero-downtime deployments. You take one server out of rotation, update it, check it, and put it back, while the other servers keep serving.</p>
-<h2 class=lsh>7. Sticky sessions</h2>
+<h2 class=lsh id="sec-7-sticky-sessions">7. Sticky sessions</h2>
 <p>A sticky session (session affinity) sends all requests from the same user to the same server.<br>It is used when a server keeps user data, such as a login session, in its own memory.</p>
 <p>Problems:</p>
 <ul class=lsl><li>Traffic can become uneven, because some servers get more active users.</li><li>If that server fails, the user&#39;s session is lost.</li></ul>
 <p>Better solution: Keep servers stateless. Store sessions in a shared store, so any server can handle any request. Then requests can be spread evenly, and a failed server does not lose sessions.</p>
-<h2 class=lsh>8. The load balancer itself</h2>
+<h2 class=lsh id="sec-8-the-load-balancer-itself">8. The load balancer itself</h2>
 <p>The load balancer is on the path of every request.<br>If there is only one load balancer and it fails, the whole system is down. It becomes a single point of failure.</p>
 <p>Solution: Run two or more load balancers, with a standby or a pair that share traffic, and use DNS or a floating address to switch if one fails.</p>
-<h2 class=lsh>9. Real-world use case: CRM traffic growth</h2>
+<h2 class=lsh id="sec-9-real-world-use-case-crm-traffic-growth">9. Real-world use case: CRM traffic growth</h2>
 <p>The CRM grows to 3 application servers, and users report errors during deployments.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>All traffic goes to one server</td><td>Put a load balancer in front of the 3 servers</td></tr><tr><td>Traffic goes to a crashed server</td><td>Health checks</td></tr><tr><td>Users logged out during deployments</td><td>Stateless servers with sessions in a shared store</td></tr><tr><td>Deployments cause downtime</td><td>Take one server out of rotation at a time</td></tr><tr><td>Requests take very different times</td><td>Least connections instead of round robin</td></tr><tr><td>The single load balancer fails</td><td>A second load balancer for failover</td></tr></tbody></table></div>
-<h2 class=lsh>10. Pros and cons</h2>
+<h2 class=lsh id="sec-10-pros-and-cons">10. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>Enables horizontal scaling by spreading traffic across servers.</li><li>Improves availability by routing around failed servers.</li><li>Allows zero-downtime deployments.</li><li>A central place for TLS termination and routing rules.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>An extra network hop adds a little latency.</li><li>Can become a bottleneck or single point of failure if it is not redundant.</li><li>Sticky sessions undermine even distribution.</li></ul>
-<h2 class=lsh>11. Trade-offs</h2>
+<h2 class=lsh id="sec-11-trade-offs">11. Trade-offs</h2>
 <p>A load balancer adds a hop and another component to run, but it makes horizontal scaling and high availability possible.<br>Run load balancers redundantly, keep servers stateless, and choose an algorithm that fits the workload.</p>
-<h2 class=lsh>12. Practical exercises</h2>
+<h2 class=lsh id="sec-12-practical-exercises">12. Practical exercises</h2>
 <p>Exercise 1: You add two servers to the CRM, but all users still reach the first server. What is missing?</p>
 <p>Exercise 2: Requests to the CRM take very different amounts of time. Which algorithm is a good choice?</p>
 <p>Exercise 3: You need to send /api requests to API servers and /images requests to image servers. Layer 4 or Layer 7?</p>
@@ -67,18 +74,21 @@
 <ul class=lsl><li>Q1. What is the main job of a load balancer? Options: Store data / Spread requests across servers / Translate domain names / Encrypt passwords. Correct answer: Spread requests across servers.</li><li>Q2. What lets a load balancer stop sending traffic to a failed server? Options: Health checks / Caching / Sharding / Compression. Correct answer: Health checks.</li><li>Q3. Which load balancer can route by the HTTP path? Options: Layer 4 / Layer 7 / DNS / Database. Correct answer: Layer 7.</li><li>Q4. Why run more than one load balancer? Options: To make requests smaller / So the load balancer is not a single point of failure / To avoid DNS / To store sessions. Correct answer: So the load balancer is not a single point of failure.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>A load balancer that distributes requests across all servers.</li><li>Least connections, because it sends new requests to servers with fewer open connections.</li><li>Layer 7, because it can read the HTTP path.</li><li>Users are tied to one server, so traffic can become uneven, and if that server fails, their session is lost.</li></ol>
-<h2 class=lsh>13. Final revision</h2>
+<h2 class=lsh id="sec-13-final-revision">13. Final revision</h2>
 <p>Load Balancer in one minute</p>
 <ul class=lsl><li>What: Spreads incoming requests across many servers and skips failed ones.</li><li>Why: Use all servers, scale horizontally, and stay available when a server fails.</li><li>Algorithms: Round robin, weighted round robin, least connections, least response time, IP hash.</li><li>L4 vs L7: L4 routes connections; L7 reads HTTP and routes by content.</li><li>Health checks: Detect failed servers and support zero-downtime deployments.</li><li>Watch: Sticky sessions, and a single load balancer as a single point of failure.</li><li>Trade-off: One extra hop and component, in exchange for scaling and availability.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>Load balancer = The floor manager who sends each customer to a free counter.</li><li>Servers = The counters.</li><li>Health checks = Noticing when a counter closes.</li></ul>
 <p>The next topic, <a class=lstopic href="/learn/reverse-proxy/" data-topic="reverse-proxy">Reverse Proxy / Proxy</a>, explains the wider family of middleman servers that a load balancer belongs to.</p></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/load-balancer/story/">Read the story for Load Balancer</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/service-discovery/">Service Discovery</a></li><li><a href="/learn/stateless-vs-stateful/">Stateless vs Stateful</a></li><li><a href="/learn/reverse-proxy/">Reverse Proxy / Proxy</a></li><li><a href="/learn/vertical-vs-horizontal-scaling/">Vertical vs Horizontal Scaling</a></li><li><a href="/learn/health-checks/">Health Checks</a></li></ul></section>
-<section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-08-08/">Load Balancing</a> <span class="nowrap">(frontend angle)</span></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/load-balancer/story/">Read the story for Load Balancer</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/service-discovery/">Service Discovery</a></li><li><a href="/learn/stateless-vs-stateful/">Stateless vs Stateful</a></li><li><a href="/learn/reverse-proxy/">Reverse Proxy / Proxy</a></li><li><a href="/learn/vertical-vs-horizontal-scaling/">Vertical vs Horizontal Scaling</a></li><li><a href="/learn/health-checks/">Health Checks</a></li></ul></section>
+<section><h2 id="sec-also-covered-as">Also covered as</h2><ul class="related"><li><a href="/learn/fsd-08-08/">Load Balancing</a> <span class="nowrap">(frontend angle)</span></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/dns/">← DNS (Domain Name System)</a><a rel="next" href="/learn/reverse-proxy/">Reverse Proxy / Proxy →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-a-load-balancer" data-toc="sec-1-what-is-a-load-balancer">1. What is a load balancer?</a></li><li><a href="#sec-2-why-do-we-need-a-load-balancer" data-toc="sec-2-why-do-we-need-a-load-balancer">2. Why do we need a load balancer?</a></li><li><a href="#sec-3-how-does-a-load-balancer-work" data-toc="sec-3-how-does-a-load-balancer-work">3. How does a load balancer work?</a></li><li><a href="#sec-4-load-balancing-algorithms" data-toc="sec-4-load-balancing-algorithms">4. Load balancing algorithms</a></li><li><a href="#sec-5-layer-4-vs-layer-7-load-balancing" data-toc="sec-5-layer-4-vs-layer-7-load-balancing">5. Layer 4 vs Layer 7 load balancing</a></li><li><a href="#sec-6-health-checks" data-toc="sec-6-health-checks">6. Health checks</a></li><li><a href="#sec-7-sticky-sessions" data-toc="sec-7-sticky-sessions">7. Sticky sessions</a></li><li><a href="#sec-8-the-load-balancer-itself" data-toc="sec-8-the-load-balancer-itself">8. The load balancer itself</a></li><li><a href="#sec-9-real-world-use-case-crm-traffic-growth" data-toc="sec-9-real-world-use-case-crm-traffic-growth">9. Real-world use case: CRM traffic growth</a></li><li><a href="#sec-10-pros-and-cons" data-toc="sec-10-pros-and-cons">10. Pros and cons</a></li><li><a href="#sec-11-trade-offs" data-toc="sec-11-trade-offs">11. Trade-offs</a></li><li><a href="#sec-12-practical-exercises" data-toc="sec-12-practical-exercises">12. Practical exercises</a></li><li><a href="#sec-13-final-revision" data-toc="sec-13-final-revision">13. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li><li><a href="#sec-also-covered-as" data-toc="sec-also-covered-as">Also covered as</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

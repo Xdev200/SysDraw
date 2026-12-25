@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="HTTP / HTTPS · Backend system design · SysDraw"><meta name="twitter:description" content="HTTP is the request-response language of the web; HTTPS is HTTP wrapped in TLS encryption so nobody can read or tamper with it."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Networking</span><span class="lpcount">0/14</span></div>
+<progress class="lpbar" max="14" value="0" aria-label="0 of 14 topics read"></progress>
+<ol class="lplist"><li data-topic="client-server-model"><a href="/learn/client-server-model/"><i class="lpdot" aria-hidden="true"></i><span>Client-Server Model</span><span class="lsr">, not read yet</span></a></li><li data-topic="http-https" class="on"><a href="/learn/http-https/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>HTTP / HTTPS</span><span class="lsr">, not read yet</span></a></li><li data-topic="dns"><a href="/learn/dns/"><i class="lpdot" aria-hidden="true"></i><span>DNS (Domain Name System)</span><span class="lsr">, not read yet</span></a></li><li data-topic="load-balancer"><a href="/learn/load-balancer/"><i class="lpdot" aria-hidden="true"></i><span>Load Balancer</span><span class="lsr">, not read yet</span></a></li><li data-topic="reverse-proxy"><a href="/learn/reverse-proxy/"><i class="lpdot" aria-hidden="true"></i><span>Reverse Proxy / Proxy</span><span class="lsr">, not read yet</span></a></li><li data-topic="cdn"><a href="/learn/cdn/"><i class="lpdot" aria-hidden="true"></i><span>CDN (Content Delivery Network)</span><span class="lsr">, not read yet</span></a></li><li data-topic="api-gateway"><a href="/learn/api-gateway/"><i class="lpdot" aria-hidden="true"></i><span>API Gateway</span><span class="lsr">, not read yet</span></a></li><li data-topic="rest-vs-graphql"><a href="/learn/rest-vs-graphql/"><i class="lpdot" aria-hidden="true"></i><span>REST vs GraphQL</span><span class="lsr">, not read yet</span></a></li><li data-topic="websockets"><a href="/learn/websockets/"><i class="lpdot" aria-hidden="true"></i><span>WebSockets</span><span class="lsr">, not read yet</span></a></li><li data-topic="long-polling-vs-sse"><a href="/learn/long-polling-vs-sse/"><i class="lpdot" aria-hidden="true"></i><span>Long Polling vs SSE</span><span class="lsr">, not read yet</span></a></li><li data-topic="grpc"><a href="/learn/grpc/"><i class="lpdot" aria-hidden="true"></i><span>gRPC / RPC</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-discovery"><a href="/learn/service-discovery/"><i class="lpdot" aria-hidden="true"></i><span>Service Discovery</span><span class="lsr">, not read yet</span></a></li><li data-topic="service-mesh"><a href="/learn/service-mesh/"><i class="lpdot" aria-hidden="true"></i><span>Service Mesh</span><span class="lsr">, not read yet</span></a></li><li data-topic="authentication-authorization"><a href="/learn/authentication-authorization/"><i class="lpdot" aria-hidden="true"></i><span>Authentication &amp; Authorization</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">HTTP / HTTPS</li></ol></nav>
 <article>
@@ -20,16 +27,16 @@
 <h1>HTTP / HTTPS</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>Client-Server Model — Clients send requests, servers send responses.</li></ul>
-<h2 class=lsh>1. What are HTTP and HTTPS?</h2>
+<h2 class=lsh id="sec-1-what-are-http-and-https">1. What are HTTP and HTTPS?</h2>
 <p>Simple definition:</p>
 <ul class=lsl><li>HTTP (Hypertext Transfer Protocol) is the request-response language that clients and servers use to talk on the web.</li><li>HTTPS is HTTP sent through an encrypted connection (TLS), so nobody on the way can read or change it.</li></ul>
 <p><b>Mental model: A postcard or a sealed envelope</b><br>Imagine you send a message by postcard.<br>Anyone who handles the postcard on the way can read it, and someone could even change a word.<br>Now imagine the same message in a sealed envelope, with a seal that shows if it was opened.<br>The sealed envelope keeps the message private and shows if someone tampered with it.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Postcard = HTTP.</li><li>Sealed envelope = HTTPS.</li><li>Message = The request or response.</li></ul>
-<h2 class=lsh>2. Why do we need HTTP and HTTPS?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-http-and-https">2. Why do we need HTTP and HTTPS?</h2>
 <p>Imagine you build a CRM application.<br>The browser needs to ask the server for customer lists, save deals and delete notes.<br>Both sides need one shared set of rules for how to ask and how to answer.</p>
 <p>HTTP gives those rules.<br>But salespeople log in with passwords, and customer data travels over public networks.<br>With plain HTTP, someone on the same network could read passwords and customer data, or change responses.<br>HTTPS protects this data in transit.</p>
-<h2 class=lsh>3. Anatomy of an HTTP request and response</h2>
+<h2 class=lsh id="sec-3-anatomy-of-an-http-request-and-response">3. Anatomy of an HTTP request and response</h2>
 <p>A request has:</p>
 <ul class=lsl><li>A method: what the client wants to do, such as GET or POST.</li><li>A path: which resource, such as /customers/42.</li><li>Headers: extra information, such as the content type or the user&#39;s login token.</li><li>A body (optional): data sent to the server, such as the details of a new customer.</li></ul>
 <p>A response has:</p>
@@ -37,38 +44,38 @@
 <p><b>Example request</b><br>GET /customers/42 HTTP/1.1<br>Host: crm.example.com<br>Accept: application/json</p>
 <p><b>Example response</b></p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Part</th><th scope=col>Example</th></tr></thead><tbody><tr><td>Status line</td><td>HTTP/1.1 200 OK</td></tr><tr><td>Header</td><td>Content-Type: application/json</td></tr><tr><td>Body</td><td>{&quot;id&quot;: 42, &quot;name&quot;: &quot;Example Traders&quot;}</td></tr></tbody></table></div>
-<h2 class=lsh>4. HTTP methods</h2>
+<h2 class=lsh id="sec-4-http-methods">4. HTTP methods</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Method</th><th scope=col>Meaning</th><th scope=col>CRM example</th></tr></thead><tbody><tr><td>GET</td><td>Read a resource</td><td>Get customer 42</td></tr><tr><td>POST</td><td>Create a resource</td><td>Create a new customer</td></tr><tr><td>PUT</td><td>Replace a resource</td><td>Replace all details of customer 42</td></tr><tr><td>PATCH</td><td>Change part of a resource</td><td>Update only the phone number</td></tr><tr><td>DELETE</td><td>Remove a resource</td><td>Delete customer 42</td></tr></tbody></table></div>
 <p>GET should only read data. It should not change anything on the server.<br>PUT and DELETE are idempotent: repeating the same request has the same effect as sending it once. POST is not idempotent by default, so a retried POST can create a duplicate, as you saw in <a class=lstopic href="/learn/reliability/" data-topic="reliability">Reliability</a>.</p>
-<h2 class=lsh>5. Status codes</h2>
+<h2 class=lsh id="sec-5-status-codes">5. Status codes</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Range</th><th scope=col>Meaning</th><th scope=col>Common examples</th></tr></thead><tbody><tr><td>2xx</td><td>Success</td><td>200 OK, 201 Created, 204 No Content</td></tr><tr><td>3xx</td><td>Redirection</td><td>301 Moved Permanently, 304 Not Modified</td></tr><tr><td>4xx</td><td>Client error</td><td>400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 429 Too Many Requests</td></tr><tr><td>5xx</td><td>Server error</td><td>500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable</td></tr></tbody></table></div>
 <p>What do you notice?<br>4xx means the problem is with the request, such as a missing page or a missing login.<br>5xx means the server failed to handle a valid request.</p>
 <p>Note: 401 means the client is not authenticated (the server does not know who you are). 403 means the client is authenticated but not allowed. The topic <a class=lstopic href="/learn/authentication-authorization/" data-topic="authentication-authorization">Authentication &amp; Authorization</a> explains this difference.</p>
-<h2 class=lsh>6. Headers, caching and statelessness</h2>
+<h2 class=lsh id="sec-6-headers-caching-and-statelessness">6. Headers, caching and statelessness</h2>
 <p><b>Headers</b> carry extra information, such as:</p>
 <ul class=lsl><li>Content-Type: the format of the body, such as application/json.</li><li>Authorization: credentials, such as a token.</li><li>Cache-Control: how long a response may be cached.</li></ul>
 <p><b>Caching</b> lets a browser, CDN or proxy reuse a response instead of asking the server again. A 304 Not Modified response tells the client that its cached copy is still valid.</p>
 <p><b>Statelessness</b> means each request is handled on its own. The server does not remember earlier requests by default.<br>To keep a user logged in across requests, the client sends a session ID or token with each request.</p>
-<h2 class=lsh>7. What does HTTPS add?</h2>
+<h2 class=lsh id="sec-7-what-does-https-add">7. What does HTTPS add?</h2>
 <p>HTTPS uses TLS (Transport Layer Security) to add three things:</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Property</th><th scope=col>Meaning</th></tr></thead><tbody><tr><td>Encryption</td><td>Others cannot read the data in transit</td></tr><tr><td>Integrity</td><td>Others cannot change the data without being detected</td></tr><tr><td>Authentication</td><td>The client can check that it is talking to the real server, using the server&#39;s certificate</td></tr></tbody></table></div>
 <p>How it works, in short:</p>
 <ol class=lsl><li>The client connects to the server.</li><li>The server sends its certificate, which proves its identity.</li><li>The client checks the certificate and agrees on encryption keys with the server.</li><li>All HTTP data is then sent encrypted.</li></ol>
 <p>This setup is called the TLS handshake. It adds some latency, because it needs extra round trips before the first request. Session resumption and newer protocol versions reduce this cost.</p>
-<h2 class=lsh>8. HTTP versions</h2>
+<h2 class=lsh id="sec-8-http-versions">8. HTTP versions</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Version</th><th scope=col>Main idea</th><th scope=col>Benefit</th></tr></thead><tbody><tr><td>HTTP/1.1</td><td>Text messages, one response after another per connection</td><td>Simple and widely supported</td></tr><tr><td>HTTP/2</td><td>Binary format, many requests share one connection (multiplexing), compressed headers</td><td>Less waiting and less overhead</td></tr><tr><td>HTTP/3</td><td>Runs over QUIC on UDP instead of TCP</td><td>Faster connection setup, and one lost packet does not block other requests</td></tr></tbody></table></div>
 <p>In HTTP/1.1, a slow response can hold up the responses behind it on the same connection. HTTP/2 and HTTP/3 avoid this.</p>
-<h2 class=lsh>9. Real-world use case: CRM login and customer list</h2>
+<h2 class=lsh id="sec-9-real-world-use-case-crm-login-and-customer-list">9. Real-world use case: CRM login and customer list</h2>
 <p>A salesperson opens the CRM, logs in and loads the customer list.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Step</th><th scope=col>HTTP detail</th></tr></thead><tbody><tr><td>Open the CRM</td><td>GET / over HTTPS</td></tr><tr><td>Log in</td><td>POST /login with the credentials in the body</td></tr><tr><td>Wrong password</td><td>401 Unauthorized</td></tr><tr><td>Load customers</td><td>GET /customers with a session cookie or token</td></tr><tr><td>Customer not found</td><td>404 Not Found</td></tr><tr><td>Save a deal</td><td>PUT or PATCH /deals/17</td></tr><tr><td>Server overloaded</td><td>503 Service Unavailable or 429 Too Many Requests</td></tr></tbody></table></div>
-<h2 class=lsh>10. Pros and cons</h2>
+<h2 class=lsh id="sec-10-pros-and-cons">10. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>Universal, simple and supported everywhere.</li><li>Built-in methods, status codes, headers and caching rules.</li><li>HTTPS gives privacy, integrity and proof of the server&#39;s identity.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>Request-response only: the server cannot start sending data to the client without extra techniques such as WebSockets or SSE.</li><li>Headers add overhead for very small messages.</li><li>The TLS handshake adds some latency, although resumption and HTTP/3 reduce it.</li></ul>
-<h2 class=lsh>11. Trade-offs</h2>
+<h2 class=lsh id="sec-11-trade-offs">11. Trade-offs</h2>
 <p>HTTPS costs a little setup time per connection, but it protects users and is expected everywhere. Browsers mark plain HTTP pages as not secure.<br>Use HTTPS for all public traffic. Use HTTP/2 or HTTP/3 where available for better performance.</p>
-<h2 class=lsh>12. Practical exercises</h2>
+<h2 class=lsh id="sec-12-practical-exercises">12. Practical exercises</h2>
 <p>Exercise 1: A client asks for a customer that does not exist. Which status code should the server return?</p>
 <p>Exercise 2: A user is logged in but tries to delete a customer they are not allowed to delete. 401 or 403?</p>
 <p>Exercise 3: Why should a GET request not change data on the server?</p>
@@ -77,18 +84,21 @@
 <ul class=lsl><li>Q1. Which method is used to read a resource? Options: GET / POST / DELETE / PATCH. Correct answer: GET.</li><li>Q2. What does a 5xx status code mean? Options: The request succeeded / The client made an error / The server failed to handle the request / The page moved. Correct answer: The server failed to handle the request.</li><li>Q3. What does HTTPS add to HTTP? Options: Faster databases / Encryption, integrity and server authentication / More status codes / Server push. Correct answer: Encryption, integrity and server authentication.</li><li>Q4. What does stateless mean in HTTP? Options: The server is always down / Each request is handled on its own / The server stores every request / The client never sends headers. Correct answer: Each request is handled on its own.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>404 Not Found.</li><li>403 Forbidden. The user is authenticated but not allowed.</li><li>GET requests can be repeated, cached or prefetched, so changing data on GET could cause unexpected changes.</li><li>Someone on the same network could read the password and customer data, or change responses. Use HTTPS.</li></ol>
-<h2 class=lsh>13. Final revision</h2>
+<h2 class=lsh id="sec-13-final-revision">13. Final revision</h2>
 <p>HTTP / HTTPS in one minute</p>
 <ul class=lsl><li>HTTP: The request-response language of the web.</li><li>Request: Method, path, headers and optional body.</li><li>Response: Status code, headers and optional body.</li><li>Methods: GET, POST, PUT, PATCH, DELETE.</li><li>Status codes: 2xx success, 3xx redirection, 4xx client error, 5xx server error.</li><li>HTTPS: HTTP over TLS, adding encryption, integrity and server authentication.</li><li>Versions: HTTP/2 multiplexes requests; HTTP/3 runs over QUIC.</li><li>Trade-off: HTTPS adds a little setup cost but protects data in transit.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>HTTP = A postcard anyone on the way can read.</li><li>HTTPS = A sealed envelope that shows if it was opened.</li></ul>
 <p>The next topic, <a class=lstopic href="/learn/dns/" data-topic="dns">DNS (Domain Name System)</a>, explains how a client finds the server&#39;s address from a name like crm.example.com.</p></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/http-https/story/">Read the story for HTTP / HTTPS</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/websockets/">WebSockets</a></li><li><a href="/learn/long-polling-vs-sse/">Long Polling vs SSE</a></li><li><a href="/learn/client-server-model/">Client-Server Model</a></li><li><a href="/learn/rest-vs-graphql/">REST vs GraphQL</a></li><li><a href="/learn/dns/">DNS (Domain Name System)</a></li></ul></section>
-<section><h2>Also covered as</h2><ul class="related"><li><a href="/learn/fsd-06-13/">HTTPS &amp; TLS</a> <span class="nowrap">(frontend angle)</span></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/http-https/story/">Read the story for HTTP / HTTPS</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/websockets/">WebSockets</a></li><li><a href="/learn/long-polling-vs-sse/">Long Polling vs SSE</a></li><li><a href="/learn/client-server-model/">Client-Server Model</a></li><li><a href="/learn/rest-vs-graphql/">REST vs GraphQL</a></li><li><a href="/learn/dns/">DNS (Domain Name System)</a></li></ul></section>
+<section><h2 id="sec-also-covered-as">Also covered as</h2><ul class="related"><li><a href="/learn/fsd-06-13/">HTTPS &amp; TLS</a> <span class="nowrap">(frontend angle)</span></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/client-server-model/">← Client-Server Model</a><a rel="next" href="/learn/dns/">DNS (Domain Name System) →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-are-http-and-https" data-toc="sec-1-what-are-http-and-https">1. What are HTTP and HTTPS?</a></li><li><a href="#sec-2-why-do-we-need-http-and-https" data-toc="sec-2-why-do-we-need-http-and-https">2. Why do we need HTTP and HTTPS?</a></li><li><a href="#sec-3-anatomy-of-an-http-request-and-response" data-toc="sec-3-anatomy-of-an-http-request-and-response">3. Anatomy of an HTTP request and response</a></li><li><a href="#sec-4-http-methods" data-toc="sec-4-http-methods">4. HTTP methods</a></li><li><a href="#sec-5-status-codes" data-toc="sec-5-status-codes">5. Status codes</a></li><li><a href="#sec-6-headers-caching-and-statelessness" data-toc="sec-6-headers-caching-and-statelessness">6. Headers, caching and statelessness</a></li><li><a href="#sec-7-what-does-https-add" data-toc="sec-7-what-does-https-add">7. What does HTTPS add?</a></li><li><a href="#sec-8-http-versions" data-toc="sec-8-http-versions">8. HTTP versions</a></li><li><a href="#sec-9-real-world-use-case-crm-login-and-customer-list" data-toc="sec-9-real-world-use-case-crm-login-and-customer-list">9. Real-world use case: CRM login and customer list</a></li><li><a href="#sec-10-pros-and-cons" data-toc="sec-10-pros-and-cons">10. Pros and cons</a></li><li><a href="#sec-11-trade-offs" data-toc="sec-11-trade-offs">11. Trade-offs</a></li><li><a href="#sec-12-practical-exercises" data-toc="sec-12-practical-exercises">12. Practical exercises</a></li><li><a href="#sec-13-final-revision" data-toc="sec-13-final-revision">13. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li><li><a href="#sec-also-covered-as" data-toc="sec-also-covered-as">Also covered as</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

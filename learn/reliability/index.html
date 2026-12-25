@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Reliability · Backend system design · SysDraw"><meta name="twitter:description" content="A system&#39;s ability to keep working correctly — giving the right results — even when parts of it fail."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Foundations</span><span class="lpcount">0/8</span></div>
+<progress class="lpbar" max="8" value="0" aria-label="0 of 8 topics read"></progress>
+<ol class="lplist"><li data-topic="scalability"><a href="/learn/scalability/"><i class="lpdot" aria-hidden="true"></i><span>Scalability</span><span class="lsr">, not read yet</span></a></li><li data-topic="vertical-vs-horizontal-scaling"><a href="/learn/vertical-vs-horizontal-scaling/"><i class="lpdot" aria-hidden="true"></i><span>Vertical vs Horizontal Scaling</span><span class="lsr">, not read yet</span></a></li><li data-topic="latency"><a href="/learn/latency/"><i class="lpdot" aria-hidden="true"></i><span>Latency</span><span class="lsr">, not read yet</span></a></li><li data-topic="throughput"><a href="/learn/throughput/"><i class="lpdot" aria-hidden="true"></i><span>Throughput</span><span class="lsr">, not read yet</span></a></li><li data-topic="availability"><a href="/learn/availability/"><i class="lpdot" aria-hidden="true"></i><span>Availability</span><span class="lsr">, not read yet</span></a></li><li data-topic="reliability" class="on"><a href="/learn/reliability/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>Reliability</span><span class="lsr">, not read yet</span></a></li><li data-topic="observability"><a href="/learn/observability/"><i class="lpdot" aria-hidden="true"></i><span>Observability (Logs, Metrics, Traces)</span><span class="lsr">, not read yet</span></a></li><li data-topic="distributed-tracing"><a href="/learn/distributed-tracing/"><i class="lpdot" aria-hidden="true"></i><span>Distributed Tracing</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">Reliability</li></ol></nav>
 <article>
@@ -20,37 +27,37 @@
 <h1>Reliability</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>Availability — Is the system up and able to serve requests?</li></ul>
-<h2 class=lsh>1. What is reliability?</h2>
+<h2 class=lsh id="sec-1-what-is-reliability">1. What is reliability?</h2>
 <p>Simple definition: Reliability is a system&#39;s ability to keep working correctly, giving the right results, even when parts of it fail.</p>
 <p><b>Mental model: Does the shop give you the right order?</b><br>Imagine a shop that is always open.<br>You order 2 kg of rice, but sometimes you receive 1 kg, or the wrong item.<br>The shop is open, but you cannot rely on it.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Shop is open = System is available.</li><li>Correct order = Correct result.</li><li>Getting the right order every time = Reliability.</li></ul>
-<h2 class=lsh>2. Why do we need reliability?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-reliability">2. Why do we need reliability?</h2>
 <p>Imagine you build a CRM application.<br>The CRM is up all day, so it looks available.<br>But sometimes a saved deal amount disappears, and sometimes a customer is emailed twice.</p>
 <p>Users can reach the CRM, but they cannot trust it.<br>Reliability is about correctness over time, not only about being up.</p>
-<h2 class=lsh>3. Availability vs reliability</h2>
+<h2 class=lsh id="sec-3-availability-vs-reliability">3. Availability vs reliability</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Availability</th><th scope=col>Reliability</th></tr></thead><tbody><tr><td>Question</td><td>Is the system up?</td><td>Does the system give correct results?</td></tr><tr><td>Measured by</td><td>Uptime percentage</td><td>Failures, errors, lost or wrong data over time</td></tr><tr><td>Example problem</td><td>Server is down</td><td>Server is up but loses a saved change</td></tr></tbody></table></div>
 <p>A system can be available but unreliable, or reliable but often unavailable.<br>A good system needs both.</p>
-<h2 class=lsh>4. What makes a system unreliable?</h2>
+<h2 class=lsh id="sec-4-what-makes-a-system-unreliable">4. What makes a system unreliable?</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Cause</th><th scope=col>Example</th></tr></thead><tbody><tr><td>Lost data</td><td>A write is acknowledged but never stored safely</td></tr><tr><td>Duplicate actions</td><td>A retried request charges a customer twice</td></tr><tr><td>Partial failures</td><td>One service fails in the middle of a multi-step operation</td></tr><tr><td>Network problems</td><td>Messages are lost, delayed or delivered twice</td></tr><tr><td>Bugs in new releases</td><td>A change introduces wrong behaviour</td></tr></tbody></table></div>
-<h2 class=lsh>5. How to make a system reliable?</h2>
+<h2 class=lsh id="sec-5-how-to-make-a-system-reliable">5. How to make a system reliable?</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Technique</th><th scope=col>How it helps</th></tr></thead><tbody><tr><td>Replication</td><td>Keeps copies of data so one failure does not lose it</td></tr><tr><td>Retries with backoff</td><td>Retries temporary failures without overwhelming the system</td></tr><tr><td>Idempotency</td><td>Makes a repeated request have the same effect as one request</td></tr><tr><td>Timeouts</td><td>Stops waiting forever for a failed dependency</td></tr><tr><td>Queues</td><td>Keeps work safe until it can be processed</td></tr><tr><td>Monitoring and alerts</td><td>Detects problems early</td></tr><tr><td>Testing and gradual rollouts</td><td>Catches bugs before they affect all users</td></tr></tbody></table></div>
 <p>Important: Retries can cause duplicates. Combine retries with idempotency so a repeated request does not create a duplicate order or charge.</p>
-<h2 class=lsh>6. Retries, timeouts and idempotency</h2>
+<h2 class=lsh id="sec-6-retries-timeouts-and-idempotency">6. Retries, timeouts and idempotency</h2>
 <p>Imagine a user clicks &quot;Create order&quot;, and the response is lost on the network.<br>The client does not know whether the order was created, so it retries.</p>
 <p>Without idempotency: The retry may create a second order.<br>With idempotency: The client sends the same idempotency key with the retry. The server recognises the key and returns the first order instead of creating another.</p>
 <p>Timeouts matter too. Without a timeout, a request can wait a long time for a dependency that has failed, and hold resources.</p>
-<h2 class=lsh>7. Real-world use case: CRM email reminders</h2>
+<h2 class=lsh id="sec-7-real-world-use-case-crm-email-reminders">7. Real-world use case: CRM email reminders</h2>
 <p>The CRM sends follow-up reminder emails to customers.<br>The email worker crashes after sending an email but before marking it as sent.<br>When it restarts, it sends the same email again.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Worker crashes mid-job</td><td>Keep jobs in a queue until they are confirmed done</td></tr><tr><td>Same email sent twice</td><td>Record sent reminders and skip ones already sent (idempotency)</td></tr><tr><td>Email provider is slow</td><td>Timeouts and retries with backoff</td></tr><tr><td>Data lost when one disk fails</td><td>Replication and backups</td></tr><tr><td>Bugs from new releases</td><td>Testing and gradual rollout</td></tr></tbody></table></div>
-<h2 class=lsh>8. Pros and cons</h2>
+<h2 class=lsh id="sec-8-pros-and-cons">8. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>Users can trust the system&#39;s results.</li><li>The system keeps working correctly when parts fail.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>Replication, queues and idempotency add complexity.</li><li>Retries and replication can add latency and cost.</li></ul>
-<h2 class=lsh>9. Trade-offs</h2>
+<h2 class=lsh id="sec-9-trade-offs">9. Trade-offs</h2>
 <p>Reliability usually costs more engineering effort and infrastructure.<br>Invest more where wrong or lost results are costly, such as payments, orders and customer data.</p>
-<h2 class=lsh>10. Practical exercises</h2>
+<h2 class=lsh id="sec-10-practical-exercises">10. Practical exercises</h2>
 <p>Exercise 1: A service is up 99.99% of the time, but sometimes returns the wrong account balance. Is it reliable?</p>
 <p>Exercise 2: A client retries a payment request after a timeout. What could go wrong, and how do you prevent it?</p>
 <p>Exercise 3: A dependency stops responding. Why is a timeout useful?</p>
@@ -59,16 +66,19 @@
 <ul class=lsl><li>Q1. What is reliability mainly about? Options: Being up / Working correctly / Handling more users / Responding faster. Correct answer: Working correctly.</li><li>Q2. What makes a repeated request safe? Options: Idempotency / Compression / Pagination / Sharding. Correct answer: Idempotency.</li><li>Q3. Why use retries with backoff? Options: To send requests faster / To retry temporary failures without overwhelming the system / To reduce storage / To increase availability to 100%. Correct answer: To retry temporary failures without overwhelming the system.</li><li>Q4. A system is up but loses saved changes. What is the problem? Options: Availability / Reliability / Latency / Throughput. Correct answer: Reliability.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>No. It is highly available but unreliable, because it sometimes gives wrong results.</li><li>The payment could be charged twice. Use an idempotency key so the retry does not create a second charge.</li><li>It stops the request from waiting forever and holding resources.</li><li>The job should stay in the queue, or be returned to it, so another worker can process it. Processing should be idempotent in case the job partly completed.</li></ol>
-<h2 class=lsh>11. Final revision</h2>
+<h2 class=lsh id="sec-11-final-revision">11. Final revision</h2>
 <p>Reliability in one minute</p>
 <ul class=lsl><li>What: Keeps working correctly, even when parts fail.</li><li>Difference: Availability is being up. Reliability is being correct.</li><li>Risks: Lost data, duplicate actions, partial failures, network problems, bugs.</li><li>Improve: Replication, retries with backoff, idempotency, timeouts, queues, monitoring, gradual rollouts.</li><li>Watch: Retries can cause duplicates without idempotency.</li><li>Trade-off: More reliability usually means more complexity and cost.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>Availability = Is the shop open?</li><li>Reliability = Does the shop give you the right order?</li></ul></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/reliability/story/">Read the story for Reliability</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/availability/">Availability</a></li><li><a href="/learn/circuit-breaker/">Circuit Breaker</a></li><li><a href="/learn/idempotency/">Idempotency</a></li><li><a href="/learn/health-checks/">Health Checks</a></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/reliability/story/">Read the story for Reliability</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/availability/">Availability</a></li><li><a href="/learn/circuit-breaker/">Circuit Breaker</a></li><li><a href="/learn/idempotency/">Idempotency</a></li><li><a href="/learn/health-checks/">Health Checks</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/availability/">← Availability</a><a rel="next" href="/learn/observability/">Observability (Logs, Metrics, Traces) →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-reliability" data-toc="sec-1-what-is-reliability">1. What is reliability?</a></li><li><a href="#sec-2-why-do-we-need-reliability" data-toc="sec-2-why-do-we-need-reliability">2. Why do we need reliability?</a></li><li><a href="#sec-3-availability-vs-reliability" data-toc="sec-3-availability-vs-reliability">3. Availability vs reliability</a></li><li><a href="#sec-4-what-makes-a-system-unreliable" data-toc="sec-4-what-makes-a-system-unreliable">4. What makes a system unreliable?</a></li><li><a href="#sec-5-how-to-make-a-system-reliable" data-toc="sec-5-how-to-make-a-system-reliable">5. How to make a system reliable?</a></li><li><a href="#sec-6-retries-timeouts-and-idempotency" data-toc="sec-6-retries-timeouts-and-idempotency">6. Retries, timeouts and idempotency</a></li><li><a href="#sec-7-real-world-use-case-crm-email-reminders" data-toc="sec-7-real-world-use-case-crm-email-reminders">7. Real-world use case: CRM email reminders</a></li><li><a href="#sec-8-pros-and-cons" data-toc="sec-8-pros-and-cons">8. Pros and cons</a></li><li><a href="#sec-9-trade-offs" data-toc="sec-9-trade-offs">9. Trade-offs</a></li><li><a href="#sec-10-practical-exercises" data-toc="sec-10-practical-exercises">10. Practical exercises</a></li><li><a href="#sec-11-final-revision" data-toc="sec-11-final-revision">11. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

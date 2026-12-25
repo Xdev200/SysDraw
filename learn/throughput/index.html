@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Throughput · Backend system design · SysDraw"><meta name="twitter:description" content="How much work a system completes per unit of time, such as requests per second or MB per second."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Foundations</span><span class="lpcount">0/8</span></div>
+<progress class="lpbar" max="8" value="0" aria-label="0 of 8 topics read"></progress>
+<ol class="lplist"><li data-topic="scalability"><a href="/learn/scalability/"><i class="lpdot" aria-hidden="true"></i><span>Scalability</span><span class="lsr">, not read yet</span></a></li><li data-topic="vertical-vs-horizontal-scaling"><a href="/learn/vertical-vs-horizontal-scaling/"><i class="lpdot" aria-hidden="true"></i><span>Vertical vs Horizontal Scaling</span><span class="lsr">, not read yet</span></a></li><li data-topic="latency"><a href="/learn/latency/"><i class="lpdot" aria-hidden="true"></i><span>Latency</span><span class="lsr">, not read yet</span></a></li><li data-topic="throughput" class="on"><a href="/learn/throughput/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>Throughput</span><span class="lsr">, not read yet</span></a></li><li data-topic="availability"><a href="/learn/availability/"><i class="lpdot" aria-hidden="true"></i><span>Availability</span><span class="lsr">, not read yet</span></a></li><li data-topic="reliability"><a href="/learn/reliability/"><i class="lpdot" aria-hidden="true"></i><span>Reliability</span><span class="lsr">, not read yet</span></a></li><li data-topic="observability"><a href="/learn/observability/"><i class="lpdot" aria-hidden="true"></i><span>Observability (Logs, Metrics, Traces)</span><span class="lsr">, not read yet</span></a></li><li data-topic="distributed-tracing"><a href="/learn/distributed-tracing/"><i class="lpdot" aria-hidden="true"></i><span>Distributed Tracing</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">Throughput</li></ol></nav>
 <article>
@@ -20,7 +27,7 @@
 <h1>Throughput</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>Scalability — Can my system handle more work?</li><li>Latency — How long does one request take?</li></ul>
-<h2 class=lsh>1. What is throughput?</h2>
+<h2 class=lsh id="sec-1-what-is-throughput">1. What is throughput?</h2>
 <p>Simple definition: Throughput is the amount of work a system successfully processes within a specific period.</p>
 <p>In backend engineering, throughput is commonly measured in:</p>
 <ul class=lsl><li>Requests per second (RPS).</li><li>Transactions per second (TPS).</li><li>Messages per second.</li><li>Operations per second.</li></ul>
@@ -29,61 +36,61 @@
 <p>Supermarket B has higher throughput.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Customer = API request.</li><li>Checkout counter = Server processing capacity.</li><li>Customers served per minute = Requests processed per minute.</li></ul>
-<h2 class=lsh>2. Why do we need throughput?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-throughput">2. Why do we need throughput?</h2>
 <p>Imagine you build a CRM application.<br>Initially: 100 users. 50 API requests per second. Everything works fine.<br>After six months: 10,000 users. 2,000 API requests per second.<br>Your backend might not be able to process all incoming requests.</p>
 <p>Possible problems:</p>
 <ul class=lsl><li>Requests start accumulating.</li><li>Response times increase.</li><li>Requests time out.</li><li>Server resources become exhausted.</li><li>Application becomes unavailable.</li></ul>
 <p>Throughput helps us understand how much workload our backend can actually handle.</p>
-<h2 class=lsh>3. How do we calculate throughput?</h2>
+<h2 class=lsh id="sec-3-how-do-we-calculate-throughput">3. How do we calculate throughput?</h2>
 <p>The basic formula: Throughput = Total completed requests / Total time</p>
 <p><b>Example 1: Simple calculation</b> — Your API successfully processes 1,000 requests in 10 seconds.<br>Throughput = 1000 / 10<br><b>Result: 100 RPS</b> (100 requests per second)</p>
 <p><b>Example 2: Calculate requests per minute</b> — Your application processes 6,000 requests in 60 seconds.<br>Throughput = 6000 / 60 = 100<br><b>Result: 100 requests per second.</b></p>
 <p><b>Example 3: Calculate transactions per second</b> — Your payment backend successfully completes 300 transactions in 60 seconds.<br>TPS = 300 / 60 = 5<br><b>Result: 5 transactions per second.</b></p>
 <p>Notice that RPS and TPS are not necessarily the same. One transaction may involve multiple API requests.</p>
-<h2 class=lsh>4. Throughput vs Latency</h2>
+<h2 class=lsh id="sec-4-throughput-vs-latency">4. Throughput vs Latency</h2>
 <p>This is extremely important for backend interviews.</p>
 <ul class=lsl><li>Latency: How long does one request take?</li><li>Throughput: How many requests are completed per second?</li></ul>
 <p><b>Mental model: Restaurant</b> — Imagine two restaurants.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Metric</th><th scope=col>Restaurant A</th><th scope=col>Restaurant B</th></tr></thead><tbody><tr><td>Time per customer</td><td>2 minutes</td><td>5 minutes</td></tr><tr><td>Checkout counters</td><td>2</td><td>10</td></tr><tr><td>Customers served/hour</td><td>60</td><td>120</td></tr></tbody></table></div>
 <p>Restaurant B serves more customers per hour, despite each counter taking longer per customer.<br>Similarly, a backend can have high throughput even when individual requests have relatively high latency.</p>
 <p>Remember the difference: Latency 200 ms (time for one request). Throughput 500 RPS (requests per second).</p>
-<h2 class=lsh>5. What affects throughput?</h2>
+<h2 class=lsh id="sec-5-what-affects-throughput">5. What affects throughput?</h2>
 <p><b>A. CPU</b> — Your server needs CPU resources to execute application logic.<br>Heavy computation consumes CPU time. If CPU is overloaded, the server may process fewer requests per second.<br>Solution: Optimise computation, move CPU-intensive work off the request path, or add processing capacity.</p>
 <p><b>B. Database</b> — Imagine your API processes customer requests. Every request performs three database queries. If the database cannot handle the incoming queries, it becomes a bottleneck.<br>Solutions: Database indexing. Query optimisation. Connection pooling. Caching. Read replicas when appropriate.</p>
 <p><b>C. Network bandwidth</b> — Imagine your API returns a 10 MB response for every request. Even if your CPU is powerful, your network may become the bottleneck.<br>Solutions: Reduce response size. Enable compression. Use pagination. Use a CDN for static resources.</p>
 <p><b>D. Number of servers</b> — One server might handle 100 requests per second. Three similar servers might handle approximately 300 requests per second, assuming the workload distributes evenly and shared dependencies can keep up.<br>This is horizontal scaling.<br>But remember: Adding servers does not guarantee proportional throughput improvement. Your database, network, or another shared resource may become the bottleneck.</p>
-<h2 class=lsh>6. How to increase throughput?</h2>
+<h2 class=lsh id="sec-6-how-to-increase-throughput">6. How to increase throughput?</h2>
 <p>Let&#39;s imagine your CRM currently processes 100 requests per second. You want to increase its capacity.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Technique</th><th scope=col>How it helps</th></tr></thead><tbody><tr><td>Horizontal scaling</td><td>Adds more application processing capacity</td></tr><tr><td>Load balancing</td><td>Distributes requests across servers</td></tr><tr><td>Caching</td><td>Reduces repeated database work</td></tr><tr><td>Database optimisation</td><td>Reduces query execution time</td></tr><tr><td>Connection pooling</td><td>Reuses database connections</td></tr><tr><td>Async processing</td><td>Moves heavy jobs out of request processing</td></tr><tr><td>Queue and workers</td><td>Controls and distributes background workload</td></tr></tbody></table></div>
 <p>Real-world architecture: 10,000 incoming requests → Load Balancer → Server 1 / Server 2 / Server 3 → Shared Database / Cache</p>
 <p>The objective is to process more requests successfully without overwhelming shared resources.</p>
-<h2 class=lsh>7. Important concept: Maximum throughput</h2>
+<h2 class=lsh id="sec-7-important-concept-maximum-throughput">7. Important concept: Maximum throughput</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Incoming requests/sec</th><th scope=col>Completed requests/sec</th></tr></thead><tbody><tr><td>100</td><td>100</td></tr><tr><td>200</td><td>200</td></tr><tr><td>300</td><td>300</td></tr><tr><td>400</td><td>400</td></tr><tr><td>500</td><td>450</td></tr><tr><td>600</td><td>450</td></tr><tr><td>700</td><td>450</td></tr></tbody></table></div>
 <p>What do you notice?<br>At 400 requests per second, the system handles the workload.<br>At 500 requests per second, it can only complete 450.<br>At 600 and 700, completed throughput remains 450.</p>
 <p>The system has reached its throughput limit of approximately 450 RPS under this workload.<br>Additional incoming requests may queue up, get rejected, or time out.<br>Important: Maximum throughput is not necessarily the best operating point. Running continuously at maximum capacity can produce very high latency.</p>
-<h2 class=lsh>8. Throughput and concurrency</h2>
+<h2 class=lsh id="sec-8-throughput-and-concurrency">8. Throughput and concurrency</h2>
 <p>Another important concept is concurrency. Concurrency means how many operations are in progress at the same time.<br>Mental model: Multiple chefs preparing different orders simultaneously.</p>
 <p>Imagine: 10 requests are being processed simultaneously. Each request takes 1 second. The system can potentially complete approximately 10 requests per second under ideal conditions.</p>
 <p>This gives us a useful relationship known as Little&#39;s Law: L = λW</p>
 <ul class=lsl><li>L = Average number of requests in the system.</li><li>λ = Throughput (requests per second).</li><li>W = Average time in the system (seconds).</li></ul>
 <p>Example: Your backend has an average of 20 requests in progress. Average response time = 0.5 seconds.<br>Throughput = L / W = 20 / 0.5 = 40 requests/second</p>
 <p>This relationship applies to a stable system over a consistent measurement period.</p>
-<h2 class=lsh>9. Real-world use case: E-commerce sale</h2>
+<h2 class=lsh id="sec-9-real-world-use-case-e-commerce-sale">9. Real-world use case: E-commerce sale</h2>
 <p>Imagine your e-commerce website during a major sale.<br>Incoming traffic: 10,000 requests per second. Your backend can process: 5,000 requests per second.</p>
 <p>What happens? Requests accumulate. Latency increases. Some requests time out. Customers may fail to place orders.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Application capacity</td><td>More backend servers</td></tr><tr><td>Repeated product reads</td><td>Caching</td></tr><tr><td>Database overload</td><td>Query optimisation and read replicas</td></tr><tr><td>Order processing</td><td>Queue and background workers</td></tr><tr><td>Image delivery</td><td>CDN</td></tr><tr><td>Sudden traffic spikes</td><td>Auto-scaling</td></tr></tbody></table></div>
 <p>However, payment and order creation need special attention: don&#39;t simply queue everything or retry blindly. Use idempotency and proper transaction handling to avoid duplicate orders or charges.</p>
-<h2 class=lsh>10. How to measure throughput</h2>
+<h2 class=lsh id="sec-10-how-to-measure-throughput">10. How to measure throughput</h2>
 <p>You can measure throughput by counting completed requests over a time window.<br>For example, count the responses your server finishes each second, and log that count.</p>
 <p>This simple count includes error responses, and each server process measures only its own traffic.<br>For real load testing, use a load-testing tool that sends traffic and records completed requests per second.</p>
-<h2 class=lsh>11. Pros and cons</h2>
+<h2 class=lsh id="sec-11-pros-and-cons">11. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>High throughput lets you serve more users on the same hardware.</li><li>Batching and async processing greatly increase efficiency.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>Batching and queueing can increase per-request latency.</li><li>Pushing near maximum throughput makes latency unpredictable.</li><li>Throughput is capped by the slowest component in the chain.</li></ul>
-<h2 class=lsh>12. Trade-offs</h2>
+<h2 class=lsh id="sec-12-trade-offs">12. Trade-offs</h2>
 <p>More throughput may require more infrastructure and cost, and pushing for it can raise latency.<br>Optimise for throughput in background, analytics and data-pipeline workloads. Balance it against latency for interactive user requests.</p>
-<h2 class=lsh>13. Practical exercises</h2>
+<h2 class=lsh id="sec-13-practical-exercises">13. Practical exercises</h2>
 <p>Exercise 1: Your API processes 2,000 requests in 20 seconds. What is throughput?</p>
 <p>Exercise 2: Your payment service processes 900 transactions in 3 minutes. Calculate TPS. Remember to convert minutes into seconds.</p>
 <p>Exercise 3: Your server receives 1,000 requests per second but successfully completes only 800. Answer: Incoming RPS? Completed throughput? How many requests per second are not being completed in that measurement window?</p>
@@ -92,16 +99,19 @@
 <ul class=lsl><li>Q1. Your API processes 2,000 requests in 20 seconds. What is throughput? Options: 50 / 100 / 200 / 1,000 RPS. Correct answer: 100 RPS. 2,000 ÷ 20 = 100 requests per second.</li><li>Q2. 900 transactions in 3 minutes. What is TPS? Options: 3 / 5 / 15 / 30 TPS. Correct answer: 5 TPS. 3 minutes = 180 seconds. 900 ÷ 180 = 5 TPS.</li><li>Q3. Receives 1,000 RPS, completes 800 RPS. Shortfall? Options: 100 / 200 / 800 / 1,800 RPS. Correct answer: 200 RPS. 1,000 − 800 = 200 requests per second not completed during that interval.</li><li>Q4. Concurrent = 50, latency = 0.25 s. Options: 12.5 / 50 / 100 / 200 RPS. Correct answer: 200 RPS. Little&#39;s Law: 50 ÷ 0.25 = 200 RPS.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>2,000 / 20 = 100 RPS.</li><li>3 minutes = 180 seconds. 900 / 180 = 5 TPS.</li><li>Incoming: 1,000 RPS. Completed throughput: 800 RPS. Not completed: 200 RPS.</li><li>50 / 0.25 = 200 RPS.</li></ol>
-<h2 class=lsh>14. Final revision</h2>
+<h2 class=lsh id="sec-14-final-revision">14. Final revision</h2>
 <p>Throughput in one minute</p>
 <ul class=lsl><li>What: Amount of work completed per unit of time.</li><li>Why: Understand system processing capacity.</li><li>How: Optimise CPU, database, network and application servers.</li><li>Measurement: RPS, TPS, operations per second.</li><li>Bottleneck: The component limiting completed work.</li><li>Trade-off: More throughput may require more infrastructure and cost.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>Scalability = Can the restaurant expand?</li><li>Latency = How long does one customer wait?</li><li>Throughput = How many customers can the restaurant serve per hour?</li></ul></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/throughput/story/">Read the story for Throughput</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/latency/">Latency</a></li><li><a href="/learn/rate-limiting/">Rate Limiting</a></li><li><a href="/learn/batch-vs-stream-processing/">Batch vs Stream Processing</a></li><li><a href="/learn/message-queue/">Message Queue</a></li><li><a href="/learn/scalability/">Scalability</a></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/throughput/story/">Read the story for Throughput</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/latency/">Latency</a></li><li><a href="/learn/rate-limiting/">Rate Limiting</a></li><li><a href="/learn/batch-vs-stream-processing/">Batch vs Stream Processing</a></li><li><a href="/learn/message-queue/">Message Queue</a></li><li><a href="/learn/scalability/">Scalability</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/latency/">← Latency</a><a rel="next" href="/learn/availability/">Availability →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-throughput" data-toc="sec-1-what-is-throughput">1. What is throughput?</a></li><li><a href="#sec-2-why-do-we-need-throughput" data-toc="sec-2-why-do-we-need-throughput">2. Why do we need throughput?</a></li><li><a href="#sec-3-how-do-we-calculate-throughput" data-toc="sec-3-how-do-we-calculate-throughput">3. How do we calculate throughput?</a></li><li><a href="#sec-4-throughput-vs-latency" data-toc="sec-4-throughput-vs-latency">4. Throughput vs Latency</a></li><li><a href="#sec-5-what-affects-throughput" data-toc="sec-5-what-affects-throughput">5. What affects throughput?</a></li><li><a href="#sec-6-how-to-increase-throughput" data-toc="sec-6-how-to-increase-throughput">6. How to increase throughput?</a></li><li><a href="#sec-7-important-concept-maximum-throughput" data-toc="sec-7-important-concept-maximum-throughput">7. Important concept: Maximum throughput</a></li><li><a href="#sec-8-throughput-and-concurrency" data-toc="sec-8-throughput-and-concurrency">8. Throughput and concurrency</a></li><li><a href="#sec-9-real-world-use-case-e-commerce-sale" data-toc="sec-9-real-world-use-case-e-commerce-sale">9. Real-world use case: E-commerce sale</a></li><li><a href="#sec-10-how-to-measure-throughput" data-toc="sec-10-how-to-measure-throughput">10. How to measure throughput</a></li><li><a href="#sec-11-pros-and-cons" data-toc="sec-11-pros-and-cons">11. Pros and cons</a></li><li><a href="#sec-12-trade-offs" data-toc="sec-12-trade-offs">12. Trade-offs</a></li><li><a href="#sec-13-practical-exercises" data-toc="sec-13-practical-exercises">13. Practical exercises</a></li><li><a href="#sec-14-final-revision" data-toc="sec-14-final-revision">14. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>

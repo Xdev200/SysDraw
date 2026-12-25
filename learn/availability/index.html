@@ -8,11 +8,18 @@
 <meta property="og:image" content="https://sysdraw-pink.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SysDraw: system design practice on a canvas">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Availability · Backend system design · SysDraw"><meta name="twitter:description" content="The percentage of time a system is up and able to serve requests successfully."><meta name="twitter:image" content="https://sysdraw-pink.vercel.app/og.png">
 <script src="../../js/theme.js"></script><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../learn/learn.css">
+<script src="../../js/reader-nav.js" defer></script><script src="../../js/learn-nav.js" defer></script>
 <link rel="icon" href="../../og.png" type="image/png">
 </head>
-<body class="concept">
+<body class="rails concept">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>
+<div class="ldock"><label class="ldockbtn" for="lphOpen"><input type="checkbox" class="lchk" id="lphOpen">← Phase overview</label><label class="ldockbtn" for="ltocOpen"><input type="checkbox" class="lchk" id="ltocOpen">Contents</label></div>
+<div class="lread">
+<aside class="lphase" aria-label="Phase overview"><a class="lpback" href="/learn/#backend">← Phase overview</a>
+<div class="lphead"><span class="lptitle">Foundations</span><span class="lpcount">0/8</span></div>
+<progress class="lpbar" max="8" value="0" aria-label="0 of 8 topics read"></progress>
+<ol class="lplist"><li data-topic="scalability"><a href="/learn/scalability/"><i class="lpdot" aria-hidden="true"></i><span>Scalability</span><span class="lsr">, not read yet</span></a></li><li data-topic="vertical-vs-horizontal-scaling"><a href="/learn/vertical-vs-horizontal-scaling/"><i class="lpdot" aria-hidden="true"></i><span>Vertical vs Horizontal Scaling</span><span class="lsr">, not read yet</span></a></li><li data-topic="latency"><a href="/learn/latency/"><i class="lpdot" aria-hidden="true"></i><span>Latency</span><span class="lsr">, not read yet</span></a></li><li data-topic="throughput"><a href="/learn/throughput/"><i class="lpdot" aria-hidden="true"></i><span>Throughput</span><span class="lsr">, not read yet</span></a></li><li data-topic="availability" class="on"><a href="/learn/availability/" aria-current="page"><i class="lpdot" aria-hidden="true"></i><span>Availability</span><span class="lsr">, not read yet</span></a></li><li data-topic="reliability"><a href="/learn/reliability/"><i class="lpdot" aria-hidden="true"></i><span>Reliability</span><span class="lsr">, not read yet</span></a></li><li data-topic="observability"><a href="/learn/observability/"><i class="lpdot" aria-hidden="true"></i><span>Observability (Logs, Metrics, Traces)</span><span class="lsr">, not read yet</span></a></li><li data-topic="distributed-tracing"><a href="/learn/distributed-tracing/"><i class="lpdot" aria-hidden="true"></i><span>Distributed Tracing</span><span class="lsr">, not read yet</span></a></li></ol></aside>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SysDraw</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">Availability</li></ol></nav>
 <article>
@@ -20,42 +27,42 @@
 <h1>Availability</h1>
 <div class=lesson><p>You have already learned:</p>
 <ul class=lsl><li>Scalability — Can my system handle more work?</li><li>Latency — How long does one request take?</li><li>Throughput — How many requests can the system complete per second?</li></ul>
-<h2 class=lsh>1. What is availability?</h2>
+<h2 class=lsh id="sec-1-what-is-availability">1. What is availability?</h2>
 <p>Simple definition: Availability is the percentage of time a system is up and able to serve requests successfully.</p>
 <p>Availability = Uptime / (Uptime + Downtime)</p>
 <p><b>Mental model: Is the shop open?</b><br>Imagine a shop that is supposed to be open 10 hours a day.<br>On one day, the shop closes for 1 hour because of a power cut.<br>For that day, the shop was open 9 out of 10 hours: 90% available.</p>
 <p>Backend equivalent:</p>
 <ul class=lsl><li>Shop open = System is up and serving requests.</li><li>Shop closed = Downtime.</li><li>Open hours / total hours = Availability.</li></ul>
-<h2 class=lsh>2. Why do we need availability?</h2>
+<h2 class=lsh id="sec-2-why-do-we-need-availability">2. Why do we need availability?</h2>
 <p>Imagine you build a CRM application.<br>The sales team uses it all day to call customers and update deals.<br>One afternoon, the single CRM server crashes, and nobody can log in for 2 hours.</p>
 <p>During those 2 hours, the CRM is unavailable.<br>Users cannot do their work, and the business loses trust.<br>Availability tells us how often the system is actually there when users need it.</p>
-<h2 class=lsh>3. The nines</h2>
+<h2 class=lsh id="sec-3-the-nines">3. The nines</h2>
 <p>Availability is often described by how many nines it has.<br>Each extra nine means roughly ten times less downtime.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Availability</th><th scope=col>Downtime per year</th><th scope=col>Downtime per month</th></tr></thead><tbody><tr><td>99% (two nines)</td><td>about 3.65 days</td><td>about 7.2 hours</td></tr><tr><td>99.9% (three nines)</td><td>about 8.8 hours</td><td>about 43 minutes</td></tr><tr><td>99.99% (four nines)</td><td>about 53 minutes</td><td>about 4.4 minutes</td></tr><tr><td>99.999% (five nines)</td><td>about 5 minutes</td><td>about 26 seconds</td></tr></tbody></table></div>
 <p>What do you notice?<br>Going from 99% to 99.9% removes most of the downtime.<br>Each further nine is much harder and more expensive to achieve.</p>
-<h2 class=lsh>4. Let&#39;s calculate availability</h2>
+<h2 class=lsh id="sec-4-let-s-calculate-availability">4. Let&#39;s calculate availability</h2>
 <p><b>Example 1: Downtime in a month</b> — In a 30-day month, your CRM is down for 43 minutes.<br>Total minutes in the month = 30 × 24 × 60 = 43,200<br>Downtime = 43 minutes<br>Availability = (43,200 − 43) / 43,200 = 43,157 / 43,200<br><b>Result: about 99.9%</b></p>
 <p><b>Example 2: Downtime allowed per year</b> — Your target is 99.9% availability.<br>Minutes in a year = 365 × 24 × 60 = 525,600<br>Allowed downtime = 525,600 × (1 − 0.999) = 525,600 × 0.001<br><b>Result: about 526 minutes, or about 8.8 hours per year.</b></p>
 <p><b>Example 3: One outage</b> — Your API was down for 30 minutes in a 30-day month.<br>Availability = (43,200 − 30) / 43,200<br><b>Result: about 99.93%</b></p>
-<h2 class=lsh>5. What causes downtime?</h2>
+<h2 class=lsh id="sec-5-what-causes-downtime">5. What causes downtime?</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Cause</th><th scope=col>Example</th></tr></thead><tbody><tr><td>Single point of failure</td><td>One server, one database or one load balancer fails</td></tr><tr><td>Hardware or network failure</td><td>A machine or network link goes down</td></tr><tr><td>Bad deployments</td><td>A new release breaks the application</td></tr><tr><td>Overload</td><td>Traffic exceeds capacity and requests fail</td></tr><tr><td>Dependency failure</td><td>A service or database the system depends on goes down</td></tr></tbody></table></div>
-<h2 class=lsh>6. How to increase availability?</h2>
+<h2 class=lsh id="sec-6-how-to-increase-availability">6. How to increase availability?</h2>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Technique</th><th scope=col>How it helps</th></tr></thead><tbody><tr><td>Redundancy</td><td>Run more than one instance of each component</td></tr><tr><td>Load balancing with health checks</td><td>Stops sending traffic to failed servers</td></tr><tr><td>Failover</td><td>Switches to a standby when the primary fails</td></tr><tr><td>Multiple zones or regions</td><td>Keeps serving if one location fails</td></tr><tr><td>Safe deployments</td><td>Roll out gradually and roll back quickly</td></tr><tr><td>Rate limiting and load shedding</td><td>Protects the system from overload</td></tr></tbody></table></div>
 <p>Redundancy removes single points of failure. If one instance fails, another keeps serving.</p>
-<h2 class=lsh>7. Availability vs reliability</h2>
+<h2 class=lsh id="sec-7-availability-vs-reliability">7. Availability vs reliability</h2>
 <ul class=lsl><li>Availability: Is the system up and reachable?</li><li>Reliability: Does the system work correctly?</li></ul>
 <p>A system can be available but unreliable. For example, the CRM loads, but saves the wrong customer data.<br>A system can also be reliable but unavailable. For example, it is correct whenever it runs, but it is down often.</p>
-<h2 class=lsh>8. Real-world use case: CRM outage</h2>
+<h2 class=lsh id="sec-8-real-world-use-case-crm-outage">8. Real-world use case: CRM outage</h2>
 <p>The CRM runs on one application server and one database server.<br>The application server crashes, and the CRM is down until someone restarts it.</p>
 <div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>One application server</td><td>Run two or more servers behind a load balancer</td></tr><tr><td>Load balancer sends traffic to a crashed server</td><td>Health checks</td></tr><tr><td>One database server</td><td>Add a standby database with automatic failover</td></tr><tr><td>One data centre</td><td>Run in more than one zone</td></tr><tr><td>Bad release causes downtime</td><td>Gradual rollout and quick rollback</td></tr></tbody></table></div>
-<h2 class=lsh>9. Pros and cons</h2>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
 <p><b>Pros</b></p>
 <ul class=lsl><li>High availability keeps users productive and protects revenue and trust.</li><li>Redundancy lets the system survive individual failures.</li></ul>
 <p><b>Cons</b></p>
 <ul class=lsl><li>Each extra nine costs more: more servers, more regions, more operations.</li><li>Redundancy adds complexity, such as failover logic and data replication.</li></ul>
-<h2 class=lsh>10. Trade-offs</h2>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
 <p>Higher availability costs more infrastructure and complexity.<br>Choose a target that matches the cost of downtime. A payment system needs more nines than an internal reporting tool.</p>
-<h2 class=lsh>11. Practical exercises</h2>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
 <p>Exercise 1: In a 30-day month (43,200 minutes), a service is down for 4.4 minutes. What is its availability, approximately?</p>
 <p>Exercise 2: A system targets 99.99% availability. About how much downtime is allowed per year?</p>
 <p>Exercise 3: Your CRM has one database server. Is it highly available? Why or why not?</p>
@@ -64,16 +71,19 @@
 <ul class=lsl><li>Q1. What does 99.9% availability allow per year, approximately? Options: 5 minutes / 53 minutes / 8.8 hours / 3.65 days. Correct answer: about 8.8 hours.</li><li>Q2. Which technique removes a single point of failure? Options: Redundancy / Logging / Compression / Pagination. Correct answer: Redundancy.</li><li>Q3. In a 30-day month, a service is down for 43 minutes. Availability? Options: 99% / 99.9% / 99.99% / 90%. Correct answer: about 99.9%.</li><li>Q4. A system responds, but returns wrong results. What is the problem? Options: Availability / Reliability / Throughput / Latency. Correct answer: Reliability.</li></ul>
 <p>Answers to exercises:</p>
 <ol class=lsl><li>(43,200 − 4.4) / 43,200 ≈ 99.99%.</li><li>About 53 minutes per year.</li><li>No. The single database server is a single point of failure. If it fails, the CRM is down.</li><li>A reliability problem. The system is available, but it is not working correctly.</li></ol>
-<h2 class=lsh>12. Final revision</h2>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
 <p>Availability in one minute</p>
 <ul class=lsl><li>What: Percentage of time the system is up and serving requests.</li><li>Formula: Uptime / (Uptime + Downtime).</li><li>Nines: 99% ≈ 3.65 days/year, 99.9% ≈ 8.8 hours/year, 99.99% ≈ 53 minutes/year.</li><li>Improve: Redundancy, health checks, failover, multiple zones, safe deployments.</li><li>Difference: Availability is about being up. Reliability is about being correct.</li><li>Trade-off: Each extra nine costs more.</li></ul>
 <p>One mental model to remember forever:</p>
 <ul class=lsl><li>Availability = Is the shop open?</li><li>Reliability = Does the shop give you the right order?</li></ul></div>
-<section class="story"><h2>Story</h2><p><a href="/learn/availability/story/">Read the story for Availability</a></p></section>
-<section><h2>Related topics</h2><ul class="related"><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/reliability/">Reliability</a></li><li><a href="/learn/health-checks/">Health Checks</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/cap-theorem/">CAP Theorem</a></li></ul></section>
+<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/availability/story/">Read the story for Availability</a></p></section>
+<section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/reliability/">Reliability</a></li><li><a href="/learn/health-checks/">Health Checks</a></li><li><a href="/learn/load-balancer/">Load Balancer</a></li><li><a href="/learn/cap-theorem/">CAP Theorem</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/throughput/">← Throughput</a><a rel="next" href="/learn/reliability/">Reliability →</a></nav>
 </main>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-availability" data-toc="sec-1-what-is-availability">1. What is availability?</a></li><li><a href="#sec-2-why-do-we-need-availability" data-toc="sec-2-why-do-we-need-availability">2. Why do we need availability?</a></li><li><a href="#sec-3-the-nines" data-toc="sec-3-the-nines">3. The nines</a></li><li><a href="#sec-4-let-s-calculate-availability" data-toc="sec-4-let-s-calculate-availability">4. Let&#39;s calculate availability</a></li><li><a href="#sec-5-what-causes-downtime" data-toc="sec-5-what-causes-downtime">5. What causes downtime?</a></li><li><a href="#sec-6-how-to-increase-availability" data-toc="sec-6-how-to-increase-availability">6. How to increase availability?</a></li><li><a href="#sec-7-availability-vs-reliability" data-toc="sec-7-availability-vs-reliability">7. Availability vs reliability</a></li><li><a href="#sec-8-real-world-use-case-crm-outage" data-toc="sec-8-real-world-use-case-crm-outage">8. Real-world use case: CRM outage</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+</div>
+
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
 </body></html>
