@@ -58,7 +58,8 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');const
  await A.ev(()=>openReader('load-balancer','standard'));await sleep(700);await check(p,'reader standard',3);
  await A.ev(()=>Reader.setMode('story'));await sleep(700);await check(p,'reader story',3);
  const tabs=await A.ev(()=>[...document.querySelectorAll('#rdTabs button')].map(x=>x.innerText.trim()));
- t(tabs.join('|')=='Standard|Hinglish Story','reader tabs read "Standard" and "Hinglish Story" ('+tabs.join('|')+')');
+  if(await A.ev(()=>CONFIG.STORIES_UI===false))t(tabs.length==0&&await A.ev(()=>Reader.mode=='standard'&&!document.querySelector('#rdTabs')),'reader mode tabs are hidden while the Story UI is hidden, and asking for Story stays on Standard ('+tabs.join('|')+')');
+  else t(tabs.join('|')=='Standard|Hinglish Story','reader tabs read "Standard" and "Hinglish Story" ('+tabs.join('|')+')');
  await A.ev(()=>Reader.close());await sleep(200);
  // coach (onboarding)
  await A.ev(()=>{Onboarding.start()});await sleep(500);await check(p,'coach',2);await A.ev(()=>Onboarding.active&&Onboarding.finish(true));

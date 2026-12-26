@@ -28,13 +28,12 @@
 <p class="summary">Store each entity once, usually in a map keyed by id, and hold lists of ids rather than nested copies. This keeps lists, details, and caches from drifting out of sync.</p>
 <section><h2 id="sec-when-to-use-it">When to use it</h2><p>Normalize when the same entity appears in many places (a user in posts, comments and sidebar) and updates must show everywhere.</p></section>
 <section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>Each entity is stored once, so one update fixes every view</li><li>Lookups by id are cheap and predictable</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>Reading nested views needs selectors to join data back</li><li>More upfront structure than storing API responses as-is</li></ul></section>
-<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/fsd-04-05/story/">Read the story for State Normalization</a></p></section>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/fsd-04-06/">Derived State</a></li><li><a href="/learn/denormalization/">Denormalization</a></li><li><a href="/learn/fsd-04-08/">Cache Management</a></li><li><a href="/learn/fsd-04-03/">Single-Store State Architecture</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/fsd-04-04/">← Lightweight Store</a><a rel="next" href="/learn/fsd-04-06/">Derived State →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

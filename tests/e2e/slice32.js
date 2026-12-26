@@ -17,14 +17,16 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
   t(await A.ev(()=>typeof SysDraw=='object'&&document.querySelector('#chk')!=null)&&cs.length==0,'the app boots normally with deferred scripts');
   // the Learn card marks stories without loading them
   await A.ev(()=>showLearn());await sleep(300);await A.ev(()=>showConcept('load-balancer'));await sleep(200);
-  t(await A.ev(()=>document.querySelector('.gfull')?.querySelector('svg.ui use[href="#ui-cup"]')!=null),'the "Full screen" cup mark (Hinglish story available) still shows (from the index)');
+   if(await A.ev(()=>CONFIG.STORIES_UI===false))t(await A.ev(()=>!!document.querySelector('.gfull')&&document.querySelector('.gfull')?.querySelector('svg.ui use[href="#ui-cup"]')==null),'the "Full screen" cup mark (Hinglish story available) is hidden while the Story UI is hidden');
+   else t(await A.ev(()=>document.querySelector('.gfull')?.querySelector('svg.ui use[href="#ui-cup"]')!=null),'the "Full screen" cup mark (Hinglish story available) still shows (from the index)');
   t(has(reqs,/stories\.js/)==0,'browsing Learn still requests no story text');
   await A.ev(()=>closeModal());
   // open the reader from a real button
   await A.ev(()=>{showLearn()});await sleep(200);await A.ev(()=>openTopic('load-balancer'));await sleep(1200);
   t(has(reqs,/stories\.js/)==1&&has(reqs,/snippets\.js/)==1,'opening the reader requests stories.js and snippets.js once each');
   const r=await A.ev(()=>({open:Reader.open,mode:Reader.mode,words:document.querySelector('#readerBody').textContent.trim().split(/\s+/).length,label:document.querySelector('#reader').getAttribute('aria-label'),focusInside:document.querySelector('#reader').contains(document.activeElement)}));
-  t(r.open&&r.mode=='story'&&r.words>300&&r.focusInside,'the reader opens on the story ('+r.words+' words) with focus inside');
+   if(await A.ev(()=>CONFIG.STORIES_UI===false))t(r.open&&r.mode=='standard'&&r.words>300&&r.focusInside,'the reader opens on Standard ('+r.words+' words) with focus inside (Story UI hidden)');
+   else t(r.open&&r.mode=='story'&&r.words>300&&r.focusInside,'the reader opens on the story ('+r.words+' words) with focus inside');
   await p.keyboard.press('Escape');await sleep(200);await A.ev(()=>openTopic('caching'));await sleep(400);
   t(has(reqs,/stories\.js/)==1,'a second open does not fetch again');
   t(await A.ev(()=>window.__csp.length)==0&&cs.length==0,'no CSP violations or page errors (script injection is same-origin)');
@@ -34,9 +36,15 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
  {const q=await b.newPage();await q.goto(BASE);await q.evaluate(()=>localStorage.clear());await q.close()}
  {const {p,reqs}=await open(BASE);const A=api(p);
   t(has(reqs,/stories\.js/)==0&&has(reqs,/snippets\.js/)==0,'the landing page does not request stories.js or snippets.js');
-  t(await A.ev(()=>Stories.count())==200&&await A.ev(()=>/200/.test(document.querySelector('#landing').textContent)),'the landing page still shows the story count (200) from the index');
-  await A.ev(()=>document.querySelector('[data-act=stories]').click());await sleep(1500);
-  t(has(reqs,/stories\.js/)==1&&await A.ev(()=>Reader.open&&Reader.mode=='story'),'"Read Hinglish Stories" loads the stories, then opens the reader in story mode');
+   if(await A.ev(()=>CONFIG.STORIES_UI===false)){
+   t(await A.ev(()=>Stories.count())==200&&await A.ev(()=>!document.querySelector('[data-act=stories]')&&!document.querySelector('[data-stat=stories]')),'the story index still counts 200 stories, and the landing page hides the stories button and stat (Story UI hidden)');
+   await A.ev(()=>openReader('load-balancer'));await sleep(1500);
+   t(has(reqs,/stories\.js/)==1&&await A.ev(()=>Reader.open&&Reader.mode=='standard'),'opening the reader loads the stories, then opens it on Standard (Story UI hidden)');
+   }else{
+   t(await A.ev(()=>Stories.count())==200&&await A.ev(()=>/200/.test(document.querySelector('#landing').textContent)),'the landing page still shows the story count (200) from the index');
+   await A.ev(()=>document.querySelector('[data-act=stories]').click());await sleep(1500);
+   t(has(reqs,/stories\.js/)==1&&await A.ev(()=>Reader.open&&Reader.mode=='story'),'"Read Hinglish Stories" loads the stories, then opens the reader in story mode');
+   }
   await p.close()}
  // ---- keyboard open keeps the focus return ----
  {const {p}=await open(BASE+'?app=1');const A=api(p);await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true);showLearn()});await sleep(300);

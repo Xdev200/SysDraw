@@ -18,7 +18,7 @@ const Reader={open:false,id:null,mode:'standard',
   modeFor(id){const p=this.pref();if(!Stories.get(id))return 'standard';return p||'story'},
   show(id,mode){const c=Concepts.get(id);if(!c)return false;
     if(!Stories.loaded&&!(window.SYSDRAW_STORIES&&window.SYSDRAW_SNIPPETS)){if(!this.open&&!this._po)this._po=document.activeElement;document.body.classList.add('rdload');Stories.load().then(()=>{document.body.classList.remove('rdload');this.show(id,mode)});return true}
-    this.id=id;this.mode=mode||this.modeFor(id);if(!this.open){const x=this._po||document.activeElement;this._po=null;this.opener=x&&x!==document.body?x:null}this.open=true;if(typeof setInert=='function')setInert(true);Viewed.add(id);
+    this.id=id;this.mode=mode||this.modeFor(id);if(!storiesUI())this.mode='standard';if(!this.open){const x=this._po||document.activeElement;this._po=null;this.opener=x&&x!==document.body?x:null}this.open=true;if(typeof setInert=='function')setInert(true);Viewed.add(id);
     let r=$('#reader');if(!r){r=document.createElement('div');r.id='reader';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');r.tabIndex=-1;document.body.append(r)}
     r.innerHTML=this.html(c);r.classList.add('on');r.setAttribute('aria-label',c.title);document.body.classList.add('reading');
     if(this.mode==='story'&&Stories.get(id)&&typeof touchStreak=='function')touchStreak('story');// W4-5: only a story read in Story mode counts (a Standard open does not; switching to Story re-runs show and counts then)
@@ -83,7 +83,7 @@ const Reader={open:false,id:null,mode:'standard',
     const pager=`<nav class=rdpager aria-label="Topic navigation">${prev?`<button class=rdprev data-act="readerGo" data-id="${esc(prev.id)}"><small>← Previous</small><b>${esc(prev.title)}</b></button>`:'<span></span>'}${next?`<button class=rdnext data-act="readerGo" data-id="${esc(next.id)}"><small>Next →</small><b>${esc(next.title)}</b></button>`:''}</nav>`;
     return`<div class=rdtop><button class="gback rdback" data-act="readerBack">${this.fromScenario?'← Back to scenario':'← Back to guide'}</button>
       <div class=rdcrumb>${g?`<span class="chip chip-caps chip-ok chip-lead">${esc(g.badge)}</span><span class=rdmod>${esc(g.title)}</span><span class=rdpos>${i+1} / ${g.ids.length}</span>`:''}</div>
-      <div class=rdtabs id=rdTabs role=tablist aria-label="How do you want to learn?">${tabBtn('standard',ui('doc')+'Standard')}${tabBtn('story',ui('cup')+'Hinglish Story'+(s?'':' <em class="chip chip-sunk">soon</em>'))}</div>
+      ${storiesUI()?`<div class=rdtabs id=rdTabs role=tablist aria-label="How do you want to learn?">${tabBtn('standard',ui('doc')+'Standard')}${tabBtn('story',ui('cup')+'Hinglish Story'+(s?'':' <em class="chip chip-sunk">soon</em>'))}</div>`:''}
       <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-moon"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-sun"/></svg></button>
       <button class="x rdx" data-act="readerClose" aria-label="Close reader (Esc)">${ui('close')}</button></div>
      <div class=rdprog role=progressbar aria-label="Reading progress" aria-valuemin=0 aria-valuemax=100><i id=rdBar></i></div>
@@ -95,8 +95,8 @@ const Reader={open:false,id:null,mode:'standard',
     const also=dups.length?`<p class=rdalso>Also: ${dups.map(d=>`<button class=rel data-act="readerGo" data-id="${esc(d.id)}">${esc(d.title)} (${esc(d.angleLabel.toLowerCase())})</button>`).join(' ')}</p>`:'';
     return`<div class=chead><div class=ckicker>${ui('book')}Standard definition</div><h1 class=rdh>${esc(c.title)}</h1></div>${hasLesson(c.id)?lessonHTML(c.id):`<p class=clead>${esc(c.summary)}</p>`}${angle}
      ${hasLesson(c.id)?'':`${c.whenToUse?`<h3>When to use</h3><p>${esc(c.whenToUse)}</p>`:''}${c.pros.length?`<h3>Pros</h3><ul class="pc pro">${li(c.pros)}</ul>`:''}${c.cons.length?`<h3>Cons</h3><ul class="pc con">${li(c.cons)}</ul>`:''}${c.other.length?`<h3>Trade-offs</h3><ul class=pc>${li(c.other)}</ul>`:''}`}
-     ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel data-act="readerGo" data-id="${esc(r)}">${esc(Concepts.get(r).title)}${Stories.has(r)?' '+ui('cup',null,'Hinglish story available'):''}</button>`).join('')}</div>`:''}${also}${this.snippetHTML(c.id)}${linksHTML(c.links)}
-     ${s?`<div class=rdnudge lang=hi-Latn>${ui('cup')}Is topic ki ek ${s.readMinutes}-minute Hinglish kahani bhi hai. <button data-act="readerMode" data-mode="story">Kahani padho →</button></div>`:''}`},
+     ${rel.length?`<h3>Related</h3><div class=chips>${rel.map(r=>`<button class=rel data-act="readerGo" data-id="${esc(r)}">${esc(Concepts.get(r).title)}${storiesUI()&&Stories.has(r)?' '+ui('cup',null,'Hinglish story available'):''}</button>`).join('')}</div>`:''}${also}${this.snippetHTML(c.id)}${linksHTML(c.links)}
+     ${s&&storiesUI()?`<div class=rdnudge lang=hi-Latn>${ui('cup')}Is topic ki ek ${s.readMinutes}-minute Hinglish kahani bhi hai. <button data-act="readerMode" data-mode="story">Kahani padho →</button></div>`:''}`},
   snippetHTML(id){const d=window.SYSDRAW_SNIPPETS,sn=d&&d.snippets&&d.snippets[id];if(!sn)return'';
     return`<div class=rdsnip lang=hi-Latn><h3>Code mein dekho: ${esc(sn.title)}</h3><pre><code>${esc(sn.code)}</code></pre>${sn.note?`<p>${esc(sn.note)}</p>`:''}</div>`},
   storyHTML(c,s){const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');

@@ -262,7 +262,7 @@ function storyFor(s){if(!s||s.custom)return null;
  for(const id of (s.learn&&s.learn.concepts)||[])if(Stories.has(id))return id;
  return null}
 const castIntroHTML=s=>s.castIntro?`<p class=castintro>${esc(s.castIntro)}</p>`:'';
-function storyLinkHTML(s){const id=lastRes&&storyFor(s);if(!id)return'';const c=Concepts.get(id);
+function storyLinkHTML(s){if(!storiesUI())return'';const id=lastRes&&storyFor(s);if(!id)return'';const c=Concepts.get(id);
  return`<p class=storylink><button type=button id=readStory data-story="${esc(id)}" data-act="readStory" data-id="${esc(id)}">${ui('cup')}<span>Read the story <span aria-hidden=true>→</span></span>${c?'<small>'+esc(c.title)+'</small>':''}</button></p>`}
 // W4-3 share card: after a Check, next to "Read the story" when that link is shown
 function shareRowHTML(s){if(!lastRes)return'';const st=s?storyLinkHTML(s):'';const b=`<button type=button id=shareRes data-act="shareCard">${ui('download')}Share card</button>`;

@@ -28,13 +28,12 @@
 <p class="summary">After a write, decide what must be refetched, marked stale, or patched in place. Invalidation is the hard part of caching and should follow explicit relationships between mutations and queries.</p>
 <section><h2 id="sec-when-to-use-it">When to use it</h2><p>Invalidate on writes you control (after a mutation) and use time-based staleness for data others change.</p></section>
 <section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>Precise invalidation keeps screens correct right after a change</li><li>Time-based staleness bounds how old data can get</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>Missing an invalidation shows stale data that is hard to reproduce</li><li>Invalidating too broadly causes refetch storms</li></ul></section>
-<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/fsd-04-09/story/">Read the story for Cache Invalidation</a></p></section>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/fsd-04-08/">Cache Management</a></li><li><a href="/learn/caching/">Caching</a></li><li><a href="/learn/fsd-01-03/">Incremental Static Regeneration (ISR)</a></li><li><a href="/learn/fsd-04-10/">Optimistic Updates</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/fsd-04-08/">← Cache Management</a><a rel="next" href="/learn/fsd-04-10/">Optimistic Updates →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

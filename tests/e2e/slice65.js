@@ -1,4 +1,5 @@
 // Week 5 Day 3 · W5-10: inline handlers moved to delegated data-act listeners, CSP script-src 'self'.
+// Hinglish Story UI hidden for now (CONFIG.STORIES_UI=false): the reader tab checks assert the tabs are hidden and the reader stays on Standard.
 // Served through serve.js, which applies the vercel.json headers. At 1440x900 and 375x812 it walks landing → onboarding tour →
 // campaign → scenario → Learn-first details toggle → Check → reveal hint → brief language → share/story row → Learn (tiles, module,
 // search input, Enter on a topic row) → concept card (related, pager, back, full screen) → reader (story/standard tabs, reveal fix,
@@ -101,8 +102,9 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
   await scan('reader story revealed');
   const teas=await p.$('.rdteaser button[data-act="readerGo"]');
   if(teas){const before=await A.ev(()=>Reader.id);await tap('.rdteaser button[data-act="readerGo"]');await sleep(500);t(await A.ev(()=>Reader.id)!=before,tag+'next-episode button opens the next story')}
-  await tap('#rdTabs [data-mode="standard"]');await sleep(300);t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead')),tag+'Standard tab shows the definition');await scan('reader standard');
-  await tap('#rdTabs [data-mode="story"]');await sleep(300);t(await A.ev(()=>Reader.mode=='story'),tag+'Hinglish Story tab switches back');
+   if(await A.ev(()=>CONFIG.STORIES_UI===false)){t(await A.ev(()=>!document.querySelector('#rdTabs')&&Reader.mode=='standard'&&!!document.querySelector('#readerBody .lesson, #readerBody .clead')),tag+'reader mode tabs are hidden and the reader shows Standard (Story UI hidden)');await scan('reader standard')}
+   else{  await tap('#rdTabs [data-mode="standard"]');await sleep(300);t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead')),tag+'Standard tab shows the definition');await scan('reader standard');
+  await tap('#rdTabs [data-mode="story"]');await sleep(300);t(await A.ev(()=>Reader.mode=='story'),tag+'Hinglish Story tab switches back');}
   await A.ev(()=>Reader.setMode('standard'));await sleep(250);const rel=await p.$('#readerBody .rel[data-act="readerGo"]');
   t(!!rel,tag+'Standard view lists related topics');
   if(rel){const before=await A.ev(()=>Reader.id),want=await A.ev(()=>document.querySelector('#readerBody .rel[data-act="readerGo"]').dataset.id);

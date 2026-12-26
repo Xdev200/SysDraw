@@ -43,6 +43,8 @@ const { start } = require('./serve');
       await p.reload();
       await sleep(700);
       await A.ev(() => { if (typeof Onboarding !== 'undefined' && Onboarding.active) Onboarding.finish(true); });
+      // Hinglish Story UI is hidden for now (CONFIG.STORIES_UI=false). This slice checks story behaviour itself, so it turns the Story UI back on in this page only.
+      await p.evaluate(()=>{CONFIG.STORIES_UI=true});
 
       await A.ev(() => {
         const s = findS('b3');

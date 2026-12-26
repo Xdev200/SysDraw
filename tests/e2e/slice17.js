@@ -15,10 +15,11 @@ const {start}=require('./serve');
  t(await A.ev(()=>document.querySelectorAll('#lCanvas [data-pkt],#lCanvas .lpkt').length>=6),'request packets are present on the canvas');
  t(await A.ev(()=>document.querySelectorAll('#lCanvas .ledge').length>=8),'edges are drawn on the canvas');
 
- const counts=await A.ev(()=>({shown:{s:+document.querySelector('[data-stat="scenarios"]').textContent,c:+document.querySelector('[data-stat="components"]').textContent,k:+document.querySelector('[data-stat="stories"]').textContent},live:Landing.counts(),stories:Stories.count(),sc:(BACKEND_SCENARIOS||[]).length+(FRONTEND_SCENARIOS||[]).length,comp:Object.keys(BACKEND_C).length+Object.keys(FRONTEND_C).length}));
+ const counts=await A.ev(()=>({shown:{s:+document.querySelector('[data-stat="scenarios"]').textContent,c:+document.querySelector('[data-stat="components"]').textContent,k:(e=>e?+e.textContent:0)(document.querySelector('[data-stat="stories"]'))},live:Landing.counts(),stories:Stories.count(),sc:(BACKEND_SCENARIOS||[]).length+(FRONTEND_SCENARIOS||[]).length,comp:Object.keys(BACKEND_C).length+Object.keys(FRONTEND_C).length}));
  t(counts.shown.s===counts.live.scenarios&&counts.shown.s===counts.sc&&counts.shown.s>0,'scenario stat matches live globals ('+counts.shown.s+')');
  t(counts.shown.c===counts.live.components&&counts.shown.c===counts.comp&&counts.shown.c>0,'component stat matches live globals ('+counts.shown.c+')');
- t(counts.shown.k===counts.live.stories&&counts.shown.k===counts.stories&&counts.shown.k>0,'story stat matches live globals ('+counts.shown.k+')');
+  if(await A.ev(()=>CONFIG.STORIES_UI===false))t(counts.shown.k===0&&await A.ev(()=>!document.querySelector('[data-stat="stories"]')&&document.querySelectorAll('#landing .lstat').length===2&&!/Hinglish stor/i.test(document.querySelector('#landing').innerText)),'story stat is hidden while the Hinglish Story UI is hidden');
+  else t(counts.shown.k===counts.live.stories&&counts.shown.k===counts.stories&&counts.shown.k>0,'story stat matches live globals ('+counts.shown.k+')');
 
  // 2. Before / after toggle
  await p.click('.ldemo-toggle [data-state="problem"]');await sleep(200);
@@ -44,10 +45,14 @@ const {start}=require('./serve');
 
  // 6. Stories CTA opens the Hinglish reader (from landing)
  await p.click('#brand');await sleep(300);
- await p.click('[data-act="stories"]');await sleep(500);
- t(await A.ev(()=>!!document.querySelector('#reader.on')&&document.body.classList.contains('reading')),'Read Hinglish Stories opens the reader');
- await p.keyboard.press('Escape');await sleep(250);
- t(await A.ev(()=>!document.querySelector('#reader.on')&&!!document.querySelector('#landing.on')),'closing the reader returns to the landing page');
+  if(await A.ev(()=>CONFIG.STORIES_UI===false)){
+   t(await A.ev(()=>!document.querySelector('[data-act="stories"]')&&![...document.querySelectorAll('#landing button, #landing a')].some(e=>/hinglish stor/i.test(e.textContent))),'"Read Hinglish Stories" is hidden on the landing page (Story UI hidden for now)');
+  }else{
+  await p.click('[data-act="stories"]');await sleep(500);
+  t(await A.ev(()=>!!document.querySelector('#reader.on')&&document.body.classList.contains('reading')),'Read Hinglish Stories opens the reader');
+  await p.keyboard.press('Escape');await sleep(250);
+  t(await A.ev(()=>!document.querySelector('#reader.on')&&!!document.querySelector('#landing.on')),'closing the reader returns to the landing page');
+  }
 
  // 6b. Study guide cards use live guideGroups counts and open the matching track
  const gc=await A.ev(()=>{

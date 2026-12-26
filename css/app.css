@@ -211,7 +211,7 @@ body.track-frontend{--pal-w:240px}
 .rdalso{margin-top:14px!important;font-size:15px;color:var(--mut)}
 .gfull{font-size:12px!important;padding:3px 9px!important}
 body.reading #toasts{z-index:75}
-@media (max-width:768px){.rdtop{padding:8px 12px;gap:8px}.rdcrumb{order:3;flex-basis:100%}.rdtabs{order:2;margin-left:auto}.rdtabs button{padding:6px 9px;font-size:13px}
+@media (max-width:768px){.rdtop{padding:8px 12px;gap:8px}.rdtop:not(:has(.rdtabs)) .theme-toggle{margin-left:auto}.rdcrumb{order:3;flex-basis:100%}.rdtabs{order:2;margin-left:auto}.rdtabs button{padding:6px 9px;font-size:13px}
  #readerBody{padding:22px 14px 40px}.rdcol{font-size:17px}.rdh{font-size:26px}.rdhook p{font-size:19px}.rdmr{grid-template-columns:1fr 1fr;}.rdmr>:nth-child(3){grid-column:1/-1;color:var(--mut)}.rdpager{grid-template-columns:1fr}.rdpager .rdnext{grid-column:1}}
 /* Story format v2 (STORY-GUIDE.md section 2) */
 .rdframe{background:var(--surface-card);border:2.5px solid var(--ink);border-left-width:8px;border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.5;margin:0 0 18px}

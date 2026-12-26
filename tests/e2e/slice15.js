@@ -3,6 +3,8 @@
 const {launch,api,sleep}=require('./lib');
 (async()=>{const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  const {b,p,errs}=await launch();const A=api(p);await p.evaluate(()=>Stories.load());
+ // Hinglish Story UI is hidden for now (CONFIG.STORIES_UI=false). This slice checks the story renderer itself, so it turns the Story UI back on in this page only.
+ await p.evaluate(()=>{CONFIG.STORIES_UI=true});
  const v3=await A.ev(()=>Object.values(SYSDRAW_STORIES.stories).filter(s=>s.format===3).map(s=>s.id));
  t(v3.length>=10,'v3 stories present: '+v3.length+' of '+await A.ev(()=>Stories.count()));
  const id=v3.includes('load-balancer')?'load-balancer':v3[0];

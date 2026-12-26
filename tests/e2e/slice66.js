@@ -33,7 +33,9 @@ const words=html=>html.replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ').spli
  const cp=await (await fetch(BASE+'/learn/caching/')).text();
  t(cp.includes('<link rel="canonical" href="'+HOST+'/learn/caching/">'),'concept page /learn/caching/ has its canonical');
  t(/href="\/\?app=1[^"]*"/.test(cp),'concept page /learn/caching/ links to the app (/?app=1)');
- t(cp.includes('href="/learn/caching/story/"'),'concept page /learn/caching/ links to its story');
+ const storyUI=require('../../scripts/build-pages.js').STORIES_UI;
+ if(!storyUI)t(!cp.includes('href="/learn/caching/story/"')&&!cp.includes('data-toc="sec-story"'),'concept page /learn/caching/ does not link to its story while the Hinglish Story UI is hidden');
+ else t(cp.includes('href="/learn/caching/story/"'),'concept page /learn/caching/ links to its story');
  const sp=await (await fetch(BASE+'/learn/caching/story/')).text();
  t(sp.includes('<link rel="canonical" href="'+HOST+'/learn/caching/story/">')&&sp.includes('<a href="/learn/caching/">'),'story page has its canonical and links back to the concept');
  for(const [w,h] of [[1440,900],[375,812]]){const tag=w+': ';
@@ -57,6 +59,7 @@ const words=html=>html.replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ').spli
     t(r.links.includes(c),tag+u+': links back to its concept page '+c);
     t(r.strong>0&&/Answer: [ABC]\./.test(r.answer),tag+u+': bold terms rendered ('+r.strong+') and quick-check answer shown');
     t(r.links.includes('/learn/'),tag+u+': breadcrumb links /learn/')}
+   else if(u!=='/learn/'&&!storyUI)t(!r.links.includes(u+'story/'),tag+u+': does not link to its story while the Story UI is hidden');
    else if(u!=='/learn/')t(r.links.includes(u+'story/'),tag+u+': links to its story '+u+'story/');
    t(errs.length===e0,tag+u+': 0 console/page errors'+(errs.length>e0?' ('+errs.slice(e0).join(' | ')+')':''));
    if(AXE&&(u==='/learn/'||u==='/learn/caching/'||u==='/learn/caching/story/'||u==='/learn/fsd-07-01/story/')){

@@ -73,6 +73,7 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
 .lcheck.off i{background:var(--terra-d);color:var(--text-on-accent)}
 
 .lstats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:44px 0 8px}
+.lstats.lstats-2{grid-template-columns:repeat(2,1fr)}
 .lstat{background:var(--surface-card);border:3px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink);text-align:left}
 .lstat b{display:block;font-size:clamp(28px,3.2vw,40px);line-height:1;color:var(--cobalt);letter-spacing:-.8px;font-weight:900}
 .lstat span{display:block;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--mut)}

@@ -5,6 +5,10 @@ const CONFIG={
   // Master switch for paid features. false = no paywall, no pricing/upgrade/license UI, and every
   // live feature is unlocked for everyone.
   PRO_ENABLED:false,
+  // Hinglish Story UI. false ("for now") hides every Story button, tab, badge and link in the app, on the landing
+  // page and on the /learn/ topic pages, and the reader always opens Standard. Story data, saved preferences and the
+  // /learn/<id>/story/ pages are kept. Set true (and rebuild with scripts/build-pages.js) to bring the Story UI back.
+  STORIES_UI:false,
   // Tiers that are playable right now. Other tiers show as 'Coming soon' on the campaign map,
   // and badges tied to them are hidden.
   LIVE_TIERS:['Beginner','Intermediate','Advanced'],
@@ -22,3 +26,5 @@ const CONFIG={
     modelAnswerTiers:['Beginner']  // free users see model answers only for these tiers
   },
 };
+// Hinglish Story UI switch, read by the reader, study guide, app and landing page at render time.
+const storiesUI=()=>CONFIG.STORIES_UI!==false;

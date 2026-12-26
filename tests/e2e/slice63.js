@@ -1,4 +1,5 @@
 // Week 4 Day 5 · W4-5 streak activity, at 1440x900 and 375x812, with a mocked clock in IST:
+// Hinglish Story UI is hidden for now (CONFIG.STORIES_UI=false). This slice checks story behaviour itself, so it turns the Story UI back on in this page only.
 // a Check run, a story read and a solve each start or extend the daily streak in the header and in storage;
 // mixed activity on one day counts once; a missed day resets; an existing stored streak carries on;
 // profile note explains what counts; no horizontal overflow; no console/page errors.
@@ -8,7 +9,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
  for(const [w,h] of [[1440,900],[375,812]]){const tag=w+' ';
   const {b,p,errs}=await launch(BASE+'index.html?app=1');const A=api(p);await p.setViewport({width:w,height:h});
   await p.evaluateOnNewDocument(()=>{const R=Date;window.__now=R.parse('2026-12-10T06:30:00Z');class F extends R{constructor(...a){if(a.length)super(...a);else super(window.__now)}static now(){return window.__now}}window.Date=F});
-  const boot=async(seed)=>{await p.emulateTimezone('Asia/Calcutta');await p.goto(BASE+'index.html?app=1');await p.evaluate(s=>{localStorage.clear();if(s)localStorage.setItem('sysdraw.profile.v1',JSON.stringify(s))},seed||null);await p.reload();await p.waitForFunction(()=>typeof SysDraw=='object');await sleep(400);await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true);document.body.classList.add('nofx')})};
+  const boot=async(seed)=>{await p.emulateTimezone('Asia/Calcutta');await p.goto(BASE+'index.html?app=1');await p.evaluate(s=>{localStorage.clear();if(s)localStorage.setItem('sysdraw.profile.v1',JSON.stringify(s))},seed||null);await p.reload();await p.waitForFunction(()=>typeof SysDraw=='object');await sleep(400);await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true);document.body.classList.add('nofx')});await p.evaluate(()=>{CONFIG.STORIES_UI=true})};
   const at=iso=>A.ev(i=>{window.__now=Date.parse(i)},iso);
   const ui=()=>A.ev(()=>({hdr:document.getElementById('streak').textContent.trim(),title:document.getElementById('streak').title,streak:P.streak,lastDay:P.lastDay,
    stored:(()=>{try{const s=JSON.parse(localStorage.getItem('sysdraw.profile.v1'));return s?{streak:s.streak,lastDay:s.lastDay}:null}catch(e){return null}})()}));

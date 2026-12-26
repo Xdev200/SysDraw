@@ -132,11 +132,12 @@ test('duplicate topics show their angle box and link to the canonical page; cano
     assert.ok(pages.get('learn/'+o.canonical+'/index.html').includes('<a href="/learn/'+o.dup+'/">'),o.canonical+' links back to '+o.dup);
   }
 });
-test('story links both ways: every concept with a story links to /learn/<id>/story/, every story links back to its concept and /learn/',()=>{
+test('story links both ways: every concept with a story links to /learn/<id>/story/ (while the Story UI is on), every story links back to its concept and /learn/',()=>{
   for(const c of all){
     const s=pages.get('learn/'+c.id+'/index.html'),link='href="/learn/'+c.id+'/story/"';
-    if(stories.has(c.id))assert.ok(s.includes(link),c.id+' concept page links its story');
-    else assert.ok(!s.includes(link),c.id+' duplicate topic has no story link of its own');
+    if(stories.has(c.id)&&G.STORIES_UI)assert.ok(s.includes(link),c.id+' concept page links its story');
+    else assert.ok(!s.includes(link),c.id+(G.STORIES_UI?' duplicate topic has no story link of its own':' concept page links its story while the Hinglish Story UI is hidden'));
+    if(!G.STORIES_UI){assert.ok(!s.includes('<section class="story">'),c.id+' has no Story section while hidden');assert.ok(!s.includes('data-toc="sec-story"'),c.id+' Contents has no Story entry while hidden');assert.ok(!s.includes('and the story'),c.id+' does not mention the story while hidden')}
   }
   for(const id of stories){
     const s=pages.get('learn/'+id+'/story/index.html');

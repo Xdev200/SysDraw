@@ -14,6 +14,8 @@ const EMOJI=/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u25A0-\u25FF]\uFE0F?/u;
   const reqs=[];p.on('request',r=>reqs.push(r.url()));const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.goto(BASE+'?app=1');await sleep(900);
   await A.ev(()=>{localStorage.clear()});await p.reload();await sleep(700);await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true)});
+  // Hinglish Story UI is hidden for now (CONFIG.STORIES_UI=false). This slice checks story behaviour itself, so it turns the Story UI back on in this page only.
+  await p.evaluate(()=>{CONFIG.STORIES_UI=true});
   const storiesReq=()=>reqs.filter(u=>/\/data\/stories\.js/.test(u)).length;
   t(storiesReq()===0,tag+'?app=1 boot does not request data/stories.js ('+storiesReq()+')');
   const panel=async()=>{if(w===375){await A.ev(()=>setDrawer('side'));await sleep(350)}};

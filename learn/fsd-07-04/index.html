@@ -28,13 +28,12 @@
 <p class="summary">The event loop drains task queues (timers, I/O, events) and microtask queues (promises, mutation observers). A long task delays clicks, timers, and paints until it finishes.</p>
 <section><h2 id="sec-when-to-use-it">When to use it</h2><p>Reason about the event loop when ordering matters (promise vs setTimeout), when clicks feel delayed, or when you break up long work.</p></section>
 <section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>Microtasks run to completion, so promise chains run in a predictable order</li><li>Splitting work into smaller tasks lets input and paint run in between</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>Queueing too many microtasks can starve rendering</li><li>Chunked work adds scheduling overhead and can interleave with input in surprising ways</li></ul></section>
-<section class="story"><h2 id="sec-story">Story</h2><p><a href="/learn/fsd-07-04/story/">Read the story for Event Loop</a></p></section>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/fsd-07-03/">JavaScript Runtime</a></li><li><a href="/learn/fsd-02-13/">Long Tasks &amp; Main Thread Blocking</a></li><li><a href="/learn/fsd-02-03/">Interaction to Next Paint (INP)</a></li><li><a href="/learn/fsd-05-07/">Debouncing</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/fsd-07-03/">← JavaScript Runtime</a><a rel="next" href="/learn/fsd-07-05/">Browser Rendering Pipeline →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-story" data-toc="sec-story">Story</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

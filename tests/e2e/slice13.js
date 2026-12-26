@@ -1,4 +1,5 @@
 // Full-screen reader: Standard | Hinglish Story switch, preference, pilot stories, fallback, keyboard, prev/next, 768px.
+// Hinglish Story UI hidden for now (CONFIG.STORIES_UI=false): the switch checks now assert the tabs and story are hidden and the reader opens Standard.
 const {launch,api,sleep}=require('./lib');
 const PILOTS=['load-balancer','caching','cdn','sharding','message-queue','fsd-01-01','fsd-02-01','fsd-05-07','fsd-04-07','fsd-07-14'];
 (async()=>{const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
@@ -8,26 +9,23 @@ const PILOTS=['load-balancer','caching','cdn','sharding','message-queue','fsd-01
  t(await A.ev(P=>P.every(id=>{const s=Stories.get(id);return s.words>=250&&s.words<=400&&s.kyaSeekha.length>=3&&s.check.options[s.check.answer]&&Concepts.get(s.teaser.next)}),PILOTS),'every pilot has 250-400 words, a mapping, a valid quick check and a real teaser target');
  await A.ev(()=>{setTrack('backend',{keepScenario:true});guideMod='networking';showLearn()});await sleep(150);
  await A.ev(()=>[...document.querySelectorAll('#mbox .glist .lcard')].find(e=>/Load Balancer/.test(e.innerText)).click());await sleep(200);
- const r1=await A.ev(()=>({on:document.querySelector('#reader.on')!=null,modal:document.querySelector('#modal').classList.contains('on'),mode:Reader.mode,tab:document.querySelector('#rdTabs [aria-selected=true]').dataset.mode,hook:!!document.querySelector('.rdhook'),map:document.querySelectorAll('.rdmap .rdmr').length,side:document.querySelector('#sideBody .ctitle2')&&document.querySelector('#sideBody .ctitle2').innerText}));
- t(r1.on&&!r1.modal&&r1.mode=='story'&&r1.tab=='story'&&r1.hook&&r1.map>=4&&r1.side=='Load Balancer','clicking a topic opens the full-screen reader on the Story tab (no choice saved yet), side panel in sync '+JSON.stringify(r1));
- t(await A.ev(()=>/min read/.test(document.querySelector('.rdmeta').innerText)&&!!document.querySelector('#rdBar')&&!!document.querySelector('.rdtake')&&!!document.querySelector('.rdteaser')),'story shows read time, progress bar, takeaway and teaser');
+ const r1=await A.ev(()=>({on:document.querySelector('#reader.on')!=null,modal:document.querySelector('#modal').classList.contains('on'),mode:Reader.mode,tabs:!!document.querySelector('#rdTabs'),std:!!document.querySelector('#readerBody .clead, #readerBody .lesson'),story:!!document.querySelector('#readerBody .rdstory, #readerBody .rdhook'),hook:!!document.querySelector('.rdhook'),map:document.querySelectorAll('.rdmap .rdmr').length,side:document.querySelector('#sideBody .ctitle2')&&document.querySelector('#sideBody .ctitle2').innerText}));
+ t(r1.on&&!r1.modal&&r1.mode=='standard'&&!r1.tabs&&r1.std&&!r1.story&&r1.side=='Load Balancer','clicking a topic opens the full-screen reader on Standard with no Story tab (Story UI hidden), side panel in sync '+JSON.stringify(r1));
+ t(await A.ev(()=>!!document.querySelector('#rdBar')&&!document.querySelector('.rdmeta')&&!document.querySelector('.rdteaser')&&!document.querySelector('.rdnudge')),'Standard shows the progress bar and no story read time, teaser or story nudge');
  await A.ev(()=>{const b=document.querySelector('#readerBody');b.scrollTop=b.scrollHeight;b.dispatchEvent(new Event('scroll'))});await sleep(80);
  t(await A.ev(()=>parseInt(document.querySelector('#rdBar').style.width)>=95),'progress bar fills as you scroll to the end');
- const wrong=await A.ev(()=>Stories.get('load-balancer').check.answer==0?1:0);await A.ev(i=>document.querySelectorAll('.rdopt')[i].click(),wrong);await sleep(80);
- t(await A.ev(()=>!document.querySelector('#rdWhy').hidden&&!!document.querySelector('.rdopt.right')&&!!document.querySelector('.rdopt.wrong')&&[...document.querySelectorAll('.rdopt')].every(b=>b.disabled)),'quick check reveals the right answer and the why');
- await p.click('#rdTabs [data-mode=standard]');await sleep(100);
- t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead, #readerBody .lesson')&&STORE.get('readMode')=='standard'),'switching to Standard shows the definition and saves the choice');
+ t(await A.ev(()=>!document.querySelector('#readerBody .rdopt')&&!document.querySelector('#readerBody #rdCheck')),'no story quick check in the Standard reader while the Story UI is hidden');
+ t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead, #readerBody .lesson')&&!document.querySelector('[data-act=readerMode]')),'the reader shows the definition and offers no mode switch');
  await p.keyboard.press('Escape');await sleep(80);t(await A.ev(()=>!Reader.open&&!document.querySelector('#reader.on')),'Esc closes the reader');
  await p.reload();await sleep(600);await A.ev(()=>openReader('caching'));await sleep(100);
- t(await A.ev(()=>Reader.mode=='standard'&&document.querySelector('#rdTabs [aria-selected=true]').dataset.mode=='standard'),'saved Standard preference survives a reload');
- await p.click('#rdTabs [data-mode=story]');await sleep(100);await p.keyboard.press('Escape');await A.ev(()=>openReader('cdn'));await sleep(100);
- t(await A.ev(()=>Reader.mode=='story'&&/Guwahati/.test(document.querySelector('.rdhook').innerText)),'Story preference persists and opens the next pilot as a story');
- await A.ev(()=>document.querySelector('.rdteaser button').click());await sleep(120);t(await A.ev(()=>Reader.id=='sharding'&&Reader.mode=='story'),'teaser button opens the next story (CDN to Sharding)');
+ t(await A.ev(()=>Reader.mode=='standard'&&!document.querySelector('#rdTabs')),'saved Standard preference survives a reload, still no Story tab');
+ await A.ev(()=>STORE.set('readMode','story'));await p.keyboard.press('Escape');await A.ev(()=>openReader('cdn'));await sleep(100);
+ t(await A.ev(()=>Reader.mode=='standard'&&!document.querySelector('.rdhook')&&!!document.querySelector('#readerBody .clead, #readerBody .lesson')&&STORE.get('readMode')=='story'),'a saved Story preference is kept but ignored: the next pilot opens Standard');
+ await A.ev(()=>Reader.go('sharding'));await sleep(120);t(await A.ev(()=>Reader.id=='sharding'&&Reader.mode=='standard'&&!document.querySelector('.rdteaser')),'moving to the next topic (Sharding) stays on Standard, with no story teaser');
  // All 200 topics have stories now; if none is missing, hide one story for this check (restored below) so the no-story path stays tested.
  const noStory=await A.ev(()=>(()=>{const d=SYSDRAW_STORIES;let id=Object.keys(Concepts.byId).find(x=>!Stories.get(x));if(!id){id='fsd-10-15';window.__heldStory=d.stories[id];delete d.stories[id];d.mini=d.mini||{};d.mini[id]=['Test scene line.','**Test** concept line.','Test catch line.'];window.__heldMini=id}return id})());await A.ev(id=>openReader(id),noStory);await sleep(100);
- t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead')&&/soon/.test(document.querySelector('#rdTabs [data-mode=story]').innerText)),'topic without a story opens Standard and marks the Story tab "soon"');
- await p.click('#rdTabs [data-mode=story]');await sleep(100);t(await A.ev(()=>{const e=document.querySelector('.rdmini')||document.querySelector('.rdsoon');return !!e&&/coming soon/i.test(e.innerText)}),'Story tab shows the mini-analogy with a "Full story coming soon" note');
- await p.click('.rdmini button, .rdsoon button');await sleep(100);t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead')),'"Standard padho" goes back to the definition');
+ t(await A.ev(()=>Reader.mode=='standard'&&!!document.querySelector('#readerBody .clead')&&!document.querySelector('#rdTabs')),'topic without a story opens Standard, with no Story tab');
+ await A.ev(()=>Reader.show(Reader.id,'story'));await sleep(100);t(await A.ev(()=>Reader.mode=='standard'&&!document.querySelector('.rdmini')&&!document.querySelector('.rdsoon')&&!!document.querySelector('#readerBody .clead')),'asking for story mode on a topic without a story still shows the definition, not the mini-analogy');
  await A.ev(()=>{if(window.__heldMini){const d=SYSDRAW_STORIES,id=window.__heldMini;d.stories[id]=window.__heldStory;delete d.mini[id];window.__heldMini=null}});
  await A.ev(()=>openReader('fsd-05-07'));await sleep(80);const before=await A.ev(()=>document.querySelector('.rdpos').innerText);
  await p.keyboard.press('ArrowRight');await sleep(100);const after=await A.ev(()=>document.querySelector('.rdpos').innerText);

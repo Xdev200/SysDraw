@@ -237,7 +237,7 @@ const Landing=(()=>{
           <p class="llead">Drag real components onto a canvas, wire them up, and see what breaks. Then fix the design and watch the checks go green.</p>
           <div class="lcta">
             <button class="pri lcta-pri" type="button" data-act="enter">Start Designing</button>
-            <button type="button" data-act="stories">Read Hinglish Stories</button>
+            ${storiesUI()?'<button type="button" data-act="stories">Read Hinglish Stories</button>':''}
           </div>
           <p class="lchips-label">Or jump into a problem</p>
           <div class="lchips" id="lChips">${chips}</div>
@@ -256,10 +256,10 @@ const Landing=(()=>{
           </div>
         </div>
       </section>
-      <section class="lstats" aria-label="What's in SysDraw">
+      <section class="lstats${storiesUI()?'':' lstats-2'}" aria-label="What's in SysDraw">
         <div class="lstat"><b data-stat="scenarios">${scenarios}</b><span>practice problems</span></div>
         <div class="lstat"><b data-stat="components">${components}</b><span>component types</span></div>
-        <div class="lstat"><b data-stat="stories">${stories}</b><span>Hinglish stories</span></div>
+        ${storiesUI()?`<div class="lstat"><b data-stat="stories">${stories}</b><span>Hinglish stories</span></div>`:''}
       </section>
       <section class="lhow">
         <h2>How SysDraw works</h2>
@@ -280,7 +280,7 @@ const Landing=(()=>{
             <span class="lstep-num">3</span>
             <h3>Get instant architecture feedback</h3>
             <div class="lmini">${miniFeedback()}</div>
-            <p>SPOFs, bottlenecks, latency, hints, and a reference design. Plus ${stories} Hinglish stories when you want the why.</p>
+            <p>SPOFs, bottlenecks, latency, hints, and a reference design.${storiesUI()?` Plus ${stories} Hinglish stories when you want the why.`:''}</p>
           </article>
         </div>
       </section>

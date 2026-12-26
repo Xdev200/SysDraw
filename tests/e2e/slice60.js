@@ -44,7 +44,8 @@ function pngInfo(buf){const sig=buf.slice(0,8).toString('hex')=='89504e470d0a1a0
   const res=await A.ev(()=>{const s=document.querySelector('#shareRes');if(!s)return null;const r=s.getBoundingClientRect(),st=document.querySelector('#readStory');const sr=st&&st.getBoundingClientRect();
    return{txt:s.textContent.trim(),w:r.width,h:r.height,inView:r.left>=0&&r.right<=innerWidth+1,story:!!st,near:sr?Math.abs(sr.top-r.top)<4||r.top>=sr.bottom-1:null,stars:lastRes.stars}});
   t(!!res&&res.txt=='Share card'&&res.h>=32&&res.inView,tag+'after Check the result panel shows Share card ('+JSON.stringify(res)+')');
-  t(!!res&&res.story&&res.near,tag+'result-panel Share card sits next to or under Read the story');
+   if(await A.ev(()=>CONFIG.STORIES_UI===false)){} else t(!!res&&res.story&&res.near,tag+'result-panel Share card sits next to or under Read the story');
+   if(await A.ev(()=>CONFIG.STORIES_UI===false))t(await A.ev(()=>!document.querySelector('#readStory')&&!!document.querySelector('#shareRes')),tag+'"Read the story" is hidden next to Share card while the Story UI is hidden');
   clear(dl);await p.evaluate(()=>document.querySelector('#shareRes').focus());await p.keyboard.press('Enter');
   const f2=await waitFile(dl,/^sysdraw-card-b1.*\.png$/);
   t(!!f2,tag+'Enter on the result-panel Share card downloads sysdraw-card-b1.png');

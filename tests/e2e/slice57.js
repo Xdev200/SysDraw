@@ -10,6 +10,8 @@ const AXE=[process.env.AXE_CORE,'/workspace/w2d4-tools/node_modules/axe-core/axe
   const tag=w+' ';
   const {b,p,errs}=await launch();const A=api(p);await p.setViewport({width:w,height:h});
   await A.ev(()=>{localStorage.clear()});await p.reload();await sleep(700);await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true)});
+  // Hinglish Story UI is hidden for now (CONFIG.STORIES_UI=false). This slice checks story behaviour itself, so it turns the Story UI back on in this page only.
+  await p.evaluate(()=>{CONFIG.STORIES_UI=true});
   // set cur directly so campaign locks do not block later scenarios (as slice56 does)
   const open=async id=>{await A.ev(id=>{const s=findS(id);if(s.track&&s.track!==curTrack)setTrack(s.track,{keepScenario:true});cur=s;lastRes=null;revealed=new Set();attemptHints=0;if(typeof tipsShown!=='undefined')tipsShown=0;setGraph(s.start);updateHeader();setTab('brief');document.querySelector('#toasts').innerHTML=''},id);await sleep(120)};
   const panel=async()=>{if(w===375){await A.ev(()=>setDrawer('side'));await sleep(300)}};
@@ -76,11 +78,15 @@ const AXE=[process.env.AXE_CORE,'/workspace/w2d4-tools/node_modules/axe-core/axe
   await open('fi3');s=await briefState();
   t(s.text===s.hi&&s.lang==='hi-Latn',tag+'fi3 (another track) keeps Hinglish after a scenario switch');
   await p.reload();await sleep(800);await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true)});
+  // Hinglish Story UI is hidden for now (CONFIG.STORIES_UI=false). This slice checks story behaviour itself, so it turns the Story UI back on in this page only.
+  await p.evaluate(()=>{CONFIG.STORIES_UI=true});
   await open('b3');s=await briefState();
   t(s.text===s.hi&&s.lang==='hi-Latn'&&s.pressed.join()==='hi',tag+'b3 Hinglish choice survives a reload '+JSON.stringify({lang:s.lang,stored:s.stored}));
   await clickLang('standard');s=await briefState();
   t(s.text===s.en&&s.lang===null&&s.pressed.join()==='standard'&&s.stored==='standard',tag+'b3 Standard brings back the English brief without lang');
   await p.reload();await sleep(800);await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true)});
+  // Hinglish Story UI is hidden for now (CONFIG.STORIES_UI=false). This slice checks story behaviour itself, so it turns the Story UI back on in this page only.
+  await p.evaluate(()=>{CONFIG.STORIES_UI=true});
   await open('b3');s=await briefState();
   t(s.text===s.en&&s.stored==='standard',tag+'b3 Standard choice survives a reload');
 

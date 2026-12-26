@@ -3,6 +3,8 @@
 const {launch,api,sleep}=require('./lib');
 (async()=>{const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  const {b,p,errs}=await launch();const A=api(p);await p.evaluate(()=>Stories.load());
+ // Hinglish Story UI is hidden for now (CONFIG.STORIES_UI=false). This slice checks the story renderer itself, so it turns the Story UI back on in this page only.
+ await p.evaluate(()=>{CONFIG.STORIES_UI=true});
  const dist=await A.ev(()=>{const d={A:0,B:0,C:0};for(const s of Object.values(SYSDRAW_STORIES.stories))d['ABC'[s.check.answer]]++;return d});
  const n=dist.A+dist.B+dist.C,exp=n/3;
  t(Object.values(dist).every(k=>Math.abs(k-exp)<=Math.max(1,exp*0.15)),'quick-check answers are spread across A/B/C '+JSON.stringify(dist));
