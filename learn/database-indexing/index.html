@@ -25,15 +25,71 @@
 <article>
 <p class="kicker">Backend · Data storage</p>
 <h1>Database Indexing</h1>
-<p class="summary">An extra data structure that lets the database find rows quickly without scanning the whole table, like a book&#39;s index.</p>
-<section><h2 id="sec-when-to-use-it">When to use it</h2><p>Add indexes for frequent, selective queries on large tables. Measure with EXPLAIN and slow-query logs, and remove indexes that are not used.</p></section>
-<section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>Reads can become thousands of times faster</li><li>Enables efficient sorting, range queries and uniqueness constraints</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>Slower inserts/updates because indexes must be maintained</li><li>Extra disk and memory usage</li><li>Wrong or unused indexes waste resources; too many confuse the query planner</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>SQL vs NoSQL — Data lives in tables or other models, and queries look up records in it.</li><li>Latency — How long does one request take?</li><li>ACID vs BASE — Transactions change data safely, but every change must also update the indexes.</li></ul>
+<h2 class=lsh id="sec-1-what-is-database-indexing">1. What is database indexing?</h2>
+<p>Simple definition: A database index is an extra data structure that lets the database find rows quickly, without reading every row in the table.</p>
+<p>Without an index, the database does a full table scan: it reads every row and checks the condition. With an index, it jumps straight to the matching rows.</p>
+<p><b>Mental model: Labelled drawers in a pharmacy</b><br>Imagine a pharmacy with thousands of medicine boxes on long shelves.<br>If the boxes are placed in no order, finding one medicine means checking every shelf.<br>Now imagine the medicines are kept in drawers labelled by the first letter of the name, and inside each drawer they are sorted by name.<br>To find &quot;Paracetamol&quot;, the pharmacist opens the P drawer and goes straight to it.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Medicine boxes = Rows in a table.</li><li>Checking every shelf = Full table scan.</li><li>Labelled drawers = Index.</li><li>Medicine name = Indexed column.</li><li>Opening one drawer = Looking up the value in the index, which points to the row.</li></ul>
+<h2 class=lsh id="sec-2-why-do-we-need-indexes">2. Why do we need indexes?</h2>
+<p>Imagine you build a CRM application.<br>The orders table has 5 million rows. Salespeople often open the orders of one customer.</p>
+<p>Without an index on customer_id, the database reads all 5 million rows to find the 20 orders of that customer. The page takes several seconds.<br>Making the server bigger helps only a little, because the database still reads almost everything.</p>
+<p>An index on customer_id lets the database find those 20 rows directly. The page loads in milliseconds.</p>
+<h2 class=lsh id="sec-3-how-does-an-index-work">3. How does an index work?</h2>
+<p>Most database indexes use a B-tree, a balanced tree that keeps values sorted.</p>
+<ol class=lsl><li>The index stores the indexed values in sorted order, with a pointer from each value to its row.</li><li>To find a value, the database starts at the top of the tree and follows branches down.</li><li>Each step narrows the search, so a lookup needs only a few page reads, even for millions of rows.</li><li>The database then reads the matching rows, unless the index already contains all the needed columns.</li></ol>
+<p>Because the values are sorted, a B-tree index also helps with range queries, such as &quot;orders between 1 March and 31 March&quot;, and with sorting.</p>
+<p><a class=lstopic href="/learn/lsm-tree-vs-b-tree/" data-topic="lsm-tree-vs-b-tree">LSM Tree vs B-Tree</a> explains how databases lay out data and indexes on disk.</p>
+<h2 class=lsh id="sec-4-types-of-indexes">4. Types of indexes</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Type</th><th scope=col>What it does</th><th scope=col>Example</th></tr></thead><tbody><tr><td>Single-column index</td><td>Speeds up lookups on one column</td><td>Index on email</td></tr><tr><td>Composite index</td><td>One index on several columns, in order</td><td>Index on (customer_id, created_at)</td></tr><tr><td>Unique index</td><td>Also prevents duplicate values</td><td>Unique index on email</td></tr><tr><td>Covering index</td><td>Contains all columns the query needs, so the row itself is not read</td><td>Index on (customer_id) including status</td></tr><tr><td>Partial index</td><td>Indexes only rows that match a condition</td><td>Index only on unpaid invoices</td></tr><tr><td>Full-text index</td><td>Supports searching words inside text</td><td>Search in support ticket text</td></tr></tbody></table></div>
+<p>Other structures exist for special cases, such as hash indexes for exact matches, and spatial indexes for locations, as in <a class=lstopic href="/learn/geohashing/" data-topic="geohashing">Geohashing / Spatial Indexing</a>.</p>
+<h2 class=lsh id="sec-5-composite-indexes-and-column-order">5. Composite indexes and column order</h2>
+<p>A composite index on (customer_id, created_at) is sorted by customer_id first, then by created_at.</p>
+<p>It helps queries that filter by:</p>
+<ul class=lsl><li>customer_id alone.</li><li>customer_id and created_at together.</li></ul>
+<p>It does not help much for queries that filter only by created_at, because the dates are not sorted across all customers.</p>
+<p>Rule of thumb: Put the column used in equality filters first, then the column used for ranges or sorting. This is often called the leftmost prefix rule.</p>
+<h2 class=lsh id="sec-6-the-cost-of-indexes">6. The cost of indexes</h2>
+<p>Indexes make reads faster, but they are not free.</p>
+<ul class=lsl><li>Every insert, update or delete must also update each index on the table, so writes become slower.</li><li>Each index takes disk space, and memory that could cache data.</li><li>Too many indexes can slow writes without helping reads.</li></ul>
+<p>So add indexes for real, frequent queries, and remove indexes that are never used.</p>
+<h2 class=lsh id="sec-7-when-an-index-is-not-used">7. When an index is not used</h2>
+<p>Sometimes an index exists, but the database still scans the table.</p>
+<ul class=lsl><li>The query wraps the column in a function, such as lower(email) = ..., unless there is an index on that expression.</li><li>The query uses a leading wildcard, such as name LIKE &#39;%sharma&#39;.</li><li>The condition matches a large part of the table, so reading the table in order is cheaper.</li><li>The column has very few distinct values, such as a yes/no flag.</li></ul>
+<p>Use the database&#39;s query plan command, often called EXPLAIN, to see whether a query uses an index and how many rows it reads.</p>
+<h2 class=lsh id="sec-8-real-world-use-case-slow-crm-pages">8. Real-world use case: Slow CRM pages</h2>
+<p>At Kulhad Labs, Riya sees that the customer orders page and the invoice search are slow.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Orders of one customer take seconds</td><td>Index on orders.customer_id</td></tr><tr><td>Orders of one customer, newest first</td><td>Composite index on (customer_id, created_at)</td></tr><tr><td>Two accounts share one email</td><td>Unique index on users.email</td></tr><tr><td>Search for unpaid invoices is slow</td><td>Partial index on invoices where status is unpaid</td></tr><tr><td>Writes to the activity table became slow</td><td>Remove unused indexes</td></tr><tr><td>An index exists but the query is still slow</td><td>Check the query plan with EXPLAIN</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Much faster lookups, range queries and sorting.</li><li>Unique indexes protect data quality.</li><li>Less disk reading, so the database can serve more queries.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Slower writes, because each index must be updated.</li><li>Extra disk space and memory.</li><li>Wrong or unused indexes add cost without benefit.</li></ul>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
+<p>Indexes trade write speed and storage for read speed.<br>Index the columns used in frequent filters, joins and sorting. Keep the number of indexes reasonable, choose composite indexes by column order, and check query plans instead of guessing.</p>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
+<p>Exercise 1: A table has 5 million rows and no index on customer_id. What does the database do to find one customer&#39;s orders?</p>
+<p>Exercise 2: There is a composite index on (customer_id, created_at). Does it help a query that filters only by created_at? Why?</p>
+<p>Exercise 3: Why can adding many indexes slow down the CRM?</p>
+<p>Exercise 4: A query uses lower(email) = &#39;riya@example.com&#39;, and there is an index on email. Why might the index not be used?</p>
+<p><b>Database Indexing assessment</b></p>
+<ul class=lsl><li>Q1. What does a database do without a suitable index? Options: A full table scan / A join / A backup / A replication. Correct answer: A full table scan.</li><li>Q2. Which tree structure is most common for database indexes? Options: B-tree / Linked list / Heap of random values / Stack. Correct answer: B-tree.</li><li>Q3. Which index also prevents duplicate values? Options: Unique index / Partial index / Full-text index / Covering index. Correct answer: Unique index.</li><li>Q4. What is a cost of indexes? Options: Slower writes / Slower exact lookups / Lost data / Fewer rows. Correct answer: Slower writes.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>A full table scan: it reads all 5 million rows and checks each one.</li><li>Not much. The index is sorted by customer_id first, so created_at values are not in one sorted order across all customers.</li><li>Every insert, update or delete must update each index, and indexes use disk space and memory.</li><li>The index stores email, not lower(email). The function changes the value, so the database may scan instead, unless an index on lower(email) exists.</li></ol>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
+<p>Database Indexing in one minute</p>
+<ul class=lsl><li>What: An extra sorted structure that finds rows without reading the whole table.</li><li>Without it: Full table scan.</li><li>Common structure: B-tree, good for exact matches, ranges and sorting.</li><li>Types: Single-column, composite, unique, covering, partial, full-text.</li><li>Composite order: Equality columns first, then range or sort columns.</li><li>Cost: Slower writes, extra storage.</li><li>Check: Use EXPLAIN to see the query plan.</li><li>Trade-off: Faster reads versus slower writes and more storage.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Index = The labelled drawers in the pharmacy.</li><li>Full table scan = Checking every shelf.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/replication/" data-topic="replication">Replication</a>, explains how copies of the same data on several machines improve reads and protect against failures.</p></div>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/bloom-filter/">Bloom Filter</a></li><li><a href="/learn/lsm-tree-vs-b-tree/">LSM Tree vs B-Tree</a></li><li><a href="/learn/search-indexing/">Search &amp; Inverted Index</a></li><li><a href="/learn/denormalization/">Denormalization</a></li><li><a href="/learn/sharding/">Sharding / Partitioning</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/acid-vs-base/">← ACID vs BASE</a><a rel="next" href="/learn/replication/">Replication →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-database-indexing" data-toc="sec-1-what-is-database-indexing">1. What is database indexing?</a></li><li><a href="#sec-2-why-do-we-need-indexes" data-toc="sec-2-why-do-we-need-indexes">2. Why do we need indexes?</a></li><li><a href="#sec-3-how-does-an-index-work" data-toc="sec-3-how-does-an-index-work">3. How does an index work?</a></li><li><a href="#sec-4-types-of-indexes" data-toc="sec-4-types-of-indexes">4. Types of indexes</a></li><li><a href="#sec-5-composite-indexes-and-column-order" data-toc="sec-5-composite-indexes-and-column-order">5. Composite indexes and column order</a></li><li><a href="#sec-6-the-cost-of-indexes" data-toc="sec-6-the-cost-of-indexes">6. The cost of indexes</a></li><li><a href="#sec-7-when-an-index-is-not-used" data-toc="sec-7-when-an-index-is-not-used">7. When an index is not used</a></li><li><a href="#sec-8-real-world-use-case-slow-crm-pages" data-toc="sec-8-real-world-use-case-slow-crm-pages">8. Real-world use case: Slow CRM pages</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

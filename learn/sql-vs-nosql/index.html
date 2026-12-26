@@ -25,15 +25,76 @@
 <article>
 <p class="kicker">Backend · Data storage</p>
 <h1>SQL vs NoSQL</h1>
-<p class="summary">SQL databases store data in strict, related tables; NoSQL databases use flexible models (documents, key-value, wide-column, graph) built for scale and specific access patterns.</p>
-<section><h2 id="sec-when-to-use-it">When to use it</h2><p>Start with a relational database unless you have a clear reason not to. Reach for NoSQL when a specific workload (massive writes, key lookups, flexible documents, graphs) outgrows or misfits SQL.</p></section>
-<section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>SQL: strong consistency, transactions, flexible querying, mature tooling</li><li>NoSQL: easy horizontal scaling, flexible schema, very fast for known access patterns</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>SQL: harder to scale writes horizontally; schema migrations at scale need care</li><li>NoSQL: limited joins and ad-hoc queries; weaker consistency in many systems; data duplication</li></ul></section>
+<div class=lesson><p>You have already learned in Part 1 Foundations and Part 2 Networking:</p>
+<ul class=lsl><li>Scalability — Can my system handle more work?</li><li>Latency — How long does one request take?</li><li>Throughput — How much work can the system complete in a given time?</li><li>Client-Server Model — The application server asks the database for data, so the server acts as a client of the database.</li></ul>
+<h2 class=lsh id="sec-1-what-is-sql-vs-nosql">1. What is SQL vs NoSQL?</h2>
+<p>Simple definition:</p>
+<ul class=lsl><li>SQL databases (relational databases) store data in tables with fixed columns, link tables through keys, and are queried with SQL.</li><li>NoSQL databases (&quot;not only SQL&quot;) use more flexible models, such as documents, key-value pairs, wide columns or graphs, built for specific access patterns and large scale.</li></ul>
+<p><b>Mental model: A school attendance register and a stack of student files</b><br>Imagine a school office.<br>The attendance register has printed columns: roll number, name, class, present or absent. Every row follows the same columns.<br>Each student also has a file folder. One folder holds a birth certificate, another holds sports certificates and a medical note. Each folder can be different, and a new kind of paper needs no change to the folder.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Attendance register = SQL table with a fixed schema.</li><li>Student file folder = NoSQL document that can hold different fields.</li><li>New kind of paper in a folder = A new field added without changing every record.</li></ul>
+<h2 class=lsh id="sec-2-why-does-the-choice-matter">2. Why does the choice matter?</h2>
+<p>Imagine you build a CRM application that stores customers, contacts, deals, invoices and payments.</p>
+<p>Some of this data has a strict structure and strict rules:</p>
+<ul class=lsl><li>An invoice must belong to an existing customer.</li><li>A payment must never be recorded twice.</li></ul>
+<p>Other data is less regular:</p>
+<ul class=lsl><li>Each customer can have different custom fields, such as &quot;preferred delivery day&quot; or &quot;GST number&quot;.</li><li>Activity logs arrive in large numbers and are mostly written, rarely joined.</li></ul>
+<p>If every kind of data is forced into one model, some parts become slow or awkward.</p>
+<h2 class=lsh id="sec-3-sql-databases-tables-schema-and-joins">3. SQL databases: tables, schema and joins</h2>
+<p><b>Schema</b> — The definition of tables, columns, types and rules. The database rejects data that breaks the schema, such as text in a number column.</p>
+<p><b>Primary key</b> — A column that uniquely identifies each row, such as customer_id.</p>
+<p><b>Foreign key</b> — A column that points to a primary key in another table, such as invoices.customer_id.</p>
+<p><b>Joins</b> — A query can combine rows from several tables using keys. For example, list each invoice with its customer&#39;s name.</p>
+<p><b>Normalization</b> — Storing each fact once and linking to it from elsewhere. <a class=lstopic href="/learn/denormalization/" data-topic="denormalization">Denormalization</a> explains when teams deliberately copy data to speed up reads.</p>
+<h2 class=lsh id="sec-4-nosql-databases-four-common-models">4. NoSQL databases: four common models</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Model</th><th scope=col>How data is stored</th><th scope=col>Good for</th><th scope=col>Example in the CRM</th></tr></thead><tbody><tr><td>Document</td><td>Records as JSON-like documents, often grouped in collections</td><td>Data with nested or varying fields</td><td>A customer document with a list of addresses and custom fields</td></tr><tr><td>Key-value</td><td>A key maps to a value</td><td>Very fast lookups by a known key</td><td>Session data stored under a session ID</td></tr><tr><td>Wide-column</td><td>Rows grouped by a partition key</td><td>Very large write volumes</td><td>Activity events stored by customer and time</td></tr><tr><td>Graph</td><td>Nodes and edges for relationships</td><td>Queries that follow many relationships</td><td>&quot;Which customers know someone who bought this?&quot;</td></tr></tbody></table></div>
+<p>Many NoSQL databases relax the fixed schema, so the application must check the data more carefully.</p>
+<h2 class=lsh id="sec-5-sql-vs-nosql">5. SQL vs NoSQL</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>SQL</th><th scope=col>NoSQL</th></tr></thead><tbody><tr><td>Data model</td><td>Tables with fixed columns</td><td>Documents, key-value, wide-column or graph</td></tr><tr><td>Schema</td><td>Fixed, enforced by the database</td><td>Flexible, often enforced by the application</td></tr><tr><td>Relationships</td><td>Joins across tables</td><td>Often stored together in one document, or looked up by key</td></tr><tr><td>Transactions</td><td>Strong transactions are a core feature</td><td>Varies; often limited to one record or one partition</td></tr><tr><td>Scaling writes</td><td>Often scaled up first, then sharded with more effort</td><td>Often designed to scale out across many machines</td></tr><tr><td>Best for</td><td>Structured data, relationships, correctness</td><td>Flexible data, specific access patterns, very large scale</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-6-how-to-choose">6. How to choose</h2>
+<p>Ask these questions:</p>
+<ol class=lsl><li>Is the data structured, with clear relationships? SQL fits well.</li><li>Do you need multi-row transactions, such as moving money? SQL is usually the safer default.</li><li>Does each record have different or nested fields that change often? A document database can fit better.</li><li>Is the access pattern simply &quot;get value by key&quot; at very high volume? A key-value store can fit better.</li><li>Are writes extremely large, such as logs or sensor events? A wide-column store can fit better.</li></ol>
+<p>A common approach: start with SQL for the core data, and add a specialised store later for a specific need.</p>
+<h2 class=lsh id="sec-7-using-both-together">7. Using both together</h2>
+<p>Many systems use more than one database, each for what it does best. This is called polyglot persistence.</p>
+<p>Example in the CRM:</p>
+<ul class=lsl><li>SQL database: customers, deals, invoices and payments.</li><li>Key-value store: login sessions and cached pages.</li><li>Object storage: uploaded contracts and images, as explained in <a class=lstopic href="/learn/blob-storage/" data-topic="blob-storage">Blob Storage</a>.</li></ul>
+<p>The cost: more systems to run and keep in sync. <a class=lstopic href="/learn/change-data-capture/" data-topic="change-data-capture">Change Data Capture (CDC)</a> is often used to keep copies updated.</p>
+<h2 class=lsh id="sec-8-real-world-use-case-crm-data-at-kulhad-labs">8. Real-world use case: CRM data at Kulhad Labs</h2>
+<p>As the CRM grows, Riya at Kulhad Labs reviews where each kind of data should live.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Invoices and payments must always match</td><td>SQL database with transactions and foreign keys</td></tr><tr><td>Customers add different custom fields</td><td>A JSON column, or a document store</td></tr><tr><td>Login sessions read by session ID thousands of times per second</td><td>Key-value store</td></tr><tr><td>Millions of activity events written every day</td><td>Wide-column store partitioned by customer</td></tr><tr><td>Uploaded contract PDFs make the database huge</td><td>Store files in object storage and keep only the key in the database</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
+<p><b>SQL pros</b></p>
+<ul class=lsl><li>Strong consistency and transactions.</li><li>Joins and a standard query language.</li></ul>
+<p><b>SQL cons</b></p>
+<ul class=lsl><li>Schema changes need planning.</li><li>Scaling writes across many machines takes more work.</li></ul>
+<p><b>NoSQL pros</b></p>
+<ul class=lsl><li>Flexible data models for varying or nested data.</li><li>Many are designed to scale out horizontally.</li></ul>
+<p><b>NoSQL cons</b></p>
+<ul class=lsl><li>Fewer transaction and relationship guarantees, depending on the database.</li><li>Joins are often missing, so data is duplicated or combined in the application.</li></ul>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
+<p>SQL gives structure, relationships and strong guarantees, but scaling writes across machines takes more effort. NoSQL gives flexibility and easier horizontal scaling, but often gives up joins and some guarantees.<br>For most business applications, SQL is a solid default, and specialised NoSQL stores are added where they clearly help.</p>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
+<p>Exercise 1: A payment and the invoice update must both succeed or both fail. Which type of database is the safer default, and why?</p>
+<p>Exercise 2: Each customer in the CRM can define their own custom fields. Name one way to store these fields.</p>
+<p>Exercise 3: The CRM reads login sessions by session ID, thousands of times per second. Which NoSQL model fits well?</p>
+<p>Exercise 4: Why can using several databases in one system (polyglot persistence) be costly?</p>
+<p><b>SQL vs NoSQL assessment</b></p>
+<ul class=lsl><li>Q1. Which database stores data in tables with a fixed schema? Options: SQL / Key-value / Document / Graph. Correct answer: SQL.</li><li>Q2. What combines rows from several tables using keys? Options: A join / A shard / A replica / A cache. Correct answer: A join.</li><li>Q3. Which NoSQL model is best for following many relationships between entities? Options: Graph / Key-value / Wide-column / Document. Correct answer: Graph.</li><li>Q4. What is a common drawback of NoSQL databases? Options: They cannot store JSON / Joins are often missing / They always need a fixed schema / They cannot scale out. Correct answer: Joins are often missing.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>A SQL database, because transactions make both changes succeed or both fail.</li><li>A JSON column in a SQL table, or a document database.</li><li>Key-value, because sessions are read and written by a known key.</li><li>More systems to run and monitor, and copies can become stale.</li></ol>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
+<p>SQL vs NoSQL in one minute</p>
+<ul class=lsl><li>SQL: Tables, fixed schema, keys, joins, strong transactions.</li><li>NoSQL: Documents, key-value, wide-column or graph; flexible schema; built for specific access patterns.</li><li>Choose by: Structure and relationships, transaction needs, access patterns, write volume.</li><li>Polyglot persistence: Several databases, each for its strength, at the cost of syncing them.</li><li>Trade-off: Structure and guarantees versus flexibility and easier horizontal scaling.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>SQL = The attendance register with the same printed columns on every row.</li><li>NoSQL document = The student file folder that can hold different papers.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/acid-vs-base/" data-topic="acid-vs-base">ACID vs BASE</a>, explains the guarantees that databases give when data changes.</p></div>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/denormalization/">Denormalization</a></li><li><a href="/learn/sharding/">Sharding / Partitioning</a></li><li><a href="/learn/lsm-tree-vs-b-tree/">LSM Tree vs B-Tree</a></li><li><a href="/learn/search-indexing/">Search &amp; Inverted Index</a></li><li><a href="/learn/acid-vs-base/">ACID vs BASE</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="next" href="/learn/acid-vs-base/">ACID vs BASE →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-sql-vs-nosql" data-toc="sec-1-what-is-sql-vs-nosql">1. What is SQL vs NoSQL?</a></li><li><a href="#sec-2-why-does-the-choice-matter" data-toc="sec-2-why-does-the-choice-matter">2. Why does the choice matter?</a></li><li><a href="#sec-3-sql-databases-tables-schema-and-joins" data-toc="sec-3-sql-databases-tables-schema-and-joins">3. SQL databases: tables, schema and joins</a></li><li><a href="#sec-4-nosql-databases-four-common-models" data-toc="sec-4-nosql-databases-four-common-models">4. NoSQL databases: four common models</a></li><li><a href="#sec-5-sql-vs-nosql" data-toc="sec-5-sql-vs-nosql">5. SQL vs NoSQL</a></li><li><a href="#sec-6-how-to-choose" data-toc="sec-6-how-to-choose">6. How to choose</a></li><li><a href="#sec-7-using-both-together" data-toc="sec-7-using-both-together">7. Using both together</a></li><li><a href="#sec-8-real-world-use-case-crm-data-at-kulhad-labs" data-toc="sec-8-real-world-use-case-crm-data-at-kulhad-labs">8. Real-world use case: CRM data at Kulhad Labs</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

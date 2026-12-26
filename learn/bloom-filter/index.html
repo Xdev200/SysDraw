@@ -25,15 +25,71 @@
 <article>
 <p class="kicker">Backend · Data storage</p>
 <h1>Bloom Filter</h1>
-<p class="summary">A tiny, very fast data structure that tells you whether an item is definitely NOT in a set, or MAYBE in it, using far less memory than storing the set.</p>
-<section><h2 id="sec-when-to-use-it">When to use it</h2><p>When you need a fast pre-check to avoid expensive lookups for items that are usually absent, and an occasional false &#39;maybe&#39; is acceptable.</p></section>
-<section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>Extremely memory-efficient compared with storing every key</li><li>Constant-time inserts and lookups</li><li>Cuts expensive disk, network or database lookups for missing items</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>False positives are possible, so a &#39;maybe&#39; needs a real check</li><li>Standard version cannot delete items or list its contents</li><li>Must be sized up front; overfilling raises the false-positive rate</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>Database Indexing — Indexes find rows quickly, but each lookup still reads index pages.</li><li>Caching — A cache avoids repeated database reads, but it cannot cheaply answer &quot;does this exist?&quot; for millions of items.</li><li>Denormalization — Copies trade storage for faster reads.</li></ul>
+<h2 class=lsh id="sec-1-what-is-a-bloom-filter">1. What is a Bloom filter?</h2>
+<p>Simple definition: A Bloom filter is a small, fast data structure that answers one question about a set: is this item definitely not in the set, or maybe in the set?</p>
+<p>It never says &quot;no&quot; for an item that was added. But it can say &quot;maybe&quot; for an item that was never added. This mistake is called a false positive.</p>
+<p><b>Mental model: A nightclub door stamp with a few ink shapes</b><br>Imagine a nightclub where guests who have paid get a stamp on their hand.<br>The stamp is made from a few simple ink shapes, such as a star, a moon and a triangle, chosen from a small set of shapes.</p>
+<ul class=lsl><li>If any of the guest&#39;s shapes is missing, the guest definitely did not get a stamp.</li><li>If all the shapes are there, the guest probably paid, but other guests&#39; stamps may have left those shapes by chance.</li></ul>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Guest = Item, such as a username.</li><li>Ink shapes = Bits set by hash functions.</li><li>Stamp = Adding an item to the Bloom filter.</li><li>Guard checking shapes = Testing whether an item may be in the set.</li><li>Missing shape = Definitely not in the set.</li><li>All shapes present by chance = False positive.</li></ul>
+<h2 class=lsh id="sec-2-why-do-we-need-a-bloom-filter">2. Why do we need a Bloom filter?</h2>
+<p>Imagine you build a CRM application.<br>When a new user signs up, the CRM checks whether the username is already taken.</p>
+<p>There are millions of users. Most requested usernames are free, but each check reads the database index.<br>These lookups use much of the database&#39;s disk reads.</p>
+<p>A Bloom filter of all used usernames fits in a small amount of memory.</p>
+<ul class=lsl><li>If it says &quot;definitely not used&quot;, the CRM can allow the username without touching the database.</li><li>If it says &quot;maybe used&quot;, the CRM checks the database to be sure.</li></ul>
+<h2 class=lsh id="sec-3-how-does-a-bloom-filter-work">3. How does a Bloom filter work?</h2>
+<p>A Bloom filter is a bit array, a row of bits that all start at 0, plus several hash functions.</p>
+<p><b>Adding an item</b></p>
+<ol class=lsl><li>Pass the item through each hash function.</li><li>Each hash gives a position in the bit array.</li><li>Set the bits at those positions to 1.</li></ol>
+<p><b>Checking an item</b></p>
+<ol class=lsl><li>Pass the item through the same hash functions.</li><li>If any position is 0, the item was definitely never added.</li><li>If all positions are 1, the item may have been added.</li></ol>
+<p>False positives happen because different items can set overlapping bits.</p>
+<h2 class=lsh id="sec-4-a-small-example">4. A small example</h2>
+<p>Suppose the bit array has 10 bits, and there are 2 hash functions.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Step</th><th scope=col>Positions set</th><th scope=col>Bit array</th></tr></thead><tbody><tr><td>Start</td><td>None</td><td>0000000000</td></tr><tr><td>Add &quot;riya&quot;</td><td>2 and 5</td><td>0100100000</td></tr><tr><td>Add &quot;naina&quot;</td><td>5 and 8</td><td>0100100100</td></tr><tr><td>Check &quot;bablu&quot;</td><td>3 and 8: bit 3 is 0</td><td>Definitely not present</td></tr><tr><td>Check &quot;raju&quot;</td><td>2 and 8: both are 1</td><td>Maybe present, even if never added</td></tr></tbody></table></div>
+<p>&quot;raju&quot; is a false positive if it was never added: its bits were set by &quot;riya&quot; and &quot;naina&quot;.</p>
+<h2 class=lsh id="sec-5-size-hash-functions-and-false-positives">5. Size, hash functions and false positives</h2>
+<p>The false positive rate depends on:</p>
+<ul class=lsl><li>The size of the bit array: more bits, fewer false positives.</li><li>The number of hash functions: too few or too many both increase false positives.</li><li>The number of items added: more items fill more bits, so false positives rise.</li></ul>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Goal</th><th scope=col>Effect</th></tr></thead><tbody><tr><td>Lower false positive rate</td><td>Needs more bits per item</td></tr><tr><td>More items than planned</td><td>False positive rate grows</td></tr><tr><td>Fewer bits per item</td><td>Higher false positive rate</td></tr></tbody></table></div>
+<p>The filter is sized for the expected number of items and the chosen false positive rate.</p>
+<h2 class=lsh id="sec-6-limits-of-bloom-filters">6. Limits of Bloom filters</h2>
+<ul class=lsl><li>False positives are possible. False negatives are not, as long as items are not removed.</li><li>A standard Bloom filter cannot remove items, because a bit may be shared by several items. A counting Bloom filter stores counters instead of bits, so items can be removed, at the cost of more memory.</li><li>It does not store the items themselves, so it cannot list them.</li></ul>
+<h2 class=lsh id="sec-7-where-are-bloom-filters-used">7. Where are Bloom filters used?</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Use</th><th scope=col>How it helps</th></tr></thead><tbody><tr><td>Username or email checks</td><td>Skip database lookups for values that are definitely free</td></tr><tr><td>Cache protection</td><td>Avoid caching or querying keys that definitely do not exist</td></tr><tr><td>LSM-tree databases</td><td>Skip disk files that definitely do not contain a key, as in <a class=lstopic href="/learn/lsm-tree-vs-b-tree/" data-topic="lsm-tree-vs-b-tree">LSM Tree vs B-Tree</a></td></tr><tr><td>Web crawlers</td><td>Avoid visiting pages that were probably already visited</td></tr><tr><td>Blocked lists</td><td>Quickly check whether an item is definitely not blocked</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-8-real-world-use-case-crm-username-checks">8. Real-world use case: CRM username checks</h2>
+<p>At Kulhad Labs, signup checks run about 2,000 times per second, and about 95% of the answers are &quot;not taken&quot;. Each check reads the database index.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Most username checks read the database for nothing</td><td>Bloom filter of used usernames in memory</td></tr><tr><td>Filter says definitely not used</td><td>Allow the username without a database lookup</td></tr><tr><td>Filter says maybe used</td><td>Check the database to confirm</td></tr><tr><td>A new username is registered</td><td>Add it to the filter and to the database</td></tr><tr><td>A user deletes an account and frees a username</td><td>Use a counting Bloom filter, or rebuild the filter</td></tr><tr><td>False positives rise as users grow</td><td>Size the filter for expected users, or rebuild it larger</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Very small memory use compared with storing the items.</li><li>Very fast checks.</li><li>No false negatives when items are not removed.</li><li>Protects databases and disks from unnecessary reads.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>False positives are possible.</li><li>Standard Bloom filters cannot delete items.</li><li>Cannot list or return items.</li><li>Must be sized for the expected number of items.</li></ul>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
+<p>A Bloom filter trades a small chance of false positives for very low memory use and fast &quot;definitely not present&quot; answers.<br>Use it in front of an expensive lookup, when most lookups find nothing. Always confirm a &quot;maybe&quot; answer with the real data source.</p>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
+<p>Exercise 1: A Bloom filter check finds one of the item&#39;s bits set to 0. What does this mean?</p>
+<p>Exercise 2: A Bloom filter check finds all of the item&#39;s bits set to 1. What does this mean, and what should the CRM do for a username check?</p>
+<p>Exercise 3: Why can a standard Bloom filter not remove an item?</p>
+<p>Exercise 4: The CRM adds far more usernames than the filter was sized for. What happens?</p>
+<p><b>Bloom Filter assessment</b></p>
+<ul class=lsl><li>Q1. Which answer can a Bloom filter give with certainty? Options: Definitely present / Definitely not present / Exactly how many / The item itself. Correct answer: Definitely not present.</li><li>Q2. What is a false positive? Options: Saying maybe for an item never added / Saying no for an added item / Losing the filter / Adding an item twice. Correct answer: Saying maybe for an item never added.</li><li>Q3. What does a Bloom filter use to set bits? Options: Hash functions / SQL joins / Sorting / Compression. Correct answer: Hash functions.</li><li>Q4. Which variant allows removing items? Options: Counting Bloom filter / Standard Bloom filter / B-tree / Cache. Correct answer: Counting Bloom filter.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>The item was definitely never added.</li><li>The item may have been added. The CRM checks the database to confirm whether the username is really taken.</li><li>A bit may have been set by several items. Setting it back to 0 could make another item look absent.</li><li>More bits become 1, so the false positive rate rises, and more checks go to the database.</li></ol>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
+<p>Bloom Filter in one minute</p>
+<ul class=lsl><li>What: A bit array with hash functions that tests set membership.</li><li>Answers: &quot;Definitely not present&quot; or &quot;maybe present&quot;.</li><li>False positives: Possible. False negatives: Not, unless items are removed.</li><li>Size: More bits per item means fewer false positives.</li><li>Deletion: Not in a standard Bloom filter; possible with counters.</li><li>Uses: Username checks, cache protection, skipping disk files in LSM trees.</li><li>Trade-off: Small memory and fast checks versus occasional false positives.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Bloom filter = The door stamp made of a few ink shapes.</li><li>Missing shape = Definitely not stamped.</li><li>All shapes present = Probably stamped, but check the list.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/write-ahead-log/" data-topic="write-ahead-log">Write-Ahead Log (WAL)</a>, explains how a database makes sure committed changes survive a crash.</p></div>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/database-indexing/">Database Indexing</a></li><li><a href="/learn/lsm-tree-vs-b-tree/">LSM Tree vs B-Tree</a></li><li><a href="/learn/caching/">Caching</a></li><li><a href="/learn/sql-vs-nosql/">SQL vs NoSQL</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/denormalization/">← Denormalization</a><a rel="next" href="/learn/write-ahead-log/">Write-Ahead Log (WAL) →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-a-bloom-filter" data-toc="sec-1-what-is-a-bloom-filter">1. What is a Bloom filter?</a></li><li><a href="#sec-2-why-do-we-need-a-bloom-filter" data-toc="sec-2-why-do-we-need-a-bloom-filter">2. Why do we need a Bloom filter?</a></li><li><a href="#sec-3-how-does-a-bloom-filter-work" data-toc="sec-3-how-does-a-bloom-filter-work">3. How does a Bloom filter work?</a></li><li><a href="#sec-4-a-small-example" data-toc="sec-4-a-small-example">4. A small example</a></li><li><a href="#sec-5-size-hash-functions-and-false-positives" data-toc="sec-5-size-hash-functions-and-false-positives">5. Size, hash functions and false positives</a></li><li><a href="#sec-6-limits-of-bloom-filters" data-toc="sec-6-limits-of-bloom-filters">6. Limits of Bloom filters</a></li><li><a href="#sec-7-where-are-bloom-filters-used" data-toc="sec-7-where-are-bloom-filters-used">7. Where are Bloom filters used?</a></li><li><a href="#sec-8-real-world-use-case-crm-username-checks" data-toc="sec-8-real-world-use-case-crm-username-checks">8. Real-world use case: CRM username checks</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

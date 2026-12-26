@@ -25,15 +25,72 @@
 <article>
 <p class="kicker">Backend · Data storage</p>
 <h1>Sharding / Partitioning</h1>
-<p class="summary">Splitting a large dataset across multiple databases (shards) so each holds only a part of the data and handles a part of the load.</p>
-<section><h2 id="sec-when-to-use-it">When to use it</h2><p>When a single (replicated, well-indexed, vertically-scaled) database can no longer handle your write volume or data size. Delay it until you really need it.</p></section>
-<section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>Scales writes and storage beyond a single machine</li><li>Smaller indexes per shard → faster queries</li><li>Failure of one shard affects only part of the users</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>Much more operational and application complexity</li><li>Cross-shard queries, joins and transactions are expensive</li><li>A bad shard key creates hotspots and painful re-sharding</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>Replication — Copies of the same data on several servers improve availability and reads, but every copy stores all the data.</li><li>Vertical vs Horizontal Scaling — A bigger machine has limits; more machines can share the work.</li><li>Database Indexing — Indexes speed up queries inside one database.</li></ul>
+<h2 class=lsh id="sec-1-what-is-sharding">1. What is sharding?</h2>
+<p>Simple definition: Sharding splits a large dataset across several databases, called shards, so each shard holds only part of the data and handles only part of the load.</p>
+<p>Partitioning is the general idea of splitting data into parts. Sharding usually means partitioning across separate machines.</p>
+<p><b>Mental model: A post office sorting letters into bags by area</b><br>Imagine a busy post office that handles letters for the whole country.<br>One clerk sorting every letter would be overwhelmed, and one room could not hold all the bags.<br>Instead, letters are sorted into bags by the first digits of the postal code. Each sorting room handles only its own areas.<br>A letter for postal code 560001 goes to the room for 56, and nobody needs to search the other rooms.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Letters = Rows or records.</li><li>Postal code = Shard key, the value that decides where data goes.</li><li>Sorting rooms = Shards.</li><li>Sorting rule = Sharding strategy.</li><li>Letter for 560001 = A record routed to one shard.</li></ul>
+<h2 class=lsh id="sec-2-why-do-we-need-sharding">2. Why do we need sharding?</h2>
+<p>Imagine you build a CRM application.<br>The CRM grows to hundreds of millions of orders.</p>
+<p>Problems:</p>
+<ul class=lsl><li>The data no longer fits on one server&#39;s disks.</li><li>Writes are heavy, and replication does not help writes, because every replica must apply every write.</li><li>The biggest available server is already in use, so vertical scaling has reached its limit.</li><li>Indexes are huge, and maintenance tasks take hours.</li></ul>
+<p>Sharding splits the orders across several databases. Each shard stores fewer rows, handles fewer writes, and keeps smaller indexes.</p>
+<h2 class=lsh id="sec-3-how-does-sharding-work">3. How does sharding work?</h2>
+<ol class=lsl><li>Choose a shard key, such as customer_id.</li><li>Choose a strategy that maps the shard key to a shard.</li><li>For each query, find the shard key and send the query to the right shard.</li><li>If a query has no shard key, it may need to ask every shard and combine the results.</li></ol>
+<p>Routing can be done by the application, by a routing layer, or by the database itself.</p>
+<h2 class=lsh id="sec-4-sharding-strategies">4. Sharding strategies</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Strategy</th><th scope=col>How it works</th><th scope=col>Pros</th><th scope=col>Cons</th></tr></thead><tbody><tr><td>Range sharding</td><td>Each shard holds a range of keys, such as customer IDs 1 to 1 million</td><td>Range queries stay on few shards</td><td>New data can pile up on one shard</td></tr><tr><td>Hash sharding</td><td>A hash of the key decides the shard</td><td>Spreads data evenly</td><td>Range queries must ask all shards</td></tr><tr><td>Directory sharding</td><td>A lookup table maps keys to shards</td><td>Flexible; easy to move data</td><td>The directory is an extra lookup and can be a single point of failure</td></tr><tr><td>Geographic sharding</td><td>Data is placed by region</td><td>Keeps data near users and meets data location rules</td><td>Some regions can be much larger</td></tr></tbody></table></div>
+<p><a class=lstopic href="/learn/consistent-hashing/" data-topic="consistent-hashing">Consistent Hashing</a> is a technique that reduces how much data must move when shards are added or removed.</p>
+<h2 class=lsh id="sec-5-choosing-a-shard-key">5. Choosing a shard key</h2>
+<p>A good shard key:</p>
+<ul class=lsl><li>Spreads data and traffic evenly across shards.</li><li>Appears in most queries, so queries go to one shard.</li><li>Keeps related data together, such as all orders of one customer.</li></ul>
+<p>A poor shard key creates a hot shard: one shard gets far more data or traffic than the others.<br>Example: Sharding by country when most customers are in one country. That country&#39;s shard becomes hot.</p>
+<p>In the CRM, customer_id is often a good shard key, because most queries are about one customer.</p>
+<h2 class=lsh id="sec-6-problems-sharding-creates">6. Problems sharding creates</h2>
+<p><b>Cross-shard queries</b> — A report across all customers must ask every shard and merge the results. This is slower and more complex.</p>
+<p><b>Joins across shards</b> — Joining data stored on different shards is hard. Teams often keep related data on the same shard, or copy data, as in <a class=lstopic href="/learn/denormalization/" data-topic="denormalization">Denormalization</a>.</p>
+<p><b>Transactions across shards</b> — A transaction that changes data on two shards needs extra coordination, which is slow.</p>
+<p><b>Rebalancing</b> — When shards fill up or new shards are added, data must move. This must happen without downtime.</p>
+<p><b>Unique values</b> — Auto-increment IDs on each shard can clash. Use globally unique IDs instead.</p>
+<p><b>Operations</b> — Backups, schema changes and monitoring must handle many databases.</p>
+<h2 class=lsh id="sec-7-sharding-and-replication-together">7. Sharding and replication together</h2>
+<p>Each shard is usually replicated, so it is not a single point of failure.</p>
+<p>Real-world architecture: Application → Shard router → Shard 1 (primary + replicas) / Shard 2 (primary + replicas) / Shard 3 (primary + replicas)</p>
+<p>Sharding adds capacity. Replication adds safety and read capacity.</p>
+<h2 class=lsh id="sec-8-real-world-use-case-crm-orders-at-large-scale">8. Real-world use case: CRM orders at large scale</h2>
+<p>At Kulhad Labs, the orders table grows beyond what one database server can handle, even after adding replicas for reads.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Data does not fit on one server</td><td>Shard orders across several databases</td></tr><tr><td>Writes overload the primary</td><td>Spread writes across shards</td></tr><tr><td>Most queries are for one customer</td><td>Use customer_id as the shard key</td></tr><tr><td>One shard gets most traffic</td><td>Choose a key that spreads traffic, or split the hot shard</td></tr><tr><td>Monthly report across all customers</td><td>Query all shards and merge results, or use a separate reporting store</td></tr><tr><td>Adding a new shard moves lots of data</td><td>Consistent hashing or a directory to limit movement</td></tr><tr><td>A shard fails</td><td>Replicate each shard and fail over</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Stores more data than one machine can hold.</li><li>Spreads writes and reads across machines.</li><li>Smaller indexes and faster maintenance on each shard.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Cross-shard queries, joins and transactions are harder.</li><li>Rebalancing and operations are complex.</li><li>A poor shard key creates hot shards.</li><li>Hard to change the shard key later.</li></ul>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
+<p>Sharding lets the database grow beyond one machine, but it adds routing, rebalancing and cross-shard complexity.<br>Do not shard too early. First use indexes, caching, read replicas and a bigger server. When one machine can no longer handle the data or writes, shard with a key that spreads load and matches the main queries.</p>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
+<p>Exercise 1: The CRM has read replicas, but writes still overload the primary. Why does sharding help when replication does not?</p>
+<p>Exercise 2: Why is customer_id often a good shard key for the CRM?</p>
+<p>Exercise 3: The CRM shards customers by country, and most customers are in one country. What problem can happen?</p>
+<p>Exercise 4: Why are joins across shards difficult?</p>
+<p><b>Sharding / Partitioning assessment</b></p>
+<ul class=lsl><li>Q1. What does each shard hold? Options: A full copy of the data / Part of the data / Only indexes / Only backups. Correct answer: Part of the data.</li><li>Q2. Which strategy usually spreads data most evenly? Options: Hash sharding / Range sharding by signup date / No sharding / Sharding by a yes/no flag. Correct answer: Hash sharding.</li><li>Q3. What is a hot shard? Options: A shard that is backed up often / A shard with far more data or traffic than others / A shard in a warm room / A replica. Correct answer: A shard with far more data or traffic than others.</li><li>Q4. What is usually done to protect each shard from failure? Options: Delete old data / Replicate each shard / Remove indexes / Use one big server. Correct answer: Replicate each shard.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>Every replica applies every write, so replicas do not reduce write load. Shards each handle only their part of the writes.</li><li>Most queries are about one customer, so they go to one shard, and data and traffic are usually spread evenly.</li><li>A hot shard: the shard for that country gets most of the data and traffic.</li><li>The rows to join may live on different machines, so the system must fetch and combine them across the network.</li></ol>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
+<p>Sharding / Partitioning in one minute</p>
+<ul class=lsl><li>What: Split data across several databases, each holding part of it.</li><li>Why: More storage and write capacity than one machine.</li><li>Strategies: Range, hash, directory, geographic.</li><li>Shard key: Spreads load, appears in most queries, keeps related data together.</li><li>Problems: Cross-shard queries, joins, transactions, rebalancing, unique IDs.</li><li>Together: Replicate each shard for safety.</li><li>Trade-off: Scale versus complexity.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Shard key = The postal code on a letter.</li><li>Shards = The sorting rooms, each handling its own areas.</li><li>Hot shard = One room that receives most of the letters.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/caching/" data-topic="caching">Caching</a>, explains how storing copies of frequently used data in a fast layer makes reads quicker and protects the database.</p></div>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/consistent-hashing/">Consistent Hashing</a></li><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/denormalization/">Denormalization</a></li><li><a href="/learn/sql-vs-nosql/">SQL vs NoSQL</a></li><li><a href="/learn/scalability/">Scalability</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/replication/">← Replication</a><a rel="next" href="/learn/caching/">Caching →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-sharding" data-toc="sec-1-what-is-sharding">1. What is sharding?</a></li><li><a href="#sec-2-why-do-we-need-sharding" data-toc="sec-2-why-do-we-need-sharding">2. Why do we need sharding?</a></li><li><a href="#sec-3-how-does-sharding-work" data-toc="sec-3-how-does-sharding-work">3. How does sharding work?</a></li><li><a href="#sec-4-sharding-strategies" data-toc="sec-4-sharding-strategies">4. Sharding strategies</a></li><li><a href="#sec-5-choosing-a-shard-key" data-toc="sec-5-choosing-a-shard-key">5. Choosing a shard key</a></li><li><a href="#sec-6-problems-sharding-creates" data-toc="sec-6-problems-sharding-creates">6. Problems sharding creates</a></li><li><a href="#sec-7-sharding-and-replication-together" data-toc="sec-7-sharding-and-replication-together">7. Sharding and replication together</a></li><li><a href="#sec-8-real-world-use-case-crm-orders-at-large-scale" data-toc="sec-8-real-world-use-case-crm-orders-at-large-scale">8. Real-world use case: CRM orders at large scale</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

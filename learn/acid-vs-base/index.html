@@ -25,15 +25,76 @@
 <article>
 <p class="kicker">Backend · Data storage</p>
 <h1>ACID vs BASE</h1>
-<p class="summary">ACID guarantees each transaction is all-or-nothing and correct; BASE trades those strict guarantees for availability and scale, accepting data that becomes consistent over time.</p>
-<section><h2 id="sec-when-to-use-it">When to use it</h2><p>Use ACID for money, inventory, bookings and anything where a half-done or conflicting write is unacceptable. Use BASE for feeds, counters, analytics, social interactions and caches.</p></section>
-<section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>ACID: simple to reason about, prevents corrupted or half-written data</li><li>BASE: high availability, low latency, scales across regions</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>ACID: coordination and locking limit throughput, harder across many machines</li><li>BASE: application must tolerate stale reads and resolve conflicts</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>SQL vs NoSQL — SQL databases focus on structure and strong transactions; many NoSQL databases trade some guarantees for flexibility and scale.</li></ul>
+<h2 class=lsh id="sec-1-what-are-acid-and-base">1. What are ACID and BASE?</h2>
+<p>Simple definition:</p>
+<ul class=lsl><li>ACID is a set of guarantees for transactions: a group of changes is treated as one safe unit that leaves the data correct.</li><li>BASE describes a more relaxed approach: the system stays available and accepts that different copies of data may disagree for a short time, as long as they become consistent later.</li></ul>
+<p>ACID stands for Atomicity, Consistency, Isolation and Durability.<br>BASE stands for Basically Available, Soft state and Eventual consistency.</p>
+<p><b>Mental model: A cinema seat booking and a community notice board</b><br>Imagine a cinema.<br>When you book seat F12, the clerk locks that seat, takes the payment, and prints the ticket. If the payment fails, the seat is released. Two people can never hold the same seat.</p>
+<p>Now imagine a community notice board in the same building.<br>Anyone can pin a poster, and people read it whenever they pass. If someone replaces a poster, a person across the building may remember the old one for a while. Sooner or later, everyone sees the latest poster.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Booking a seat = An ACID transaction: all steps succeed together, or none do.</li><li>Locked seat = Isolation: other bookings cannot interfere.</li><li>Notice board = A BASE system: always available.</li><li>People seeing the old poster for a while = Temporary inconsistency.</li><li>Everyone seeing the latest poster later = Eventual consistency.</li></ul>
+<h2 class=lsh id="sec-2-why-do-these-guarantees-matter">2. Why do these guarantees matter?</h2>
+<p>Imagine you build a CRM application.<br>The CRM has a prepaid wallet for each customer, and a customer pays 500 from it for a subscription.</p>
+<p>The payment needs two changes:</p>
+<ol class=lsl><li>Subtract 500 from the wallet.</li><li>Mark the subscription as paid.</li></ol>
+<p>If the server crashes after the first change, the customer loses 500 but the subscription is not paid.<br>If two payments run at the same time, the wallet could be charged twice or go below zero.</p>
+<p>ACID transactions prevent these problems. For a &quot;recently viewed customers&quot; list, a short delay is harmless, and BASE can be simpler.</p>
+<h2 class=lsh id="sec-3-acid-in-detail">3. ACID in detail</h2>
+<p><b>Atomicity</b> — All changes in a transaction happen, or none happen. There is no half-finished result.<br>Example: The wallet debit and the subscription update succeed together, or both are undone.</p>
+<p><b>Consistency</b> — A transaction moves the data from one valid state to another, following the database and application rules.<br>Example: A wallet balance cannot go below zero, and every payment must point to an existing customer.</p>
+<p><b>Isolation</b> — Transactions running at the same time do not see each other&#39;s unfinished work.<br>Example: Two payments from the same wallet cannot both spend the same 500.</p>
+<p><b>Durability</b> — Once a transaction is committed, it stays committed, even if the server crashes right after.<br>Example: A confirmed payment is still there after a restart. The <a class=lstopic href="/learn/write-ahead-log/" data-topic="write-ahead-log">Write-Ahead Log (WAL)</a> is how many databases achieve this.</p>
+<h2 class=lsh id="sec-4-isolation-levels">4. Isolation levels</h2>
+<p>Full isolation is expensive, so databases offer levels that trade correctness for speed.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Isolation level</th><th scope=col>Prevents</th><th scope=col>Still possible</th></tr></thead><tbody><tr><td>Read uncommitted</td><td>Nothing much</td><td>Reading changes that are later rolled back</td></tr><tr><td>Read committed</td><td>Reading uncommitted changes</td><td>A row changes between two reads in the same transaction</td></tr><tr><td>Repeatable read</td><td>A row changing between two reads</td><td>In some databases, new rows appearing in a repeated range query</td></tr><tr><td>Serializable</td><td>All of the above</td><td>Nothing; results are as if transactions ran one by one, but slower</td></tr></tbody></table></div>
+<p>Many databases use MVCC (multi-version concurrency control), which keeps older row versions so readers see a consistent snapshot without blocking writers.</p>
+<h2 class=lsh id="sec-5-base-in-detail">5. BASE in detail</h2>
+<p><b>Basically Available</b> — The system answers reads and writes even when some machines fail or cannot talk to each other.</p>
+<p><b>Soft state</b> — The state may change over time, even without new writes, as copies catch up with each other.</p>
+<p><b>Eventual consistency</b> — If no new writes happen, all copies eventually show the same value. <a class=lstopic href="/learn/eventual-consistency/" data-topic="eventual-consistency">Eventual Consistency</a> explains this in more detail.</p>
+<p>BASE is common in distributed databases, where waiting for every copy to agree on every write would slow the system down.</p>
+<h2 class=lsh id="sec-6-acid-vs-base">6. ACID vs BASE</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>ACID</th><th scope=col>BASE</th></tr></thead><tbody><tr><td>Main goal</td><td>Correctness of each transaction</td><td>Availability and scale</td></tr><tr><td>During failures</td><td>May refuse writes to stay correct</td><td>Keeps answering, may serve older data</td></tr><tr><td>Copies of data</td><td>Agree before a commit is confirmed, or use strict rules</td><td>May disagree for a short time</td></tr><tr><td>Typical data</td><td>Money, orders, stock, bookings</td><td>Feeds, counters, activity logs, recommendations</td></tr></tbody></table></div>
+<p>The <a class=lstopic href="/learn/cap-theorem/" data-topic="cap-theorem">CAP Theorem</a> explains why a distributed system cannot have both strong consistency and availability when the network between machines breaks.</p>
+<h2 class=lsh id="sec-7-transactions-across-machines">7. Transactions across machines</h2>
+<p>Sometimes one business action changes data on several machines, such as an order service and a payment service.<br>A distributed transaction can coordinate them, for example with <a class=lstopic href="/learn/two-phase-commit/" data-topic="two-phase-commit">Two-Phase Commit (2PC)</a>, but it is slow and can block.<br>Many systems instead use local transactions plus events and compensating actions. The <a class=lstopic href="/learn/saga-pattern/" data-topic="saga-pattern">Saga Pattern</a> describes this approach.</p>
+<h2 class=lsh id="sec-8-real-world-use-case-crm-wallet-and-activity-feed">8. Real-world use case: CRM wallet and activity feed</h2>
+<p>At Kulhad Labs, Riya finds that wallet complaints happen after server restarts, while the activity feed is slow because it waits for every copy.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Wallet debited but subscription not marked paid</td><td>One ACID transaction for both changes</td></tr><tr><td>Two payments spend the same balance</td><td>Isolation, with row locks or a suitable isolation level</td></tr><tr><td>Confirmed payments lost after a crash</td><td>Durability through the write-ahead log</td></tr><tr><td>Activity feed waits for all copies before answering</td><td>BASE: write to one copy and let others catch up</td></tr><tr><td>Feed shows a post a few seconds late</td><td>Acceptable eventual consistency</td></tr><tr><td>Order and payment live in different services</td><td>Local transactions with a saga, instead of one big distributed transaction</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
+<p><b>ACID pros</b></p>
+<ul class=lsl><li>No half-finished changes.</li><li>Concurrent users cannot corrupt each other&#39;s data.</li><li>Committed data survives crashes.</li></ul>
+<p><b>ACID cons</b></p>
+<ul class=lsl><li>Locking and coordination cost time.</li><li>Harder and slower across many machines.</li></ul>
+<p><b>BASE pros</b></p>
+<ul class=lsl><li>Stays available during some failures.</li><li>Scales across many machines more easily.</li><li>Lower latency for writes that do not wait for every copy.</li></ul>
+<p><b>BASE cons</b></p>
+<ul class=lsl><li>Reads can return stale data.</li><li>The application must handle conflicts and temporary disagreement.</li><li>Not suitable for data where a wrong answer causes real damage.</li></ul>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
+<p>ACID protects correctness but costs coordination, especially across machines. BASE keeps the system available and fast at scale, but allows temporary disagreement.<br>Use ACID for money, orders, stock and bookings. Use BASE where a short delay is harmless, such as feeds and counters. Many systems use both.</p>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
+<p>Exercise 1: A payment subtracts money from a wallet and marks a subscription as paid. The server crashes between the two changes. Which ACID property prevents a half-finished result?</p>
+<p>Exercise 2: Two users pay from the same wallet at the same moment. Which ACID property stops them from spending the same money?</p>
+<p>Exercise 3: The CRM activity feed sometimes shows a new post a few seconds late. Is this acceptable for a BASE system, and why?</p>
+<p>Exercise 4: Why is serializable isolation slower than read committed?</p>
+<p><b>ACID vs BASE assessment</b></p>
+<ul class=lsl><li>Q1. What does the A in ACID stand for? Options: Availability / Atomicity / Accuracy / Asynchrony. Correct answer: Atomicity.</li><li>Q2. Which property means committed data survives a crash? Options: Durability / Isolation / Soft state / Atomicity. Correct answer: Durability.</li><li>Q3. What does the E in BASE stand for? Options: Eventual consistency / Encryption / Exactly once / Efficiency. Correct answer: Eventual consistency.</li><li>Q4. Which data most needs ACID guarantees? Options: A list of recently viewed items / A wallet payment / A view counter / A recommendation list. Correct answer: A wallet payment.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>Atomicity. Both changes happen, or both are undone.</li><li>Isolation. The transactions do not interfere with each other&#39;s unfinished work.</li><li>Yes. A short delay is harmless for an activity feed, and the copies become consistent later.</li><li>Serializable prevents more anomalies, so the database needs more locking, checks or retries, which costs time.</li></ol>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
+<p>ACID vs BASE in one minute</p>
+<ul class=lsl><li>ACID: Atomicity, Consistency, Isolation, Durability.</li><li>BASE: Basically Available, Soft state, Eventual consistency.</li><li>Isolation levels: Read uncommitted, read committed, repeatable read, serializable.</li><li>MVCC: Readers see a snapshot without blocking writers.</li><li>Across machines: Distributed transactions are costly; sagas are a common alternative.</li><li>Trade-off: Correctness versus availability and scale.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>ACID = The cinema booking: the seat is locked, paid and printed, or nothing happens.</li><li>BASE = The notice board: always open, and everyone sees the latest poster sooner or later.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/database-indexing/" data-topic="database-indexing">Database Indexing</a>, explains how a database finds rows quickly without reading the whole table.</p></div>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/eventual-consistency/">Eventual Consistency</a></li><li><a href="/learn/strong-vs-weak-consistency/">Strong vs Weak Consistency</a></li><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/two-phase-commit/">Two-Phase Commit (2PC)</a></li><li><a href="/learn/cap-theorem/">CAP Theorem</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/sql-vs-nosql/">← SQL vs NoSQL</a><a rel="next" href="/learn/database-indexing/">Database Indexing →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-are-acid-and-base" data-toc="sec-1-what-are-acid-and-base">1. What are ACID and BASE?</a></li><li><a href="#sec-2-why-do-these-guarantees-matter" data-toc="sec-2-why-do-these-guarantees-matter">2. Why do these guarantees matter?</a></li><li><a href="#sec-3-acid-in-detail" data-toc="sec-3-acid-in-detail">3. ACID in detail</a></li><li><a href="#sec-4-isolation-levels" data-toc="sec-4-isolation-levels">4. Isolation levels</a></li><li><a href="#sec-5-base-in-detail" data-toc="sec-5-base-in-detail">5. BASE in detail</a></li><li><a href="#sec-6-acid-vs-base" data-toc="sec-6-acid-vs-base">6. ACID vs BASE</a></li><li><a href="#sec-7-transactions-across-machines" data-toc="sec-7-transactions-across-machines">7. Transactions across machines</a></li><li><a href="#sec-8-real-world-use-case-crm-wallet-and-activity-feed" data-toc="sec-8-real-world-use-case-crm-wallet-and-activity-feed">8. Real-world use case: CRM wallet and activity feed</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

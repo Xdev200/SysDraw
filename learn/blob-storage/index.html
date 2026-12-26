@@ -25,15 +25,71 @@
 <article>
 <p class="kicker">Backend · Data storage</p>
 <h1>Blob Storage</h1>
-<p class="summary">Cheap, massively scalable storage for large unstructured files — images, videos, backups — addressed by a key rather than kept in a database.</p>
-<section><h2 id="sec-when-to-use-it">When to use it</h2><p>Any large binary or file data: user uploads, media, logs, backups, data-lake files, static website assets.</p></section>
-<section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>Virtually unlimited capacity, very cheap per GB</li><li>Extremely durable and highly available</li><li>Offloads heavy file traffic from app servers and databases</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>Higher latency than local disk; not for small, frequently updated records</li><li>No in-place updates or rich queries</li><li>Egress (download) costs can be significant</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>SQL vs NoSQL — Databases store structured records.</li><li>Caching — Fast copies speed up repeated reads.</li><li>CDN (Content Delivery Network) — Serves files from locations close to users.</li><li>Replication — Copies protect data against failures.</li></ul>
+<h2 class=lsh id="sec-1-what-is-blob-storage">1. What is blob storage?</h2>
+<p>Simple definition: Blob storage, also called object storage, stores large unstructured files, such as images, videos, documents and backups, as objects. Each object is found by a key, not by a query.</p>
+<p>Blob means binary large object.</p>
+<p><b>Mental model: A cloakroom with numbered tickets</b><br>Imagine a cloakroom at a large event.<br>You hand over your coat and bag. The attendant puts them on a shelf and gives you a numbered ticket.<br>Later, you show the ticket and get your things back. The attendant does not search by your name or open your bag. The ticket is all that matters.<br>The cloakroom can hold thousands of coats of any size, and it is cheap to add more shelves.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Coat or bag = File, such as an image or PDF.</li><li>Numbered ticket = Object key.</li><li>Cloakroom = Blob storage.</li><li>Shelves = Cheap, scalable storage.</li><li>Showing the ticket = Requesting the object by its key.</li></ul>
+<h2 class=lsh id="sec-2-why-do-we-need-blob-storage">2. Why do we need blob storage?</h2>
+<p>Imagine you build a CRM application.<br>Customers upload signed contracts, profile photos and call recordings. The CRM stores these files inside database rows.</p>
+<p>Problems:</p>
+<ul class=lsl><li>The database grows from 40 GB to 600 GB, mostly file bytes.</li><li>Backups take many hours.</li><li>The database memory fills with file data instead of useful rows and indexes.</li><li>An API that returns a contract list also loads large files, and responses become huge.</li><li>Storing files in a database is more expensive than storing them in blob storage.</li></ul>
+<p>Blob storage keeps large files outside the database. The database stores only the key and details such as file name, size and owner.</p>
+<h2 class=lsh id="sec-3-how-does-blob-storage-work">3. How does blob storage work?</h2>
+<p>Blob storage organises data into buckets (also called containers). Each object has:</p>
+<ul class=lsl><li>A key, such as contracts/2026/customer-42/contract.pdf.</li><li>The file bytes.</li><li>Metadata, such as content type, size and upload time.</li></ul>
+<p>Basic operations:</p>
+<ol class=lsl><li>Upload an object with a key.</li><li>Download an object by its key.</li><li>Delete an object by its key.</li><li>List objects in a bucket, often by key prefix.</li></ol>
+<p>Objects are usually replaced as a whole, not edited in place.</p>
+<h2 class=lsh id="sec-4-uploading-and-downloading-files">4. Uploading and downloading files</h2>
+<p>There are two common ways to upload.</p>
+<p><b>Through the application server</b> — The browser sends the file to the server, and the server stores it in blob storage. Simple, but the server uses bandwidth and memory for every file.</p>
+<p><b>Direct upload with a presigned URL</b> — The server checks permission and creates a temporary, signed URL. The browser uploads the file straight to blob storage using that URL. The server stays light.</p>
+<p>Real-world architecture: Browser → Application server (permission check, presigned URL) → Browser uploads directly to Blob Storage → Application server saves the key in the database</p>
+<p>Downloads can also use presigned URLs, so private files are shared for a limited time without making the bucket public.</p>
+<h2 class=lsh id="sec-5-durability-versions-and-lifecycle">5. Durability, versions and lifecycle</h2>
+<p><b>Durability</b> — Blob storage usually copies each object across several disks or machines, and sometimes across locations, so files are very unlikely to be lost.</p>
+<p><b>Versioning</b> — Keeps older versions of an object when it is replaced or deleted, which helps recover from mistakes.</p>
+<p><b>Lifecycle rules</b> — Automatically move old objects to cheaper storage classes, or delete them after a set time.<br>Example: Move call recordings older than 90 days to cheaper storage, and delete them after 2 years.</p>
+<p><b>Access control</b> — Buckets and objects can be private or public. Keep private files, such as contracts, in private buckets and serve them through presigned URLs.</p>
+<h2 class=lsh id="sec-6-blob-storage-vs-file-storage-vs-block-storage">6. Blob storage vs file storage vs block storage</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Blob storage</th><th scope=col>File storage</th><th scope=col>Block storage</th></tr></thead><tbody><tr><td>Unit</td><td>Objects with keys</td><td>Files in folders</td><td>Fixed-size blocks</td></tr><tr><td>Access</td><td>HTTP API by key</td><td>File system paths</td><td>Attached to one server as a disk</td></tr><tr><td>Editing</td><td>Replace the whole object</td><td>Edit parts of a file</td><td>Edit blocks</td></tr><tr><td>Scale</td><td>Very large, across many machines</td><td>Large, shared by many servers</td><td>Limited to the attached server</td></tr><tr><td>Good for</td><td>Images, videos, backups, downloads</td><td>Shared folders between servers</td><td>Database disks, operating system disks</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-7-serving-files-quickly">7. Serving files quickly</h2>
+<p>Files are often served through a <a class=lstopic href="/learn/cdn/" data-topic="cdn">CDN (Content Delivery Network)</a>, which caches them near users.<br>For images, the system can also create smaller versions, such as thumbnails, when the file is uploaded, and store them in blob storage too.</p>
+<h2 class=lsh id="sec-8-real-world-use-case-crm-contracts-and-recordings">8. Real-world use case: CRM contracts and recordings</h2>
+<p>At Kulhad Labs, contract uploads make the CRM database huge and slow, and backups take all night.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Files stored in database rows</td><td>Store files in blob storage, keep the key in the database</td></tr><tr><td>Upload traffic overloads application servers</td><td>Direct uploads with presigned URLs</td></tr><tr><td>Contracts must stay private</td><td>Private bucket and short-lived presigned download URLs</td></tr><tr><td>A contract is overwritten by mistake</td><td>Versioning</td></tr><tr><td>Old recordings cost too much</td><td>Lifecycle rules to cheaper storage, then deletion</td></tr><tr><td>Users far away download files slowly</td><td>Serve files through a CDN</td></tr><tr><td>Menu images load slowly</td><td>Create thumbnails on upload</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Cheap storage for very large amounts of data.</li><li>Scales to huge numbers of files.</li><li>High durability.</li><li>Keeps the database small and fast.</li><li>Works well with CDNs.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>No queries or joins on file contents.</li><li>Objects are usually replaced as a whole.</li><li>Higher latency than reading from a local disk.</li><li>Permissions and public access must be configured carefully.</li></ul>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
+<p>Blob storage is cheap, durable and scalable for large files, but it is not a database: you cannot query inside objects, and access is by key.<br>Store large files in blob storage, keep keys and details in the database, use presigned URLs for private uploads and downloads, and use lifecycle rules to control cost.</p>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
+<p>Exercise 1: The CRM stores contract PDFs in database rows, and backups take 9 hours. What change would you suggest?</p>
+<p>Exercise 2: Why are direct uploads with presigned URLs better for large files than uploads through the application server?</p>
+<p>Exercise 3: A customer contract must not be public. How can the CRM let the right user download it?</p>
+<p>Exercise 4: How can lifecycle rules reduce storage cost?</p>
+<p><b>Blob Storage assessment</b></p>
+<ul class=lsl><li>Q1. How is an object found in blob storage? Options: By a SQL join / By its key / By its colour / By row number. Correct answer: By its key.</li><li>Q2. What should the database store for an uploaded file? Options: The whole file / The key and details such as name and owner / Nothing / A backup of the bucket. Correct answer: The key and details such as name and owner.</li><li>Q3. What does versioning help with? Options: Faster queries / Recovering overwritten or deleted files / Compressing images / DNS. Correct answer: Recovering overwritten or deleted files.</li><li>Q4. Which storage is usually attached to one server as a disk? Options: Block storage / Blob storage / CDN / Cache. Correct answer: Block storage.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>Move the PDFs to blob storage and keep only the object key and file details in the database.</li><li>The file goes straight from the browser to blob storage, so application servers do not spend bandwidth and memory on every upload.</li><li>Keep the bucket private. After checking permission, the server creates a short-lived presigned download URL.</li><li>They move old objects to cheaper storage classes or delete them after a set time.</li></ol>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
+<p>Blob Storage in one minute</p>
+<ul class=lsl><li>What: Cheap, scalable storage for large unstructured files, accessed by key.</li><li>Why: Keeps databases small, backups fast and storage costs low.</li><li>Structure: Buckets, objects, keys, metadata.</li><li>Uploads: Through the server, or directly with presigned URLs.</li><li>Features: Durability, versioning, lifecycle rules, access control.</li><li>Serving: Often through a CDN, with thumbnails for images.</li><li>Trade-off: Cheap scale for files versus no queries inside objects.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Blob storage = The cloakroom.</li><li>Object key = The numbered ticket.</li><li>File = The coat or bag.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/denormalization/" data-topic="denormalization">Denormalization</a>, explains why systems sometimes copy data on purpose to make reads faster.</p></div>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/cdn/">CDN (Content Delivery Network)</a></li><li><a href="/learn/sql-vs-nosql/">SQL vs NoSQL</a></li><li><a href="/learn/reliability/">Reliability</a></li><li><a href="/learn/replication/">Replication</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/caching/">← Caching</a><a rel="next" href="/learn/denormalization/">Denormalization →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-blob-storage" data-toc="sec-1-what-is-blob-storage">1. What is blob storage?</a></li><li><a href="#sec-2-why-do-we-need-blob-storage" data-toc="sec-2-why-do-we-need-blob-storage">2. Why do we need blob storage?</a></li><li><a href="#sec-3-how-does-blob-storage-work" data-toc="sec-3-how-does-blob-storage-work">3. How does blob storage work?</a></li><li><a href="#sec-4-uploading-and-downloading-files" data-toc="sec-4-uploading-and-downloading-files">4. Uploading and downloading files</a></li><li><a href="#sec-5-durability-versions-and-lifecycle" data-toc="sec-5-durability-versions-and-lifecycle">5. Durability, versions and lifecycle</a></li><li><a href="#sec-6-blob-storage-vs-file-storage-vs-block-storage" data-toc="sec-6-blob-storage-vs-file-storage-vs-block-storage">6. Blob storage vs file storage vs block storage</a></li><li><a href="#sec-7-serving-files-quickly" data-toc="sec-7-serving-files-quickly">7. Serving files quickly</a></li><li><a href="#sec-8-real-world-use-case-crm-contracts-and-recordings" data-toc="sec-8-real-world-use-case-crm-contracts-and-recordings">8. Real-world use case: CRM contracts and recordings</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

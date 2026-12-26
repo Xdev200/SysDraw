@@ -75,7 +75,8 @@ test('learn pages: every topic and story page has both sidebars, heading ids and
   assert.match(sc,/<span class="lptitle">Foundations<\/span><span class="lpcount">0\/8<\/span>/);
   assert.match(sc,/<h2 class=lsh id="sec-1-what-is-scalability">1\. What is scalability\?<\/h2>/);
   const sql=rd('learn/sql-vs-nosql/index.html');
-  assert.match(sql,/Trade-offs<\/a><ol><li><a href="#sec-pros"/,'h3 Pros nests under Trade-offs');
+  // The approved Part 3 lesson for SQL vs NoSQL uses ## sections only, so its Contents lists "9. Pros and cons" and "10. Trade-offs" as siblings.
+  assert.match(sql,/data-toc="sec-9-pros-and-cons">9\. Pros and cons<\/a><\/li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10\. Trade-offs<\/a>/,'lesson sections listed in Contents');
   assert.ok(!rd('learn/index.html').includes('lphase'),'the /learn/ index has no sidebars');
 });
 

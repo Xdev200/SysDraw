@@ -25,15 +25,70 @@
 <article>
 <p class="kicker">Backend · Data storage</p>
 <h1>Caching</h1>
-<p class="summary">Storing copies of frequently used data in a fast layer (usually memory) so future requests are served quicker and cheaper.</p>
-<section><h2 id="sec-when-to-use-it">When to use it</h2><p>Read-heavy data that is expensive to compute or fetch and tolerates being slightly stale: user profiles, product pages, sessions, feeds, computed results.</p></section>
-<section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>Dramatically lower latency and database load</li><li>Cheap way to absorb read-heavy traffic and spikes</li><li>Can keep serving some data during database trouble</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>Stale data and tricky invalidation</li><li>Extra infrastructure; memory is expensive</li><li>Write-back can lose data; cold caches cause load spikes after restarts</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>Latency — How long does one request take?</li><li>Throughput — How much work can the system complete in a given time?</li><li>CDN (Content Delivery Network) — Caches content close to users.</li><li>Sharding / Partitioning — Splits data across databases, but each read still costs work.</li></ul>
+<h2 class=lsh id="sec-1-what-is-caching">1. What is caching?</h2>
+<p>Simple definition: Caching stores copies of frequently used data in a fast layer, usually memory, so later requests are served faster and the database does less work.</p>
+<p>The fast copy is temporary. The database remains the source of truth.</p>
+<p><b>Mental model: Spices kept on the kitchen counter</b><br>Imagine a cook who uses salt, turmeric and chilli many times a day.<br>The big bags are kept in a storeroom at the back of the house. Walking there for every pinch takes time.<br>So the cook keeps small jars of the most-used spices on the kitchen counter.<br>Most of the time, the cook takes a pinch from the counter. Only when a jar is empty, or a rare spice is needed, does the cook go to the storeroom.<br>If a spice in the storeroom is replaced, the counter jar must be refilled, or the cook will keep using the old one.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Storeroom = Database.</li><li>Counter jars = Cache.</li><li>Taking a pinch from the counter = Cache hit.</li><li>Going to the storeroom = Cache miss.</li><li>Refilling a jar after a change = Cache invalidation or update.</li><li>Jar running out = Eviction or expiry.</li></ul>
+<h2 class=lsh id="sec-2-why-do-we-need-caching">2. Why do we need caching?</h2>
+<p>Imagine you build a CRM application.<br>The dashboard shows each company&#39;s plan, settings and monthly totals. These values are read thousands of times per minute, but change rarely.</p>
+<p>Every dashboard load runs the same queries on the database. The database CPU rises, and pages slow down for everyone.</p>
+<p>A cache keeps the dashboard data in memory. Most requests are answered from the cache in about a millisecond, and the database handles only the misses and the writes.</p>
+<h2 class=lsh id="sec-3-cache-hits-misses-and-hit-ratio">3. Cache hits, misses and hit ratio</h2>
+<ul class=lsl><li>Cache hit: The data is in the cache, so it is returned quickly.</li><li>Cache miss: The data is not in the cache, so it is read from the database and usually stored in the cache.</li></ul>
+<p>Hit ratio = cache hits ÷ (cache hits + cache misses).</p>
+<p>Example: Out of 1,000 requests, 950 are hits and 50 are misses. The hit ratio is 95%.<br>A high hit ratio means the cache saves a lot of database work. A low hit ratio means the cache is not helping much, perhaps because the data is rarely reused or the cache is too small.</p>
+<h2 class=lsh id="sec-4-caching-strategies">4. Caching strategies</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Strategy</th><th scope=col>How reads work</th><th scope=col>How writes work</th></tr></thead><tbody><tr><td>Cache-aside</td><td>The application checks the cache; on a miss, it reads the database and fills the cache</td><td>The application writes to the database and deletes or updates the cache entry</td></tr><tr><td>Read-through</td><td>The cache itself loads missing data from the database</td><td>Depends on the write strategy</td></tr><tr><td>Write-through</td><td>Reads come from the cache</td><td>The write goes to the cache, which writes to the database before confirming</td></tr><tr><td>Write-behind</td><td>Reads come from the cache</td><td>The write goes to the cache, which writes to the database later</td></tr></tbody></table></div>
+<p>Cache-aside is the most common pattern in web applications.<br>Write-behind is fast for writes, but data can be lost if the cache fails before writing to the database.</p>
+<h2 class=lsh id="sec-5-expiry-eviction-and-invalidation">5. Expiry, eviction and invalidation</h2>
+<p><b>Expiry (TTL)</b> — Each entry has a time to live. After it expires, the entry is removed, and the next read loads fresh data.</p>
+<p><b>Eviction</b> — When the cache is full, it removes entries to make room.</p>
+<ul class=lsl><li>LRU (least recently used): Removes the entry that was not used for the longest time.</li><li>LFU (least frequently used): Removes the entry used the fewest times.</li><li>FIFO (first in, first out): Removes the oldest entry.</li></ul>
+<p><b>Invalidation</b> — When data changes, the cached copy becomes stale. The application deletes or updates the entry, so later reads get fresh data.<br>Invalidation is hard because many places can change the same data. <a class=lstopic href="/learn/change-data-capture/" data-topic="change-data-capture">Change Data Capture (CDC)</a> can update caches automatically when the database changes.</p>
+<h2 class=lsh id="sec-6-common-caching-problems">6. Common caching problems</h2>
+<p><b>Stale data</b> — The cache holds an old value after the database changed. Use short TTLs or invalidation.</p>
+<p><b>Cache stampede</b> — A popular entry expires, and many requests miss at the same time and all query the database. Let one request rebuild the entry while others wait or use the old value, or refresh popular entries before they expire.</p>
+<p><b>Hot key</b> — One key gets a huge share of traffic. Copy it to several cache nodes, or add a small local cache in each application server.</p>
+<p><b>Cache failure</b> — If the cache goes down, all traffic hits the database. Make the cache redundant, and protect the database with limits.</p>
+<p><b>Cold cache</b> — After a restart, the cache is empty and misses are high until it fills.</p>
+<h2 class=lsh id="sec-7-where-can-data-be-cached">7. Where can data be cached?</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Layer</th><th scope=col>Example</th></tr></thead><tbody><tr><td>Browser</td><td>Cached pages, scripts and images</td></tr><tr><td>CDN</td><td>Static files and some responses near users</td></tr><tr><td>Application memory</td><td>Small, rarely changing data inside each server</td></tr><tr><td>Distributed cache</td><td>Shared in-memory cache used by all application servers</td></tr><tr><td>Database</td><td>The database keeps frequently read pages in memory</td></tr></tbody></table></div>
+<p>A distributed cache is shared, so every server sees the same cached data. A local cache in each server is faster, but servers can hold different versions.</p>
+<h2 class=lsh id="sec-8-real-world-use-case-crm-dashboard-load">8. Real-world use case: CRM dashboard load</h2>
+<p>At Kulhad Labs, the CRM dashboard becomes slow during working hours, and the database CPU stays high.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Same dashboard queries run thousands of times</td><td>Cache-aside with a distributed cache</td></tr><tr><td>Plan and settings change rarely</td><td>Cache them with a TTL of a few minutes</td></tr><tr><td>A company changes its settings</td><td>Delete the cached entry after the write</td></tr><tr><td>Popular entry expires and many requests hit the database</td><td>Let one request rebuild it</td></tr><tr><td>Cache restarts and misses spike</td><td>Warm the cache with popular entries</td></tr><tr><td>One company&#39;s dashboard is extremely popular</td><td>Copy the hot key or use a small local cache</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Much lower latency for repeated reads.</li><li>Less load on the database.</li><li>Higher throughput with the same database.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Cached data can be stale.</li><li>Invalidation is hard to get right.</li><li>Another system to run, monitor and scale.</li><li>A cache failure can overload the database.</li></ul>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
+<p>Caching trades freshness, memory and complexity for speed and lower database load.<br>Cache data that is read often and changes rarely. Choose a TTL that matches how fresh the data must be, invalidate on writes, and plan for cache failures.</p>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
+<p>Exercise 1: Out of 2,000 dashboard requests, 1,800 are cache hits. What is the hit ratio?</p>
+<p>Exercise 2: In cache-aside, what happens on a cache miss?</p>
+<p>Exercise 3: A company changes its settings, but users still see the old settings. What is the likely cause, and how can you fix it?</p>
+<p>Exercise 4: What is a cache stampede?</p>
+<p><b>Caching assessment</b></p>
+<ul class=lsl><li>Q1. Where is cached data usually stored? Options: Memory / Tape / Paper / Email. Correct answer: Memory.</li><li>Q2. What is a cache miss? Options: The data is in the cache / The data is not in the cache / The cache is deleted / The database is down. Correct answer: The data is not in the cache.</li><li>Q3. Which eviction policy removes the entry not used for the longest time? Options: LRU / FIFO only / Random writes / Write-through. Correct answer: LRU.</li><li>Q4. What does TTL mean? Options: Time to live / Total table length / Transfer to log / Table type list. Correct answer: Time to live.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>1,800 ÷ 2,000 = 90%.</li><li>The application reads the data from the database, stores it in the cache, and returns it.</li><li>Stale cached data. Delete or update the cached entry after the write, or use a shorter TTL.</li><li>A popular entry expires, and many requests miss at once and all query the database.</li></ol>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
+<p>Caching in one minute</p>
+<ul class=lsl><li>What: Fast temporary copies of frequently used data, usually in memory.</li><li>Hit and miss: Found in the cache, or read from the database.</li><li>Strategies: Cache-aside, read-through, write-through, write-behind.</li><li>Expiry and eviction: TTL, LRU, LFU, FIFO.</li><li>Problems: Stale data, stampede, hot keys, cache failure, cold cache.</li><li>Trade-off: Speed and lower database load versus freshness and complexity.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Cache = The spice jars on the kitchen counter.</li><li>Database = The storeroom at the back.</li><li>Invalidation = Refilling a jar when the storeroom spice changes.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/blob-storage/" data-topic="blob-storage">Blob Storage</a>, explains where large files such as images, videos and backups should be stored.</p></div>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/cdn/">CDN (Content Delivery Network)</a></li><li><a href="/learn/latency/">Latency</a></li><li><a href="/learn/consistent-hashing/">Consistent Hashing</a></li><li><a href="/learn/eventual-consistency/">Eventual Consistency</a></li><li><a href="/learn/denormalization/">Denormalization</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/sharding/">← Sharding / Partitioning</a><a rel="next" href="/learn/blob-storage/">Blob Storage →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-caching" data-toc="sec-1-what-is-caching">1. What is caching?</a></li><li><a href="#sec-2-why-do-we-need-caching" data-toc="sec-2-why-do-we-need-caching">2. Why do we need caching?</a></li><li><a href="#sec-3-cache-hits-misses-and-hit-ratio" data-toc="sec-3-cache-hits-misses-and-hit-ratio">3. Cache hits, misses and hit ratio</a></li><li><a href="#sec-4-caching-strategies" data-toc="sec-4-caching-strategies">4. Caching strategies</a></li><li><a href="#sec-5-expiry-eviction-and-invalidation" data-toc="sec-5-expiry-eviction-and-invalidation">5. Expiry, eviction and invalidation</a></li><li><a href="#sec-6-common-caching-problems" data-toc="sec-6-common-caching-problems">6. Common caching problems</a></li><li><a href="#sec-7-where-can-data-be-cached" data-toc="sec-7-where-can-data-be-cached">7. Where can data be cached?</a></li><li><a href="#sec-8-real-world-use-case-crm-dashboard-load" data-toc="sec-8-real-world-use-case-crm-dashboard-load">8. Real-world use case: CRM dashboard load</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

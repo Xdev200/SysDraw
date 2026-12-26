@@ -25,15 +25,73 @@
 <article>
 <p class="kicker">Backend · Data storage</p>
 <h1>LSM Tree vs B-Tree</h1>
-<p class="summary">Two main ways a database lays data out on disk: B-trees update sorted pages in place (great reads), LSM trees buffer writes in memory and merge sorted files later (great writes).</p>
-<section><h2 id="sec-when-to-use-it">When to use it</h2><p>Choose B-tree engines for read-heavy, transactional workloads with many range queries; LSM engines for write-heavy workloads such as logs, time series, messaging and metrics.</p></section>
-<section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>B-tree: fast, predictable reads and range scans; mature transaction support</li><li>LSM: very high write throughput, sequential I/O, better compression</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>B-tree: random writes and page fragmentation limit heavy write workloads</li><li>LSM: reads may touch many files; compaction uses background CPU and I/O and can cause latency spikes</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>Database Indexing — Most indexes use a B-tree to keep values sorted.</li><li>Write-Ahead Log (WAL) — Changes are appended to a log so they survive a crash.</li><li>Throughput — How much work can the system complete in a given time?</li><li>Bloom Filter — Can skip files that definitely do not contain a key.</li></ul>
+<h2 class=lsh id="sec-1-what-are-lsm-trees-and-b-trees">1. What are LSM trees and B-trees?</h2>
+<p>Simple definition:</p>
+<ul class=lsl><li>A B-tree stores data in sorted pages on disk and updates those pages in place. It is very good for reads.</li><li>An LSM tree (log-structured merge-tree) collects writes in memory, writes them to disk as sorted files, and merges those files later. It is very good for writes.</li></ul>
+<p>These are storage engines: the part of a database that decides how data is laid out on disk.</p>
+<p><b>Mental model: A sorted filing cabinet and a daily inbox tray</b><br>Imagine an office records room.<br>In one office, every document is filed straight into a sorted filing cabinet. Finding a document is quick, because everything is in order. But filing a new document means opening the right drawer and shifting papers to make space.<br>In another office, new documents are simply dropped into an inbox tray, which is very fast. When the tray is full, a clerk sorts the tray and puts the sorted bundle on a shelf. Later, the clerk merges bundles into one larger sorted bundle. Finding a document may mean checking the tray and a few bundles.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Sorted filing cabinet = B-tree.</li><li>Shifting papers to make space = Updating pages in place, including page splits.</li><li>Inbox tray = Memtable in memory.</li><li>Sorted bundle on a shelf = SSTable on disk.</li><li>Merging bundles = Compaction.</li></ul>
+<h2 class=lsh id="sec-2-why-does-the-storage-engine-matter">2. Why does the storage engine matter?</h2>
+<p>Imagine you build a CRM application.<br>The CRM stores orders, which are read and updated often. It also stores activity events, which arrive in huge numbers and are rarely updated.</p>
+<p>If the event store uses a structure that updates pages in place, the disk spends most of its time on random writes, and writes slow down.<br>If the order store uses a structure that spreads one key across many files, reads may need to check several places.</p>
+<h2 class=lsh id="sec-3-how-a-b-tree-works">3. How a B-tree works</h2>
+<p>A B-tree is a balanced tree of pages.</p>
+<ol class=lsl><li>The root page points to child pages, which point to leaf pages.</li><li>Leaf pages hold the keys in sorted order, with the rows or pointers to them.</li><li>A lookup starts at the root and follows child pointers down, needing only a few page reads.</li><li>An insert or update finds the right leaf page and changes it in place.</li><li>If a page is full, it splits into two pages, and the parent is updated.</li></ol>
+<p>Because keys are sorted, B-trees handle range queries and sorted results well.</p>
+<h2 class=lsh id="sec-4-how-an-lsm-tree-works">4. How an LSM tree works</h2>
+<ol class=lsl><li>A write is appended to the WAL, so it survives a crash.</li><li>The write is added to the memtable, a sorted structure in memory.</li><li>When the memtable is full, it is written to disk as an SSTable (sorted string table), a sorted file that is never changed.</li><li>Over time, many SSTables build up.</li><li>Compaction merges SSTables, removes overwritten values and deleted keys, and writes larger sorted files.</li></ol>
+<p>Reads check the memtable first, then SSTables from newest to oldest. A key may exist in several files, so the newest version wins.<br>Bloom filters help reads skip SSTables that definitely do not contain the key.</p>
+<h2 class=lsh id="sec-5-lsm-tree-vs-b-tree">5. LSM tree vs B-tree</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>B-tree</th><th scope=col>LSM tree</th></tr></thead><tbody><tr><td>Writes</td><td>Update pages in place, often random writes</td><td>Append and write sorted files sequentially</td></tr><tr><td>Write speed</td><td>Good</td><td>Very good for heavy writes</td></tr><tr><td>Reads</td><td>Usually one path down the tree</td><td>May check several files</td></tr><tr><td>Range queries</td><td>Efficient</td><td>Efficient, but may merge results from several files</td></tr><tr><td>Space</td><td>Pages can have unused space</td><td>Compaction reclaims space, but needs temporary extra space</td></tr><tr><td>Background work</td><td>Page splits</td><td>Compaction</td></tr><tr><td>Good for</td><td>Read-heavy workloads, transactions</td><td>Write-heavy workloads, logs, events, time series</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-6-write-amplification-and-compaction">6. Write amplification and compaction</h2>
+<p>Write amplification means one piece of data is written to disk more than once.</p>
+<ul class=lsl><li>In a B-tree, updating a small row may rewrite a whole page.</li><li>In an LSM tree, compaction rewrites data as files are merged.</li></ul>
+<p>Compaction keeps reads fast and frees space, but it uses disk and CPU in the background.</p>
+<p>Read amplification means one read touches more data than the result needs. LSM trees reduce it with Bloom filters and by keeping files well merged.</p>
+<h2 class=lsh id="sec-7-choosing-between-them">7. Choosing between them</h2>
+<p>Choose a B-tree when:</p>
+<ul class=lsl><li>Reads and updates are frequent.</li><li>Predictable read latency matters.</li><li>Transactions update existing rows often.</li></ul>
+<p>Choose an LSM tree when:</p>
+<ul class=lsl><li>Writes are very heavy, such as events, logs, metrics or messages.</li><li>Data is mostly appended and read by key or time range.</li><li>Sequential writes suit the storage.</li></ul>
+<p>Many SQL databases use B-trees by default, and many wide-column and key-value databases use LSM trees.</p>
+<h2 class=lsh id="sec-8-real-world-use-case-crm-orders-and-activity-events">8. Real-world use case: CRM orders and activity events</h2>
+<p>At Kulhad Labs, Riya sees that the activity events table writes thousands of events per second, and the disk is busy with random writes and page splits.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Event writes cause random writes and page splits</td><td>Store events in an LSM-tree database</td></tr><tr><td>Orders are read and updated often</td><td>Keep orders in a B-tree database</td></tr><tr><td>Reads in the event store check many files</td><td>Bloom filters and regular compaction</td></tr><tr><td>Compaction slows the system at peak hours</td><td>Tune compaction to run more in quiet hours</td></tr><tr><td>Recent events lost after a crash</td><td>WAL in the LSM-tree engine</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
+<p><b>B-tree pros</b></p>
+<ul class=lsl><li>Fast, predictable reads.</li><li>Efficient range queries.</li><li>Updates happen in one place.</li></ul>
+<p><b>B-tree cons</b></p>
+<ul class=lsl><li>Random writes and page splits slow heavy write workloads.</li><li>Pages can hold unused space.</li></ul>
+<p><b>LSM tree pros</b></p>
+<ul class=lsl><li>Very fast writes through sequential I/O.</li><li>Good compression and space use after compaction.</li><li>Works well for write-heavy data.</li></ul>
+<p><b>LSM tree cons</b></p>
+<ul class=lsl><li>Reads may check several files.</li><li>Compaction uses background resources.</li><li>Write amplification during merges.</li></ul>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
+<p>B-trees favour reads: data is kept sorted in place, so lookups are quick, but writes update pages randomly. LSM trees favour writes: data is written sequentially, but reads and compaction do more work.<br>Match the storage engine to the workload. Use B-trees for read-heavy, update-heavy data, and LSM trees for heavy write streams.</p>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
+<p>Exercise 1: The CRM writes thousands of activity events per second. Which storage engine fits better, and why?</p>
+<p>Exercise 2: What happens in an LSM tree when the memtable is full?</p>
+<p>Exercise 3: Why can a read in an LSM tree be slower than in a B-tree?</p>
+<p>Exercise 4: How do Bloom filters help LSM-tree reads?</p>
+<p><b>LSM Tree vs B-Tree assessment</b></p>
+<ul class=lsl><li>Q1. Which storage engine updates pages in place? Options: B-tree / LSM tree / Bloom filter / WAL. Correct answer: B-tree.</li><li>Q2. Where does an LSM tree first store new writes in memory? Options: Memtable / Root page / Cache of reads only / Backup. Correct answer: Memtable.</li><li>Q3. What is compaction? Options: Merging SSTables and removing old versions / Splitting a page / Creating an index / Copying a backup. Correct answer: Merging SSTables and removing old versions.</li><li>Q4. Which workload suits an LSM tree best? Options: Heavy writes / Read-only lookups of single rows / Small static tables / DNS. Correct answer: Heavy writes.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>An LSM tree, because it turns writes into sequential writes of sorted files, which handles heavy writes well.</li><li>It is written to disk as an SSTable, and a new memtable is started.</li><li>A key may be in the memtable or in several SSTables, so the read may check more than one place.</li><li>They tell the read that an SSTable definitely does not contain the key, so that file can be skipped.</li></ol>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
+<p>LSM Tree vs B-Tree in one minute</p>
+<ul class=lsl><li>B-tree: Sorted pages updated in place; fast reads and ranges; random writes.</li><li>LSM tree: Memtable, SSTables, compaction; fast sequential writes; reads may check several files.</li><li>Write amplification: Data written more than once, through page rewrites or compaction.</li><li>Helpers: WAL for durability, Bloom filters to skip files.</li><li>Choose: B-tree for read-heavy and update-heavy data; LSM tree for heavy writes.</li><li>Trade-off: Read speed versus write speed.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>B-tree = The sorted filing cabinet, quick to search, slower to file into.</li><li>LSM tree = The inbox tray and sorted bundles, quick to add to, merged later.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/connection-pooling/" data-topic="connection-pooling">Database Connection Pooling</a>, explains how applications reuse database connections instead of opening a new one for every request.</p></div>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/write-ahead-log/">Write-Ahead Log (WAL)</a></li><li><a href="/learn/database-indexing/">Database Indexing</a></li><li><a href="/learn/sql-vs-nosql/">SQL vs NoSQL</a></li><li><a href="/learn/throughput/">Throughput</a></li><li><a href="/learn/bloom-filter/">Bloom Filter</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/write-ahead-log/">← Write-Ahead Log (WAL)</a><a rel="next" href="/learn/connection-pooling/">Database Connection Pooling →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-are-lsm-trees-and-b-trees" data-toc="sec-1-what-are-lsm-trees-and-b-trees">1. What are LSM trees and B-trees?</a></li><li><a href="#sec-2-why-does-the-storage-engine-matter" data-toc="sec-2-why-does-the-storage-engine-matter">2. Why does the storage engine matter?</a></li><li><a href="#sec-3-how-a-b-tree-works" data-toc="sec-3-how-a-b-tree-works">3. How a B-tree works</a></li><li><a href="#sec-4-how-an-lsm-tree-works" data-toc="sec-4-how-an-lsm-tree-works">4. How an LSM tree works</a></li><li><a href="#sec-5-lsm-tree-vs-b-tree" data-toc="sec-5-lsm-tree-vs-b-tree">5. LSM tree vs B-tree</a></li><li><a href="#sec-6-write-amplification-and-compaction" data-toc="sec-6-write-amplification-and-compaction">6. Write amplification and compaction</a></li><li><a href="#sec-7-choosing-between-them" data-toc="sec-7-choosing-between-them">7. Choosing between them</a></li><li><a href="#sec-8-real-world-use-case-crm-orders-and-activity-events" data-toc="sec-8-real-world-use-case-crm-orders-and-activity-events">8. Real-world use case: CRM orders and activity events</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

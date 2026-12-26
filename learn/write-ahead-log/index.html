@@ -25,15 +25,70 @@
 <article>
 <p class="kicker">Backend · Data storage</p>
 <h1>Write-Ahead Log (WAL)</h1>
-<p class="summary">Before changing its data files, a database first appends the change to a sequential log on disk, so after a crash it can replay the log and lose nothing it promised to keep.</p>
-<section><h2 id="sec-when-to-use-it">When to use it</h2><p>Built into virtually every serious database and message broker. Understand it when tuning durability against write latency, setting up replication, or building change data capture.</p></section>
-<section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>Durability: committed data survives crashes</li><li>Fast sequential writes; enables group commit</li><li>Single source for replication, backups and change streams</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>Every write is written at least twice (log plus data files)</li><li>fsync on commit adds latency; turning it off risks losing recent data</li><li>Logs grow quickly and need checkpointing, archiving and cleanup</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li>ACID vs BASE — Durability means committed data survives a crash.</li><li>Replication — Replicas often copy changes from the primary&#39;s log.</li><li>Bloom Filter — A small structure that avoids unnecessary disk reads.</li><li>Reliability — Does the system keep working correctly?</li></ul>
+<h2 class=lsh id="sec-1-what-is-a-write-ahead-log">1. What is a write-ahead log?</h2>
+<p>Simple definition: A write-ahead log (WAL) is a sequential log on disk where a database records every change before it changes its data files. After a crash, the database replays the log and restores every change it confirmed.</p>
+<p>The rule is in the name: write the log ahead of the data.</p>
+<p><b>Mental model: Recording chess moves before moving the pieces</b><br>Imagine two players in a chess game.<br>Before moving a piece, a player writes the move on a scoresheet. Only then does the player move the piece.<br>Halfway through the game, the board is knocked over and the pieces scatter.<br>The players do not need to remember the position. They set up a new board and replay every move from the scoresheet, and the game continues exactly where it stopped.<br>If a move was never written on the scoresheet, it does not count.</p>
+<p>Backend equivalent:</p>
+<ul class=lsl><li>Scoresheet = Write-ahead log.</li><li>Moving a piece = Changing data files.</li><li>Knocked-over board = Crash.</li><li>Replaying the moves = Recovery.</li><li>A move written on the scoresheet = A committed change that must survive.</li></ul>
+<h2 class=lsh id="sec-2-why-do-we-need-a-write-ahead-log">2. Why do we need a write-ahead log?</h2>
+<p>Imagine you build a CRM application.<br>At 11:58 PM, the database server loses power. In that minute, 140 orders were confirmed.</p>
+<p>Changing data files is slow and happens in pieces. The database keeps recently changed pages in memory and writes them to disk later. If the power fails before those pages reach disk, the changes would be lost, even though customers received confirmations.</p>
+<p>The WAL solves this. Each change is appended to the log and written safely to disk before the commit is confirmed. After the restart, the database replays the log and recovers the confirmed orders.</p>
+<h2 class=lsh id="sec-3-how-does-the-wal-work">3. How does the WAL work?</h2>
+<ol class=lsl><li>A transaction changes data in memory.</li><li>The database appends a record of the change to the WAL.</li><li>When the transaction commits, the WAL records are flushed to disk.</li><li>Only then does the database confirm the commit to the application.</li><li>Later, the changed data pages are written to the data files.</li><li>After a crash, the database reads the WAL and redoes committed changes that had not yet reached the data files.</li></ol>
+<p>Real-world architecture: Transaction → WAL (append, flush on commit) → Confirm commit → Data files written later</p>
+<h2 class=lsh id="sec-4-why-is-the-wal-fast">4. Why is the WAL fast?</h2>
+<p>Writing data pages means writing to many different places on disk, which is slow, especially on hard disks.<br>Appending to a log writes to the end of one file, one record after another. Sequential writes are much faster than random writes.</p>
+<p>So the WAL lets the database confirm commits quickly, while the slower work of updating data files happens later in the background.</p>
+<p>The log is often written to fast storage, and some systems use checksums, such as CRC, to detect damaged log records.</p>
+<h2 class=lsh id="sec-5-checkpoints">5. Checkpoints</h2>
+<p>The WAL keeps growing as changes happen. Recovery would be slow if the database had to replay the log from the beginning.</p>
+<p>A checkpoint writes changed data pages to the data files and records that all changes up to a point are safely stored.<br>After a crash, recovery only needs to replay the log from the last checkpoint.<br>Old log parts before the checkpoint can be archived or reused.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col></th><th scope=col>Without checkpoints</th><th scope=col>With checkpoints</th></tr></thead><tbody><tr><td>Recovery after crash</td><td>Replay the whole log</td><td>Replay from the last checkpoint</td></tr><tr><td>Log size</td><td>Grows without limit</td><td>Old parts can be removed or archived</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-6-other-uses-of-the-wal">6. Other uses of the WAL</h2>
+<p><b>Replication</b> — The primary sends WAL records to replicas, which apply the same changes. See <a class=lstopic href="/learn/replication/" data-topic="replication">Replication</a>.</p>
+<p><b>Point-in-time recovery</b> — Archived WAL records can be replayed on top of a backup to restore the database to a chosen moment, for example just before a wrong delete.</p>
+<p><b>Change data capture</b> — Tools can read the WAL to stream every change to other systems, as explained in <a class=lstopic href="/learn/change-data-capture/" data-topic="change-data-capture">Change Data Capture (CDC)</a>.</p>
+<p><b>LSM trees</b> — LSM-tree storage engines write to a WAL before writing to memory, so recent writes survive a crash. See <a class=lstopic href="/learn/lsm-tree-vs-b-tree/" data-topic="lsm-tree-vs-b-tree">LSM Tree vs B-Tree</a>.</p>
+<p><b>Distributed logs</b> — The same idea of an ordered log of changes appears in consensus and replicated state machines. See <a class=lstopic href="/learn/consensus/" data-topic="consensus">Consensus</a>.</p>
+<h2 class=lsh id="sec-7-durability-settings">7. Durability settings</h2>
+<p>Some databases let you choose how strictly the WAL is flushed on commit.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Setting</th><th scope=col>Behaviour</th><th scope=col>Risk</th></tr></thead><tbody><tr><td>Flush on every commit</td><td>Each commit is on disk before it is confirmed</td><td>Safest, slower writes</td></tr><tr><td>Flush at intervals</td><td>Commits are confirmed, and the log is flushed every few milliseconds</td><td>Faster, but a crash can lose the last few milliseconds of commits</td></tr></tbody></table></div>
+<p>For money, orders and other critical data, flush on every commit. For data that can be rebuilt, a relaxed setting may be acceptable.</p>
+<h2 class=lsh id="sec-8-real-world-use-case-crm-power-failure">8. Real-world use case: CRM power failure</h2>
+<p>At Kulhad Labs, the database server loses power at night, and Riya must prove that confirmed orders were not lost.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Confirmed orders lost after power failure</td><td>WAL flushed on commit, replayed on restart</td></tr><tr><td>Writes slow because data pages are written randomly</td><td>Append changes sequentially to the WAL</td></tr><tr><td>Recovery takes too long</td><td>Regular checkpoints</td></tr><tr><td>A wrong delete must be undone</td><td>Restore a backup and replay archived WAL to just before the delete</td></tr><tr><td>Replicas need the changes</td><td>Stream WAL records to replicas</td></tr><tr><td>Search index must follow database changes</td><td>Read the WAL with CDC</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>Committed changes survive crashes.</li><li>Sequential writes make commits fast.</li><li>Supports replication, point-in-time recovery and CDC.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Extra writes, because every change is written to the log and later to the data files.</li><li>The log uses disk space and needs management.</li><li>Flushing on every commit adds latency.</li></ul>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
+<p>The WAL adds an extra sequential write for every change, but it gives durability and fast commits.<br>Keep flush-on-commit for critical data, use checkpoints to keep recovery fast, and archive logs if you need point-in-time recovery.</p>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
+<p>Exercise 1: Why does the database write a change to the WAL before confirming the commit?</p>
+<p>Exercise 2: Why are WAL writes faster than writing data pages directly?</p>
+<p>Exercise 3: What does a checkpoint do, and how does it help recovery?</p>
+<p>Exercise 4: Someone deletes important CRM data by mistake at 3:10 PM. How can archived WAL records help?</p>
+<p><b>Write-Ahead Log (WAL) assessment</b></p>
+<ul class=lsl><li>Q1. What is written first in a write-ahead log design? Options: The data files / The log record / The backup / The index only. Correct answer: The log record.</li><li>Q2. Which ACID property does the WAL mainly support? Options: Durability / Isolation only / Soft state / Availability. Correct answer: Durability.</li><li>Q3. What happens during recovery after a crash? Options: The log is deleted / Committed changes in the log are replayed / All data is lost / The cache is copied. Correct answer: Committed changes in the log are replayed.</li><li>Q4. Why is appending to a log fast? Options: It is a sequential write / It skips the disk / It uses no memory / It compresses tables. Correct answer: It is a sequential write.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>If the server crashes after the confirmation, the change can be recovered by replaying the log.</li><li>Appending writes sequentially to the end of one file, while data pages are spread across many places on disk.</li><li>It writes changed pages to the data files and marks a point up to which changes are stored, so recovery replays only the log after that point.</li><li>Restore a backup from before 3:10 PM, then replay archived WAL records up to just before 3:10 PM.</li></ol>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
+<p>Write-Ahead Log (WAL) in one minute</p>
+<ul class=lsl><li>What: A sequential log of changes written before data files.</li><li>Why: Committed changes survive crashes.</li><li>Commit: Flush the log, then confirm.</li><li>Speed: Sequential appends are faster than random page writes.</li><li>Checkpoints: Limit how much log must be replayed.</li><li>Uses: Replication, point-in-time recovery, CDC, LSM trees.</li><li>Trade-off: Extra writes and log storage versus durability and fast commits.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>WAL = The chess scoresheet.</li><li>Crash = The board knocked over.</li><li>Recovery = Replaying the written moves.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/lsm-tree-vs-b-tree/" data-topic="lsm-tree-vs-b-tree">LSM Tree vs B-Tree</a>, explains the two main ways databases organise data on disk.</p></div>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/change-data-capture/">Change Data Capture (CDC)</a></li><li><a href="/learn/lsm-tree-vs-b-tree/">LSM Tree vs B-Tree</a></li><li><a href="/learn/replication/">Replication</a></li><li><a href="/learn/consensus/">Consensus (Paxos / Raft basics)</a></li><li><a href="/learn/reliability/">Reliability</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=backend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/bloom-filter/">← Bloom Filter</a><a rel="next" href="/learn/lsm-tree-vs-b-tree/">LSM Tree vs B-Tree →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-a-write-ahead-log" data-toc="sec-1-what-is-a-write-ahead-log">1. What is a write-ahead log?</a></li><li><a href="#sec-2-why-do-we-need-a-write-ahead-log" data-toc="sec-2-why-do-we-need-a-write-ahead-log">2. Why do we need a write-ahead log?</a></li><li><a href="#sec-3-how-does-the-wal-work" data-toc="sec-3-how-does-the-wal-work">3. How does the WAL work?</a></li><li><a href="#sec-4-why-is-the-wal-fast" data-toc="sec-4-why-is-the-wal-fast">4. Why is the WAL fast?</a></li><li><a href="#sec-5-checkpoints" data-toc="sec-5-checkpoints">5. Checkpoints</a></li><li><a href="#sec-6-other-uses-of-the-wal" data-toc="sec-6-other-uses-of-the-wal">6. Other uses of the WAL</a></li><li><a href="#sec-7-durability-settings" data-toc="sec-7-durability-settings">7. Durability settings</a></li><li><a href="#sec-8-real-world-use-case-crm-power-failure" data-toc="sec-8-real-world-use-case-crm-power-failure">8. Real-world use case: CRM power failure</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
