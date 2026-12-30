@@ -66,7 +66,7 @@ function showLearn(){
    <p>${groups.length} ${fe?'modules in roadmap order':'parts, grouped by topic'} · ${total} ${fe?'topics':'concepts'} · <b>${read}</b> read</p>
    <div class="gbar big"><i style="width:${total?Math.round(read/total*100):0}%"></i></div></div>${heroSVG(track)}</div>`;
   h+=`<div class=gsearch><input id=learnQ type=search autocomplete=off placeholder="Search ${fe?'topics':'concepts'}…" aria-label="Search the study guide" value="${esc(q)}" data-input="learnSearch"></div>`;
-  const match=c=>(c.title+' '+(c.rawTitle||'')+' '+c.summary+' '+c.id+' '+c.category).toLowerCase().includes(q);
+  const match=c=>(c.title+' '+(c.rawTitle||'')+' '+c.summary+' '+(c.rawSummary||'')+' '+c.id+' '+c.category).toLowerCase().includes(q);
   if(q){ // search results, grouped
     let any=0;groups.forEach(g=>{const hit=g.ids.map(id=>Concepts.get(id)).filter(match),gm=(g.title+' '+g.summary).toLowerCase().includes(q);
       const list=hit.length?hit:gm?g.ids.map(id=>Concepts.get(id)):[];if(!list.length)return;any++;

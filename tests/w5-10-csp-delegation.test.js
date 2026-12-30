@@ -6,14 +6,18 @@ const rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const jsFiles=fs.readdirSync(path.join(ROOT,'js')).filter(f=>f.endsWith('.js')).map(f=>'js/'+f);
 const shipped=['index.html',...jsFiles];
 test('no inline on*= handler attributes in index.html or js/*.js',()=>{
-  let left=[];for(const f of shipped)rd(f).split('\n').forEach((l,i)=>{if(/\son[a-z]+\s*=\s*["']/.test(l))left.push(f+':'+(i+1))});
+  // js/lessons.js is lesson prose stored as one JSON string (the approved CSP lesson quotes onclick="..." as text), not markup.
+  let left=[];for(const f of shipped.filter(f=>f!=='js/lessons.js'))rd(f).split('\n').forEach((l,i)=>{if(/\son[a-z]+\s*=\s*["']/.test(l))left.push(f+':'+(i+1))});
   assert.deepStrictEqual(left,[],'inline handler attributes remain');
   // unquoted attribute values too, e.g. onclick=foo(); only inside markup, so look at lines that build HTML tags
-  for(const f of shipped)for(const l of rd(f).split('\n'))if(/<[a-z]/i.test(l))assert.doesNotMatch(l,/\son[a-z]+=[^"'\s>]/i,f+': unquoted inline handler');
+  for(const f of shipped.filter(f=>f!=='js/lessons.js'))for(const l of rd(f).split('\n'))if(/<[a-z]/i.test(l))assert.doesNotMatch(l,/\son[a-z]+=[^"'\s>]/i,f+': unquoted inline handler');
 });
 test('no inline <script>, eval, new Function or javascript: URLs in the shipped app',()=>{
   for(const m of rd('index.html').matchAll(/<script\b([^>]*)>/gi))assert.match(m[1],/\bsrc\s*=/,'inline <script> in index.html');
-  for(const f of shipped){const s=rd(f);assert.doesNotMatch(s,/\beval\s*\(/,f+' uses eval');assert.doesNotMatch(s,/\bnew\s+Function\b/,f+' uses new Function');assert.doesNotMatch(s,/javascript:/i,f+' uses a javascript: URL')}
+  for(const f of shipped){let s=rd(f);
+    if(f==='js/lessons.js'){assert.match(s.split('\n')[2],/^window\.SYSDRAW_LESSONS=\{.*\};$/,'js/lessons.js is a single data assignment');s=''}
+    // (the approved XSS and CSP lessons mention eval(), new Function() and javascript: URLs as text)
+    assert.doesNotMatch(s,/\beval\s*\(/,f+' uses eval');assert.doesNotMatch(s,/\bnew\s+Function\b/,f+' uses new Function');assert.doesNotMatch(s,/javascript:/i,f+' uses a javascript: URL')}
 });
 test("vercel.json CSP: script-src 'self' without 'unsafe-inline'; other directives unchanged",()=>{
   const cfg=JSON.parse(rd('vercel.json'));const csp=cfg.headers.find(h=>h.source==='/(.*)').headers.find(h=>h.key==='Content-Security-Policy').value;

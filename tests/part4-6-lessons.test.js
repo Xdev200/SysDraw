@@ -1,6 +1,6 @@
 // Backend Parts 4-6 lessons (Scaling & Reliability, Distributed Systems, Architecture Patterns): all 28 topics have the approved lesson,
 // no lesson (or /learn/ page) contains the "same learning approach" intro line, every [Topic](concept-id) link resolves,
-// and every /learn/<id>/ page renders the lesson with its Contents entries. SYSDRAW_LESSONS has 80 lessons in all.
+// and every /learn/<id>/ page renders the lesson with its Contents entries. SYSDRAW_LESSONS has 215 lessons in all.
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path'),vm=require('vm');
 const ROOT=path.join(__dirname,'..');
 const rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -43,13 +43,13 @@ const P4=['stateless-vs-stateful','auto-scaling','health-checks','rate-limiting'
 const P5=['cap-theorem','eventual-consistency','consistent-hashing','consensus','leader-election','gossip-protocol','quorum','vector-clocks','two-phase-commit','strong-vs-weak-consistency'];
 const P6=['message-queue','pub-sub','event-driven-architecture','monolith-vs-microservices','cqrs','saga-pattern','event-sourcing','serverless','batch-vs-stream-processing'];
 const ALL=P4.concat(P5,P6);
-test('all 28 backend Part 4-6 topics have a lesson, and SYSDRAW_LESSONS has 80 lessons in all',()=>{
+test('all 28 backend Part 4-6 topics have a lesson, and SYSDRAW_LESSONS has 215 lessons in all',()=>{
   const L=lessons();
   for(const id of ALL){assert.strictEqual(typeof L[id],'string',id+' has no lesson');assert.ok(L[id].length>1000,id+' lesson too short')}
   for(const id of P4)assert.match(L[id],/^# Backend System Design — Part 4 Scaling & Reliability, Topic \d+: /);
   for(const id of P5)assert.match(L[id],/^# Backend System Design — Part 5 Distributed Systems, Topic \d+: /);
   for(const id of P6)assert.match(L[id],/^# Backend System Design — Part 6 Architecture Patterns, Topic \d+: /);
-  assert.strictEqual(Object.keys(L).length,80);
+  assert.strictEqual(Object.keys(L).length,215);
 });
 test('no Part 4-6 lesson contains the "same learning approach" intro line, and the lesson starts cleanly after the title',()=>{
   const L=lessons();

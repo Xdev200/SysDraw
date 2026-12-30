@@ -89,8 +89,10 @@ test('plain HTML: no <script> except the theme bootstrap (js/theme.js) and the s
     assert.ok(!/<script/i.test(s),f+' has <script');
     // only inside tags: story text may quote markup such as <img src=x onerror=...> as escaped text
     for(const tag of s.match(/<[^>]*>/g)||[])assert.ok(!/\son[a-z]+\s*=/i.test(tag),f+' has an inline on* attribute: '+tag);
-    assert.ok(!/javascript:/i.test(s),f+' has a javascript: URL');
-    assert.ok(!/\sstyle\s*=/i.test(s),f+' has an inline style');
+    // only inside tags: the approved XSS lesson (fsd-06-03) discusses javascript: URLs as plain text
+    for(const tag of s.match(/<[^>]*>/g)||[])assert.ok(!/javascript:/i.test(tag),f+' has a javascript: URL: '+tag);
+    // only inside tags: the approved TLS lesson (fsd-08-03) says "padlock style = ..." as plain text
+    for(const tag of s.match(/<[^>]*>/g)||[])assert.ok(!/\sstyle\s*=/i.test(tag),f+' has an inline style: '+tag);
   }
   const csp=JSON.parse(rd('vercel.json')).headers.flatMap(h=>h.headers).find(h=>h.key==='Content-Security-Policy').value;
   assert.match(csp,/script-src 'self'(;|$)/);
@@ -199,7 +201,7 @@ test('no C7 third-party name on any generated page or the stylesheet; the check 
 test('other product and library names from the source JSON are mapped to generic wording too',()=>{
   const hits=[];for(const f of files){const m=text(rd(f)).match(EXTRA);if(m)hits.push(f+': '+m[0])}
   assert.deepStrictEqual(hits,[]);
-  assert.strictEqual(G.generic('Design Twitter/X'),'Design a Home Timeline');
+  assert.strictEqual(G.generic('Design Twitter/X'),'Design a Real-Time Microblogging Feed');
   assert.strictEqual(G.generic('several services need to react to the same event'),'several services need to react to the same event');
 });
 test('no emoji on any generated page',()=>{
@@ -269,5 +271,6 @@ test('generated /learn/ pages contain no "TypeScript"',()=>{
   const bad=[];const walk=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(/\.(html|css|xml)$/.test(e.name)&&/TypeScript/i.test(fs.readFileSync(p,'utf8')))bad.push(path.relative(root,p))}};
   walk(root);assert.deepEqual(bad,[]);
   for(const f of ['fsd-09-07/index.html','fsd-09-08/index.html','fsd-03-04/story/index.html','fsd-09-07/story/index.html'])assert.ok(fs.existsSync(path.join(root,f)),f+' still exists');
-  assert.match(fs.readFileSync(path.join(root,'fsd-09-08/index.html'),'utf8'),/modern ESM or typed JavaScript/);
+  // The approved fsd-09-08 lesson replaced the whenToUse text that held this phrase; the mapping itself is checked on generic().
+  assert.match(require('../scripts/build-pages.js').generic('Vitest suits projects built with Vite or modern ESM/TypeScript that want a fast, Jest-compatible runner.'),/modern ESM or typed JavaScript/);
 });

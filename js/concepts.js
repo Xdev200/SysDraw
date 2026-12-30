@@ -32,13 +32,68 @@ function safeLinks(arr){return(Array.isArray(arr)?arr:[]).map(x=>typeof x=='stri
   .filter(x=>x&&typeof x.url=='string'&&/^https?:\/\//i.test(x.url))}
 // Display titles: the same whole-title renames the /learn/ generator applies (TITLES in scripts/build-pages.js), so the app
 // never shows a product name in a topic title. The source JSON keeps its original title; search still matches it (see guide.js).
-const DISPLAY_TITLES={'React Server Components':'Server Components'};
+const DISPLAY_TITLES={'React Server Components':'Server Components',
+  'Module Federation':'Runtime Module Sharing','Context API':'Component Tree Context',
+  'Redux Architecture':'Unidirectional Flux Store Architecture','Zustand':'Lightweight Selector Stores',
+  'Jest':'All-in-One JavaScript Test Runners','Vitest':'Bundler-Native Fast Test Runners',
+  'Playwright':'Cross-Browser Automation Runners','Cypress':'In-Browser Interactive Test Runners',
+  'Design WhatsApp Web':'Design a Web Messaging Client','Design Instagram Feed':'Design a Visual Media Feed',
+  'Design YouTube':'Design a User-Generated Video Platform','Design Netflix':'Design a Subscription Streaming Catalog',
+  'Design Google Docs':'Design a Collaborative Document Editor','Design Twitter/X':'Design a Real-Time Microblogging Feed',
+  'Design Google Search':'Design a Web Search Interface'};
 function displayTitle(t){return Object.prototype.hasOwnProperty.call(DISPLAY_TITLES,t)?DISPLAY_TITLES[t]:t}
+// Display text: generic wording for frontend concept text that names a product, library, tool or company. Mirrors the phrase
+// replacements the /learn/ generator applies (PHRASES in scripts/build-pages.js). The source JSON keeps its original text.
+const DISPLAY_PHRASES=[
+  [/\bReact Server Components\b/g,'Server Components'],
+  [/\bshared by React, Vue and plain pages\b/g,'shared by different frameworks and plain pages'],
+  [/\(commonly via webpack or similar\)/g,'(through a bundler that supports it)'],
+  [/\bModule Federation\b/g,'Runtime Module Sharing'],
+  [/\bContext API\b/g,'Component Tree Context'],
+  [/\bRedux uses\b/g,'The single-store model uses'],
+  [/\bChoose Redux\b/g,'Choose a single-store library'],
+  [/\bRedux's ceremony\b/g,"a single-store library's ceremony"],
+  [/\bthan Redux\b/g,'than a single-store library'],
+  [/\bwith Redux and Context\b/g,'with a single-store library and Context'],
+  [/\bRedux\b/g,'a single-store library'],
+  [/\bZustand is a smaller store model\b/g,'A lightweight store is a smaller store model'],
+  [/\blike Zustand\b/g,'with selectors'],
+  [/\bZustand\b/g,'a lightweight store'],
+  [/\bJest is a widely used\b/g,'A batteries-included test runner is a widely used'],
+  [/\bJest suits\b/g,'A batteries-included test runner suits'],
+  [/\bstill common in React codebases\b/g,'still common in component-framework codebases'],
+  [/\bVitest is a Vite-native test runner with a Jest-compatible API\b/g,'A build-tool-native test runner shares its configuration with the build tool and offers a familiar test API'],
+  [/\bbuilds with Vite\b/g,'builds with a modern build tool'],
+  [/\bVitest suits projects built with Vite or\b/g,'A build-tool-native test runner suits projects built with a modern build tool or'],
+  [/\ba fast, Jest-compatible runner\b/g,'a fast runner with a familiar API'],
+  [/\bJest-like API\b/g,'Familiar API'],
+  [/\bthan Jest\b/g,'than older test runners'],
+  [/\bSome Jest plugins\b/g,'Some plugins for older runners'],
+  [/\bJest\b/g,'a batteries-included test runner'],
+  [/\bVitest\b/g,'a build-tool-native test runner'],
+  [/\bVite\b/g,'a modern build tool'],
+  [/\bPlaywright is a cross-browser end-to-end and component-testing tool\b/g,'This cross-browser tool handles end-to-end and component testing'],
+  [/\bPlaywright suits\b/g,'A cross-browser end-to-end tool suits'],
+  [/\bversus Playwright\b/g,'versus a cross-browser end-to-end tool'],
+  [/\bPlaywright\b/g,'a cross-browser end-to-end tool'],
+  [/\(Chromium, Firefox, WebKit\)/g,'(the main browser engines)'],
+  [/\bCypress is\b/g,'An in-browser end-to-end runner is'],
+  [/\bCypress suits\b/g,'An in-browser end-to-end runner suits'],
+  [/\bCypress\b/g,'an in-browser end-to-end runner'],
+  [/\ba jsdom\b/g,'a simulated DOM'],
+  [/\bjsdom\b/g,'a simulated DOM'],
+  [/\bESM\/TypeScript\b/g,'ESM or typed JavaScript'],
+  [/\bTypeScript\b/g,'typed JavaScript'],
+  [/\bLighthouse\b/g,'performance audits'],
+  [/\bReact\b/g,'the component framework']];
+function displayText(t){if(typeof t!=='string')return t;for(const [re,to] of DISPLAY_PHRASES)t=t.replace(re,to);
+  // a replacement that starts a sentence keeps a capital letter
+  return t.replace(/(^|[.!?]\s+)(a|an|lab audit tools)(?=\s)/g,(m,p,w)=>p+w[0].toUpperCase()+w.slice(1))}
 function normConcept(c){const pros=[],cons=[],other=[];
   (c.tradeoffs||[]).forEach(t=>{if(typeof t!='string')return;const m=t.match(/^\s*(pro|con)\s*:\s*(.*)$/i);if(!m)other.push(t);else(m[1].toLowerCase()=='pro'?pros:cons).push(m[2])});
-  return{id:String(c.id),title:displayTitle(c.title||c.id),rawTitle:c.title||c.id,category:c.category||'',aliases:c.aliases||[],summary:c.summary||'',whenToUse:c.whenToUse||'',
-    pros,cons,other,related:(c.related||[]).map(String),links:safeLinks(c.links||c.references),dictionaryPath:c.dictionaryPath||'',
-    canonical:c.canonical||'',angleLabel:c.angleLabel||'',angle:c.angle||''}}
+  return{id:String(c.id),title:displayTitle(c.title||c.id),rawTitle:c.title||c.id,category:c.category||'',aliases:c.aliases||[],summary:displayText(c.summary||''),rawSummary:c.summary||'',whenToUse:displayText(c.whenToUse||''),
+    pros:pros.map(displayText),cons:cons.map(displayText),other:other.map(displayText),related:(c.related||[]).map(String),links:safeLinks(c.links||c.references),dictionaryPath:c.dictionaryPath||'',
+    canonical:c.canonical||'',angleLabel:displayText(c.angleLabel||''),angle:displayText(c.angle||'')}}
 const Concepts={byId:{},source:null,ready:null,
   ingest(d,src){const arr=Array.isArray(d)?d:(d&&d.concepts)||[];arr.forEach(c=>{if(c&&c.id){const n=normConcept(c);this.byId[n.id]=n}});this.source=src;return this},
   load(){const jobs=[];

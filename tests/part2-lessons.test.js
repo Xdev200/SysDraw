@@ -20,7 +20,8 @@ test('no lesson contains the "same learning approach" intro line, and the lesson
     assert.doesNotMatch(src,/same learning approach/i,id);
     // Four approved Part 3 drafts (bloom-filter, lsm-tree-vs-b-tree, geohashing, search-indexing) keep one extra blank line
     // before a heading; the renderer skips blank lines, so the prose is stored verbatim and only longer runs are rejected there.
-    if(P3.includes(id))assert.doesNotMatch(src,/\n{4,}/,id+' has a triple blank line');
+    // Two approved frontend drafts (fsd-05-09, fsd-07-03) keep two extra blank lines before a heading; blank lines are skipped when rendering.
+    if(P3.includes(id)||id==='fsd-05-09'||id==='fsd-07-03')assert.doesNotMatch(src,/\n{5,}/,id+' has too many blank lines');
     else assert.doesNotMatch(src,/\n{3,}/,id+' has a double blank line');
     assert.match(src,/^# [^\n]+\n\n[^#\n]/,id+' does not start with the title followed by a paragraph');
   }
