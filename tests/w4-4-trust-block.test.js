@@ -40,14 +40,16 @@ test('landing shows one Free, Works offline, No ads promise',()=>{
 });
 test('Guru Dakshina uses the configured link and opens safely in a new tab',()=>{
   const initial=render().html;
-  assert.match(initial,/If SysDraw helped you, offer a Guru Dakshina\./);
-  assert.match(initial,/<a class="lguru" id="lGuru"[^>]*>/);
+  assert.doesNotMatch(text(initial),/Guru Dakshina|Preview:/);
+  assert.ok(!initial.includes('id="lGuru"'));
+  assert.ok(initial.includes('<footer class="lfoot"></footer>'));
   const url='https://support.test/offer?ref=a&b=1';
   const {html}=render(url);
   assert.ok(html.includes('href="https://support.test/offer?ref=a&amp;b=1"'));
   const a=html.match(/<a class="lguru"[^>]*>/)[0];
   assert.match(a,/target="_blank"/);
   assert.match(a,/rel="noopener noreferrer"/);
+  assert.match(text(html),/If SysDraw helped you, offer a Guru Dakshina\./);
   assert.match(text(html),/Guru Dakshina/);
   assert.ok(!html.includes('lguru-note'),'configured link has no placeholder note');
   assert.ok(!html.includes('href="#"'));

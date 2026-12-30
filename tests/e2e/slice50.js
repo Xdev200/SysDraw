@@ -9,7 +9,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
    await p.evaluate(()=>document.fonts.ready);
    const r=await p.evaluate(()=>[...document.querySelectorAll('#landing h1,#landing .llead,#landing .lpromise,#landing button,#landing a')].map(e=>{
      const b=e.getBoundingClientRect();return{text:(e.textContent.trim()||e.getAttribute('aria-label')||''),over:b.left<0||b.right>innerWidth+1||e.scrollWidth>e.clientWidth+1}}));
-   t(r.length>=8&&r.every(x=>x.text&&!x.over),'landing '+w+': all '+r.length+' text elements and controls fit the page '+r.filter(x=>x.over).map(x=>x.text).join(', '));
+   t(r.length>=7&&r.every(x=>x.text&&!x.over),'landing '+w+': all '+r.length+' text elements and controls fit the page '+r.filter(x=>x.over).map(x=>x.text).join(', '));
    t(errs.length===0,'landing '+w+': no page errors '+errs.join('|'));await b.close()}
   // ---- app canvas, all 49 types ----
   {const {b,p,errs}=await launch(BASE+'?app=1');await p.setViewport({width:w,height:h});await sleep(500);const A=api(p);

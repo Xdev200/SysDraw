@@ -2,6 +2,7 @@
 // Workspace tests keep using ?app=1 (lib.js launch() adds it unless {landing:true}).
 const {launch,api,sleep,APP,APP_FILE}=require('./lib');
 const {start}=require('./serve');
+const {loadSupport,SUPPORT_URL}=require('./support-config');
 (async()=>{
  const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  const srv=await start(0),base='http://localhost:'+srv.address().port+'/';
@@ -18,10 +19,15 @@ const {start}=require('./serve');
  t(copy.promises.length===1&&copy.promises[0]==='Free · Works offline · No ads','landing shows one Free · Works offline · No ads promise');
  t(await A.ev(()=>!document.querySelector('#landing .ldemo,#landing .lstats,#landing .lhow,#landing .lguides,#landing .lchips')),'removed demo, stats, steps and guide cards are absent');
 
- const guru=await A.ev(()=>{const a=[...document.querySelectorAll('#landing a')].filter(e=>/Guru Dakshina/.test(e.textContent));const e=a[0];if(!e)return null;
-  return{n:a.length,href:e.getAttribute('href'),config:CONFIG.GURU_DAKSHINA_URL,target:e.target,rel:e.rel,footer:!!e.closest('#landing footer'),text:document.querySelector('#landing footer').innerText}});
- t(!!guru&&guru.n===1&&guru.footer&&/If SysDraw helped you, offer a Guru Dakshina\./.test(guru.text),'Guru Dakshina button is in the landing footer with the support line');
- t(!!guru&&guru.href===guru.config&&/^https:\/\//.test(guru.href)&&guru.target==='_blank'&&guru.rel.split(/\s+/).includes('noopener'),'Guru Dakshina uses the configured link and opens a new tab with noopener');
+ t(await A.ev(()=>{const l=document.querySelector('#landing'),f=l.querySelector('footer');return CONFIG.GURU_DAKSHINA_URL===''&&!l.querySelector('#lGuru,.lguru-note')&&!/Guru Dakshina|Preview:/i.test(l.textContent)&&!!f&&getComputedStyle(f).paddingTop==='0px'&&getComputedStyle(f).borderTopStyle==='none'}),'Guru Dakshina, its support line and the preview note are hidden when no link is set');
+ {const L=await launch(base,{landing:true});
+  await loadSupport(L.p);
+  const guru=await L.p.evaluate(()=>{const a=[...document.querySelectorAll('#landing a')].filter(e=>/Guru Dakshina/.test(e.textContent));const e=a[0];if(!e)return null;
+   return{n:a.length,href:e.getAttribute('href'),target:e.target,rel:e.rel,footer:!!e.closest('#landing footer'),text:document.querySelector('#landing footer').innerText,note:!!document.querySelector('.lguru-note')}});
+  t(!!guru&&guru.n===1&&guru.footer&&!guru.note&&/If SysDraw helped you, offer a Guru Dakshina\./.test(guru.text),'configured Guru Dakshina button is in the landing footer with the support line');
+  t(!!guru&&guru.href===SUPPORT_URL&&guru.target==='_blank'&&guru.rel.split(/\s+/).includes('noopener'),'configured Guru Dakshina uses the configured link and opens a new tab with noopener');
+  t(L.errs.length===0,'configured support landing has no console/page errors '+L.errs.join(' | '));
+  await L.b.close();}
  t(await A.ev(()=>!document.querySelector('#landing script')&&![...document.querySelectorAll('#landing *')].some(e=>[...e.attributes].some(a=>/^on/i.test(a.name)))),'landing has no inline scripts or event handlers');
 
  // 3. Start practising opens the workspace and keeps existing saved data

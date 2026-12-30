@@ -7,7 +7,7 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
     const c=el.getBoundingClientRect();return{text:(el.textContent||el.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim(),over:el.scrollWidth>el.clientWidth+1||c.left<0||c.right>innerWidth+1};
   }));
   const tag='landing '+w;
-  t(r.length>=8,tag+': heading, description, controls and footer are shown ('+r.length+')');
+  t(r.length>=7,tag+': heading, description, controls and footer are shown ('+r.length+')');
   t(r.every(x=>x.text.length>0),tag+': every text element has text');
   t(r.every(x=>!x.over),tag+': text stays inside its container '+JSON.stringify(r.filter(x=>x.over)));
   const all=await p.evaluate(()=>document.getElementById('landing').innerText);

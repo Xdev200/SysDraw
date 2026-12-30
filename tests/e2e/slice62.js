@@ -2,12 +2,16 @@
 // study guide dialog (opens with Enter, traps focus, Esc and close button return focus),
 // no horizontal overflow, no CSP violations or console errors.
 const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
+const {loadSupport}=require('./support-config');
 (async()=>{const srv=await start(0);const BASE='http://localhost:'+srv.address().port+'/';const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  for(const [w,h] of [[1440,900],[375,812]]){const tag=w+' ';
   const {b,p,errs}=await launch(BASE,{landing:true});const A=api(p);await p.setViewport({width:w,height:h});
   await p.evaluateOnNewDocument(()=>{window.__csp=[];document.addEventListener('securitypolicyviolation',e=>window.__csp.push(e.violatedDirective+' '+e.blockedURI))});
   await p.reload();await sleep(600);
   t(await A.ev(()=>!!document.querySelector('#landing.on')),tag+'landing page is shown');
+  const hidden=await A.ev(()=>{const l=document.getElementById('landing'),f=l.querySelector('.lfoot');return !!f&&f.childElementCount===0&&!l.querySelector('#lGuru,.lguru-note')&&!/Guru Dakshina|Preview:/i.test(l.textContent)&&getComputedStyle(f).borderTopStyle==='none'});
+  t(hidden,tag+'empty support link hides Guru Dakshina, its line, the footer divider and the preview note');
+  await loadSupport(p);await sleep(300);
   await A.ev(()=>{const l=document.getElementById('landing');l.scrollTop=l.scrollHeight});await sleep(300);
   const f=await A.ev(()=>{const f=document.querySelector('#landing .lfoot');if(!f)return null;const r=f.getBoundingClientRect();
    const a=f.querySelector('#lGuru'),b=a&&a.getBoundingClientRect();

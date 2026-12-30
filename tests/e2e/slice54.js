@@ -83,7 +83,7 @@ const clipped=(el)=>{if(!el)return 'missing';const cs=getComputedStyle(el);const
    const r=await A.ev(()=>document.getElementById('landing').innerText.split('\n').map(x=>x.trim()).filter(Boolean));
    const lh=hits(r);t(r.length>3&&lh.length===0,tag+'landing: 0 C7 names ('+r.length+' strings)'+(lh.length?' -- '+lh.join('; '):''));
    t(r.includes('Free · Works offline · No ads'),tag+'landing shows the Free · Works offline · No ads promise');
-   t(r.some(x=>x.includes('Guru Dakshina')),tag+'landing shows Guru Dakshina');
+   t(!r.some(x=>/Guru Dakshina|Preview:/i.test(x)),tag+'landing hides Guru Dakshina and the preview note when no link is set');
    t(errs.length===0,tag+'landing: no page errors '+errs.join('|'));
    await b.close()}
  }

@@ -1,6 +1,7 @@
 // W2-4: hard-coded colours became tokens, and nothing moved. Served through serve.js (real vercel.json headers and CSP).
 // Day 3 values are the oracle: every colour below is what the app drew before W2-4 (or the snap listed in audit/pass2/w2day4/DESIGN.md section 3).
 const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
+const {loadSupport}=require('./support-config');
 const HEX=/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
 const strip=s=>s.replace(/\/\*[\s\S]*?\*\//g,'');
 (async()=>{const srv=await start(0);const BASE='http://localhost:'+srv.address().port+'/';const {b,errs}=await launch();const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
@@ -65,7 +66,10 @@ const strip=s=>s.replace(/\/\*[\s\S]*?\*\//g,'');
   return{vis:Landing.visible,bg:getComputedStyle(l).backgroundColor,button:getComputedStyle(document.querySelector('#landing .lguide')).backgroundColor,
    icon:svg&&getComputedStyle(svg).stroke}});
  t(lc.vis&&lc.bg=='rgb(244, 236, 216)'&&lc.button=='rgb(255, 253, 247)','landing: page and learning buttons use theme tokens '+JSON.stringify(lc));
- t(lc.icon=='rgb(168, 67, 31)','landing: Guru Dakshina icon uses the accent token ('+lc.icon+')');
+ t(!lc.icon,'landing: no Guru Dakshina icon when no support link is set');
+ {const L=await launch(BASE,{landing:true});await loadSupport(L.p);
+  const icon=await L.p.evaluate(()=>{const svg=document.querySelector('#lGuru svg');return svg&&getComputedStyle(svg).stroke});
+  t(icon=='rgb(168, 67, 31)','landing configured: Guru Dakshina icon uses the accent token ('+icon+')');await L.b.close();}
  const g2=await svgCheck('#landing');
  const hex=await A.ev(()=>[...document.querySelectorAll('#landing svg, #landing svg *')].filter(e=>[...e.attributes].some(a=>/#[0-9a-f]{3,8}\b/i.test(a.value))).length);
  t(g2.bad.length==0&&g2.lit==0&&hex==0,'landing SVG icons have no hardcoded colours '+JSON.stringify(g2.bad));

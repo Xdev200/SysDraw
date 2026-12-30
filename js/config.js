@@ -9,9 +9,8 @@ const CONFIG={
   // page and on the /learn/ topic pages, and the reader always opens Standard. Story data, saved preferences and the
   // /learn/<id>/story/ pages are kept. Set true (and rebuild with scripts/build-pages.js) to bring the Story UI back.
   STORIES_UI:false,
-  // Guru Dakshina support link on the landing page. PLACEHOLDER: replace with the real https link before publishing.
-  // An empty value hides the support button.
-  GURU_DAKSHINA_URL:'https://example.invalid/guru-dakshina',
+  // Guru Dakshina support link on the landing page (https). Empty hides the support button and its line.
+  GURU_DAKSHINA_URL:'',
   // Tiers that are playable right now. Other tiers show as 'Coming soon' on the campaign map,
   // and badges tied to them are hidden.
   LIVE_TIERS:['Beginner','Intermediate','Advanced'],

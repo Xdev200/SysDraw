@@ -12,7 +12,7 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
     const box=e=>{const b=e.getBoundingClientRect();return{l:b.left,r:b.right,t:b.top,b:b.bottom,w:b.width,h:b.height}};
     const controls=[...l.querySelectorAll('button,a')];
     const parts=[...l.querySelectorAll('.lhead,.lcopy>*,.lfoot')];
-    const outside=[...parts,...controls].filter(e=>{const b=box(e);return b.w<=0||b.h<=0||b.l<0||b.r>innerWidth+1}).map(e=>e.className||e.tagName);
+    const outside=[...parts,...controls].filter(e=>{const b=box(e);return b.w<=0||(b.h<=0&&!e.matches('.lfoot:empty'))||b.l<0||b.r>innerWidth+1}).map(e=>e.className||e.tagName);
     const overlaps=[];
     for(let i=1;i<parts.length;i++)if(box(parts[i]).t<box(parts[i-1]).b-1)overlaps.push(i);
     return{outside,overlaps,horizontal:l.scrollWidth>l.clientWidth+1||document.documentElement.scrollWidth>innerWidth+1,
@@ -24,7 +24,7 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
    t(r.overlaps.length===0,tag+': header, copy and footer do not overlap '+r.overlaps.join(', '));
    t(r.bg===(theme==='dark'?'rgb(30, 25, 22)':'rgb(244, 236, 216)'),tag+': background follows the theme ('+r.bg+')');
    t(r.color===(theme==='dark'?'rgb(241, 231, 211)':'rgb(31, 26, 23)'),tag+': text follows the theme ('+r.color+')');
-   t(r.controls.length===5&&r.controls.every(c=>c.w>=44&&c.h>=44),tag+': all five controls are at least 44x44 '+JSON.stringify(r.controls));
+   t(r.controls.length===4&&r.controls.every(c=>c.w>=44&&c.h>=44),tag+': all four controls are at least 44x44 '+JSON.stringify(r.controls));
   }
   t(await p.evaluate(()=>document.getElementById('landing').getAnimations({subtree:true}).length===0),'landing '+w+': no running animations');
   const before=await p.evaluate(()=>document.documentElement.getAttribute('data-theme'));
