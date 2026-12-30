@@ -24,8 +24,7 @@ test('study guide, Check result and landing page gate their Story entry points o
   assert.match(rd('js/app.js'),/function storyLinkHTML\(s\)\{if\(!storiesUI\(\)\)return'';/);
   const l=rd('js/landing.js');
   assert.match(l,/\$\{storiesUI\(\)\?'<button type="button" data-act="stories">Read Hinglish Stories<\/button>':''\}/);
-  assert.match(l,/\$\{storiesUI\(\)\?`<div class="lstat"><b data-stat="stories">/);
-  assert.match(l,/\$\{storiesUI\(\)\?` Plus \$\{stories\} Hinglish stories when you want the why\.`:.?''\}/);
+  assert.equal((l.match(/Hinglish stor/gi)||[]).length,1,'the landing page has only the gated Story entry point');
 });
 
 test('static pages: the generator follows CONFIG.STORIES_UI, and story data and story pages are kept',()=>{

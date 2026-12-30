@@ -41,7 +41,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
    await A.ev(()=>openReader('load-balancer'));await sleep(1500);
    t(has(reqs,/stories\.js/)==1&&await A.ev(()=>Reader.open&&Reader.mode=='standard'),'opening the reader loads the stories, then opens it on Standard (Story UI hidden)');
    }else{
-   t(await A.ev(()=>Stories.count())==200&&await A.ev(()=>/200/.test(document.querySelector('#landing').textContent)),'the landing page still shows the story count (200) from the index');
+   t(await A.ev(()=>Stories.count())==200&&await A.ev(()=>!!document.querySelector('#landing [data-act=stories]')),'the story index still counts 200 stories, and enabling the Story UI restores the landing story button');
    await A.ev(()=>document.querySelector('[data-act=stories]').click());await sleep(1500);
    t(has(reqs,/stories\.js/)==1&&await A.ev(()=>Reader.open&&Reader.mode=='story'),'"Read Hinglish Stories" loads the stories, then opens the reader in story mode');
    }

@@ -78,13 +78,12 @@ const clipped=(el)=>{if(!el)return 'missing';const cs=getComputedStyle(el);const
   }
   t(errs.length===0,tag+'no page errors '+errs.join('|'));
   await b.close()}
-  // ---- landing demo ----
+  // ---- landing copy ----
   {const {b,p,errs}=await launch(BASE,{landing:true});const A=api(p);await p.setViewport({width:w,height:h});await sleep(600);
-   for(const st of ['fix','problem']){
-    const r=await A.ev(st=>{Landing.setState(st);return[...document.querySelectorAll('#lCanvas text, #lCanvas .lchecks *, .lchecks *')].map(e=>e.textContent.trim()).filter(Boolean)},st);await sleep(300);
-    const lh=hits(r);t(r.length>3&&lh.length===0,tag+'landing demo '+st+': 0 C7 names ('+r.length+' strings)'+(lh.length?' -- '+lh.join('; '):''));
-    if(st==='fix')t(r.includes('In-memory Cache'),tag+'landing demo fix shows "In-memory Cache"');
-   }
+   const r=await A.ev(()=>document.getElementById('landing').innerText.split('\n').map(x=>x.trim()).filter(Boolean));
+   const lh=hits(r);t(r.length>3&&lh.length===0,tag+'landing: 0 C7 names ('+r.length+' strings)'+(lh.length?' -- '+lh.join('; '):''));
+   t(r.includes('Free · Works offline · No ads'),tag+'landing shows the Free · Works offline · No ads promise');
+   t(r.some(x=>x.includes('Guru Dakshina')),tag+'landing shows Guru Dakshina');
    t(errs.length===0,tag+'landing: no page errors '+errs.join('|'));
    await b.close()}
  }

@@ -1,22 +1,15 @@
-// Landing demo label fix: no node label on the landing demo or the app canvas may run outside its node box.
+// Landing text fits the page; no node label on the app canvas may run outside its node box.
 // The landing demo drew every label on one line, so "Message Queue / Log" ran past the node's right edge (and past the SVG edge, which clipped it).
 const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
 (async()=>{const srv=await start(0);const BASE='http://localhost:'+srv.address().port+'/';const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  const PAD=4; // px of node space that must stay clear inside the right edge
  for(const [w,h] of [[1440,900],[375,812]]){
-  // ---- landing demo, both states ----
-  {const {b,p,errs}=await launch(BASE,{landing:true});await p.setViewport({width:w,height:h});await p.goto(BASE);await sleep(800);
-   await p.evaluate(()=>document.fonts.ready);await sleep(300);
-   for(const st of ['fix','problem']){
-    await p.evaluate(st=>Landing.setState(st),st);await sleep(300);
-    const r=await p.evaluate(()=>[...document.querySelectorAll('#lCanvas .ln')].map(g=>{const bg=g.querySelector('.ln-bg').getBBox(),tx=g.querySelector('.ln-label');
-      const ps=[...tx.querySelectorAll('tspan')];const els=ps.length?ps:[tx];const bs=els.map(e=>e.getBBox());
-      return {id:g.dataset.node,text:tx.textContent,lines:els.length,right:+Math.max(...bs.map(b=>b.x+b.width)).toFixed(1),left:+Math.min(...bs.map(b=>b.x)).toFixed(1),top:+Math.min(...bs.map(b=>b.y)).toFixed(1),bottom:+Math.max(...bs.map(b=>b.y+b.height)).toFixed(1),nw:bg.width,nh:bg.height}}));
-    const bad=r.filter(x=>x.right>x.nw-PAD||x.left<0||x.top<0||x.bottom>x.nh);
-    t(r.length===11&&bad.length===0,'landing demo '+w+' '+st+': all '+r.length+' node labels stay inside their node ('+bad.length+' overflow) '+bad.map(x=>x.id+':'+x.text).join(', '));
-    const q=r.find(x=>x.id==='queue');
-    t(q&&q.text==='Message Queue / Log','landing demo '+w+' '+st+': the queue node shows its full name "Message Queue / Log" ('+(q&&JSON.stringify(q.text))+')');
-   }
+  // ---- landing text ----
+  {const {b,p,errs}=await launch(BASE,{landing:true});await p.setViewport({width:w,height:h});await p.goto(BASE);await sleep(300);
+   await p.evaluate(()=>document.fonts.ready);
+   const r=await p.evaluate(()=>[...document.querySelectorAll('#landing h1,#landing .llead,#landing .lpromise,#landing button,#landing a')].map(e=>{
+     const b=e.getBoundingClientRect();return{text:(e.textContent.trim()||e.getAttribute('aria-label')||''),over:b.left<0||b.right>innerWidth+1||e.scrollWidth>e.clientWidth+1}}));
+   t(r.length>=8&&r.every(x=>x.text&&!x.over),'landing '+w+': all '+r.length+' text elements and controls fit the page '+r.filter(x=>x.over).map(x=>x.text).join(', '));
    t(errs.length===0,'landing '+w+': no page errors '+errs.join('|'));await b.close()}
   // ---- app canvas, all 49 types ----
   {const {b,p,errs}=await launch(BASE+'?app=1');await p.setViewport({width:w,height:h});await sleep(500);const A=api(p);

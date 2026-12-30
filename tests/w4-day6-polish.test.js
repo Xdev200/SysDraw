@@ -96,12 +96,12 @@ test('ellipsised lines still fit maxWidth and drop trailing punctuation before t
   for(const w of [60,90,120,150,200]){const e=S.ellipsise(mono,'Build a rate limiter for the Kulhad Labs, chai',w);assert.ok(mono(e)<=w,w+' '+e);assert.match(e,/[^\s,;:.\-]\u2026$/)}
 });
 
-// ---- changelog ----
-test('changelog 20 Dec 2026 mentions the streak activity; no internal ids or emoji',()=>{
-  const chg=(LAND.match(/const CHANGELOG=\[[\s\S]*?\n  \];/)||[''])[0];
-  assert.match(chg,/date:'2026-12-20'[^\n]*streak now grows on any day you solve a scenario, run a Check or read a story in Story mode/);
-  assert.doesNotMatch(chg,/W4-\d|\p{Extended_Pictographic}/u);
-  assert.ok(LAND.includes('mailto:xdev200200@gmail.com?subject=SysDraw%20feedback'));
+// ---- landing footer ----
+test('landing no longer shows the changelog; its footer has no internal ids or emoji',()=>{
+  assert.ok(!LAND.includes('data-act="changelog"'));
+  const foot=LAND.slice(LAND.indexOf('function supportHTML()'),LAND.indexOf('function bind()'));
+  assert.ok(foot.includes('<footer class="lfoot">'));
+  assert.doesNotMatch(foot,/W4-\d|\p{Extended_Pictographic}/u);
 });
 
 test('profile stats grid uses 2 columns on narrow phones',()=>{

@@ -1,55 +1,93 @@
-// W4-4: landing trust block (Week 4 Day 4). Built by xdev200, email feedback link, changelog dialog,
-// local-first privacy note, no ebook link, no third-party or real-person names, no UI emoji.
-const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path');
+// Landing page content, promise and Guru Dakshina support link.
+const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path'),vm=require('vm');
 const rd=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const L=rd('js/landing.js'),CSS=rd('css/landing.css'),APP=rd('js/app.js');
-const foot=(L.match(/function trustHTML\(\)\{[\s\S]*?\n  \}/)||[''])[0];
-const chg=(L.match(/const CHANGELOG=\[[\s\S]*?\n  \];/)||[''])[0];
-const C7=/\b(twitter|tweets?|whatsapp|youtube|netflix|instagram|google|uber|bit\.ly|pagerduty|redis|kafka|s3|postgres(ql)?|mysql|elasticsearch|cassandra|dynamodb|facebook|amazon|aws|gumroad|github|taqnik|founder)\b/i;
+const C7=/\b(twitter|tweets?|whatsapp|youtube|netflix|instagram|google|uber|bit\.ly|pagerduty|redis|kafka|s3|postgres(ql)?|mysql|elasticsearch|cassandra|dynamodb|facebook|amazon|aws|gumroad|github|taqnik|founder|paypal|stripe|patreon|ko-fi|buy me a coffee|upi)\b/i;
 const EMOJI=/\p{Extended_Pictographic}|\uFE0F/u;
 
-test('landing footer uses the trust block, old one-line footer is gone',()=>{
-  assert.ok(foot.length>0,'trustHTML exists');
-  assert.ok(L.includes('\${trustHTML()}'));
-  assert.ok(!/<footer class="lfoot">Built for learning/.test(L));
-  assert.ok(foot.includes('<footer class="lfoot">'));
+function render(override){
+  const classes=new Set();
+  const root={innerHTML:'',hidden:true,scrollTop:0,listeners:{},classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)},
+    addEventListener(k,f){this.listeners[k]=f},querySelector(){return null}};
+  const store={'ui.view':'home','design.test':'keep'};
+  const ctx={URL,URLSearchParams,location:{search:'',hash:'',pathname:'/'},
+    document:{getElementById:id=>id==='landing'?root:null,body:{classList:{add(){},remove(){}}}},
+    addEventListener(){},track(){},ui:()=>'',
+    guideGroups:tr=>[{ids:Array.from({length:tr==='backend'?65:150},(_,i)=>tr+i)}],
+    STORE:{get:k=>store[k],set:(k,v)=>{store[k]=v}}};
+  ctx.window=ctx;vm.createContext(ctx);
+  vm.runInContext(rd('js/config.js'),ctx);
+  if(override!==undefined)vm.runInContext('CONFIG.GURU_DAKSHINA_URL='+JSON.stringify(override),ctx);
+  vm.runInContext(L,ctx);
+  const click=target=>root.listeners.click({target:{closest:sel=>target.matches.includes(sel)?target.el:null},preventDefault(){target.prevented=true}});
+  return{html:root.innerHTML,root,ctx,store,click};
+}
+const text=h=>h.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+
+test('landing explains practice and lessons and offers both paths',()=>{
+  const {html}=render();
+  assert.match(html,/<h1>Learn system design by building it\.<\/h1>/);
+  assert.match(text(html),/building architectures on a canvas and getting feedback/);
+  assert.match(text(html),/215 lessons across the backend and frontend tracks/);
+  assert.match(html,/data-act="enter">Start practising<\/button>/);
+  for(const tr of ['backend','frontend'])assert.match(html,new RegExp('data-act="learn" data-track="'+tr+'"'));
+  assert.equal((html.match(/<section\b/g)||[]).length,1,'one landing section');
+  for(const removed of ['lstats','ldemo','lhow','lguides','lchips','lChangelog','Read Hinglish Stories'])assert.ok(!html.includes(removed),removed+' is not on the landing page');
 });
-test('maker attribution is xdev200',()=>{
-  assert.match(foot,/Built by <b>xdev200<\/b>/);
+test('landing shows one Free, Works offline, No ads promise',()=>{
+  const {html}=render();
+  assert.equal((html.match(/Free · Works offline · No ads/g)||[]).length,1);
 });
-test('feedback link is mailto:xdev200200@gmail.com with a SysDraw feedback subject',()=>{
-  assert.ok(L.includes("const FEEDBACK_MAILTO='mailto:xdev200200@gmail.com?subject=SysDraw%20feedback'"));
-  assert.ok(foot.includes('id="lFeedback" href="'+String.fromCharCode(36)+'{FEEDBACK_MAILTO}">Send feedback'));
+test('Guru Dakshina uses the configured link and opens safely in a new tab',()=>{
+  const initial=render().html;
+  assert.match(initial,/If SysDraw helped you, offer a Guru Dakshina\./);
+  assert.match(initial,/<a class="lguru" id="lGuru"[^>]*>/);
+  const url='https://support.test/offer?ref=a&b=1';
+  const {html}=render(url);
+  assert.ok(html.includes('href="https://support.test/offer?ref=a&amp;b=1"'));
+  const a=html.match(/<a class="lguru"[^>]*>/)[0];
+  assert.match(a,/target="_blank"/);
+  assert.match(a,/rel="noopener noreferrer"/);
+  assert.match(text(html),/Guru Dakshina/);
+  assert.ok(!html.includes('lguru-note'),'configured link has no placeholder note');
+  assert.ok(!html.includes('href="#"'));
+});
+test('Guru Dakshina placeholder does not navigate away; missing or unsafe links hide the button',()=>{
+  const r=render('https://example.invalid/guru-dakshina');
+  assert.match(r.html,/Preview: the support link is not set yet\./);
+  const t={matches:['#lGuru'],el:{href:'https://example.invalid/guru-dakshina'},prevented:false};
+  r.click(t);assert.equal(t.prevented,true);
+  const real=render('https://support.test/offer');
+  const t2={matches:['#lGuru'],el:{href:'https://support.test/offer'},prevented:false};
+  real.click(t2);assert.equal(t2.prevented,false);
+  for(const u of ['', '#','javascript:alert(1)','http://support.test/offer']){
+    assert.ok(!render(u).html.includes('id="lGuru"'),'hidden for '+u);
+  }
 });
 test('no ebook link anywhere in the landing or index.html',()=>{
   for(const s of [L,rd('index.html')])assert.ok(!/ebook/i.test(s.replace(/\/\/[^\n]*/g,'')),'ebook mentioned in markup');
-  assert.ok(!/\.pdf/i.test(foot+chg));
+  assert.ok(!/\.pdf/i.test(render().html));
 });
-test('changelog button opens an in-app dialog and entries are dated, newest first, no internal ids',()=>{
-  assert.match(foot,/<button type="button" class="lfoot-link" id="lChangelog" data-act="changelog" aria-haspopup="dialog">Changelog<\/button>/);
-  assert.ok(L.includes("act==='changelog')openChangelog()"));
-  assert.ok(L.includes("modal(changelogHTML(),'chg')"));
-  const dates=[...chg.matchAll(/date:'(\d{4}-\d\d-\d\d)'/g)].map(m=>m[1]);
-  assert.ok(dates.length>=3,'has entries');
-  assert.deepStrictEqual(dates,[...dates].sort().reverse());
-  assert.ok(!/\bW\d-\d/.test(chg),'no internal ids');
-});
-test('privacy note is local-first and matches behaviour (localStorage, no account, analytics off)',()=>{
-  assert.match(foot,/Your progress and saved designs stay in this browser\. No account is needed, and SysDraw does not send them to a server\./);
+test('landing keeps saved designs and progress local with no account and analytics off',()=>{
+  const r=render();
+  assert.deepStrictEqual({...r.store},{'ui.view':'home','design.test':'keep'});
+  r.root.querySelector=()=>null;
+  r.ctx.Landing.hide();r.ctx.Landing.enter();
+  assert.equal(r.store['design.test'],'keep');
+  assert.equal(r.store['ui.view'],'app');
   assert.ok(rd('js/game.js').includes('localStorage'));
   assert.match(rd('js/config.js'),/ANALYTICS:\{handler:null,endpoint:null\}/);
 });
-test('trust block and changelog have no third-party or real-person names and no emoji',()=>{
-  const txt=foot+chg;
+test('landing has no third-party or real-person names and no emoji',()=>{
+  const txt=text(render().html);
   assert.ok(!C7.test(txt),'name found: '+(txt.match(C7)||[])[0]);
   assert.ok(!EMOJI.test(txt));
-  assert.ok(!/teach/i.test(txt));
 });
-test('footer links are 44 px tap targets, styled with tokens, and keyboard focus is visible',()=>{
-  const rule=(CSS.match(/\.lfoot-link,\.lfoot-link:visited\{[^}]*\}/)||[''])[0];
+test('support link is a 44 px tap target, styled with tokens, and keyboard focus is visible',()=>{
+  const rule=(CSS.match(/#landing \.lguru,#landing \.lguru:visited\{[^}]*\}/)||[''])[0];
   assert.match(rule,/min-height:44px/);
-  assert.match(rule,/color:var\(--ink\)/);
-  assert.match(CSS,/\.lfoot-link:focus-visible\{outline:3px solid var\(--ink\)/);
+  assert.match(rule,/color:var\(--txt\)/);
+  assert.match(CSS,/#landing a:focus-visible\{outline:3px solid var\(--accent\)/);
   assert.ok(!/#[0-9a-f]{3,8}\b/i.test(CSS));
 });
 test('modal makes the landing inert while open, so focus stays in the dialog',()=>{

@@ -61,10 +61,14 @@ const strip=s=>s.replace(/\/\*[\s\S]*?\*\//g,'');
  await A.ev(()=>showLearn());await sleep(500);
  const g1=await svgCheck('.gtart');t(g1.n>20&&g1.bad.length==0&&g1.lit==0,'guide tiles: '+g1.n+' SVG attributes use var(), all resolve to the token colour, none left as hex '+JSON.stringify(g1.bad)+JSON.stringify(g1.ex));
  await A.ev(()=>localStorage.clear());await p.goto(BASE);await sleep(1800);
- const lc=await A.ev(()=>({card:getComputedStyle(document.querySelector('.ldemo-card')).backgroundColor,num:getComputedStyle(document.querySelector('.lstep-num')).color,vis:Landing.visible}));
- t(lc.vis&&lc.card=='rgb(255, 255, 255)'&&lc.num=='rgb(255, 255, 255)','landing: demo card is white, step numbers white text '+JSON.stringify(lc));
- const g2=await svgCheck('#landing');t(g2.n>20&&g2.bad.length==0&&g2.lit==0,'landing demo and hero art: '+g2.n+' SVG attributes use var(), all resolve, none left as hex '+JSON.stringify(g2.bad)+JSON.stringify(g2.ex));
- await A.ev(()=>Landing.setState('problem'));await sleep(1200);const g3=await svgCheck('#landing');t(g3.bad.length==0&&g3.lit==0,'landing "problem" state SVG resolves too '+JSON.stringify(g3.bad));
+ const lc=await A.ev(()=>{const l=document.getElementById('landing'),a=document.getElementById('lGuru'),svg=a&&a.querySelector('svg');
+  return{vis:Landing.visible,bg:getComputedStyle(l).backgroundColor,button:getComputedStyle(document.querySelector('#landing .lguide')).backgroundColor,
+   icon:svg&&getComputedStyle(svg).stroke}});
+ t(lc.vis&&lc.bg=='rgb(244, 236, 216)'&&lc.button=='rgb(255, 253, 247)','landing: page and learning buttons use theme tokens '+JSON.stringify(lc));
+ t(lc.icon=='rgb(168, 67, 31)','landing: Guru Dakshina icon uses the accent token ('+lc.icon+')');
+ const g2=await svgCheck('#landing');
+ const hex=await A.ev(()=>[...document.querySelectorAll('#landing svg, #landing svg *')].filter(e=>[...e.attributes].some(a=>/#[0-9a-f]{3,8}\b/i.test(a.value))).length);
+ t(g2.bad.length==0&&g2.lit==0&&hex==0,'landing SVG icons have no hardcoded colours '+JSON.stringify(g2.bad));
  // confetti colours come from the tokens
  await p.goto(BASE+'?app=1');await p.waitForFunction(()=>typeof SysDraw=='object');await sleep(500);
  const conf=await A.ev(()=>{const probe=document.createElement('i');document.body.append(probe);const norm=c=>{probe.style.color=c;return getComputedStyle(probe).color};const got=confettiColors().map(norm);probe.remove();return got});

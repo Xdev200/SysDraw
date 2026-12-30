@@ -1,4 +1,4 @@
-// Landing page: a normal visit to / (or index.html) shows the animated intro.
+// Landing page: a normal visit to / (or index.html) shows the landing page.
 // Workspace tests keep using ?app=1 (lib.js launch() adds it unless {landing:true}).
 const {launch,api,sleep,APP,APP_FILE}=require('./lib');
 const {start}=require('./serve');
@@ -11,29 +11,27 @@ const {start}=require('./serve');
  await sleep(200);
  t(await A.ev(()=>!!document.querySelector('#landing.on')&&document.body.classList.contains('landing-on')),'GET / shows the landing page');
  t(await A.ev(()=>{const l=document.querySelector('#landing'),h=document.querySelector('body>header');return l&&getComputedStyle(l).display!=='none'&&getComputedStyle(h).visibility==='hidden'}),'workspace header is hidden under the landing overlay');
- t(await A.ev(()=>document.querySelectorAll('#lCanvas [data-node]').length>=8),'animated canvas has architecture nodes');
- t(await A.ev(()=>document.querySelectorAll('#lCanvas [data-pkt],#lCanvas .lpkt').length>=6),'request packets are present on the canvas');
- t(await A.ev(()=>document.querySelectorAll('#lCanvas .ledge').length>=8),'edges are drawn on the canvas');
+ t(await A.ev(()=>{const l=document.querySelector('#landing');return l.querySelectorAll('.lmain>section').length===1&&l.querySelectorAll('h1').length===1}),'landing has one main section and one heading');
+ const copy=await A.ev(()=>{const l=document.querySelector('#landing');return{text:l.innerText,lead:l.querySelector('.llead').innerText,promises:[...l.querySelectorAll('.lpromise')].map(e=>e.textContent.trim())}});
+ t(/building architectures on a canvas and getting feedback/.test(copy.lead),'landing explains practising on the canvas and getting feedback');
+ t(/backend and frontend tracks/.test(copy.lead),'landing names the backend and frontend tracks');
+ t(copy.promises.length===1&&copy.promises[0]==='Free · Works offline · No ads','landing shows one Free · Works offline · No ads promise');
+ t(await A.ev(()=>!document.querySelector('#landing .ldemo,#landing .lstats,#landing .lhow,#landing .lguides,#landing .lchips')),'removed demo, stats, steps and guide cards are absent');
 
- const counts=await A.ev(()=>({shown:{s:+document.querySelector('[data-stat="scenarios"]').textContent,c:+document.querySelector('[data-stat="components"]').textContent,k:(e=>e?+e.textContent:0)(document.querySelector('[data-stat="stories"]'))},live:Landing.counts(),stories:Stories.count(),sc:(BACKEND_SCENARIOS||[]).length+(FRONTEND_SCENARIOS||[]).length,comp:Object.keys(BACKEND_C).length+Object.keys(FRONTEND_C).length}));
- t(counts.shown.s===counts.live.scenarios&&counts.shown.s===counts.sc&&counts.shown.s>0,'scenario stat matches live globals ('+counts.shown.s+')');
- t(counts.shown.c===counts.live.components&&counts.shown.c===counts.comp&&counts.shown.c>0,'component stat matches live globals ('+counts.shown.c+')');
-  if(await A.ev(()=>CONFIG.STORIES_UI===false))t(counts.shown.k===0&&await A.ev(()=>!document.querySelector('[data-stat="stories"]')&&document.querySelectorAll('#landing .lstat').length===2&&!/Hinglish stor/i.test(document.querySelector('#landing').innerText)),'story stat is hidden while the Hinglish Story UI is hidden');
-  else t(counts.shown.k===counts.live.stories&&counts.shown.k===counts.stories&&counts.shown.k>0,'story stat matches live globals ('+counts.shown.k+')');
+ const guru=await A.ev(()=>{const a=[...document.querySelectorAll('#landing a')].filter(e=>/Guru Dakshina/.test(e.textContent));const e=a[0];if(!e)return null;
+  return{n:a.length,href:e.getAttribute('href'),config:CONFIG.GURU_DAKSHINA_URL,target:e.target,rel:e.rel,footer:!!e.closest('#landing footer'),text:document.querySelector('#landing footer').innerText}});
+ t(!!guru&&guru.n===1&&guru.footer&&/If SysDraw helped you, offer a Guru Dakshina\./.test(guru.text),'Guru Dakshina button is in the landing footer with the support line');
+ t(!!guru&&guru.href===guru.config&&/^https:\/\//.test(guru.href)&&guru.target==='_blank'&&guru.rel.split(/\s+/).includes('noopener'),'Guru Dakshina uses the configured link and opens a new tab with noopener');
+ t(await A.ev(()=>!document.querySelector('#landing script')&&![...document.querySelectorAll('#landing *')].some(e=>[...e.attributes].some(a=>/^on/i.test(a.name)))),'landing has no inline scripts or event handlers');
 
- // 2. Before / after toggle
- await p.click('.ldemo-toggle [data-state="problem"]');await sleep(200);
- t(await A.ev(()=>document.getElementById('landing').dataset.demo==='problem'&&Landing.state==='problem'),'Problem: Bottleneck toggle sets the demo state');
- t(await A.ev(()=>/one crash takes the site down/i.test(document.getElementById('lChecks').innerText)&&document.querySelectorAll('#lChecks .lcheck.off').length>=3),'problem state shows failed checks (single point of failure / latency)');
- await p.click('.ldemo-toggle [data-state="fix"]');await sleep(200);
- t(await A.ev(()=>document.getElementById('landing').dataset.demo==='fix'&&/No single point of failure/i.test(document.getElementById('lChecks').innerText)&&document.querySelectorAll('#lChecks .lcheck.on').length===4),'Wired Fix: Scaled turns the checks green');
-
- // 3. Quick-start chip launches that scenario on the canvas
- const chipTitle=await A.ev(()=>{const b=document.querySelector('.lchip[data-id="b5"]');return b?b.innerText:''});
- await p.click('.lchip[data-id="b5"]');await sleep(400);
- t(await A.ev(()=>!document.querySelector('#landing.on')&&!document.body.classList.contains('landing-on')),'problem chip dismisses the landing page');
- t(await A.ev(()=>cur&&cur.id==='b5'&&/URL Shortener/i.test(document.getElementById('scTitle').innerText)),'chip opens Classic: URL Shortener on the canvas ('+chipTitle.replace(/\s+/g,' ').trim()+')');
+ // 3. Start practising opens the workspace and keeps existing saved data
+ await A.ev(()=>STORE.set('landing-test-sentinel','keep'));
+ t(await A.ev(()=>document.querySelector('.lcta-pri').textContent.trim()==='Start practising'),'primary button reads Start practising');
+ await p.click('.lcta-pri[data-act="enter"]');await sleep(400);
+ t(await A.ev(()=>!document.querySelector('#landing.on')&&!document.body.classList.contains('landing-on')),'Start practising dismisses the landing page');
  t(await A.ev(()=>!!document.querySelector('#pal .pi')&&getComputedStyle(document.querySelector('body>header')).visibility!=='hidden'),'workspace header and palette are visible');
+ t(await A.ev(()=>STORE.get('landing-test-sentinel')==='keep'),'entering the workspace keeps existing stored data');
+ await A.ev(()=>localStorage.removeItem(STORE.ns+'landing-test-sentinel'));
 
  // 4. Brand / logo returns to the landing page
  await p.click('#brand');await sleep(300);
@@ -54,14 +52,15 @@ const {start}=require('./serve');
   t(await A.ev(()=>!document.querySelector('#reader.on')&&!!document.querySelector('#landing.on')),'closing the reader returns to the landing page');
   }
 
- // 6b. Study guide cards use live guideGroups counts and open the matching track
+ // 6b. Lesson count uses live guideGroups counts; learning buttons open the matching track
  const gc=await A.ev(()=>{
-  const live=tr=>{const g=guideGroups(tr);return{groups:g.length,topics:g.reduce((n,x)=>n+x.ids.length,0)}};
-  const shown=tr=>({groups:+document.querySelector('[data-guide-groups="'+tr+'"]').textContent,topics:+document.querySelector('[data-guide-topics="'+tr+'"]').textContent});
-  return{be:shown('backend'),fe:shown('frontend'),liveBe:live('backend'),liveFe:live('frontend'),via:Landing.guideCounts};
+  const live=tr=>guideGroups(tr).reduce((n,x)=>n+x.ids.length,0);
+  return{shown:+document.querySelector('[data-lessons]').textContent,be:live('backend'),fe:live('frontend'),
+   apiBe:Landing.guideCounts('backend').topics,apiFe:Landing.guideCounts('frontend').topics};
  });
- t(gc.be.groups===gc.liveBe.groups&&gc.be.topics===gc.liveBe.topics&&gc.be.groups>0&&gc.be.topics>0,'backend guide card counts match guideGroups ('+gc.be.groups+' parts · '+gc.be.topics+' concepts)');
- t(gc.fe.groups===gc.liveFe.groups&&gc.fe.topics===gc.liveFe.topics&&gc.fe.groups>0&&gc.fe.topics>0,'frontend guide card counts match guideGroups ('+gc.fe.groups+' modules · '+gc.fe.topics+' topics)');
+ t(gc.be===gc.apiBe&&gc.be===65,'backend guide has 65 lessons ('+gc.be+')');
+ t(gc.fe===gc.apiFe&&gc.fe===150,'frontend guide has 150 lessons ('+gc.fe+')');
+ t(gc.shown===gc.be+gc.fe&&gc.shown===215,'landing lesson count matches both tracks ('+gc.shown+')');
 
  await A.ev(()=>document.querySelector('.lguide[data-track="backend"]').scrollIntoView({block:'center'}));
  await p.click('.lguide[data-track="backend"]');await sleep(400);

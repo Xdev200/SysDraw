@@ -74,12 +74,12 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
   const lw=await A.ev(async()=>{const cd=await SysDrawShare.renderShareCard({title:'Kulhad '+('Supercalifragilisticexpialidocious').repeat(5)+' feed',stars:1});return cd.title.lines});
   t(lw.length>0&&lw[lw.length-1].endsWith('\u2026'),tag+'very long unbroken word still truncates with an ellipsis ('+JSON.stringify(lw)+')');
 
-  // ---- changelog mentions the streak ----
+  // ---- simplified landing page ----
   const {b:lb,p:lp,errs:lerrs}=await launch(BASE,{landing:true});await lp.setViewport({width:w,height:h});
-  const chg=await lp.evaluate(async()=>{const btn=document.getElementById('lChangelog');if(!btn)return 'nobtn';btn.click();await new Promise(r=>setTimeout(r,300));const m=document.getElementById('modal');return m?m.textContent:null});
+  const clean=!await lp.evaluate(()=>!!document.querySelector('#landing #lChangelog,#landing [data-act=changelog]'));
   const lov=await lp.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
   t(!lov,tag+'changelog landing no horizontal overflow');t(lerrs.length==0,tag+'landing zero console/page errors '+lerrs.join('|'));await lb.close();
-  t(!!chg&&/streak now grows on any day you solve a scenario, run a Check or read a story in Story mode/.test(chg),tag+'changelog lists the streak activity change');
+  t(clean,tag+'changelog is not shown on the landing page');
   t(!await ov(),tag+'landing no horizontal overflow');
   t(errs.length==0,tag+'zero console/page errors '+errs.join('|'));
   await b.close()}

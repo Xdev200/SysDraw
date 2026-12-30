@@ -39,10 +39,10 @@ test('all 49 components: no C7 name in label, description, when-to-use or caveat
   const hits=[];for(const [t,c] of [...Object.entries(ctx.BC),...Object.entries(ctx.FC)])for(let i=1;i<c.length;i++){const h=hit(c[i]);if(h)hits.push(t+'['+i+']: '+h)}
   assert.deepStrictEqual(hits,[]);
 });
-test('landing demo node labels: no C7 name',()=>{
-  const src=rd('js/landing.js');const labels=[...src.matchAll(/label:'([^']*)'/g)].map(m=>m[1]);
-  assert.ok(labels.length>=10,'found '+labels.length+' labels');
-  assert.deepStrictEqual(labels.filter(l=>hit(l)),[]);
+test('landing page copy: no C7 name',()=>{
+  const src=rd('js/landing.js');
+  assert.ok(src.includes('Learn system design by building it.'));
+  assert.equal(hit(src),null);
 });
 test('approved Day 3 titles and labels',()=>{
   const t=Object.fromEntries(ctx.F.map(s=>[s.id,s.title]));

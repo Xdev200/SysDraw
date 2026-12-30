@@ -17,14 +17,13 @@ const clipFn=el=>{if(!el)return 'missing';const cs=getComputedStyle(el),r=el.get
  for(const [w,h] of [[1440,900],[375,812]]){
   const tag=w+' ';
   const clip=async(p,sel)=>p.evaluate((sel,fn)=>{const c=eval(fn);return c(document.querySelector(sel))},sel,clipFn.toString());
-  // ---- landing demo ----
+  // ---- landing copy ----
   {const {b,p,errs}=await launch(BASE,{landing:true});await p.setViewport({width:w,height:h});await p.goto(BASE);await sleep(900);
-   for(const [st,want,gone] of [['problem','One server: one crash takes the site down','SPOF on one server'],['fix','No single point of failure','No SPOF']]){
-    await p.evaluate(st=>Landing.setState(st),st);await sleep(700);
-    const r=await p.evaluate(fn=>{const c=eval(fn);return [...document.querySelectorAll('#lChecks .lcheck')].map(li=>({text:(li.querySelector('span')||li).textContent.replace(/\s+/g,' ').trim(),clip:c(li.querySelector('span')||li)}))},clipFn.toString());
-    t(r.some(x=>x.text===want),tag+'landing '+st+': check reads "'+want+'" ('+r.map(x=>x.text).join(' | ')+')');
-    t(!r.some(x=>x.text.includes(gone)||/\bSPOF/.test(x.text)),tag+'landing '+st+': no check says "'+gone+'" or "SPOF"');
-    t(r.every(x=>x.clip==='ok'),tag+'landing '+st+': check text not clipped '+JSON.stringify(r.filter(x=>x.clip!=='ok')));
+   for(const [sel,want] of [['#landing h1','Learn system design by building it.'],['#landing .llead','Practise system design by building architectures on a canvas and getting feedback. Or read 215 lessons across the backend and frontend tracks.'],['#landing .lpromise','Free · Works offline · No ads']]){
+    const r=await p.evaluate((sel,fn)=>{const c=eval(fn),el=document.querySelector(sel);return{text:el?el.textContent.replace(/\s+/g,' ').trim():'',clip:c(el)}},sel,clipFn.toString());
+    t(r.text===want,tag+'landing '+sel+': reads "'+want+'" ('+r.text+')');
+    t(!/\bSPOF/.test(r.text),tag+'landing '+sel+': plain wording, no "SPOF"');
+    t(r.clip==='ok',tag+'landing '+sel+': text not clipped ('+r.clip+')');
    }
    t(errs.length===0,tag+'landing: no page errors '+errs.join('|'));await b.close()}
   // ---- workspace ----

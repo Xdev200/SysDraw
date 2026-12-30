@@ -31,7 +31,7 @@ const SCAN=()=>{
  return out};
 const SCREENS={
  'landing':async(p,B)=>{await p.goto(B);await sleep(1300)},
- 'landing, problem state':async(p,B)=>{await p.goto(B);await sleep(1300);await p.evaluate(()=>Landing.setState('problem'));await sleep(1500)},
+ 'landing, dark theme':async(p,B)=>{await p.goto(B);await p.evaluate(()=>{document.documentElement.setAttribute('data-theme','dark');document.getElementById('landing').scrollTop=document.getElementById('landing').scrollHeight});await sleep(300)},
  'app, first load (tour)':async(p,B)=>{await p.goto(B+'?app=1');await sleep(900)},
  'mid-build, node selected':async(p,B)=>{await p.goto(B+'?app=1');await sleep(700);await p.evaluate(()=>{Onboarding.active&&Onboarding.finish(true);SysDraw.openScenario('b1');build([['client',40,180],['server',300,180]],[[1,2]]);sel={n:SysDraw.graph.nodes[1]};draw()})},
  'check failed':async(p,B)=>{await p.goto(B+'?app=1');await sleep(700);await p.evaluate(()=>{Onboarding.active&&Onboarding.finish(true);SysDraw.openScenario('b1');build([['client',40,180],['server',300,180]],[[1,2]]);doCheck()})},
