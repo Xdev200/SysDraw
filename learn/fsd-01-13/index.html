@@ -25,15 +25,70 @@
 <article>
 <p class="kicker">Frontend · Rendering Architecture</p>
 <h1>Reconciliation</h1>
-<p class="summary">Reconciliation is the algorithm that decides which nodes to add, update, or remove when the UI description changes. Keys tell the algorithm which items are the same across renders.</p>
-<section><h2 id="sec-when-to-use-it">When to use it</h2><p>Reconciliation matters whenever you render lists or conditionally swap components; give list items stable keys.</p></section>
-<section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>Stable keys make list updates correct and cheap</li><li>The framework works out the minimal DOM changes for you</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>A positional diff misidentifies reordered items, resetting state or flickering</li><li>Index keys on sortable lists bring the same bugs back</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li><a class=lstopic href="/learn/fsd-01-12/" data-topic="fsd-01-12">Virtual DOM</a> — A JavaScript representation of the UI that is compared between renders.</li><li><a class=lstopic href="/learn/fsd-01-11/" data-topic="fsd-01-11">Reflow and Repaint</a> — Browser work caused by DOM changes.</li><li><a class=lstopic href="/learn/fsd-07-07/" data-topic="fsd-07-07">Event Delegation</a> — Handling events from many elements with one listener.</li></ul>
+<h2 class=lsh id="sec-1-what-is-reconciliation">1. What is reconciliation?</h2>
+<p>Simple definition: Reconciliation is the process that decides which nodes to add, update or remove when the UI description changes. It compares the previous render with the next render and matches elements so the DOM can be updated correctly and efficiently.</p>
+<p>Keys tell the algorithm which items in a list are the same across renders.</p>
+<p><b>Mental model: Matching exam answer sheets by roll number</b><br>Imagine a teacher collecting answer sheets from a class.<br>On Monday, the sheets are stacked in seating order. On Tuesday, some students changed seats, one student is absent, and a new student joined.<br>If the teacher matches sheets by their position in the stack, the third sheet on Monday is compared with the third sheet on Tuesday, even though it belongs to a different student. Marks and notes get attached to the wrong person.<br>If each sheet carries the student&#39;s roll number, the teacher matches sheets by roll number. A student who moved seats is still recognized, the absent student&#39;s sheet is set aside, and the new student&#39;s sheet is added.<br>Matching by roll number keeps each student&#39;s work with the right student.</p>
+<p>Frontend equivalent:</p>
+<ul class=lsl><li>Monday&#39;s stack = The previous render of a list.</li><li>Tuesday&#39;s stack = The next render of the list.</li><li>Matching by position = Comparing list items by index.</li><li>Roll number on each sheet = A stable key on each list item.</li><li>Marks attached to the wrong person = State or DOM reused for the wrong item.</li><li>New student&#39;s sheet = An item added to the list.</li></ul>
+<h2 class=lsh id="sec-2-why-does-reconciliation-matter">2. Why does reconciliation matter?</h2>
+<p>UI changes often:</p>
+<ul class=lsl><li>A list is filtered or sorted.</li><li>An item is added or removed.</li><li>A component is shown or hidden.</li><li>A value changes.</li></ul>
+<p>The framework must decide what changed. If it matches the wrong elements, it may reuse DOM nodes or component state incorrectly. Users can see lost input, wrong selections, flicker, or extra DOM work.</p>
+<h2 class=lsh id="sec-3-how-reconciliation-works">3. How reconciliation works</h2>
+<p>Frameworks use practical rules, because comparing every node with every other node would be too slow.</p>
+<p>Common rules:</p>
+<ol class=lsl><li>Elements of different types are treated as different. If a heading is replaced by a paragraph, the old node is removed and a new one is created.</li><li>Elements of the same type are updated. Attributes and text are changed as needed.</li><li>Children are compared as lists.</li><li>Keys identify children across renders.</li></ol>
+<p>These rules make reconciliation fast enough for interactive UI, but they depend on good keys and stable structure.</p>
+<h2 class=lsh id="sec-4-keys-in-lists">4. Keys in lists</h2>
+<p>A key is a stable identifier for a list item.<br>Good keys:</p>
+<ul class=lsl><li>Come from the data, such as a lead ID.</li><li>Stay the same for the same item across renders.</li><li>Are unique among siblings.</li></ul>
+<p>Poor keys:</p>
+<ul class=lsl><li>The array index, when the list can be reordered, filtered or have items inserted.</li><li>Random values created on each render, which make every item look new.</li></ul>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Key choice</th><th scope=col>Result when the list changes</th></tr></thead><tbody><tr><td>Stable ID</td><td>Items keep their DOM and state</td></tr><tr><td>Index</td><td>Reordered items can be matched wrongly</td></tr><tr><td>Random value each render</td><td>Items are recreated, losing state and focus</td></tr></tbody></table></div>
+<p>Index keys can be acceptable for lists that never change order and never have items inserted or removed in the middle. For sortable or editable lists, use stable IDs.</p>
+<h2 class=lsh id="sec-5-component-identity-and-state">5. Component identity and state</h2>
+<p>Reconciliation also decides whether a component keeps its state.</p>
+<ul class=lsl><li>If the same component type stays in the same position, its state is kept.</li><li>If the type changes, the old component is removed and its state is lost.</li><li>A key can reset a component on purpose, for example to clear a form when the selected record changes.</li></ul>
+<p>So keys are not only for lists. They also control identity.</p>
+<p>For example, a lead editor form can keep its typed values while the same lead stays selected. When the key changes to another lead, the form starts fresh instead of showing the previous lead&#39;s text.</p>
+<h2 class=lsh id="sec-6-reconciliation-and-dom-updates">6. Reconciliation and DOM updates</h2>
+<p>After reconciliation decides the changes:</p>
+<ul class=lsl><li>New nodes are added.</li><li>Removed nodes are deleted.</li><li>Changed text and attributes are updated.</li><li>Unchanged nodes are left alone.</li></ul>
+<p>Fewer and more accurate DOM updates mean less later work in style, layout and paint.</p>
+<h2 class=lsh id="sec-7-real-world-use-case-kulhad-labs-leads-list">7. Real-world use case: Kulhad Labs leads list</h2>
+<p>The Kulhad Labs CRM leads list can be sorted, filtered and edited inline. Riya notices that after sorting, a note typed in one row appears in another row, and some checkboxes move to the wrong leads.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Rows use the array index as the key</td><td>Use each lead&#39;s stable ID as the key</td></tr><tr><td>Typed notes move to other rows after sorting</td><td>Match rows by stable keys so state stays with the lead</td></tr><tr><td>Checkboxes appear on the wrong leads</td><td>Keep row identity stable across renders</td></tr><tr><td>A random key is generated on each render</td><td>Use a fixed ID from the data</td></tr><tr><td>Switching to another lead keeps the old form text</td><td>Give the form a key based on the lead ID to reset it</td></tr><tr><td>Replacing a component type loses state unexpectedly</td><td>Keep the same component type when state should be kept</td></tr><tr><td>Large list updates are slow</td><td>Reduce unnecessary re-renders and keep list items small</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-8-pros-and-cons">8. Pros and cons</h2>
+<p><b>Pros</b></p>
+<ul class=lsl><li>The framework works out DOM changes for you.</li><li>Stable keys make list updates correct and efficient.</li><li>Unchanged nodes can be left alone.</li></ul>
+<p><b>Cons</b></p>
+<ul class=lsl><li>Poor keys cause wrong matches, lost state or flicker.</li><li>Index keys on sortable lists bring those bugs back.</li><li>Reconciliation work grows with the size of the updated tree.</li></ul>
+<h2 class=lsh id="sec-9-trade-offs">9. Trade-offs</h2>
+<p>Reconciliation trades some computation for automatic, declarative updates.<br>The main developer responsibility is identity: give list items stable keys, and use keys deliberately when a component should reset.</p>
+<h2 class=lsh id="sec-10-practical-exercises">10. Practical exercises</h2>
+<p>Exercise 1: A sortable list uses index keys. After sorting, an input in one row shows text from another row. Why?</p>
+<p>Exercise 2: What makes a good key?</p>
+<p>Exercise 3: Why are random keys generated on each render a bad idea?</p>
+<p>Exercise 4: How can a key be used to reset a form?</p>
+<p><b>Reconciliation assessment</b></p>
+<ul class=lsl><li>Q1. What does reconciliation decide? Options: Which nodes to add, update or remove / Which server to call / Which font to load / Which cookie to set. Correct answer: Which nodes to add, update or remove.</li><li>Q2. What do keys tell the algorithm? Options: Which items are the same across renders / Which colour to use / Which route to open / Which API to call. Correct answer: Which items are the same across renders.</li><li>Q3. Which key is risky for a sortable list? Options: Array index / Stable ID from the data / Unique record ID / Fixed slug. Correct answer: Array index.</li><li>Q4. What happens when an element type changes in the same position? Options: The old node is removed and a new one is created / Nothing changes / Only the colour changes / The page reloads. Correct answer: The old node is removed and a new one is created.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>Index keys match rows by position, so after sorting the framework reuses row state for a different item.</li><li>A key from the data that stays the same for the same item and is unique among siblings.</li><li>Every item looks new on each render, so items are recreated and lose state and focus.</li><li>Give the form a key based on the selected record, so changing the record creates a fresh form.</li></ol>
+<h2 class=lsh id="sec-11-final-revision">11. Final revision</h2>
+<p>Reconciliation in one minute</p>
+<ul class=lsl><li>What: Deciding which nodes to add, update or remove between renders.</li><li>Rules: Different types replace nodes, same types update, children are matched with keys.</li><li>Keys: Stable IDs from the data.</li><li>Avoid: Index keys on changing lists, and random keys.</li><li>Identity: Keys also decide when component state is kept or reset.</li><li>Result: Correct updates and fewer unnecessary DOM changes.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Roll number = Stable key.</li><li>Matching by position = Index keys.</li><li>Marks on the wrong sheet = State reused for the wrong item.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/fsd-01-14/" data-topic="fsd-01-14">Lazy Rendering</a>, explains how to delay rendering UI until it is needed.</p></div>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/fsd-07-10/">Virtual DOM</a></li><li><a href="/learn/fsd-04-06/">Derived State</a></li><li><a href="/learn/fsd-01-11/">Reflow and Repaint</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/fsd-01-12/">← Virtual DOM</a><a rel="next" href="/learn/fsd-01-14/">Lazy Rendering →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-reconciliation" data-toc="sec-1-what-is-reconciliation">1. What is reconciliation?</a></li><li><a href="#sec-2-why-does-reconciliation-matter" data-toc="sec-2-why-does-reconciliation-matter">2. Why does reconciliation matter?</a></li><li><a href="#sec-3-how-reconciliation-works" data-toc="sec-3-how-reconciliation-works">3. How reconciliation works</a></li><li><a href="#sec-4-keys-in-lists" data-toc="sec-4-keys-in-lists">4. Keys in lists</a></li><li><a href="#sec-5-component-identity-and-state" data-toc="sec-5-component-identity-and-state">5. Component identity and state</a></li><li><a href="#sec-6-reconciliation-and-dom-updates" data-toc="sec-6-reconciliation-and-dom-updates">6. Reconciliation and DOM updates</a></li><li><a href="#sec-7-real-world-use-case-kulhad-labs-leads-list" data-toc="sec-7-real-world-use-case-kulhad-labs-leads-list">7. Real-world use case: Kulhad Labs leads list</a></li><li><a href="#sec-8-pros-and-cons" data-toc="sec-8-pros-and-cons">8. Pros and cons</a></li><li><a href="#sec-9-trade-offs" data-toc="sec-9-trade-offs">9. Trade-offs</a></li><li><a href="#sec-10-practical-exercises" data-toc="sec-10-practical-exercises">10. Practical exercises</a></li><li><a href="#sec-11-final-revision" data-toc="sec-11-final-revision">11. Final revision</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

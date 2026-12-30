@@ -11,8 +11,9 @@ const {launch,api,sleep}=require('./lib');const fs=require('fs');const {spawn}=r
  // build b1 with mouse, inspect server node
  await A.clear();
  await A.dragPalette('client',450,250);await A.dragPalette('server',750,250);await A.dragPalette('sql',1050,250);const [c,s,d]=(await A.graph()).nodes.map(n=>n.id);
- await A.clickNode(s);const card=await A.ev(()=>({title:document.querySelector('#sideBody .ctitle2')?.innerText,pros:document.querySelectorAll('#sideBody ul.pc.pro li').length,cons:document.querySelectorAll('#sideBody ul.pc.con li').length,rel:document.querySelectorAll('#sideBody button.rel').length}));
- t(card.title&&card.pros>0&&card.cons>0,'clicking Web/App Server shows concept card with split Pros/Cons '+JSON.stringify(card));
+ await A.clickNode(s);const card=await A.ev(()=>({title:document.querySelector('#sideBody .ctitle2')?.innerText,pros:document.querySelectorAll('#sideBody ul.pc.pro li').length,cons:document.querySelectorAll('#sideBody ul.pc.con li').length,rel:document.querySelectorAll('#sideBody button.rel').length,lesson:document.querySelectorAll('#sideBody .lesson h2').length}));
+ // The approved Part 4 lesson for Stateless vs Stateful replaces the summary and the Pros/Cons lists on the card.
+ t(card.title&&((card.pros>0&&card.cons>0)||card.lesson>=10),'clicking Web/App Server shows concept card with split Pros/Cons, or its lesson '+JSON.stringify(card));
  await p.click('#sideBody button.rel');await sleep(80);const t2=await A.ev(()=>document.querySelector('#sideBody .ctitle2').innerText);t(t2!=card.title,'related chip navigates to '+t2);
  await p.click('#sideBody p button');await sleep(80);t(await A.ev(()=>document.querySelector('#sideBody .ctitle2').innerText)==card.title,'back button returns to component concept');
  await A.ev(()=>{window.__saved=COMPONENT_CONCEPTS.search;delete COMPONENT_CONCEPTS.search});const items=await p.$$('.pi');await items[await A.ev(()=>Object.keys(C).indexOf('search'))].click();await sleep(80);

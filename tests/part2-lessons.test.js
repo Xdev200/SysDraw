@@ -11,7 +11,8 @@ const P2=['client-server-model','http-https','dns','load-balancer','reverse-prox
 test('all 14 Part 2 Networking topics have a lesson, as do the 8 Part 1 topics',()=>{
   const L=lessons();
   for(const id of P1.concat(P2)){assert.strictEqual(typeof L[id],'string',id+' has no lesson');assert.ok(L[id].length>1000,id+' lesson too short')}
-  assert.deepStrictEqual(Object.keys(L).sort(),P1.concat(P2,P3).sort());
+  // Later parts add their own lessons (checked in their own test files), so only require these keys to be present.
+  for(const id of P1.concat(P2,P3))assert.ok(Object.prototype.hasOwnProperty.call(L,id),id+' missing from SYSDRAW_LESSONS');
 });
 test('no lesson contains the "same learning approach" intro line, and the lesson starts cleanly after the title',()=>{
   const L=lessons();

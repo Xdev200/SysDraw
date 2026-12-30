@@ -25,15 +25,72 @@
 <article>
 <p class="kicker">Frontend · Rendering Architecture</p>
 <h1>Critical Rendering Path</h1>
-<p class="summary">The critical rendering path is the sequence of work from first byte to first pixels: download, parse, CSS, render-blocking scripts, layout, and paint. Anything on that path delays first render.</p>
-<section><h2 id="sec-when-to-use-it">When to use it</h2><p>Optimize the critical rendering path when first paint or LCP is slow: find what blocks the first frame and remove, defer or inline it.</p></section>
-<section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>Removing render-blocking resources gets pixels on screen sooner</li><li>Inlining critical CSS avoids an extra round trip</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>Inlined CSS is not cached separately and bloats every HTML response</li><li>Over-aggressive deferral can cause unstyled flashes or layout shift</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li><a class=lstopic href="/learn/fsd-01-09/" data-topic="fsd-01-09">Edge Rendering</a> — Produces HTML close to the user.</li><li><a class=lstopic href="/learn/fsd-07-02/" data-topic="fsd-07-02">DOM &amp; CSSOM</a> — The browser builds trees from HTML and CSS.</li><li><a class=lstopic href="/learn/fsd-07-05/" data-topic="fsd-07-05">Browser Rendering Pipeline</a> — How the browser turns those trees into pixels.</li></ul>
+<h2 class=lsh id="sec-1-what-is-the-critical-rendering-path">1. What is the Critical Rendering Path?</h2>
+<p>Simple definition: The critical rendering path is the sequence of steps the browser must complete from receiving the first byte of a page to painting the first pixels. It includes downloading HTML, parsing it, loading CSS, handling render-blocking scripts, calculating layout and painting.</p>
+<p>Anything that blocks this path delays the first render.</p>
+<p><b>Mental model: Opening a theatre play on the first night</b><br>Imagine a theatre preparing for the first night of a play.<br>Before the curtain can rise, a fixed sequence must happen: the stage crew sets the scenery, the lights are checked, the actors put on costumes, and the stage manager gives the cue.<br>Some tasks can happen at the same time, such as checking lights while actors dress.<br>Other tasks must wait. The curtain cannot rise while the scenery is still being carried in.<br>If someone decides to polish every prop in the storeroom before setting the scenery, the audience waits longer for the first scene.<br>The play itself may be excellent, but the audience judges the start by how soon the curtain rises.</p>
+<p>Frontend equivalent:</p>
+<ul class=lsl><li>Curtain rising = The first pixels painted on the screen.</li><li>Setting the scenery = Parsing HTML and building the DOM.</li><li>Checking the lights = Loading and parsing CSS to build the CSSOM.</li><li>Actors waiting for costumes = Scripts that block rendering until they run.</li><li>Tasks that can happen together = Resources downloaded in parallel.</li><li>Polishing every prop first = Loading resources that are not needed for the first view.</li></ul>
+<h2 class=lsh id="sec-2-why-does-the-critical-rendering-path-matter">2. Why does the critical rendering path matter?</h2>
+<p>Users notice how soon a page shows something useful.<br>If the first render is slow:</p>
+<ul class=lsl><li>Users stare at a blank screen.</li><li>Some users leave before seeing content.</li><li>Metrics such as <a class=lstopic href="/learn/fsd-02-02/" data-topic="fsd-02-02">Largest Contentful Paint (LCP)</a> get worse.</li></ul>
+<p>Optimizing the critical rendering path means finding what blocks the first frame and removing, deferring or shrinking it.</p>
+<h2 class=lsh id="sec-3-steps-of-the-critical-rendering-path">3. Steps of the critical rendering path</h2>
+<ol class=lsl><li>The browser receives the HTML and starts parsing it.</li><li>As it parses, it builds the DOM.</li><li>When it finds CSS, it downloads and parses it to build the CSSOM.</li><li>When it finds a script without defer or async, it pauses parsing, downloads and runs the script.</li><li>The browser combines the DOM and CSSOM into a render tree of visible elements.</li><li>Layout calculates the size and position of each element.</li><li>Paint draws pixels for text, colours, borders and images.</li><li>Composite combines painted layers onto the screen.</li></ol>
+<p>The browser may paint more than once as more content arrives.</p>
+<h2 class=lsh id="sec-4-render-blocking-resources">4. Render-blocking resources</h2>
+<p><b>CSS</b> — CSS blocks rendering, because the browser needs styles before it can paint correctly. A large CSS file delays the first paint.</p>
+<p><b>JavaScript</b> — A script in the head without defer or async blocks HTML parsing while it downloads and runs. If the script also waits for CSS, the delay grows.</p>
+<p>Ways to reduce blocking:</p>
+<ul class=lsl><li>Keep CSS small and remove unused styles.</li><li>Inline the CSS needed for the first view, called critical CSS.</li><li>Add defer to scripts so they download in parallel and run after parsing.</li><li>Use async for independent scripts that can run as soon as they are ready.</li><li>Load fonts and images in ways that do not block the first render.</li></ul>
+<p><a class=lstopic href="/learn/fsd-02-10/" data-topic="fsd-02-10">Resource Prioritization</a> explains how the browser decides which resources to load first.</p>
+<h2 class=lsh id="sec-5-critical-css">5. Critical CSS</h2>
+<p>Critical CSS is the small set of styles needed to display the content visible at the top of the page.</p>
+<ul class=lsl><li>Inlining it in the HTML avoids waiting for a separate CSS download.</li><li>The rest of the CSS can load later.</li></ul>
+<p>The trade-off: inlined CSS is sent with every HTML response and is not cached separately. Inline only what the first view needs.</p>
+<h2 class=lsh id="sec-6-measuring-the-path">6. Measuring the path</h2>
+<p>Useful signals:</p>
+<ul class=lsl><li>Time to first byte: how long until the first byte of HTML arrives.</li><li>First paint: when the browser first draws anything.</li><li>First contentful paint: when the first text or image appears.</li><li>LCP: when the largest content element in view is painted.</li></ul>
+<p>If first byte is slow, look at the server or network. If first byte is fast but first paint is slow, look for render-blocking CSS or scripts.</p>
+<h2 class=lsh id="sec-7-common-problems">7. Common problems</h2>
+<p><b>Large CSS files</b> — Delay rendering. Split or reduce them.</p>
+<p><b>Scripts in the head</b> — Block parsing. Use defer or move them.</p>
+<p><b>Too much inlined CSS</b> — Makes every HTML response larger.</p>
+<p><b>Late discovery of key resources</b> — A font or main image found late delays the main content. <a class=lstopic href="/learn/fsd-02-11/" data-topic="fsd-02-11">Preload, Prefetch &amp; Preconnect</a> can help.</p>
+<p><b>Over-aggressive deferral</b> — If styles arrive late, users may see unstyled content or layout shifts.</p>
+<h2 class=lsh id="sec-8-real-world-use-case-kulhad-labs-landing-page">8. Real-world use case: Kulhad Labs landing page</h2>
+<p>The Kulhad Labs CRM landing page is slow to show its headline on phones. Riya measures a fast first byte, but the first paint happens much later.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>A large CSS file blocks rendering</td><td>Remove unused CSS and inline critical CSS</td></tr><tr><td>Two scripts in the head block parsing</td><td>Add defer so they run after parsing</td></tr><tr><td>A font delays text display</td><td>Load the font so text can show with a fallback first</td></tr><tr><td>The main image is discovered late</td><td>Preload the main image</td></tr><tr><td>Too much CSS is inlined</td><td>Inline only the styles for the first view</td></tr><tr><td>Styles arrive late and content jumps</td><td>Reserve space and load key styles early</td></tr><tr><td>First byte is fast, so the server is not the cause</td><td>Focus on render-blocking resources</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
+<p><b>Pros of optimizing the path</b></p>
+<ul class=lsl><li>Pixels appear sooner.</li><li>Better first paint and LCP.</li><li>Users see useful content earlier.</li></ul>
+<p><b>Cons and risks</b></p>
+<ul class=lsl><li>Inlined CSS is not cached separately and grows every HTML response.</li><li>Too much deferral can cause unstyled flashes or layout shifts.</li><li>Optimization needs measurement, because the bottleneck differs by page.</li></ul>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
+<p>Optimizing the critical rendering path trades some simplicity and caching benefits for a faster first render.<br>Prioritize resources needed for the first view, defer the rest, and check that deferred styles do not cause flashes or shifts.</p>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
+<p>Exercise 1: A page has a fast time to first byte but a slow first paint. Where would you look?</p>
+<p>Exercise 2: Why does CSS block rendering?</p>
+<p>Exercise 3: What does defer do for a script?</p>
+<p>Exercise 4: What is a drawback of inlining a large amount of CSS?</p>
+<p><b>Critical Rendering Path assessment</b></p>
+<ul class=lsl><li>Q1. What does the critical rendering path end with? Options: The first pixels painted / A database write / A DNS record / A logout. Correct answer: The first pixels painted.</li><li>Q2. Which resource blocks rendering until it is loaded and parsed? Options: CSS / A deferred script / A lazy image below the fold / A cached icon. Correct answer: CSS.</li><li>Q3. What is critical CSS? Options: Styles needed for the first view / All CSS on the site / CSS for printing / CSS for animations only. Correct answer: Styles needed for the first view.</li><li>Q4. What does layout calculate? Options: Size and position of elements / Server location / Cookie values / DNS names. Correct answer: Size and position of elements.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>Look for render-blocking CSS and scripts, because the HTML arrived quickly.</li><li>The browser needs styles to know how elements look before painting them correctly.</li><li>It lets the script download in parallel with parsing and run after the document is parsed.</li><li>Inlined CSS is sent with every HTML response and is not cached separately.</li></ol>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
+<p>Critical Rendering Path in one minute</p>
+<ul class=lsl><li>What: Steps from the first byte to the first pixels.</li><li>Steps: Download, parse HTML, build DOM and CSSOM, run blocking scripts, layout, paint.</li><li>Blockers: CSS and scripts without defer or async.</li><li>Fixes: Smaller CSS, critical CSS, defer, preload key resources.</li><li>Risks: Inlined CSS bloat, unstyled flashes, layout shifts.</li><li>Measure: First byte, first paint, first contentful paint, LCP.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Curtain rising = First pixels.</li><li>Scenery and lights = DOM and CSSOM.</li><li>Props polished too early = Resources not needed for the first view.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/fsd-01-11/" data-topic="fsd-01-11">Reflow and Repaint</a>, explains what happens when the page changes after it has been painted.</p></div>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/fsd-07-02/">DOM &amp; CSSOM</a></li><li><a href="/learn/fsd-02-10/">Resource Prioritization</a></li><li><a href="/learn/fsd-02-02/">Largest Contentful Paint (LCP)</a></li><li><a href="/learn/fsd-02-11/">Preload, Prefetch &amp; Preconnect</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/fsd-01-09/">← Edge Rendering</a><a rel="next" href="/learn/fsd-01-11/">Reflow and Repaint →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-is-the-critical-rendering-path" data-toc="sec-1-what-is-the-critical-rendering-path">1. What is the Critical Rendering Path?</a></li><li><a href="#sec-2-why-does-the-critical-rendering-path-matter" data-toc="sec-2-why-does-the-critical-rendering-path-matter">2. Why does the critical rendering path matter?</a></li><li><a href="#sec-3-steps-of-the-critical-rendering-path" data-toc="sec-3-steps-of-the-critical-rendering-path">3. Steps of the critical rendering path</a></li><li><a href="#sec-4-render-blocking-resources" data-toc="sec-4-render-blocking-resources">4. Render-blocking resources</a></li><li><a href="#sec-5-critical-css" data-toc="sec-5-critical-css">5. Critical CSS</a></li><li><a href="#sec-6-measuring-the-path" data-toc="sec-6-measuring-the-path">6. Measuring the path</a></li><li><a href="#sec-7-common-problems" data-toc="sec-7-common-problems">7. Common problems</a></li><li><a href="#sec-8-real-world-use-case-kulhad-labs-landing-page" data-toc="sec-8-real-world-use-case-kulhad-labs-landing-page">8. Real-world use case: Kulhad Labs landing page</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>

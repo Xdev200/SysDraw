@@ -310,7 +310,7 @@ button.rulego:hover{text-decoration-style:solid}
 .lesson .lstable{overflow-x:auto;margin:8px 0 14px}.lesson table{border-collapse:collapse;width:100%;font-size:13.5px}
 .lesson th,.lesson td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}.lesson th{background:var(--surface-sunk);color:var(--ink)}
 .rdcol .lesson{font-size:17px;margin-top:22px}.rdcol .lesson h2.lsh{font-size:22px;margin:34px 0 12px}.rdcol .lesson table{font-size:15.5px}.rdcol .lesson th,.rdcol .lesson td{padding:8px 10px}
-.lesson a.lstopic{color:var(--cobalt);font-weight:700;text-decoration:underline;text-underline-offset:2px}.lesson a.lstopic:hover{text-decoration-thickness:2px}
+.lesson a.lstopic{color:var(--cobalt);font-weight:700;text-decoration:underline;text-underline-offset:2px;padding-block:3px}.lesson a.lstopic:hover{text-decoration-thickness:2px}
 
 /* Dark theme: the toggle, and the few places where a light fill carries text that the tokens turn light. Colours are tokens (css/tokens.css section 4). */
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;flex:none}

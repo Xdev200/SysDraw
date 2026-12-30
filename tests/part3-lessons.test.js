@@ -15,8 +15,9 @@ test('all 15 Part 3 Data Storage topics have a lesson, as do the 8 Part 1 and 14
   const L=lessons();
   for(const id of P3){assert.strictEqual(typeof L[id],'string',id+' has no lesson');assert.ok(L[id].length>1000,id+' lesson too short');
     assert.match(L[id],/^# Backend System Design — Part 3 Data Storage, Topic \d+: /);}
-  assert.deepStrictEqual(Object.keys(L).sort(),P1.concat(P2,P3).sort());
-  assert.strictEqual(Object.keys(L).length,37);
+  // Later parts add their own lessons (checked in their own test files), so only require these keys to be present.
+  for(const id of P1.concat(P2,P3))assert.ok(Object.prototype.hasOwnProperty.call(L,id),id+' missing from SYSDRAW_LESSONS');
+  assert.ok(Object.keys(L).length>=37);
 });
 test('no Part 3 lesson contains the "same learning approach" intro line, and the lesson starts cleanly after the title',()=>{
   const L=lessons();

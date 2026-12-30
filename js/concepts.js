@@ -30,9 +30,13 @@ const FRONTEND_COMPONENT_CONCEPTS={
 Object.assign(COMPONENT_CONCEPTS,FRONTEND_COMPONENT_CONCEPTS);
 function safeLinks(arr){return(Array.isArray(arr)?arr:[]).map(x=>typeof x=='string'?{label:x,url:x}:x&&{label:x.label||x.title||x.url,url:x.url})
   .filter(x=>x&&typeof x.url=='string'&&/^https?:\/\//i.test(x.url))}
+// Display titles: the same whole-title renames the /learn/ generator applies (TITLES in scripts/build-pages.js), so the app
+// never shows a product name in a topic title. The source JSON keeps its original title; search still matches it (see guide.js).
+const DISPLAY_TITLES={'React Server Components':'Server Components'};
+function displayTitle(t){return Object.prototype.hasOwnProperty.call(DISPLAY_TITLES,t)?DISPLAY_TITLES[t]:t}
 function normConcept(c){const pros=[],cons=[],other=[];
   (c.tradeoffs||[]).forEach(t=>{if(typeof t!='string')return;const m=t.match(/^\s*(pro|con)\s*:\s*(.*)$/i);if(!m)other.push(t);else(m[1].toLowerCase()=='pro'?pros:cons).push(m[2])});
-  return{id:String(c.id),title:c.title||c.id,category:c.category||'',aliases:c.aliases||[],summary:c.summary||'',whenToUse:c.whenToUse||'',
+  return{id:String(c.id),title:displayTitle(c.title||c.id),rawTitle:c.title||c.id,category:c.category||'',aliases:c.aliases||[],summary:c.summary||'',whenToUse:c.whenToUse||'',
     pros,cons,other,related:(c.related||[]).map(String),links:safeLinks(c.links||c.references),dictionaryPath:c.dictionaryPath||'',
     canonical:c.canonical||'',angleLabel:c.angleLabel||'',angle:c.angle||''}}
 const Concepts={byId:{},source:null,ready:null,

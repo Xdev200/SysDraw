@@ -25,15 +25,72 @@
 <article>
 <p class="kicker">Frontend · Rendering Architecture</p>
 <h1>Reflow and Repaint</h1>
-<p class="summary">Reflow (layout) recalculates geometry; repaint updates pixels without necessarily relaying out. DOM and CSS changes can trigger either, and forced synchronous layout is especially expensive.</p>
-<section><h2 id="sec-when-to-use-it">When to use it</h2><p>Think about reflow and repaint when animations jank or a list update feels slow; batch DOM reads before writes.</p></section>
-<section><h2 id="sec-trade-offs">Trade-offs</h2><h3 class="pro" id="sec-pros">Pros</h3><ul class="pros"><li>Batching reads and writes avoids forced synchronous layout</li><li>Animating transform and opacity skips layout and paint</li></ul><h3 class="con" id="sec-cons">Cons</h3><ul class="cons"><li>Interleaved reads and writes cause layout thrashing</li><li>Changes high in the tree reflow large subtrees</li></ul></section>
+<div class=lesson><p>You have already learned:</p>
+<ul class=lsl><li><a class=lstopic href="/learn/fsd-01-10/" data-topic="fsd-01-10">Critical Rendering Path</a> — The steps from the first byte to the first pixels.</li><li><a class=lstopic href="/learn/fsd-07-05/" data-topic="fsd-07-05">Browser Rendering Pipeline</a> — Style, layout, paint and composite.</li><li><a class=lstopic href="/learn/fsd-07-12/" data-topic="fsd-07-12">CSS Layout Systems</a> — How elements are sized and placed.</li></ul>
+<h2 class=lsh id="sec-1-what-are-reflow-and-repaint">1. What are reflow and repaint?</h2>
+<p>Simple definition:</p>
+<ul class=lsl><li>Reflow, also called layout, recalculates the size and position of elements.</li><li>Repaint redraws pixels, such as colours, shadows or text, without necessarily changing layout.</li></ul>
+<p>A change to the page can trigger reflow, repaint, or only compositing, depending on what changed.</p>
+<p><b>Mental model: Rearranging a classroom and repainting its walls</b><br>Imagine a classroom.<br>If the teacher moves a large table, the chairs around it must move too, and the walking space changes. Everyone&#39;s position may need to be worked out again.<br>If the teacher only paints one wall a new colour, nothing moves. The room looks different, but the tables and chairs stay where they are.<br>If the teacher keeps moving one chair, then measuring the room, then moving another chair, then measuring again, the work takes much longer than moving all the chairs first and measuring once.<br>And if the teacher slides a poster along the wall without moving any furniture, the room&#39;s arrangement does not change at all.</p>
+<p>Frontend equivalent:</p>
+<ul class=lsl><li>Moving the large table = A change to size, position or content that triggers reflow.</li><li>Painting a wall = A visual change that triggers repaint only.</li><li>Measuring after every small move = Reading layout after each write, which forces repeated layout.</li><li>Moving all chairs, then measuring once = Batching writes, then reading layout.</li><li>Sliding a poster = Animating transform, which can skip layout and paint.</li></ul>
+<h2 class=lsh id="sec-2-why-do-reflow-and-repaint-matter">2. Why do reflow and repaint matter?</h2>
+<p>After a page is painted, user actions and scripts keep changing it:</p>
+<ul class=lsl><li>Opening a menu.</li><li>Adding rows to a list.</li><li>Typing in a field.</li><li>Animating a panel.</li></ul>
+<p>If these changes cause expensive layout work, the page can stutter. Animations drop frames, and clicks feel slow. This affects <a class=lstopic href="/learn/fsd-02-03/" data-topic="fsd-02-03">Interaction to Next Paint (INP)</a> and smooth scrolling.</p>
+<p>The browser aims to update the screen many times per second. If layout and paint take too long within one frame, the next frame is late. Users notice this as lag, especially on slower laptops and phones, where the same layout work takes longer.</p>
+<h2 class=lsh id="sec-3-what-triggers-each">3. What triggers each?</h2>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Change</th><th scope=col>Usually triggers</th></tr></thead><tbody><tr><td>Changing width, height, margin or padding</td><td>Reflow, then repaint</td></tr><tr><td>Adding or removing elements</td><td>Reflow, then repaint</td></tr><tr><td>Changing text or font size</td><td>Reflow, then repaint</td></tr><tr><td>Changing colour or background</td><td>Repaint</td></tr><tr><td>Changing visibility without removing the element</td><td>Repaint</td></tr><tr><td>Changing transform or opacity</td><td>Composite only, in many cases</td></tr></tbody></table></div>
+<p>Reflow is usually the most expensive, because it can affect many elements. A change high in the tree can reflow a large subtree.</p>
+<h2 class=lsh id="sec-4-forced-synchronous-layout">4. Forced synchronous layout</h2>
+<p>The browser usually batches layout work and runs it when needed, such as before the next frame.<br>But if a script changes the DOM and then immediately reads a layout value, the browser must calculate layout right away so the value is correct.<br>Layout values include:</p>
+<ul class=lsl><li>Element width and height.</li><li>Offset positions.</li><li>Scroll positions.</li><li>Computed styles that depend on layout.</li></ul>
+<p>This is called forced synchronous layout.</p>
+<h2 class=lsh id="sec-5-layout-thrashing">5. Layout thrashing</h2>
+<p>Layout thrashing happens when a script repeatedly writes, then reads, then writes, then reads.<br>Each read after a write forces layout again.</p>
+<p>To avoid it:</p>
+<ol class=lsl><li>Read all needed layout values first.</li><li>Then make all DOM writes.</li><li>Let the browser calculate layout once before the next frame.</li></ol>
+<p>Also avoid reading layout inside loops that update elements.</p>
+<h2 class=lsh id="sec-6-cheaper-animations">6. Cheaper animations</h2>
+<p>For smooth animation, prefer properties that avoid layout and paint:</p>
+<ul class=lsl><li>transform, such as moving or scaling.</li><li>opacity.</li></ul>
+<p>Animating width, height, top or left often triggers reflow on every frame.<br>The browser can often animate transform and opacity on the compositor, which is smoother.</p>
+<h2 class=lsh id="sec-7-how-the-cost-adds-up">7. How the cost adds up</h2>
+<p>A single reflow is rarely a problem. The trouble comes from repetition and size.</p>
+<ul class=lsl><li><b>Repetition</b> — An animation runs many times per second. If each frame forces layout, the browser may miss the time it has for one frame, and the motion looks jerky.</li><li><b>Size</b> — Changing an element near the top of the page can force the browser to recalculate many descendants. Changing a small, isolated element usually affects less.</li><li><b>Containment</b> — Keeping layout changes inside a small part of the page limits how much must be recalculated.</li></ul>
+<p>A useful habit is to ask, before changing the DOM: does this change size or position, or only appearance? If it only changes appearance, it is usually cheaper.</p>
+<p>Performance tools in the browser can show layout and paint work on a timeline, which helps confirm whether stutter comes from reflow.</p>
+<h2 class=lsh id="sec-8-real-world-use-case-kulhad-labs-leads-table">8. Real-world use case: Kulhad Labs leads table</h2>
+<p>The Kulhad Labs CRM leads table lets salespeople expand rows, filter leads and drag columns. Riya notices that expanding rows stutters on slower laptops.</p>
+<div class=lstable tabindex=0><table><thead><tr><th scope=col>Problem</th><th scope=col>Solution</th></tr></thead><tbody><tr><td>Expanding a row reads each cell&#39;s height after changing it</td><td>Read all heights first, then apply changes</td></tr><tr><td>A loop updates row styles and reads offsets each time</td><td>Batch writes, then read once</td></tr><tr><td>A slide animation changes the left position</td><td>Animate transform instead</td></tr><tr><td>A fade animation changes height</td><td>Animate opacity instead</td></tr><tr><td>Changing one header style reflows the whole table</td><td>Limit changes to the affected part</td></tr><tr><td>Colour highlight causes repaint</td><td>Accept repaint, but avoid layout changes</td></tr><tr><td>Stutter is hard to confirm</td><td>Record a performance profile and look for layout work</td></tr></tbody></table></div>
+<h2 class=lsh id="sec-9-pros-and-cons">9. Pros and cons</h2>
+<p><b>Pros of managing reflow and repaint</b></p>
+<ul class=lsl><li>Smoother animations and interactions.</li><li>Less main thread work.</li><li>Better responsiveness on slower devices.</li></ul>
+<p><b>Cons and risks</b></p>
+<ul class=lsl><li>Batching reads and writes can make code harder to follow.</li><li>Measuring layout is sometimes necessary, so it must be planned.</li><li>Some changes cannot avoid layout, such as adding content.</li></ul>
+<h2 class=lsh id="sec-10-trade-offs">10. Trade-offs</h2>
+<p>Reducing reflow and repaint trades some code simplicity for smoother performance.<br>Batch DOM reads before writes, animate transform and opacity where possible, and keep changes limited to small parts of the tree.</p>
+<h2 class=lsh id="sec-11-practical-exercises">11. Practical exercises</h2>
+<p>Exercise 1: A script changes an element&#39;s width and then reads its width. What can happen?</p>
+<p>Exercise 2: Which is usually cheaper: changing a background colour, or changing an element&#39;s width?</p>
+<p>Exercise 3: Why is animating transform often smoother than animating left?</p>
+<p>Exercise 4: How can you avoid layout thrashing in a loop?</p>
+<p><b>Reflow and Repaint assessment</b></p>
+<ul class=lsl><li>Q1. What does reflow recalculate? Options: Size and position of elements / Network routes / Cookies / Font files only. Correct answer: Size and position of elements.</li><li>Q2. Which change usually causes repaint without layout? Options: Changing colour / Changing width / Adding a row / Changing font size. Correct answer: Changing colour.</li><li>Q3. What is forced synchronous layout? Options: Layout calculated immediately because a script reads layout after a change / Layout done on the server / Layout skipped / Layout done once at load. Correct answer: Layout calculated immediately because a script reads layout after a change.</li><li>Q4. Which properties are often cheapest to animate? Options: Transform and opacity / Width and height / Top and left / Margin and padding. Correct answer: Transform and opacity.</li></ul>
+<p>Answers to exercises:</p>
+<ol class=lsl><li>The browser may be forced to calculate layout immediately, so the read returns the updated width.</li><li>Changing a background colour, because it usually needs repaint only, while changing width needs reflow.</li><li>Transform can often skip layout and paint and run on the compositor, while left often triggers reflow.</li><li>Read all layout values before the loop or before writes, then make all writes together.</li></ol>
+<h2 class=lsh id="sec-12-final-revision">12. Final revision</h2>
+<p>Reflow and Repaint in one minute</p>
+<ul class=lsl><li>Reflow: Recalculates size and position.</li><li>Repaint: Redraws pixels without necessarily changing layout.</li><li>Forced synchronous layout: A read after a write makes the browser calculate layout immediately.</li><li>Layout thrashing: Repeated writes and reads force layout many times.</li><li>Fix: Batch reads before writes.</li><li>Animation: Prefer transform and opacity.</li></ul>
+<p>One mental model to remember forever:</p>
+<ul class=lsl><li>Moving the table = Reflow.</li><li>Painting the wall = Repaint.</li><li>Measuring after every move = Forced layout and thrashing.</li></ul>
+<p>The next topic, <a class=lstopic href="/learn/fsd-01-12/" data-topic="fsd-01-12">Virtual DOM</a>, explains how a JavaScript copy of the UI helps decide which DOM changes to make.</p></div>
 <section><h2 id="sec-related-topics">Related topics</h2><ul class="related"><li><a href="/learn/fsd-07-05/">Browser Rendering Pipeline</a></li><li><a href="/learn/fsd-02-04/">Cumulative Layout Shift (CLS)</a></li><li><a href="/learn/fsd-07-12/">CSS Layout Systems</a></li><li><a href="/learn/fsd-02-13/">Long Tasks &amp; Main Thread Blocking</a></li></ul></section>
 </article>
 <p class="cta"><a class="btn pri" href="/#learn=frontend">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>
 <nav class="pager" aria-label="Topics in this group"><a rel="prev" href="/learn/fsd-01-10/">← Critical Rendering Path</a><a rel="next" href="/learn/fsd-01-12/">Virtual DOM →</a></nav>
 </main>
-<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-when-to-use-it" data-toc="sec-when-to-use-it">When to use it</a></li><li><a href="#sec-trade-offs" data-toc="sec-trade-offs">Trade-offs</a><ol><li><a href="#sec-pros" data-toc="sec-pros">Pros</a></li><li><a href="#sec-cons" data-toc="sec-cons">Cons</a></li></ol></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
+<nav class="ltoc" aria-label="Contents"><p class="ltoclab">Contents</p><div class="ltocrail"><ol class="ltoclist"><li><a href="#sec-1-what-are-reflow-and-repaint" data-toc="sec-1-what-are-reflow-and-repaint">1. What are reflow and repaint?</a></li><li><a href="#sec-2-why-do-reflow-and-repaint-matter" data-toc="sec-2-why-do-reflow-and-repaint-matter">2. Why do reflow and repaint matter?</a></li><li><a href="#sec-3-what-triggers-each" data-toc="sec-3-what-triggers-each">3. What triggers each?</a></li><li><a href="#sec-4-forced-synchronous-layout" data-toc="sec-4-forced-synchronous-layout">4. Forced synchronous layout</a></li><li><a href="#sec-5-layout-thrashing" data-toc="sec-5-layout-thrashing">5. Layout thrashing</a></li><li><a href="#sec-6-cheaper-animations" data-toc="sec-6-cheaper-animations">6. Cheaper animations</a></li><li><a href="#sec-7-how-the-cost-adds-up" data-toc="sec-7-how-the-cost-adds-up">7. How the cost adds up</a></li><li><a href="#sec-8-real-world-use-case-kulhad-labs-leads-table" data-toc="sec-8-real-world-use-case-kulhad-labs-leads-table">8. Real-world use case: Kulhad Labs leads table</a></li><li><a href="#sec-9-pros-and-cons" data-toc="sec-9-pros-and-cons">9. Pros and cons</a></li><li><a href="#sec-10-trade-offs" data-toc="sec-10-trade-offs">10. Trade-offs</a></li><li><a href="#sec-11-practical-exercises" data-toc="sec-11-practical-exercises">11. Practical exercises</a></li><li><a href="#sec-12-final-revision" data-toc="sec-12-final-revision">12. Final revision</a></li><li><a href="#sec-related-topics" data-toc="sec-related-topics">Related topics</a></li></ol></div></nav>
 </div>
 
 <footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>
