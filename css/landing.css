@@ -1,7 +1,7 @@
 /* Landing page: uses the same theme tokens as app.css. Shown on a normal visit to
    / or index.html. The workspace is used instead when ?app=1 is present, or when
    the URL hash is #selftest / #show=… (screenshot and test routes). */
-#landing{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;background:var(--bg);color:var(--txt);overflow:auto;-webkit-overflow-scrolling:touch}
+#landing{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;background:var(--bg);color:var(--txt);overflow:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 #landing.on{display:flex}
 body.landing-on{overflow:hidden}
 body.landing-on>header,body.landing-on>main{visibility:hidden;pointer-events:none}
@@ -39,7 +39,7 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
 @media (max-width:600px){
   #landing .lhead{padding:16px 20px}
   #landing .lhead .logo{font-size:20px}
-  .lmain{padding:40px 24px}
+  .lmain{padding:16px 24px 20px}
   .lcopy h1{font-size:38px;line-height:1.1;margin-bottom:20px}
   .llead{font-size:17px;line-height:1.6;margin-bottom:32px}
   .lcta{flex-direction:column}
@@ -61,4 +61,62 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
 
 @media (prefers-reduced-motion:reduce){
   #landing *,#landing *::before,#landing *::after{animation:none!important;transition:none!important}
+}
+
+/* 3D hero scene (js/landing-scene.js): isometric blocks on a tilted plane. Colours come from tokens only. */
+.lhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px;align-items:center;max-width:1200px;text-align:left}
+.lhero .lcopy h1{font-size:clamp(42px,4.2vw,62px)}
+.lhero .llead{margin-left:0;margin-right:0}
+.lhero .lcta,.lhero .llearn{justify-content:flex-start}
+.lscene{--u:1;position:relative;height:500px;min-width:0;perspective:1400px;pointer-events:none;user-select:none}
+.lscene-tilt,.lscene-float,.l3world{position:absolute;transform-style:preserve-3d}
+.lscene-tilt{inset:0;transform:rotateX(calc(var(--py,0) * -7deg)) rotateY(calc(var(--px,0) * 9deg));transition:transform .1s linear}
+.lscene-float{inset:0;animation:l3float 9s ease-in-out infinite}
+.l3world{left:50%;top:50%;width:620px;height:370px;margin:-185px 0 0 -310px;transform:scale(var(--u,1)) rotateX(58deg) rotateZ(-38deg)}
+.l3ground{position:absolute;inset:-28px -24px;border-radius:36px;transform:translateZ(-3px);
+  background-image:linear-gradient(color-mix(in srgb,var(--rule) 70%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--rule) 70%,transparent) 1px,transparent 1px);
+  background-size:34px 34px;border:1px solid color-mix(in srgb,var(--rule) 80%,transparent);
+  -webkit-mask-image:radial-gradient(ellipse at center,var(--ink) 45%,transparent 78%);mask-image:radial-gradient(ellipse at center,var(--ink) 45%,transparent 78%)}
+
+.l3n{position:absolute;transform-style:preserve-3d;animation:l3bob 5.5s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.7s)}
+.l3f{position:absolute;display:block;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent)}
+.l3t{inset:0;transform:translateZ(var(--h,24px));background:var(--top,var(--surface-raised));border-radius:7px;display:grid;place-items:center;
+  box-shadow:0 0 22px color-mix(in srgb,var(--glow,var(--accent)) 45%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--surface-raised) 60%,transparent)}
+.l3t span{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;letter-spacing:.1px}
+.l3s{left:0;right:0;top:100%;height:var(--h,24px);transform-origin:top;transform:rotateX(90deg);background:var(--side,var(--surface));border-radius:0 0 6px 6px}
+.l3r{top:0;bottom:0;left:100%;width:var(--h,24px);transform-origin:left;transform:rotateY(-90deg);background:var(--right,var(--surface));border-radius:0 6px 6px 0}
+.l3n{--tone:var(--accent);--top:color-mix(in srgb,var(--tone,var(--accent)) 30%,var(--surface-raised));--side:color-mix(in srgb,var(--tone,var(--accent)) 62%,var(--ink));--right:color-mix(in srgb,var(--tone,var(--accent)) 48%,var(--ink));--glow:var(--tone,var(--accent))}
+.t-client{--tone:var(--ic-client)}
+.t-edge{--tone:var(--ic-edge)}
+.t-lb{--tone:var(--accent)}
+.t-compute{--tone:var(--highlight)}
+.t-cache{--tone:var(--ok)}
+.t-queue{--tone:var(--ic-realtime)}
+.t-data{--tone:var(--ic-data)}
+
+.l3w{position:absolute;height:3px;margin-top:-1.5px;transform-origin:0 50%;border-radius:3px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.l3p{position:absolute;left:0;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;
+  background:var(--highlight);border:1.5px solid var(--ink);box-shadow:0 0 12px 3px color-mix(in srgb,var(--highlight) 70%,transparent);
+  animation:l3run 3.4s linear infinite;transform:translateZ(4px);will-change:transform}
+
+@keyframes l3float{0%,100%{transform:translate3d(0,0,0) rotateZ(0deg)}50%{transform:translate3d(0,-10px,0) rotateZ(2.2deg)}}
+@keyframes l3bob{0%,100%{transform:translateZ(0)}50%{transform:translateZ(9px)}}
+@keyframes l3run{0%{transform:translate3d(0,0,4px);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translate3d(var(--len,100px),0,4px);opacity:0}}
+.lscene.is-paused *,.lscene.is-paused{animation-play-state:paused!important}
+.lscene.is-static *{animation:none!important}
+
+@media (max-width:980px){
+  .lhero{grid-template-columns:1fr;gap:8px;text-align:center;max-width:640px}
+  .lhero .llead{margin-left:auto;margin-right:auto}
+  .lhero .lcta,.lhero .llearn{justify-content:center}
+  .lscene{order:-1;height:270px;--u:.62}
+}
+@media (max-width:600px){
+  .lscene{height:184px;--u:.44}
+  .lhero .lcopy h1{margin-bottom:14px}
+  .llead{margin-bottom:22px}
+  .lpromise{margin-top:24px}
+}
+@media (max-width:980px) and (max-height:760px){
+  .lscene{height:200px;--u:.46}
 }

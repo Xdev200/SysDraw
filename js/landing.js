@@ -58,6 +58,7 @@ const Landing=(()=>{
           </div>
           <p class="lpromise">Free · Works offline · No ads</p>
         </div>
+        ${typeof LandingScene!=='undefined'?LandingScene.html():''}
       </section>
     </div>
     ${supportHTML()}`;
@@ -103,12 +104,14 @@ const Landing=(()=>{
     document.body.classList.add('landing-on');
     el.scrollTop=0;
     if(typeof Onboarding!=='undefined'&&Onboarding.active)Onboarding.finish(true),window._pendingTour=true;
+    if(typeof LandingScene!=='undefined')LandingScene.mount();
   }
 
   function hide(){
     const el=root();if(!el)return;
     el.classList.remove('on');el.hidden=true;
     document.body.classList.remove('landing-on');
+    if(typeof LandingScene!=='undefined')LandingScene.sync();
   }
 
   let opened=false;

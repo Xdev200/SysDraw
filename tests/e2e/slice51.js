@@ -1,5 +1,5 @@
 // Landing layout in light and dark themes, on desktop and mobile: text and controls stay inside the page,
-// sections do not overlap, and the landing page is static.
+// sections do not overlap; the 3D hero scene motion is checked in slice71.
 const {launch,sleep}=require('./lib');const {start}=require('./serve');
 (async()=>{const srv=await start(0);const BASE='http://localhost:'+srv.address().port+'/';const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  for(const [w,h] of [[1440,900],[375,812]]){
@@ -26,7 +26,7 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
    t(r.color===(theme==='dark'?'rgb(241, 231, 211)':'rgb(31, 26, 23)'),tag+': text follows the theme ('+r.color+')');
    t(r.controls.length===4&&r.controls.every(c=>c.w>=44&&c.h>=44),tag+': all four controls are at least 44x44 '+JSON.stringify(r.controls));
   }
-  t(await p.evaluate(()=>document.getElementById('landing').getAnimations({subtree:true}).length===0),'landing '+w+': no running animations');
+  t(await p.evaluate(()=>[...document.getElementById('landing').getAnimations({subtree:true})].every(a=>a.effect.target.closest('#lScene'))),'landing '+w+': only the decorative 3D hero scene animates');
   const before=await p.evaluate(()=>document.documentElement.getAttribute('data-theme'));
   await p.click('#landing [data-theme-toggle]');await sleep(100);
   t(await p.evaluate(()=>document.documentElement.getAttribute('data-theme'))!==before,'landing '+w+': theme toggle switches the theme');

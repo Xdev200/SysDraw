@@ -44,6 +44,6 @@ test('the dispatcher uses one delegated listener per event type, and toggle list
   assert.match(app,/document\.addEventListener\('keydown'/);
   assert.match(app,/document\.addEventListener\('toggle',[\s\S]*?\},true\)/);
   assert.ok(!fs.existsSync(path.join(ROOT,'js/actions.js')),'dispatcher lives in js/app.js, so no extra script request');
-  assert.strictEqual((rd('index.html').match(/<script\b/g)||[]).length,26,'script tags: 22 + js/lessons.js and js/lesson.js (rewritten concept lessons) + js/theme.js (dark theme) + js/reader-nav.js (reader sidebars)');
+  assert.strictEqual((rd('index.html').match(/<script\b/g)||[]).length,27,'script tags: 22 + js/lessons.js and js/lesson.js (rewritten concept lessons) + js/theme.js (dark theme) + js/reader-nav.js (reader sidebars) + js/landing-scene.js (3D landing hero)');
 });
 test('storage keys and schema are unchanged',()=>{const g=rd('js/game.js');assert.match(g,/const PKEY='profile\.v1'/);assert.match(g,/let SCHEMA_VERSION=1\b/)});
