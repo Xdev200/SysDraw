@@ -82,7 +82,7 @@ const clipped=(el)=>{if(!el)return 'missing';const cs=getComputedStyle(el);const
   {const {b,p,errs}=await launch(BASE,{landing:true});const A=api(p);await p.setViewport({width:w,height:h});await sleep(600);
    const r=await A.ev(()=>document.getElementById('landing').innerText.split('\n').map(x=>x.trim()).filter(Boolean));
    const lh=hits(r);t(r.length>3&&lh.length===0,tag+'landing: 0 C7 names ('+r.length+' strings)'+(lh.length?' -- '+lh.join('; '):''));
-   t(r.includes('Free · Works offline · No ads'),tag+'landing shows the Free · Works offline · No ads promise');
+   t(r.includes('Free · Open source · Works offline · No ads'),tag+'landing shows the Free · Open source · Works offline · No ads promise');
    t(!r.some(x=>/Guru Dakshina|Preview:/i.test(x)),tag+'landing hides Guru Dakshina and the preview note when no link is set');
    t(errs.length===0,tag+'landing: no page errors '+errs.join('|'));
    await b.close()}

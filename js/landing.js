@@ -37,9 +37,12 @@ const Landing=(()=>{
   function lessonCount(){return guideCounts('backend').topics+guideCounts('frontend').topics}
 
   function pageHTML(){
+    const repo=typeof CONFIG!=='undefined'&&typeof CONFIG.REPO_URL==='string'?CONFIG.REPO_URL.trim():'';
+    const repoHTML=repo.startsWith('https://')?'<a class="lrepo" href="'+esc(repo)+'" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub (opens in a new tab)" title="View source on GitHub"><svg class="lrepo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span><span class="lrepo-long">View source on&nbsp;</span>GitHub</span></a>':'';
     return`<header class="lhead">
       <div class="logo"><span class="hex">${ui('logo')}</span> SysDraw</div>
       <div class="lhead-sp"></div>
+      ${repoHTML}
       <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-moon"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-sun"/></svg></button>
     </header>
     <div class="lmain">
@@ -56,7 +59,7 @@ const Landing=(()=>{
             <button class="lguide" type="button" data-act="learn" data-track="backend" aria-label="Start learning backend">Backend</button>
             <button class="lguide" type="button" data-act="learn" data-track="frontend" aria-label="Start learning frontend">Frontend</button>
           </div>
-          <p class="lpromise">Free · Works offline · No ads</p>
+          <p class="lpromise">Free · Open source · Works offline · No ads</p>
         </div>
         ${typeof LandingScene!=='undefined'?LandingScene.html():''}
       </section>

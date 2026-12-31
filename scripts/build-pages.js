@@ -200,7 +200,11 @@ function head({title,desc,url,depth}){
 }
 function topbar(){return '<a class="skip" href="#main">Skip to content</a>\n<header class="top"><a class="brand" href="/">SysDraw</a><nav aria-label="Site"><a href="/learn/">Learn</a><a href="/?app=1">Practise</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button></nav></header>\n'}
 function crumbs(items){return '<nav class="crumbs" aria-label="Breadcrumb"><ol>'+items.map((it,i)=>i===items.length-1?'<li aria-current="page">'+esc(it[0])+'</li>':'<li><a href="'+it[1]+'">'+esc(it[0])+'</a></li>').join('')+'</ol></nav>\n'}
-function footer(){return '<footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a></p></footer>\n</body></html>\n'}
+const REPO_URL=(fs.readFileSync(path.join(ROOT,'js/config.js'),'utf8').match(/\bREPO_URL:\s*'(https:\/\/[^']+)'/)||[])[1]||'';
+function footer(){
+  const repo=REPO_URL?' · <a href="'+REPO_URL.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" target="_blank" rel="noopener noreferrer" aria-label="Open source · GitHub (opens in a new tab)">Open source · GitHub</a>':'';
+  return '<footer class="foot"><p><a href="/learn/">All topics</a> · <a href="/">SysDraw home</a> · <a href="/?app=1">Practise on the canvas</a>'+repo+'</p></footer>\n</body></html>\n';
+}
 function ctas(track){return '<p class="cta"><a class="btn pri" href="/#learn='+track+'">Open in SysDraw</a> <a class="btn" href="/?app=1">Practise on the canvas</a></p>\n'}
 
 // ---------- concept page ----------

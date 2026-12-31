@@ -36,7 +36,7 @@ test('landing explains practice and lessons and offers both paths',()=>{
 });
 test('landing shows one Free, Works offline, No ads promise',()=>{
   const {html}=render();
-  assert.equal((html.match(/Free · Works offline · No ads/g)||[]).length,1);
+  assert.equal((html.match(/Free · Open source · Works offline · No ads/g)||[]).length,1);
 });
 test('Guru Dakshina uses the configured link and opens safely in a new tab',()=>{
   const initial=render().html;
@@ -81,7 +81,11 @@ test('landing keeps saved designs and progress local with no account and analyti
   assert.match(rd('js/config.js'),/ANALYTICS:\{handler:null,endpoint:null\}/);
 });
 test('landing has no third-party or real-person names and no emoji',()=>{
-  const txt=text(render().html);
+  // The user explicitly requested this GitHub link; it is the only brand-name exception.
+  const html=render().html;
+  const repoLinks=html.match(/<a class="lrepo"[^]*?<\/a>/g)||[];
+  assert.equal(repoLinks.length,1);
+  const txt=text(html.replace(repoLinks[0],''));
   assert.ok(!C7.test(txt),'name found: '+(txt.match(C7)||[])[0]);
   assert.ok(!EMOJI.test(txt));
 });
@@ -94,4 +98,22 @@ test('support link is a 44 px tap target, styled with tokens, and keyboard focus
 });
 test('modal makes the landing inert while open, so focus stays in the dialog',()=>{
   assert.ok(APP.includes("document.querySelectorAll('header,main,#landing')"));
+});
+
+test('landing links to the configured public source repository',()=>{
+  const {html,ctx}=render();
+  const links=html.match(/<a class="lrepo"[^]*?<\/a>/g)||[];
+  assert.equal(links.length,1);
+  const a=links[0];
+  assert.equal(vm.runInContext('CONFIG.REPO_URL',ctx),'https://github.com/Xdev200/SysDraw');
+  assert.match(a,/href="https:\/\/github\.com\/Xdev200\/SysDraw"/);
+  assert.match(a,/target="_blank"/);
+  assert.match(a,/rel="noopener noreferrer"/);
+  assert.match(a,/aria-label="View source on GitHub \(opens in a new tab\)"/);
+  assert.equal(text(a.replace('&nbsp;',' ')),'View source on GitHub');
+  assert.match(a,/<svg[^>]*aria-hidden="true"/);
+  assert.doesNotMatch(a,/<img\b/);
+  const rule=(CSS.match(/#landing \.lrepo,#landing \.lrepo:visited\{[^}]*\}/)||[''])[0];
+  assert.match(rule,/min-height:44px/);
+  assert.match(rule,/color:var\(--txt\)/);
 });

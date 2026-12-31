@@ -23,7 +23,7 @@ const ITEMS=[
  [16,'Learn first',['Read first (optional) · <span class=mut>'],["books')}Learn first"]],
  [17,'affiliate block',['AFFILIATES:[]'],['Example Course (placeholder)']],
  [18,'profile reset',["Delete all XP, stars, streak and badges on this browser? Saved designs stay. This can"],["confirm('Reset all progress?')"]],
- [19,'landing description',['Practise system design by building architectures on a canvas and getting feedback','Free · Works offline · No ads'],["label:'SPOF on one server'","label:'No SPOF'",'100K RPS']],
+ [19,'landing description',['Practise system design by building architectures on a canvas and getting feedback','Free · Open source · Works offline · No ads'],["label:'SPOF on one server'","label:'No SPOF'",'100K RPS']],
  [20,'free-build panel',['Free build: no scenario and no XP. Check design runs 4 basic checks (entry, database, monitoring, everything wired).'],['Sandbox mode:','quick sanity review']],
 ];
 for(const [n,label,after,before] of ITEMS)test('#'+n+' '+label+': After present, Before gone',()=>{

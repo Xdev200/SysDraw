@@ -26,7 +26,7 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
     overflow:l.scrollWidth>l.clientWidth+1||document.documentElement.scrollWidth>innerWidth+1,
     fits:l.scrollHeight<=l.clientHeight+1,
     hex:[...s.querySelectorAll('*')].some(e=>[...e.attributes].some(a=>/#[0-9a-f]{3,8}\b/i.test(a.value))),
-    copy:l.querySelector('h1').textContent.trim()==='Learn system design by building it.'&&/Free · Works offline · No ads/.test(l.innerText)};
+    copy:l.querySelector('h1').textContent.trim()==='Learn system design by building it.'&&/Free · Open source · Works offline · No ads/.test(l.innerText)};
   });
   t(!!s,tag+'scene is present');
   t(!!s&&s.hidden==='true'&&s.focusable===0,tag+'scene is aria-hidden and has no focusable elements');

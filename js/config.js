@@ -11,6 +11,8 @@ const CONFIG={
   STORIES_UI:false,
   // Guru Dakshina support link on the landing page (https). Empty hides the support button and its line.
   GURU_DAKSHINA_URL:'',
+  // Public source repository. Empty hides the GitHub links; rebuild /learn pages after changing it.
+  REPO_URL:'https://github.com/Xdev200/SysDraw',
   // Tiers that are playable right now. Other tiers show as 'Coming soon' on the campaign map,
   // and badges tied to them are hidden.
   LIVE_TIERS:['Beginner','Intermediate','Advanced'],
