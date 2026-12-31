@@ -383,18 +383,19 @@ const CSS='/* '+MARK+'. Do not edit by hand. Static /learn/ pages; colours, type
 'a:focus-visible,.btn:focus-visible{outline:3px solid var(--c-indigo);outline-offset:2px}\n'+
 '.skip{position:absolute;left:-9999px;top:0;background:var(--surface-raised);padding:var(--s-2) var(--s-3);border:var(--bw) solid var(--line)}\n'+
 '.skip:focus{left:var(--s-2);z-index:2}\n'+
-'.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);padding:var(--s-3) var(--s-5);background:var(--header-bg);color:var(--text-on-header);border-bottom:var(--bw-strong) solid var(--line)}\n'+
+'.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);padding:var(--s-3) var(--s-5) calc(var(--s-3) + 5px);background:var(--header-bg);color:var(--text-on-header)}\n'+
+'.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--edge-stripe)}\n'+
 '.top a{color:var(--text-on-header)}\n'+
-'.brand{font:700 var(--fs-xl)/1 var(--font-display);text-decoration:none}\n'+
+'.brand{font:800 18px/1 var(--font-display);letter-spacing:-.015em;text-decoration:none;background:var(--enamel);color:var(--text-on-accent);border:1.5px solid var(--enamel-rim);border-radius:var(--r-sm);padding:5px 12px}\n'+
 '.top nav{display:flex;gap:var(--s-4);font-weight:600}\n'+
 '.wrap{max-width:820px;margin:0 auto;padding:var(--s-5) var(--s-5) var(--s-6)}\n'+
 '.crumbs ol{display:flex;flex-wrap:wrap;gap:var(--s-2);list-style:none;margin:0 0 var(--s-4);padding:0;font-size:var(--fs-sm);color:var(--text-mut)}\n'+
 '.crumbs li+li::before{content:"/";margin-right:var(--s-2);color:var(--text-mut)}\n'+
 'h1,h2,h3{font-family:var(--font-display);line-height:var(--lh-tight);margin:0}\n'+
-'h1{font-size:var(--fs-2xl);margin-bottom:var(--s-3);overflow-wrap:anywhere}\n'+
+'h1{font-size:var(--fs-2xl);font-weight:800;letter-spacing:-.03em;margin-bottom:var(--s-3);overflow-wrap:anywhere}\n'+
 'h2{font-size:var(--fs-xl);margin:var(--s-5) 0 var(--s-3)}\n'+
 'h3{font-size:var(--fs-lg);margin:var(--s-4) 0 var(--s-2)}\n'+
-'.kicker{margin:0 0 var(--s-2);font-size:var(--fs-sm);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-mut)}\n'+
+'.kicker{margin:0 0 var(--s-2);font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mut)}\n'+
 '.summary{font-size:var(--fs-lg);margin:0 0 var(--s-4)}\n'+
 'p{margin:0 0 var(--s-3)}\n'+
 'article section,.angle,.cta{background:var(--surface-raised);border:var(--bw) solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);padding:var(--s-4) var(--s-5);margin:var(--s-4) 0}\n'+
@@ -415,7 +416,7 @@ const CSS='/* '+MARK+'. Do not edit by hand. Static /learn/ pages; colours, type
 '.tracks{display:flex;flex-wrap:wrap;gap:var(--s-3);margin:var(--s-4) 0}\n'+
 '.tracks a{font-weight:700}\n'+
 '.track{margin-top:var(--s-6)}\n'+
-'.count{font:600 var(--fs-sm)/1 var(--font-body);color:var(--text-mut);margin-left:var(--s-2);white-space:nowrap}\n'+
+'.count{font:400 var(--fs-xs)/1 var(--font-mono);color:var(--text-mut);margin-left:var(--s-2);white-space:nowrap}\n'+
 '.cat{margin:var(--s-4) 0;background:var(--surface-raised);border:var(--bw) solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);padding:var(--s-3) var(--s-5) var(--s-4)}\n'+
 '.cat h3{margin-top:var(--s-2)}\n'+
 'ul.topics{list-style:none;margin:0;padding:0}\n'+

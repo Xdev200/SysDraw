@@ -26,7 +26,7 @@ const PAGES=['/learn/','/learn/caching/','/learn/fsd-07-01/','/learn/fsd-01-12/'
    t(r.scripts===0&&r.bad.length===0,tag+u+': no scripts except the theme bootstrap and the sidebar scripts, no inline handlers ('+r.scripts+', '+r.bad.length+')');
    t(r.csp.length===0,tag+u+': 0 CSP violations'+(r.csp.length?' ('+r.csp.join(' | ')+')':''));
    t(!r.over,tag+u+': no horizontal overflow (scrollWidth '+r.sw+')');
-   t(r.bg==='rgb(244, 236, 216)'&&/Bricolage/.test(r.font)&&r.sheets.length===2&&r.sheets.every(n=>n>0),tag+u+': styled from tokens (bg '+r.bg+', h1 '+r.font.split(',')[0]+', sheets '+r.sheets.join('/')+')');
+   t(r.bg==='rgb(236, 238, 237)'&&/IBM Plex Sans/.test(r.font)&&r.sheets.length===2&&r.sheets.every(n=>n>0),tag+u+': styled from tokens (bg '+r.bg+', h1 '+r.font.split(',')[0]+', sheets '+r.sheets.join('/')+')');
    t(r.canon===('https://sysdraw-pink.vercel.app'+u),tag+u+': canonical '+r.canon);
    t(r.open.length>=1&&r.open.every(x=>u==='/learn/'?/^\/#learn=(backend|frontend)$/.test(x):x==='/#learn='+(/^\/learn\/fsd-/.test(u)?'frontend':'backend'))&&r.practise.length>=1&&r.practise.every(x=>x==='/?app=1'),tag+u+': CTAs '+r.open.join(',')+' / '+r.practise.join(','));
    t(errs.length===e0,tag+u+': 0 console/page errors'+(errs.length>e0?' ('+errs.slice(e0).join(' | ')+')':''));

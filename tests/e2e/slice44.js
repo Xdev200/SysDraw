@@ -42,7 +42,7 @@ const OFL=['OFL-BricolageGrotesque.txt','OFL-IBMPlexSans.txt','OFL-IBMPlexMono.t
  const st=await A.ev(()=>({b:document.fonts.check('700 20px "Bricolage Grotesque"'),s:document.fonts.check('400 16px "IBM Plex Sans"')&&document.fonts.check('700 16px "IBM Plex Sans"'),
   body:getComputedStyle(document.body).fontFamily,h1:getComputedStyle(document.querySelector('#landing h1')).fontFamily,csp:window.__csp}));
  t(st.b&&st.s,'Bricolage Grotesque 700 and IBM Plex Sans 400 and 700 (one variable file) are loaded on the landing page');
- t(/^"IBM Plex Sans"/.test(st.body)&&/^"Bricolage Grotesque"/.test(st.h1),'body uses the Plex Sans stack, the landing h1 the Bricolage stack ('+st.body+' | '+st.h1+')');
+ t(/^"IBM Plex Sans"/.test(st.body)&&/^"IBM Plex Sans"/.test(st.h1),'body and landing h1 use the IBM Plex Sans stack ('+st.body+' | '+st.h1+')');
  t(st.csp.length==0,'no CSP violation on the landing page '+st.csp.join(' '));
  // 3. the app: no CSP violation, grain only on #pal, brief upright, mono token stack
  await p.goto(BASE+'?app=1');await p.waitForFunction(()=>typeof SysDraw=='object');await A.ev(()=>document.fonts.ready);await sleep(500);await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true)});
@@ -54,6 +54,6 @@ const OFL=['OFL-BricolageGrotesque.txt','OFL-IBMPlexSans.txt','OFL-IBMPlexMono.t
  t(ui.brief.fs=='normal'&&ui.brief.bg=='none'&&ui.brief.col!='rgba(0, 0, 0, 0)','the scenario brief is upright on a flat colour ('+ui.brief.col+')');
  t(ui.mn.bg=='none'&&ui.mn.col!='rgba(0, 0, 0, 0)','campaign tiles keep their flat colour without grain ('+ui.mn.col+')');
  t(/^url\("data:image\/svg\+xml/.test(ui.pal),'#pal keeps the wood grain');
- t(/^"IBM Plex Mono"/.test(ui.mono)&&/^"Bricolage Grotesque"/.test(ui.logo),'the mono token resolves to the mono stack, the logo the display stack');
+ t(/^"IBM Plex Mono"/.test(ui.mono)&&/^"IBM Plex Sans"/.test(ui.logo),'the mono token resolves to the mono stack, the logo the display stack');
  t(ui.csp.length==0,'no CSP violation in the app '+ui.csp.join(' '));
  t(errs.length==0,'no console/page errors '+errs.join(' | '));await b.close();srv.close()})();

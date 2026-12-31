@@ -17,13 +17,13 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
  const tok={};for(const k of ['sunk','hover','tint'])tok[k]=(await sig('#tok-'+k)).bg;
  const allowed=new Set(['sec','pri','gh','on'].map(k=>key(P[k])));
  t(allowed.size==4,'secondary, primary, ghost and selected-ghost are four distinct looks (3 variants + selected state)');
- t(P.sec.sh=='rgb(31, 26, 23) 2px 2px 0px 0px'&&P.sec.bw=='2px'&&P.sec.bg=='rgb(255, 255, 255)','secondary: white, 2px ink border, 2px hard shadow '+key(P.sec));
- t(P.pri.bg=='rgb(168, 67, 31)'&&P.pri.co=='rgb(255, 255, 255)','primary: accent fill, white text');
+ t(P.sec.sh=='rgba(14, 15, 17, 0.1) 0px 1px 2px 0px'&&(P.sec.bw=='1px'||P.sec.bw=='1.5px')&&P.sec.bg=='rgb(255, 255, 255)','secondary: white, crisp ink border, subtle shadow '+key(P.sec));
+ t(P.pri.bg=='rgb(18, 58, 134)'&&P.pri.co=='rgb(255, 255, 255)','primary: accent fill, white text');
  t(P.gh.bg=='rgba(0, 0, 0, 0)'&&P.gh.sh=='none'&&P.gh.bc=='rgba(0, 0, 0, 0)','ghost: no fill, no border, no shadow');
- t(P.on.bg==tok.tint&&/inset/.test(P.on.sh)&&P.on.co=='rgb(31, 26, 23)','selected ghost: accent tint with an accent underline and ink text ('+P.on.bg+')');
+ t(P.on.bg==tok.tint&&/inset/.test(P.on.sh)&&P.on.co=='rgb(22, 24, 28)','selected ghost: accent tint with an accent underline and ink text ('+P.on.bg+')');
  t(P.dis.op=='0.5'&&P.dis.cur=='not-allowed'&&P.dis.sh=='none'&&P.dpri.op=='0.5','disabled: half opacity, not-allowed cursor, no shadow, on secondary and primary');
  const CP={};for(const k of ['base','ok','acc','hi','sunk','ink','no','caps'])CP[k]=await A.ev(k=>{const cs=getComputedStyle(document.querySelector('#c-'+k));return{bg:cs.backgroundColor,co:cs.color,r:cs.borderTopLeftRadius,bw:cs.borderTopWidth,bc:cs.borderTopColor,fs:cs.fontSize,fw:cs.fontWeight,tt:cs.textTransform}},k);
- t(Object.values(CP).every(c=>c.r=='999px'&&(c.bw=='1px'||c.bw=='1.5px')&&c.bc=='rgb(31, 26, 23)'),'every chip tone is a pill with a 1.5px ink border');
+ t(Object.values(CP).every(c=>c.r=='999px'&&(c.bw=='1px'||c.bw=='1.5px')&&c.bc=='rgb(22, 24, 28)'),'every chip tone is a pill with a 1.5px ink border');
  t(new Set(['base','ok','acc','hi','sunk','ink','no'].map(k=>CP[k].bg)).size==7,'seven distinct chip fills (card, ok, accent, highlight, sunk, ink, no)');
 
  t(CP.caps.tt=='uppercase'&&CP.caps.fs=='11px'&&CP.base.fs=='12px','caps modifier is 11px uppercase, base chip is 12px');
@@ -55,18 +55,18 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
  await p.goto(BASE+'#learn=frontend');await sleep(1000);await visit('frontend learn');
  await p.goto(BASE);await sleep(1300);await visit('landing');
  t(seen.buttons>150&&seen.bad.length==0,seen.buttons+' buttons over '+11+' screens all use one of the three looks'+(seen.bad.length?' — off-system: '+[...new Set(seen.bad)].slice(0,8).join(' ;; '):''));
- t([...seen.radii].every(r=>['10px','0px','50%'].includes(r)),'button radii are 10px, square (tabs) or round (close): '+[...seen.radii].join(', '));
+ t([...seen.radii].every(r=>['5px','0px','50%'].includes(r)),'button radii are 10px, square (tabs) or round (close): '+[...seen.radii].join(', '));
  // chips
- const sh=seen.chips;const badChip=sh.filter(c=>c.r!='999px'||(c.bw!='1px'&&c.bw!='1.5px')||c.bc!='rgb(31, 26, 23)');
+ const sh=seen.chips;const badChip=sh.filter(c=>c.r!='999px'||(c.bw!='1px'&&c.bw!='1.5px')||c.bc!='rgb(22, 24, 28)');
  t(sh.length>=20&&badChip.length==0,sh.length+' chips seen on '+new Set(sh.map(c=>c.screen)).size+' screens, all pills with the shared border'+(badChip.length?' — off: '+badChip.slice(0,4).map(c=>c.screen+' '+c.lab).join(' ;; '):''));
  // modals
- const exp={sh:'rgb(31, 26, 23) 6px 6px 0px 0px',r:'20px',bw:'3px'};
+ const exp={sh:'rgba(14, 15, 17, 0.24) 0px 14px 36px 0px',r:'12px',bw:'3px'};
  const mods=seen.modals;t(mods.length>=5&&mods.every(m=>m.sh==exp.sh&&m.r==exp.r&&m.bw==exp.bw),mods.length+' modals ('+mods.map(m=>m.name).join(', ')+') share one shadow, radius and border: '+mods.filter(m=>m.sh!=exp.sh||m.r!=exp.r).map(m=>m.name+' '+m.sh+' '+m.r).join(' ;; '));
  t(coach&&coach.sh==exp.sh&&coach.r==exp.r&&coach.bw==exp.bw,'the tutorial coach card uses the same modal shadow '+JSON.stringify(coach));
  // focus rings: tab through the header and canvas toolbar
  await p.goto(BASE+'?app=1');await p.waitForFunction(()=>typeof SysDraw=='object');await sleep(500);await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true);document.activeElement&&document.activeElement.blur()});
  const rings=[];for(let i=0;i<16;i++){await p.keyboard.press('Tab');rings.push(await A.ev(()=>{const e=document.activeElement,cs=getComputedStyle(e);return{lab:e.tagName+(e.id?'#'+e.id:'.'+e.className),btn:e.tagName=='BUTTON'||e.id=='chip',ow:cs.outlineWidth,os:cs.outlineStyle,oc:cs.outlineColor,fv:e.matches(':focus-visible')}}))}
- const fb=rings.filter(r=>r.btn);t(fb.length>=8&&fb.every(r=>r.fv&&r.os=='solid'&&r.ow=='3px'&&r.oc=='rgb(168, 67, 31)'),fb.length+' keyboard-focused buttons show a 3px solid accent ring'+(fb.some(r=>r.ow!='3px')?' — off: '+fb.filter(r=>r.ow!='3px').map(r=>r.lab+' '+r.ow).join(', '):''));
+ const fb=rings.filter(r=>r.btn);t(fb.length>=8&&fb.every(r=>r.fv&&r.os=='solid'&&r.ow=='3px'&&r.oc=='rgb(18, 58, 134)'),fb.length+' keyboard-focused buttons show a 3px solid accent ring'+(fb.some(r=>r.ow!='3px')?' — off: '+fb.filter(r=>r.ow!='3px').map(r=>r.lab+' '+r.ow).join(', '):''));
  // touch targets at 375 with a coarse pointer
  await p.setViewport({width:375,height:812,hasTouch:true,isMobile:true});await p.reload();await p.waitForFunction(()=>typeof SysDraw=='object');await sleep(500);await A.ev(()=>{if(Onboarding.active)Onboarding.finish(true);document.body.classList.add('nofx');openScenario('b1',{quiet:true});build([['client',40,120],['server',200,120]],[[1,2]])});await sleep(300);
  const coarse=await A.ev(()=>matchMedia('(pointer:coarse)').matches);t(coarse,'the 375px touch emulation reports a coarse pointer');

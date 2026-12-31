@@ -22,8 +22,8 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
    const tag='landing '+w+' '+theme;
    t(r.outside.length===0&&!r.horizontal,tag+': content and controls stay within the viewport width '+r.outside.join(', '));
    t(r.overlaps.length===0,tag+': header, copy and footer do not overlap '+r.overlaps.join(', '));
-   t(r.bg===(theme==='dark'?'rgb(30, 25, 22)':'rgb(244, 236, 216)'),tag+': background follows the theme ('+r.bg+')');
-   t(r.color===(theme==='dark'?'rgb(241, 231, 211)':'rgb(31, 26, 23)'),tag+': text follows the theme ('+r.color+')');
+   t(r.bg===(theme==='dark'?'rgb(22, 24, 28)':'rgb(236, 238, 237)'),tag+': background follows the theme ('+r.bg+')');
+   t(r.color===(theme==='dark'?'rgb(238, 241, 243)':'rgb(22, 24, 28)'),tag+': text follows the theme ('+r.color+')');
    t(r.controls.length===5&&r.controls.every(c=>c.w>=44&&c.h>=44),tag+': all five controls are at least 44x44 '+JSON.stringify(r.controls));
   }
   t(await p.evaluate(()=>[...document.getElementById('landing').getAnimations({subtree:true})].every(a=>a.effect.target.closest('#lScene'))),'landing '+w+': only the decorative 3D hero scene animates');

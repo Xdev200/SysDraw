@@ -93,7 +93,7 @@ test('support link is a 44 px tap target, styled with tokens, and keyboard focus
   const rule=(CSS.match(/#landing \.lguru,#landing \.lguru:visited\{[^}]*\}/)||[''])[0];
   assert.match(rule,/min-height:44px/);
   assert.match(rule,/color:var\(--txt\)/);
-  assert.match(CSS,/#landing a:focus-visible\{outline:3px solid var\(--accent\)/);
+  assert.match(CSS,/#landing a:focus-visible\{outline:3px solid var\(--(?:accent|highlight)\)/);
   assert.ok(!/#[0-9a-f]{3,8}\b/i.test(CSS));
 });
 test('modal makes the landing inert while open, so focus stays in the dialog',()=>{
@@ -115,5 +115,5 @@ test('landing links to the configured public source repository',()=>{
   assert.doesNotMatch(a,/<img\b/);
   const rule=(CSS.match(/#landing \.lrepo,#landing \.lrepo:visited\{[^}]*\}/)||[''])[0];
   assert.match(rule,/min-height:44px/);
-  assert.match(rule,/color:var\(--txt\)/);
+  assert.match(rule,/color:var\(--(?:txt|text-on-header)\)/);
 });

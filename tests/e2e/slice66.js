@@ -53,7 +53,7 @@ const words=html=>html.replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ').spli
    t(r.scripts===0&&r.bad.length===0,tag+u+': no scripts except the theme bootstrap and the sidebar scripts, no inline handlers ('+r.scripts+', '+r.bad.length+')');
    t(r.csp.length===0,tag+u+': 0 CSP violations'+(r.csp.length?' ('+r.csp.join(' | ')+')':''));
    t(!r.over,tag+u+': no horizontal overflow (scrollWidth '+r.sw+')');
-   t(r.bg==='rgb(244, 236, 216)'&&/Bricolage/.test(r.font),tag+u+': styled from tokens (bg '+r.bg+', h1 '+r.font.split(',')[0]+')');
+   t(r.bg==='rgb(236, 238, 237)'&&/IBM Plex Sans/.test(r.font),tag+u+': styled from tokens (bg '+r.bg+', h1 '+r.font.split(',')[0]+')');
    t(r.canon===HOST+u,tag+u+': canonical '+r.canon);
    if(u.endsWith('/story/')){const c=u.replace(/story\/$/,'');
     t(r.links.includes(c),tag+u+': links back to its concept page '+c);
