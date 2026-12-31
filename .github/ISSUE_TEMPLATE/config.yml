@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Xdev200/SysDraw/blob/main/SECURITY.md
+    about: Report security problems privately. Don't post them in public issues.
+  - name: Contributing guide
+    url: https://github.com/Xdev200/SysDraw/blob/main/CONTRIBUTING.md
+    about: Read how to set up SysDraw and propose a change.
