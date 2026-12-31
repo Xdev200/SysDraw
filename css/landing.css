@@ -2,7 +2,7 @@
    Uses only design tokens from css/tokens.css (no hex literals). Shown on a normal visit to
    / or index.html. The workspace is used instead when ?app=1 is present, or when
    the URL hash is #selftest / #show=… (screenshot and test routes). */
-#landing{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;background-color:var(--bg);background-image:var(--tile-wall);color:var(--txt);overflow:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#landing{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;background:var(--blueprint),var(--bg);color:var(--txt);overflow:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 #landing.on{display:flex}
 body.landing-on{overflow:hidden}
 body.landing-on>header,body.landing-on>main{visibility:hidden;pointer-events:none}

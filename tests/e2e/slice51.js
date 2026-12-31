@@ -26,6 +26,8 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
    t(r.color===(theme==='dark'?'rgb(238, 241, 243)':'rgb(22, 24, 28)'),tag+': text follows the theme ('+r.color+')');
    t(r.controls.length===5&&r.controls.every(c=>c.w>=44&&c.h>=44),tag+': all five controls are at least 44x44 '+JSON.stringify(r.controls));
   }
+  // Let the short colour transitions from the theme switch finish before checking remaining motion.
+  await p.evaluate(async()=>{const a=[...document.getElementById('landing').getAnimations({subtree:true})].filter(a=>a instanceof CSSTransition);await Promise.race([Promise.allSettled(a.map(a=>a.finished)),new Promise(r=>setTimeout(r,2000))])});
   t(await p.evaluate(()=>[...document.getElementById('landing').getAnimations({subtree:true})].every(a=>a.effect.target.closest('#lScene'))),'landing '+w+': only the decorative 3D hero scene animates');
   const before=await p.evaluate(()=>document.documentElement.getAttribute('data-theme'));
   await p.click('#landing [data-theme-toggle]');await sleep(100);

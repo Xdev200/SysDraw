@@ -53,7 +53,7 @@ const OFL=['OFL-BricolageGrotesque.txt','OFL-IBMPlexSans.txt','OFL-IBMPlexMono.t
   return{brief:probe('brief'),mn:probe('mn'),pal:getComputedStyle(document.querySelector('#pal')).backgroundImage,mono,logo:getComputedStyle(document.querySelector('.logo')).fontFamily,csp:window.__csp}});
  t(ui.brief.fs=='normal'&&ui.brief.bg=='none'&&ui.brief.col!='rgba(0, 0, 0, 0)','the scenario brief is upright on a flat colour ('+ui.brief.col+')');
  t(ui.mn.bg=='none'&&ui.mn.col!='rgba(0, 0, 0, 0)','campaign tiles keep their flat colour without grain ('+ui.mn.col+')');
- t(/^url\("data:image\/svg\+xml/.test(ui.pal),'#pal keeps the wood grain');
+ t(/system-design-(light|dark)-faint\.svg/.test(ui.pal),'#pal shows the faint system design pattern');
  t(/^"IBM Plex Mono"/.test(ui.mono)&&/^"IBM Plex Sans"/.test(ui.logo),'the mono token resolves to the mono stack, the logo the display stack');
  t(ui.csp.length==0,'no CSP violation in the app '+ui.csp.join(' '));
  t(errs.length==0,'no console/page errors '+errs.join(' | '));await b.close();srv.close()})();

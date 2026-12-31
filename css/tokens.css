@@ -81,9 +81,9 @@
   /* motion */
   --dur-fast:.12s; --dur-med:.22s;
 
-  /* textures: subway ceramic tile pattern for #pal (--grain) & landing wall (--tile-wall), plus tactile yellow edge stripe */
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23C5C9C8' stroke-width='1' opacity='.75'%3E%3Cpath d='M0 .5H64M0 16.5H64M32 0V16M0 16V32M64 16V32'/%3E%3C/g%3E%3C/svg%3E");
-  --tile-wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='none' stroke='%23C5C9C8' stroke-width='1.2' opacity='.7'%3E%3Cpath d='M0 .6H96M0 24.6H96M48 0V24M0 24V48M96 24V48'/%3E%3C/g%3E%3C/svg%3E");
+  /* textures: system design blueprint for the landing page, #pal (--grain) and /learn; plus tactile yellow edge stripe */
+  --grain:url("system-design-light-faint.svg") 0 0/640px 640px;
+  --blueprint:url("system-design-light.svg") 0 0/640px 640px;
   --edge-stripe:radial-gradient(circle at 6px 3px,#C98F00 0,#C98F00 1.7px,transparent 2px) 0 0/12px 6px,#F2B31B;
   --waves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M0 30C20 10 40 50 60 30S100 10 120 30' fill='none' stroke='%2316181C' stroke-width='2.5' opacity='.22'/%3E%3C/svg%3E");
   --grid:linear-gradient(#16181C 1.5px,transparent 1.5px) 0 0/18px 18px,linear-gradient(90deg,#16181C 1.5px,transparent 1.5px) 0 0/18px 18px;
@@ -125,8 +125,8 @@ html[data-theme="dark"]{
   --ic-client:#EEF1F3; --ic-edge:#5CC8D4; --ic-compute:#FF857D; --ic-data:#7CB2FF;
   --ic-realtime:#C992F0; --ic-security:#F5A855; --ic-observe:#6AD99B;
 
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23323842' stroke-width='1' opacity='.75'%3E%3Cpath d='M0 .5H64M0 16.5H64M32 0V16M0 16V32M64 16V32'/%3E%3C/g%3E%3C/svg%3E");
-  --tile-wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='none' stroke='%232B3038' stroke-width='1.2' opacity='.85'%3E%3Cpath d='M0 .6H96M0 24.6H96M48 0V24M0 24V48M96 24V48'/%3E%3C/g%3E%3C/svg%3E");
+  --grain:url("system-design-dark-faint.svg") 0 0/640px 640px;
+  --blueprint:url("system-design-dark.svg") 0 0/640px 640px;
   --waves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M0 30C20 10 40 50 60 30S100 10 120 30' fill='none' stroke='%23EEF1F3' stroke-width='2.5' opacity='.22'/%3E%3C/svg%3E");
   --grid:linear-gradient(#EEF1F3 1.5px,transparent 1.5px) 0 0/18px 18px,linear-gradient(90deg,#EEF1F3 1.5px,transparent 1.5px) 0 0/18px 18px;
 }

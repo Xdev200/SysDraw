@@ -8,7 +8,7 @@ const LEGACY={cream:'#ECEEED',paper:'#FBFCFB',wood:'#DFE2E1',wood2:'#D2D6D5',sal
 const SEMANTIC=['surface','surface-raised','surface-sunk','surface-sunk-2','surface-card','text','text-mut','text-on-accent','text-hint','accent','accent-fill','accent-tint','accent-warm','accent-warm-ink','highlight','highlight-tint','header-bg','ok','ok-fill','ok-tint','bad','line','rule','node-bg','node-stroke','node-sel','port','edge','edge-sel','bw','bw-strong','r-sm','r-md','r-lg','r-pill','sh-1','sh-2','sh-3','s-1','s-2','s-3','s-4','s-5','s-6','font-display','font-body','font-mono','fs-xs','fs-sm','fs-md','fs-lg','fs-xl','fs-2xl','lh-tight','lh-body','dur-fast','dur-med'];
 const RAW=['c-paper','c-paper-2','c-ink','c-chai','c-terra','c-terra-ink','c-turmeric','c-pass','c-pass-ink','c-pass-fill','c-fail','c-mut','c-rule'];
 // sha1 (12 hex) of the three texture strings in tokens.css (W2-2a: recoloured from cobalt/tan to ink/rule; shapes unchanged)
-const TEX={grain:'52a175ebc21d',waves:'b4d236d34a74',grid:'7752de3ce54b'};
+const TEX={grain:'a702a510c36e',waves:'b4d236d34a74',grid:'7752de3ce54b'};
 (async()=>{const srv=await start(0);const BASE='http://localhost:'+srv.address().port+'/';const {b,errs}=await launch();const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  const get=async u=>{const r=await fetch(BASE+u);return{status:r.status,h:Object.fromEntries(r.headers),text:await r.text()}};
  const tk=await get('css/tokens.css'),ap=await get('css/app.css'),ld=await get('css/landing.css');

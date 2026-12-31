@@ -377,7 +377,8 @@ const LESSON_CSS='.lesson{margin:var(--s-4) 0}\n'+
 const CSS='/* '+MARK+'. Do not edit by hand. Static /learn/ pages; colours, type and spacing come from css/tokens.css. */\n'+
 '*{box-sizing:border-box}\n'+
 'html{-webkit-text-size-adjust:100%}\n'+
-'body{margin:0;background:var(--surface);color:var(--text);font:var(--fs-md)/var(--lh-body) var(--font-body)}\n'+
+'body{margin:0;background:url("../css/system-design-light-faint.svg") 0 0/640px 640px,var(--surface);color:var(--text);font:var(--fs-md)/var(--lh-body) var(--font-body)}\n'+
+'html[data-theme="dark"] body{background-image:url("../css/system-design-dark-faint.svg"),none}\n'+
 'a{color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:2px}\n'+
 'a:hover{color:var(--accent-hover)}\n'+
 'a:focus-visible,.btn:focus-visible{outline:3px solid var(--c-indigo);outline-offset:2px}\n'+
