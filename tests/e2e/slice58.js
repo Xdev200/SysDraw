@@ -23,12 +23,12 @@ const { start } = require('./serve');
       const land = await A.ev(() => {
         const txt = document.body.innerText || '';
         const ov = document.documentElement.scrollWidth > window.innerWidth + 1;
-        const hasCache = !!document.querySelector('#landing .lpromise') && document.querySelector('#landing .lpromise').textContent.trim() === 'Free Open source Works offline No ads';
+        const hasCache = !!document.querySelector('#landing .lpromise') && document.querySelector('#landing .lpromise').textContent.trim() === 'Free Open source Works offline';
         const noFake = !/p99\s*(<|840)/i.test(txt) && !/100K\s*RPS/i.test(txt);
         return { ov, hasCache, noFake };
       });
       t(!land.ov, tag + 'landing no horizontal overflow');
-      t(land.hasCache, tag + 'landing shows Free · Open source · Works offline · No ads');
+      t(land.hasCache, tag + 'landing shows Free · Open source · Works offline');
       t(land.noFake, tag + 'landing demo has qualitative checks (no p99/100K RPS)');
       t(errs.length === 0, tag + 'landing zero console/page errors (' + errs.length + ')');
       await b.close();

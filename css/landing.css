@@ -153,10 +153,13 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
 @media (min-width:981px){
   .lh-blueprint .lbp-canvas{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
   .lh-blueprint .lbp-svg,.lh-blueprint .lbp-check{flex:none}
-  .lcopy{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto auto auto}
+  .lhero{grid-template-rows:minmax(0,1fr) auto;row-gap:18px}
+  .lhero>.lcopy{grid-column:1;grid-row:1}
+  .lhero>.lh-blueprint{grid-column:2;grid-row:1 / 3}
+  .lhero>.lpromise{grid-column:1;grid-row:2;margin:0}
+  .lcopy{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto auto}
   .lcopy .lkicker{min-height:47px;margin-bottom:16px}
   .lcopy .lsteps{align-self:center;margin:0 0 20px}
-  .lcopy .lpromise{margin-top:18px}
 }
 
 @media (min-width:981px) and (max-width:1200px){
@@ -168,6 +171,7 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
 }
 @media (max-width:980px){
   .lhero{grid-template-columns:1fr;gap:24px;max-width:680px;padding:28px 24px;text-align:left}
+  .lhero>.lpromise{margin:0;justify-content:center}
   .lcopy{padding:0}
   #landing .lcopy h1{font-size:clamp(36px,8vw,56px)}
 }
@@ -191,15 +195,15 @@ body.landing-on #toasts,body.landing-on #confetti,body.landing-on #coach,body.la
   .lsteps li{font-size:10.5px;gap:3px;padding:8px 8px;text-wrap:balance}
   .lcta{flex-direction:column;margin-bottom:16px}
   #landing .lcta button{width:100%;min-height:46px;font-size:16px}
-  #landing .lcta-pri{padding:8px 10px 8px 16px;}
+  #landing .lcta-pri{padding:8px 10px 8px 16px}
   .llearn{gap:8px}
   #landing .lguide{min-height:52px;padding:7px 8px 7px 10px;gap:7px;border-left-width:3px}
   .ltrack-icon{width:26px;height:28px;padding:3px}
   .ltrack-name{font-size:14px}
   .ltrack-count{font-size:10.5px}
   .ltrack-arrow{display:none}
-  .lpromise{margin-top:14px;gap:4px;font-size:10px;justify-content:space-between}
-  .lpromise>span{padding:3px 5px;gap:4px}
+  .lhero>.lpromise{margin-top:-4px;gap:6px;font-size:11px;justify-content:center}
+  .lpromise>span{padding:4px 8px;gap:5px}
   .lpromise>span::before{width:5px;height:5px}
   #landing .lfoot{width:calc(100% - 28px);padding:16px 0}
   .lsupport{flex-direction:column;gap:10px}

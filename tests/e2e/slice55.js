@@ -19,7 +19,7 @@ const clipFn=el=>{if(!el)return 'missing';const cs=getComputedStyle(el),r=el.get
   const clip=async(p,sel)=>p.evaluate((sel,fn)=>{const c=eval(fn);return c(document.querySelector(sel))},sel,clipFn.toString());
   // ---- landing copy ----
   {const {b,p,errs}=await launch(BASE,{landing:true});await p.setViewport({width:w,height:h});await p.goto(BASE);await sleep(900);
-   for(const [sel,want] of [['#landing h1','Learn system design by building it.'],['#landing .llead','Build architectures on a canvas, catch weak spots, and fix them.'],['#landing .lpromise','Free Open source Works offline No ads']]){
+   for(const [sel,want] of [['#landing h1','Learn system design by building it.'],['#landing .llead','Build architectures on a canvas, catch weak spots, and fix them.'],['#landing .lpromise','Free Open source Works offline']]){
     const r=await p.evaluate((sel,fn)=>{const c=eval(fn),el=document.querySelector(sel);return{text:el?el.textContent.replace(/\s+/g,' ').trim():'',clip:c(el)}},sel,clipFn.toString());
     t(r.text===want,tag+'landing '+sel+': reads "'+want+'" ('+r.text+')');
     t(!/\bSPOF/.test(r.text),tag+'landing '+sel+': plain wording, no "SPOF"');

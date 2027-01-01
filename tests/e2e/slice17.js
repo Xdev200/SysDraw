@@ -16,7 +16,7 @@ const {loadSupport,SUPPORT_URL}=require('./support-config');
  const copy=await A.ev(()=>{const l=document.querySelector('#landing');return{text:l.innerText,lead:l.querySelector('.llead').innerText,promises:[...l.querySelectorAll('.lpromise')].map(e=>e.textContent.trim())}});
  t(/Build architectures on a canvas, catch weak spots, and fix them/.test(copy.lead),'landing explains practising on the canvas and fixing weak spots');
  t(/Start learning/i.test(copy.text)&&/Backend/.test(copy.text)&&/Frontend/.test(copy.text)&&/215/.test(copy.text),'landing names the backend and frontend tracks');
- t(copy.promises.length===1&&copy.promises[0]==='Free Open source Works offline No ads','landing shows one Free · Open source · Works offline · No ads promise');
+ t(copy.promises.length===1&&copy.promises[0]==='Free Open source Works offline','landing shows one Free · Open source · Works offline promise');
  t(await A.ev(()=>!document.querySelector('#landing .ldemo,#landing .lstats,#landing .lhow,#landing .lguides,#landing .lchips')),'removed demo, stats, steps and guide cards are absent');
 
  t(await A.ev(()=>{const l=document.querySelector('#landing'),f=l.querySelector('footer');return CONFIG.GURU_DAKSHINA_URL===''&&!l.querySelector('#lGuru,.lguru-note')&&!/Guru Dakshina|Preview:/i.test(l.textContent)&&!!f&&getComputedStyle(f).paddingTop==='0px'&&getComputedStyle(f).borderTopStyle==='none'}),'Guru Dakshina, its support line and the preview note are hidden when no link is set');

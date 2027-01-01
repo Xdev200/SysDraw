@@ -18,7 +18,7 @@ const {launch,api,sleep}=require('./lib');const {start}=require('./serve');
      overflow:l.scrollWidth>l.clientWidth+1||document.documentElement.scrollWidth>innerWidth+1};
    },link.toString());
    const tag='open source '+w+' '+theme+': ';
-   t(r.promises.length===1&&r.promises[0]==='Free Open source Works offline No ads',tag+'promise includes Open source');
+   t(r.promises.length===1&&r.promises[0]==='Free Open source Works offline',tag+'promise includes Open source');
    t(r.count===1&&safe(r.a)&&r.a.name==='View source on GitHub (opens in a new tab)',tag+'GitHub link has the right URL, target, rel and accessible name '+JSON.stringify(r.a));
    t(!!r.a&&r.a.w>=44&&r.a.h>=44&&r.a.l>=0&&r.a.r<=w+1,tag+'GitHub link is at least 44x44 and inside the viewport');
    t(!r.overflow,tag+'no horizontal overflow');

@@ -26,7 +26,7 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
     fits:l.scrollHeight<=l.clientHeight+1,
     hex:[...s.querySelectorAll('*')].some(e=>[...e.attributes].some(a=>/#[0-9a-f]{3,8}\b/i.test(a.value))),
     copy:l.querySelector('h1').textContent.trim()==='Learn system design by building it.'&&
-      [...l.querySelectorAll('.lpromise>span')].map(e=>e.textContent.trim()).join('|')==='Free|Open source|Works offline|No ads'};
+      [...l.querySelectorAll('.lpromise>span')].map(e=>e.textContent.trim()).join('|')==='Free|Open source|Works offline'};
   });
   t(!!s,tag+'scene is present');
   t(!!s&&s.hidden==='true'&&s.focusable===0,tag+'scene is aria-hidden and has no focusable elements');

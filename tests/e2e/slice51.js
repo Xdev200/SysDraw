@@ -11,7 +11,7 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
     const l=document.getElementById('landing');
     const box=e=>{const b=e.getBoundingClientRect();return{l:b.left,r:b.right,t:b.top,b:b.bottom,w:b.width,h:b.height}};
     const controls=[...l.querySelectorAll('button,a')];
-    const parts=[...l.querySelectorAll('.lhead,.lcopy>*,.lfoot')];
+    const parts=[...l.querySelectorAll(innerWidth>980?'.lhead,.lcopy>*,.lhero>.lpromise,.lfoot':'.lhead,.lcopy>*,.lhero>.lh-blueprint,.lhero>.lpromise,.lfoot')];
     const outside=[...parts,...controls].filter(e=>{const b=box(e);return b.w<=0||(b.h<=0&&!e.matches('.lfoot:empty'))||b.l<0||b.r>innerWidth+1}).map(e=>e.className||e.tagName);
     const overlaps=[];
     for(let i=1;i<parts.length;i++)if(box(parts[i]).t<box(parts[i-1]).b-1)overlaps.push(i);

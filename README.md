@@ -7,7 +7,7 @@
 <!-- When adding these documents, copy the current landing screenshot to docs/screenshot.png. -->
 ![SysDraw home page](docs/screenshot.png)
 
-SysDraw is free, works offline from local files, and has no ads. You don't need an account.
+SysDraw is free and works offline from local files. You don't need an account.
 
 ## Features
 

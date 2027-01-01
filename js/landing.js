@@ -75,9 +75,9 @@ const Landing=(()=>{
             ${trackHTML('backend','Backend','<rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5"/>')}
             ${trackHTML('frontend','Frontend','<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01M10 12l-2 2.5 2 2.5M14 12l2 2.5-2 2.5"/>')}
           </div>
-          <p class="lpromise"><span>Free</span> <span>Open source</span> <span>Works offline</span> <span>No ads</span></p>
         </div>
         ${typeof LandingScene!=='undefined'?LandingScene.html():''}
+        <p class="lpromise"><span>Free</span> <span>Open source</span> <span>Works offline</span></p>
       </section>
     </div>
     ${supportHTML()}`;

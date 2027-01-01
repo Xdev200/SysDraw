@@ -34,10 +34,10 @@ test('landing explains practice and lessons and offers both paths',()=>{
   assert.equal((html.match(/<section\b/g)||[]).length,1,'one landing section');
   for(const removed of ['lstats','ldemo','lhow','lguides','lchips','lChangelog','Read Hinglish Stories'])assert.ok(!html.includes(removed),removed+' is not on the landing page');
 });
-test('landing shows one Free, Works offline, No ads promise',()=>{
+test('landing shows one Free, Open source, Works offline promise',()=>{
   const {html}=render();
   assert.equal((html.match(/class="lpromise"/g)||[]).length,1);
-  assert.equal(text(html.split('<p class="lpromise">')[1].split('</p>')[0]),'Free Open source Works offline No ads');
+  assert.equal(text(html.split('<p class="lpromise">')[1].split('</p>')[0]),'Free Open source Works offline');
 });
 test('Guru Dakshina uses the configured link and opens safely in a new tab',()=>{
   const initial=render().html;

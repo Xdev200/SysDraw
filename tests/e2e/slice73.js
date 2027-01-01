@@ -28,7 +28,12 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
     const b=l.querySelector('.lguide[data-track="'+tr+'"]');
     return b&&b.querySelector('[data-track-count]').textContent===String(live(tr))&&b.getAttribute('aria-label').includes(live(tr)+' lessons');
    });
-   const items=[...copy.querySelectorAll('h1,.ltitle-line,.lmark,.lkicker,.llead,.lsteps li,.lcta button,.lguide,.lpromise>span')];
+   const items=[...copy.querySelectorAll('h1,.ltitle-line,.lmark,.lkicker,.llead,.lsteps li,.lcta button,.lguide')];
+   const promises=[...l.querySelectorAll('.lpromise')],promise=promises[0],pr=promise.getBoundingClientRect();
+   const placement=promises.length===1&&!/\bno[ -]?ads\b/i.test(l.textContent)&&
+    [...promise.children].map(e=>e.textContent.trim()).join('|')==='Free|Open source|Works offline'&&
+    (innerWidth<=980?pr.top>=pb.bottom&&pr.bottom<=l.querySelector('.lhero').getBoundingClientRect().bottom:
+     Math.abs(pr.left-cb.left)<=1&&pr.right<=cb.right+1&&pr.top>=cb.bottom&&Math.abs(pr.bottom-pb.bottom)<=1);
    const outside=items.filter(e=>{const r=e.getBoundingClientRect();return r.left<cb.left-1||r.right>cb.right+1}).map(e=>e.className||e.tagName);
    const mark=l.querySelector('.lmark').getBoundingClientRect(),first=document.createRange();
    first.selectNodeContents(l.querySelector('.ltitle-line'));
@@ -37,7 +42,8 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
     overflow:l.scrollWidth>l.clientWidth+1||document.documentElement.scrollWidth>innerWidth+1,
     outside,tracks,total:+l.querySelector('[data-lessons]').textContent===live('backend')+live('frontend'),
     steps:[...l.querySelectorAll('.lsteps li')].map(e=>e.lastElementChild.textContent.trim()).join('|'),
-    aligned:innerWidth<=980||(Math.abs(cb.top-pb.top)<=1&&Math.abs(cb.bottom-pb.bottom)<=1),
+    aligned:innerWidth<=980||(Math.abs(cb.top-pb.top)<=1&&Math.abs(pr.bottom-pb.bottom)<=1),
+    placement,
     separated:mark.top>=l.querySelector('.ltitle-line').getBoundingClientRect().bottom-4,
     firstBottom
    };
@@ -46,6 +52,7 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
   t(!r.overflow&&r.outside.length===0,tag+'no horizontal overflow '+r.outside.join(', '));
   t(r.tracks&&r.total&&r.steps==='Pick a problem|Build on the canvas|Get a design check',tag+'shows practice steps and live lesson counts');
   t(r.aligned&&r.separated,tag+'columns align and headline lines stay separate');
+  t(r.placement,tag+'one set of three promise tags appears '+(w<=980?'below the blueprint':'at the bottom of the left column'));
  }
  await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
  await p.setViewport({width:1440,height:900});
