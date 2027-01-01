@@ -36,7 +36,9 @@ const Landing=(()=>{
 
   function lessonCount(){return guideCounts('backend').topics+guideCounts('frontend').topics}
 
+  function heroVariant(){return typeof LandingHeroes!=='undefined'?LandingHeroes.variant():null}
   function pageHTML(){
+    const hv=heroVariant();
     const repo=typeof CONFIG!=='undefined'&&typeof CONFIG.REPO_URL==='string'?CONFIG.REPO_URL.trim():'';
     const repoHTML=repo.startsWith('https://')?'<a class="lrepo" href="'+esc(repo)+'" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub (opens in a new tab)" title="View source on GitHub"><svg class="lrepo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span><span class="lrepo-long">View source on&nbsp;</span>GitHub</span></a>':'';
     return`<header class="lhead">
@@ -46,7 +48,7 @@ const Landing=(()=>{
       <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-moon"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-sun"/></svg></button>
     </header>
     <div class="lmain">
-      <section class="lhero">
+      <section class="lhero"${hv?' data-hero="'+hv+'"':''}>
         <div class="lcopy">
           <h1>Learn system design by building it.</h1>
           <p class="llead">Practise system design by building architectures on a canvas and getting feedback. <br>Or read <span data-lessons>${lessonCount()}</span> lessons across the backend and frontend tracks.</p>
@@ -61,7 +63,7 @@ const Landing=(()=>{
           </div>
           <p class="lpromise">Free · Open source · Works offline · No ads</p>
         </div>
-        ${typeof LandingScene!=='undefined'?LandingScene.html():''}
+        ${hv?LandingHeroes.html(hv):(typeof LandingScene!=='undefined'?LandingScene.html():'')}
       </section>
     </div>
     ${supportHTML()}`;
@@ -107,14 +109,14 @@ const Landing=(()=>{
     document.body.classList.add('landing-on');
     el.scrollTop=0;
     if(typeof Onboarding!=='undefined'&&Onboarding.active)Onboarding.finish(true),window._pendingTour=true;
-    if(typeof LandingScene!=='undefined')LandingScene.mount();
+    if(heroVariant())LandingHeroes.mount();else if(typeof LandingScene!=='undefined')LandingScene.mount();
   }
 
   function hide(){
     const el=root();if(!el)return;
     el.classList.remove('on');el.hidden=true;
     document.body.classList.remove('landing-on');
-    if(typeof LandingScene!=='undefined')LandingScene.sync();
+    if(heroVariant())LandingHeroes.sync();else if(typeof LandingScene!=='undefined')LandingScene.sync();
   }
 
   let opened=false;
