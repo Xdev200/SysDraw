@@ -1,5 +1,5 @@
 // Landing layout in light and dark themes, on desktop and mobile: text and controls stay inside the page,
-// sections do not overlap; the 3D hero scene motion is checked in slice71.
+// sections do not overlap; the blueprint hero scene motion is checked in slice71.
 const {launch,sleep}=require('./lib');const {start}=require('./serve');
 (async()=>{const srv=await start(0);const BASE='http://localhost:'+srv.address().port+'/';const t=(ok,m)=>console.log((ok?'PASS ':'FAIL ')+m);
  for(const [w,h] of [[1440,900],[375,812]]){
@@ -28,7 +28,7 @@ const {launch,sleep}=require('./lib');const {start}=require('./serve');
   }
   // Let the short colour transitions from the theme switch finish before checking remaining motion.
   await p.evaluate(async()=>{const a=[...document.getElementById('landing').getAnimations({subtree:true})].filter(a=>a instanceof CSSTransition);await Promise.race([Promise.allSettled(a.map(a=>a.finished)),new Promise(r=>setTimeout(r,2000))])});
-  t(await p.evaluate(()=>[...document.getElementById('landing').getAnimations({subtree:true})].every(a=>a.effect.target.closest('#lScene'))),'landing '+w+': only the decorative 3D hero scene animates');
+  t(await p.evaluate(()=>[...document.getElementById('landing').getAnimations({subtree:true})].every(a=>a.effect.target.closest('#lScene'))),'landing '+w+': only the decorative blueprint hero scene animates');
   const before=await p.evaluate(()=>document.documentElement.getAttribute('data-theme'));
   await p.click('#landing [data-theme-toggle]');await sleep(100);
   t(await p.evaluate(()=>document.documentElement.getAttribute('data-theme'))!==before,'landing '+w+': theme toggle switches the theme');

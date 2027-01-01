@@ -36,9 +36,15 @@ const Landing=(()=>{
 
   function lessonCount(){return guideCounts('backend').topics+guideCounts('frontend').topics}
 
-  function heroVariant(){return typeof LandingHeroes!=='undefined'?LandingHeroes.variant():null}
+  function trackHTML(track,name,icon){
+    const n=guideCounts(track).topics;
+    return '<button class="lguide" type="button" data-act="learn" data-track="'+track+'" aria-label="Start learning '+track+', '+n+' lessons">'
+      +'<svg class="ltrack-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+icon+'</svg>'
+      +'<span class="ltrack-text"><span class="ltrack-name">'+name+'</span><span class="ltrack-count"><span data-track-count="'+track+'">'+n+'</span> lessons</span></span>'
+      +'<svg class="ltrack-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M7 5h8v8"/></svg></button>';
+  }
+
   function pageHTML(){
-    const hv=heroVariant();
     const repo=typeof CONFIG!=='undefined'&&typeof CONFIG.REPO_URL==='string'?CONFIG.REPO_URL.trim():'';
     const repoHTML=repo.startsWith('https://')?'<a class="lrepo" href="'+esc(repo)+'" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub (opens in a new tab)" title="View source on GitHub"><svg class="lrepo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span><span class="lrepo-long">View source on&nbsp;</span>GitHub</span></a>':'';
     return`<header class="lhead">
@@ -48,22 +54,30 @@ const Landing=(()=>{
       <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="ui th-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-moon"/></svg><svg class="ui th-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-sun"/></svg></button>
     </header>
     <div class="lmain">
-      <section class="lhero"${hv?' data-hero="'+hv+'"':''}>
+      <section class="lhero">
         <div class="lcopy">
-          <h1>Learn system design by building it.</h1>
-          <p class="llead">Practise system design by building architectures on a canvas and getting feedback. <br>Or read <span data-lessons>${lessonCount()}</span> lessons across the backend and frontend tracks.</p>
+          <p class="lkicker"><span class="lkicker-tag"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2" y="3" width="6" height="5" rx="1"/><rect x="12" y="12" width="6" height="5" rx="1"/><path d="M8 5.5h5a2 2 0 0 1 2 2V12"/></svg>System design practice</span><span class="lkicker-rule" aria-hidden="true"></span><span class="lkicker-end" aria-hidden="true">HLD / LLD</span></p>
+          <h1><span class="ltitle-line">Learn system design</span> <span class="ltitle-line">by <span class="lmark">building it.</span></span></h1>
+          <p class="llead">Build architectures on a canvas, catch weak spots, and fix them.</p>
+          <ol class="lsteps" aria-label="How practising works">
+            <li><span class="lstep-n" aria-hidden="true">01</span><span>Pick a problem</span></li>
+            <li><span class="lstep-n" aria-hidden="true">02</span><span>Build on the canvas</span></li>
+            <li><span class="lstep-n" aria-hidden="true">03</span><span>Get a design check</span></li>
+          </ol>
           <div class="lcta">
-            <button class="pri lcta-pri" type="button" data-act="enter">Start practising</button>
+            <button class="pri lcta-pri" type="button" data-act="enter">Start practising<svg class="lcta-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
             ${storiesUI()?'<button type="button" data-act="stories">Read Hinglish Stories</button>':''}
           </div>
           <div class="llearn" role="group" aria-labelledby="llearnLabel">
-            <span id="llearnLabel">Start learning</span>
-            <button class="lguide" type="button" data-act="learn" data-track="backend" aria-label="Start learning backend">Backend</button>
-            <button class="lguide" type="button" data-act="learn" data-track="frontend" aria-label="Start learning frontend">Frontend</button>
+            <div class="llearn-head"><span id="llearnLabel">Start learning</span>
+            <span class="llearn-rule" aria-hidden="true"></span>
+            <span class="llearn-total"><span data-lessons>${lessonCount()}</span> lessons</span></div>
+            ${trackHTML('backend','Backend','<rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5"/>')}
+            ${trackHTML('frontend','Frontend','<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01M10 12l-2 2.5 2 2.5M14 12l2 2.5-2 2.5"/>')}
           </div>
-          <p class="lpromise">Free · Open source · Works offline · No ads</p>
+          <p class="lpromise"><span>Free</span> <span>Open source</span> <span>Works offline</span> <span>No ads</span></p>
         </div>
-        ${hv?LandingHeroes.html(hv):(typeof LandingScene!=='undefined'?LandingScene.html():'')}
+        ${typeof LandingScene!=='undefined'?LandingScene.html():''}
       </section>
     </div>
     ${supportHTML()}`;
@@ -96,7 +110,6 @@ const Landing=(()=>{
       const act=btn.dataset.act;
       if(act==='enter')enter();
       else if(act==='stories')openStories();
-      else if(act==='scenario')enter({scenario:btn.dataset.id});
       else if(act==='learn')openLearn(btn.dataset.track);
     });
   }
@@ -104,30 +117,32 @@ const Landing=(()=>{
   function show(){
     const el=root();if(!el)return;
     if(!built){el.innerHTML=pageHTML();built=true;bind()}
-    else{const n=el.querySelector('[data-lessons]');if(n)n.textContent=lessonCount()}
+    else{
+      const n=el.querySelector('[data-lessons]');if(n)n.textContent=lessonCount();
+      el.querySelectorAll('[data-track-count]').forEach(c=>{
+        const tr=c.dataset.trackCount,count=guideCounts(tr).topics;
+        c.textContent=count;c.closest('.lguide').setAttribute('aria-label','Start learning '+tr+', '+count+' lessons');
+      });
+    }
     el.hidden=false;el.classList.add('on');
     document.body.classList.add('landing-on');
     el.scrollTop=0;
     if(typeof Onboarding!=='undefined'&&Onboarding.active)Onboarding.finish(true),window._pendingTour=true;
-    if(heroVariant())LandingHeroes.mount();else if(typeof LandingScene!=='undefined')LandingScene.mount();
+    if(typeof LandingScene!=='undefined')LandingScene.mount();
   }
 
   function hide(){
     const el=root();if(!el)return;
     el.classList.remove('on');el.hidden=true;
     document.body.classList.remove('landing-on');
-    if(heroVariant())LandingHeroes.sync();else if(typeof LandingScene!=='undefined')LandingScene.sync();
+    if(typeof LandingScene!=='undefined')LandingScene.sync();
   }
 
   let opened=false;
   function appOpen(from){if(opened||typeof track!='function')return;opened=true;track('app_open',{from})}
-  function enter(opts){
+  function enter(){
     hide();appOpen('landing');setView('app');
     fromStories=false;
-    if(opts&&opts.scenario&&typeof openScenario==='function'){
-      const ok=openScenario(opts.scenario,{fromLanding:true});
-      if(!ok&&typeof toast==='function')toast('Could not open that problem','Try Start practising for the first scenario.');
-    }
     if(window._pendingTour){window._pendingTour=false;if(typeof Onboarding!=='undefined')Onboarding.start()}
     if(typeof draw==='function')draw();
   }

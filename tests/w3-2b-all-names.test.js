@@ -41,7 +41,7 @@ test('all 49 components: no C7 name in label, description, when-to-use or caveat
 });
 test('landing page copy: no C7 name',()=>{
   const src=rd('js/landing.js');
-  assert.ok(src.includes('Learn system design by building it.'));
+  assert.ok(src.replace(/<[^>]*>/g,'').includes('Learn system design by building it.'));
   assert.equal(hit(src),null);
 });
 test('approved Day 3 titles and labels',()=>{

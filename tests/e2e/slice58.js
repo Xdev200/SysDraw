@@ -23,7 +23,7 @@ const { start } = require('./serve');
       const land = await A.ev(() => {
         const txt = document.body.innerText || '';
         const ov = document.documentElement.scrollWidth > window.innerWidth + 1;
-        const hasCache = !!document.querySelector('#landing .lpromise') && document.querySelector('#landing .lpromise').textContent.trim() === 'Free · Open source · Works offline · No ads';
+        const hasCache = !!document.querySelector('#landing .lpromise') && document.querySelector('#landing .lpromise').textContent.trim() === 'Free Open source Works offline No ads';
         const noFake = !/p99\s*(<|840)/i.test(txt) && !/100K\s*RPS/i.test(txt);
         return { ov, hasCache, noFake };
       });

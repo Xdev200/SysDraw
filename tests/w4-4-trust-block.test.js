@@ -8,7 +8,7 @@ const EMOJI=/\p{Extended_Pictographic}|\uFE0F/u;
 function render(override){
   const classes=new Set();
   const root={innerHTML:'',hidden:true,scrollTop:0,listeners:{},classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)},
-    addEventListener(k,f){this.listeners[k]=f},querySelector(){return null}};
+    addEventListener(k,f){this.listeners[k]=f},querySelector(){return null},querySelectorAll(){return []}};
   const store={'ui.view':'home','design.test':'keep'};
   const ctx={URL,URLSearchParams,location:{search:'',hash:'',pathname:'/'},
     document:{getElementById:id=>id==='landing'?root:null,body:{classList:{add(){},remove(){}}}},
@@ -26,17 +26,18 @@ const text=h=>h.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 
 test('landing explains practice and lessons and offers both paths',()=>{
   const {html}=render();
-  assert.match(html,/<h1>Learn system design by building it\.<\/h1>/);
-  assert.match(text(html),/building architectures on a canvas and getting feedback/);
-  assert.match(text(html),/215 lessons across the backend and frontend tracks/);
-  assert.match(html,/data-act="enter">Start practising<\/button>/);
+  assert.equal((html.match(/<h1>[^]*?<\/h1>/)||[''])[0].replace(/<[^>]*>/g,''),'Learn system design by building it.');
+  assert.match(text(html),/Build architectures on a canvas, catch weak spots, and fix them/);
+  assert.match(text(html),/215 lessons/);
+  assert.equal(html.split('data-act="enter">')[1].split('</button>')[0].replace(/<[^>]*>/g,''),'Start practising');
   for(const tr of ['backend','frontend'])assert.match(html,new RegExp('data-act="learn" data-track="'+tr+'"'));
   assert.equal((html.match(/<section\b/g)||[]).length,1,'one landing section');
   for(const removed of ['lstats','ldemo','lhow','lguides','lchips','lChangelog','Read Hinglish Stories'])assert.ok(!html.includes(removed),removed+' is not on the landing page');
 });
 test('landing shows one Free, Works offline, No ads promise',()=>{
   const {html}=render();
-  assert.equal((html.match(/Free · Open source · Works offline · No ads/g)||[]).length,1);
+  assert.equal((html.match(/class="lpromise"/g)||[]).length,1);
+  assert.equal(text(html.split('<p class="lpromise">')[1].split('</p>')[0]),'Free Open source Works offline No ads');
 });
 test('Guru Dakshina uses the configured link and opens safely in a new tab',()=>{
   const initial=render().html;

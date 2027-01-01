@@ -60,7 +60,7 @@ These tests use Puppeteer. Chrome is expected at `/usr/bin/google-chrome`; set `
 | `js/lessons.js`, `js/lesson.js`, `js/reader.js` | Lesson content and the lesson reader. |
 | `js/game.js` | Local storage, migrations, progress, and badges. |
 | `js/config.js` | Feature flags. |
-| `js/landing.js`, `js/landing-scene.js` | Home page and its decorative 3D scene. |
+| `js/landing.js`, `js/landing-scene.js` | Home page and its decorative animated blueprint. |
 | `data/` | Concepts, syllabus, exercises, code snippets, and hidden story content. |
 | `learn/` | Generated static pages. Don't edit these by hand. |
 | `scripts/` | Content and page generators. |
